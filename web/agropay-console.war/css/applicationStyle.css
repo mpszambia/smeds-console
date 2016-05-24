@@ -1,0 +1,575 @@
+/*
+**	THEME SETTINGS ARE AS FOLLOWS:
+**
+**	highlight: 		#A9D2E1 (pastel blue)
+**	highlightborder:	#222284 (dark blue)
+**
+**	menubar:		#F7F7F7 (off-white)
+**	toolbar: 		#E1F0F5 (cream)
+**
+*/
+
+HTML {
+    font-size: 8pt;
+    font-family: Tahoma, serif;
+    overflow: auto;
+}
+
+BODY {
+    font-size: 8pt;
+    font-family: Tahoma, serif;
+    scrollbar-face-color: #A9D2E1;
+    scrollbar-shadow-color: #082194;
+    scrollbar-highlight-color: #9CC6E7;
+    scrollbar-3dlight-color: #FFFFFF;
+    scrollbar-darkshadow-color: #DDDDDD;
+    scrollbar-track-color: #DDDDDD;
+    scrollbar-arrow-color: #000000;
+    overflow: auto;
+    background-color: #e6f5fb;
+}
+
+TD {
+    font-size: 8pt;
+    font-family: Tahoma, serif;
+
+}
+
+LABEL {
+    font-family: Tahoma, serif;
+    font-size: 7px;
+    color: #333333;
+}
+
+FIELDSET {
+    border: 1px solid #9CBEE7;
+    margin-bottom: 6px;
+}
+
+LEGEND {
+    padding: 0.2em 0.5em;
+    /*border:1px solid #9CBEE7;*/
+    color: #000000;
+    font-family: Tahoma, serif;
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: right;
+}
+
+TEXTAREA {
+    /*we will first set the border styles.*/
+    border: 1px solid #999999;
+    /*we are now going to add in the shadow
+    image that we created earlier*/
+    /*background-image: url(back_field.gif);*/
+    /*I am going to add some text formatting of my own*/
+    font-family: Tahoma, serif;
+
+    font-size: 9px;
+    color: #333333;
+}
+
+/*For tables were we explicitly declare the flavor of cell*/
+.inactive_cell {
+    border: 1px solid #bbbbbb;
+    background-color: #feb99b;
+}
+
+.active_cell {
+    border: 1px solid #bbbbbb;
+    background-color: #bbf7bb;
+}
+
+.active_cell {
+    border: 1px solid #bbbbbb;
+}
+
+LABEL {
+    position: relative;
+    top: -2;
+    left: 1;
+}
+
+INPUT {
+    font-size: 8pt;
+    font-family: Tahoma
+}
+
+SELECT {
+    font-size: 8pt;
+    font-family: Tahoma
+}
+
+A {
+    color: #0000ff;
+    text-decoration: none;
+
+}
+
+A:HOVER {
+    color: black;
+    text-decoration: underline;
+}
+
+/* this style just fixes the pointer for text in button & tabs */
+.linehighlight {
+    background-color: #A9D2E1;
+}
+
+.cursortext {
+    cursor: Default;
+}
+
+.tabrunner {
+    display: block;
+    visibility: visible;
+}
+
+.emailinput {
+    /* plain background in the toolbar colours */
+    background: #E1F0F5;
+    border-top: 8px #E1F0F5 solid;
+    border-bottom: 8px #E1F0F5 solid;
+    border-left: 8px #E1F0F5 solid;
+    border-right: 8px #E1F0F5 solid;
+}
+
+.tabbox {
+    background: #eeeeee;
+    border-left: 0pt gray solid;
+    border-right: 0pt gray solid;
+    border-bottom: 1pt gray solid;
+}
+
+.plainbox {
+    background: #eeeeee;
+}
+
+.whitebox {
+    background: #ffffff;
+}
+
+.controlbox {
+    background: #eeeeee;
+    border-left: 9px #eeeeee solid;
+    border-right: 9px #eeeeee solid;
+    border-top: 6px #eeeeee solid;
+    border-bottom: 10px #eeeeee solid;
+}
+
+.fieldbox {
+    border: 10px solid #eeeeee;
+    border-top-width: 6px;
+
+}
+
+.navtabbox {
+    background: white;
+    border-left: 0 gray solid;
+    border-right: 0 gray solid;
+    border-bottom: 1pt gray solid;
+}
+
+.columnbar {
+    background: #E1F0F5;
+    border-top: 1px white solid;
+}
+
+/**************************************************************/
+/*                                                            */
+/*  BASIC COLOUR STYLES                                       */
+/*                                                            */
+/**************************************************************/
+
+.infotab {
+    background: #34649C;
+}
+
+.infobox {
+    border: 1px solid #34649C;
+
+}
+
+/**************************************************************/
+/*                                                            */
+/*  LIST VIEW STYLES                                          */
+/*                                                            */
+/**************************************************************/
+
+.tblHeader {
+    filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#FFE7F3F7', EndColorStr='#FFA3C9D5');
+    TABLE-LAYOUT: fixed;
+    WIDTH: 100%;
+    HEIGHT: 20px;
+    Margin: 0px;
+}
+
+.tblHeader TD {
+    /* background:#D6D3CE; */
+    border-top: 1px #EEEEEE solid;
+    border-left: 1px #EEEEEE solid;
+    border-bottom: 1px #848284 solid;
+    border-right: 1px #848284 solid;
+    padding-left: 4px;
+    padding-right: 4px;
+    table-layout: fixed;
+}
+
+#divList {
+    OVERFLOW-x: auto;
+    OVERFLOW-y: scroll;
+}
+
+.List {
+    table-layout: fixed;
+}
+
+.List TD {
+    padding-left: 5px;
+    padding-right: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    valign: middle;
+}
+
+#tdSpc {
+    width: 0px;
+}
+
+.GroupByBar {
+    border-left: 1px solid white;
+    border-top: 1px solid white;
+    border-bottom: 1px solid #aaaaaa;
+    border-right: 1px solid #aaaaaa;
+    background: #e1e1e1;
+    cursor: hand;
+    Height: 22px;
+}
+
+/**************************************************************/
+/*                                                            */
+/*  MENU BAR STYLES                                           */
+/*                                                            */
+/**************************************************************/
+
+/* bar behind the top menu */
+#menuback {
+    background: #F7F7F7;
+    border-bottom: 1px black solid;
+    border-top: 1px gray solid;
+}
+
+/* the menu bar */
+#menubar {
+    position: relative;
+    font: menu;
+    cursor: default;
+    background: #F7F7F7;
+    z-index: 1
+}
+
+/* the top-level menu items */
+#menubar .root {
+    border-left: 1px #F7F7F7 solid;
+    border-right: 1px #F7F7F7 solid;
+    border-bottom: 1px #F7F7F7 solid;
+    border-top: 1px #F7F7F7 solid;
+    padding-left: 4pt;
+    padding-right: 4pt;
+    padding-bottom: 2pt;
+    padding-top: 2pt;
+}
+
+#menubar .rootraised {
+    border-left: 1px #222284 solid;
+    border-right: 1px #222284 solid;
+    border-bottom: 1px #A9D2E1 solid;
+    border-top: 1px #A9D2E1 solid;
+    padding-left: 4pt;
+    padding-right: 4pt;
+    padding-bottom: 2pt;
+    padding-top: 2pt;
+    background: #A9D2E1
+}
+
+#menubar .rootsunk {
+    border-left: 1px gray solid;
+    border-right: 1px gray solid;
+    border-bottom: 1px #CECFCE solid;
+    border-top: 1px #CECFCE solid;
+    padding-left: 4pt;
+    padding-right: 4pt;
+    padding-bottom: 2pt;
+    padding-top: 2pt;
+    background: #CECFCE;
+}
+
+/* nested menus */
+#menubar TABLE {
+    margin: 0pt;
+    padding: 0pt;
+    background: #F7F7F7;
+    border-left: 1px gray solid;
+    border-right: 1px gray solid;
+    border-bottom: 1px gray solid;
+    border-top: 1px gray solid;
+    display: none;
+    position: absolute;
+    font-family: menu;
+    /* filter: alpha(opacity=90); */
+}
+
+#menubar TABLE TD {
+    margin: 0pt;
+}
+
+/* Style for highlighted elements */
+#menubar .highlight {
+    color: black;
+    background: #A9D2E1
+}
+
+/* Style for disabled and break elements */
+#menubar #break, #menubar .disabled {
+    color: gray
+}
+
+/* Style for more arrow*/
+#menubar .more {
+    width: 10px;
+    left: 0pt;
+    float: right;
+    top: -6px;
+    position: relative;
+}
+
+/* Style for grey box icon */
+#menubar .sideicon {
+    width: 10px;
+    left: 0pt;
+    float: left;
+    top: 0pt;
+    position: relative;
+}
+
+/* Style for actual menu task text */
+#menubar .menutext {
+    left: 4pt;
+    top: 3pt;
+    position: relative;
+}
+
+/* Style for actual menu task text */
+#menubar .left {
+    margin-left: -11pt;
+}
+
+/**************************************************************/
+/*                                                            */
+/*  TOOLBAR BAR STYLES                                        */
+/*                                                            */
+/**************************************************************/
+
+/* the toolbar bar */
+#toolbar {
+    filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#FFE7F3F7', EndColorStr='#FFA3C9D5');
+    width: 100%;
+    background: #E1F0F5;
+    cellspacing: 0;
+    z-index: 0;
+    border-top: 1px white solid;
+    border-bottom: 1px gray solid;
+}
+
+/* Tool tip style */
+.tipClass {
+    font: 10px Arial, Helvetica;
+    color: white
+}
+
+/**************************************************************/
+/*                                                            */
+/*  TOOLBAR BUTTON STYLES                                        */
+/*                                                            */
+/**************************************************************/
+
+.ToolBarButtons,
+.ToolBarButtonsHover,
+.ToolBarButtonsActiveHover,
+.ToolBarButtonsActive,
+.ToolBarButtonsActiveDisabled,
+.ToolBarButtonsDisabled,
+.ToolBarButtonsUpDisabled {
+    cursor: Default;
+    font: Icon;
+    font-weight: normal;
+    padding: 2px 5px 2px 5px;
+    border: 0px solid #E1F0F5;
+    white-space: nowrap;
+    vertical-align: middle;
+    background-color: Transparent;
+}
+
+.ToolBarButtons img {
+    /*filter:				gray();*/
+}
+
+.ToolBarButtonsHover {
+    border-width: 1px;
+    border-left-color: #222284;
+    border-right-color: #222284;
+    border-top-color: #222284;
+    border-bottom-color: #222284;
+    padding: 1px 4px 1px 4px;
+    background-color: #A9D2E1;
+}
+
+.ToolBarButtonsActiveHover {
+    border-width: 1px;
+    border-left-color: #222284;
+    border-right-color: #222284;
+    border-top-color: #222284;
+    border-bottom-color: #222284;
+    padding: 2px 3px 0px 5px;
+    background-color: #83C0D7;
+}
+
+.ToolBarButtonsActive {
+    border-width: 1px;
+    border-left-color: #4D8B9F;
+    border-top-color: #4D8B9F;
+    border-right-color: white;
+    border-bottom-color: white;
+    padding: 2px 3px 0px 5px;
+    background-color: #dddddd;
+}
+
+.ToolBarButtonsUpDisabled,
+.ToolBarButtonsActiveDisabled,
+.ToolBarButtonsDisabled {
+    padding: 2px 5px 2px 5px;
+    color: GrayText;
+    border-width: 0px;
+}
+
+.ToolBarButtonsActiveDisabled {
+    border-width: 1px;
+    border-left-color: ButtonShadow;
+    border-right-color: ButtonHighlight;
+    border-top-color: ButtonShadow;
+    border-bottom-color: ButtonHighlight;
+    padding: 2px 3px 0px 5px;
+}
+
+.ToolBarButtonsUpDisabled {
+    border-width: 1px;
+    border-left-color: ButtonHighlight;
+    border-right-color: ButtonShadow;
+    border-top-color: ButtonHighlight;
+    border-bottom-color: ButtonShadow;
+}
+
+/* My latest build of mozilla crashed with the opacity */
+.ToolBarButtonsUpDisabled img,
+.ToolBarButtonsActiveDisabled img,
+.ToolBarButtonsDisabled img {
+    -moz-opacity: 0.5;
+}
+
+/* IE specific
+ * When the button becomes disbabled the innerHTML is enclosed by two spans
+ * This is done so that the image will look disabled using filters
+ */
+.ToolBarButtonsUpDisabled .ToolBarButtonsDisabledContainer,
+.ToolBarButtonsActiveDisabled .ToolBarButtonsDisabledContainer,
+.ToolBarButtonsDisabled .ToolBarButtonsDisabledContainer {
+    display: block;
+    /*
+     background:			GrayText;
+ */
+    filter: alpha(opacity=35); /*gray();*/
+    /*
+     filter:				chroma(color=#010101) dropshadow(color=ButtonHighlight, offx=1, offy=1);
+ */
+    width: 100%;
+    height: 100%;
+
+    vertical-align: center;
+}
+
+.ToolBarButtonsUpDisabled .ToolBarButtonsDisabledContainer .ToolBarButtonsDisabledContainer,
+.ToolBarButtonsActiveDisabled .ToolBarButtonsDisabledContainer .ToolBarButtonsDisabledContainer,
+.ToolBarButtonsDisabled .ToolBarButtonsDisabledContainer .ToolBarButtonsDisabledContainer {
+    background: Transparent;
+
+    /*
+        filter:				gray();
+
+                            /* Remove all bright shades of gray */
+chroma(color = #ffffff) chroma(color = #fefefe) chroma(color = #fdfdfd) chroma(color = #fcfcfc) chroma(color = #fbfbfb) chroma(color = #fafafa) chroma(color = #f9f9f9) chroma(color = #f8f8f8) chroma(color = #f7f7f7) chroma(color = #f6f6f6) chroma(color = #f5f5f5) chroma(color = #f4f4f4) chroma(color = #f3f3f3) mask(color = #010101);
+
+}
+
+/*Text fields*/
+
+.textfield_effect {
+    /*we will first set the border styles.*/
+    border: 1px solid #999999;
+    /*we are now going to add in the shadow
+    image that we created earlier*/
+    /*background-image: url(back_field.gif);*/
+    background-repeat: repeat-x;
+    /*I am going to add some text formatting of my own*/
+    font-family: Tahoma, serif;
+
+    font-size: 9px;
+    color: #333333;
+    height: 20px;
+}
+
+.textfield_effect_read_only {
+    /*we will first set the border styles.*/
+    border: 1px solid #999999;
+    background-color: gainsboro;
+    /*we are now going to add in the shadow
+    image that we created earlier*/
+    /*background-image: url(back_field.gif);*/
+    background-repeat: repeat-x;
+    /*I am going to add some text formatting of my own*/
+    font-family: Tahoma, serif;
+
+    font-size: 9px;
+    color: #333333;
+    height: 20px;
+}
+
+/*we are now going to style how the textfield will
+look when wehover over it and when we actually
+have it selected*/
+.textfield_effect:hover {
+    border: 1px #64acd8;
+
+}
+
+.textfield_effect:focus {
+    border: 1px #64acd8;
+
+}
+
+label {
+    font: 8pt Tahoma;
+}
+
+input.btn {
+    color: #050;
+    font: bold 84% 'trebuchet ms', helvetica, sans-serif;
+    background-color: #fed;
+    border: 1px solid;
+    border-color: #696 #363 #363 #696;
+    filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#ffffffff', EndColorStr='#ffeeddaa');
+}
+
+input.btnhov {
+    border-color: #c63 #930 #930 #c63;
+}
+

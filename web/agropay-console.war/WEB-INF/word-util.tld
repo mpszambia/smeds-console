@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<taglib xmlns="http://java.sun.com/xml/ns/j2ee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd"
+        version="2.0">
+    <description>A tag library for use by Mobile Payment Solutions</description>
+    <!--<display-name>functions</display-name>-->
+    <tlib-version>1.2</tlib-version>
+    <short-name>mps-word-util</short-name>
+    <uri>mps-word-util</uri>
+    <function>
+        <description>
+            Capitalize first letter
+        </description>
+        <name>capitalize</name>
+        <function-class>com.ads.agropay.console.tags.util.StringCaseTag</function-class>
+        <function-signature>java.lang.String capitalize(java.lang.String)</function-signature>
+        <example>
+            ${mps-word-util:capitalize(string)}
+        </example>
+    </function>
+    <function>
+        <description>
+            To upper case
+        </description>
+        <name>upperCase</name>
+        <function-class>com.ads.agropay.console.tags.util.StringCaseTag</function-class>
+        <function-signature>java.lang.String uppercase(java.lang.String)</function-signature>
+        <example>
+            ${mps-word-util:uppercase(string)}
+        </example>
+    </function>
+    <function>
+        <description>
+            To lower case
+        </description>
+        <name>lowercase</name>
+        <function-class>com.ads.agropay.console.tags.util.StringCaseTag</function-class>
+        <function-signature>java.lang.String lowercase(java.lang.String)</function-signature>
+        <example>
+            ${mps-word-util:lowercase(string)}
+        </example>
+    </function>
+    <function>
+        <description>
+            To title
+        </description>
+        <name>title</name>
+        <function-class>com.ads.agropay.console.tags.util.StringCaseTag</function-class>
+        <function-signature>java.lang.String title(java.lang.String)</function-signature>
+        <example>
+            ${mps-word-util:title(string)}
+        </example>
+    </function>
+    <function>
+        <description>
+            Capitalizes the first letter of the every word in the sentence while making all other letters lower case
+        </description>
+        <name>formatString</name>
+        <function-class>com.ads.agropay.console.tags.util.StringCaseTag</function-class>
+        <function-signature>java.lang.String formatString(java.lang.String)</function-signature>
+        <example>
+            ${mps-word-util:formatString(string)}
+        </example>
+    </function>
+</taglib>

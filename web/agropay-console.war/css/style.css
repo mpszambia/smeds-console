@@ -1,0 +1,197 @@
+/*General styling*/
+fieldset {
+    margin: 3em 0 0 0;
+    padding: 0;
+}
+
+legend {
+    margin-left: 1em;
+    color: #006600;
+    font: 8pt verdana;
+    font-weight: bold;
+
+}
+
+fieldset ol {
+    padding: 1em 1em 0 1em;
+    list-style: none;
+}
+
+fieldset li {
+    padding-bottom: 1em;
+
+}
+
+fieldset.submit {
+    border-style: none;
+}
+
+text {
+    font: 9pt verdana
+}
+
+label {
+    font: 8pt verdana;
+}
+
+.textfield_effect {
+    /*we will first set the border styles.*/
+    border: 1px solid #999999;
+    /*we are now going to add in the shadow
+image that we created earlier*/
+    /*background-image: url(back_field.gif);*/
+    background-repeat: repeat-x;
+    /*I am going to add some text formatting of my own*/
+    font-family: verdana, serif;
+    font-size: 9px;
+    color: #333333;
+    height: 20px;
+}
+
+.textfield_effect_read_only {
+    /*we will first set the border styles.*/
+    border: 1px solid #999999;
+    background-color: gainsboro;
+    /*we are now going to add in the shadow
+image that we created earlier*/
+    /*background-image: url(back_field.gif);*/
+    background-repeat: repeat-x;
+    /*I am going to add some text formatting of my own*/
+    font-family: verdana, serif;
+    font-size: 9px;
+    color: #333333;
+    height: 20px;
+}
+
+/*we are now going to style how the textfield will
+look when wehover over it and when we actually
+have it selected*/
+.textfield_effect:hover {
+    border: 1px #64acd8;
+
+}
+
+.textfield_effect:focus {
+    border: 1px #64acd8;
+
+}
+
+.textarea_effect {
+    /*we will first set the border styles.*/
+    border: 1px solid #999999;
+    /*we are now going to add in the shadow image that we created earlier*/
+    /*background-image: url(back_field.gif);*/
+    background-repeat: repeat-x;
+    /*I am going to add some text formatting of my own*/
+    font-family: verdana, serif;
+    font-size: 9px;
+    color: #333333;
+
+}
+
+/*TABLE STYLES BELOW*/
+
+table.transfersTable {
+    text-align: center;
+    font-family: Verdana, sans-serif;
+    font-weight: normal;
+    font-size: 11px;
+    color: #404040;
+    width: 500px;
+    background-color: #fafafa;
+    border: 1px #6699CC solid;
+    border-collapse: collapse;
+    border-spacing: 0px;
+}
+
+table.tableTitle {
+    text-align: center;
+    font-family: Verdana, sans-serif;
+    font-weight: normal;
+    font-size: 11px;
+    color: #404040;
+    width: 580px;
+    background-color: #fafafa;
+    border: 1px #6699CC solid;
+    border-collapse: collapse;
+    border-spacing: 0px;
+}
+
+td.tableHeader {
+    border-bottom: 2px solid #6699CC;
+    border-left: 1px solid #6699CC;
+    background-color: #BEC8D1;
+    text-align: left;
+    text-indent: 5px;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    font-size: 11px;
+    color: #404040;
+}
+
+td.tableBody {
+
+    border-bottom: 1px solid #9CF;
+    border-top: 1px;
+    border-left: 1px solid #9CF;
+    border-right: 1px;
+    text-align: left;
+    text-indent: 10px;
+    font-family: Verdana, sans-serif;
+    font-weight: normal;
+    font-size: 11px;
+    color: #404040;
+    background-color: #fafafa;
+}
+
+table.summariesTable {
+    background-color: #fafafa;
+    border: 1px #000000 solid;
+    border-collapse: collapse;
+    border-spacing: 0px;
+}
+
+td.summaryGroup {
+    background-color: #ccffcc;
+    border: 1px #000000 solid;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    font-size: 10px;
+    color: #404040;
+}
+
+td.summary {
+    border-bottom: 1px #6699CC dotted;
+    border-right: 1px #6699CC dotted;
+    text-align: left;
+    font-family: Verdana, sans-serif;
+    font-weight: normal;
+    font-size: .7em;
+    color: #404040;
+    background-color: #fafafa;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-left: 8px;
+    padding-right: 0px;
+}
+
+label.mpsProperty {
+    color: #006600;
+    font: 9pt verdana;
+}
+
+input.btn {
+    color: #050;
+    font: bold 84% 'trebuchet ms', helvetica, sans-serif;
+    background-color: #fed;
+    border: 1px solid;
+    border-color: #696 #363 #363 #696;
+    filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#ffffffff', EndColorStr='#ffeeddaa');
+}
+
+
+
+
+
+
+

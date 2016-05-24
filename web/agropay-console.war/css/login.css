@@ -1,0 +1,43 @@
+HTML {
+    font-size: 8pt;
+    font-family: Arial;
+    overflow: auto;
+}
+
+BODY {
+    font-size: 8pt;
+    font-family: Arial;
+    overflow: auto;
+
+}
+
+TD {
+    font-size: 8pt;
+    font-family: Arial
+}
+
+TEXTAREA {
+    font-size: 8pt;
+    font-family: Arial
+}
+
+INPUT {
+    font-size: 8pt;
+    font-family: Arial
+}
+
+SELECT {
+    font-size: 8pt;
+    font-family: Arial
+}
+
+A {
+    color: black;
+    text-decoration: none;
+}
+
+A:HOVER {
+    color: black;
+    text-decoration: underline;
+}
+

@@ -1,0 +1,216 @@
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%--
+  Created by IntelliJ IDEA.
+  User: marcus
+  Date: 2/10/14
+  Time: 10:03 PM
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
+    pageContext.setAttribute("currentUser", currentUser);
+    String version = application.getInitParameter("Version");
+    String applicationName = application.getInitParameter("applicationName");
+    pageContext.setAttribute("version", version);
+    pageContext.setAttribute("applicationName", applicationName);
+    pageContext.setAttribute("currentUser", currentUser);
+
+%>
+<html>
+<head>
+    <TITLE>AIMS</TITLE>
+    <link rel="shortcut icon" href="<c:url value="/images/icons/favicon.ico"/>">
+    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/favicon.ico"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/> ">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
+    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_blue.css"/>"/>
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/tabbar/codebase/dhtmlxtabbar.css"/>"/>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>"/>
+
+    <script>
+
+        var dhxTabbar;
+        var dhxFSMApplicationTab, dhxISMApplicationTab;
+        var   registeredOwnersGrid, registeredDriversGrid,
+                registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+                registeredVehicleLayout, applicationLayout, fsmCell,ismCell, foldersCell, topCell,
+                titleCell,loadedFSMApplications, loadedISMApplications;
+
+        var topCellHeight = 50;
+        var ribbonCellHeight = 70;
+
+
+
+        function setUpPageTopCell(mainLayout) {
+            topCell = mainLayout.cells('a');
+            topCell.attachURL("<c:url value="/restricted/topPage.jsp"/>");
+            topCell.setText("AIMS::Agricultural Information Management System");
+            topCell.setHeight(topCellHeight);
+            topCell.fixSize(true, true);
+        }
+
+        function displayModule(applicationName,moduleId, moduleUrl,dynamic) {
+
+            if(applicationName=='fsm') {
+
+                if (loadedFSMApplications[moduleId] == null) { //if not loaded yet
+                    //load it
+                    loadedFSMApplications[moduleId] = moduleUrl;
+                    fsmCell.view(moduleId).attachURL(moduleUrl);
+                    dynamic = false;
+                }
+                if (dynamic) {
+                    fsmCell.view(moduleId).attachURL(moduleUrl);
+                }
+                fsmCell.view(moduleId).setActive();
+
+            }else if(applicationName=='ism'){
+
+                if (loadedISMApplications[moduleId] == null) {
+                    loadedISMApplications[moduleId] = moduleUrl;
+                    ismCell.view(moduleId).attachURL(moduleUrl);
+                    dynamic = false;
+                }
+                if (dynamic) {
+                    ismCell.view(moduleId).attachURL(moduleUrl);
+                }
+                ismCell.view(moduleId).setActive();
+            }
+        }
+
+
+        function doOnLoad() {
+            applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
+            setUpPageTopCell(applicationLayout);
+            setupTabBar(applicationLayout);
+
+        }
+
+        function setupTabBar(dhxLayoutCenter) {
+
+            loadedFSMApplications = new Array();
+            loadedISMApplications = new Array();
+
+            //searchField = (searchField != null) ? searchField : "";
+            dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
+            dhxTabbar.addTab("fsmTab", "Commodity Trading Management", "200px");
+            dhxTabbar.addTab("ismTab", "Input Supply Management", "200px");
+            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+
+            dhxFSMApplicationTab = dhxTabbar.cells('fsmTab').attachLayout("2E");
+            setUpModuleRibbonCell("<c:url value="/restricted/fsm/fsmServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxFSMApplicationTab);
+            setUpFSMApplicationsCell('CTM',dhxFSMApplicationTab);
+
+            dhxISMApplicationTab = dhxTabbar.cells('ismTab').attachLayout("2E");
+            setUpModuleRibbonCell("<c:url value="/restricted/ism/ismServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxISMApplicationTab);
+            setUpISMApplicationsCell('ISM',dhxISMApplicationTab);
+
+            /*run the following code to make both tabs look good*/
+            dhxTabbar.setTabActive('fsmTab');
+            dhxTabbar.setTabActive('ismTab');
+
+            setActiveTab(dhxTabbar);
+            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+
+
+        }
+
+        function setUpModuleRibbonCell(application,mainLayout) {
+            titleCell = mainLayout.cells('a');
+            titleCell.attachURL(application);
+            titleCell.setHeight(ribbonCellHeight);
+            titleCell.hideHeader();
+            titleCell.fixSize(true, true);
+        }
+
+        function setUpFSMApplicationsCell(name,tabbedPane) {
+            fsmCell = tabbedPane.cells('b');
+            fsmCell.showHeader();
+            fsmCell.setText(name+' Application Version ${version}');
+
+        }
+
+        function setUpISMApplicationsCell(name,tabbedPane) {
+            ismCell = tabbedPane.cells('b');
+            ismCell.showHeader();
+            ismCell.setText(name+' Application Version ${version}');
+
+        }
+
+        function setActiveTab(){
+            //now let's see what the user was looking at last before we set the active
+            var activeTab =  '${cookie.LastViewedTab.value}';
+            if(activeTab){
+                if(activeTab.indexOf('ismTab')>-1){
+                    dhxTabbar.setTabActive('ismTab');
+                }else{
+                    dhxTabbar.setTabActive('fsmTab');
+                }
+            }else{
+                dhxTabbar.setTabActive('fsmTab');
+            }
+            return true;
+        }
+        function setActiveTabCookie(tabId,lastId){
+            var cookieEntry = 'LastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
+            document.cookie = cookieEntry;
+            return true;
+        }
+
+        function setSearchBar(isLoad) {
+            topCell.fixSize(false, false);
+            if (isLoad) {
+                topCell.setHeight(topCellHeight * 2.5);
+            } else {
+
+                topCell.setHeight(topCellHeight);
+            }
+            topCell.fixSize(true, true);
+        }
+
+        function applicationProgressOff() {
+            applicationLayout.progressOff();
+        }
+
+        function applicationProgressOn() {
+            applicationLayout.progressOn();
+        }
+
+
+    </script>
+</head>
+<body onload="doOnLoad();">
+Welcome to ${applicationName} ${version}. Your browser's security settings have restricted this page from display correctly.
+Please check with your system administrator for help on resolving this issue.
+</body>
+</html>

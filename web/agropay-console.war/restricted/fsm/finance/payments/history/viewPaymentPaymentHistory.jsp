@@ -54,8 +54,8 @@
         function paymentHistoryGrid() {
             dhxModuleLayout.cells("a").setText('${param.farmerName} Payment History');
             dhxModuleLayout.cells("a").showHeader();
-
-            searchPaymentHistory();
+            var gridUrl = "<c:url value="beneficiaryPaymentHistoryGrid.jsp"/>?beneficiaryId=${param.beneficiaryId}";
+            dhxModuleLayout.cells("a").attachURL(gridUrl);
         }
 
         function loadNoContext() {
@@ -73,13 +73,6 @@
             toolbar.setItemToolTip('btnPrint', 'Print payment history ');
 
             toolbar.attachEvent("onClick", onButtonClick);
-        }
-
-
-        function searchPaymentHistory() {
-            var gridUrl = "<c:url value="beneficiaryPaymentHistoryGrid.jsp"/>?beneficiaryId=${param.beneficiaryId}";
-
-            dhxModuleLayout.cells("a").attachURL(gridUrl);
         }
 
         function onButtonClick(buttonId) {

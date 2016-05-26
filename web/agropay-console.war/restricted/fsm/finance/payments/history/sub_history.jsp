@@ -50,7 +50,7 @@
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            dhxLayoutCenter.cells("a").setWidth(480);
+            dhxLayoutCenter.cells("a").setWidth(600);
 
             setupBeneficiariesGrid();
 

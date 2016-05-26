@@ -54,9 +54,10 @@
         String contextPath = application.getContextPath();
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         connection = DatabaseConnector.getConnection();
-        String farmersQuery = " SELECT b.* FROM  beneficiaries b " +
+        String farmersQuery = " SELECT b.*, ba.accountNumber FROM  beneficiaries b, beneficiary_accounts ba " +
                 " WHERE b.beneficiaryId = (SELECT DISTINCT(p.beneficiaryId) " +
-                " FROM produce_receipt_payments p WHERE b.beneficiaryId = p.beneficiaryId) " ;
+                " FROM produce_receipt_payments p WHERE b.beneficiaryId = p.beneficiaryId) "+
+                " AND ba.beneficiaryId = b.beneficiaryId ";
 
         String pendingCountQuery = " SELECT COUNT(*) AS pendingCount, SUM(disbursalAmount) as totalPaid " +
                 " FROM produce_receipt_payments prp " +
@@ -93,7 +94,7 @@
         resultSet = statement.executeQuery(farmersQuery);
 
         long beneficiaryId;
-        String firstName,lastName,nrc, gender,img;
+        String firstName,accountNumber,lastName,nrc, gender,img;
         Timestamp creationTime;
         ProduceReceiptPaymentStatus state = null;
         SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy");
@@ -105,9 +106,9 @@
         while (resultSet.next()) {
 
             beneficiaryId = resultSet.getLong("b.beneficiaryId");
-
             lastName = resultSet.getString("b.lastName");
             firstName = resultSet.getString("b.firstName");
+            accountNumber = resultSet.getString("ba.accountNumber");
             nrc = resultSet.getString("b.nrc");
             active = resultSet.getBoolean("b.active");
             gender = resultSet.getString("b.gender");
@@ -136,6 +137,10 @@
 
             out.println("<cell>");
             out.println(StringCaseTag.capitalize(nrc));
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(accountNumber);
             out.println("</cell>");
 
             out.println("<cell>");

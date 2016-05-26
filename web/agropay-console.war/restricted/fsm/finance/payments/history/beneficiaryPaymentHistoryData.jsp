@@ -56,10 +56,11 @@
 
         long beneficiaryId = Long.parseLong(request.getParameter("beneficiaryId"));
 
-        String historyQuery = " SELECT prp.paymentId,prp.paymentNumber, bmn.phoneNumber, pr.prcnNumber,prp.disbursalAmount,prp.creationTime,prp.paymentStatus " +
-                " FROM produce_receipt_payments prp,produce_receipts pr, beneficiary_mobile_numbers bmn " +
+        String historyQuery = " SELECT prp.paymentId,prp.paymentNumber,ba.accountNumber, bmn.phoneNumber, pr.prcnNumber,prp.disbursalAmount,prp.creationTime,prp.paymentStatus " +
+                " FROM produce_receipt_payments prp,produce_receipts pr, beneficiary_mobile_numbers bmn, beneficiary_accounts ba " +
                 " WHERE pr.deliveredBy = prp.beneficiaryId " +
                 " AND pr.prcnId = prp.prcnId " +
+                " AND ba.beneficiaryId = prp.beneficiaryId " +
                 " AND bmn.beneficiaryId = prp.beneficiaryId " +
                 " AND prp.beneficiaryId =  " + beneficiaryId +" ";
         String orderBy = "ORDER BY prp.creationTime DESC ";
@@ -86,7 +87,7 @@
         resultSet = statement.executeQuery(historyQuery);
 
         long paymentId,daysWorked;
-        String img,phoneNumber,paymentNumber,prcnNumber;
+        String img,phoneNumber,paymentNumber,accountNumber,prcnNumber;
         double disbursalAmount,unitCost;
         Timestamp startDate,endDate,creationTime;
         ProduceReceiptPaymentStatus state = null;
@@ -100,6 +101,7 @@
             paymentId = resultSet.getLong("paymentId");
             phoneNumber = resultSet.getString("phoneNumber");
             paymentNumber = resultSet.getString("paymentNumber");
+            accountNumber = resultSet.getString("accountNumber");
             prcnNumber = resultSet.getString("prcnNumber");
             disbursalAmount = resultSet.getDouble("disbursalAmount");
             creationTime = resultSet.getTimestamp("prp.creationTime");
@@ -127,6 +129,10 @@
 
             out.println("<cell>");
             out.println(prcnNumber);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(accountNumber);
             out.println("</cell>");
 
             out.println("<cell>");

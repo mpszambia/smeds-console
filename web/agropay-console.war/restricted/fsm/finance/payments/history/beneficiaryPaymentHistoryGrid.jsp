@@ -40,11 +40,11 @@
 
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Phone #,Payment#, PRCN#,Account#,Amount Paid,Status,Transaction Time");
+            dhxDataGridView.setHeader("&nbsp;,Payment#, PRCN#,Phone#,Account#,Amount Paid,Status,Transaction Time");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,100,120,120,120,120,120,120");
+            dhxDataGridView.setInitWidths("20,150,120,120,120,100,140,120");
             dhxDataGridView.setColAlign("left");
             dhxDataGridView.setColSorting("str");
             dhxDataGridView.enableMultiline(true);

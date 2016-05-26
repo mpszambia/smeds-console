@@ -120,15 +120,15 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(phoneNumber);
-            out.println("</cell>");
-
-            out.println("<cell>");
             out.println(paymentNumber);
             out.println("</cell>");
 
             out.println("<cell>");
             out.println(prcnNumber);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(phoneNumber);
             out.println("</cell>");
 
             out.println("<cell>");

@@ -39,25 +39,21 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String ordersQuery =
-                " select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                " from produce_receipts pr, products p, locations l, beneficiaries b " +
+        String prcnQuery =
+                " select prcnId,bclId, prcnNumber, prcnStatus,ba.accountNumber, p.productName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
+                " from produce_receipts pr, products p, locations l, beneficiaries b, beneficiary_accounts ba " +
                 " where p.productId = pr.product " +
                 " AND pr.deliveredTo = l.locationId " +
+                " AND b.beneficiaryId = ba.beneficiaryId " +
                 " AND l.locationId = " +satelliteId +
                 " AND pr.deliveredBy = b.beneficiaryId "+
                 " AND pr.bclId < 1 ";
         String userConstraint = "";
-        ordersQuery += userConstraint;
+        prcnQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = " select count(*) as cnt " +
-                " from produce_receipts pr, products p, locations l, beneficiaries b " +
-                " where p.productId = pr.product " +
-                " AND pr.deliveredTo = l.locationId " +
-                " AND l.locationId = " +satelliteId +
-                " AND pr.deliveredBy = b.beneficiaryId"+
-                " AND pr.bclId < 1 ";
+                " from ("+prcnQuery+") as tbl ";
 
 
 
@@ -65,7 +61,7 @@
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
             String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
-            ordersQuery += fieldConstraint;
+            prcnQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -79,16 +75,16 @@
             resultSet.close();
         }
         //add order by
-        ordersQuery += " ORDER BY prcnId ASC  ";
+        prcnQuery += " ORDER BY prcnId ASC  ";
         //and limit statements
-        ordersQuery += " LIMIT " + posStart + "," + count;
+        prcnQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(ordersQuery);
+        resultSet = statement.executeQuery(prcnQuery);
         boolean selected = true;
-        long prcnId, qty;
+        long prcnId, qty, bclId;
         double cropValue  = 0;
         int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, locationName, nrc, beneficiaryName;
+        String prcnNumber, productName, locationName, nrc, beneficiaryName,accountNumber;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -98,16 +94,18 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             prcnId = resultSet.getLong("prcnId");
+            bclId = resultSet.getLong("bclId");
             qty = resultSet.getLong("qtyReceived");
             cropValue = resultSet.getDouble("cropValue");
             productName = resultSet.getString("productName");
+            accountNumber = resultSet.getString("accountNumber");
             locationName = resultSet.getString("locationName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
             prcnNumber = resultSet.getString("prcnNumber");
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
             age = new Duration(receiptDate.getMillis(),now.getTime());
-            if (active) {
+            if (bclId>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -127,7 +125,7 @@
             out.println(prcnNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(productName));
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(qty);
@@ -139,7 +137,10 @@
             out.println(StringEscaper.escapeXMLForMozilla(beneficiaryName));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(nrc));
+            out.println(nrc);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(accountNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));

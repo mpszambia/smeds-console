@@ -120,7 +120,7 @@
                  pendingCount = pendingCountResultSet.getInt("pendingCount");
                 totalPaid = pendingCountResultSet.getDouble("totalPaid");
             }
-            if (active) {
+            if (pendingCount<1) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

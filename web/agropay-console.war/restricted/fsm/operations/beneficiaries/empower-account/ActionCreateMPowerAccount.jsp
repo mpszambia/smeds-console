@@ -16,7 +16,11 @@
     Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
     RestResponse<Long> restResponse = beneficiaryResource.registerWithBank(beneficiaryId);
-    html = html+restResponse.getMessage();
+    if(restResponse.isSuccess()){
+      html = html+restResponse.getMessage();
+    }else{
+      html = "1|"+restResponse.getMessage();
+    }
   } catch (Exception ex) {
     ex.printStackTrace();
     html = "-1|"+ex.getMessage();

@@ -101,7 +101,7 @@
         var prcnPagesToDisplay = 10;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
-        var checkBoxColumn = 11;
+        var checkBoxColumn = 12;
         var selectedPRCNs = 0;
         var prcnMasterCheckBoxState = false;
 
@@ -411,12 +411,12 @@
             var qString = "<c:url value="retrieve_satellite_uncommitted_prcn_data.jsp"/>?satelliteId="+satelliteId;
             dhxPRCNDataGridView = new dhtmlXGridObject('prcnGrid');
             dhxPRCNDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxPRCNDataGridView.setHeader("#,&nbsp;,Satellite,PRCN#,Product,Qty,Value,Name, NRC, Transaction Date,Age (days),<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'> Select All");
+            dhxPRCNDataGridView.setHeader("#,&nbsp;,Satellite,PRCN#,Product,Qty,Value,Name, NRC,Account#, Date,Age (days),<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'> Select All");
             dhxPRCNDataGridView.setSkin("dhx_skyblue");
-            dhxPRCNDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxPRCNDataGridView.setColSorting("int,na,str,str,int,str,str,str,date,str");
-            dhxPRCNDataGridView.setInitWidths("45,20,200,70,70,45,60,110,120,120,90,*");
-            dhxPRCNDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,center,left");
+            dhxPRCNDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxPRCNDataGridView.setColSorting("int,na,str,str,int,str,str,str,str,date,str");
+            dhxPRCNDataGridView.setInitWidths("45,20,200,70,70,45,60,110,120,120,120,90,*");
+            dhxPRCNDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left,center,left");
             dhxPRCNDataGridView.enablePaging(true, prcnRecordsPerPage, prcnPagesToDisplay, "prcnGridPagingArea", true, "prcnGridRecInfoArea");
             dhxPRCNDataGridView.setPagingSkin("bricks");
             dhxPRCNDataGridView.init();

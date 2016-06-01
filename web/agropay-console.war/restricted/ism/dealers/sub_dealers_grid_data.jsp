@@ -6,8 +6,9 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.util.List" %>
 <%@ taglib prefix="util" uri="mps-util" %>
@@ -48,11 +49,11 @@
     String searchValue = request.getParameter("searchValue");
     searchValue = (searchValue == null) ? "" : searchValue;
     String organizationType = OrganizationType.AD.getType();
-    List<Organization> organizations = null;
+    List<AgroDealer> agroDealers = null;
     if (searching) {
-            organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationsWithNameLike(searchValue).getPayload().getValues();
+            agroDealers = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealersByNameLike(searchValue).getPayload().getValues();
     }else{
-        organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(organizationType).getPayload().getValues();
+        agroDealers = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAllAgroDealers().getPayload().getValues();
     }
 
     try {
@@ -61,25 +62,28 @@
 
         String town = "";
         long locationId;
-        String locationName;
+        String districtName,dealerName;
         String img = null;
         String isActive;
         String type = null;
         int numbers = 1;
         String contextPath = application.getContextPath();
-
+        Location headOffice = null;
         out.write("<rows>");
-        for (Organization organization : organizations) {
-            locationId = organization.getOrganizationId();
-            locationName = organization.getOrganizationName();
-            type = organization.getOrganizationType().getName();
-            if (organization.getActive()) {
+        for (AgroDealer agroDealer : agroDealers) {
+            locationId = agroDealer.getOrganizationId();
+            dealerName = agroDealer.getOrganizationName();
+            headOffice  = agroDealer.getHeadOffice();
+            districtName = headOffice.getDistrictName();
+            town = headOffice.getTownName();
+            type = agroDealer.getOrganizationType().getName();
+            if (agroDealer.getActive()) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            isActive = organization.getActive()?"Active":"Inactive";
+            isActive = agroDealer.getActive()?"Active":"Inactive";
             out.println("<row id='" + locationId + "'>");
             out.println("<cell>");
             out.println(numbers);
@@ -88,13 +92,13 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(dealerName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(type);
+            out.println(districtName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(organization.getLocation().getTownName());
+            out.println(town);
             out.println("</cell>");
             out.println("</row>");
             numbers++;

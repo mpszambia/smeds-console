@@ -29,7 +29,7 @@
 <div id="data_container"
      style="overflow:hidden; background-color:#e6f5fb;width:100%;height:${ribbonCellHeight}px;margin:0;padding:0;"></div>
 <script>
-    var moduleURLArray;
+    var moduleURLArray,moduleImageArray;
 
     var dhxDataView;
     var currentColor;
@@ -40,6 +40,7 @@
     function setupDataViewDynamically() {
 
         moduleURLArray = new Array();
+        moduleImageArray = new Array();
         dhxDataView = new dhtmlXDataView({
             container: "data_container",
             type: {
@@ -74,9 +75,7 @@
                 boolean homeModuleDynamic = false;
                 String homeModuleUrl = "";
                 pageContext.setAttribute("contextPath",request.getContextPath());
-                for(Module serviceModule:serviceModules)
-                {
-
+                for(Module serviceModule:serviceModules){
                 if(serviceModule.isActive()){
                      if(serviceModule.getDisplayOrder()==0){//thi is the first module we display
                         homeModule = ""+serviceModule.getModuleCode();
@@ -133,6 +132,7 @@
      */
     function addServiceModule(moduleId, image, moduleName, description, targetUrl) {
         moduleURLArray[moduleName] = targetUrl;
+        moduleImageArray[moduleName] = image;
         dhxDataView.add({
             id: moduleId,
             Image: imagePath + image,
@@ -151,12 +151,14 @@
 
         var moduleName = dhxDataView.get(itemId).ModuleName;
         var moduleUrl = moduleURLArray[moduleName];
+        var moduleImage = moduleImageArray[moduleName];
         var dynamic;
         if(itemId.indexOf("true")>0){//true will be at the end of itemId
             dynamic = true;
         }else{
             dynamic = false;
         }
+        moduleUrl = moduleUrl +"?moduleImage="+moduleImage;
         parent.displayModule('${applicationName}',itemId, moduleUrl,dynamic);
     }
 

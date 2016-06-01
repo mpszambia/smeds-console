@@ -36,8 +36,14 @@
             <table width="400" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                     <td width="100%" valign="middle" style="padding-right:20px">
+                        <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
+                             alt="First National Bank" title="First National Bank">
                         <img src="<c:url value="/images/logo.png"/>" align="right"
                              alt="AgroPay~Agri-Intelligence" title="Food Reserve Agency">
+                        <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
+                             alt="Cargill" title="Cargill">
+                        <img src="<c:url value="/images/clients/nwk-logo.png"/>" align="right"
+                             alt="NWK Service" title="NWK">
                     </td>
                     <td>
                         <div align="center"><img src="<c:url value="/images/softspacer.gif"/>" width="12" height="391"

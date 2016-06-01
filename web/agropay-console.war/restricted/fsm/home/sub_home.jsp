@@ -48,9 +48,9 @@
          height="24" >
 </div>
 <%--first row of charts here--%>
-<div id="current_month_chart_container" style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
-<div id="monthly_volume_chart_container" style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
-<div id="province_volume_chart_container" style="width:90%;height:45%;background-color:#b3ff74;
+<div id="current_month_chart_container" style="width:45%;height:45%;background-color:rgba(255, 246, 172, 0.47); border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
+<div id="monthly_volume_chart_container" style="width:45%;height:45%;background-color:rgba(255, 246, 172, 0.47); border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
+<div id="province_volume_chart_container" style="width:90%;height:45%;background-color:rgba(255, 246, 172, 0.47);
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 
 <script type="text/javascript">

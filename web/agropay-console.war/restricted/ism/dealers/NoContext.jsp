@@ -33,6 +33,7 @@
         function displayNewGroupForm() {
             window.location.replace('EditReportGroup.jsp?action=new');
         }
+
     </script>
 </head>
 <c:url var="iconBase" value="/images"/>

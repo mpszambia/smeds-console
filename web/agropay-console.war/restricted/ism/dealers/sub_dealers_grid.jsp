@@ -43,9 +43,9 @@
         dhxDataGridView.setHeader("");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setHeader("#,&nbsp;,Organization Name,Type,Town");
+        dhxDataGridView.setHeader("#,&nbsp;,Name,District,Town");
         dhxDataGridView.setColTypes("ro,img,ro,ro,ro");
-        dhxDataGridView.setInitWidths("30,20,180,180,*");
+        dhxDataGridView.setInitWidths("30,20,240,110,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str");
         dhxDataGridView.enablePaging(true, 50, 8, "pagingArea", true, "infoArea");
@@ -68,8 +68,8 @@
         parent.moduleProgressOff();
     }
 
-    function doOnRowSelected(locationId) {
-        parent.displayOrganization(locationId);
+    function doOnRowSelected(dealerId) {
+        parent.displayDealerDetails(dealerId);
     }
 
 

@@ -44,7 +44,7 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String organizationQuery = "SELECT * FROM organizations o where o.organizationType = '"+ OrganizationType.AIS+"'";
+        String organizationQuery = "SELECT * FROM organizations o where o.organizationType = '"+ OrganizationType.AM+"'";
         String userConstraint = "";
         organizationQuery += userConstraint;
 

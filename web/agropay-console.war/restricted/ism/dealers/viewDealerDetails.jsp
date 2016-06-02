@@ -280,7 +280,7 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="actions/actionUpdateLocationAttribute.jsp"/>?locationId=${param.locationId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?locationId=${param.locationId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -339,6 +339,7 @@
 <body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <table class="infotableborder" width="60%" border="0" cellspacing="0" cellpadding="0">
+    <input type="hidden" id="tempField" name="tempField" value="0"/>
     <tr>
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
@@ -353,7 +354,7 @@
                     <td style="width: 15%;" ><label for="organizationName">
                         <a style="cursor:hand;" onclick="enableFieldEditing('organizationName')"
                            title="Click here to edit the dealer name">Dealer Name:</a></label></td>
-                    <td id="organizationNameHtml">${agroDealer.organizationCode}</td>
+                    <td id="organizationNameHtml">${agroDealer.organizationName}</td>
                     <td>
                         <input style="display: none;"
                                onblur="saveFieldValue(this);"
@@ -422,6 +423,24 @@
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>
+                    <td style="width: 15%;" ><label for="pointOfContactEmail">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('pointOfContactEmail')"
+                           title="Click here to edit the location code">Point of Contact Email:</a></label></td>
+                    <td id="pointOfContactEmailHtml">${agroDealer.pointOfContactEmail}</td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               class="textfield_effect"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="pointOfContactEmail"
+                               id="pointOfContactEmail"
+                               value="${agroDealer.pointOfContactEmail}" size="50">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
                     <td style="width: 15%;" ><label for="storageCapacity">
                         <a style="cursor:hand;" onclick="enableFieldEditing('storageCapacity')"
                            title="Click here to edit the location code">Storage Capacity:</a></label></td>
@@ -460,19 +479,42 @@
                     <td style="width: 20px;"></td>
                     <td style="width: 15%;">
                         <a style="cursor:hand;"
-                           onclick="enableFieldEditing('locationOrganization')"
+                           onclick="enableFieldEditing('headOffice.street')"
+                           title="Click here to select the location town">Street:</a></td>
+                    <td id="headOffice.streetHtml">
+                        ${agroDealer.headOffice.street}
+                    </td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               class="textfield_effect"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="headOffice.street"
+                               id="headOffice.street"
+                               value="${agroDealer.turnOver}" size="50">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td style="width: 15%;">
+                        <a style="cursor:hand;"
+                           onclick="enableFieldEditing('headOffice.townId')"
                            title="Click here to select the location town">Town:</a></td>
-                    <td id="locationOrganizationHtml">${agroDealer.headOffice.townName}</td>
+                    <td id="headOffice.townIdHtml">
+                            ${agroDealer.headOffice.townName}
+                    </td>
                     <td>
                         <select style="display: none;"
                                 onblur="saveFieldValue(this);"
                                 onkeypress="saveFieldOnEnter(event);"
-                                name="locationOrganization"
-                                id="locationOrganization">
+                                name="headOffice.townId"
+                                id="townId">
                             <option value="-1">Select Town</option>
                             <c:forEach items="${towns}" var="town">
                                 <c:set var="selected" value=""/>
-                                <c:if test="${town.townId==agroDealer.headOffice.parentOrganizationId}">
+                                <c:if test="${town.townId==agroDealer.headOffice.townId}">
                                     <c:set var="selected" value="SELECTED"/>
                                 </c:if>
                                 <option value="${town.townId}" ${selected}>${town.townName}</option>

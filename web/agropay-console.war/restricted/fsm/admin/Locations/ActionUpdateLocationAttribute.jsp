@@ -17,11 +17,8 @@
     try {
 
         String fieldName = request.getParameter("fieldName");
-        System.out.println("fieldName = " + fieldName);
         String fieldValue = request.getParameter("fieldValue");
-        System.out.println("fieldValue = " + fieldValue);
         Long locationId = Long.valueOf(request.getParameter("locationId"));
-        System.out.println("locationId = " + locationId);
         LocationResource locationResource = ConsoleApplicationCore.getInstance().getLocationResource();
         Location location = locationResource.getLocation(locationId).getPayload();
         String updateValue = "";

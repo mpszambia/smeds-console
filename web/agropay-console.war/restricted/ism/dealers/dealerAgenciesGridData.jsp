@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -23,8 +23,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Long dealerId = Long.valueOf(request.getParameter("dealerId"));
-    ServiceType serviceType = ServiceType.FINANCIAL;
+    Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -41,13 +40,11 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String agencyQuery = "SELECT sl.serviceLinkId, l.locationName,b.bankName, bb.branchName, sl.serviceType,bb.active " +
-                " FROM locations l, banks b, bank_branches bb, service_links sl " +
-                " WHERE sl.providerId = " + dealerId +
-                " AND bb.branchId = sl.recipientId " +
-                " AND l.locationId = sl.recipientId " +
-                " AND b.bankId = bb.parentBankId " +
-                " AND sl.serviceType IN ('"+ServiceType.FINANCIAL.getType()+"','"+ServiceType.DISTRIBUTION.getType()+"')";
+        String agencyQuery = "SELECT bl.businessLinkId, l.locationName,b.organizationName, bl.businessLinkType,bl.active " +
+                " FROM locations l, organizations b, business_links bl " +
+                " WHERE (bl.providerId = " + agroDealerId +
+                " OR bl.recipientId = " +agroDealerId +")"+
+                " AND b.organizationId = l.parentOrganizationId ";
         String userConstraint = "";
         agencyQuery += userConstraint;
 
@@ -61,7 +58,7 @@
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
-            String fieldConstraint = " AND bankName like '%" + searchValue + "%' ";
+            String fieldConstraint = " AND organizationName like '%" + searchValue + "%' ";
             agencyQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -76,23 +73,23 @@
             resultSet.close();
         }
         //add order by
-        agencyQuery += " ORDER BY branchName ASC  ";
+        agencyQuery += " ORDER BY organizationName ASC  ";
         //and limit statements
         agencyQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("agencyQuery = " + agencyQuery);
         resultSet = statement.executeQuery(agencyQuery);
-        String img = null,branchName = null, locationName = null,bankName = null,type=null;
+        String img = null,branchName = null, locationName = null,organizationName = null,type=null;
         boolean active = false;
         int number = 1;
-        long serviceLinkId = 0;
+        long businessLinkId = 0;
         // Execute the query
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            serviceLinkId = resultSet.getLong("serviceLinkId");
+            businessLinkId = resultSet.getLong("businessLinkId");
             locationName = resultSet.getString("locationName");
-            branchName = resultSet.getString("branchName");
-            bankName = resultSet.getString("bankName");
-            type = resultSet.getString("serviceType");
+            organizationName = resultSet.getString("organizationName");
+            type = resultSet.getString("businessLinkType");
             active = resultSet.getBoolean("active");
 
             if (active) {
@@ -100,7 +97,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + serviceLinkId + "'>");
+            out.println("<row id='" + businessLinkId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");
@@ -111,13 +108,10 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(bankName);
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(branchName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(ServiceType.resolve(type).toString());
+            out.println(BusinessLinkType.resolve(type).toString());
             out.println("</cell>");
             out.println("</row>");
             number++;

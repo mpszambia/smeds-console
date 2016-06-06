@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -24,7 +24,7 @@
     Statement statement = null;
     ResultSet resultSet = null;
     Long locationId = Long.valueOf(request.getParameter("locationId"));
-    ServiceType serviceType = ServiceType.FINANCIAL;
+    BusinessLinkType BusinessLinkType = BusinessLinkType.FINANCIAL;
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -41,24 +41,24 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String serviceProviderQuery = "SELECT sl.serviceLinkId, l.locationName,b.bankName, bb.branchName, sl.serviceType,bb.active " +
-                " FROM locations l, banks b, bank_branches bb, service_links sl " +
+        String serviceProviderQuery = "SELECT sl.businessLinkId, l.locationName,b.bankName, bb.branchName, sl.BusinessLinkType,bb.active " +
+                " FROM locations l, banks b, bank_branches bb, business_links sl " +
                 " WHERE sl.recipientId = " +locationId+
                 " AND bb.branchId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.bankId = bb.parentBankId " +
-                " AND sl.serviceType = '"+serviceType.getType()+"'";
+                " AND sl.BusinessLinkType = '"+BusinessLinkType.getType()+"'";
         String userConstraint = "";
         serviceProviderQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM locations l,banks b, bank_branches bb, service_links sl " +
+                " FROM locations l,banks b, bank_branches bb, business_links sl " +
                 " WHERE sl.recipientId = " +locationId+
                 " AND bb.branchId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.bankId = bb.parentBankId " +
-                " AND sl.serviceType = '"+serviceType.getType()+"'";
+                " AND sl.BusinessLinkType = '"+BusinessLinkType.getType()+"'";
         sqlCount += userConstraint;
 
 
@@ -89,15 +89,15 @@
         String img = null,branchName = null, locationName = null,bankName = null,type=null;
         boolean active = false;
         int number = 1;
-        long serviceLinkId = 0;
+        long businessLinkId = 0;
         // Execute the query
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            serviceLinkId = resultSet.getLong("serviceLinkId");
+            businessLinkId = resultSet.getLong("businessLinkId");
             locationName = resultSet.getString("locationName");
             branchName = resultSet.getString("branchName");
             bankName = resultSet.getString("bankName");
-            type = resultSet.getString("serviceType");
+            type = resultSet.getString("BusinessLinkType");
             active = resultSet.getBoolean("active");
 
             if (active) {
@@ -105,7 +105,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + serviceLinkId + "'>");
+            out.println("<row id='" + businessLinkId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");
@@ -122,7 +122,7 @@
             out.println(branchName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(ServiceType.resolve(type).toString());
+            out.println(BusinessLinkType.resolve(type).toString());
             out.println("</cell>");
             out.println("</row>");
             number++;

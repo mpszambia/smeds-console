@@ -1,9 +1,9 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.ServiceLinkResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.BusinessLinkResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.BusinessLink" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.ServiceLink" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -21,36 +21,36 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
     try {
-        ServiceLinkResource serviceLinkResource = ConsoleApplicationCore.getInstance().getServiceLinkResource();
+        BusinessLinkResource serviceLinkResource = ConsoleApplicationCore.getInstance().getBusinessLinkResource();
         Long recipientId = Long.valueOf(request.getParameter("satelliteId"));
         Long providerId = Long.valueOf(request.getParameter("bankId"));
         System.out.println("bankId = " + providerId);
         System.out.println("satelliteId = " + recipientId);
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         System.out.println("state = " + state);
-        ServiceLink serviceLink = new ServiceLink();
-        RestResponse<ServiceLink> restResponse = null;
+        BusinessLink businesslink = new BusinessLink();
+        RestResponse<BusinessLink> restResponse = null;
         if(state) {
             //create a new entry
-            serviceLink.setCreatedBy(currentUser.getUserId());
-            serviceLink.setProviderId(providerId);
-            serviceLink.setRecipientId(recipientId);
-            serviceLink.setServiceType(ServiceType.FINANCIAL_SERVICES);
-            restResponse = serviceLinkResource.create(serviceLink);
+            businesslink.setCreatedBy(currentUser.getUserId());
+            businesslink.setProviderId(providerId);
+            businesslink.setRecipientId(recipientId);
+            businesslink.setBusinessLinkType(BusinessLinkType.FINANCIAL);
+            restResponse = serviceLinkResource.create(businesslink);
             if(restResponse.isSuccess()) {
                 output = "0|Success";
-                serviceLink = restResponse.getPayload();
+                businesslink = restResponse.getPayload();
             }else{
                 //some disaster at the db end
             }
 
         }else{
            //a delete because user unchecked the box
-            restResponse = serviceLinkResource.getByProviderRecipientAndType(providerId, recipientId, ServiceType.FINANCIAL);
+            restResponse = serviceLinkResource.getByProviderRecipientAndType(providerId, recipientId, BusinessLinkType.FINANCIAL);
             if(restResponse.isSuccess()) {
                 output = "0|Success";
-                serviceLink = restResponse.getPayload();
-                serviceLinkResource.delete(serviceLink);
+                businesslink = restResponse.getPayload();
+                serviceLinkResource.delete(businesslink);
             }else{
                 //some disaster at the db end
             }

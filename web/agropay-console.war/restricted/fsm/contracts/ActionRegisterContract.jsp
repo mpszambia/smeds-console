@@ -11,13 +11,13 @@
         Long productId = Long.valueOf(request.getParameter("productId"));
         String contractDescription = request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
-        String serviceType = request.getParameter("serviceType");
+        String BusinessLinkType = request.getParameter("BusinessLinkType");
         Integer contractVolume = Integer.valueOf(request.getParameter("contractVolume"));
         String effectiveDate = request.getParameter("effectiveDate");
         Integer duration = Integer.valueOf(request.getParameter("duration"));
         Long createdBy = Long.valueOf(request.getParameter("createdBy"));
 
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productId,contractDescription,serviceType,contractVolume,effectiveDate,duration,createdBy);
+        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productId,contractDescription,BusinessLinkType,contractVolume,effectiveDate,duration,createdBy);
         html = html+restResponse.getMessage();
     } catch (Exception ex) {
         ex.printStackTrace();

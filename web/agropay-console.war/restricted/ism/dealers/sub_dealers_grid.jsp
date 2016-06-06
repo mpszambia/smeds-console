@@ -68,8 +68,8 @@
         parent.moduleProgressOff();
     }
 
-    function doOnRowSelected(dealerId) {
-        parent.displayDealerDetails(dealerId);
+    function doOnRowSelected(agroDealerId) {
+        parent.displayDealerDetails(agroDealerId);
     }
 
 

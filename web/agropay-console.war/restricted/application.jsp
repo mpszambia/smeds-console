@@ -123,8 +123,8 @@
 
             //searchField = (searchField != null) ? searchField : "";
             dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
-            dhxTabbar.addTab("fsmTab", "Commodity Trading Management", "200px");
             dhxTabbar.addTab("ismTab", "Input Supply Management", "200px");
+            dhxTabbar.addTab("fsmTab", "Commodity Trading Management", "200px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
             dhxFSMApplicationTab = dhxTabbar.cells('fsmTab').attachLayout("2E");

@@ -183,8 +183,8 @@
         }
     }
 
-    function displayDealerDetails(dealerId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDealerDetails.jsp"/>?dealerId=" + dealerId);
+    function displayDealerDetails(agroDealerId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDealerDetails.jsp"/>?agroDealerId=" + agroDealerId);
     }
 
     function setFilterMode(filterMode) {
@@ -193,7 +193,6 @@
 
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
         dhxLayoutCenter.cells("b").progressOn();
     }
 

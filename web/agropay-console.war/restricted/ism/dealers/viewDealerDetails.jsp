@@ -7,8 +7,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
-    Long dealerId = Long.valueOf(request.getParameter("dealerId"));
-    AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(dealerId).getPayload();
+    Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
+    AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
 
     pageContext.setAttribute("agroDealer", agroDealer);
@@ -76,9 +76,9 @@
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
 
-        function displayAgentPartners(dealerId){
+        function displayAgentPartners(agroDealerId){
 
-            var qString = "<c:url value="dealerAgenciesGridData.jsp"/>?dealerId="+dealerId;
+            var qString = "<c:url value="dealerAgenciesGridData.jsp"/>?agroDealerId="+agroDealerId;
             if(dhxBranchesDataGridView){
                 //do nothing
                 dhxBranchesDataGridView.clearAll();
@@ -86,47 +86,76 @@
                 dhxBranchesDataGridView = new dhtmlXGridObject('partnersGrid');
                 dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxBranchesDataGridView.setSkin("dhx_skyblue");
-                dhxBranchesDataGridView.setHeader("<b>${agroDealer.organizationName} Agencies</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxBranchesDataGridView.attachHeader("#,&nbsp;,Location,Provider,Branch Name,Service");
-                dhxBranchesDataGridView.setInitWidths("45,20,100,150,100,150");
-                dhxBranchesDataGridView.setColTypes("ro,img,co,ro,ro,ro");
-                dhxBranchesDataGridView.setColSorting("int,na,str,str,str,str");
-                dhxBranchesDataGridView.setColAlign("right,left,left,left,left,left");
+                dhxBranchesDataGridView.setHeader("<b>${agroDealer.organizationName} Business Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
+                dhxBranchesDataGridView.attachHeader("#,&nbsp;,Location,Provider,Service");
+                dhxBranchesDataGridView.setInitWidths("45,20,100,150,150");
+                dhxBranchesDataGridView.setColTypes("ro,img,co,ro,ro");
+                dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
+                dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
                 dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
                 dhxBranchesDataGridView.setPagingSkin("bricks");
                 dhxBranchesDataGridView.init();
-               /* dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-                dhxBranchesDataGridView.attachEvent("onRowSelect", displayAgentFarmers);
-                dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
+                /* dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
+                 dhxBranchesDataGridView.attachEvent("onRowSelect", displayAgentFarmers);
+                 dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                 dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
             }
-            if(dealerId!=0) {
+            if(agroDealerId!=0) {
                 dhxBranchesDataGridView.loadXML(qString);
             }
         }
 
-        function displayAgentFarmers(dealerId){
+        function displayAvailablePartners(agroDealerId){
 
-            var qString = "<c:url value="dealerFarmersGridData.jsp"/>?dealerId="+dealerId;
+            var qString = "<c:url value="dealerAvailablePartnersGridData.jsp"/>?agroDealerId="+agroDealerId;
             if(dhxSatelliteDataGridView){
                 //do nothing
                 dhxSatelliteDataGridView.clearAll();
             }else{
-                dhxSatelliteDataGridView = new dhtmlXGridObject('farmersGrid');
+                dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
+                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
+                dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Partners</b>,#cspan,#cspan,#cspan,#cspan,#cspan,#cspan");
+                dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Organization,Linkages, Contracts, Registered On,Link Now");
+                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,date,str");
+                dhxSatelliteDataGridView.setInitWidths("45,20,200,70,70,120,*");
+                dhxSatelliteDataGridView.setColAlign("right,left,left,center,center,left,center");
+                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ch");
+                dhxSatelliteDataGridView.init();
+                dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
+                 dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
+                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            }
+            if(agroDealerId!=0) {
+                dhxSatelliteDataGridView.loadXML(qString);
+            }
+        }
+
+
+        function displayAgentFarmers(agroDealerId){
+
+            var qString = "<c:url value="dealerFarmersGridData.jsp"/>?agroDealerId="+agroDealerId;
+            if(dhxSatelliteDataGridView){
+                //do nothing
+                dhxSatelliteDataGridView.clearAll();
+            }else{
+                dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
                 dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSatelliteDataGridView.setSkin("dhx_skyblue");
                 dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-                dhxSatelliteDataGridView.setHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
+                dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
+                dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
                 dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
                 dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
                 dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
                 dhxSatelliteDataGridView.init();
                 /*dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-                dhxSatelliteDataGridView.attachEvent("onCheck", updateLocationServiceLink);
-                dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
+                 dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
+                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
             }
-            if(dealerId!=0) {
+            if(agroDealerId!=0) {
                 dhxSatelliteDataGridView.loadXML(qString);
             }
         }
@@ -208,7 +237,7 @@
                 dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
                 dhxSatelliteDataGridView.init();
                 dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-                dhxSatelliteDataGridView.attachEvent("onCheck", updateLocationServiceLink);
+                dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
@@ -222,9 +251,9 @@
         }
 
 
-        function updateLocationServiceLink(providerId, columnId,state){
+        function updateDealerBusinessLink(providerId, columnId,state){
             moduleProgressOn();
-            var url = "<c:url value="actions/actionUpdateLocationServiceLink.jsp"/>?locationId=${param.locationId}&providerId="+providerId+"&state="+state;
+            var url = "<c:url value="actions/actionUpdateDealerBusinessLink.jsp"/>?locationId=${param.locationId}&providerId="+providerId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
@@ -272,15 +301,53 @@
             dhtmlxWin.close();
         }
 
+        function createNewLocation(agroDealerId){
+            if(agroDealerId>0){
+                //save this field
+                var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
+                var ajaxRequest = GetBrowserXMLHttpRequest();
+                // Create a function that will receive data sent from the server
+                ajaxRequest.onreadystatechange = function () {
+                    if (ajaxRequest.readyState == 4) {
+                        moduleProgressOff();
+                        var response = ajaxRequest.responseText;
+                        response = response.trimAll();
+                        var resultList = response.split('|');
+                        if (resultList.length > 1) {
+                            var code = resultList[0];
+                            var newValue = resultList[1];
+                            if (code == 0) {
+                                //update successful, refresh satellite grid
+                                reloadMe(agroDealerId);
+                            }else{
+                                //not successful with update, notify user
+                            }
+                        }
+
+                    }
+                };
+                ajaxRequest.open("GET", submitUrl, true);
+                ajaxRequest.send(null);
+                moduleProgressOn();
+
+            }else{
+                alert("Enter a value for this field.");
+            }
+        }
+
+        function reloadMe(agroDealerId){
+            parent.displayDealerDetails(agroDealerId);
+        }
+
         function saveFieldValue(field){
             var fieldValue = field.value;
             var fieldName = field.id;
             if(fieldValue.length>0){
                 disableFieldEditing(field);
                 if(ifFieldValueChanged(field,"tempField")){
-                    moduleProgressOn();
+                    //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?locationId=${param.locationId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -295,7 +362,7 @@
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");
-                                    moduleProgressOff();
+                                    //moduleProgressOff();
                                 }else{
                                     //not successful with update, notify user
                                 }
@@ -475,65 +542,79 @@
                                value="${agroDealer.turnOver}" size="50">
                     </td>
                 </tr>
-                <tr>
-                    <td style="width: 20px;"></td>
-                    <td style="width: 15%;">
-                        <a style="cursor:hand;"
-                           onclick="enableFieldEditing('headOffice.street')"
-                           title="Click here to select the location town">Street:</a></td>
-                    <td id="headOffice.streetHtml">
-                        ${agroDealer.headOffice.street}
-                    </td>
-                    <td>
-                        <input style="display: none;"
-                               onblur="saveFieldValue(this);"
-                               onkeypress="saveFieldOnEnter(event);"
-                               class="textfield_effect"
-                               onfocus="highlight(event);"
-                               type="text"
-                               name="headOffice.street"
-                               id="headOffice.street"
-                               value="${agroDealer.turnOver}" size="50">
-                    </td>
-                </tr>
-                <tr>
-                    <td style="width: 20px;"></td>
-                    <td style="width: 15%;">
-                        <a style="cursor:hand;"
-                           onclick="enableFieldEditing('headOffice.townId')"
-                           title="Click here to select the location town">Town:</a></td>
-                    <td id="headOffice.townIdHtml">
-                            ${agroDealer.headOffice.townName}
-                    </td>
-                    <td>
-                        <select style="display: none;"
-                                onblur="saveFieldValue(this);"
-                                onkeypress="saveFieldOnEnter(event);"
-                                name="headOffice.townId"
-                                id="townId">
-                            <option value="-1">Select Town</option>
-                            <c:forEach items="${towns}" var="town">
-                                <c:set var="selected" value=""/>
-                                <c:if test="${town.townId==agroDealer.headOffice.townId}">
-                                    <c:set var="selected" value="SELECTED"/>
-                                </c:if>
-                                <option value="${town.townId}" ${selected}>${town.townName}</option>
-                            </c:forEach>
-                        </select>
-                    </td>
-                </tr>
+                <c:choose>
+                    <c:when test="${agroDealer.headOffice.valid}">
+                        <tr>
+                            <td style="width: 20px;"></td>
+                            <td style="width: 15%;">
+                                <a style="cursor:hand;"
+                                   onclick="enableFieldEditing('headOffice.street')"
+                                   title="Click here to edit the location street">Street:</a></td>
+                            <td id="headOffice.streetHtml">
+                                    ${agroDealer.headOffice.street}
+                            </td>
+                            <td>
+                                <input style="display: none;"
+                                       onblur="saveFieldValue(this);"
+                                       onkeypress="saveFieldOnEnter(event);"
+                                       class="textfield_effect"
+                                       onfocus="highlight(event);"
+                                       type="text"
+                                       name="headOffice.street"
+                                       id="headOffice.street"
+                                       value="${agroDealer.headOffice.street}" size="50">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20px;"></td>
+                            <td style="width: 15%;">
+                                <a style="cursor:hand;"
+                                   onclick="enableFieldEditing('townId')"
+                                   title="Click here to select the agro-dealer's town">Town:</a></td>
+                            <td id="townIdHtml">
+                                    ${agroDealer.headOffice.townName}
+                            </td>
+                            <td>
+                                <select style="display: none;"
+                                        onblur="saveFieldValue(this);"
+                                        onkeypress="saveFieldOnEnter(event);"
+                                        name="townId"
+                                        id="townId">
+                                    <option value="-1">Select Town</option>
+                                    <c:forEach items="${towns}" var="town">
+                                        <c:set var="selected" value=""/>
+                                        <c:if test="${town.townId==agroDealer.headOffice.townId}">
+                                            <c:set var="selected" value="SELECTED"/>
+                                        </c:if>
+                                        <option value="${town.townId}" ${selected}>${town.townName}</option>
+                                    </c:forEach>
+                                </select>
+                            </td>
+                        </tr>
+                    </c:when>
+                    <c:otherwise>
+                        <tr>
+                            <td style="width: 20px;"></td>
+                            <td colspan="3" style="width: 15%;">
+                                <a style="cursor:hand;"
+                                   onclick="createNewLocation('${agroDealer.organizationId}')"
+                                   title="Click here to select the location town">Generate New Location:</a></td>
+                        </tr>
+                    </c:otherwise>
+                </c:choose>
             </table>
         </td>
     </tr>
 </table>
 <br>
 
+<div id="availablePartnersGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
 <div id="partnersGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-<div id="farmersGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
 <div id="fspRecInfoArea"></div>
 <script type="text/javascript">
-    //displayAgentPartners(${param.dealerId});
-    //displayAgentFarmers(${param.dealerId});
+    displayAvailablePartners(${param.agroDealerId});
+    displayAgentPartners(${param.agroDealerId});
+    //displayAgentFarmers(${param.agroDealerId});
 </script>
 </body>

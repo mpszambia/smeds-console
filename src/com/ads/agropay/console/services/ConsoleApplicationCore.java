@@ -64,7 +64,7 @@ public class ConsoleApplicationCore {
     private ProvinceResource provinceResource;
     private TownResource townResource;
     private DistrictResource districtResource;
-    private ServiceLinkResource serviceLinkResource;
+    private BusinessLinkResource businessLinkResource;
     private BankResource bankResource;
     private BankBranchResource bankBranchResource;
     private OrganizationResource organizationResource;
@@ -118,7 +118,7 @@ public class ConsoleApplicationCore {
         counterResource = ProxyFactory.create(CounterResource.class, url,executor);
         vehicleResource = ProxyFactory.create(VehicleResource.class, url,executor);
         userRoleResource = ProxyFactory.create(UserRoleResource.class, url,executor);
-        serviceLinkResource = ProxyFactory.create(ServiceLinkResource.class, url, executor);
+        businessLinkResource = ProxyFactory.create(BusinessLinkResource.class, url, executor);
         businessResource = ProxyFactory.create(BusinessResource.class, url, executor);
         produceReceiptResource = ProxyFactory.create(ProduceReceiptResource.class, url, executor);
         beneficiaryResource = ProxyFactory.create(BeneficiaryResource.class, url, executor);
@@ -163,8 +163,8 @@ public class ConsoleApplicationCore {
         return bankBranchResource;
     }
 
-    public ServiceLinkResource getServiceLinkResource() {
-        return serviceLinkResource;
+    public BusinessLinkResource getBusinessLinkResource() {
+        return businessLinkResource;
     }
 
     public TransferRequestResource getTransferRequestResource() {

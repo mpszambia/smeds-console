@@ -1,7 +1,5 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="java.util.List" %>
 
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -10,16 +8,7 @@
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     pageContext.setAttribute("currentUser", currentUser);
-    Location userLocation = new Location();
-    List<Location> list = ConsoleApplicationCore.getInstance().getLocationResource().getLocations(true).getPayload().getValues();
-    for (Location location : list) {
-        if (location.getLocationId() == currentUser.getLocationId()) {
-            userLocation = location;
-            currentUser.setLocation(userLocation);
-            break;
-        }
-    }
-
+    Location userLocation = currentUser.getLocation();
     pageContext.setAttribute("stationName", userLocation.getLocationName());
     pageContext.setAttribute("parentOrganizationName", userLocation.getParentOrganizationName());
 

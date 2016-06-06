@@ -74,14 +74,14 @@
         ordersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(ordersQuery);
-        long dealerId;
+        long agroDealerId;
         int number = Integer.parseInt(posStart)+1;
         String organizationName, pointOfContact, email, phoneNumber, premises, storageCapacity, turnOver, town,district;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            dealerId = resultSet.getLong("dealerId");
+            agroDealerId = resultSet.getLong("agroDealerId");
             organizationName = resultSet.getString("organizationName");
             pointOfContact = resultSet.getString("pointOfContact");
             phoneNumber = resultSet.getString("phoneNumber");
@@ -97,7 +97,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + dealerId + "'>");
+            out.println("<row id='" + agroDealerId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

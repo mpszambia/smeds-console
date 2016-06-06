@@ -9,7 +9,7 @@
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 
@@ -65,10 +65,10 @@
         prcnCountPreparedStatement = connection.prepareStatement(prcnCountQuery);
 
         /*query for a service link with the bank for this satellite*/
-        String serviceLinkQuery = "SELECT COUNT(*) AS serviceLinkCnt FROM service_links sl " +
+        String serviceLinkQuery = "SELECT COUNT(*) AS serviceLinkCnt FROM business_links sl " +
                 " WHERE sl.providerId = ? " +
                 " AND sl.recipientId = ? " +
-                " AND sl.serviceType = ? ";
+                " AND sl.BusinessLinkType = ? ";
         serviceLinkPreparedStatement = connection.prepareStatement(serviceLinkQuery);
 
         String totalCount = "";
@@ -109,7 +109,7 @@
             /*get the service link details*/
             serviceLinkPreparedStatement.setLong(1,branchId);
             serviceLinkPreparedStatement.setLong(2, satelliteId);
-            serviceLinkPreparedStatement.setString(3, ServiceType.FINANCIAL.getType());
+            serviceLinkPreparedStatement.setString(3, BusinessLinkType.FINANCIAL.getType());
             countsResultSet = serviceLinkPreparedStatement.executeQuery();
             while(countsResultSet.next()){
                 serviceLinkCount = countsResultSet.getInt("serviceLinkCnt");

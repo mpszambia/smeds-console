@@ -9,7 +9,7 @@
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 
@@ -24,7 +24,7 @@
     PreparedStatement prcnCountPreparedStatement = null;
     PreparedStatement serviceLinkPreparedStatement = null;
     ResultSet resultSet = null, countsResultSet = null;
-    Long dealerId = Long.valueOf(request.getParameter("dealerId"));
+    Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
     String posStart = request.getParameter("posStart");
 
     if (posStart == null) {
@@ -42,7 +42,7 @@
                 " AND d.districtId = (SELECT d.districtId FROM locations l, towns t, districts d " +
                 " WHERE l.townId = t.townId " +
                 " AND t.districtId = d.districtId " +
-                " AND l.locationId = "+ dealerId +") " +
+                " AND l.locationId = "+ agroDealerId +") " +
                 " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
         String userConstraint = "";
         districtQuery += userConstraint;
@@ -55,7 +55,7 @@
                 " AND d.districtId = (SELECT d.districtId FROM locations l, towns t, districts d " +
                 " WHERE l.townId = t.townId " +
                 " AND t.districtId = d.districtId " +
-                " AND l.locationId = "+ dealerId +") " +
+                " AND l.locationId = "+ agroDealerId +") " +
                 " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
         // if this is the first query - get total number of records in the query result
 
@@ -67,11 +67,11 @@
         prcnCountPreparedStatement = connection.prepareStatement(prcnCountQuery);
 
         /*query for a service link with the bank for this satellite*/
-        String serviceLinkQuery = "SELECT COUNT(*) AS serviceLinkCnt FROM service_links sl " +
+        String serviceLinkQuery = "SELECT COUNT(*) AS serviceLinkCnt FROM business_links sl " +
                 " WHERE sl.providerId = (SELECT parentBankId FROM bank_branches bb " +
                 " WHERE bb.branchId = ?) " +
                 " AND sl.recipientId = ? " +
-                " AND sl.serviceType = ? ";
+                " AND sl.BusinessLinkType = ? ";
         serviceLinkPreparedStatement = connection.prepareStatement(serviceLinkQuery);
 
         String totalCount = "";
@@ -87,7 +87,6 @@
         //and limit statements
         districtQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("districtQuery = " + districtQuery);
         resultSet = statement.executeQuery(districtQuery);
         int number = Integer.parseInt(posStart)+1;
         int prcnCount = 0;
@@ -111,9 +110,9 @@
                 prcnValue = countsResultSet.getInt("prcnValue");
             }
             /*get the service link details*/
-            serviceLinkPreparedStatement.setLong(1, dealerId);
+            serviceLinkPreparedStatement.setLong(1, agroDealerId);
             serviceLinkPreparedStatement.setLong(2, satelliteId);
-            serviceLinkPreparedStatement.setString(3, ServiceType.FINANCIAL.getType());
+            serviceLinkPreparedStatement.setString(3, BusinessLinkType.FINANCIAL.getType());
             countsResultSet = serviceLinkPreparedStatement.executeQuery();
             while(countsResultSet.next()){
                 serviceLinkCount = countsResultSet.getInt("serviceLinkCnt");

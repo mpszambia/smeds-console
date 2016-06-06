@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServiceType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
@@ -41,8 +41,8 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
 
-        List<ServiceType> serviceTypes = new ArrayList<ServiceType>();
-        Collections.addAll(serviceTypes, ServiceType.values());
+        List<BusinessLinkType> serviceTypes = new ArrayList<BusinessLinkType>();
+        Collections.addAll(serviceTypes, BusinessLinkType.values());
 
         pageContext.setAttribute("organizationType", OrganizationType.CT.getType());
         pageContext.setAttribute("currentUser", currentUser);
@@ -85,12 +85,12 @@
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="serviceType">Select Contract Type:<em><font
+                                        <label for="BusinessLinkType">Select Contract Type:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select id="serviceType"
-                                                name="serviceType"
+                                        <select id="BusinessLinkType"
+                                                name="BusinessLinkType"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" selected>-Select Type-</option>
@@ -382,13 +382,13 @@
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
-        var serviceType = document.getElementById("serviceType").value;
+        var BusinessLinkType = document.getElementById("BusinessLinkType").value;
         var contractDescription = document.getElementById("contractDescription").value;
         var contractVolume = document.getElementById("contractVolume").value;
         var effectiveDate = document.getElementById("effectiveDate").value;
         var duration = document.getElementById("duration").value;
         var createdBy = document.getElementById("createdBy").value;
-        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&serviceType='+serviceType
+        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&BusinessLinkType='+BusinessLinkType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume
                 +'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

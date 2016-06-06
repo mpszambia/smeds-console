@@ -1,8 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroDealerResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.agroDealerResource" %>
-<%@ page import="com.ads.agropay.persistence.security.views.agroDealer" %>
-<%@ page import="com.ads.agropay.persistence.security.views.agroDealerType" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
 <%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html" %>
@@ -18,12 +17,10 @@
     try {
 
         String fieldName = request.getParameter("fieldName");
-        System.out.println("fieldName = " + fieldName);
         String fieldValue = request.getParameter("fieldValue");
-        System.out.println("fieldValue = " + fieldValue);
         Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
-        System.out.println("agroDealerId = " + agroDealerId);
         AgroDealerResource agroDealerResource = ConsoleApplicationCore.getInstance().getAgroDealerResource();
+        LocationResource locationResource = ConsoleApplicationCore.getInstance().getLocationResource();
         AgroDealer agroDealer = agroDealerResource.getAgroDealerById(agroDealerId).getPayload();
         String updateValue = "";
         boolean updated = false;
@@ -71,6 +68,20 @@
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(agroDealerId).getPayload();
                 updateValue = String.valueOf(agroDealer.getTurnOver());
+                updated = true;
+            }else if(Objects.equals(fieldName, "headOffice.street")) {
+                Location headOffice = agroDealer.getHeadOffice();
+                headOffice.setStreet(fieldValue);
+                locationResource.update(headOffice);
+                headOffice = locationResource.getLocation(headOffice.getLocationId()).getPayload();
+                updateValue = headOffice.getStreet();
+                updated = true;
+            }else if(Objects.equals(fieldName, "townId")) {
+                Location headOffice = agroDealer.getHeadOffice();
+                headOffice.setTownId(Integer.parseInt(fieldValue));
+                locationResource.update(headOffice);
+                headOffice = locationResource.getLocation(headOffice.getLocationId()).getPayload();
+                updateValue = headOffice.getTownName();
                 updated = true;
             }
             if(updated) {

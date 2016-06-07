@@ -115,6 +115,32 @@
             }
         }
 
+        function setupTabBar(dhxLayoutCenter) {
+
+            dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
+            dhxTabbar.addTab("dashboardTab", "Operations Dashboard", "200px");
+            dhxTabbar.addTab("purchasingTab", "Purchases", "200px");
+            dhxTabbar.addTab("bankConfirmationTab", "Payment Confirmations", "200px");
+            dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
+            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+
+            setUpDashboardTab('dashboardTab',dhxTabbar);
+            setUpPurchasingTab('purchasingTab',dhxTabbar);
+            setUpBankConfirmationsTab('bankConfirmationTab',dhxTabbar);
+            setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
+
+            /*run the following code to make the tabs look good*/
+            dhxTabbar.setTabActive('dashboardTab');
+            dhxTabbar.setTabActive('bankConfirmationTab');
+            dhxTabbar.setTabActive('beneficiariesTab');
+            dhxTabbar.setTabActive('purchasingTab');
+
+            setLastViewedTab(dhxTabbar);
+            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+
+
+        }
+
 
         function displayAgentFarmers(agroDealerId){
 
@@ -386,8 +412,7 @@
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
-      marginwidth="0" marginheight="0">
+<body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
 <input type="hidden" id="tempField" name="tempField" value="0"/>
 <table class="infotableborder" width="${widgetWidth}%" border="0" cellspacing="0" cellpadding="0">
     <tr>

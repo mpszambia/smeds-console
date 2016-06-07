@@ -253,7 +253,7 @@
 
         function updateDealerBusinessLink(providerId, columnId,state){
             moduleProgressOn();
-            var url = "<c:url value="actions/actionUpdateDealerBusinessLink.jsp"/>?locationId=${param.locationId}&providerId="+providerId+"&state="+state;
+            var url = "<c:url value="actions/actionUpdateDealerBusinessLink.jsp"/>?agroDealerId=${param.agroDealerId}&providerId="+providerId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server

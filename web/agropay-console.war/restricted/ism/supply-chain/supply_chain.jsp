@@ -153,7 +153,7 @@
         dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
         transfersCell = dhxStockTransferTab.cells('a');
         transfersCell.hideHeader();
-        transfersCell.attachURL("<c:url value="management/sub_supply_chain_management.jsp"/>");
+        transfersCell.attachURL("<c:url value="management/sub_supply_chain_management.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
 

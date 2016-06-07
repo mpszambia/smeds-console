@@ -2,9 +2,7 @@
 <%@ page import="com.ads.agropay.domain.rest.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
-<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Date" %>
-<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -41,11 +39,7 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
-        List<StockMovementType> types = new ArrayList<StockMovementType>();
-        for(StockMovementType stockMovementType: StockMovementType.values()){
-            types.add(stockMovementType);
-        }
-        pageContext.setAttribute("type", StockMovementType.TRANSFER);
+        pageContext.setAttribute("type", StockMovementType.INTER_DEPOT.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
@@ -61,6 +55,7 @@
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <input type="hidden" name="transferFromQtyValue" id="transferFromQtyValue" value="-1"/>
         <input type="hidden" name="transferToQtyValue" id="transferToQtyValue" value="-1"/>
+        <input type="hidden" name="stockMovementType" id="stockMovementType" value="${type}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>

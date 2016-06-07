@@ -78,11 +78,14 @@
         var branchPagesToDisplay = 10;
 
         function displayAgentPartners(agroDealerId){
+
             var graphUrl = "<c:url value="partnerDendogram.jsp"/>";
             dhxLayout = new dhtmlXLayoutObject("partnersLayout", "1C");
-            dhxLayout.cells("a").hideHeader();
+            dhxLayout.cells("a").setText("Partner Graph");
+            dhxLayout.setSkin("dhx_skyblue");
+            dhxLayout.cells("a").showHeader();
             dhxLayout.cells("a").attachURL(graphUrl);
-            dhxLayout.cells("a").setText("Admin Modules");
+
         }
 
         function displayAvailablePartners(agroDealerId){
@@ -385,8 +388,8 @@
 <c:url var="iconBase" value="/images"/>
 <body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
-<table class="infotableborder" width="60%" border="0" cellspacing="0" cellpadding="0">
-    <input type="hidden" id="tempField" name="tempField" value="0"/>
+<input type="hidden" id="tempField" name="tempField" value="0"/>
+<table class="infotableborder" width="${widgetWidth}%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">

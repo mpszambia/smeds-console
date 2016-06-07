@@ -1,0 +1,32 @@
+{
+  "name": "AgroDealer",
+  "children": [
+    {
+      "name": "Banks",
+      "children": [
+        {"name": "First National Bank", "size": 3534},
+        {"name": "ZANACO", "size": 5731},
+        {"name": "Barclays Bank", "size": 7840},
+        {"name": "Standard Chartered  Bank", "size": 5914},
+        {"name": "Stanbic Bank", "size": 3416}
+      ]
+    },
+    {
+      "name": "Input Suppliers",
+      "children": [
+        {"name": "ZamSeed", "size": 3534},
+        {"name": "Omnia Fertilizer", "size": 5731},
+        {"name": "AFGRI Corporation", "size": 7840}
+      ]
+    },
+    {
+      "name": "Commodity Traders",
+      "children": [
+        {"name": "Zdenakie Limited", "size": 3534},
+        {"name": "Cargill Zambia", "size": 5731},
+        {"name": "MRI Zambia", "size": 7840},
+        {"name": "NWK", "size": 5914}
+      ]
+    }
+  ]
+}

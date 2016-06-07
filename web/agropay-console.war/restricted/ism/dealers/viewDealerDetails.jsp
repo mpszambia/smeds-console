@@ -47,6 +47,7 @@
 
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
@@ -69,7 +70,7 @@
 
     <script type="text/javascript">
 
-        var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView;
+        var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -77,32 +78,11 @@
         var branchPagesToDisplay = 10;
 
         function displayAgentPartners(agroDealerId){
-
-            var qString = "<c:url value="dealerAgenciesGridData.jsp"/>?agroDealerId="+agroDealerId;
-            if(dhxBranchesDataGridView){
-                //do nothing
-                dhxBranchesDataGridView.clearAll();
-            }else{
-                dhxBranchesDataGridView = new dhtmlXGridObject('partnersGrid');
-                dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxBranchesDataGridView.setSkin("dhx_skyblue");
-                dhxBranchesDataGridView.setHeader("<b>${agroDealer.organizationName} Business Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxBranchesDataGridView.attachHeader("#,&nbsp;,Location,Provider,Service");
-                dhxBranchesDataGridView.setInitWidths("45,20,100,150,150");
-                dhxBranchesDataGridView.setColTypes("ro,img,co,ro,ro");
-                dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
-                dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
-                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
-                dhxBranchesDataGridView.setPagingSkin("bricks");
-                dhxBranchesDataGridView.init();
-                /* dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-                 dhxBranchesDataGridView.attachEvent("onRowSelect", displayAgentFarmers);
-                 dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                 dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
-            }
-            if(agroDealerId!=0) {
-                dhxBranchesDataGridView.loadXML(qString);
-            }
+            var graphUrl = "<c:url value="partnerDendogram.jsp"/>";
+            dhxLayout = new dhtmlXLayoutObject("partnersLayout", "1C");
+            dhxLayout.cells("a").hideHeader();
+            dhxLayout.cells("a").attachURL(graphUrl);
+            dhxLayout.cells("a").setText("Admin Modules");
         }
 
         function displayAvailablePartners(agroDealerId){
@@ -609,7 +589,7 @@
 <br>
 
 <div id="availablePartnersGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-<div id="partnersGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
+<div id="partnersLayout" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
 <div id="fspRecInfoArea"></div>
 <script type="text/javascript">

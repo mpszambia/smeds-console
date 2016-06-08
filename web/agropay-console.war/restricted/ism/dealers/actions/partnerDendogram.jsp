@@ -32,22 +32,21 @@
 <script src="<c:url value="/javascript/d3.v3.min.js"/>"></script>
 <script>
 
-  var width = 500,
+  var width = 550,
           height = 400;
 
-  var cluster = d3.layout.cluster().size([height, width - 160]);
+  var cluster = d3.layout.cluster().size([height, width - 300]);
 
   var svg = d3.select("body").append("svg")
           .attr("width", width)
           .attr("height", height)
           .append("g")
-          .attr("transform", "translate(40,0)");
+          .attr("transform", "translate(250,0)");
 
-  d3.json("flare.json", function(error, root) {
+  d3.json("actionGenerateDendogramData.jsp?agroDealerId=${param.agroDealerId}", function(error, root) {
     if (error) throw error;
 
-    var nodes = cluster.nodes(root),
-            links = cluster.links(nodes);
+    var nodes = cluster.nodes(root), links = cluster.links(nodes);
 
     var link = svg.selectAll(".link")
             .data(links)

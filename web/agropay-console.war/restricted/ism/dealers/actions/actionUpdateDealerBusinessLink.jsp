@@ -22,20 +22,20 @@
 
     try {
         BusinessLinkResource serviceLinkResource = ConsoleApplicationCore.getInstance().getBusinessLinkResource();
-        Long recipientId = Long.valueOf(request.getParameter("satelliteId"));
-        Long providerId = Long.valueOf(request.getParameter("bankId"));
-        System.out.println("bankId = " + providerId);
-        System.out.println("satelliteId = " + recipientId);
+        Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
+        Long recipientId = Long.valueOf(request.getParameter("recipientId"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
+        System.out.println("recipientId = " + recipientId);
+        System.out.println("agroDealerId = " + agroDealerId);
         System.out.println("state = " + state);
         BusinessLink businessLink = new BusinessLink();
         RestResponse<BusinessLink> restResponse = null;
         if(state) {
             //create a new entry
             businessLink.setCreatedBy(currentUser.getUserId());
-            businessLink.setProviderId(providerId);
+            businessLink.setProviderId(agroDealerId);
             businessLink.setRecipientId(recipientId);
-            businessLink.setBusinessLinkType(BusinessLinkType.FINANCIAL);
+            businessLink.setBusinessLinkType(BusinessLinkType.AGENCY);
             restResponse = serviceLinkResource.create(businessLink);
             if(restResponse.isSuccess()) {
                 output = "0|Success";
@@ -46,7 +46,7 @@
 
         }else{
            //a delete because user unchecked the box
-            restResponse = serviceLinkResource.getByProviderRecipientAndType(providerId, recipientId, BusinessLinkType.FINANCIAL);
+            restResponse = serviceLinkResource.getByProviderRecipientAndType(agroDealerId,recipientId,BusinessLinkType.AGENCY);
             if(restResponse.isSuccess()) {
                 output = "0|Success";
                 businessLink = restResponse.getPayload();
@@ -59,7 +59,7 @@
         output = "-4|Internal server error. "+ex.getMessage()+".";
         ex.printStackTrace();
     }
-
+    System.out.println("output = " + output);
     out.print(output);
 
 %>

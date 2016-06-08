@@ -1,13 +1,13 @@
-{
-  "name": "AgroDealer",
-  "children": [
+{ //SO
+  "name": "Dealer",
+  "children": [ //SA
     {
-      "name": "Banks",
-      "children": [
-        {"name": "First National Bank", "size": 3534},
+      "name": "Banks",//SO
+      "children": [ //SA
+        {"name": "First National Bank", "size": 3534}, //SO
         {"name": "ZANACO", "size": 5731},
         {"name": "Barclays Bank", "size": 7840},
-        {"name": "Standard Chartered  Bank", "size": 5914},
+        {"name": "Standard Chartered Bank", "size": 5914},
         {"name": "Stanbic Bank", "size": 3416}
       ]
     },

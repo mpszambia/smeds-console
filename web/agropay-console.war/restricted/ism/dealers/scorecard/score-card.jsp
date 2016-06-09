@@ -294,6 +294,9 @@
     </table>
   </div>
 </div>
+<script>
+  //alert("Improve me, the Scorecard, visually for release 1.0");
+</script>
 
 </body>
 </html>

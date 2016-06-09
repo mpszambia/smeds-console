@@ -32,10 +32,10 @@
 <script src="<c:url value="/javascript/d3.v3.min.js"/>"></script>
 <script>
 
-  var width = 550,
+  var width = 900,
           height = 400;
 
-  var cluster = d3.layout.cluster().size([height, width - 300]);
+  var cluster = d3.layout.cluster().size([height, width - 400]);
 
   var svg = d3.select("body").append("svg")
           .attr("width", width)

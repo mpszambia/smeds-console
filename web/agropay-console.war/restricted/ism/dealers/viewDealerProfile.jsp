@@ -221,9 +221,6 @@
         beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleImage=delivery_fast-certificate.png"/>");
     }
 
-
-
-
     function displayAgentFarmers(agroDealerId){
 
         var qString = "<c:url value="dealerFarmersGridData.jsp"/>?agroDealerId="+agroDealerId;
@@ -300,34 +297,6 @@
     }
 
 
-    function updateDealerBusinessLink(recipientId, columnId,state){
-        moduleProgressOn();
-        var url = "<c:url value="actions/actionUpdateDealerBusinessLink.jsp"/>?agroDealerId=${param.agroDealerId}&recipientId="+recipientId+"&state="+state;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code == 0) {
-                        //update successful, refresh satellite grid
-                        reloadMe(${param.agroDealerId});
-                        moduleProgressOff();
-                    }else{
-                        //not successful with update, notify user
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
-
-
     function clearSatelliteCheckBoxes(state){
         dhxSatelliteDataGridView.forEachRow(function(id){
             var cell = dhxSatelliteDataGridView.cells(id,5);
@@ -367,7 +336,7 @@
                         var newValue = resultList[1];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                            reloadMe(agroDealerId);
+                            displayDealerDetails(agroDealerId);
                         }else{
                             //not successful with update, notify user
                         }
@@ -384,7 +353,7 @@
         }
     }
 
-    function reloadMe(agroDealerId){
+    function displayDealerDetails(agroDealerId){
         parent.displayDealerDetails(agroDealerId);
     }
 

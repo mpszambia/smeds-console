@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -34,7 +35,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String organizationsQuery = "SELECT * from organizations o where o.organizationId <> "+agroDealerId;
+        String organizationsQuery = "SELECT * from organizations o where o.organizationType <> '"+OrganizationType.AD.getType()+"'";
         String userConstraint = "";
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -71,6 +72,7 @@
         int businessLinkCnt = 0, contractCnt = 0;
         String organizationName,creationTime;
         long organizationId = 0;
+        OrganizationType type = null;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -78,6 +80,7 @@
         while (resultSet.next()) {
             organizationId = resultSet.getLong("organizationId");
             organizationName = resultSet.getString("organizationName");
+            type = OrganizationType.resolve(resultSet.getString("organizationType"));
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             /*get the service link details*/
             businessLinkPreparedStatement.setLong(1, organizationId);
@@ -108,6 +111,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringCaseTag.title(organizationName));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(type.getName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(businessLinkCnt);

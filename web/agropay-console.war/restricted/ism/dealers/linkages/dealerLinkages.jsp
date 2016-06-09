@@ -115,11 +115,11 @@
                 dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSatelliteDataGridView.setSkin("dhx_skyblue");
                 <%--dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Partners</b>,#cspan,#cspan,#cspan,#cspan,#cspan,#cspan");--%>
-                dhxSatelliteDataGridView.setHeader("#,&nbsp;,Organization,Linkages, Contracts, Registered On,Link Now");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,date,str");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,70,70,120,*");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,center,center,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ch");
+                dhxSatelliteDataGridView.setHeader("#,&nbsp;,Organization,Type,Linkages, Contracts, Registered On,Link Now");
+                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,str,date,str");
+                dhxSatelliteDataGridView.setInitWidths("45,20,200,100,70,70,120,*");
+                dhxSatelliteDataGridView.setColAlign("right,left,left,left,center,center,left,center");
+                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ch");
                 dhxSatelliteDataGridView.init();
                 dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -153,9 +153,6 @@
                 setupPartnersGrid(${param.agroDealerId})
             } else if (buttonId == 'btnNewBank') {
 
-                var targetURL = '<c:url value="NewBankWizard/Step1.jsp"/>';
-                var title = 'New Bank Registration';
-                launchDHXWindow(570, 440, targetURL, 0, title);
             }
         }
 
@@ -236,10 +233,10 @@
 
 
         function updateDealerBusinessLink(recipientId, columnId,state){
-            moduleProgressOn();
+
             var url = "<c:url value="../actions/actionUpdateDealerBusinessLink.jsp"/>?agroDealerId=${param.agroDealerId}&recipientId="+recipientId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
-
+            moduleProgressOn();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
                 if (ajaxRequest.readyState == 4) {
@@ -250,8 +247,8 @@
                         var code = resultList[0];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                            reloadMe(${param.agroDealerId});
                             moduleProgressOff();
+                            reloadMe(${param.agroDealerId});
                         }else{
                             //not successful with update, notify user
                         }

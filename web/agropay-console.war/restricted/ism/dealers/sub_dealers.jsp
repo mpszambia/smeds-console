@@ -184,7 +184,7 @@
     }
 
     function displayDealerDetails(agroDealerId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDealerDetails.jsp"/>?agroDealerId=" + agroDealerId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDealerProfile.jsp"/>?agroDealerId=" + agroDealerId);
     }
 
     function setFilterMode(filterMode) {

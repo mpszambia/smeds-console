@@ -48,8 +48,6 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/tabbar/codebase/dhtmlxtabbar.css"/>"/>
 <link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>"/>
 
 <%
@@ -80,11 +78,11 @@
 <script type="text/javascript">
 
     var dhxTabbar;
-    var dhxDashboardTab, dhxPurchasingTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxLoadingOrdersTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxLoadingOrdersTab;
     var   registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
             registeredVehicleLayout, applicationLayout, dashboardCell,
-            purchasingCell, foldersCell, purchasingCell,beneficiariesCell,loadingOrdersCell,
+            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
             titleCell,loadedStockSubModules;
 
     var topCellHeight = 50;

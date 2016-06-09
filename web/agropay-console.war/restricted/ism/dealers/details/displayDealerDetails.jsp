@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="java.util.List" %>
@@ -10,10 +11,14 @@
     Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
     AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
-
+     Location location = agroDealer.getHeadOffice();
+    String longitude = location.getLongitude();
+    String latitude = location.getLatitude();
     pageContext.setAttribute("agroDealer", agroDealer);
-    pageContext.setAttribute("widgetWidth", 47);
+    pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
+    pageContext.setAttribute("longitude", longitude);
+    pageContext.setAttribute("latitude", latitude);
 
 %>
 
@@ -68,209 +73,52 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
+    <script src="http://maps.googleapis.com/maps/api/js"></script>
+
     <script type="text/javascript">
 
-        var dhxTabbar, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
+        var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
 
-        function displayAgentPartnerDendogram(){
+        var agroDealerLocation = new google.maps.LatLng(${latitude},${longitude});
 
-            var graphUrl = "<c:url value="actions/partnerDendogram.jsp?agroDealerId=${param.agroDealerId}"/>";
-            dhxLayout = new dhtmlXLayoutObject("partnersLayout", "1C");
-            dhxLayout.setSkin("dhx_skyblue");
-            dhxLayout.cells("a").showHeader();
-            dhxLayout.cells("a").setText("Business Linkage Graph");
-            dhxLayout.cells("a").attachURL(graphUrl);
+        function doOnLoad() {
+            initializeDealerMap(${param.agroDealerId});
+        }
+
+        function initializeDealerMap(dealerId){
+            var mapProp = {
+                center:agroDealerLocation,
+                zoom:7,
+                mapTypeId:google.maps.MapTypeId.ROADMAP
+            };
+            var dealerLocationMap = new google.maps.Map(document.getElementById("dealerLocationMap"),mapProp);
+            var dealerMarker = new google.maps.Marker({
+                position:agroDealerLocation,
+                animation:google.maps.Animation.DROP
+            });
+            dealerMarker.setMap(dealerLocationMap);
+            var dealerName = new google.maps.InfoWindow({
+                content:"${agroDealer.organizationName}"
+            });
+            dealerName.open(dealerLocationMap,dealerMarker);
 
         }
 
-        function displayAvailablePartners(agroDealerId){
-
-            var qString = "<c:url value="dealerAvailablePartnersGridData.jsp"/>?agroDealerId="+agroDealerId;
-            if(dhxSatelliteDataGridView){
-                //do nothing
-                dhxSatelliteDataGridView.clearAll();
-            }else{
-                dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
-                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-                dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Partners</b>,#cspan,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Organization,Linkages, Contracts, Registered On,Link Now");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,date,str");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,70,70,120,*");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,center,center,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ch");
-                dhxSatelliteDataGridView.init();
-                 dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
-                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            }
-            if(agroDealerId!=0) {
-                dhxSatelliteDataGridView.loadXML(qString);
-            }
-        }
-
-        function setupTabBar(dhxLayoutCenter) {
-
-            dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-            dhxTabbar.addTab("dashboardTab", "Operations Dashboard", "200px");
-            dhxTabbar.addTab("purchasingTab", "Purchases", "200px");
-            dhxTabbar.addTab("bankConfirmationTab", "Payment Confirmations", "200px");
-            dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
-            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-
-            setUpDashboardTab('dashboardTab',dhxTabbar);
-            setUpPurchasingTab('purchasingTab',dhxTabbar);
-            setUpBankConfirmationsTab('bankConfirmationTab',dhxTabbar);
-            setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
-
-            /*run the following code to make the tabs look good*/
-            dhxTabbar.setTabActive('dashboardTab');
-            dhxTabbar.setTabActive('bankConfirmationTab');
-            dhxTabbar.setTabActive('beneficiariesTab');
-            dhxTabbar.setTabActive('purchasingTab');
-
-            setLastViewedTab(dhxTabbar);
-            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
-
-
-        }
-
-
-        function displayAgentFarmers(agroDealerId){
-
-            var qString = "<c:url value="dealerFarmersGridData.jsp"/>?agroDealerId="+agroDealerId;
-            if(dhxSatelliteDataGridView){
-                //do nothing
-                dhxSatelliteDataGridView.clearAll();
-            }else{
-                dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
-                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-                dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
-                dhxSatelliteDataGridView.init();
-                /*dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-                 dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
-                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
-            }
-            if(agroDealerId!=0) {
-                dhxSatelliteDataGridView.loadXML(qString);
-            }
-        }
-
-
-        function launchDHXWindow(w, h, srcURL, resizable, title) {
-            dhxWins = new dhtmlXWindows();
-            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
-            dhtmlxWin.attachURL(srcURL);
-            dhtmlxWin.setText(title);
-            dhtmlxWin.button("park").hide();
-            dhtmlxWin.centerOnScreen();
-            //        dhtmlxWin.enableAutoViewport(true);
-            if (resizable)
-                dhtmlxWin.allowResize();
-            else
-                dhtmlxWin.denyResize();
-        }
 
         function refreshParentGrid() {
             displayLocationFSPGrid(${param.locationId})
         }
 
-        function displayLocationFSPGrid(locationId){
-
-            var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-            if(dhxBranchesDataGridView){
-                //do nothing
-                dhxBranchesDataGridView.clearAll();
-            }else{
-                dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
-                dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxBranchesDataGridView.setSkin("dhx_skyblue");
-                dhxBranchesDataGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
-                dhxBranchesDataGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
-                dhxBranchesDataGridView.setInitWidths("45,20,100,110,120");
-                dhxBranchesDataGridView.setColTypes("ro,img,ro,ro,ro");
-                dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
-                dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
-                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
-                dhxBranchesDataGridView.setPagingSkin("bricks");
-                dhxBranchesDataGridView.init();
-                dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-                dhxBranchesDataGridView.attachEvent("onRowSelect", displayLocationSatellites);
-                dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            }
-            if(locationId!=0) {
-                dhxBranchesDataGridView.loadXML(qString);
-            }
-        }
-
-
-        function updateDealerBusinessLink(recipientId, columnId,state){
-            moduleProgressOn();
-            var url = "<c:url value="actions/actionUpdateDealerBusinessLink.jsp"/>?agroDealerId=${param.agroDealerId}&recipientId="+recipientId+"&state="+state;
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
-                if (ajaxRequest.readyState == 4) {
-                    var response = ajaxRequest.responseText;
-                    response = response.trimAll();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        if (code == 0) {
-                            //update successful, refresh satellite grid
-                            reloadMe(${param.agroDealerId});
-                            moduleProgressOff();
-                        }else{
-                            //not successful with update, notify user
-                        }
-                    }
-                }
-            };
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
-        }
-
-
-        function clearSatelliteCheckBoxes(state){
-            dhxSatelliteDataGridView.forEachRow(function(id){
-                var cell = dhxSatelliteDataGridView.cells(id,5);
-                if (cell.isCheckbox()){
-                    cell.setValue(state);
-                }
-            });
-        }
-        /**
-         *
-         * @param rowID
-         * @param cInd
-         * @param state
-         */
-        function doOnSatelliteCheck(rowID,cInd,state){
-
-        }
-
-        function closeWindow() {
-            dhtmlxWin.close();
-        }
-
+       
         function createNewLocation(agroDealerId){
             if(agroDealerId>0){
                 //save this field
-                var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
+                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -313,7 +161,7 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -369,9 +217,9 @@
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
+<body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
 <input type="hidden" id="tempField" name="tempField" value="0"/>
-<table class="infotableborder" width="${widgetWidth}%" border="0" cellspacing="0" cellpadding="0">
+<table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
@@ -571,15 +419,5 @@
         </td>
     </tr>
 </table>
-<br>
-
-<div id="availablePartnersGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-<div id="partnersLayout" style="width:${widgetWidth}%;height:60%;position: relative;float: left;"></div>
-<div id="fspPagingArea"></div>
-<div id="fspRecInfoArea"></div>
-<script type="text/javascript">
-    displayAvailablePartners(${param.agroDealerId});
-    displayAgentPartnerDendogram(${param.agroDealerId});
-    //displayAgentFarmers(${param.agroDealerId});
-</script>
+<div id="dealerLocationMap" style="width:100%;height:70%;position: relative;float: left;"></div>
 </body>

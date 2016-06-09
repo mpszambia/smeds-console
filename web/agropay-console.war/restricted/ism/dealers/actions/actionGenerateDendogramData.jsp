@@ -36,7 +36,6 @@
 
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
-        boolean hasChildren = false;
         JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);
         JsonGenerator generator = factory.createGenerator(out);
         generator.writeStartObject()
@@ -44,7 +43,7 @@
                 .writeStartArray("children")
                /*Add the banks*/
                 .writeStartObject()
-                .write("name", "Banks")
+                .write("name", OrganizationType.BANK.getName())
                 .writeStartArray("children");
 
         for (Organization organization : organizations) {
@@ -53,39 +52,29 @@
                         .write("name", organization.getOrganizationName())
                         .write("size", 3534)
                         .writeEnd();//close this bank
-                hasChildren = true;
             }
         }
         generator.writeEnd()//close banks children array
                 .writeEnd();//close banks
-       /* if (hasChildren) {
-            generator.writeEnd();//close banks
-        }*/
             /*End the banks*/
             /*Add the input suppliers*/
         generator.writeStartObject()
-                .write("name", "Input Suppliers")
+                .write("name", OrganizationType.AIS.getName())
                 .writeStartArray("children");
-        hasChildren = false;
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.AIS) {
                 generator.writeStartObject()
                         .write("name", organization.getOrganizationName())
                         .write("size", 3534)
                         .writeEnd();//close this AIS
-                hasChildren = true;
             }
         }
         generator.writeEnd()//close the AIS array
                 .writeEnd();//close the AIS object
-       /* if (hasChildren) {
-            generator.writeEnd();
-        }*/
-        hasChildren = false;
             /*End the input suppliers*/
             /*Add the Commodity Traders*/
         generator.writeStartObject()
-                .write("name", "Commodity Traders")
+                .write("name", OrganizationType.CT.getName())
                 .writeStartArray("children");
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.CT) {
@@ -93,14 +82,10 @@
                         .write("name", organization.getOrganizationName())
                         .write("size", 3534)
                         .writeEnd(); //close this CT
-                hasChildren = true;
             }
         }
         generator.writeEnd()//close the CT array
                 .writeEnd();//close the CT object
-      /*  if (hasChildren) {
-            generator.writeEnd();
-        }*/
             /*End the Commodity Traders*/
         generator.writeEnd()//close the children array
                 .writeEnd();//close the agro-dealer object

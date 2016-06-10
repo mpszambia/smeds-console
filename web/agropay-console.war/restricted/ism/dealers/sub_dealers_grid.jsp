@@ -23,13 +23,14 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 
 <script type="text/javascript">
 
     var dhxDataGridView;
     var organizationType, searchValue;
 
-    function setupOrganizationsGrid() {
+    function setupAgroDealersGrid() {
         var qString;
         organizationType = "${param.organizationType}";
         searchValue = "${param.searchValue}";
@@ -56,6 +57,7 @@
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
+        dhxDataGridView.groupBy(3); //district
 
 
     }
@@ -81,7 +83,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupOrganizationsGrid();
+    setupAgroDealersGrid();
 </script>
 
 </body>

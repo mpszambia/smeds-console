@@ -43,13 +43,13 @@
                 .writeStartArray("children")
                /*Add the banks*/
                 .writeStartObject()
-                .write("name", OrganizationType.BANK.getName())
+                .write("name", OrganizationType.BANK.getName()+"s")
                 .writeStartArray("children");
 
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.BANK) {
                 generator.writeStartObject()
-                        .write("name", organization.getOrganizationName())
+                        .write("name", organization.getOrganizationCode())
                         .write("size", 3534)
                         .writeEnd();//close this bank
             }
@@ -59,12 +59,12 @@
             /*End the banks*/
             /*Add the input suppliers*/
         generator.writeStartObject()
-                .write("name", OrganizationType.AIS.getName())
+                .write("name", OrganizationType.AIS.getName()+"s")
                 .writeStartArray("children");
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.AIS) {
                 generator.writeStartObject()
-                        .write("name", organization.getOrganizationName())
+                        .write("name", organization.getOrganizationCode())
                         .write("size", 3534)
                         .writeEnd();//close this AIS
             }
@@ -74,12 +74,12 @@
             /*End the input suppliers*/
             /*Add the Commodity Traders*/
         generator.writeStartObject()
-                .write("name", OrganizationType.CT.getName())
+                .write("name", OrganizationType.CT.getName()+"s")
                 .writeStartArray("children");
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.CT) {
                 generator.writeStartObject()
-                        .write("name", organization.getOrganizationName())
+                        .write("name", organization.getOrganizationCode())
                         .write("size", 3534)
                         .writeEnd(); //close this CT
             }

@@ -63,6 +63,8 @@
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_form.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
@@ -73,61 +75,69 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxcommon.js"/>"></script>
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-
-
-
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
+        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxOrganizationsDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
+        var checkBoxColumn = 7;
+        var selectedOrganizations = 0;
 
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupGridToolbar();
-            setupPartnersGrid(${param.agroDealerId});
-            setupAgentPartnerDendogram(${param.agroDealerId});
+            setupOrganizationsGrid(${param.agroDealerId});
+            setupAgentLinkagesDendogram(${param.agroDealerId});
         }
 
-        function setupAgentPartnerDendogram(){
+        function setupAgentLinkagesDendogram(){
             dhxLayout = applicationLayout.cells("b").attachLayout("1C");
-            var graphUrl = "<c:url value="../actions/partnerDendogram.jsp?agroDealerId=${param.agroDealerId}"/>";
+            var graphUrl = "<c:url value="dealerBusinessLinkagesDendogram.jsp?agroDealerId=${param.agroDealerId}"/>";
             dhxLayout.setSkin("dhx_skyblue");
             dhxLayout.cells("a").showHeader();
-            dhxLayout.cells("a").setText("Business Linkage Graph");
+            dhxLayout.cells("a").setText("${agroDealer.organizationName} Business Linkage Graph");
             dhxLayout.cells("a").attachURL(graphUrl);
 
         }
 
-        function setupPartnersGrid(agroDealerId){
+        function setupOrganizationsGrid(agroDealerId){
             var qString = "<c:url value="dealerPartnersGridData.jsp"/>?agroDealerId="+agroDealerId;
-            if(dhxSatelliteDataGridView){
+            if(dhxOrganizationsDataGridView){
                 //do nothing
-                dhxSatelliteDataGridView.clearAll();
+                dhxOrganizationsDataGridView.clearAll();
             }else{
-                <%--applicationLayout.cells("a").setText("${agroDealer.organizationName} Available Partners");--%>
                 applicationLayout.cells("a").hideHeader();
                 applicationLayout.cells("a").setHeight(200);
-                dhxSatelliteDataGridView = applicationLayout.cells("a").attachGrid();
-                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-                <%--dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Partners</b>,#cspan,#cspan,#cspan,#cspan,#cspan,#cspan");--%>
-                dhxSatelliteDataGridView.setHeader("#,&nbsp;,Organization,Type,Linkages, Contracts, Registered On,Link Now");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,str,date,str");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,100,70,70,120,*");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,left,center,center,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ch");
-                dhxSatelliteDataGridView.init();
-                dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
-                dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
+                //attach a grid to the layout
+                dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
+                dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Linkages, Contracts, Registered On,Link Now");
+                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,str,date,str");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,200,100,70,70,120,*");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,center,center,left,center");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ch");
+                dhxOrganizationsDataGridView.init();
+                dhxOrganizationsDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
+                dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
             if(agroDealerId!=0) {
-                dhxSatelliteDataGridView.loadXML(qString);
+                dhxOrganizationsDataGridView.loadXML(qString);
+                dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
+                dhxOrganizationsDataGridView.collapseAllGroups();
+
             }
+        }
+
+        function dataLoadingEnded(grid_obj) {
+            if(dhxOrganizationsDataGridView.getRowsNum()>0) {
+                //dhxOrganizationsDataGridView.setColLabel(checkBoxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+            }
+            moduleProgressOff();
         }
 
         function setupGridToolbar(){
@@ -136,12 +146,9 @@
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
             dhxToolbar.setSkin('dhx_skyblue');
 
-            dhxToolbar.addButton('btnNewBank', 0, "New Bank", "id_card_add.gif", "id_card_add.gif");
-            dhxToolbar.setItemToolTip('btnNewBank', 'Create a new bank');
-            dhxToolbar.addSeparator("sep", 1);
-
-            dhxToolbar.addButton('btnRefresh', 2, "Refresh", "refresh.png", "refresh.png");
+            dhxToolbar.addButton('btnRefresh', 1, "Refresh", "refresh.png", "refresh.png");
             dhxToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
+            dhxToolbar.addSeparator("sep", 2);
 
             dhxToolbar.attachEvent("onClick", onButtonClick);
 
@@ -150,9 +157,7 @@
 
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
-                setupPartnersGrid(${param.agroDealerId})
-            } else if (buttonId == 'btnNewBank') {
-
+                setupOrganizationsGrid(${param.agroDealerId})
             }
         }
 
@@ -184,20 +189,6 @@
         }
 
 
-        function launchDHXWindow(w, h, srcURL, resizable, title) {
-            dhxWins = new dhtmlXWindows();
-            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
-            dhtmlxWin.attachURL(srcURL);
-            dhtmlxWin.setText(title);
-            dhtmlxWin.button("park").hide();
-            dhtmlxWin.centerOnScreen();
-            //        dhtmlxWin.enableAutoViewport(true);
-            if (resizable)
-                dhtmlxWin.allowResize();
-            else
-                dhtmlxWin.denyResize();
-        }
-
         function refreshParentGrid() {
             displayLocationFSPGrid(${param.locationId})
         }
@@ -205,29 +196,29 @@
         function displayLocationFSPGrid(locationId){
 
             var qString = "<c:url value="../locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-            if(dhxBranchesDataGridView){
+            if(dhxOrganizationsDataGridView){
                 //do nothing
-                dhxBranchesDataGridView.clearAll();
+                dhxOrganizationsDataGridView.clearAll();
             }else{
-                dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
-                dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxBranchesDataGridView.setSkin("dhx_skyblue");
-                dhxBranchesDataGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
-                dhxBranchesDataGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
-                dhxBranchesDataGridView.setInitWidths("45,20,100,110,120");
-                dhxBranchesDataGridView.setColTypes("ro,img,ro,ro,ro");
-                dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
-                dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
-                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
-                dhxBranchesDataGridView.setPagingSkin("bricks");
-                dhxBranchesDataGridView.init();
-                dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-                dhxBranchesDataGridView.attachEvent("onRowSelect", displayLocationSatellites);
-                dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+                dhxOrganizationsDataGridView = new dhtmlXGridObject('fspGrid');
+                dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
+                dhxOrganizationsDataGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
+                dhxOrganizationsDataGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,100,110,120");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro");
+                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left");
+                dhxOrganizationsDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
+                dhxOrganizationsDataGridView.setPagingSkin("bricks");
+                dhxOrganizationsDataGridView.init();
+                dhxOrganizationsDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
+                dhxOrganizationsDataGridView.attachEvent("onRowSelect", displayLocationSatellites);
+                dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
             if(locationId!=0) {
-                dhxBranchesDataGridView.loadXML(qString);
+                dhxOrganizationsDataGridView.loadXML(qString);
             }
         }
 
@@ -362,14 +353,6 @@
             //parent is sub_confirmations.jsp
             moduleProgressOn();
         }
-
-        function dataLoadingEnded(grid_obj) {
-            //parent is sub_confirmations.jsp
-            //clearSatelliteCheckBoxes(0);
-            //parent is sub_confirmations.jsp
-            moduleProgressOff();
-        }
-
 
         function moduleProgressOn() {
             //parent is sub_confirmations.jsp

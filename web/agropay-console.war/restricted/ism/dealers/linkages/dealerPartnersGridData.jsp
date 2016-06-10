@@ -22,7 +22,8 @@
     Statement statement = null;
     PreparedStatement contractPreparedStatement = null;
     PreparedStatement businessLinkPreparedStatement = null;
-    ResultSet resultSet = null, countsResultSet = null;
+    PreparedStatement myLinkagePreparedStatement = null;
+    ResultSet resultSet = null, countsResultSet = null, myLinkageResult = null;
     Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
     String posStart = request.getParameter("posStart");
 
@@ -40,19 +41,26 @@
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
-        // if this is the first query - get total number of records in the query result
 
-        /*query for a service link with the bank for this satellite*/
+        /*query for number of linkages this organization has*/
         String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM business_links bl " +
                 " WHERE bl.recipientId = ? " +
                 " OR bl.providerId = ? ";
 
-        /*query for a service link with the bank for this satellite*/
+        /*query for number of contracts this organization has*/
         String contractQuery = "SELECT COUNT(*) as contractCnt FROM contracts c " +
                 " WHERE c.contractorId = ? " +
                 " OR c.clientId = ? ";
+
+         /*query for number of linkages that the agro-dealer is providing to an organization*/
+        String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM business_links bl " +
+                " WHERE bl.providerId = ? "+
+                " AND bl.recipientId = ? ";
+
+
         businessLinkPreparedStatement = connection.prepareStatement(businessLinkQuery);
         contractPreparedStatement = connection.prepareStatement(contractQuery);
+        myLinkagePreparedStatement = connection.prepareStatement(myLinkages);
 
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -69,12 +77,13 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationsQuery);
         int number = Integer.parseInt(posStart)+1;
-        int businessLinkCnt = 0, contractCnt = 0;
+        int businessLinkCnt = 0, contractCnt = 0, myLinkageCnt = 0;
         String organizationName,creationTime;
         long organizationId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
         String img = null;
+        int checked = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         while (resultSet.next()) {
@@ -96,10 +105,19 @@
                 contractCnt = countsResultSet.getInt("contractCnt");
             }
 
-            if (businessLinkCnt > 0) {
+            myLinkagePreparedStatement.setLong(1,agroDealerId);
+            myLinkagePreparedStatement.setLong(2,organizationId);
+            myLinkageResult =  myLinkagePreparedStatement.executeQuery();
+            while(myLinkageResult.next()){
+                myLinkageCnt = myLinkageResult.getInt("myLinkageCnt");
+            }
+
+            if (myLinkageCnt > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                checked = 1;
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                checked = 0;
             }
 
             out.println("<row id='" + organizationId + "'>");
@@ -124,7 +142,7 @@
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>0</cell>");
+            out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
             number++;
         }

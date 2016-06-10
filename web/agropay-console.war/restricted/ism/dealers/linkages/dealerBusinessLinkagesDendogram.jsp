@@ -11,71 +11,71 @@
 <meta charset="utf-8">
 <style>
 
-  .node circle {
-    fill: #fff;
-    stroke: #47b429;
-    stroke-width: 1.5px;
-  }
+    .node circle {
+        fill: #fff;
+        stroke: #47b429;
+        stroke-width: 1.5px;
+    }
 
-  .node {
-    font: 10px sans-serif;
-  }
+    .node {
+        font: 10px sans-serif;
+    }
 
-  .link {
-    fill: none;
-    stroke: #ccc;
-    stroke-width: 1.5px;
-  }
+    .link {
+        fill: none;
+        stroke: #ccc;
+        stroke-width: 1.5px;
+    }
 
 </style>
 <body>
 <script src="<c:url value="/javascript/d3.v3.min.js"/>"></script>
 <script>
 
-  var width = 1100,
-          height = 800;
+    var width = 900,
+            height = 400;
 
-  var cluster = d3.layout.cluster().size([height, width - 300]);
+    var cluster = d3.layout.cluster().size([height, width - 400]);
 
-  var svg = d3.select("body").append("svg")
-          .attr("width", width)
-          .attr("height", height)
-          .append("g")
-          .attr("transform", "translate(250,0)");
+    var svg = d3.select("body").append("svg")
+            .attr("width", width)
+            .attr("height", height)
+            .append("g")
+            .attr("transform", "translate(250,0)");
 
-  d3.json("actionGenerateDendogramData.jsp?agroDealerId=${param.agroDealerId}", function(error, root) {
-    if (error) throw error;
+    d3.json("actionGenerateDendogramData.jsp?agroDealerId=${param.agroDealerId}", function(error, root) {
+        if (error) throw error;
 
-    var nodes = cluster.nodes(root), links = cluster.links(nodes);
+        var nodes = cluster.nodes(root), links = cluster.links(nodes);
 
-    var link = svg.selectAll(".link")
-            .data(links)
-            .enter().append("path")
-            .attr("class", "link")
-            .attr("d", function(d) {
-              return "M" + d.source.y + "," + d.source.x
-                      + "C" + d.source.y + "," + d.source.x
-                      + " " + d.source.y + "," + d.target.x
-                      + " " + d.target.y + "," + d.target.x;
-            });
+        var link = svg.selectAll(".link")
+                .data(links)
+                .enter().append("path")
+                .attr("class", "link")
+                .attr("d", function(d) {
+                    return "M" + d.source.y + "," + d.source.x
+                            + "C" + d.source.y + "," + d.source.x
+                            + " " + d.source.y + "," + d.target.x
+                            + " " + d.target.y + "," + d.target.x;
+                });
 
-    var node = svg.selectAll(".node")
-            .data(nodes)
-            .enter().append("g")
-            .attr("class", "node")
-            .attr("transform", function(d) { return "translate(" + d.y + "," + d.x + ")"; });
+        var node = svg.selectAll(".node")
+                .data(nodes)
+                .enter().append("g")
+                .attr("class", "node")
+                .attr("transform", function(d) { return "translate(" + d.y + "," + d.x + ")"; });
 
-    node.append("circle")
-            .attr("r", 4.5);
+        node.append("circle")
+                .attr("r", 4.5);
 
-    node.append("text")
-            .attr("dx", function(d) { return d.children ? -8 : 8; })
-            .attr("dy", -6)
-            .style("text-anchor", function(d) { return d.children ? "end" : "start"; })
-            .text(function(d) { return d.name; });
-  });
+        node.append("text")
+                .attr("dx", function(d) { return d.children ? -8 : 8; })
+                .attr("dy", -6)
+                .style("text-anchor", function(d) { return d.children ? "end" : "start"; })
+                .text(function(d) { return d.name; });
+    });
 
-  d3.select(self.frameElement).style("height", height + "px");
+    d3.select(self.frameElement).style("height", height + "px");
 
 </script>
 </body>

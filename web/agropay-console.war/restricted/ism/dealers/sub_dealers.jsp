@@ -164,6 +164,7 @@
             case 'btnRefresh' :
             {
                 loadSubOrderGrid();
+                loadNoContext();
             }
                 break;
 

@@ -95,7 +95,7 @@
             out.println(dealerName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(districtName);
+            out.println(districtName+" District");
             out.println("</cell>");
             out.println("<cell>");
             out.println(town);

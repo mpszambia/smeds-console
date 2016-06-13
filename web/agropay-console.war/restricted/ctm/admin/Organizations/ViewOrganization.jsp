@@ -23,7 +23,7 @@
     Organization organization  = organizationResource.getOrganizationById(organizationId).getPayload();
     System.out.println("organization.toXML() = " + organization.toXML());
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
-    List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_QUARTERS.getType()).getPayload().getValues();
+    List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
     if(headOffice.isValid()) {
         long townId = headOffice.getTownId();

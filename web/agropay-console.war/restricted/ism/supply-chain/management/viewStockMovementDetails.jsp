@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.TransferRequest" %>
+<%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -9,22 +10,25 @@
 
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    String id = request.getParameter("transferId");
-    System.out.println("transferId = " + id);
-    long transferId = Long.parseLong(id);
-    TransferRequest transferRequest = ConsoleApplicationCore.getInstance().getTransferRequestResource().getTransferRequestById(transferId).getPayload();
-    String transferNumber = transferRequest.getTransferRequestNumber();
+    Long stockMovementId = Long.parseLong(request.getParameter("stockMovementId"));
+    StockMovement stockMovement = ConsoleApplicationCore.getInstance().getStockMovementResource().getStockMovementById(stockMovementId).getPayload();
+    String stockMovementNumber = stockMovement.getStockMovementNumber();
     DateTime transferDate, authorizationDate;
-    Timestamp requestTimestamp = transferRequest.getCreationTime();
-    Timestamp authorizationTimestamp = transferRequest.getAuthorisationTime();
+    Timestamp creationTime = stockMovement.getCreationTime();
+    Timestamp authorizationTimestamp = stockMovement.getApprovalDate();
 
-    transferDate = new DateTime(requestTimestamp);
+    transferDate = new DateTime(creationTime);
     authorizationDate = new DateTime(authorizationTimestamp);
 
     pageContext.setAttribute("formattedRequestDate", dateFormat.format(transferDate.toDate()));
     pageContext.setAttribute("formattedAuthorizationDate", dateFormat.format(authorizationDate.toDate()));
-    pageContext.setAttribute("transferNumber", transferNumber);
-    pageContext.setAttribute("transferRequest", transferRequest);
+    pageContext.setAttribute("stockMovementNumber", stockMovementNumber);
+    pageContext.setAttribute("stockMovement", stockMovement);
+    pageContext.setAttribute("reviewApproved", DualControlStatus.REVIEW_APPROVED);
+    pageContext.setAttribute("reviewRejected", DualControlStatus.REVIEW_REJECTED);
+    pageContext.setAttribute("approvalGranted", DualControlStatus.APPROVAL_GRANTED);
+    pageContext.setAttribute("approvalDenied", DualControlStatus.APPROVAL_DENIED);
+
 
 %>
 
@@ -46,8 +50,6 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-
-
     <style>
         .infotable {
             border-right: 5px #F7F7FF solid;
@@ -68,8 +70,6 @@
             border-right: 1px #9CBEE7 solid;
         }
     </style>
-
-
     <script type="text/javascript">
 
         var myToolbar;
@@ -80,8 +80,14 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Authorise Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorise this request');
+            <c:if test="${stockMovement.pendingReview}">
+            myToolbar.addButton("btnReviewTransfer", 0, "&nbsp;Review Transfer", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnReviewTransfer', 'Review this request');
+            </c:if>
+            <c:if test="${stockMovement.pendingApproval}">
+            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorise this transfer');
+            </c:if>
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
         }
@@ -90,10 +96,12 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnAuthorizeTransfer' :
-                {
+                case 'btnAuthorizeTransfer' :{
                     authorizeTransfer();
-
+                }
+                    break;
+                case 'btnReviewTransfer' :{
+                    reviewedTransfer();
                 }
                     break;
 
@@ -101,6 +109,13 @@
         }
 
         function authorizeTransfer(){
+            document.getElementById("action").value='${approvalGranted}';
+            submitForm();
+        }
+
+        function reviewedTransfer(){
+
+            document.getElementById("action").value='${reviewApproved}';
             submitForm();
         }
 
@@ -108,7 +123,8 @@
         //2. StockManager then converts into Loading Order
         //3. Loading Order is in a state of PENDING-COLLECTION
         function submitForm() {
-            var url = '<c:url value="./actions/actionAuthorizeTransfer.jsp"/>?requestId=${transferRequest.requestId}';
+            var actionValue = document.getElementById("action").value;
+            var url = '<c:url value="actions/actionAuthorizeStockMovement.jsp"/>?stockMovementId=${stockMovement.stockMovementId}&action='+actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -129,7 +145,8 @@
 <body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolbarObj"></div>
-<input type="hidden" id="requestId" name="requestId" value="${transferRequest.requestId}"/>
+<input type="hidden" id="stockMovementId" name="stockMovementId" value="${stockMovement.stockMovementId}"/>
+<input type="hidden" id="action" name="action" value=""/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
@@ -137,29 +154,23 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows Transfer Request ${transferNumber} details.</b></td>
+                    <td width="100%"><b>Shows Fulfillment Request ${stockMovementNumber} details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Transfer Request #: ${transferNumber}</b>
+                            <b>Transfer Request #: ${stockMovementNumber}</b>
                             <hr/>
+                            <li>&nbsp;&nbsp;From: ${stockMovement.origin.locationName},
+                                ${stockMovement.origin.townName}</li>
+                            <li>&nbsp;&nbsp;To: ${stockMovement.destination.locationName},
+                                ${stockMovement.destination.townName}</li>
+                            <li>&nbsp;&nbsp;Volume: ${stockMovement.qty}</li>
+                            <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
+                            <li>&nbsp;&nbsp;Requested by: ${stockMovement.reviewedBy.firstName}
+                                ${stockMovement.reviewedBy.lastName}</li>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
-                            <li>&nbsp;&nbsp;Requested by: ${transferRequest.requestedBy.firstName}
-                                ${transferRequest.requestedBy.lastName}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Status: ${transferRequest.transferRequestStatus}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;From: ${transferRequest.transferFrom.locationName},
-                                ${transferRequest.transferFrom.townName}</li>
-                            <li>&nbsp;&nbsp;To: ${transferRequest.transferTo.locationName},
-                                ${transferRequest.transferTo.townName}</li>
-                            <li>&nbsp;&nbsp;Volume: ${transferRequest.transferVolume}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Authorised by: ${transferRequest.authorisedBy.firstName}
-                                ${transferRequest.authorisedBy.lastName}</li>
-                            <li>&nbsp;&nbsp;Date: ${formattedAuthorizationDate}</li>
                         </ul>
                     </td>
                 </tr>

@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.domain.rest.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.AgroPayModule" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -40,6 +41,7 @@
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
         pageContext.setAttribute("type", StockMovementType.INTER_DEPOT.getType());
+        pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
@@ -56,6 +58,7 @@
         <input type="hidden" name="transferFromQtyValue" id="transferFromQtyValue" value="-1"/>
         <input type="hidden" name="transferToQtyValue" id="transferToQtyValue" value="-1"/>
         <input type="hidden" name="stockMovementType" id="stockMovementType" value="${type}"/>
+        <input type="hidden" name="agropayModule" id="agropayModule" value="${agropayModule}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
@@ -66,7 +69,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;Stock Transfer Form</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;Input Supply Stock Transfer Form</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
@@ -83,7 +86,7 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="productResultSet">
-                                        SELECT productName, productId FROM products order by productName
+                                        SELECT productName, productId FROM products WHERE agropayModule = 'ISM' order by productName
                                     </sql:query>
                                     <td width="40%">
                                         <select id="productId"
@@ -119,7 +122,7 @@
                                                 name="transferFrom"
                                                 size="1"
                                                 tabindex="2"
-                                                onchange="setTransferFromName(this);retrieveCurrentStockLevels(this);enableIfStockAvailable('transferTo');">
+                                                onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'transferTo');">
                                             <option value="-1" selected>Select Source Location</option>
                                             <c:forEach items="${transferFromResultSet.rows}" var="data">
                                                 <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
@@ -134,16 +137,17 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="transferToResultSet">
-                                        SELECT l.locationName, l.locationId, organizationCode
-                                        FROM locations l, organizations o
-                                        where l.parentOrganizationId = ?
-                                        and o.organizationId = l.parentOrganizationId
-                                        order by l.locationName
+                                        SELECT l.locationName, l.locationId, o.organizationCode
+                                        FROM business_links bl, organizations o, locations l
+                                        WHERE l.parentOrganizationId = bl.providerId
+                                        AND o.organizationId = l.parentOrganizationId
+                                        AND bl.recipientId = ?
+                                        ORDER BY l.locationName
                                         <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="40%">
                                         <select disabled id="transferTo" name="transferTo" size="1" tabindex="2"
-                                                onchange="setTransferToName(this);retrieveCurrentStockLevels(this);enableField('qty');">
+                                                onchange="setTransferToName(this);retrieveCurrentStockLevels(this,false,'qty');">
                                             <option value="-1" selected>Select Destination Location</option>
                                             <c:forEach items="${transferToResultSet.rows}" var="data">
                                                 <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
@@ -159,7 +163,6 @@
                                     </td>
                                     <td align="left">
                                         <input tabindex="3"
-                                               disabled
                                                class="textfield_effect"
                                                name="qty"
                                                id="qty"
@@ -168,17 +171,29 @@
                                                onfocus="highlight(event);"/>
                                     </td>
                                 </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="requiresLoadingOrder">Requires Loading Order:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input type="checkbox" tabindex="4"
+                                               class="textfield_effect"
+                                               name="requiresLoadingOrder"
+                                               id="requiresLoadingOrder"/>
+                                    </td>
+                                </tr>
                             </table>
                         </FIELDSET>
                     </div>
                 </td>
             </tr>
         </table>
-
+<%--
         <div id="fspGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
         <div id="satelliteGrid" style="width:${widgetWidth+5}%;height:60%;background-color:white;position: relative;float: left;"></div>
         <div id="fspPagingArea"></div>
-        <div id="fspRecInfoArea"></div>
+        <div id="fspRecInfoArea"></div>--%>
     </form>
 </div>
 
@@ -204,8 +219,9 @@
             }
         }
     }
-    function enableIfStockAvailable(field){
-        if (document.getElementById('transferFromQtyValue').value > 0) {
+
+    function enableIfStockAvailable(qty,field){
+        if (qty> 0) {
             enableField(field);
         }
     }
@@ -268,6 +284,7 @@
     function setTransferFromName(field){
         /*var transferFromfield = document.getElementById("transferFrom");
          transferFromfield.value = field.options[field.selectedIndex].text;*/
+        return true;
     }
 
     function setTransferToName(field){
@@ -411,14 +428,14 @@
         parent.moduleProgressOff();
     }
 
-    function retrieveCurrentStockLevels(field){
+    function retrieveCurrentStockLevels(field,fieldRequiresEnabling,fieldToEnable){
         selectedProductId = document.getElementById("productId").value;
         var locationId = field.value;
         var name = field.name+"Qty";
-        displayLocationStockDetails(locationId,selectedProductId,name);
+        displayLocationStockDetails(locationId,selectedProductId,name,fieldRequiresEnabling,fieldToEnable);
     }
 
-    function displayLocationStockDetails(locationId,selectedProductId,htmlDiv) {
+    function displayLocationStockDetails(locationId,selectedProductId,htmlDiv,fieldRequiresEnabling, fieldToEnable) {
         var url = "<c:url value="retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var qty, stock, entryList, organizationName, locationName, productName, inTransit;
@@ -443,6 +460,9 @@
                             htmlField.style.color = 'green';
                             stockStatusField.style.color = 'green';
                             stockStatusField.innerHTML = 'Available '+productName+' Stock.';
+                            if(fieldRequiresEnabling) {
+                                enableIfStockAvailable(qty,fieldToEnable)
+                            }
                         }else{
                             htmlField.style.color = 'red';
                             stockStatusField.style.color = 'red';
@@ -462,7 +482,10 @@
 
     function enableField(fieldName){
         var field = document.getElementById(fieldName);
-        field.disabled = false;
+        if(field) {
+            field.disabled = false;
+            field.focus();
+        }
     }
 
 
@@ -529,6 +552,6 @@
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
     displayOrganizationLocations(${param.organizationId});
-    displayLocationSatellites(0);
+    //displayLocationSatellites(0);
 </script>
 </html>

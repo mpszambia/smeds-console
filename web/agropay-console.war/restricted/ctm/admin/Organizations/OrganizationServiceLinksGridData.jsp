@@ -24,7 +24,7 @@
     Statement statement = null;
     ResultSet resultSet = null;
     Long organizationId = Long.valueOf(request.getParameter("organizationId"));
-    BusinessLinkType BusinessLinkType = BusinessLinkType.FINANCIAL;
+    BusinessLinkType businessLinkType = BusinessLinkType.FINANCIAL;
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -47,7 +47,7 @@
                 " AND bb.locationId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.organizationId = bb.parentOrganizationId " +
-                " AND sl.BusinessLinkType = '"+BusinessLinkType.getType()+"'";
+                " AND sl.BusinessLinkType = '"+businessLinkType.getType()+"'";
         String userConstraint = "";
         serviceProviderQuery += userConstraint;
 

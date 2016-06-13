@@ -159,7 +159,7 @@
 
     function setActiveTab(){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedTab.value}';
+        var activeTab =  '${cookie.ISMSupplyChainLastViewedTab.value}';
         if(activeTab){
             if(activeTab.indexOf('movementTab')>-1){
                 dhxTabbar.setTabActive('movementTab');
@@ -172,7 +172,7 @@
         return true;
     }
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        var cookieEntry = 'ISMSupplyChainLastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }

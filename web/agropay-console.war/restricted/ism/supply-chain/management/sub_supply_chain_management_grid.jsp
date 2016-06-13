@@ -65,12 +65,12 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,Request Number,Product,Volume,Origination,Destination,Request Date");
+        dhxDataGridView.setHeader("#,&nbsp;,Number,Product,Volume,Origin,Destination,Status,Request Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("45,20,130,100,80,150,150,*");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,na,str,str,str,str,str,str,date");
+        dhxDataGridView.setInitWidths("45,20,110,100,60,200,240,100,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
@@ -101,7 +101,7 @@
         /**
          * parent is sub_orders.jsp
          */
-        parent.displayTransferDetails(rowId);
+        parent.displayStockMovementDetails(rowId);
     }
 
 </script>

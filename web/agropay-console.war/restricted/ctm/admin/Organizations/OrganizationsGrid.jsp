@@ -23,11 +23,13 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 
 <script type="text/javascript">
 
     var dhxDataGridView;
     var organizationType, searchValue;
+    var typeColumn = 3;
 
     function setupOrganizationsGrid() {
         var qString;
@@ -48,14 +50,15 @@
         dhxDataGridView.setInitWidths("30,20,180,180,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str");
-        dhxDataGridView.enablePaging(true, 50, 8, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
+        //dhxDataGridView.enablePaging(true, 50, 8, "pagingArea", true, "infoArea");
+        //dhxDataGridView.setPagingSkin("bricks");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
+        dhxDataGridView.groupBy(typeColumn); //district
 
 
     }

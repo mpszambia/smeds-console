@@ -12,7 +12,6 @@
 <html>
 <head><title>Simple jsp page</title></head>
 
-
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
@@ -29,6 +28,7 @@
 
     var dhxDataGridView;
     var organizationType, searchValue;
+    var districtColumn = 3;
 
     function setupAgroDealersGrid() {
         var qString;
@@ -49,15 +49,14 @@
         dhxDataGridView.setInitWidths("30,20,240,110,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str");
-        dhxDataGridView.enablePaging(true, 50, 8, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
-
+        //dhxDataGridView.enablePaging(true, 50, 8, "pagingArea", true, "infoArea");
+        //dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
-        dhxDataGridView.groupBy(3); //district
+        dhxDataGridView.groupBy(districtColumn); //district
 
 
     }

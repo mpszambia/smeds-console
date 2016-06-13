@@ -79,7 +79,7 @@
             resultSet.close();
         }
         //add order by
-        stockMovementsQuery += " ORDER BY stockMovementId ASC  ";
+        stockMovementsQuery += " ORDER BY stockMovementId DESC  ";
         //and limit statements
         stockMovementsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -136,6 +136,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(destinationLocation));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(StockMovementStatus.resolve(status).getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

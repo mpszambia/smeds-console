@@ -62,7 +62,7 @@
     }
 
     try {
-        orderBy = " ORDER BY locationName ";
+        orderBy = " ORDER BY organizationType ASC ";
         constraints += orderBy;
 
         String town = "";

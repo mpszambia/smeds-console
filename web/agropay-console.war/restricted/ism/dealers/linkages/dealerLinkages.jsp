@@ -83,7 +83,7 @@
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
-        var checkBoxColumn = 7;
+        var createLinkageCheckboxColumn = 7;
         var selectedOrganizations = 0;
 
         function doOnLoad() {
@@ -135,7 +135,7 @@
 
         function dataLoadingEnded(grid_obj) {
             if(dhxOrganizationsDataGridView.getRowsNum()>0) {
-                //dhxOrganizationsDataGridView.setColLabel(checkBoxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+                //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
             moduleProgressOff();
         }

@@ -70,7 +70,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(800);
+        layout.cells("a").setWidth(1000);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
@@ -210,8 +210,8 @@
 
 
 
-    function displayTransferDetails(transferId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTransferDetails.jsp"/>?transferId=" + transferId);
+    function displayStockMovementDetails(stockMovementId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewStockMovementDetails.jsp"/>?stockMovementId=" + stockMovementId);
     }
 
     function setFilterMode(filterMode) {

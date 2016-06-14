@@ -78,7 +78,6 @@
         String contextPath = application.getContextPath();
         String img = null;
         int checked = 0;
-        System.out.println("organizationsQuery = " + organizationsQuery);
         organizationsResultSet = statement.executeQuery(organizationsQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (organizationsResultSet.next()) {
@@ -121,7 +120,6 @@
             out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
             number++;
-            System.out.println("number = " + number);
         }
 
         out.write("</rows>");

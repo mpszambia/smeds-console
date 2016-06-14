@@ -103,7 +103,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/icons/${param.moduleImage}"/>" width="24"
+                    <td valign="top" width="24"><img src="<c:url value="/images/icons/people_recipient.png"/>" width="24"
                                                      height="24"></td>
                     <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Account.</b></td>
                 </tr>
@@ -168,21 +168,13 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-        toolbar.addButton('btnRegister', 0, "Open Account", "credit_card-add.png", "credit_card-add-disabled.png");
-        toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
-        toolbar.addSeparator("sep", 1);
-        toolbar.disableItem("btnRegister");
-        toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", "button_close.gif");
-        toolbar.setItemToolTip('btnCancel', 'Cancel search');
+        toolbar.addButton('btnRegister', 2, "Register", "credit_card-add.png", "credit_card-add-disabled.png");
+        toolbar.setItemToolTip('btnRegister', 'Register on ${param.schemeName}');
         toolbar.addSeparator("sep", 3);
+        toolbar.addButton('btnCancel', 4, "Cancel", "button_close.gif", "button_close.gif");
+        toolbar.setItemToolTip('btnCancel', 'Cancel search');
+        toolbar.addSeparator("sep", 5);
         toolbar.attachEvent("onClick", onButtonClick);
-        <%
-            if(!isRegisteredWithBank){
-        %>
-        toolbar.enableItem("btnRegister");
-        <%
-         }
-        %>
 
     }
 
@@ -190,14 +182,14 @@
         if (buttonId == 'btnSearch') {
 
         }else if (buttonId == 'btnRegister') {
-            registerBankAccount()
+            registerOnScheme()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerBankAccount(){
-        var url = '<c:url value="empower-account/ActionCreateMPowerAccount.jsp?beneficiaryId=${beneficiaryId}"/>';
+    function registerOnScheme(){
+        var url = '<c:url value="../actions/actionRegisterFarmerOnScheme.jsp?schemeId=${param.schemeId}&beneficiaryId=${beneficiaryId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -216,7 +208,9 @@
                     }
                     messageBoard.innerHTML = resultList[1];
                     parent.moduleProgressOff();
-                    parent.loadFarmersGrid();
+                    parent.loadAgroPayFarmersGrid();
+                    parent.loadSchemeFarmersGrid();
+
                 }
             }
         };

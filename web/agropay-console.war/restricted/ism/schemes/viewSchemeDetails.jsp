@@ -1,3 +1,5 @@
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -6,11 +8,12 @@
     <%--@TODO - Make this page allow a user to select between crops, using a drop down list or a tab--%>
     <title>No Context</title>
     <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
-    <%--<script src="<c:url value="/javascript/scripts.js" />"></script>--%>
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-
+        Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+        Scheme scheme  = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+        pageContext.setAttribute("scheme",scheme);
     %>
 
     <style>
@@ -38,37 +41,36 @@
         }
     </style>
 
-        <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
-        <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
-        <link rel="stylesheet" type="text/css"
-              href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
-        <script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-        <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
-        <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
-        <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
-        <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-        <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-        <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
-        <link rel="stylesheet" type="text/css"
-              href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-        <link rel="stylesheet" type="text/css"
-              href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
-        <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-        <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
-        <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
-        <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
-
+    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
 
 </head>
 <body onload="doOnLoad();"
@@ -155,10 +157,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("detailsTab", "Scheme Details", "120px");
         dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
         dhxTabbar.addTab("monitoringTab", "Performance", "120px");
-        dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
-        dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
-        dhxTabbar.addTab("farmerPaymentsTab", "Input Sales", "120px");
+        dhxTabbar.addTab("linkagesTab", "Business Linkages", "120px");
         dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
+        dhxTabbar.addTab("farmerPaymentsTab", "Input Sales", "120px");
+        dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
@@ -264,7 +266,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleImage=delivery_fast-certificate.png"/>");
+        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_scheme_beneficiaries.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleImage=${param.moduleImage}"/>");
     }
 
     function displayAgentFarmers(schemeId){

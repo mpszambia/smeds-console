@@ -22,7 +22,9 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement schemeFarmerCntStatement = null;
     ResultSet resultSet = null;
+    ResultSet schemeFarmerSet = null;
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -41,6 +43,8 @@
         String schemeQuery = "SELECT sc.*, o.organizationName FROM schemes sc, organizations o where sc.schemeOwner = o.organizationId";
         String userConstraint = "";
         schemeQuery += userConstraint;
+
+        String schemeFarmerCntQuery = "SELECT COUNT(*) AS farmerCnt FROM scheme_farmers sf WHERE sf.schemeId = ?";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -65,28 +69,32 @@
         //and limit statements
         schemeQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        schemeFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
         resultSet = statement.executeQuery(schemeQuery);
-        String schemeId = null;
         String schemeName,schemeCode, schemeAccountId;
-        long loadId;
+        long schemeId;
         boolean active = false;
         double schemeCapital = 0;
-        int qty,capacity, minimum, maximum;
+        int farmerCnt=0,capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            schemeId = resultSet.getString("schemeId");
+            schemeId = resultSet.getLong("schemeId");
             schemeName = resultSet.getString("schemeName");
             schemeCode = resultSet.getString("schemeCode");
             schemeOwner = resultSet.getString("o.organizationName");
             schemeCapital = resultSet.getDouble("schemeCapital");
             schemeAccountId = resultSet.getString("schemeAccountId");
             creationTime = resultSet.getTimestamp("sc.creationTime");
-            qty = 0;
-            if (qty>0) {
+            schemeFarmerCntStatement.setLong(1, schemeId);
+            schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
+            while(schemeFarmerSet.next()){
+                farmerCnt = schemeFarmerSet.getInt("farmerCnt");
+            }
+            if (farmerCnt>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -114,7 +122,7 @@
             out.println(schemeAccountId);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(farmerCnt);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));

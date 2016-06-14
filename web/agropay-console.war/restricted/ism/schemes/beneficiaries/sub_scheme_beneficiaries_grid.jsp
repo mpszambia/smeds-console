@@ -22,6 +22,8 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
 <%
     String searchField;
@@ -55,33 +57,31 @@
     var displayRows = 100;
     var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_list_beneficiaries_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_scheme_beneficiaries_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=${param.registered}&count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupFarmersGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
 
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
-
-        dhxDataGridView = new dhtmlXGridObject('gridbox');
-        dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town, Added On");
-        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("30,130,100,120,110,110,*");
-        dhxDataGridView.setColAlign("center,left,left");
-        dhxDataGridView.enableMultiline(false);
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
-
-        dhxDataGridView.init();
-        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        if(!dhxDataGridView){
+            dhxDataGridView = new dhtmlXGridObject('gridbox');
+            dhxDataGridView.preventIECaching(true);
+            dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town");
+            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDataGridView.setSkin("dhx_skyblue");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str");
+            dhxDataGridView.setInitWidths("30,130,100,120,80,90");
+            dhxDataGridView.setColAlign("center,left,left");
+            dhxDataGridView.init();
+            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        }
         dhxDataGridView.loadXML(qString);
+        dhxDataGridView.groupBy(5);
 
     }
 
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupFarmersGrid();
 </script>
 </body>
 </html>

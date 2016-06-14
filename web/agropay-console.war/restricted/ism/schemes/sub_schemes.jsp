@@ -172,12 +172,13 @@
             case 'btnRefresh' :
             {
                 loadSubSchemeGrid();
+                loadNoContext();
             }
                 break;
 
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                loadNoContext();
             }
                 break;
             default:

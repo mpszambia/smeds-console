@@ -26,6 +26,8 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
+    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -40,11 +42,22 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
-        String farmersQuery =
-                "select b.beneficiaryId, firstName,b.bankClientId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
-                        " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
-                        " where b.town = t.townId " +
-                        " AND bmn.beneficiaryId = b.beneficiaryId";
+        String farmersQuery = "";
+
+        if (returnRegistered) {
+            farmersQuery = "select b.beneficiaryId, firstName,b.bankClientId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+                    " from scheme_farmers sf,beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
+                    " where b.town = t.townId " +
+                    " AND bmn.beneficiaryId = sf.farmerId"+
+                    " AND b.beneficiaryId = bmn.beneficiaryId"+
+                    " AND sf.schemeId = "+schemeId;
+        } else {
+            farmersQuery = "select b.beneficiaryId, firstName,b.bankClientId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+                    " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
+                    " where b.town = t.townId " +
+                    " AND bmn.beneficiaryId = b.beneficiaryId"+
+                    " AND b.beneficiaryId NOT IN (select sf.farmerId from scheme_farmers sf)";
+        }
         String userConstraint = "";
         farmersQuery += userConstraint;
 
@@ -70,7 +83,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY lastName,firstName ASC  ";
+        farmersQuery += " ORDER BY town,lastName,firstName ASC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -111,7 +124,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-             String fullName =  firstName +" "+lastName;
+            String fullName =  firstName +" "+lastName;
             out.println("<row id='" + beneficiaryId + "'>");
             out.println("<cell>");
             out.println(img);
@@ -130,9 +143,6 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(town));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(creationTime));
             out.println("</cell>");
             out.println("</row>");
         }

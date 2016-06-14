@@ -6,10 +6,8 @@
   To change this template use File | Settings | File Templates.
 --%>
 
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -29,7 +27,7 @@
     ResultSet organizationsResultSet = null, mySchemeLinkageResult = null;
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
     Long schemeOwnerId = Long.valueOf(request.getParameter("schemeOwnerId"));
-    Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(schemeOwnerId).getPayload();
+    //Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(schemeOwnerId).getPayload();
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
 

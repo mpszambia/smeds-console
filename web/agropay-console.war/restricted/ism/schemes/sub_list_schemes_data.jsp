@@ -23,7 +23,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
+    SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -105,7 +105,7 @@
             out.println(schemeOwner);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(schemeCapital,true));
+            out.println("K"+CurrencyFormatter.format(schemeCapital,false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(schemeAccountId);

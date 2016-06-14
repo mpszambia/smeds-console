@@ -72,6 +72,7 @@ public class ConsoleApplicationCore {
     private ContractResource contractResource;
     private BankPaymentScheduleResource bankPaymentScheduleResource;
     private ProduceReceiptPaymentResource produceReceiptPaymentResource;
+    private SchemeResource schemeResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -136,7 +137,12 @@ public class ConsoleApplicationCore {
         contractResource = ProxyFactory.create(ContractResource.class, url, executor);
         bankPaymentScheduleResource = ProxyFactory.create(BankPaymentScheduleResource.class, url, executor);
         produceReceiptPaymentResource = ProxyFactory.create(ProduceReceiptPaymentResource.class, url, executor);
+        schemeResource = ProxyFactory.create(SchemeResource.class, url, executor);
 
+    }
+
+    public SchemeResource getSchemeResource() {
+        return schemeResource;
     }
 
     public ProduceReceiptPaymentResource getProduceReceiptPaymentResource() {

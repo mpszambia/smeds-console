@@ -7,14 +7,10 @@
 --%>
 
 
-<%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 
 
 <%
@@ -27,6 +23,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -38,10 +35,10 @@
         count = "100";
     }
 
-    String locationType = null;
+    String schemeOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String schemeQuery = "SELECT * FROM schemes sc";
+        String schemeQuery = "SELECT sc.*, o.organizationName FROM schemes sc, organizations o where sc.schemeOwner = o.organizationId";
         String userConstraint = "";
         schemeQuery += userConstraint;
 
@@ -69,50 +66,58 @@
         schemeQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(schemeQuery);
-        String locationId = null;
-        String locationName,locationCode, city,province;
+        String schemeId = null;
+        String schemeName,schemeCode, schemeAccountId;
         long loadId;
         boolean active = false;
+        double schemeCapital = 0;
         int qty,capacity, minimum, maximum;
+        Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            locationId = resultSet.getString("schemeId");
-            locationName = resultSet.getString("schemeName");
-            locationName = StringCaseTag.title(locationName);
-            locationCode = resultSet.getString("schemeCode");
-            locationType = resultSet.getString("schemeOwner");
-            city = resultSet.getString("schemeCapital");
-            province = resultSet.getString("schemeAccountId");
+            schemeId = resultSet.getString("schemeId");
+            schemeName = resultSet.getString("schemeName");
+            schemeCode = resultSet.getString("schemeCode");
+            schemeOwner = resultSet.getString("o.organizationName");
+            schemeCapital = resultSet.getDouble("schemeCapital");
+            schemeAccountId = resultSet.getString("schemeAccountId");
+            creationTime = resultSet.getTimestamp("sc.creationTime");
             qty = 0;
             if (qty>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + locationId + "'>");
+            out.println("<row id='" + schemeId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(schemeName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationCode);
+            out.println(schemeCode);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(LocationType.resolve(locationType).getName());
+            out.println(schemeOwner);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(city);
+            out.println(CurrencyFormatter.format(schemeCapital,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(province);
+            out.println(schemeAccountId);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty));
+            out.println(schemeAccountId);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(qty);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(dateFormat.format(creationTime));
             out.println("</cell>");
             out.println("</row>");
         }

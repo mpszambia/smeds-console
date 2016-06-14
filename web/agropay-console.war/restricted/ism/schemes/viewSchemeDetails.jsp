@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
-<%@ page import="java.util.Calendar" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -13,17 +13,13 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        String locationId = request.getParameter("locationId");
-        Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(Long.parseLong(locationId)).getPayload();
-        pageContext.setAttribute("location", location);
-        String[] monthName = {"January", "February",
-                "March", "April", "May", "June", "July",
-                "August", "September", "October", "November",
-                "December"};
-        Calendar cal = Calendar.getInstance();
-        String month = monthName[cal.get(Calendar.MONTH)];
-        pageContext.setAttribute("month",month);
-
+        Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+        RestResponse<Scheme> restResponse = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId);
+        Scheme scheme = new Scheme();
+        if(restResponse.isSuccess()){
+            scheme = restResponse.getPayload();
+        }
+        pageContext.setAttribute("scheme", scheme);
 
     %>
 
@@ -64,14 +60,14 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows location details.</b></td>
+                    <td width="100%"><b>Shows scheme details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li><b>Location Name:</b> ${location.locationName}</li>
-                            <li>&nbsp;&nbsp;Location Code: ${location.locationCode}</li>
+                            <li><b>Scheme Name:</b> ${scheme.schemeName}</li>
+                            <li>&nbsp;&nbsp;Scheme Code: ${scheme.schemeCode}</li>
                         </ul>
                     </td>
                 </tr>
@@ -87,7 +83,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 <script type="text/javascript">
 
     var locationVolumeChart;
-    var month = "${month}";
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -128,7 +123,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?locationId=${location.locationId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?schemeId=${scheme.schemeId}&productId=1"/>","xml");
     }
 </script>
 

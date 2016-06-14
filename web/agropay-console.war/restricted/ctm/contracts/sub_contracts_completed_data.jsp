@@ -85,7 +85,6 @@
         //and limit statements
         contractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("contractQuery = " + contractQuery);
         resultSet = statement.executeQuery(contractQuery);
         String contextPath = application.getContextPath();
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");

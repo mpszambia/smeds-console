@@ -25,9 +25,6 @@
         Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
         Long recipientId = Long.valueOf(request.getParameter("recipientId"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
-        System.out.println("recipientId = " + recipientId);
-        System.out.println("agroDealerId = " + agroDealerId);
-        System.out.println("state = " + state);
         BusinessLink businessLink = new BusinessLink();
         RestResponse<BusinessLink> restResponse = null;
         if(state) {

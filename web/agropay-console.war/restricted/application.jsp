@@ -81,7 +81,7 @@
 
         function displayModule(applicationName,moduleId, moduleUrl,dynamic) {
 
-            if(applicationName=='fsm') {
+            if(applicationName=='ctm') {
 
                 if (loadedFSMApplications[moduleId] == null) { //if not loaded yet
                     //load it
@@ -124,11 +124,11 @@
             //searchField = (searchField != null) ? searchField : "";
             dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
             dhxTabbar.addTab("ismTab", "Input Supply Management", "200px");
-            dhxTabbar.addTab("fsmTab", "Commodity Trading Management", "200px");
+            dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            dhxFSMApplicationTab = dhxTabbar.cells('fsmTab').attachLayout("2E");
-            setUpModuleRibbonCell("<c:url value="/restricted/fsm/fsmServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxFSMApplicationTab);
+            dhxFSMApplicationTab = dhxTabbar.cells('ctmTab').attachLayout("2E");
+            setUpModuleRibbonCell("<c:url value="/restricted/ctm/ctmServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxFSMApplicationTab);
             setUpFSMApplicationsCell('CTM',dhxFSMApplicationTab);
 
             dhxISMApplicationTab = dhxTabbar.cells('ismTab').attachLayout("2E");
@@ -136,7 +136,7 @@
             setUpISMApplicationsCell('ISM',dhxISMApplicationTab);
 
             /*run the following code to make both tabs look good*/
-            dhxTabbar.setTabActive('fsmTab');
+            dhxTabbar.setTabActive('ctmTab');
             dhxTabbar.setTabActive('ismTab');
 
             setActiveTab(dhxTabbar);
@@ -174,10 +174,10 @@
                 if(activeTab.indexOf('ismTab')>-1){
                     dhxTabbar.setTabActive('ismTab');
                 }else{
-                    dhxTabbar.setTabActive('fsmTab');
+                    dhxTabbar.setTabActive('ctmTab');
                 }
             }else{
-                dhxTabbar.setTabActive('fsmTab');
+                dhxTabbar.setTabActive('ctmTab');
             }
             return true;
         }

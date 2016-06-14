@@ -54,7 +54,7 @@
     function setupReportGroups() {
         dhxLayoutCenter.cells("a").setText("Report Groups");
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/fsm/reports/reportGroupDisplay.jsp"/> ");
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/ctm/reports/reportGroupDisplay.jsp"/> ");
     }
 
     function showReportSelector(groupId, groupName) {

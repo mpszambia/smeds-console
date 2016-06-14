@@ -66,7 +66,7 @@
     }
 
     function setupAdminFunctions() {
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/fsm/admin/adminFunctionsDisplay.jsp?gridWidth="/>"+gridWidth);
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/ctm/admin/adminFunctionsDisplay.jsp?gridWidth="/>"+gridWidth);
     }
 
     function displayFunction(functionUrl) {

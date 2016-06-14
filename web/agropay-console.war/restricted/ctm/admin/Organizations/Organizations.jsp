@@ -111,7 +111,7 @@
 
     function displayOrganization(organizationId) {
         dhxToolbar.enableItem('btnClose');
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/fsm/admin/Organizations/ViewOrganization.jsp"/>?organizationId=" + organizationId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/ctm/admin/Organizations/ViewOrganization.jsp"/>?organizationId=" + organizationId);
     }
 
     function setupToolBar(toolbar) {

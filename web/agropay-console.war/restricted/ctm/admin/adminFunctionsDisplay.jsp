@@ -46,14 +46,14 @@
 
         view.attachEvent("onItemClick", onItemClick);
 
-        addAdminFunction('Manage Organizations', 'Manage Organizations', '<c:url value="/restricted/fsm/admin/Organizations/Organizations.jsp"/>');
-        addAdminFunction('Manage Locations', 'Manage FRA Locations', '<c:url value="/restricted/fsm/admin/Locations/Locations.jsp"/>');
-        addAdminFunction('Manage Banks', 'Manage FRA Banks', '<c:url value="/restricted/fsm/admin/Banks/Banks.jsp"/>');
-        <%--addAdminFunction('Manage Orders', 'Manage Order', '<c:url value="/restricted/fsm/admin/Orders/Orders.jsp"/>');--%>
-        <%--addAdminFunction('Manage Customers', 'Manage Farmers', '<c:url value="/restricted/fsm/admin/Customers/Customers.jsp"/>');--%>
-        <%--addAdminFunction('Manage Regions of Delivery', 'Manage Regions of Delivery', '<c:url value="/restricted/fsm/admin/RegionsOfDelivery/RegionsOfDelivery.jsp"/>');--%>
+        addAdminFunction('Manage Organizations', 'Manage Organizations', '<c:url value="/restricted/ctm/admin/Organizations/Organizations.jsp"/>');
+        addAdminFunction('Manage Locations', 'Manage FRA Locations', '<c:url value="/restricted/ctm/admin/Locations/Locations.jsp"/>');
+        addAdminFunction('Manage Banks', 'Manage FRA Banks', '<c:url value="/restricted/ctm/admin/Banks/Banks.jsp"/>');
+        <%--addAdminFunction('Manage Orders', 'Manage Order', '<c:url value="/restricted/ctm/admin/Orders/Orders.jsp"/>');--%>
+        <%--addAdminFunction('Manage Customers', 'Manage Farmers', '<c:url value="/restricted/ctm/admin/Customers/Customers.jsp"/>');--%>
+        <%--addAdminFunction('Manage Regions of Delivery', 'Manage Regions of Delivery', '<c:url value="/restricted/ctm/admin/RegionsOfDelivery/RegionsOfDelivery.jsp"/>');--%>
         <%--addAdminFunction('View Prioritizations', 'View LFR prioritization results', '<c:url value="/restricted/admin/Prioritizations/Prioritizations.jsp"/>');--%>
-        <%--addAdminFunction('Manage Users', 'Manage System Users', '<c:url value="/restricted/fsm/admin/Users/Users.jsp"/>');--%>
+        <%--addAdminFunction('Manage Users', 'Manage System Users', '<c:url value="/restricted/ctm/admin/Users/Users.jsp"/>');--%>
 
         <%--addAdminFunction('Manage Reports', 'A listing of reports', '<c:url value="/restricted/admin/Reports/Reports.jsp"/>');--%>
         <%--addAdminFunction('Fee Schedule', 'Fee schedule', '<c:url value="/restricted/admin/Fees/Fees.jsp"/>');--%>

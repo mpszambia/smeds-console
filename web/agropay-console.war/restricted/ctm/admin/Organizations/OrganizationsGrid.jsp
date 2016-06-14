@@ -59,7 +59,7 @@
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
         dhxDataGridView.groupBy(typeColumn); //district
-
+        dhxDataGridView.collapseAllGroups();
 
     }
 

@@ -1,218 +1,185 @@
 
 <%@ page import="java.util.Calendar" %>
+<%--
+  Mobile Payment Solutions.
+  User: marcus
+  Date: Nov 28, 2010
+  Time: 3:33:35 PM
+  Purpose:
+  To change this template use File | Settings | File Templates.
+--%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <%
-
-        response.addHeader("Expires","-1");
-        response.addHeader("Pragma","no-cache");
-        response.setContentType("text/html");
-
-        String[] monthName = {"January", "February",
-                "March", "April", "May", "June", "July",
-                "August", "September", "October", "November",
-                "December"};
-
-        Calendar cal = Calendar.getInstance();
-        String month = monthName[cal.get(Calendar.MONTH)];
-        pageContext.setAttribute("month",month);
-        String pageColor = "#e6f5fb";
-        pageContext.setAttribute("pageColor",pageColor);
-
-    %>
-    <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
-
-    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
-    <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
-    <script src="<c:url value="/javascript/scripts.js" />"></script>
-    <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
-    <style>
-        .dhx_chart_title{
-            padding-left:3px
-        }
-    </style>
+    <meta http-equiv="cache-control" content="no-store" />
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+    <meta http-equiv="pragma" content="no-cache" />
 </head>
-<body onload="loadCharts();" style="background-color:${pageColor};">
+<link rel="shortcut icon" href="<c:url value="/images/icons/favicon.ico"/>">
+<link rel="icon" type="image/gif" href="<c:url value="/images/icons/favicon.ico"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/> ">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
+<script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+<script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+<script src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+<script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+<script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+<script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_blue.css"/>"/>
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
-<div id="refresh" style="margin-top:0; margin-left:0;">
-    <img style="border:1px solid #a4bed4;"
-         onclick="loadCharts();"
-         onmousedown="buttonDown(this);changeBackColor(this,true);"
-         onmouseup="buttonUp(this);
-         changeBackColor(this,false);"
-         src="<c:url value="/images/icons/refresh.png"/>"
-         alt="refresh the charts"
-         width="24"
-         height="24" >
-</div>
-<%--first row of charts here--%>
-<div id="current_month_chart_container" style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
-<div id="monthly_volume_chart_container" style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
-<div id="province_volume_chart_container" style="width:90%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
+<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
 
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/tabbar/codebase/dhtmlxtabbar.css"/>"/>
+<link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>"/>
+
+<%
+
+    String[] monthName = {"January", "February",
+            "March", "April", "May", "June", "July",
+            "August", "September", "October", "November",
+            "December"};
+    Calendar cal = Calendar.getInstance();
+    String month = monthName[cal.get(Calendar.MONTH)];
+    pageContext.setAttribute("month",month);
+    String pageColor = "#e6f5fb";
+    pageContext.setAttribute("pageColor",pageColor);
+
+
+%>
+<style>
+    .dhx_chart_title{
+        padding-left:3px
+    }
+
+</style>
 <script type="text/javascript">
 
-    var dhxModuleLayout, dhxLayoutCenter;
-    var dhtmlxWin;
+</script>
 
-    var currentMonthVolumeChart, provinceVolumeChart, yearVolumeChart;
-    var dhxToolbar, dhxFilterToolbar;
-    var month = "${month}";
-    function changeBackColor(element,state){
-        if(state){
-            element.style.backgroundColor = '#fff2a6';
+<body onload="doOnLoad();" style="background-color:${pageColor};">
+<script type="text/javascript">
+
+    var dhxTabbar;
+    var dhxDashboardTab, dhxStockMovementTab,dhxStockSupplyTab,dhxStockTransferTab,dhxLoadingOrdersTab;
+    var   registeredOwnersGrid, registeredDriversGrid,
+            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+            registeredVehicleLayout, applicationLayout, dashboardCell,
+            stockMovementCell, foldersCell, transfersCell,supplyCell,loadingOrdersCell,
+            titleCell,loadedStockSubModules;
+
+    var topCellHeight = 50;
+    var ribbonCellHeight = 70;
+
+    function moduleProgressOn() {
+        parent.applicationProgressOn();
+    }
+
+    function moduleProgressOff() {
+        parent.applicationProgressOff();
+    }
+
+    function doOnLoad() {
+        applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
+        moduleProgressOn();
+        setupTabBar(applicationLayout);
+        moduleProgressOff();
+    }
+
+    function setupTabBar(dhxLayoutCenter) {
+
+        dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
+        dhxTabbar.addTab("dashboardTab", "Input Supply Dashboard", "200px");
+        dhxTabbar.addTab("schemeTab", "Scheme Dashboard", "150px");
+        dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+        setUpDashboardTab('dashboardTab',dhxTabbar);
+        setUpSchemeTab('schemeTab',dhxTabbar);
+        /*run the following code to make the tabs look good*/
+        dhxTabbar.setTabActive('dashboardTab');
+        dhxTabbar.setTabActive('schemeTab');
+        setActiveTab(dhxTabbar);
+        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+
+
+    }
+
+    function setUpDashboardTab(name,tabbar) {
+        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+        dashboardCell = dhxDashboardTab.cells('a');
+        dashboardCell.hideHeader();
+        dashboardCell.attachURL("<c:url value="ctm_home_dashboard.jsp"/>");
+    }
+
+    function setUpStockMovementTab(name,tabbar) {
+        dhxStockMovementTab = tabbar.cells(name).attachLayout("1C");
+        stockMovementCell = dhxStockMovementTab.cells('a');
+        stockMovementCell.hideHeader();
+        stockMovementCell.attachURL("<c:url value="movements-viewer/viewStockInTransit.jsp"/>");
+
+    }
+
+    function setUpStockTransferTab(name,tabbar) {
+        dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
+        transfersCell = dhxStockTransferTab.cells('a');
+        transfersCell.hideHeader();
+        transfersCell.attachURL("<c:url value="transfers/sub_transfers.jsp?moduleImage=${param.moduleImage}"/>");
+    }
+
+    function setUpSchemeTab(name,tabbar) {
+        dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
+        supplyCell = dhxStockSupplyTab.cells('a');
+        supplyCell.hideHeader();
+        supplyCell.attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleImage=${param.moduleImage}"/>");
+    }
+
+    function setUpLoadingOrdersTab(name,tabbar) {
+        dhxLoadingOrdersTab = tabbar.cells(name).attachLayout("1C");
+        loadingOrdersCell = dhxLoadingOrdersTab.cells('a');
+        loadingOrdersCell.hideHeader();
+        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_loading_orders.jsp?moduleImage=trolley.png"/>");
+    }
+
+    function setActiveTab(){
+        //now let's see what the user was looking at last before we set the active
+        var activeTab =  '${cookie.LastViewedTabCTMHomeTab.value}';
+        if(activeTab){
+            if(activeTab.indexOf('dashboardTab')>-1){
+                dhxTabbar.setTabActive('dashboardTab');
+            }else{
+                dhxTabbar.setTabActive('schemeTab');
+            }
         }else{
-            element.style.backgroundColor = '${pageColor}';
-
+            dhxTabbar.setTabActive('dashboardTab');
         }
+        return true;
     }
-
-    /**
-     *
-     */
-    function loadCharts(){
-        loadCurrentMonthDailyChart();
-        loadProvinceVolumeChart();
-        loadMonthlyPurchaseVolumeChart();
-    }
-
-    /*New Chart for receipt volume*/
-    function loadCurrentMonthDailyChart(){
-        if(currentMonthVolumeChart){
-            currentMonthVolumeChart.destructor();
-        }
-        currentMonthVolumeChart =  new dhtmlXChart({
-            view:"line",
-            container:"current_month_chart_container",
-            value:"#totalVolume#",
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-            xAxis:{
-                title: month+" Daily Purchases",
-                template: "#purchaseDate#",
-                lines: true
-            },
-
-            yAxis:{
-                start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Volume",
-                lines:true
-            }
-        });
-
-        currentMonthVolumeChart.load("<c:url value="data/receipt_volumes_data.jsp" />","xml");
-    }
-
-    function loadMonthlyPurchaseVolumeChart(){
-        if(yearVolumeChart){
-            yearVolumeChart.destructor();
-        }
-        yearVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:50,
-            container:"monthly_volume_chart_container",
-            value:"#totalYearVolume#",
-            label:"#totalYearVolume#",
-            tooltip: "#totalYearVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-            xAxis:{
-                title: "Month Total Purchases",
-                template: "#purchaseMonth#",
-                lines: true
-            },
-
-            yAxis:{
-                start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Volume",
-                lines:true
-            }
-        });
-
-        yearVolumeChart.load("<c:url value="data/year_receipt_volumes_data.jsp" />","xml");
-    }
-
-    function loadProvinceVolumeChart(){
-        if(provinceVolumeChart){
-            provinceVolumeChart.destructor();
-        }
-        provinceVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:50,
-            container:"province_volume_chart_container",
-            value:"#volume#",
-            label:"#volume#",
-            color:"#336E3D",
-            tooltip: "#volume#",
-
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-
-
-            xAxis:{
-                title: month+" Provincial Purchases",
-                template: "#province#",
-                lines: true
-
-            },
-
-            yAxis:{
-                start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Volume",
-                lines:true
-            }
-        });
-
-        provinceVolumeChart.load("<c:url value="data/provinces_volume_data.jsp" />","xml");
-    }
-
-
-
-    function setupInnerLayout() {
-        dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
-        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupModuleContentPane(dhxLayoutCenter);
-    }
-
-    function setupModuleContentPane(layout) {
-        layout.cells("a").hideHeader();
-        layout.cells("a").setWidth(1200);
-        layout.cells("b").hideHeader();
-
+    function setActiveTabCookie(tabId,lastId){
+        var cookieEntry = 'LastViewedTabCTMHomeTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        document.cookie = cookieEntry;
+        return true;
     }
 
 
 </script>
+
 </body>
 </html>

@@ -175,7 +175,7 @@
                 }
             }
             if (!failed) {
-                var url = "<c:url value="/restricted/fsm/admin/Users/ActionSavePassword.jsp"/>?id=${currentUser.userId}&source=topPage&password1=" + a;
+                var url = "<c:url value="/restricted/ctm/admin/Users/ActionSavePassword.jsp"/>?id=${currentUser.userId}&source=topPage&password1=" + a;
                 makeServerCall(url);
             } else {
                 return false;

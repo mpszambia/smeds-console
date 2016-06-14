@@ -116,7 +116,7 @@
     function displayLocation(locationId) {
         moduleProgressOn();
         dhxToolbar.enableItem('btnClose');
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/fsm/admin/Locations/ViewLocation.jsp"/>?locationId=" + locationId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/ctm/admin/Locations/ViewLocation.jsp"/>?locationId=" + locationId);
         moduleProgressOff();
     }
 

@@ -66,7 +66,7 @@
                    }
                   }
                if(accessModules!=null && accessModules.length()>0 ){
-               List<Module> serviceModules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getApplicationModules("fsm").getPayload().getValues();
+               List<Module> serviceModules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getApplicationModules("ctm").getPayload().getValues();
                 int counter = 0;
                 String homeModule = "0";
                 boolean homeModuleDynamic = false;

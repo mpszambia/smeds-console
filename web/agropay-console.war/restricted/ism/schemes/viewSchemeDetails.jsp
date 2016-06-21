@@ -159,7 +159,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("monitoringTab", "Performance", "120px");
         dhxTabbar.addTab("linkagesTab", "Business Linkages", "120px");
         dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
-        dhxTabbar.addTab("inputsTab", "Inputs", "100px");
+        dhxTabbar.addTab("inputsTab", "Scheme Inputs", "100px");
         dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 

@@ -117,6 +117,7 @@
 
     function refreshGrids(){
         setupAgroPayInputsGrid(false);
+        setupSchemeInputsGrid(false);
     }
 
 

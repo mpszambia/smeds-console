@@ -63,9 +63,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/icons/people_recipient.png"/>" width="24"
-                                                     height="24"></td>
-                    <td width="100%"><b>${productCatalog.productName} Details.</b></td>
+                    <td colspan="2"><b>${productCatalog.productName} Details.</b></td>
                 </tr>
                 <tr>
                     <td align="left" id="MessageBoard" valign="top" colspan="2"></td>
@@ -79,23 +77,35 @@
                             <li>&nbsp;&nbsp;Product Type: ${productCatalog.productType}</li>
                             <li>&nbsp;&nbsp;Description: ${productCatalog.productDescription}</li>
                             <li>&nbsp;&nbsp;Vendor/Supplier: ${productCatalog.productOwner}</li>
-                            <li>&nbsp;&nbsp;Select Allocation:
-                                <select name="allocation" id="allocation">
-                                    <option selected value="1">1 unit per farmer</option>
-                                    <option value="2">2 units per farmer</option>
-                                    <option value="3">3 units per farmer</option>
-                                    <option value="4">4 units per farmer</option>
-                                    <option value="5">5 units per farmer</option>
-                                    <option value="6">6 units per farmer</option>
-                                    <option value="7">7 units per farmer</option>
-                                    <option value="8">8 units per farmer</option>
-                                    <option value="9">9 units per farmer</option>
-                                    <option value="9">10 units per farmer</option>
-                                </select>
-
-                            </li>
-
                         </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Select Allocation:
+                    </td>
+                    <td>
+                        <select name="allocation" id="allocation">
+                            <option selected value="1">1 unit per farmer</option>
+                            <option value="2">2 units per farmer</option>
+                            <option value="3">3 units per farmer</option>
+                            <option value="4">4 units per farmer</option>
+                            <option value="5">5 units per farmer</option>
+                            <option value="6">6 units per farmer</option>
+                            <option value="7">7 units per farmer</option>
+                            <option value="8">8 units per farmer</option>
+                            <option value="9">9 units per farmer</option>
+                            <option value="9">10 units per farmer</option>
+                        </select>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Enter Scheme Cost:
+                    </td>
+                    <td>
+                        <input type="text" name="schemeCost" id="schemeCost">
                     </td>
                 </tr>
             </table>

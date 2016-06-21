@@ -44,14 +44,14 @@
         String catalogQuery = "";
 
         if (returnRegistered) {
-            catalogQuery = "SELECT  o.organizationName, pc.* FROM product_catalog pc, organizations o, scheme_products sp  " +
+            catalogQuery = "SELECT  o.organizationName, pc.* FROM product_catalog pc, organizations o, scheme_inputs sp  " +
                     " WHERE o.organizationId = pc.productOwner  "+
                     " AND sp.productId = pc.productId  "+
                     " AND sp.schemeId =  "+schemeId;
         } else {
             catalogQuery = "SELECT  o.organizationName, pc.* FROM product_catalog pc, organizations o " +
                     " WHERE o.organizationId = pc.productOwner "+
-                    " AND pc.productId NOT IN (select sp.productId from scheme_products sp)";
+                    " AND pc.productId NOT IN (select sp.productId from scheme_inputs sp)";
         }
         String userConstraint = "";
         catalogQuery += userConstraint;

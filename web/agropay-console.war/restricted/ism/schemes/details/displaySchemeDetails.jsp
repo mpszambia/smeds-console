@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page contentType="text/html" %>
@@ -12,7 +13,17 @@
     if(restResponse.isSuccess()){
         scheme = restResponse.getPayload();
     }
+
+    Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwner()).getPayload();
+
+
     pageContext.setAttribute("scheme", scheme);
+    pageContext.setAttribute("businessLinkCount", scheme.getBusinessLinks().size());
+    pageContext.setAttribute("banks", scheme.getSchemeBanks());
+    pageContext.setAttribute("suppliers", scheme.getSchemeInputSuppliers());
+    pageContext.setAttribute("agroDealers", scheme.getSchemeAgroDealers());
+    pageContext.setAttribute("schemeOwner", schemeOwner);
+    pageContext.setAttribute("farmers", scheme.getSchemeFarmers().size());
 
 
 %>
@@ -83,13 +94,11 @@
         }
 
 
-
-
         function refreshParentGrid() {
             displayLocationFSPGrid(${param.locationId})
         }
 
-       
+
         function createNewLocation(agroDealerId){
             if(agroDealerId>0){
                 //save this field
@@ -204,18 +213,57 @@
                             <tr>
                                 <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                                  height="22"></td>
-                                <td width="100%"><b>Shows scheme details.</b></td>
+                                <td colspan="4" width="100%"><b>${scheme.schemeName} details.</b></td>
                             </tr>
                             <tr>
-                                <td valign="top" colspan="2">
-                                    <BR>
+                                <td>&nbsp;</td>
+                                <td valign="top" colspan="4" >
                                     <ul>
-                                        <li><b>Scheme Name:</b> ${scheme.schemeName}</li>
-                                        <li>&nbsp;&nbsp;Scheme Code: ${scheme.schemeCode}</li>
+                                        <li><b>Scheme Owner:</b> ${schemeOwner.organizationName}</li>
+                                        <li>Scheme Code: ${scheme.schemeCode}</li>
+                                        <li>Scheme Business Linkages: ${businessLinkCount} Organizations</li>
+                                    </ul>
+                                </td>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td valign="top" >
+                                    <b>Scheme Participants:</b>
+                                    <BR>
+                                    <b>Banks:</b>
+                                    <ul>
+                                        <c:forEach items="${banks}" var="bank">
+                                            <li>${bank.organizationName}</li>
+                                        </c:forEach>
+                                    </ul>
+                                </td>
+                                <td valign="top" >
+                                    <BR>
+                                    <b>Input Suppliers:</b>
+                                    <ul>
+                                        <c:forEach items="${suppliers}" var="supplier">
+                                            <li>${supplier.organizationName}</li>
+                                        </c:forEach>
+                                    </ul>
+                                </td>
+                                <td valign="top" >
+                                    <BR>
+                                    <b>Agro-dealers:</b>
+                                    <ul>
+                                        <c:forEach items="${agroDealers}" var="agroDealer">
+                                            <li>${agroDealer.organizationName}</li>
+                                        </c:forEach>
+                                    </ul>
+                                </td>
+                                <td valign="top" >
+                                    <BR>
+                                    <b>Farmers:</b>
+                                    <ul>
+                                        <li>${farmers} registered farmers</li>
                                     </ul>
                                 </td>
                             </tr>
-
                         </table>
                     </td>
                 </tr>
@@ -223,5 +271,4 @@
         </td>
     </tr>
 </table>
-<div id="dealerLocationMap" style="width:100%;height:70%;position: relative;float: left;"></div>
 </body>

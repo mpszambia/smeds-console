@@ -184,7 +184,7 @@
         }else if (buttonId == 'btnRegister') {
             registerOnScheme()
         } else if (buttonId == 'btnCancel') {
-            parent.closeWindow();
+            parent.loadNoContext();
         }
     }
 

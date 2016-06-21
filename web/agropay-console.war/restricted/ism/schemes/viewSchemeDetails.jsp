@@ -159,7 +159,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("monitoringTab", "Performance", "120px");
         dhxTabbar.addTab("linkagesTab", "Business Linkages", "120px");
         dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
-        dhxTabbar.addTab("farmerPaymentsTab", "Input Sales", "120px");
+        dhxTabbar.addTab("inputsTab", "Inputs", "100px");
         dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -168,7 +168,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpLinkagesTab('linkagesTab',dhxTabbar);
         setUpScoreCardTab('monitoringTab',dhxTabbar);
         setUpPurchasingTab('purchasingTab',dhxTabbar);
-        setUpDisbursementsTab('farmerPaymentsTab',dhxTabbar);
+        setUpInputsTab('inputsTab',dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
@@ -176,7 +176,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
         dhxTabbar.setTabActive('monitoringTab');
-        dhxTabbar.setTabActive('farmerPaymentsTab');
+        dhxTabbar.setTabActive('inputsTab');
         dhxTabbar.setTabActive('beneficiariesTab');
         dhxTabbar.setTabActive('purchasingTab');
 
@@ -198,8 +198,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('linkagesTab');
             }else if(activeTab.indexOf('monitoringTab')>-1){
                 tabbar.setTabActive('monitoringTab');
-            }else if(activeTab.indexOf('farmerPaymentsTab')>-1){
-                tabbar.setTabActive('farmerPaymentsTab');
+            }else if(activeTab.indexOf('inputsTab')>-1){
+                tabbar.setTabActive('inputsTab');
             }else if(activeTab.indexOf('beneficiariesTab')>-1){
                 tabbar.setTabActive('beneficiariesTab');
             }else if(activeTab.indexOf('purchasingTab')>-1){
@@ -255,11 +255,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     }
 
-    function setUpDisbursementsTab(name,tabbar) {
+    function setUpInputsTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="disbursements/sub_confirmations.jsp?moduleImage=people_recipient.png"/>");
+        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?schemeName=${scheme.schemeName}&schemeId=${param.schemeId}"/>");
     }
 
     function setUpBeneficiariesTab(name,tabbar) {

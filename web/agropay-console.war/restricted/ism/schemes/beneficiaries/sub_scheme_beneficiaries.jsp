@@ -76,6 +76,7 @@
         var url = unregisteredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
+
     function loadSchemeFarmersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("b").showHeader();
@@ -118,8 +119,6 @@
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
         toolbar.addSeparator("sep3", 7);
-        toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
         toolbar.attachEvent("onEnter", handleEnter);
@@ -167,15 +166,9 @@
             }
                 break;
 
-            case 'btnPrintAllFarmers' :
-            {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="printAllBeneficiary.jsp"/> ");
-            }
-                break;
-
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                loadNoContext();
             }
                 break;
             default:

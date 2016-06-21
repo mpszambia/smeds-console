@@ -9,27 +9,21 @@
 
 <util:noCache/>
 <%
-    long locationId = -1;
     String output = "0|";
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
         SchemeResource schemeResource = ConsoleApplicationCore.getInstance().getSchemeResource();
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
         RestResponse<Long> restResponse = schemeResource.registerFarmer(beneficiaryId, schemeId, currentUser.getUserId());
         if (restResponse.isSuccess()) {
             output = "0|"+restResponse.getMessage();
-            //New location has been created. Initiate other artefacts that may go along with it for location
-
         }else{
             output = "1|"+restResponse.getMessage();
         }
     } catch (Exception ex) {
         ex.printStackTrace();
+        output = "-1|"+ex.getMessage();
     }
-    System.out.println("output = " + output);
     out.print(output);
-
-
 %>

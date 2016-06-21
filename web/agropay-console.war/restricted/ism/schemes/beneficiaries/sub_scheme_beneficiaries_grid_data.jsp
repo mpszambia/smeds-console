@@ -45,7 +45,7 @@
         String farmersQuery = "";
 
         if (returnRegistered) {
-            farmersQuery = "select b.beneficiaryId, firstName,b.bankClientId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+            farmersQuery = "select b.beneficiaryId, firstName,b.bankClientId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,sf.creationTime " +
                     " from scheme_farmers sf,beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
                     " where b.town = t.townId " +
                     " AND bmn.beneficiaryId = sf.farmerId"+
@@ -83,7 +83,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY town,lastName,firstName ASC  ";
+        farmersQuery += " ORDER BY town,creationTime DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

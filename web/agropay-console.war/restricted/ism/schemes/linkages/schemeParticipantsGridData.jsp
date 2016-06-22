@@ -40,7 +40,6 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-//        String organizationsQuery = "SELECT * from organizations o where o.organizationType <> '"+ schemeOwner.getOrganizationType().getType()+"'";
         String organizationsQuery = "SELECT * from organizations o where o.organizationId <> "+ schemeOwnerId;
         String userConstraint = "";
         organizationsQuery += userConstraint;

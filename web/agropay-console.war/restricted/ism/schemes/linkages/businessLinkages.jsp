@@ -194,7 +194,7 @@
 
         function updateSchemeBusinessLink(recipientId, columnId,state){
 
-            var url = "<c:url value="../actions/actionUpdateSchemeBusinessLink.jsp"/>?schemeId=${param.schemeId}&providerId="+recipientId+"&state="+state;
+            var url = "<c:url value="../actions/actionRegisterOrganizationOnScheme.jsp"/>?schemeId=${param.schemeId}&providerId="+recipientId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
@@ -207,12 +207,14 @@
                         var code = resultList[0];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                            moduleProgressOff();
-                            reloadMe(${param.schemeId});
+
                         }else{
                             //not successful with update, notify user
+                            alert(resultList[1]);
                         }
                     }
+                    moduleProgressOff();
+                    reloadMe(${param.schemeId});
                 }
             };
             ajaxRequest.open("GET", url, true);

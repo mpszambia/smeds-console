@@ -1,11 +1,11 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.ProductCatalog" %>
+<%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
-    ProductCatalog productCatalog = ConsoleApplicationCore.getInstance().getProductCatalogResource().getById(productId).getPayload();
-    pageContext.setAttribute("productCatalog", productCatalog);
+    Input input = ConsoleApplicationCore.getInstance().getInputResource().getById(productId).getPayload();
+    pageContext.setAttribute("input", input);
 
 %>
 <html>
@@ -102,10 +102,18 @@
                 </tr>
                 <tr>
                     <td>
+                        Unit Cost:
+                    </td>
+                    <td>
+                        ${productCatalog.unitPrice}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
                         Enter Scheme Cost:
                     </td>
                     <td>
-                        <input type="text" name="schemeCost" id="schemeCost">
+                        <input class="textfield_effect" type="text" name="schemeCost" id="schemeCost">
                     </td>
                 </tr>
             </table>
@@ -143,8 +151,9 @@
 
     function registerProductOnScheme(){
         var allocationField = document.getElementById("allocation");
+        var schemeCost = document.getElementById("schemeCost").value;
         var allocation = allocationField.options[allocationField.selectedIndex].value;
-        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>'+allocation;
+        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>'+allocation+'&schemeCost='+schemeCost;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

@@ -93,16 +93,16 @@
 
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
-            dhxLayoutCenter.cells("a").setText("AgroPay Registered Input");
+            dhxLayoutCenter.cells("a").setText("${param.schemeName} Registered Input Supplier Products");
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);
-            dhxSuppliersDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost");
+            dhxSuppliersDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Price");
             dhxSuppliersDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSuppliersDataGridView.setSkin("dhx_skyblue");
             dhxSuppliersDataGridView.setColTypes("img,ro,ro,ro,ro");
             dhxSuppliersDataGridView.setColSorting("na,str,str,str,str");
-            dhxSuppliersDataGridView.setInitWidths("30,130,100,120,80");
+            dhxSuppliersDataGridView.setInitWidths("30,130,100,200,80");
             dhxSuppliersDataGridView.setColAlign("center,left,left");
             dhxSuppliersDataGridView.init();
             dhxSuppliersDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -117,7 +117,6 @@
 
     function refreshGrids(){
         setupAgroPayInputsGrid(false);
-        setupSchemeInputsGrid(false);
     }
 
 
@@ -137,12 +136,12 @@
             dhxLayoutCenter.cells("b").setText("${param.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
-            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost");
+            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost,Scheme Price,Allocation");
             dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsDataGridView.setSkin("dhx_skyblue");
-            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro");
-            dhxProductsDataGridView.setColSorting("na,str,str,str,str");
-            dhxProductsDataGridView.setInitWidths("30,130,100,120,80");
+            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+            dhxProductsDataGridView.setColSorting("na,str,str,str,str,str,str");
+            dhxProductsDataGridView.setInitWidths("15,130,100,120,80,80,*");
             dhxProductsDataGridView.setColAlign("center,left,left");
             dhxProductsDataGridView.init();
             dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);

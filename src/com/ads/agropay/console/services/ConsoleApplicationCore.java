@@ -2,6 +2,7 @@ package com.ads.agropay.console.services;
 
 
 import com.ads.agropay.domain.rest.BusinessResource;
+import com.ads.agropay.domain.rest.SchemeBusinessResource;
 import com.ads.agropay.persistence.rest.resources.*;
 import com.ads.agropay.persistence.security.views.Location;
 import com.ads.agropay.persistence.security.views.Role;
@@ -73,7 +74,8 @@ public class ConsoleApplicationCore {
     private BankPaymentScheduleResource bankPaymentScheduleResource;
     private ProduceReceiptPaymentResource produceReceiptPaymentResource;
     private SchemeResource schemeResource;
-    private ProductCatalogResource productCatalogResource;
+    private InputResource inputResource;
+    private SchemeBusinessResource schemeBusinessResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -139,12 +141,17 @@ public class ConsoleApplicationCore {
         bankPaymentScheduleResource = ProxyFactory.create(BankPaymentScheduleResource.class, url, executor);
         produceReceiptPaymentResource = ProxyFactory.create(ProduceReceiptPaymentResource.class, url, executor);
         schemeResource = ProxyFactory.create(SchemeResource.class, url, executor);
-        productCatalogResource = ProxyFactory.create(ProductCatalogResource.class, url, executor);
+        inputResource = ProxyFactory.create(InputResource.class, url, executor);
+        schemeBusinessResource = ProxyFactory.create(SchemeBusinessResource.class, url, executor);
 
     }
 
-    public ProductCatalogResource getProductCatalogResource() {
-        return productCatalogResource;
+    public SchemeBusinessResource getSchemeBusinessResource() {
+        return schemeBusinessResource;
+    }
+
+    public InputResource getInputResource() {
+        return inputResource;
     }
 
     public SchemeResource getSchemeResource() {

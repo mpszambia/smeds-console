@@ -25,7 +25,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
+    Boolean schemeRegisteredInputs = Boolean.valueOf(request.getParameter("registered"));
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
 
     // define variables from incoming columnValuesArray
@@ -43,15 +43,21 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String catalogQuery = "";
 
-        if (returnRegistered) {
-            catalogQuery = "SELECT  o.organizationName, pc.* FROM product_catalog pc, organizations o, scheme_inputs sp  " +
-                    " WHERE o.organizationId = pc.productOwner  "+
-                    " AND sp.productId = pc.productId  "+
+        if (schemeRegisteredInputs) {
+            catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
+                    " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
+                    " WHERE o.organizationId = ip.productOwner  "+
+                    " AND sp.productId = ip.productId  "+
+                    " AND pt.typeId = ip.productType " +
                     " AND sp.schemeId =  "+schemeId;
         } else {
-            catalogQuery = "SELECT  o.organizationName, pc.* FROM product_catalog pc, organizations o " +
-                    " WHERE o.organizationId = pc.productOwner "+
-                    " AND pc.productId NOT IN (select sp.productId from scheme_inputs sp)";
+            catalogQuery = "SELECT ip.*,o.organizationName, pt.productType as typeOfInput" +
+                    " FROM scheme_organizations so, organizations o,product_types pt, inputs ip " +
+                    " WHERE so.organizationId = o.organizationId " +
+                    " AND ip.productOwner = o.organizationId " +
+                    " AND pt.typeId = ip.productType " +
+                    " AND so.schemeId = " +schemeId+
+                    " AND ip.productId NOT IN (SELECT sp.productId FROM scheme_inputs sp)";
         }
         String userConstraint = "";
         catalogQuery += userConstraint;
@@ -84,21 +90,22 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
         long productId;
-        String productName, productType, unitPrice, organizationName;
+        String productName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             productId = resultSet.getLong("productId");
             productName = resultSet.getString("productName");
-            productType = resultSet.getString("productType");
+            productType = resultSet.getString("typeOfInput");
             organizationName = resultSet.getString("organizationName");
             unitPrice = resultSet.getString("unitPrice");
-            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
-            if(unitPrice==null||unitPrice.length()<1){
-                unitPrice = "-";
+            if(schemeRegisteredInputs) {
+                schemeCost = resultSet.getString("schemeCost");
+                allocationQty = resultSet.getString("allocationQty");
             }
-            if (returnRegistered) {
+            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+            if (schemeRegisteredInputs) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -108,17 +115,25 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(productName));
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(productType));
+            out.println(productType);
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(organizationName));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(unitPrice));
+            out.println(unitPrice);
             out.println("</cell>");
+            if(schemeRegisteredInputs){
+                out.println("<cell>");
+                out.println(schemeCost);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(allocationQty);
+                out.println("</cell>");
+            }
             out.println("</row>");
         }
 

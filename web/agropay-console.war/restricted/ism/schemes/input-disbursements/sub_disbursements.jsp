@@ -245,7 +245,7 @@
     }
 
     function showSchemeInputDisbursements() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSchemeDIsbursements.jsp"/>?schemeId=${param.schemeId}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSchemeInputDisbursements.jsp"/>?schemeId=${param.schemeId}");
     }
 
     function displayPrcnPDF(prcnId){

@@ -87,7 +87,6 @@
             schemeCode = resultSet.getString("schemeCode");
             schemeOwner = resultSet.getString("o.organizationName");
             schemeCapital = resultSet.getDouble("schemeCapital");
-            schemeAccountId = resultSet.getString("schemeAccountId");
             creationTime = resultSet.getTimestamp("sc.creationTime");
             schemeFarmerCntStatement.setLong(1, schemeId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
@@ -114,12 +113,6 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println("K"+CurrencyFormatter.format(schemeCapital,false));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(schemeAccountId);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(schemeAccountId);
             out.println("</cell>");
             out.println("<cell>");
             out.println(farmerCnt);

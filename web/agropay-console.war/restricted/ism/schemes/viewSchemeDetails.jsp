@@ -88,10 +88,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
             dhxSatelliteDataGridView,dhxBranchesDataGridView,
             dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxLoadingOrdersTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab;
     var   registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell,
+            detailsCell, dashboardCell,disbursementsCell,
             purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
             titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
@@ -160,15 +160,15 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("linkagesTab", "Business Linkages", "120px");
         dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
         dhxTabbar.addTab("inputsTab", "Scheme Inputs", "100px");
-        dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
+        dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpLinkagesTab('linkagesTab',dhxTabbar);
         setUpScoreCardTab('monitoringTab',dhxTabbar);
-        setUpPurchasingTab('purchasingTab',dhxTabbar);
         setUpInputsTab('inputsTab',dhxTabbar);
+        setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
@@ -177,8 +177,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('linkagesTab');
         dhxTabbar.setTabActive('monitoringTab');
         dhxTabbar.setTabActive('inputsTab');
+        dhxTabbar.setTabActive('inputDisbursementsTab');
         dhxTabbar.setTabActive('beneficiariesTab');
-        dhxTabbar.setTabActive('purchasingTab');
 
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -188,7 +188,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     function setLastViewedTab(tabbar){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedDealerProfileTab.value}';
+        var activeTab =  '${cookie.LastViewedISMSchemeProfileTab.value}';
         if(activeTab){
             if(activeTab.indexOf('detailsTab')>-1){
                 tabbar.setTabActive('detailsTab');
@@ -200,6 +200,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('monitoringTab');
             }else if(activeTab.indexOf('inputsTab')>-1){
                 tabbar.setTabActive('inputsTab');
+            }else if(activeTab.indexOf('inputDisbursementsTab')>-1){
+                tabbar.setTabActive('inputDisbursementsTab');
             }else if(activeTab.indexOf('beneficiariesTab')>-1){
                 tabbar.setTabActive('beneficiariesTab');
             }else if(activeTab.indexOf('purchasingTab')>-1){
@@ -214,7 +216,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     }
 
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedDealerProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        var cookieEntry = 'LastViewedISMSchemeProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }
@@ -252,6 +254,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
         purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?schemeId=${param.schemeId}"/>");
+
+    }
+
+    function setUpInputDisbursementsTab(name,tabbar) {
+        dhxDisbursementsTab = tabbar.cells(name).attachLayout("1C");
+        disbursementsCell = dhxDisbursementsTab.cells('a');
+        disbursementsCell.hideHeader();
+        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_disbursements.jsp?schemeId=${param.schemeId}"/>");
 
     }
 

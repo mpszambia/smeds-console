@@ -15,7 +15,7 @@
   try {
     Long organizationId = Long.valueOf(request.getParameter("organizationId"));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
-    RestResponse<Long> restResponse = organizationResource.registerWithBank(organizationId);
+    RestResponse<Long> restResponse = organizationResource.registerBankAccount(organizationId);
     if(restResponse.isSuccess()){
       html = html+restResponse.getMessage();
     }else{

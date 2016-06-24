@@ -30,10 +30,10 @@
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
     }
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
-    Boolean isRegisteredWithBank = organization.getBankClientId()>0;
+    Boolean isRegisteredWithBank = organization.getBankAccount().getBankClientId()>0;
     if(isRegisteredWithBank) {
-        Long bankClientId = organization.getBankClientId();
-        RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(bankClientId.intValue());
+        Long agropayMPowerRefId = organization.getBankAccount().getBankAccount().getBankClientId();
+        RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(agropayMPowerRefId.intValue());
         if (completeAccountTransactions.isSuccess()) {
             if (completeAccountTransactions.getPayload() != null) {
                 savingsAccountTransactions = completeAccountTransactions.getPayload();
@@ -167,7 +167,7 @@
 
             toolbar.setIconsPath("<c:url value="/images/icons/"/>");
             toolbar.addButton('btnRegister', 0, "Open Account", "credit_card-add.png", "credit_card-add-disabled.png");
-            toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
+            toolbar.setItemToolTip('btnRegister', 'Open AgroPay operational account');
             toolbar.addSeparator("sep", 1);
             toolbar.disableItem("btnRegister");
             toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", "button_close.gif");

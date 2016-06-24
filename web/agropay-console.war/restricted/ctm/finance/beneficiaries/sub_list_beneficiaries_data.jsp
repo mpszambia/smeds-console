@@ -41,7 +41,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery =
-                "select b.beneficiaryId, firstName,b.bankClientId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+                "select b.beneficiaryId, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
                         " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
                         " where b.town = t.townId " +
                         " AND bmn.beneficiaryId = b.beneficiaryId";
@@ -75,7 +75,7 @@
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
-        long beneficiaryId,bankClientId;
+        long beneficiaryId,agropayMPowerRefId;
         String lastName, firstName, nrc, phoneNumber, town, gender;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
@@ -83,7 +83,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             beneficiaryId = resultSet.getLong("beneficiaryId");
-            bankClientId = resultSet.getLong("bankClientId");
+            agropayMPowerRefId = resultSet.getLong("agropayMPowerRefId");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
             gender = resultSet.getString("gender");
@@ -106,7 +106,7 @@
             }
 
 
-            if (bankClientId>0) {
+            if (agropayMPowerRefId>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

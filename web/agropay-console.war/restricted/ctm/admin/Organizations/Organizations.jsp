@@ -103,7 +103,7 @@
 
     function loadOrganizationsGrid(orgType) {
         searchValue = (searchValue != null) ? searchValue : "";
-        dhxLayoutCenter.cells("a").setText("Organizations");
+        dhxLayoutCenter.cells("a").setText("Registered Organizations");
         dhxLayoutCenter.cells("a").showHeader();
         var gridUrl = "<c:url value="OrganizationsGrid.jsp"/>?searchValue=" + searchValue + "&organizationType=" + orgType;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);

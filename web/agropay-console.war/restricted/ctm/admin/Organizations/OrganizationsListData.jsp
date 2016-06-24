@@ -87,10 +87,10 @@
             }
             locationName = organization.getOrganizationName();
             type = organization.getOrganizationType();
-            if (organization.getActive()) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
+            if (organization.getBankAccount().getBankClientId()<1) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+            } else {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
             isActive = organization.getActive()?"Active":"Inactive";

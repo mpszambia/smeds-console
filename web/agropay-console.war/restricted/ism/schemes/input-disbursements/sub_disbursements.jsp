@@ -99,8 +99,6 @@
         showSchemeInputDisbursements(rowID);
     }
 
-
-
     function remoteLoad(field) {
         searchField = field;
 
@@ -116,34 +114,20 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupModuleContentPane(dhxLayoutCenter);
         /**
          * Filter toolbar
          */
         loadSubInputDisbursementsGrid();
         return true;
     }
-
-    function setupModuleContentPane(layout) {
-        layout.cells("a").hideHeader();
-        layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
-
-    }
-
-    function loadNoContext() {
-
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
-    }
+    
 
     function loadSubInputDisbursementsGrid() {
         searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Scheme Input Disbursements");
+        dhxModuleLayout.cells("a").showHeader();
+        dhxModuleLayout.cells("a").setText("Scheme Input Disbursements");
         var url = gridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
+        dhxModuleLayout.cells("a").attachURL(url);
     }
 
     function setupToolBar(toolbar) {
@@ -178,15 +162,6 @@
 
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-/*
-        toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
-                "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
-
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
         toolbar.attachEvent("onEnter", handleEnter);
@@ -215,7 +190,7 @@
 
         var url = gridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
 
-        dhxLayoutCenter.cells("a").attachURL(url);
+        dhxModuleLayout.cells("a").attachURL(url);
     }
 
 
@@ -228,11 +203,6 @@
             }
                 break;
 
-            case 'btnClose' :
-            {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
-            }
-                break;
             default:
             {
                 filterText = buttonId;
@@ -245,37 +215,28 @@
     }
 
     function showSchemeInputDisbursements() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSchemeInputDisbursements.jsp"/>?schemeId=${param.schemeId}");
+        dhxModuleLayout.cells("a").attachURL("<c:url value="viewSchemeInputDisbursements.jsp"/>?schemeId=${param.schemeId}");
     }
 
-    function displayPrcnPDF(prcnId){
-        var url = "${persistenceUrl}" + prcnId;
-
-        dhxLayoutCenter.cells("b").attachURL(url);
-    }
 
     function setFilterMode(filterMode) {
         dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
     }
 
     function moduleProgressOn() {
-        dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
-        dhxLayoutCenter.cells("b").progressOn();
+        dhxModuleLayout.cells("a").progressOn();
     }
 
     function childProgressOn() {
-        dhxLayoutCenter.cells("b").progressOn();
+        dhxModuleLayout.cells("a").progressOn();
     }
 
     function moduleProgressOff() {
-        dhxLayoutCenter.cells("a").progressOff();
-        dhxLayoutCenter.cells("b").progressOff();
-
+        dhxModuleLayout.cells("a").progressOff();
     }
 
     function childProgressOff() {
-        dhxLayoutCenter.cells("b").progressOff();
+        dhxModuleLayout.cells("a").progressOff();
 
     }
 

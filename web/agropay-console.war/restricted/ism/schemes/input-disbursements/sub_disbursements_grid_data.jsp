@@ -48,9 +48,10 @@
                 " AND t.districtId = d.districtId " +
                 " AND sia.schemeId =  "+schemeId;
 
-        String collectedQtyQuery = "SELECT SUM(sid.disburseQty) AS collectedQty " +
-                " FROM scheme_input_disbursements sid WHERE " +
-                " sid.inputAllocationId = ?" ;
+        String collectedQtyQuery = "SELECT SUM(sid.disburseQty) AS collectedQty, MAX(sid.creationTime) AS lastCollectionDate, l.locationName " +
+                " FROM scheme_input_disbursements sid, locations l " +
+                " WHERE l.locationId = sid.disbursedAt " +
+                " AND sid.inputAllocationId = ?" ;
         String userConstraint = "";
         allocationDisbursementsQuery += userConstraint;
 
@@ -84,15 +85,15 @@
         resultSet = statement.executeQuery(allocationDisbursementsQuery);
 
         long id, qtyCollected,allocationQty;
-        int number = Integer.parseInt(posStart)+1;
-        String lastName, productName, satellite,districtName, nrc, firstName;
-        Timestamp receiptDate;
+        String lastName, productName, satellite,districtName, nrc,locationName, firstName,lastCollectionDate;
+        Timestamp allocationDate;
         String contextPath = application.getContextPath();
-        Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             qtyCollected = 0;
+            lastCollectionDate = "-";
+            locationName = "-";
             id = resultSet.getLong("id");
             allocationQty = resultSet.getInt("allocationQty");
             productName = resultSet.getString("productName");
@@ -101,13 +102,21 @@
             nrc = resultSet.getString("NRC");
             firstName = resultSet.getString("firstName");
             lastName = resultSet.getString("lastName");
-            receiptDate = resultSet.getTimestamp("creationTime");
+            allocationDate = resultSet.getTimestamp("creationTime");
             /*run the collected query*/
+
             preparedStatement.setLong(1,id);
             collectedResultSet = preparedStatement.executeQuery();
             while(collectedResultSet.next()){
                 qtyCollected = collectedResultSet.getInt("collectedQty");
+                Timestamp temp = collectedResultSet.getTimestamp("lastCollectionDate");
+                if(temp!=null){
+                    lastCollectionDate = dateFormat.format(temp);
+                    locationName = collectedResultSet.getString("locationName");
+                }
             }
+            preparedStatement.clearParameters();
+            /*end collected query*/
             if (allocationQty==qtyCollected) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
@@ -126,26 +135,30 @@
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(allocationQty);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(qtyCollected);
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(satellite));
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(districtName));
             out.println("</cell>");
-
             out.println("<cell>");
-            out.println(dateFormat.format(receiptDate));
+            out.println(productName);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(allocationQty+" units");
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(dateFormat.format(allocationDate));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(qtyCollected+" units");
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(locationName);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(lastCollectionDate);
             out.println("</cell>");
             out.println("</row>");
-            number++;
         }
 
         out.write("</rows>");

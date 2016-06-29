@@ -1,5 +1,7 @@
 package com.ads.agropay.console.tags.util;
 
+import org.apache.commons.lang3.text.WordUtils;
+
 import java.util.Scanner;
 import java.util.logging.Logger;
 
@@ -70,6 +72,13 @@ public class StringCaseTag {
             }
         }
         return buffer.toString();
+    }
+
+    public static String capitalizeWords(String candidate){
+        if(candidate!=null && candidate.length()>0) {
+           return WordUtils.capitalize(candidate);
+        }
+        return candidate;
     }
 
     private static boolean isDelimiter(char ch, char[] delimiters) {

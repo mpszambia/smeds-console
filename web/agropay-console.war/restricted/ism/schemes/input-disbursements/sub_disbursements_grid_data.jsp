@@ -153,10 +153,10 @@
             out.println(qtyCollected+" units");
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(lastCollectionDate);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(lastCollectionDate);
+            out.println(locationName);
             out.println("</cell>");
             out.println("</row>");
         }

@@ -63,12 +63,12 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Input, NRC,Town,District,Input,Allocation,Allocation Date,Collected,Last Collection Location,Last Collection Date");
+        dhxDataGridView.setHeader("&nbsp;,Input, NRC,Town,District,Input,Allocation,Allocation Date,Collected,Last Collection Date,Collected From");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,date,str,str,date");
-        dhxDataGridView.setInitWidths("20,140,70,100,90,130,65,120,65,220,*");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,date,str,date,str");
+        dhxDataGridView.setInitWidths("20,140,70,100,90,130,65,120,65,*,220");
         dhxDataGridView.setColAlign("left,left,left,center,center,center,center,center,center,left,left");
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");

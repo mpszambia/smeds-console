@@ -74,8 +74,10 @@ public class ConsoleApplicationCore {
     private BankPaymentScheduleResource bankPaymentScheduleResource;
     private ProduceReceiptPaymentResource produceReceiptPaymentResource;
     private SchemeResource schemeResource;
-    private InputResource inputResource;
+    private InputsResource inputsResource;
+    private TerminalTransactionsResource terminalTransactionsResource;
     private SchemeBusinessResource schemeBusinessResource;
+    private ProductResource productResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -141,17 +143,27 @@ public class ConsoleApplicationCore {
         bankPaymentScheduleResource = ProxyFactory.create(BankPaymentScheduleResource.class, url, executor);
         produceReceiptPaymentResource = ProxyFactory.create(ProduceReceiptPaymentResource.class, url, executor);
         schemeResource = ProxyFactory.create(SchemeResource.class, url, executor);
-        inputResource = ProxyFactory.create(InputResource.class, url, executor);
+        inputsResource = ProxyFactory.create(InputsResource.class, url, executor);
         schemeBusinessResource = ProxyFactory.create(SchemeBusinessResource.class, url, executor);
+        productResource = ProxyFactory.create(ProductResource.class, url, executor);
+        terminalTransactionsResource = ProxyFactory.create(TerminalTransactionsResource.class, url, executor);
 
+    }
+
+    public TerminalTransactionsResource getTerminalTransactionsResource() {
+        return terminalTransactionsResource;
     }
 
     public SchemeBusinessResource getSchemeBusinessResource() {
         return schemeBusinessResource;
     }
 
-    public InputResource getInputResource() {
-        return inputResource;
+    public ProductResource getProductResource() {
+        return productResource;
+    }
+
+    public InputsResource getInputsResource() {
+        return inputsResource;
     }
 
     public SchemeResource getSchemeResource() {

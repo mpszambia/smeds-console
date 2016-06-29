@@ -54,7 +54,7 @@
         String contextPath = application.getContextPath();
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         connection = DatabaseConnector.getConnection();
-        String farmersQuery = " SELECT b.*, ba.accountNumber FROM  beneficiaries b, beneficiary_accounts ba " +
+        String farmersQuery = " SELECT b.*, ba.accountNumber FROM  beneficiaries b, beneficiary_mpower_accounts ba " +
                 " WHERE b.beneficiaryId = (SELECT DISTINCT(p.beneficiaryId) " +
                 " FROM produce_receipt_payments p WHERE b.beneficiaryId = p.beneficiaryId) "+
                 " AND ba.beneficiaryId = b.beneficiaryId ";

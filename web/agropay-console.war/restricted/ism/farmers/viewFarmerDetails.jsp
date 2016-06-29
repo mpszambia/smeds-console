@@ -8,9 +8,6 @@
     String id = request.getParameter("farmerId");
     long farmerId = Long.parseLong(id);
     Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
-    String beneficiaryNumber = beneficiary.getBeneficiaryNumber();
-
-    pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
 
 %>
@@ -53,15 +50,14 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows static Beneficiary details.</b></td>
+                    <td width="100%"><b>Shows registered farmer details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Beneficiary Number: ${beneficiaryNumber}</b>
+                            <b>Name : ${beneficiary.firstName} ${beneficiary.lastName}</b>
                             <hr/>
-                            <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                             <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>

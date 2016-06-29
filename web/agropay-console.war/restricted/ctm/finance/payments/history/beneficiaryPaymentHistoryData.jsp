@@ -57,7 +57,7 @@
         long beneficiaryId = Long.parseLong(request.getParameter("beneficiaryId"));
 
         String historyQuery = " SELECT prp.paymentId,prp.paymentNumber,ba.accountNumber, bmn.phoneNumber, pr.prcnNumber,prp.disbursalAmount,prp.creationTime,prp.paymentStatus " +
-                " FROM produce_receipt_payments prp,produce_receipts pr, beneficiary_mobile_numbers bmn, beneficiary_accounts ba " +
+                " FROM produce_receipt_payments prp,produce_receipts pr, beneficiary_mobile_numbers bmn, beneficiary_mpower_accounts ba " +
                 " WHERE pr.deliveredBy = prp.beneficiaryId " +
                 " AND pr.prcnId = prp.prcnId " +
                 " AND ba.beneficiaryId = prp.beneficiaryId " +

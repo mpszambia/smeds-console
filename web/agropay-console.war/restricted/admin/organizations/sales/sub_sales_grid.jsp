@@ -26,42 +26,40 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 
     <script type="text/javascript">
         var dhxDataGridView;
         var searchValue;
-        var recordsPerPage = 50;
-        var pagesToDisplay = 10;
+        var groupByInputColumn = 1;
 
-        function setupBankConfirmListsGrid() {
+        function setupTerminalSalesGrid() {
             searchValue = "${param.searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue == "")
-                qString = "<c:url value="displayBankConfirmationListData.jsp"/>?searching=false";
-            else
-                qString = "<c:url value="displayBankConfirmationListData.jsp"/>?searching=true&searchValue=" + searchValue;
-
+            if (searchValue == null || searchValue == ""){
+                qString = "<c:url value="sub_sales_grid_data.jsp"/>?organizationId=${param.organizationId}&searching=false";
+            }else{
+                qString = "<c:url value="sub_sales_grid_data.jsp"/>?organizationId=${param.organizationId}&searching=true&searchValue=" + searchValue;
+            }
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("BCL Code,Disbursement Branch,Total Value,Status,Date");
+            dhxDataGridView.setHeader("Sales Receipt#,Input,Sales Location,Qty,Sale Price,Total,Transaction Time");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("120,180,80,80,*");
+            dhxDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
+            dhxDataGridView.setInitWidths("120,120,180,40,68,60,*");
             dhxDataGridView.setColAlign("left");
-            dhxDataGridView.setColSorting("str");
-            dhxDataGridView.setColSorting("str");
-            dhxDataGridView.enableMultiline(true);
-            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            dhxDataGridView.setPagingSkin("bricks");
-
+            dhxDataGridView.setColSorting("str,str,str,int,int,iny,date");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", displayExistingConfirmationList);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
             dhxDataGridView.loadXML(qString);
+
+
         }
 
         function dataLoadingStarted(grid_obj) {
@@ -72,6 +70,8 @@
         function dataLoadingEnded(grid_obj) {
             //parent is sub_invoicing.jsp
             parent.moduleProgressOff();
+            dhxDataGridView.groupBy(groupByInputColumn,["","#title","","#stat_total","","#stat_total",""]);
+            //dhxDataGridView.collapseAllGroups();
         }
 
         function displayExistingConfirmationList(bclId, celInd) {
@@ -83,10 +83,8 @@
 </head>
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
 <div id="gridbox" style="width:100%;height:350px;background-color:white;margin:0;padding:0;"></div>
-<div id="recinfoArea"></div>
-<div id="pagingArea"></div>
 <script type="text/javascript">
-    setupBankConfirmListsGrid();
+    setupTerminalSalesGrid();
 </script>
 
 </body>

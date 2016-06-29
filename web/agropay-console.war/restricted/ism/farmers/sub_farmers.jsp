@@ -125,9 +125,9 @@
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
         toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateBeneficiary', 8, "&nbsp;Create New Beneficiary", "agropay_beneficiary_add.png",
-                "agropay_beneficiary_add.png");
-        toolbar.setItemToolTip('btnCreateBeneficiary', 'Create a Beneficiary');
+        toolbar.addButton('btnCreateBeneficiary', 8, "&nbsp;Create New Farmer", "people_recipient_add.png",
+                "people_recipient_add.png");
+        toolbar.setItemToolTip('btnCreateBeneficiary', 'Create a Farmer');
 
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnPrintAllBeneficiaries', 10, "&nbsp;Print Beneficiaries", "beneficiary.png",

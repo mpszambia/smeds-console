@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
-<%@ page import="com.ads.agropay.persistence.views.BankConfirmationList" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.TerminalTransactionsResource" %>
+<%@ page import="com.ads.agropay.persistence.views.TerminalTransactionLineItem" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -24,7 +24,7 @@
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
-
+    long organizationId = Long.parseLong(request.getParameter("organizationId"));
     // define variables from incoming columnValuesArray
     String posStart = "";
     if (request.getParameter("posStart") != null) {
@@ -42,47 +42,54 @@
 
     try {
 
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
-        List<BankConfirmationList> bankConfirmationLists = bankConfirmationListResource.getAllPending().getPayload().getValues();
-        if(bankConfirmationLists==null){
-            bankConfirmationLists = new ArrayList<BankConfirmationList>();
+        TerminalTransactionsResource terminalTransactionsResource = ConsoleApplicationCore.getInstance().getTerminalTransactionsResource();
+        List<TerminalTransactionLineItem> terminalTransactionLineItems = terminalTransactionsResource.getOrganizationTransactions(organizationId).getPayload().getValues();
+        if(terminalTransactionLineItems==null){
+            terminalTransactionLineItems = new ArrayList<TerminalTransactionLineItem>();
         }
 
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
-
         // if this is the first query - get total number of records in the query result
         int totalCount = 0;
         if (posStart.equals("0")) {
-            totalCount = bankConfirmationLists.size();
+            totalCount = terminalTransactionLineItems.size();
         } else {
             totalCount = 0;
         }
         SimpleDateFormat sdf = new SimpleDateFormat("MMM d, yyyy HH:mm");
-        NumberFormat numberFormat = new DecimalFormat("###,##0.##");
+        NumberFormat numberFormat = new DecimalFormat("###,###.##");
 
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         long rowId;
         String status;
         String disbursingBankBranch = null;
-        for (BankConfirmationList bankConfirmationList : bankConfirmationLists) {
-            rowId = bankConfirmationList.getBclId();
-            disbursingBankBranch = bankConfirmationList.getDisbursingBankBranch().getLocationName();
+        double total = 0;
+        for (TerminalTransactionLineItem transactionLineItem : terminalTransactionLineItems) {
+            rowId = transactionLineItem.getLineItemId();
+            total =  transactionLineItem.getQuantity()*transactionLineItem.getUnitPriceAtSale();
+            disbursingBankBranch = transactionLineItem.getLocation().getLocationName();
             out.println("<row id='" + rowId + "'>");
             out.println("<cell>");
-            out.println(bankConfirmationList.getBclCode());
+            out.println(transactionLineItem.getParentSale().getReceiptNumber());
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(transactionLineItem.getInput().getInputName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(disbursingBankBranch);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(numberFormat.format(bankConfirmationList.getTotalValue().doubleValue()));
+            out.println(numberFormat.format(transactionLineItem.getQuantity()));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(bankConfirmationList.getDualControlStatus());
+            out.println(numberFormat.format(transactionLineItem.getUnitPriceAtSale()));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(sdf.format(bankConfirmationList.getCreationTime()));
+            out.println(numberFormat.format(total));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(sdf.format(transactionLineItem.getCreationTime()));
             out.println("</cell>");
             out.println("</row>");
         }

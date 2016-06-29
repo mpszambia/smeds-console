@@ -60,11 +60,11 @@
     <script>
 
         var dhxTabbar;
-        var dhxFSMApplicationTab, dhxISMApplicationTab;
+        var dhxAdminApplicationTab,dhxFSMApplicationTab, dhxISMApplicationTab;
         var   registeredOwnersGrid, registeredDriversGrid,
                 registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-                registeredVehicleLayout, applicationLayout, fsmCell,ismCell, foldersCell, topCell,
-                titleCell,loadedFSMApplications, loadedISMApplications;
+                registeredVehicleLayout, applicationLayout, adminCell,fsmCell,ismCell, foldersCell, topCell,
+                titleCell,loadedCTMApplications, loadedISMApplications,loadedAdminApplications;
 
         var topCellHeight = 50;
         var ribbonCellHeight = 70;
@@ -81,11 +81,26 @@
 
         function displayModule(applicationName,moduleId, moduleUrl,dynamic) {
 
-            if(applicationName=='ctm') {
+            if(applicationName=='admin') {
 
-                if (loadedFSMApplications[moduleId] == null) { //if not loaded yet
+                if (loadedAdminApplications[moduleId] == null) { //if not loaded yet
                     //load it
-                    loadedFSMApplications[moduleId] = moduleUrl;
+                    loadedAdminApplications[moduleId] = moduleUrl;
+                    adminCell.view(moduleId).attachURL(moduleUrl);
+                    dynamic = false;
+                }
+
+                if (dynamic) {
+                    adminCell.view(moduleId).attachURL(moduleUrl);
+                }
+
+                adminCell.view(moduleId).setActive();
+
+            }else if(applicationName=='ctm') {
+
+                if (loadedCTMApplications[moduleId] == null) { //if not loaded yet
+                    //load it
+                    loadedCTMApplications[moduleId] = moduleUrl;
                     fsmCell.view(moduleId).attachURL(moduleUrl);
                     dynamic = false;
                 }
@@ -118,14 +133,20 @@
 
         function setupTabBar(dhxLayoutCenter) {
 
-            loadedFSMApplications = new Array();
+            loadedAdminApplications = new Array();
+            loadedCTMApplications = new Array();
             loadedISMApplications = new Array();
 
-            //searchField = (searchField != null) ? searchField : "";
             dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
+            dhxTabbar.addTab("adminTab", "Administration", "200px");
             dhxTabbar.addTab("ismTab", "Input Supply Management", "200px");
             dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+
+            dhxAdminApplicationTab = dhxTabbar.cells('adminTab').attachLayout("2E");
+            setUpModuleRibbonCell("<c:url value="/restricted/admin/adminServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxAdminApplicationTab);
+            setUpADMINApplicationsCell('ADMIN',dhxAdminApplicationTab);
+
 
             dhxFSMApplicationTab = dhxTabbar.cells('ctmTab').attachLayout("2E");
             setUpModuleRibbonCell("<c:url value="/restricted/ctm/ctmServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxFSMApplicationTab);
@@ -136,6 +157,7 @@
             setUpISMApplicationsCell('ISM',dhxISMApplicationTab);
 
             /*run the following code to make both tabs look good*/
+            dhxTabbar.setTabActive('adminTab');
             dhxTabbar.setTabActive('ctmTab');
             dhxTabbar.setTabActive('ismTab');
 
@@ -153,6 +175,12 @@
             titleCell.fixSize(true, true);
         }
 
+        function setUpADMINApplicationsCell(name,tabbedPane) {
+            adminCell = tabbedPane.cells('b');
+            adminCell.showHeader();
+            adminCell.setText(name+' Application Version ${version}');
+
+        }
         function setUpFSMApplicationsCell(name,tabbedPane) {
             fsmCell = tabbedPane.cells('b');
             fsmCell.showHeader();
@@ -169,20 +197,22 @@
 
         function setActiveTab(){
             //now let's see what the user was looking at last before we set the active
-            var activeTab =  '${cookie.LastViewedTab.value}';
+            var activeTab =  '${cookie.LastViewedApplicationTab.value}';
             if(activeTab){
-                if(activeTab.indexOf('ismTab')>-1){
+                if(activeTab.indexOf('adminTab')>-1){
+                    dhxTabbar.setTabActive('adminTab');
+                }else if(activeTab.indexOf('ismTab')>-1){
                     dhxTabbar.setTabActive('ismTab');
-                }else{
+                }else if(activeTab.indexOf('ctmTab')>-1){
                     dhxTabbar.setTabActive('ctmTab');
                 }
             }else{
-                dhxTabbar.setTabActive('ctmTab');
+                dhxTabbar.setTabActive('adminTab');
             }
             return true;
         }
         function setActiveTabCookie(tabId,lastId){
-            var cookieEntry = 'LastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
+            var cookieEntry = 'LastViewedApplicationTab='+tabId+'; expires=${cookieExpiry}; path=/';
             document.cookie = cookieEntry;
             return true;
         }

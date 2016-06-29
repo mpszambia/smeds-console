@@ -58,9 +58,9 @@
         }
 
         function setupBankConfirmationListGrid() {
-            dhxLayoutCenter.cells("a").setText("Current Bank Confirmation Lists");
+            dhxLayoutCenter.cells("a").setText("${param.organizationName} Input Sales to-date");
             dhxLayoutCenter.cells("a").showHeader();
-            populateBCLGrid(searchValue);
+            populateSalesGrid(searchValue);
 
         }
 
@@ -71,9 +71,8 @@
 
         function setupModuleToolBar(toolbar) {
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-
-            toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
-            toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');
+          /*  toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
+            toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');*/
             toolbar.addSeparator("sep1", 1);
             toolbar.addButton('btnSearch', 2, "", "view.png", "view.png");
             toolbar.disableItem("btnSearch");
@@ -91,26 +90,23 @@
             if (itemId == 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
 
-                populateBCLGrid(searchValue);
+                populateSalesGrid(searchValue);
             }
         }
 
-        function populateBCLGrid(searchValue) {
+        function populateSalesGrid(searchValue) {
             moduleProgressOn();
-            var gridUrl = "<c:url value="displayBankConfirmationListGrid.jsp"/>?searchValue=" + searchValue;
+            var gridUrl = "<c:url value="sub_sales_grid.jsp"/>?organizationId=${param.organizationId}&searchValue=" + searchValue;
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
             moduleProgressOff();
         }
-        function displayBankConfirmationList(satelliteId) {
-            alert("displayBankConfirmationList");
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=free&satelliteId=' + satelliteId);
-        }
+
 
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                populateBCLGrid(searchValue);
+                populateSalesGrid(searchValue);
                 loadNoContext();
             }
             else if (buttonId == 'btnNew') {
@@ -121,15 +117,12 @@
         function createNewBankConfirmationList() {
             var createForm = '<c:url value="createBankConfirmationList.jsp"/> ';
             dhxLayoutCenter.cells("b").attachURL(createForm);
-            refreshBCLGrid();
+            refreshSalesGrid();
         }
 
-        function displayExistingBankConfirmationList(bclId) {
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=committed&bclId=' + bclId);
-        }
 
-        function refreshBCLGrid(){
-            populateBCLGrid('');
+        function refreshSalesGrid(){
+            populateSalesGrid('');
         }
 
         function moduleProgressOn() {

@@ -77,7 +77,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Beneficiary</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Farmer</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
@@ -86,7 +86,7 @@
                 <td width="33%" valign="top">
                     <div id="vehicleSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Beneficiary Search</legend>
+                            <legend>Farmer Search</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
@@ -120,7 +120,7 @@
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <div id="vehicleDataPage" style="display:none">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Beneficiary Data Entry Form</legend>
+                            <legend>Farmer Data Entry Form</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
@@ -289,7 +289,7 @@
                     <%--this section is displayed if the beneficiary already exists within the system--%>
                     <div id="existingVehicleDataPage" style="display:none">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Beneficiary Details</legend>
+                            <legend>Farmer Details</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>

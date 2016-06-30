@@ -47,17 +47,17 @@
             catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
                     " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
                     " WHERE o.organizationId = ip.productOwner  "+
-                    " AND sp.productId = ip.productId  "+
-                    " AND pt.typeId = ip.productType " +
+                    " AND sp.productId = ip.inputId  "+
+                    " AND pt.typeId = ip.inputType " +
                     " AND sp.schemeId =  "+schemeId;
         } else {
             catalogQuery = "SELECT ip.*,o.organizationName, pt.productType as typeOfInput" +
                     " FROM scheme_organizations so, organizations o,product_types pt, inputs ip " +
                     " WHERE so.organizationId = o.organizationId " +
                     " AND ip.productOwner = o.organizationId " +
-                    " AND pt.typeId = ip.productType " +
+                    " AND pt.typeId = ip.inputType " +
                     " AND so.schemeId = " +schemeId+
-                    " AND ip.productId NOT IN (SELECT sp.productId FROM scheme_inputs sp)";
+                    " AND ip.inputId NOT IN (SELECT sp.productId FROM scheme_inputs sp)";
         }
         String userConstraint = "";
         catalogQuery += userConstraint;
@@ -69,7 +69,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND productName like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND inputName like '%" + fieldValue + "%' ";
             catalogQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -84,19 +84,19 @@
             resultSet.close();
         }
         //add order by
-        catalogQuery += " ORDER BY productName ASC  ";
+        catalogQuery += " ORDER BY inputName ASC  ";
         //and limit statements
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
-        long productId;
-        String productName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
+        long inputId;
+        String inputName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            productId = resultSet.getLong("productId");
-            productName = resultSet.getString("productName");
+            inputId = resultSet.getLong("inputId");
+            inputName = resultSet.getString("inputName");
             productType = resultSet.getString("typeOfInput");
             organizationName = resultSet.getString("organizationName");
             unitPrice = resultSet.getString("unitPrice");
@@ -104,18 +104,17 @@
                 schemeCost = resultSet.getString("schemeCost");
                 allocationQty = resultSet.getString("allocationQty");
             }
-            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if (schemeRegisteredInputs) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + productId + "'>");
+            out.println("<row id='" + inputId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(productType);

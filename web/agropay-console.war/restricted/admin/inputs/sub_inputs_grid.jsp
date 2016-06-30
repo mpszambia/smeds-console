@@ -59,7 +59,7 @@
     var brickCount = 30;
     var supplierColumn = 3;
 
-    var dataUrl = '<c:url value="sub_list_inputs_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupProductsGrid() {
         searchField = "${searchField}";

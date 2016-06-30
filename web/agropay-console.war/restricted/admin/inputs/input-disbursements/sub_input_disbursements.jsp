@@ -53,39 +53,16 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_disbursements_grid.jsp?schemeId=${param.schemeId}"/>';
-    var harvestedGridUrl = '<c:url value="sub_disbursements_grid.jsp?schemeId=${param.schemeId}"/>';
+    var gridUrl = '<c:url value="sub_input_disbursements_grid.jsp?productId=${param.productId}"/>';
+    var harvestedGridUrl = '<c:url value="sub_input_disbursements_grid.jsp?productId=${param.productId}"/>';
 
-    var dataUrl = '<c:url value="sub_disbursements_grid_data.jsp"/>?schemeId=${param.schemeId}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_input_disbursements_grid_data.jsp"/>?productId=${param.productId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
 
     function setupLayout() {
         setupInnerLayout();
     }
 
-    function setupLoadGrid() {
-        var qString;
-        dhxDataGridView = new dhtmlXGridObject('gridbox');
-        dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,PRCN#,Product,Qty,Satellite,District, Name, NRC, Date");
-        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,int,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("45,20,70,70,45,160,160,110,80,*");
-        dhxDataGridView.setColAlign("left");
-        dhxDataGridView.enableMultiline(true);
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
-
-
-        dhxDataGridView.init();
-        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxDataGridView.loadXML(qString);
-
-    }
 
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();

@@ -142,14 +142,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${input.inputId}&productId=1"/>","xml");
     }
 
-
     function doOnLoad() {
         applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
         moduleProgressOn();
         setupTabBar(applicationLayout);
         moduleProgressOff();
     }
-
 
     function setupTabBar(dhxLayoutCenter) {
 
@@ -159,7 +157,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
         dhxTabbar.addTab("farmersTab", "Purchasing Farmers", "150");
         dhxTabbar.addTab("schemesTab", "Input Schemes", "100px");
-        dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements Viewer", "170px");
+        dhxTabbar.addTab("inputDisbursementsTab", "Sales & Disbursements", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
@@ -167,9 +165,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDistributionLinkagesTab('distributionTab',dhxTabbar);
         setUpFarmersTab('farmersTab',dhxTabbar);
         setUpInputSchemesTab('schemesTab',dhxTabbar);
-        /*
         setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
-        */
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
@@ -253,7 +249,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDisbursementsTab = tabbar.cells(name).attachLayout("1C");
         disbursementsCell = dhxDisbursementsTab.cells('a');
         disbursementsCell.hideHeader();
-        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_disbursements.jsp?productId=${param.productId}"/>");
+        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_input_disbursements.jsp?productId=${param.productId}"/>");
 
     }
 

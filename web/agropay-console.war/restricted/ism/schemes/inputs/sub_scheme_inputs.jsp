@@ -111,12 +111,13 @@
         }
         dhxSuppliersDataGridView.clearAll();
         dhxSuppliersDataGridView.loadXML(dataUrl);
-        dhxSuppliersDataGridView.groupBy(3);
+
 
     }
 
     function refreshGrids(){
         setupAgroPayInputsGrid(false);
+        setupSchemeInputsGrid(false);
     }
 
 
@@ -253,7 +254,8 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-
+        dhxSuppliersDataGridView.groupBy(3);
+        dhxSuppliersDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {

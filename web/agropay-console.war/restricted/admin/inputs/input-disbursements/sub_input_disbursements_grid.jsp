@@ -56,19 +56,20 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 30;
+    var districtColumn = 4;
 
-    var dataUrl = '<c:url value="sub_disbursements_grid_data.jsp"/>?schemeId=${param.schemeId}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_input_disbursements_grid_data.jsp"/>?productId=${param.productId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupDisbursementsGrid() {
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Input, NRC,Town,District,Input,Allocation,Allocation Date,Collected,Last Collection Date,Collected From");
+        dhxDataGridView.setHeader("&nbsp;,Buyer, NRC,Town,District,Input,Allocation,Allocation Date,Collected,Last On Date,Collected From");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,date,str,date,str");
-        dhxDataGridView.setInitWidths("20,140,70,100,90,130,65,120,65,*,220");
+        dhxDataGridView.setInitWidths("20,140,70,100,90,130,65,120,65,*,*");
         dhxDataGridView.setColAlign("left,left,left,center,center,center,center,center,center,left,left");
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
@@ -79,7 +80,7 @@
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(dataUrl);
-        dhxDataGridView.groupBy(5);
+
 
     }
 
@@ -89,6 +90,8 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
+        dhxDataGridView.groupBy(districtColumn);
+        dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {
@@ -104,7 +107,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupDisbursementsGrid();
 </script>
 </body>
 </html>

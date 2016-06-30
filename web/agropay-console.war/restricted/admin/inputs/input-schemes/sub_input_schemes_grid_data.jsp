@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -42,12 +41,13 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String catalogQuery = "";
 
-        catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
-                " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
-                " WHERE o.organizationId = ip.productOwner  "+
-                " AND sp.productId = ip.productId  "+
-                " AND pt.typeId = ip.productType " +
-                " AND sp.productId =  "+ productId;
+        catalogQuery = " SELECT ip.*,o.organizationName,s.schemeName,it.inputType as typeName, si.schemeCost, si.allocationQty " +
+                " FROM scheme_inputs si, schemes s, inputs ip, input_types it, organizations o " +
+                " WHERE si.schemeId = s.schemeId " +
+                " AND ip.inputId = si.productId " +
+                " AND it.typeId = ip.inputType " +
+                " AND o.organizationId = s.schemeOwner " +
+                " AND si.productId = "+ productId;
 
         String userConstraint = "";
         catalogQuery += userConstraint;
@@ -59,7 +59,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND productName like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND inputName like '%" + fieldValue + "%' ";
             catalogQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -74,24 +74,26 @@
             resultSet.close();
         }
         //add order by
-        catalogQuery += " ORDER BY productName ASC  ";
+        catalogQuery += " ORDER BY inputName ASC  ";
         //and limit statements
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
-        String productName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
+        String inputName,schemeName, productType,uom, unitPrice="0",schemePrice = "0",allocationQty="0", schemeOwner;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            productId = resultSet.getLong("productId");
-            productName = resultSet.getString("productName");
-            productType = resultSet.getString("typeOfInput");
-            organizationName = resultSet.getString("organizationName");
+            productId = resultSet.getLong("inputId");
+            inputName = resultSet.getString("inputName");
+            productType = resultSet.getString("typeName");
+            schemeOwner = resultSet.getString("organizationName");
             unitPrice = resultSet.getString("unitPrice");
-            schemeCost = resultSet.getString("schemeCost");
+            schemeName = resultSet.getString("schemeName");
+            schemePrice = resultSet.getString("schemeCost");
             allocationQty = resultSet.getString("allocationQty");
-            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+            uom = resultSet.getString("uom");
+            //String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if (true) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
@@ -102,22 +104,25 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(productType);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(organizationName));
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(unitPrice);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(schemeCost);
+            out.println(schemeName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(allocationQty);
+            out.println(schemeOwner);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(schemePrice);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(allocationQty+" "+uom);
             out.println("</cell>");
             out.println("</row>");
         }

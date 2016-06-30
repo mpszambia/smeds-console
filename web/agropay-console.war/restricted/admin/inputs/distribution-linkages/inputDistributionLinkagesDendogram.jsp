@@ -43,7 +43,7 @@
             .append("g")
             .attr("transform", "translate(250,0)");
 
-    d3.json("generateDendogramFlareData.jsp?schemeId=${param.schemeId}", function(error, root) {
+    d3.json("generateDistributionDendogramFlareData.jsp?productId=${param.productId}", function(error, root) {
         if (error) throw error;
 
         var nodes = cluster.nodes(root), links = cluster.links(nodes);

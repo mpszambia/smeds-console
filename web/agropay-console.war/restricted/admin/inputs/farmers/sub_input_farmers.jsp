@@ -36,8 +36,8 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var unregisteredGridUrl = '<c:url value="sub_scheme_beneficiaries_grid.jsp?schemeId=${param.schemeId}&registered=false"/>';
-    var registeredGridUrl = '<c:url value="sub_scheme_beneficiaries_grid.jsp?schemeId=${param.schemeId}&registered=true"/>';
+    var virginGridUrl = '<c:url value="sub_input_farmers_grid.jsp?productId=${param.productId}&purchased=false"/>';
+    var previouslyPurchasedGridUrl = '<c:url value="sub_input_farmers_grid.jsp?productId=${param.productId}&purchased=true"/>';
 
 
     function setupLayout() {
@@ -61,7 +61,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         loadAgroPayFarmersGrid();
-        loadSchemeFarmersGrid();
+        loadPreviousPurchasesFarmersGrid();
         return true;
     }
 
@@ -73,15 +73,15 @@
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("AgroPay Registered Farmers");
-        var url = unregisteredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
+        var url = virginGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function loadSchemeFarmersGrid() {
+    function loadPreviousPurchasesFarmersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("${param.schemeName} Farmers");
-        var url = registeredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("b").setText("Previous Purchasers of ${param.inputName}");
+        var url = previouslyPurchasedGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("b").attachURL(url);
     }
 
@@ -145,7 +145,7 @@
     function searchFarmers(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
 
-        var url = unregisteredGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
+        var url = virginGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -183,7 +183,7 @@
     }
 
     function displayBeneficiaryDetails(beneficiaryId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewBeneficiaryDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
     }
 
     function setFilterMode(filterMode) {

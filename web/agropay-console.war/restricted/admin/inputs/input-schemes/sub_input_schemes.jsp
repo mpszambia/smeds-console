@@ -89,11 +89,12 @@
     }
 
     function setupAgroPayInputsGrid(initialize) {
-        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=false&count=' + displayRows + '&searching=${param.agentSearch}';
+
+        var dataUrl = '<c:url value="sub_input_schemes_grid_data.jsp"/>?productId=${param.productId}&registered=true&count=' + displayRows + '&searching=${param.agentSearch}';
 
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
-            dhxLayoutCenter.cells("a").setText("${param.schemeName} Registered Input Supplier Products");
+            dhxLayoutCenter.cells("a").setText("Schemes Registered On");
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);
@@ -129,7 +130,7 @@
 
     function setupSchemeInputsGrid(initialize) {
 
-        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=true&count=' + displayRows + '&searching=${param.agentSearch}';
+        var dataUrl = '<c:url value="sub_input_schemes_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=true&count=' + displayRows + '&searching=${param.agentSearch}';
 
         if(initialize){
 

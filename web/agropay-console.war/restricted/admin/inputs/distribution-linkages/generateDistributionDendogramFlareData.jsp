@@ -34,11 +34,11 @@
                 .writeStartArray("children")
                /*Add the holding depots*/
                 .writeStartObject()
-                .write("name", LocationType.HOLDING_DEPOT.getName()+"s")
+                .write("name", LocationType.REGIONAL_OFFICE.getName()+"s")
                 .writeStartArray("children");
 
         for (Location location : inputLocations) {
-            if (location.getLocationType() == LocationType.HOLDING_DEPOT) {
+            if (location.getLocationType() == LocationType.REGIONAL_OFFICE) {
                 generator.writeStartObject()
                         .write("name", location.getLocationName())
                         .write("size", 3534)
@@ -50,10 +50,10 @@
             /*End the holding depot*/
             /*Add the retail outlets*/
         generator.writeStartObject()
-                .write("name", LocationType.RETAIL_OUTLET.getName()+"s")
+                .write("name", LocationType.HOLDING_DEPOT.getName()+"s")
                 .writeStartArray("children");
         for (Location location : inputLocations) {
-            if (location.getLocationType() == LocationType.RETAIL_OUTLET) {
+            if (location.getLocationType() == LocationType.HOLDING_DEPOT) {
                 generator.writeStartObject()
                         .write("name", location.getLocationName())
                         .write("size", 3534)
@@ -65,10 +65,10 @@
             /*End the retail outlets*/
             /*Add the regional offices*/
         generator.writeStartObject()
-                .write("name",LocationType.REGIONAL_OFFICE.getName()+"s")
+                .write("name",LocationType.RETAIL_OUTLET.getName()+"s")
                 .writeStartArray("children");
         for (Location location : inputLocations) {
-            if (location.getLocationType() == LocationType.REGIONAL_OFFICE) {
+            if (location.getLocationType() == LocationType.RETAIL_OUTLET) {
                 generator.writeStartObject()
                         .write("name", location.getLocationName())
                         .write("size", 3534)

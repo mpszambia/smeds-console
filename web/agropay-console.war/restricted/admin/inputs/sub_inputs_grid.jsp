@@ -75,22 +75,25 @@
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
         dhxDataGridView.setInitWidths("20,150,150,220,80,120,*");
-        dhxDataGridView.setColAlign("left,left,left,left,right,right,left");
+        dhxDataGridView.setColAlign("left,left,left,left,right,center,left");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
-        dhxDataGridView.groupBy(supplierColumn); //district
-        dhxDataGridView.collapseAllGroups();
+
 
     }
 
     function dataLoadingStarted(grid_obj) {
+        parent.moduleProgressOn();
     }
 
     function dataLoadingEnded(grid_obj) {
+        dhxDataGridView.groupBy(supplierColumn); //district
+        dhxDataGridView.collapseAllGroups();
+        parent.moduleProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {

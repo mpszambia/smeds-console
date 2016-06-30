@@ -1,4 +1,6 @@
 
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
@@ -32,6 +34,9 @@
     pageContext.setAttribute("month",month);
     String pageColor = "#e6f5fb";
     pageContext.setAttribute("pageColor",pageColor);
+    Long productId = Long.valueOf(request.getParameter("productId"));
+    Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+    pageContext.setAttribute("input",input);
 
 
 %>
@@ -71,7 +76,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
-    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
+    var provinceDataUrl = '<c:url value="data/input_volume_data.jsp"/>';
     var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
 
     var searchProvince = 5;
@@ -135,7 +140,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
                 width:10
             },
             xAxis:{
-                title: locationName+" Maize Snapshot ",
+                title: locationName+" ${input.inputName} Snapshot ",
                 template: "#stockState#",
                 lines: true
             },
@@ -181,7 +186,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: " National Maize Stock Levels",
+                title: " National ${input.inputName} Stock Levels",
                 template: "#province#",
                 lines: true
 
@@ -242,7 +247,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: provinceName+" Maize Stock Levels" ,
+                title: provinceName+" ${input.inputName} Stock Levels" ,
                 template: "#locationCode#",
                 lines: true
 

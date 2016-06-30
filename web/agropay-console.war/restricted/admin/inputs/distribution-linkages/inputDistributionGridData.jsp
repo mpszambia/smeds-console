@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -23,13 +24,17 @@
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
-    PreparedStatement mySchemeLinkagePreparedStatement = null;
-    ResultSet organizationsResultSet = null, mySchemeLinkageResult = null;
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    Long schemeOwnerId = Long.valueOf(request.getParameter("schemeOwnerId"));
-    //Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(schemeOwnerId).getPayload();
+    PreparedStatement myLocationCntPreparedStatement = null;
+    ResultSet organizationsResultSet = null, myLocationCntResult = null;
+    Long productId = Long.valueOf(request.getParameter("productId"));
+    System.out.println("productId = " + productId);
+    Long serviceRecipientId = Long.valueOf(request.getParameter("serviceRecipientId"));
+    System.out.println("serviceRecipientId = " + serviceRecipientId);
+    //Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(serviceRecipientId).getPayload();
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
+    BusinessLinkType serviceType = BusinessLinkType.DISTRIBUTION;
+
 
     if (posStart == null) {
         posStart = "0";
@@ -40,21 +45,23 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String organizationsQuery = "SELECT * from organizations o where o.organizationId <> "+ schemeOwnerId;
+        String productDistributorQuery = "SELECT p.* " +
+                "FROM business_links bl, organizations p " +
+                "WHERE bl.businessLinkType = '" +serviceType.getType()+"'"+
+                "AND p.organizationId = bl.providerId " +
+                "AND bl.recipientId = "+ serviceRecipientId;
         String userConstraint = "";
-        organizationsQuery += userConstraint;
+        productDistributorQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM ("+productDistributorQuery+") as tbl";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
-        String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
-                " FROM scheme_business_links sbl, business_links bl " +
-                " WHERE sbl.linkId = bl.businessLinkId " +
-                " AND sbl.schemeId = ? "+
-                " AND bl.providerId = ? ";
+         /*query for number of locations that the distributor has*/
+        String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLocationCnt " +
+                " FROM locations l " +
+                " WHERE l.parentOrganizationId = ? ";
 
 
-        mySchemeLinkagePreparedStatement = connection.prepareStatement(mySchemeLinkagesQuery);
+        myLocationCntPreparedStatement = connection.prepareStatement(mySchemeLinkagesQuery);
 
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -65,19 +72,19 @@
             organizationsResultSet.close();
         }
         //add order by
-        organizationsQuery += " ORDER BY organizationType,organizationName ASC  ";
+        productDistributorQuery += " ORDER BY organizationType,organizationName ASC  ";
         //and limit statements
-        organizationsQuery += " LIMIT " + posStart + "," + count;
+        productDistributorQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         int number = Integer.parseInt(posStart)+1;
-        int  mySchemeLinkageCnt = 0;
+        int  myLocationCnt = 0;
         String organizationName,creationTime;
         long organizationId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
         String img = null;
         int checked = 0;
-        organizationsResultSet = statement.executeQuery(organizationsQuery);
+        organizationsResultSet = statement.executeQuery(productDistributorQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (organizationsResultSet.next()) {
             organizationId = organizationsResultSet.getLong("organizationId");
@@ -85,14 +92,13 @@
             type = OrganizationType.resolve(organizationsResultSet.getString("organizationType"));
             creationTime = dateFormat.format(organizationsResultSet.getTimestamp("creationTime"));
 
-            mySchemeLinkagePreparedStatement.setLong(1, schemeId);
-            mySchemeLinkagePreparedStatement.setLong(2, organizationId);
-            mySchemeLinkageResult =  mySchemeLinkagePreparedStatement.executeQuery();
-            while(mySchemeLinkageResult.next()){
-                mySchemeLinkageCnt = mySchemeLinkageResult.getInt("myLinkageCnt");
+            myLocationCntPreparedStatement.setLong(1, organizationId);
+            myLocationCntResult =  myLocationCntPreparedStatement.executeQuery();
+            while(myLocationCntResult.next()){
+                myLocationCnt = myLocationCntResult.getInt("myLocationCnt");
             }
 
-            if (mySchemeLinkageCnt > 0) {
+            if (myLocationCnt > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 checked = 1;
             } else {
@@ -114,9 +120,12 @@
             out.println(type.getName());
             out.println("</cell>");
             out.println("<cell>");
+            out.println(myLocationCnt);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+           /* out.println("<cell>"+checked+"</cell>");*/
             out.println("</row>");
             number++;
         }
@@ -130,13 +139,13 @@
             if (organizationsResultSet != null) {
                 organizationsResultSet.close();
             }
-            if (mySchemeLinkageResult != null) {
-                mySchemeLinkageResult.close();
+            if (myLocationCntResult != null) {
+                myLocationCntResult.close();
             }
             if (statement != null)
                 statement.close();
-            if (mySchemeLinkagePreparedStatement != null)
-                mySchemeLinkagePreparedStatement.close();
+            if (myLocationCntPreparedStatement != null)
+                myLocationCntPreparedStatement.close();
             if (connection != null)
                 connection.close();
 

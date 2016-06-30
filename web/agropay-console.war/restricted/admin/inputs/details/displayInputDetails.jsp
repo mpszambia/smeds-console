@@ -8,7 +8,7 @@
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
-    Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplier()).getPayload();
+    Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplierId()).getPayload();
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("inputSupplier", inputSupplier);
 
@@ -212,7 +212,7 @@
                             <tr>
                                 <td>&nbsp;</td>
                                 <td valign="top" colspan="4" >
-                                    <b>Description:</b> ${input.productDescription}
+                                    <b>Description:</b> ${input.inputDescription}
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>

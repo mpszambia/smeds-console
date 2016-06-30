@@ -42,7 +42,7 @@
     try {
         String productsQuery = "SELECT inp.*, it.inputType as productTypeName, o.organizationName" +
                 "  FROM inputs inp, input_types it, organizations o " +
-                "  WHERE inp.productType = it.typeId " +
+                "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = inp.productOwner ";
         String userConstraint = "";
         productsQuery += userConstraint;
@@ -53,7 +53,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
             if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND inp.productName like '%" + fieldValue + "%' OR it.inputType like '%"+fieldValue+"%' ";
+            String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.inputType like '%"+fieldValue+"%' ";
             productsQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
@@ -68,7 +68,7 @@
             resultSet.close();
         }
         //add order by
-        productsQuery += " ORDER BY  inp.productType DESC  ";
+        productsQuery += " ORDER BY  inp.inputType DESC  ";
         //and limit statements
         productsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -85,8 +85,8 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            productId = resultSet.getLong("productId");
-            productName = resultSet.getString("productName");
+            productId = resultSet.getLong("inputId");
+            productName = resultSet.getString("inputName");
             productType = resultSet.getString("productTypeName");
             productOwner = resultSet.getString("o.organizationName");
             unitPrice = resultSet.getDouble("unitPrice");

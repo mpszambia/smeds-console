@@ -85,8 +85,6 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-
-
     function setupToolBar(toolbar) {
 
         stateMap = new Array();
@@ -205,11 +203,11 @@
     }
 
     function moduleProgressOn() {
-        parent.applicationProgressOn();
+        dhxModuleLayout.progressOn();
     }
 
     function moduleProgressOff() {
-        parent.applicationProgressOff();
+        dhxModuleLayout.progressOff();
     }
 
 

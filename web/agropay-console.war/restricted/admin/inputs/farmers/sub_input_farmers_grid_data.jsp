@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -25,9 +26,8 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Boolean schemeRegisteredInputs = Boolean.valueOf(request.getParameter("registered"));
+    Boolean purchased = Boolean.valueOf(request.getParameter("purchased"));
     Long productId = Long.valueOf(request.getParameter("productId"));
-
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -41,36 +41,36 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
-        String catalogQuery = "";
+        String farmersQuery = "";
 
-        if (schemeRegisteredInputs) {
-            catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
-                    " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
-                    " WHERE o.organizationId = ip.productOwner  "+
-                    " AND sp.productId = ip.productId  "+
-                    " AND pt.typeId = ip.productType " +
-                    " AND sp.schemeId =  "+ productId;
+        if (purchased) {
+            farmersQuery = "SELECT b.beneficiaryId, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+                    " FROM terminal_transactions tt, terminal_transaction_items tti, beneficiaries b, inputs ip,towns t, beneficiary_mobile_numbers bmn " +
+                    " WHERE tt.transactionId = tti.parentSaleId " +
+                    " AND b.beneficiaryId = tt.payeeId " +
+                    " AND tti.productId = ip.inputId " +
+                    " AND b.town = t.townId " +
+                    " AND bmn.beneficiaryId = b.beneficiaryId"+
+                    " AND tti.productId = "+ productId;
         } else {
-            catalogQuery = "SELECT ip.*,o.organizationName, pt.productType as typeOfInput" +
-                    " FROM scheme_organizations so, organizations o,product_types pt, inputs ip " +
-                    " WHERE so.organizationId = o.organizationId " +
-                    " AND ip.productOwner = o.organizationId " +
-                    " AND pt.typeId = ip.productType " +
-                    " AND so.schemeId = " + productId +
-                    " AND ip.productId NOT IN (SELECT sp.productId FROM scheme_inputs sp)";
+            farmersQuery = "select b.beneficiaryId, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+                    " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
+                    " where b.town = t.townId " +
+                    " AND bmn.beneficiaryId = b.beneficiaryId"+
+                    " AND b.beneficiaryId NOT IN (SELECT tt.payeeId FROM terminal_transactions tt)";
         }
         String userConstraint = "";
-        catalogQuery += userConstraint;
+        farmersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+catalogQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND productName like '%" + fieldValue + "%' ";
-            catalogQuery += fieldConstraint;
+            String fieldConstraint = " AND NRC like '%" + fieldValue + "%' ";
+            farmersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -84,55 +84,59 @@
             resultSet.close();
         }
         //add order by
-        catalogQuery += " ORDER BY productName ASC  ";
+        farmersQuery += " ORDER BY townName,lastName DESC  ";
         //and limit statements
-        catalogQuery += " LIMIT " + posStart + "," + count;
+        farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(catalogQuery);
-        String productName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
+        resultSet = statement.executeQuery(farmersQuery);
+        long beneficiaryId,agropayMPowerRefId;
+        String lastName, firstName, qty, phoneNumber, town, gender;
         String contextPath = application.getContextPath();
+        Boolean hasBankAccount = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            productId = resultSet.getLong("productId");
-            productName = resultSet.getString("productName");
-            productType = resultSet.getString("typeOfInput");
-            organizationName = resultSet.getString("organizationName");
-            unitPrice = resultSet.getString("unitPrice");
-            if(schemeRegisteredInputs) {
-                schemeCost = resultSet.getString("schemeCost");
-                allocationQty = resultSet.getString("allocationQty");
+            beneficiaryId = resultSet.getLong("beneficiaryId");
+            agropayMPowerRefId = resultSet.getLong("agropayMPowerRefId");
+            lastName = resultSet.getString("lastName");
+            firstName = resultSet.getString("firstName");
+            gender = resultSet.getString("gender");
+            town = resultSet.getString("town");
+            phoneNumber = resultSet.getString("phoneNumber");
+
+            if (phoneNumber == null || phoneNumber.length() < 1) {
+                phoneNumber = "-";
             }
-            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
-            if (schemeRegisteredInputs) {
+
+            if (gender == null || gender.length() < 1) {
+                gender = "Unknown";
+            } else {
+                gender = Gender.resolve(gender).toString();
+            }
+
+
+            if (agropayMPowerRefId > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + productId + "'>");
+            String fullName = firstName + " " + lastName;
+            out.println("<row id='" + beneficiaryId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
+            out.println(StringEscaper.escapeXMLForMozilla(fullName));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productType);
+            out.println(StringEscaper.escapeXMLForMozilla(phoneNumber));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(organizationName));
+            out.println(gender);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(unitPrice);
+            out.println(town);
             out.println("</cell>");
-            if(schemeRegisteredInputs){
-                out.println("<cell>");
-                out.println(schemeCost);
-                out.println("</cell>");
-                out.println("<cell>");
-                out.println(allocationQty);
-                out.println("</cell>");
-            }
             out.println("</row>");
         }
 

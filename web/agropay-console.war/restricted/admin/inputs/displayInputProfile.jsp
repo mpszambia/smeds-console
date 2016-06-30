@@ -154,20 +154,22 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Scheme Details", "120px");
+        dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "120px");
         dhxTabbar.addTab("dashboardTab", "Sales Dashboard", "120px");
         dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
-        dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
-        dhxTabbar.addTab("schemesTab", "Scheme Inputs", "100px");
+        dhxTabbar.addTab("farmersTab", "Purchasing Farmers", "150");
+        dhxTabbar.addTab("schemesTab", "Input Schemes", "100px");
         dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements Viewer", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpDistributionLinkagesTab('distributionTab',dhxTabbar);
-        setUpInputsTab('schemesTab',dhxTabbar);
+        setUpFarmersTab('farmersTab',dhxTabbar);
+        setUpInputSchemesTab('schemesTab',dhxTabbar);
+        /*
         setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
-        setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
+        */
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
@@ -175,7 +177,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('distributionTab');
         dhxTabbar.setTabActive('schemesTab');
         dhxTabbar.setTabActive('inputDisbursementsTab');
-        dhxTabbar.setTabActive('beneficiariesTab');
+        dhxTabbar.setTabActive('farmersTab');
 
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -199,8 +201,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('schemesTab');
             }else if(activeTab.indexOf('inputDisbursementsTab')>-1){
                 tabbar.setTabActive('inputDisbursementsTab');
-            }else if(activeTab.indexOf('beneficiariesTab')>-1){
-                tabbar.setTabActive('beneficiariesTab');
+            }else if(activeTab.indexOf('farmersTab')>-1){
+                tabbar.setTabActive('farmersTab');
             }else if(activeTab.indexOf('purchasingTab')>-1){
                 tabbar.setTabActive('purchasingTab');
             }else{
@@ -229,7 +231,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/sub_input_dashboard.jsp?productId=${param.productId}"/>");
     }
 
     function setUpDistributionLinkagesTab(name,tabbar) {
@@ -255,20 +257,19 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     }
 
-    function setUpInputsTab(name,tabbar) {
+    function setUpInputSchemesTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?productId=${param.productId}"/>");
+        purchasingCell.attachURL("<c:url value="input-schemes/sub_input_schemes.jsp?productId=${param.productId}"/>");
     }
 
-    function setUpBeneficiariesTab(name,tabbar) {
+    function setUpFarmersTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_scheme_beneficiaries.jsp?moduleImage=${param.moduleImage}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_input_farmers.jsp?inputName=${input.inputName}&productId=${param.productId}&moduleImage=${param.moduleImage}"/>");
     }
-
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {
         dhxWins = new dhtmlXWindows();

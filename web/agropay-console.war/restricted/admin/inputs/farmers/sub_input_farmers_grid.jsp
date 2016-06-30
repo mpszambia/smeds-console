@@ -56,8 +56,9 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
+    var townColumn = 4;
 
-    var dataUrl = '<c:url value="sub_scheme_beneficiaries_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=${param.registered}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_input_farmers_grid_data.jsp"/>?productId=${param.productId}&purchased=${param.purchased}&count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupFarmersGrid() {
         searchField = "${searchField}";
@@ -68,12 +69,15 @@
         if(!dhxDataGridView){
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town");
+
+            dhxDataGridView.setHeader("&nbsp;,Name,Phone#,Gender,Town");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str,str,str");
+            dhxDataGridView.setInitWidths("30,130,120,80,90");
+
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
-            dhxDataGridView.setColSorting("na,str,str,str,str,str");
-            dhxDataGridView.setInitWidths("30,130,100,120,80,90");
+
             dhxDataGridView.setColAlign("center,left,left");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -81,7 +85,7 @@
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
-        dhxDataGridView.groupBy(5);
+
 
     }
 
@@ -91,6 +95,8 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
+        dhxDataGridView.groupBy(townColumn);
+        dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {

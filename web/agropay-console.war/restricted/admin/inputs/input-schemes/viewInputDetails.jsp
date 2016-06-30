@@ -4,7 +4,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
-    Input input = ConsoleApplicationCore.getInstance().getInputResource().getById(productId).getPayload();
+    Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
     pageContext.setAttribute("input", input);
 
 %>

@@ -22,8 +22,8 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/json");
     try {
-        Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-        Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+        Long productId = Long.valueOf(request.getParameter("productId"));
+        Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(productId).getPayload();
         List<Organization> organizations = scheme.getSchemeParticipants();
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
@@ -80,7 +80,7 @@
             /*End the Commodity Traders*/
         generator.writeEnd()//close the children array
                 .writeEnd();//close the agro-dealer object
-        System.out.println("agroDealerId = " + schemeId);
+        System.out.println("agroDealerId = " + productId);
         generator.close();
 
     }catch(Throwable throwable){

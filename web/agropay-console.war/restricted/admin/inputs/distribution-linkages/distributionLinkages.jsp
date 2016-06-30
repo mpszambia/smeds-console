@@ -94,7 +94,7 @@
 
         function setupBusinessLinkagesDendogram(){
             dhxLayout = applicationLayout.cells("b").attachLayout("1C");
-            var graphUrl = "<c:url value="schemeBusinessLinkagesDendogram.jsp?productId=${param.productId}"/>";
+            var graphUrl = "<c:url value="inputDistributionLinkagesDendogram.jsp?productId=${param.productId}"/>";
             dhxLayout.setSkin("dhx_skyblue");
             dhxLayout.cells("a").showHeader();
             dhxLayout.cells("a").setText("${input.inputName} Distribution Linkage Graph");
@@ -103,7 +103,7 @@
         }
 
         function setupOrganizationsGrid(productId){
-            var qString = "<c:url value="schemeParticipantsGridData.jsp"/>?agroInputSupplier=${agroInputSupplier}&productId="+productId;
+            var qString = "<c:url value="inputDistributionGridData.jsp"/>?serviceRecipientId=${agroInputSupplier.organizationId}&productId="+productId;
             if(dhxOrganizationsDataGridView){
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();
@@ -114,20 +114,19 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Registered On,Link Now");
-                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,date,str");
-                dhxOrganizationsDataGridView.setInitWidths("45,20,200,100,120,60");
-                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,center");
-                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Location#,Registered On");
+                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,int,date,str");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,200,100,100,120,60");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,center");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
                 dhxOrganizationsDataGridView.init();
-                dhxOrganizationsDataGridView.attachEvent("onCheck", updateInputDistributionLink);
+                /*dhxOrganizationsDataGridView.attachEvent("onCheck", updateInputDistributionLink);*/
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
             if(productId!=0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
-                dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
-                dhxOrganizationsDataGridView.collapseAllGroups();
+
 
             }
         }
@@ -136,6 +135,8 @@
             if(dhxOrganizationsDataGridView.getRowsNum()>0) {
                 //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
+            dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
+            dhxOrganizationsDataGridView.collapseAllGroups();
             moduleProgressOff();
         }
 
@@ -159,7 +160,6 @@
                 setupOrganizationsGrid(${param.productId})
             }
         }
-
 
 
         function updateInputDistributionLink(recipientId, columnId,state){

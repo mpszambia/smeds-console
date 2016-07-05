@@ -153,15 +153,17 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "120px");
-        dhxTabbar.addTab("dashboardTab", "Sales Dashboard", "120px");
+        dhxTabbar.addTab("stockTab", "Stock Dashboard", "120px");
+        dhxTabbar.addTab("salesTab", "Sales Dashboard", "120px");
         dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
         dhxTabbar.addTab("farmersTab", "Purchasing Farmers", "150");
         dhxTabbar.addTab("schemesTab", "Input Schemes", "100px");
-        dhxTabbar.addTab("inputDisbursementsTab", "Sales & Disbursements", "170px");
+        dhxTabbar.addTab("inputDisbursementsTab", "Scheme Disbursements", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpDashboardTab('dashboardTab',dhxTabbar);
+        setUpStockDashboardTab('stockTab',dhxTabbar);
+        setUpSalesDashboardTab('salesTab',dhxTabbar);
         setUpDistributionLinkagesTab('distributionTab',dhxTabbar);
         setUpFarmersTab('farmersTab',dhxTabbar);
         setUpInputSchemesTab('schemesTab',dhxTabbar);
@@ -169,7 +171,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
-        dhxTabbar.setTabActive('dashboardTab');
+        dhxTabbar.setTabActive('stockTab');
+        dhxTabbar.setTabActive('salesTab');
         dhxTabbar.setTabActive('distributionTab');
         dhxTabbar.setTabActive('schemesTab');
         dhxTabbar.setTabActive('inputDisbursementsTab');
@@ -187,8 +190,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         if(activeTab){
             if(activeTab.indexOf('detailsTab')>-1){
                 tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('dashboardTab')>-1){
-                tabbar.setTabActive('dashboardTab');
+            }else if(activeTab.indexOf('stockTab')>-1){
+                tabbar.setTabActive('stockTab');
+            }else if(activeTab.indexOf('salesTab')>-1){
+                tabbar.setTabActive('salesTab');
             }else if(activeTab.indexOf('distributionTab')>-1){
                 tabbar.setTabActive('distributionTab');
             }else if(activeTab.indexOf('monitoringTab')>-1){
@@ -223,11 +228,17 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         detailsCell.attachURL("<c:url value="details/displayInputDetails.jsp?productId=${param.productId}"/>");
     }
 
-    function setUpDashboardTab(name,tabbar) {
+    function setUpStockDashboardTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_input_dashboard.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="stock-dashboard/sub_input_dashboard.jsp?productId=${param.productId}"/>");
+    }
+    function setUpSalesDashboardTab(name,tabbar) {
+        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+        dashboardCell = dhxDashboardTab.cells('a');
+        dashboardCell.hideHeader();
+        dashboardCell.attachURL("<c:url value="sales-dashboard/sub_input_sales_dashboard.jsp?productId=${param.productId}"/>");
     }
 
     function setUpDistributionLinkagesTab(name,tabbar) {

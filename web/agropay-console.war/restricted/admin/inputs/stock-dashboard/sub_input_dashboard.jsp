@@ -156,7 +156,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         });
 
         locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-        document.getElementById("location_stock_level_chart_container").style.display = 'block';
+        document.getElementById("location_input_sales_chart_container").style.display = 'block';
 
 
     }
@@ -266,7 +266,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
         provinceVolumeChart.load(provinceDataUrl + "?provinceId=" + id,"xml");
-        document.getElementById("province_location_stock_level_chart_container").style.display = 'block';
+        document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
     }
 </script>
 

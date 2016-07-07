@@ -41,23 +41,23 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String serviceProviderQuery = "SELECT sl.businessLinkId, l.locationName,b.organizationCode, bb.locationName, sl.BusinessLinkType,bb.active " +
-                " FROM locations l, locations bb, organizations b, business_links sl " +
+        String serviceProviderQuery = "SELECT sl.businessLinkId, l.locationName,b.bankName, bb.branchName, sl.BusinessLinkType,bb.active " +
+                " FROM locations l, banks b, bank_branches bb, business_links sl " +
                 " WHERE sl.recipientId = " +locationId+
-                " AND bb.locationId = sl.providerId " +
+                " AND bb.branchId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
-                " AND b.organizationId = bb.parentOrganizationId " +
+                " AND b.bankId = bb.parentBankId " +
                 " AND sl.BusinessLinkType = '"+BusinessLinkType.getType()+"'";
         String userConstraint = "";
         serviceProviderQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM locations l,organizations b, locations bb, business_links sl " +
+                " FROM locations l,banks b, bank_branches bb, business_links sl " +
                 " WHERE sl.recipientId = " +locationId+
-                " AND bb.locationId = sl.providerId " +
+                " AND bb.branchId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
-                " AND b.organizationId = bb.parentOrganizationId " +
+                " AND b.bankId = bb.parentBankId " +
                 " AND sl.BusinessLinkType = '"+BusinessLinkType.getType()+"'";
         sqlCount += userConstraint;
 
@@ -66,7 +66,7 @@
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
-            String fieldConstraint = " AND organizationName like '%" + searchValue + "%' ";
+            String fieldConstraint = " AND bankName like '%" + searchValue + "%' ";
             serviceProviderQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -81,7 +81,7 @@
             resultSet.close();
         }
         //add order by
-        serviceProviderQuery += " ORDER BY organizationName ASC  ";
+        serviceProviderQuery += " ORDER BY branchName ASC  ";
         //and limit statements
         serviceProviderQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -94,8 +94,9 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             businessLinkId = resultSet.getLong("businessLinkId");
-            branchName = resultSet.getString("locationName");
-            bankName = resultSet.getString("organizationCode");
+            locationName = resultSet.getString("locationName");
+            branchName = resultSet.getString("branchName");
+            bankName = resultSet.getString("bankName");
             type = resultSet.getString("BusinessLinkType");
             active = resultSet.getBoolean("active");
 
@@ -110,6 +111,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(img);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(bankName);

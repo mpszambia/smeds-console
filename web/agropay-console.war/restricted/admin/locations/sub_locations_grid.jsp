@@ -23,11 +23,14 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 <script type="text/javascript">
 
     var dhxDataGridView;
     var locationType, searchValue;
+    var organizationColumn = 4;
 
     function setupLocationsGrid() {
         var qString;
@@ -36,9 +39,9 @@
         searchValue = "${param.searchValue}";
 
         if (locationType == null || locationType == "") {
-            qString = "<c:url value="LocationsListData.jsp"/>?searching=false";
+            qString = "<c:url value="sub_locations_grid_data.jsp"/>?searching=false";
         }else {
-            qString = "<c:url value="LocationsListData.jsp"/>?searching=true&searchValue=" + searchValue + "&locationType=" + locationType;
+            qString = "<c:url value="sub_locations_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&locationType=" + locationType;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.setHeader("");
@@ -49,8 +52,6 @@
         dhxDataGridView.setInitWidths("30,20,120,100,150,100,*");
         dhxDataGridView.setColAlign("left,center,left,left,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str,str,str");
-        dhxDataGridView.enablePaging(true, 50, 8, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -67,6 +68,8 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
+        dhxDataGridView.groupBy(organizationColumn);
+        dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(locationId) {

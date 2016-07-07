@@ -46,7 +46,6 @@
 
     Boolean searching = Boolean.parseBoolean(request.getParameter("searching"));
     String locationType = request.getParameter("locationType");
-    System.out.println("locationType = " + locationType);
     List<Location> locations = new ArrayList<Location>();
     try {
         if (searching) {

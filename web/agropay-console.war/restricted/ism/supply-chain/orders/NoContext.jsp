@@ -1,15 +1,11 @@
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="util" uri="mps-util" %>
 
-<util:noCache/>
 
-<html>
 <head>
     <title>No Context</title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-    <script language="javascript" src="<c:url value="/javascript/ToolsGlobalInclude.js"/>"></script>
     <style>
         .infotable {
             border-right: 5px #F7F7FF solid;
@@ -30,38 +26,41 @@
             border-right: 1px #9CBEE7 solid;
         }
     </style>
+    <script type="text/javascript">
+        function displayNewGroupForm() {
+            window.location.replace('EditReportGroup.jsp?action=new');
+        }
+    </script>
 </head>
 <c:url var="iconBase" value="/images"/>
-<body style="cursor:default" background="<c:out value="${iconBase}"/>/body_white.gif" leftmargin="8" topmargin="8"
+<body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="40"><img src="<c:out value="${iconBase}"/>/icons/biginfo.gif" width="30"
-                                                     height="22"></td>
-                    <td width="100%"><b>Manage Locations.</b></td>
+                    <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>"
+                                                     width="32"
+                                                     height="32"></td>
+                    <td width="100%"><b>Used to manage approval and movement of Product Orders from Retail Outlets and Agro-dealers.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li>Locations appear to the left and are sorted by location code using the letter strip
-                                above this message.
-                                <br><br>
-                            <li>You can create and view trouble tickets based on the location you have selected.</li>
-                            <br>
-                            <br>
+                            <li> The grid shows current Product Order requests</li>
+                            <li> Select a Stock Order Request you would like to view in detail.</li>
+                            <li> Use the 'Add Stock' and 'Transfer Stock' buttons in the module toolbar to receive or move stock between locations.</li>
+                            <br><br>
+                            <br><br>
                         </ul>
                     </td>
                 </tr>
+
             </table>
         </td>
     </tr>
 </table>
 <br>
 </body>
-<script type="text/javascript">
-    //parent.document.getElementById("iframe1").src="LocationsListView.jsp";
-</script>

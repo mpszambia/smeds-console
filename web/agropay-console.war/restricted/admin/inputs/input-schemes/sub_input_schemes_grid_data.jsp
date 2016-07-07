@@ -41,7 +41,7 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String catalogQuery = "";
 
-        catalogQuery = " SELECT ip.*,o.organizationName,s.schemeName,it.inputType as typeName, si.schemeCost, si.allocationQty " +
+        catalogQuery = " SELECT ip.*,o.organizationName,s.schemeName,it.typeName as typeName, si.schemeCost, si.allocationQty " +
                 " FROM scheme_inputs si, schemes s, inputs ip, input_types it, organizations o " +
                 " WHERE si.schemeId = s.schemeId " +
                 " AND ip.inputId = si.productId " +

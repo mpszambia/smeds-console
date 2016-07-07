@@ -1,14 +1,14 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.VirtualStockLevel" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%
 	Long locationId = Long.valueOf(request.getParameter("locationId"));
 	Long productId = Long.valueOf(request.getParameter("productId"));
-	System.out.println("productId = " + productId);
-	System.out.println("locationId = " + locationId);
+
 
 	VirtualStockLevel virtualStockLevel =
-			ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, productId).getPayload();
+			ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, productId, ProductType.INPUT.getType()).getPayload();
 
 	// set content type and xml tag
 	response.addHeader("Expires","-1");

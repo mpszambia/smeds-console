@@ -76,7 +76,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
-    var provinceDataUrl = '<c:url value="data/input_volume_data.jsp"/>';
+    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
     var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
 
     var searchProvince = 5;
@@ -108,56 +108,6 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         loadNationalVolumeChart();
         loadProvinceVolumeChart();
         loadLocationLevelChart();
-
-    }
-
-    /*New Chart for receipt volume*/
-    function loadLocationLevelChart(compoundIds){
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-        }
-
-        //var locationName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var locationId = array[0];
-        var locationName = array[1];
-
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stock_level_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
-            radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:10
-            },
-            xAxis:{
-                title: locationName+" ${input.inputName} Snapshot ",
-                template: "#stockState#",
-                lines: true
-            },
-
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
-            }
-
-        });
-
-        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-        document.getElementById("location_input_sales_chart_container").style.display = 'block';
-
 
     }
 
@@ -194,9 +144,9 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:10000,
+                step:1000,
+                title:"&nbsp;&nbsp;Units",
                 lines:true
             }
 
@@ -204,7 +154,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         });
 
         nationalVolumeChart.attachEvent("onItemClick", loadProvinceVolumeChart);
-        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp" />","xml");
+        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp?productId=${param.productId}" />","xml");
     }
 
     function loadProvinceVolumeChart(compoundIds){
@@ -265,9 +215,60 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         });
 
         provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
-        provinceVolumeChart.load(provinceDataUrl + "?provinceId=" + id,"xml");
+        provinceVolumeChart.load(provinceDataUrl + "?productId=${param.productId}&provinceId=" + id,"xml");
         document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
     }
+
+    /*New Chart for receipt volume*/
+    function loadLocationLevelChart(compoundIds){
+        if(locationVolumeChart){
+            locationVolumeChart.destructor();
+        }
+
+        //var locationName = split me using @ as delimiter
+        var array = compoundIds.split('@');
+        var locationId = array[0];
+        var locationName = array[1];
+
+        locationVolumeChart =  new dhtmlXChart({
+            view:"bar",
+            width:60,
+            container:"location_stock_level_chart_container",
+            value:"#totalVolume#",
+            color:"#336E3D",
+            radius:0,
+            label:"#totalVolume#",
+            tooltip: "#totalVolume#",
+            item:{
+                borderColor:"#ffffff",
+                color:"#000000"
+            },
+            line:{
+                color:"#ff9900",
+                width:10
+            },
+            xAxis:{
+                title: locationName+" ${input.inputName} Snapshot ",
+                template: "#stockState#",
+                lines: true
+            },
+
+            yAxis:{
+                start:0,
+                end:1000,
+                step:100,
+                title:"&nbsp;&nbsp;Tonnes",
+                lines:true
+            }
+
+        });
+
+        locationVolumeChart.load(locationDataUrl + "?productId=${param.productId}&locationId=" + locationId,"xml");
+        document.getElementById("location_input_sales_chart_container").style.display = 'block';
+
+
+    }
+
 </script>
 
 </body>

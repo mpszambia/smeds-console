@@ -88,7 +88,7 @@
 
         function displayLocationFSPGrid(locationId){
 
-            var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
+            var qString = "<c:url value="location_service_providers_grid_data.jsp"/>?locationId="+locationId;
             if(dhxBranchesDataGridView){
                 //do nothing
                 dhxBranchesDataGridView.clearAll();
@@ -129,7 +129,7 @@
 
         function displayLocationSatellites(locationId){
 
-            var qString = "<c:url value="locationSatelliteGridData.jsp"/>?locationId="+locationId;
+            var qString = "<c:url value="location_satellite_grid_data.jsp"/>?locationId="+locationId;
             if(dhxSatelliteDataGridView){
                 //do nothing
                 dhxSatelliteDataGridView.clearAll();

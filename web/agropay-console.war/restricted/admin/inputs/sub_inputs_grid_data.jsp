@@ -40,20 +40,20 @@
     String productOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String productsQuery = "SELECT inp.*, it.inputType as productTypeName, o.organizationName" +
+        String productsQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
                 "  FROM inputs inp, input_types it, organizations o " +
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = inp.productOwner ";
         String userConstraint = "";
         productsQuery += userConstraint;
 
-        String stockTotalQuery = "SELECT COUNT(*) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
+        String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
 
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
             if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.inputType like '%"+fieldValue+"%' ";
+            String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.typeName like '%"+fieldValue+"%' ";
             productsQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only

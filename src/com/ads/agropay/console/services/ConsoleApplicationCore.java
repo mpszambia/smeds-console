@@ -78,6 +78,7 @@ public class ConsoleApplicationCore {
     private TerminalTransactionsResource terminalTransactionsResource;
     private SchemeBusinessResource schemeBusinessResource;
     private ProductResource productResource;
+    private ProductOrderResource productOrderResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -147,7 +148,12 @@ public class ConsoleApplicationCore {
         schemeBusinessResource = ProxyFactory.create(SchemeBusinessResource.class, url, executor);
         productResource = ProxyFactory.create(ProductResource.class, url, executor);
         terminalTransactionsResource = ProxyFactory.create(TerminalTransactionsResource.class, url, executor);
+        productOrderResource = ProxyFactory.create(ProductOrderResource.class, url, executor);
 
+    }
+
+    public ProductOrderResource getProductOrderResource() {
+        return productOrderResource;
     }
 
     public TerminalTransactionsResource getTerminalTransactionsResource() {

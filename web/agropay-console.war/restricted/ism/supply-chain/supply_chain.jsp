@@ -80,8 +80,8 @@
 <script type="text/javascript">
 
     var dhxTabbar;
-    var dhxDashboardTab, dhxStockMovementTab,dhxStockTransferTab;
-    var applicationLayout, dashboardCell,organizationLocationsCell, transfersCell;
+    var dhxDashboardTab, dhxStockMovementTab,dhxStockTransferTab,dhxStockOrdersTab;
+    var applicationLayout, dashboardCell,organizationLocationsCell,ordersCell, transfersCell;
 
     var topCellHeight = 50;
     var ribbonCellHeight = 70;
@@ -106,17 +106,20 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("dashboardTab", "Stock Dashboard", "200px");
-        dhxTabbar.addTab("transferTab", "Stock Management", "200px");
-        dhxTabbar.addTab("movementTab", "Movements Viewer", "200px");
+        dhxTabbar.addTab("ordersTab", "Input Orders", "150px");
+        dhxTabbar.addTab("transferTab", "Stock Management", "160px");
+        dhxTabbar.addTab("movementTab", "Movements Viewer", "160px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
 
         setUpDashboardTab('dashboardTab',dhxTabbar);
+        setUpOrdersTab('ordersTab',dhxTabbar);
         setUpStockTransferTab('transferTab',dhxTabbar);
         setUpStockMovementTab('movementTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
+        dhxTabbar.setTabActive('ordersTab');
         dhxTabbar.setTabActive('transferTab');
         dhxTabbar.setTabActive('movementTab');
 
@@ -133,6 +136,13 @@
         dashboardCell.attachURL("<c:url value="supply_chain_dashboard.jsp"/>");
     }
 
+    function setUpOrdersTab(name,tabbar) {
+        dhxStockOrdersTab = tabbar.cells(name).attachLayout("1C");
+        ordersCell = dhxStockOrdersTab.cells('a');
+        ordersCell.hideHeader();
+        ordersCell.attachURL("<c:url value="orders/sub_supply_chain_orders.jsp?moduleImage=${param.moduleImage}"/>");
+
+    }
     function setUpStockMovementTab(name,tabbar) {
         dhxStockMovementTab = tabbar.cells(name).attachLayout("1C");
         organizationLocationsCell = dhxStockMovementTab.cells('a');
@@ -163,6 +173,10 @@
         if(activeTab){
             if(activeTab.indexOf('movementTab')>-1){
                 dhxTabbar.setTabActive('movementTab');
+            }else if(activeTab.indexOf('ordersTab')>-1){
+                dhxTabbar.setTabActive('ordersTab');
+            }else if(activeTab.indexOf('transferTab')>-1){
+                dhxTabbar.setTabActive('transferTab');
             }else{
                 dhxTabbar.setTabActive('dashboardTab');
             }

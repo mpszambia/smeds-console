@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="org.hibernate.Session" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -10,10 +10,11 @@
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");
 	response.setContentType("text/xml");
+
+	Long productId = Long.valueOf(request.getParameter("productId"));
 	Connection connection = null;
 	PreparedStatement statement = null;
 	ResultSet rs = null;
-	Session hbSession = null;
 	try{
 		// connect to database
         connection = DatabaseConnector.getConnection();
@@ -22,11 +23,13 @@
 
 		String sql =
 				"select p.provinceName as province, sum(sl.qty) as totalVolume, p.provinceId as provinceId " +
-						"from stock_levels sl, locations l, provinces p, towns t, districts d " +
-						"where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
-						"and l.townId = t.townId " +
-						"and t.districtId = d.districtId and sl.productId = 1 " +
-						"group by p.provinceName";
+						" from stock_levels sl, locations l, provinces p, towns t, districts d " +
+						" where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
+						" and l.townId = t.townId " +
+						" and t.districtId = d.districtId " +
+						" and sl.productId =  " +productId+
+						" and sl.productType =  '"+ProductType.INPUT.getType()+"'"+
+						" group by p.provinceName";
 		// Execute the query
 		statement = connection.prepareStatement(sql);
 		rs = statement.executeQuery();
@@ -60,8 +63,7 @@
 				statement.close();
 			if(connection!=null)
 				connection.close();
-			if(hbSession!=null)
-				hbSession.close();
+
 		}catch(SQLException sqe){
 			sqe.printStackTrace();
 		}

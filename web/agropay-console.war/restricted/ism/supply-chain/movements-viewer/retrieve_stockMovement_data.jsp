@@ -11,7 +11,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.Product" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -42,7 +41,7 @@
         Organization owner = null;
         long provinceId;
         int counter = Integer.parseInt(posStart)+1;
-        String provinceName;
+        String productName;
         String contextPath = application.getContextPath();
         Boolean active = true;
         String img = null;
@@ -51,7 +50,7 @@
             long stockMovementId = stockMovement.getStockMovementId();
             String stockMovementNumber = stockMovement.getStockMovementNumber();
             owner = stockMovement.getStockOwner();
-            Product product = stockMovement.getProduct();
+            productName = stockMovement.getProductName();
             long qty = stockMovement.getQty();
             Location origin = stockMovement.getOrigin();
             Location destination = stockMovement.getDestination();
@@ -80,7 +79,7 @@
             out.println(owner.getOrganizationName());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(product.getProductName());
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));

@@ -9,6 +9,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
@@ -44,16 +45,17 @@
     }
 
     String status = null;
+    String approval = null;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String stockMovementsQuery =
-                "SELECT sm.*,p.productName, o.organizationName, l1.locationName AS originLocation, l2.locationName AS destinationLocation " +
-                        " FROM stock_movements sm, organizations o, locations l1, locations l2, products p " +
+                "SELECT sm.*,p.inputName, o.organizationName, l1.locationName AS originLocation, l2.locationName AS destinationLocation " +
+                        " FROM stock_movements sm, organizations o, locations l1, locations l2, inputs p " +
                         " WHERE sm.originId = l1.locationId " +
                         " AND sm.destinationId = l2.locationId " +
                         " AND sm.organizationId = o.organizationId " +
-                        " AND p.productId = sm.productId ";
+                        " AND p.inputId = sm.inputId ";
         String userConstraint = "";
         stockMovementsQuery += userConstraint;
 
@@ -99,17 +101,16 @@
             stockMovementNumber = resultSet.getString("stockMovementNumber");
             organizationName = resultSet.getString("organizationName");
             originLocation = resultSet.getString("originLocation");
-            productName = resultSet.getString("productName");
+            productName = resultSet.getString("inputName");
             destinationLocation = resultSet.getString("destinationLocation");
             qty = resultSet.getInt("qty");
+            approval = resultSet.getString("dualControlStatus");
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
 
             stockMovementStatus = StockMovementStatus.resolve(status);
 
-            if (stockMovementStatus==StockMovementStatus.COLLECTED ||
-                    stockMovementStatus==StockMovementStatus.IN_TRANSIT||
-                    stockMovementStatus==StockMovementStatus.DELIVERED) {
+            if (stockMovementStatus==StockMovementStatus.FULFILLED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -136,6 +137,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(destinationLocation));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(DualControlStatus.resolve(approval).getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(StockMovementStatus.resolve(status).getReadableValue());

@@ -109,14 +109,14 @@
         searchValue = (searchValue != null) ? searchValue : "";
         dhxLayoutCenter.cells("a").setText("Registered Locations");
         dhxLayoutCenter.cells("a").showHeader();
-        var gridUrl = "<c:url value="LocationsGrid.jsp"/>?searchValue=" + searchValue + "&locationType=" + locationType;
+        var gridUrl = "<c:url value="sub_locations_grid.jsp"/>?searchValue=" + searchValue + "&locationType=" + locationType;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }
 
     function displayLocation(locationId) {
         moduleProgressOn();
         dhxToolbar.enableItem('btnClose');
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/ctm/admin/Locations/ViewLocation.jsp"/>?locationId=" + locationId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/locations/viewLocationDetails.jsp"/>?locationId=" + locationId);
         moduleProgressOff();
     }
 

@@ -16,6 +16,8 @@
 
         String fieldName = request.getParameter("fieldName");
         String fieldValue = request.getParameter("fieldValue");
+        System.out.println("fieldValue = " + fieldValue);
+        System.out.println("fieldName = " + fieldName);
         Long terminalId = Long.valueOf(request.getParameter("terminalId"));
         TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
         Terminal terminal = terminalResource.getTerminal(terminalId).getPayload();
@@ -33,7 +35,7 @@
                 terminal.setOrganizationId(Long.valueOf(fieldValue));
                 terminalResource.update(terminal);
                 terminal = terminalResource.getTerminal(terminalId).getPayload();
-                updateValue = String.valueOf(terminal.isActive());
+                updateValue = String.valueOf(terminal.getOrganization().getOrganizationName());
                 updated = true;
             }
             if(updated) {
@@ -45,6 +47,7 @@
         ex.printStackTrace();
         output = "-4|Update failed.";
     }
+    System.out.println("output = " + output);
     out.print(output);
 
 %>

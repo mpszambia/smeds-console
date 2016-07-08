@@ -43,12 +43,9 @@
             border-right: 1px #9CBEE7 solid;
         }
     </style>
-    <script language="javascript" src="<c:url value="/javascript/ToolsGlobalInclude.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
-
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <script src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA"></script>
-
     <script type="text/javascript">
 
         var terminalLocation = new google.maps.LatLng(${latitude},${longitude});
@@ -85,7 +82,6 @@
             if(fieldValue.length>0){
                 disableFieldEditing(field);
                 if(ifFieldValueChanged(field,"tempField")){
-                    moduleProgressOn();
                     //save this field
                     var submitUrl = "<c:url value="ActionUpdateTerminalAttribute.jsp"/>?terminalId=${param.terminalId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -100,15 +96,17 @@
                                 var newValue = resultList[1];
                                 if (code == 0) {
                                     //update successful, refresh satellite grid
-                                    field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");
-                                    moduleProgressOff();
+                                    field.style.display = "none";
+
                                 }else{
                                     //not successful with update, notify user
+                                    alert(resultList[1]);
                                 }
                             }
                         }
                     };
+
                     ajaxRequest.open("GET", submitUrl, true);
                     ajaxRequest.send(null);
                 }else{

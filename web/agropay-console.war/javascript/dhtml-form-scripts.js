@@ -27,8 +27,6 @@ function saveFieldOnEnter(evt, saveFieldValue) {
 }
 
 
-
-
 function updateHtmlField(field,newValue,suffix) {
     var fieldName = field.id;
     var htmlField = document.getElementById(fieldName+suffix);

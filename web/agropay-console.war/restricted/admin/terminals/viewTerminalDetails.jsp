@@ -159,7 +159,6 @@
                     <td>
                         <select style="display: none;"
                                 onblur="saveFieldValue(this);"
-                                onkeypress="saveFieldOnEnter(event);"
                                 name="terminalCustodian"
                                 id="terminalCustodian">
                             <option value="-1">Select Custodian Organization</option>
@@ -181,7 +180,6 @@
                     <td>
                         <select style="display: none;"
                                 onblur="saveFieldValue(this);"
-                                onkeypress="saveFieldOnEnter(event);"
                                 style="width:100px"
                                 id="terminalStatus"
                                 name="terminalStatus"

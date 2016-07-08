@@ -29,6 +29,7 @@ function saveFieldOnEnter(evt, saveFieldValue) {
 
 function updateHtmlField(field,newValue,suffix) {
     var fieldName = field.id;
+    alert(fieldName);
     var htmlField = document.getElementById(fieldName+suffix);
     //now update the html value that the user sees
     htmlField.innerHTML = newValue;

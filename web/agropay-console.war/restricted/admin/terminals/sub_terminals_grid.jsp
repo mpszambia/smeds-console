@@ -93,14 +93,14 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showTransferLifecycle(rowID);
+        showTerminalDetails(rowID);
     }
 
-    function showTransferLifecycle(rowId) {
+    function showTerminalDetails(rowId) {
         /**
          * parent is sub_loading.jsp
          */
-        parent.displayOrderDetails(rowId, 'false');
+        parent.displayTerminalDetails(rowId, 'false');
     }
 
 </script>

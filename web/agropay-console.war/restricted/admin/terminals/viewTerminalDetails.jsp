@@ -1,5 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Terminal" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -7,16 +9,20 @@
 <%
     Long terminalId = Long.valueOf(request.getParameter("terminalId"));
     Terminal terminal = ConsoleApplicationCore.getInstance().getTerminalResource().getTerminal(terminalId).getPayload();
+    List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
     pageContext.setAttribute("terminal", terminal);
+    pageContext.setAttribute("longitude", terminal.getCurrentLongitude());
+    pageContext.setAttribute("latitude", terminal.getCurrentLatitude());
+    pageContext.setAttribute("displayMap", terminal.isValid());
+    pageContext.setAttribute("mapTextColor", "black");
+    pageContext.setAttribute("organizations", organizationList);
+    pageContext.setAttribute("active", terminal.isActive()?"Yes":"No");
 
 %>
 
 <head>
     <title>No Context</title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-    <script language="javascript" src="<c:url value="/javascript/ToolsGlobalInclude.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
-
     <style>
         .infotable {
             border-right: 5px #F7F7FF solid;
@@ -37,29 +43,162 @@
             border-right: 1px #9CBEE7 solid;
         }
     </style>
+    <script language="javascript" src="<c:url value="/javascript/ToolsGlobalInclude.js"/>"></script>
+    <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+
+    <script src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA"></script>
+
+    <script type="text/javascript">
+
+        var terminalLocation = new google.maps.LatLng(${latitude},${longitude});
+
+
+        function doOnLoad() {
+            if(${displayMap}) {
+                initializeTerminalLocationMap();
+            }
+        }
+
+        function initializeTerminalLocationMap(){
+            var mapProp = {
+                center:terminalLocation,
+                zoom:7,
+                mapTypeId:google.maps.MapTypeId.ROADMAP
+            };
+            var terminalMap = new google.maps.Map(document.getElementById("terminalMap"),mapProp);
+            var terminalMarker = new google.maps.Marker({
+                position:terminalLocation,
+                animation:google.maps.Animation.DROP
+            });
+            terminalMarker.setMap(terminalMap);
+            var terminalName = new google.maps.InfoWindow({
+                content:"${terminal.imeiNumber}"
+            });
+            terminalName.open(terminalMap,terminalMarker);
+
+        }
+
+        function saveFieldValue(field){
+            var fieldValue = field.value;
+            var fieldName = field.id;
+            if(fieldValue.length>0){
+                disableFieldEditing(field);
+                if(ifFieldValueChanged(field,"tempField")){
+                    moduleProgressOn();
+                    //save this field
+                    var submitUrl = "<c:url value="ActionUpdateTerminalAttribute.jsp"/>?terminalId=${param.terminalId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var ajaxRequest = GetBrowserXMLHttpRequest();
+                    // Create a function that will receive data sent from the server
+                    ajaxRequest.onreadystatechange = function () {
+                        if (ajaxRequest.readyState == 4) {
+                            var response = ajaxRequest.responseText;
+                            response = response.trimAll();
+                            var resultList = response.split('|');
+                            if (resultList.length > 1) {
+                                var code = resultList[0];
+                                var newValue = resultList[1];
+                                if (code == 0) {
+                                    //update successful, refresh satellite grid
+                                    field.style.display = "none";
+                                    updateHtmlField(field,newValue,"Html");
+                                    moduleProgressOff();
+                                }else{
+                                    //not successful with update, notify user
+                                }
+                            }
+                        }
+                    };
+                    ajaxRequest.open("GET", submitUrl, true);
+                    ajaxRequest.send(null);
+                }else{
+                    alert("Enter a value for this field.");
+                }
+            }
+        }
+
+
+        function moduleProgressOn() {
+            //parent is sub_confirmations.jsp
+            parent.moduleProgressOn();
+        }
+
+        function moduleProgressOff() {
+            //parent is sub_confirmations.jsp
+            parent.moduleProgressOff();
+        }
+
+    </script>
 
 </head>
 <c:url var="iconBase" value="/images"/>
 <body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
+<input type="hidden" id="tempField" name="tempField" value="0"/>
+
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/icons/vehicle_van2.png"/>" width="24"
-                                                     height="24"></td>
-                    <td width="100%"> <b>Terminal #: ${terminal.imeiNumber}</b></td>
+                    <td valign="top" colspan="1" width="40"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>"
+                                                                 width="24" height="24"></td>
+                    <td> <b>Terminal #: </b></td>
+                    <td colspan="2">${terminal.imeiNumber}</td>
                 </tr>
                 <tr>
-                    <td valign="top" colspan="2">
-                        <BR>
-                        <ul>
-                            <hr/>
-                            <li><b>Location:</b> ${terminal.location.locationName}</li>
-                            <li><b>Owner:</b> ${terminal.organization.organizationName}</li>
-                            <li><b>Active:</b> ${terminal.active}</li>
-                        </ul>
+                    <td style="width: 20px;"></td>
+                    <td valign="top">
+                       <b>Terminal Location:</b>
+                    </td>
+                    <td colspan="2">${terminal.location.locationName}</td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td><a style="cursor:hand;" onclick="enableFieldEditing('terminalCustodian')"
+                                               title="Click here to edit the terminal custodian">Terminal Custodian:</a></td>
+                    <td align="left" id="terminalCustodianHtml">${terminal.organization.organizationName}</td>
+                    <td>
+                        <select style="display: none;"
+                                onblur="saveFieldValue(this);"
+                                onkeypress="saveFieldOnEnter(event);"
+                                name="terminalCustodian"
+                                id="terminalCustodian">
+                            <option value="-1">Select Custodian Organization</option>
+                            <c:forEach items="${organizations}" var="organization">
+                                <c:set var="selected" value=""/>
+                                <c:if test="${organization.organizationId==terminal.organizationId}">
+                                    <c:set var="selected" value="SELECTED"/>
+                                </c:if>
+                                <option value="${organization.organizationId}" ${selected}>${organization.organizationName}</option>
+                            </c:forEach>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td><a style="cursor:hand;" onclick="enableFieldEditing('terminalStatus')"
+                                               title="Click here to edit the location status capacity">Active:</a></td>
+                    <td id="terminalStatusHtml">${active}</td>
+                    <td>
+                        <select style="display: none;"
+                                onblur="saveFieldValue(this);"
+                                onkeypress="saveFieldOnEnter(event);"
+                                style="width:100px"
+                                id="terminalStatus"
+                                name="terminalStatus"
+                                size="1">
+                            <c:choose>
+                                <c:when test="${terminal.active}">
+                                    <option value="true" SELECTED>Yes</option>
+                                    <option value="false">No</option>
+                                </c:when>
+                                <c:otherwise>
+                                    <option value="false" SELECTED>No</option>
+                                    <option value="true" >Yes</option>
+                                </c:otherwise>
+                            </c:choose>
+                        </select>
                     </td>
                 </tr>
 
@@ -67,5 +206,18 @@
         </td>
     </tr>
 </table>
+<div id="terminalMap" style="color:${mapTextColor};width:100%;height:70%;position: relative;float: left;">
+    <p>
+        <b>&nbsp;&nbsp;Head Office Location Configuration</b>
+    </p>
+    <ul>
+        <li>This organization's Head Office is not configured.</li>
+        <li>Please set the Head Office location within AgroPay.</li>
+        <li>Assign it location GPS coordinates using the AgroPay Terminal assigned to this location.</li>
+    </ul>
+</div>
 <br>
+<script type="text/javascript">
+    doOnLoad();
+</script>
 </body>

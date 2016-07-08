@@ -193,7 +193,7 @@
     }
 
     function displayOrderDetails(loadId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTerminalDetails.jsp"/>?terminalId=" + loadId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTerminalDetails.jsp"/>?moduleImage=${param.moduleImage}&terminalId=" + loadId);
     }
 
     function setFilterMode(filterMode) {

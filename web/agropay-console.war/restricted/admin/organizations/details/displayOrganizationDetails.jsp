@@ -124,7 +124,6 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-
     <script src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA"></script>
 
     <script type="text/javascript">
@@ -140,11 +139,11 @@
 
         function doOnLoad() {
             if(${displayMap}) {
-                initializeDealerMap();
+                initializeOrganizationMap();
             }
         }
 
-        function initializeDealerMap(){
+        function initializeOrganizationMap(){
             var mapProp = {
                 center:headOfficeLocation,
                 zoom:7,

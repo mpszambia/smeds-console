@@ -1,8 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.ProductOrder" %>
+<%@ page import="com.ads.agropay.persistence.views.InputOrder" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
-<%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page contentType="text/html" %>
@@ -12,21 +11,14 @@
 
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    Long productOrderId = Long.parseLong(request.getParameter("productOrderId"));
-    ProductOrder productOrder = ConsoleApplicationCore.getInstance().getProductOrderResource().getProductOrderById(productOrderId).getPayload();
-    DateTime transferDate, authorizationDate;
-    Timestamp creationTime = productOrder.getCreationTime();
-    Timestamp authorizationTimestamp = productOrder.getApprovalDate();
+    Long inputOrderId = Long.parseLong(request.getParameter("productOrderId"));
+    System.out.println("inputOrderId = " + inputOrderId);
+    InputOrder inputOrder = ConsoleApplicationCore.getInstance().getInputOrderResource().getInputOrderById(inputOrderId).getPayload();
+    Timestamp creationTime = inputOrder.getCreationTime();
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
-
-    transferDate = new DateTime(creationTime);
-    authorizationDate = new DateTime(authorizationTimestamp);
-
-    pageContext.setAttribute("formattedRequestDate", dateFormat.format(transferDate.toDate()));
-    pageContext.setAttribute("formattedAuthorizationDate", dateFormat.format(authorizationDate.toDate()));
-    pageContext.setAttribute("productOrderId", productOrderId);
-    pageContext.setAttribute("productOrder", productOrder);
+    pageContext.setAttribute("formattedRequestDate", dateFormat.format(creationTime));
+    pageContext.setAttribute("inputOrderId", inputOrderId);
+    pageContext.setAttribute("inputOrder", inputOrder);
     pageContext.setAttribute("reviewApproved", DualControlStatus.REVIEW_APPROVED);
     pageContext.setAttribute("reviewRejected", DualControlStatus.REVIEW_REJECTED);
     pageContext.setAttribute("approvalGranted", DualControlStatus.APPROVAL_GRANTED);
@@ -84,11 +76,11 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            <c:if test="${productOrder.pendingReview}">
+            <c:if test="${inputOrder.pendingReview}">
             myToolbar.addButton("btnReviewOrder", 0, "&nbsp;Review Order", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnReviewOrder', 'Review this request');
             </c:if>
-            <c:if test="${productOrder.pendingApproval}">
+            <c:if test="${inputOrder.pendingApproval}">
             myToolbar.addButton("btnAuthorizeOrder", 0, "&nbsp;Approve Order", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnAuthorizeOrder', 'Authorise this order');
             </c:if>
@@ -111,7 +103,7 @@
                 }
                     break;
                 case 'btnClose' :{
-                   parent.loadNoContext();
+                    parent.loadNoContext();
                 }
                     break;
 
@@ -136,7 +128,7 @@
             var actionValue = document.getElementById("action").value;
             var srcLocationId = document.getElementById("srcLocationId").value;
 
-            var url = '<c:url value="actions/actionAuthorizeOrder.jsp"/>?srcLocationId='+srcLocationId+'&productOrderId=${productOrder.productOrderId}&action='+actionValue;
+            var url = '<c:url value="actions/actionAuthorizeOrder.jsp"/>?srcLocationId='+srcLocationId+'&inputOrderId=${inputOrder.inputOrderId}&action='+actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -167,12 +159,12 @@
     and o.organizationId = l.parentOrganizationId
     order by l.locationName
     <sql:param value="${currentUser.organizationId}"/>
-    <sql:param value="${currentUser.locationId}"/>
+    <sql:param value="${inputOrder.orderingLocation.locationId}"/>
 </sql:query>
 <body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolbarObj"></div>
-<input type="hidden" id="productOrderId" name="productOrderId" value="${productOrder.productOrderId}"/>
+<input type="hidden" id="inputOrderId" name="inputOrderId" value="${inputOrder.inputOrderId}"/>
 <input type="hidden" id="action" name="action" value=""/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
@@ -181,21 +173,21 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b> Order # ${productOrderId} details.</b></td>
+                    <td width="100%"><b> Order # ${inputOrderId} details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Order #: ${productOrderId}</b>
+                            <b>Order #: ${inputOrderId}</b>
                             <hr/>
-                            <li>&nbsp;&nbsp;Product: ${productOrder.input.inputName}</li>
-                            <li>&nbsp;&nbsp;Volume: ${productOrder.qty}</li>
-                            <li>&nbsp;&nbsp;Ordered by: ${productOrder.orderedBy.firstName}
-                                ${productOrder.orderedBy.lastName}</li>
-                            &nbsp;&nbsp;Order From: ${productOrder.dealerLocation.locationName},
-                            ${productOrder.dealerLocation.townName}
-                            <li>&nbsp;&nbsp;Status: ${productOrder.productOrderStatus.readableValue}</li>
+                            <li>&nbsp;&nbsp;Product: ${inputOrder.input.inputName}</li>
+                            <li>&nbsp;&nbsp;Quantity: ${inputOrder.qty}</li>
+                            <li>&nbsp;&nbsp;Ordered By: ${inputOrder.orderedBy.firstName}
+                                ${inputOrder.orderedBy.lastName}</li>
+                            <li>&nbsp;&nbsp;From: ${inputOrder.orderingLocation.locationName},
+                            ${inputOrder.orderingLocation.townName}</li>
+                            <li>&nbsp;&nbsp;Status: ${inputOrder.inputOrderStatus.readableValue}</li>
                             <li>&nbsp;&nbsp;Order Date: ${formattedRequestDate}</li>
                         </ul>
                     </td>
@@ -204,28 +196,33 @@
                     <TD colspan="2">
                         <hr/>
                     </TD>
-
                 </tr>
-
                 <tr>
                     <td  align="left" colspan="2">
-                        <label for="srcLocationId">Source Location:<em><font
+                        <label for="srcLocationId">&nbsp;&nbsp;Source Location:<em><font
                                 color="red">*</font></em></label>
-                        <select id="srcLocationId"
-                                name="srcLocationId"
-                                size="1"
-                                tabindex="2">
-                            <option value="-1" selected>Select Source Location</option>
-                            <c:forEach items="${transferFromResultSet.rows}" var="data">
-                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
-                            </c:forEach>
-                        </select>
+                        <c:choose>
+                        <c:when test="${inputOrder.pendingApproval}">
+                            <select id="srcLocationId"
+                                    name="srcLocationId"
+                                    size="1"
+                                    tabindex="2">
+                                <option value="-1" selected>Select Source Location</option>
+                                <c:forEach items="${transferFromResultSet.rows}" var="data">
+                                    <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
+                                </c:forEach>
+                            </select>
+                        </c:when>
+                            <c:otherwise>
+                                ${inputOrder.supplyLocation.locationName}
+                            </c:otherwise>
+                        </c:choose>
                     </td>
                 </tr>
                 <tr>
                     <td colspan="2">
-                        &nbsp;&nbsp;Destination Location: ${productOrder.dealerLocation.locationName},
-                        ${productOrder.dealerLocation.townName}
+                        &nbsp;&nbsp;Destination Location: ${inputOrder.orderingLocation.locationName},
+                        ${inputOrder.orderingLocation.townName}
                     </td>
                 </tr>
             </table>

@@ -27,13 +27,10 @@
     PreparedStatement myLocationCntPreparedStatement = null;
     ResultSet organizationsResultSet = null, myLocationCntResult = null;
     Long productId = Long.valueOf(request.getParameter("productId"));
-    System.out.println("productId = " + productId);
     Long serviceRecipientId = Long.valueOf(request.getParameter("serviceRecipientId"));
-    System.out.println("serviceRecipientId = " + serviceRecipientId);
-    //Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(serviceRecipientId).getPayload();
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    BusinessLinkType serviceType = BusinessLinkType.DISTRIBUTION;
+    BusinessLinkType distributionServiceType = BusinessLinkType.DISTRIBUTION;
 
 
     if (posStart == null) {
@@ -46,10 +43,10 @@
     connection = DatabaseConnector.getConnection();
     try {
         String productDistributorQuery = "SELECT p.* " +
-                "FROM business_links bl, organizations p " +
-                "WHERE bl.businessLinkType = '" +serviceType.getType()+"'"+
-                "AND p.organizationId = bl.providerId " +
-                "AND bl.recipientId = "+ serviceRecipientId;
+                " FROM business_links bl, organizations p " +
+                " WHERE bl.businessLinkType = '" + distributionServiceType.getType()+"'"+
+                " AND p.organizationId = bl.providerId " +
+                " AND bl.recipientId = "+ serviceRecipientId;
         String userConstraint = "";
         productDistributorQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -85,6 +82,7 @@
         String img = null;
         int checked = 0;
         organizationsResultSet = statement.executeQuery(productDistributorQuery);
+        System.out.println("productDistributorQuery = " + productDistributorQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (organizationsResultSet.next()) {
             organizationId = organizationsResultSet.getLong("organizationId");

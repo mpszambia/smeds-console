@@ -52,7 +52,7 @@
                 " FROM bank_payment_schedules bps, bank_confirmation_lists bcl, organizations o, locations l " +
                 " WHERE bps.sourceBclId = bcl.bclId " +
                 " AND l.parentOrganizationId = o.organizationId " +
-                " AND bps.paymentScheduleStatus NOT IN ('"+ DualControlStatus.APPROVAL_GRANTED.getStatus()+"','" +DualControlStatus.PROCESSED.getStatus()+"')"+
+                " AND bps.paymentScheduleStatus NOT IN ('"+ DualControlStatus.AUTHORIZATION_GRANTED.getStatus()+"','" +DualControlStatus.PROCESSED.getStatus()+"')"+
                 " AND l.locationId = bps.disbursementBranchId ";
         String orderBy = "ORDER BY scheduleCode DESC ";
 
@@ -100,7 +100,7 @@
             branchName = resultSet.getString("locationName");
             creationDate = resultSet.getTimestamp("bps.creationTime");
 
-            if (paymentScheduleStatus==DualControlStatus.APPROVAL_GRANTED) {
+            if (paymentScheduleStatus==DualControlStatus.AUTHORIZATION_GRANTED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

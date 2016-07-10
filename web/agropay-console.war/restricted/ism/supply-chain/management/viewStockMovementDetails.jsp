@@ -1,8 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
-<%@ page import="org.joda.time.DateTime" %>
-<%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page contentType="text/html" %>
 
@@ -11,23 +9,16 @@
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     Long stockMovementId = Long.parseLong(request.getParameter("stockMovementId"));
+    System.out.println("stockMovementId = " + stockMovementId);
     StockMovement stockMovement = ConsoleApplicationCore.getInstance().getStockMovementResource().getStockMovementById(stockMovementId).getPayload();
     String stockMovementNumber = stockMovement.getStockMovementNumber();
-    DateTime transferDate, authorizationDate;
-    Timestamp creationTime = stockMovement.getCreationTime();
-    Timestamp authorizationTimestamp = stockMovement.getApprovalDate();
-
-    transferDate = new DateTime(creationTime);
-    authorizationDate = new DateTime(authorizationTimestamp);
-
-    pageContext.setAttribute("formattedRequestDate", dateFormat.format(transferDate.toDate()));
-    pageContext.setAttribute("formattedAuthorizationDate", dateFormat.format(authorizationDate.toDate()));
+    pageContext.setAttribute("formattedRequestDate", dateFormat.format(stockMovement.getCreationTime()));
     pageContext.setAttribute("stockMovementNumber", stockMovementNumber);
     pageContext.setAttribute("stockMovement", stockMovement);
-    pageContext.setAttribute("reviewApproved", DualControlStatus.REVIEW_APPROVED);
-    pageContext.setAttribute("reviewRejected", DualControlStatus.REVIEW_REJECTED);
-    pageContext.setAttribute("approvalGranted", DualControlStatus.APPROVAL_GRANTED);
-    pageContext.setAttribute("approvalDenied", DualControlStatus.APPROVAL_DENIED);
+    pageContext.setAttribute("reviewApproved", DualControlStatus.APPROVAL_GRANTED);
+    pageContext.setAttribute("reviewRejected", DualControlStatus.APPROVAL_DENIED);
+    pageContext.setAttribute("approvalGranted", DualControlStatus.AUTHORIZATION_GRANTED);
+    pageContext.setAttribute("approvalDenied", DualControlStatus.AUTHORIZATION_DENIED);
 
 
 %>
@@ -80,13 +71,13 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            <c:if test="${stockMovement.pendingReview}">
-            myToolbar.addButton("btnReviewTransfer", 0, "&nbsp;Review Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnReviewTransfer', 'Review this request');
-            </c:if>
             <c:if test="${stockMovement.pendingApproval}">
-            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorise this transfer');
+            myToolbar.addButton("btnApproveTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnApproveTransfer', 'Review this request');
+            </c:if>
+            <c:if test="${stockMovement.pendingAuthorization}">
+            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Authorize Transfer", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorize this transfer');
             </c:if>
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
@@ -100,7 +91,7 @@
                     authorizeTransfer();
                 }
                     break;
-                case 'btnReviewTransfer' :{
+                case 'btnApproveTransfer' :{
                     reviewedTransfer();
                 }
                     break;
@@ -168,8 +159,10 @@
                                 ${stockMovement.destination.townName}</li>
                             <li>&nbsp;&nbsp;Volume: ${stockMovement.qty}</li>
                             <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
-                            <li>&nbsp;&nbsp;Requested by: ${stockMovement.reviewedBy.firstName}
-                                ${stockMovement.reviewedBy.lastName}</li>
+                            <c:if test="${stockMovement.pendingApproval}">
+                                <li>&nbsp;&nbsp;Requested by: ${stockMovement.approvedBy.firstName}
+                                        ${stockMovement.approvedBy.lastName}</li>
+                            </c:if>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
                         </ul>
                     </td>

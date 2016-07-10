@@ -51,6 +51,7 @@
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
     <form method="POST" action="${stockAdditionURL}" name="stockAdditionForm" id="stockAdditionForm" class="mpsform">
         <input type="hidden" name="stockMovementType" value="${movementType}"/>
+        <input type="hidden" name="organizationId" value="${currentUser.organizationId}"/>
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -79,20 +80,23 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="productResultSet">
-                                        SELECT productName, productId FROM products order by productName
+                                        SELECT typeName, inputId, inputName
+                                        FROM inputs inp, input_types it
+                                        WHERE inp.productOwner = ?
+                                        AND it.typeId = inp.inputType
+                                        <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="60%">
                                         <select id="productId" name="productId" size="1" tabindex="2">
                                             <option value="" selected></option>
-                                            <c:forEach items="${productResultSet.rows}" var="productsData">
+                                            <c:forEach items="${productResultSet.rows}" var="inputsData">
                                                 <option
-                                                        value="${productsData.productId}">${productsData.productName}</option>
+                                                        value="${inputsData.inputId}">${inputsData.inputName} | ${inputsData.typeName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
-
                                 </tr>
-                                <tr>
+                                <%--<tr>
                                     <td width="40%" align="right">
                                         <label for="organizationId">Supplier:<em><font
                                                 color="red">*</font></em></label>
@@ -110,8 +114,7 @@
                                             </c:forEach>
                                         </select>
                                     </td>
-
-                                </tr>
+                                </tr>--%>
                                 <tr>
                                     <td width="40%" align="right">
                                         <label for="destinationId">Received At:<em><font
@@ -138,7 +141,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="qty">Qty Received (tonnes):<em><font
+                                        <label for="qty">Qty Received:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">

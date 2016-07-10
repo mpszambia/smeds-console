@@ -165,8 +165,8 @@
                             <b>Loading Order #: ${loadingOrder.loadingOrderNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
-                            <li>&nbsp;&nbsp;Requested by: ${stockMovement.reviewedBy.firstName}
-                            ${stockMovement.reviewedBy.lastName}</li>
+                            <li>&nbsp;&nbsp;Requested by: ${stockMovement.approvedBy.firstName}
+                            ${stockMovement.approvedBy.lastName}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
                             <hr/>

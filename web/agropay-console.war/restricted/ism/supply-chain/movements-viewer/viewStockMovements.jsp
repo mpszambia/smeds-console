@@ -207,7 +207,7 @@
             var qString = "<c:url value="retrieve_stockMovement_data.jsp"/>";
             if(!refresh) {
                 dhxMovementDataGridView = new dhtmlXGridObject('stockMovementsGrid');
-                dhxMovementDataGridView.setHeader("#,&nbsp;,Serial#,Origin Organization,Product,Qty,Source Location, Destination Location,Status,Requested By,Date");
+                dhxMovementDataGridView.setHeader("#,&nbsp;,Serial#,Origin Organization,Product,Qty,Source Location, Destination Location,Status,Created By,Date");
                 dhxMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxMovementDataGridView.setSkin("dhx_skyblue");
                 dhxMovementDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro");

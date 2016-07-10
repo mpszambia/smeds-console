@@ -24,10 +24,10 @@
     pageContext.setAttribute("formattedAuthorizationDate", dateFormat.format(authorizationDate.toDate()));
     pageContext.setAttribute("stockMovementNumber", stockMovementNumber);
     pageContext.setAttribute("stockMovement", stockMovement);
-    pageContext.setAttribute("reviewApproved", DualControlStatus.REVIEW_APPROVED);
-    pageContext.setAttribute("reviewRejected", DualControlStatus.REVIEW_REJECTED);
-    pageContext.setAttribute("approvalGranted", DualControlStatus.APPROVAL_GRANTED);
-    pageContext.setAttribute("approvalDenied", DualControlStatus.APPROVAL_DENIED);
+    pageContext.setAttribute("reviewApproved", DualControlStatus.APPROVAL_GRANTED);
+    pageContext.setAttribute("reviewRejected", DualControlStatus.APPROVAL_DENIED);
+    pageContext.setAttribute("approvalGranted", DualControlStatus.AUTHORIZATION_GRANTED);
+    pageContext.setAttribute("approvalDenied", DualControlStatus.AUTHORIZATION_DENIED);
 
 
 %>
@@ -80,13 +80,13 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            <c:if test="${stockMovement.pendingReview}">
-            myToolbar.addButton("btnReviewTransfer", 0, "&nbsp;Review Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnReviewTransfer', 'Review this request');
-            </c:if>
             <c:if test="${stockMovement.pendingApproval}">
-            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorise this transfer');
+            myToolbar.addButton("btnApproveTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnApproveTransfer', 'Approve this request');
+            </c:if>
+            <c:if test="${stockMovement.pendingAuthorization}">
+            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Authorize Transfer", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorize this transfer');
             </c:if>
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
@@ -100,7 +100,7 @@
                     authorizeTransfer();
                 }
                     break;
-                case 'btnReviewTransfer' :{
+                case 'btnApproveTransfer' :{
                     reviewedTransfer();
                 }
                     break;

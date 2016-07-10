@@ -15,10 +15,10 @@
     BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
     String html = "0|";
     try {
-        if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED) {
+        if(dualControlStatus==DualControlStatus.AUTHORIZATION_GRANTED) {
             restResponse = businessResource.authorizeInputOrder(inputOrderId, srcLocationId, currentUser.getUserId());
             html = html+restResponse.getMessage();
-        }else if(dualControlStatus==DualControlStatus.REVIEW_APPROVED){
+        }else if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED){
             restResponse = businessResource.reviewInputOrder(inputOrderId, currentUser.getUserId());
             html = html+restResponse.getMessage();
         }

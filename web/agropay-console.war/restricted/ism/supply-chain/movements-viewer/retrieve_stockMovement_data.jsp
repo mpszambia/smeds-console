@@ -44,7 +44,7 @@
         String productName;
         String contextPath = application.getContextPath();
         Boolean active = true;
-        String img = null;
+        String img = null, fullName = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (StockMovement stockMovement : stockMovements) {
             long stockMovementId = stockMovement.getStockMovementId();
@@ -54,7 +54,13 @@
             long qty = stockMovement.getQty();
             Location origin = stockMovement.getOrigin();
             Location destination = stockMovement.getDestination();
-            User reviewedBy = stockMovement.getReviewedBy();
+            long createdById = stockMovement.getCreatedBy();
+            User createdBy =  ConsoleApplicationCore.getInstance().getUser(createdById);
+            if(createdBy!=null){
+                fullName = createdBy.getFullName();
+            }else{
+                fullName = "-";
+            }
             String creationTime = dateFormat.format(stockMovement.getCreationTime());
             String status = stockMovement.getStockMovementStatus().toString();
             String identifier = stockMovementId+"|"+origin.getLocationId()+"|"+destination.getLocationId();
@@ -94,7 +100,7 @@
             out.println(status);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(reviewedBy.getFullName());
+            out.println(fullName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(creationTime);

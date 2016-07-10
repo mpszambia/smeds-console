@@ -14,11 +14,11 @@
     BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
     String html = "0|";
     try {
-        if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED) {
+        if(dualControlStatus==DualControlStatus.AUTHORIZATION_GRANTED) {
             restResponse = businessResource.authorizeStockMovement(stockMovementId,currentUser.getUserId());
             html = html+restResponse.getMessage();
-        }else if(dualControlStatus==DualControlStatus.REVIEW_APPROVED){
-            restResponse = businessResource.reviewStockMovement(stockMovementId,currentUser.getUserId());
+        }else if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED){
+            restResponse = businessResource.approveStockMovement(stockMovementId,currentUser.getUserId());
             html = html+restResponse.getMessage();
         }
 

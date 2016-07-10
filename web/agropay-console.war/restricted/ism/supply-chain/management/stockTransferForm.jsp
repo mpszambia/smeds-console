@@ -53,7 +53,10 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="${transferCreationURL}" name="transferStockForm" id="transferStockForm" class="mpsform">
+    <form method="POST" action="${transferCreationURL}"
+          name="transferStockForm"
+          id="transferStockForm"
+          class="mpsform">
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <input type="hidden" name="transferFromQtyValue" id="transferFromQtyValue" value="-1"/>
         <input type="hidden" name="transferToQtyValue" id="transferToQtyValue" value="-1"/>
@@ -69,12 +72,11 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;Input Supply Stock Transfer Form</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;Input Stock Transfer Form</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
             <tr>
-                <%--Vehicle details here--%>
                 <td width="33%" valign="top">
                     <div id="vehicleSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
@@ -158,7 +160,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="qty">Transfer Qty (Tonnes):<em><font
+                                        <label for="qty">Transfer Qty:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -452,6 +454,7 @@
                         qty = resultList[1];
                         var htmlField = document.getElementById(htmlDiv);
                         var stockStatusField = document.getElementById('stockStatus');
+                        alert(htmlDiv+"Value");
                         var fieldValue = document.getElementById(htmlDiv+"Value");
                         var product = document.getElementById("productId");
                         var productName = product[product.selectedIndex].text;
@@ -536,16 +539,6 @@
     function initiateValidator() {
         frmValidator = new Validator("transferStockForm");
         frmValidator.EnableMsgsTogether();
-    }
-
-    function setupVehicleValidation(validator) {
-        validator.addValidation("vehicleRegistration", "req", "Please enter the vehicle's registration");
-        validator.addValidation("ownerCountry", "req", "Please enter the vehicle country of registration");
-        validator.addValidation("vehicleMake", "req", "Please enter the vehicle's make");
-        validator.addValidation("vehicleColor", "req", "Please enter a vehicle's color");
-        validator.addValidation("ownerName", "req", "Please enter the owner's name");
-        validator.addValidation("ownerAddress", "req", "Please enter the owner's address");
-        validator.addValidation("ownerTown", "req", "Please enter the owner's town of residence");
     }
 
     var frmValidator;

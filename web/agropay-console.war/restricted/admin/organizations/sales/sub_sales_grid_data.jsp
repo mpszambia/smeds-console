@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.TerminalTransactionsResource" %>
-<%@ page import="com.ads.agropay.persistence.views.TerminalTransactionLineItem" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.RetailTransactionsResource" %>
+<%@ page import="com.ads.agropay.persistence.views.RetailTransactionLineItem" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -42,10 +42,10 @@
 
     try {
 
-        TerminalTransactionsResource terminalTransactionsResource = ConsoleApplicationCore.getInstance().getTerminalTransactionsResource();
-        List<TerminalTransactionLineItem> terminalTransactionLineItems = terminalTransactionsResource.getOrganizationTransactions(organizationId).getPayload().getValues();
-        if(terminalTransactionLineItems==null){
-            terminalTransactionLineItems = new ArrayList<TerminalTransactionLineItem>();
+        RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
+        List<RetailTransactionLineItem> retailTransactionLineItems = retailTransactionsResource.getOrganizationTransactions(organizationId).getPayload().getValues();
+        if(retailTransactionLineItems==null){
+            retailTransactionLineItems = new ArrayList<RetailTransactionLineItem>();
         }
 
         String searchValue = request.getParameter("searchValue");
@@ -53,7 +53,7 @@
         // if this is the first query - get total number of records in the query result
         int totalCount = 0;
         if (posStart.equals("0")) {
-            totalCount = terminalTransactionLineItems.size();
+            totalCount = retailTransactionLineItems.size();
         } else {
             totalCount = 0;
         }
@@ -65,7 +65,7 @@
         String status;
         String disbursingBankBranch = null;
         double total = 0;
-        for (TerminalTransactionLineItem transactionLineItem : terminalTransactionLineItems) {
+        for (RetailTransactionLineItem transactionLineItem : retailTransactionLineItems) {
             rowId = transactionLineItem.getLineItemId();
             total =  transactionLineItem.getQuantity()*transactionLineItem.getUnitPriceAtSale();
             disbursingBankBranch = transactionLineItem.getLocation().getLocationName();

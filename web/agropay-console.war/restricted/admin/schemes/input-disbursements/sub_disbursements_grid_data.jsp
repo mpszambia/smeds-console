@@ -40,9 +40,9 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
-        String allocationDisbursementsQuery = "SELECT sia.*, inp.productName, b.firstName, b.lastName, b.NRC, t.townName, d.districtName " +
+        String allocationDisbursementsQuery = "SELECT sia.*, inp.inputName, b.firstName, b.lastName, b.NRC, t.townName, d.districtName " +
                 " FROM scheme_input_allocations sia, inputs inp, beneficiaries b, towns t, districts d " +
-                " WHERE inp.productId =  sia.productId " +
+                " WHERE inp.inputId =  sia.productId " +
                 " AND t.townId = b.town " +
                 " AND b.beneficiaryId = sia.farmerId " +
                 " AND t.districtId = d.districtId " +
@@ -62,7 +62,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND inputName like '%" + fieldValue + "%' ";
             allocationDisbursementsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -77,7 +77,7 @@
             resultSet.close();
         }
         //add order by
-        allocationDisbursementsQuery += " ORDER BY productName ASC  ";
+        allocationDisbursementsQuery += " ORDER BY inputName ASC  ";
         //and limit statements
         allocationDisbursementsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

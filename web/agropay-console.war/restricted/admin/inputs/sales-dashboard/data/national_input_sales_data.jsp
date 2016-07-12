@@ -23,7 +23,7 @@
 
 		String sql =
 				"SELECT tt.receiptNumber,inp.inputName,tti.unitPriceAtSale,tti.quantity,l.locationName,o.organizationName " +
-						" FROM terminal_transactions tt, terminal_transaction_items tti, locations l, organizations o, inputs inp " +
+						" FROM retail_transactions tt, retail_transaction_items tti, locations l, organizations o, inputs inp " +
 						" WHERE tt.locationId = l.locationId " +
 						" AND tt.transactionId = tti.parentSaleId " +
 						" AND tti.productId = inp.inputId " +
@@ -31,7 +31,7 @@
 						" AND inp.inputId = "+inputId;
 
 		sql = " SELECT p.provinceName AS province, SUM(tti.quantity) AS totalVolume, p.provinceId AS provinceId " +
-				" FROM terminal_transaction_items tti, locations l, provinces p, towns t, districts d " +
+				" FROM retail_transaction_items tti, locations l, provinces p, towns t, districts d " +
 				" WHERE tti.locationId = l.locationId " +
 				" AND d.provinceId = p.provinceId " +
 				" AND l.townId = t.townId " +

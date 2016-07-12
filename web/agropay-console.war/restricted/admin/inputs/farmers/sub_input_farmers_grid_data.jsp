@@ -45,7 +45,7 @@
 
         if (purchased) {
             farmersQuery = "SELECT b.beneficiaryId, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
-                    " FROM terminal_transactions tt, terminal_transaction_items tti, beneficiaries b, inputs ip,towns t, beneficiary_mobile_numbers bmn " +
+                    " FROM retail_transactions tt, retail_transaction_items tti, beneficiaries b, inputs ip,towns t, beneficiary_mobile_numbers bmn " +
                     " WHERE tt.transactionId = tti.parentSaleId " +
                     " AND b.beneficiaryId = tt.payeeId " +
                     " AND tti.productId = ip.inputId " +
@@ -57,7 +57,7 @@
                     " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
                     " where b.town = t.townId " +
                     " AND bmn.beneficiaryId = b.beneficiaryId"+
-                    " AND b.beneficiaryId NOT IN (SELECT tt.payeeId FROM terminal_transactions tt)";
+                    " AND b.beneficiaryId NOT IN (SELECT tt.payeeId FROM retail_transactions tt)";
         }
         String userConstraint = "";
         farmersQuery += userConstraint;

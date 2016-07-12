@@ -156,7 +156,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "Scheme Details", "120px");
         dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
-        dhxTabbar.addTab("monitoringTab", "Performance", "120px");
+        /*dhxTabbar.addTab("monitoringTab", "Performance", "120px");*/
         dhxTabbar.addTab("linkagesTab", "Business Linkages", "120px");
         dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
         dhxTabbar.addTab("inputsTab", "Scheme Inputs", "100px");
@@ -166,7 +166,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpLinkagesTab('linkagesTab',dhxTabbar);
-        setUpScoreCardTab('monitoringTab',dhxTabbar);
+        /*setUpScoreCardTab('monitoringTab',dhxTabbar);*/
         setUpInputsTab('inputsTab',dhxTabbar);
         setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
@@ -175,7 +175,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
-        dhxTabbar.setTabActive('monitoringTab');
+        /*dhxTabbar.setTabActive('monitoringTab');*/
         dhxTabbar.setTabActive('inputsTab');
         dhxTabbar.setTabActive('inputDisbursementsTab');
         dhxTabbar.setTabActive('beneficiariesTab');

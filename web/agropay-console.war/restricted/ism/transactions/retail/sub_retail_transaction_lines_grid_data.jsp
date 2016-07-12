@@ -7,8 +7,8 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.LoadStatus" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.AgroPayTransactionStatus" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
@@ -30,6 +30,7 @@
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
+    Long transactionId = Long.valueOf(request.getParameter("transactionId"));
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -40,35 +41,21 @@
         count = "100";
     }
 
-    LoadStatus currentStatus = null;
+    AgroPayTransactionStatus currentStatus = null;
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String ordersQuery =
-                "select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                "from produce_receipts pr, products p, locations l, beneficiaries b " +
-                "where p.productId = pr.product " +
-                "AND pr.deliveredTo = l.locationId " +
-                "AND pr.deliveredBy = b.beneficiaryId";
+        String transactionsQuery =
+                "SELECT rti.*, inp.inputName FROM retail_transaction_items rti, inputs inp  " +
+                        " WHERE inp.inputId = rti.productId  " +
+                        " AND rti.parentSaleId =  "+transactionId;
         String userConstraint = "";
-        ordersQuery += userConstraint;
+        transactionsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt " +
-                "from produce_receipts pr, products p, locations l, beneficiaries b " +
-                "where p.productId = pr.product " +
-                "AND pr.deliveredTo = l.locationId " +
-                "AND pr.deliveredBy = b.beneficiaryId";
-        // sqlCount += userConstraint;
-
-        String fieldValue = request.getParameter("searchField");
-        fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-        if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
-            ordersQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
-        }
+                " from ("+transactionsQuery+") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -80,69 +67,49 @@
             resultSet.close();
         }
         //add order by
-        ordersQuery += " ORDER BY prcnId DESC  ";
+        transactionsQuery += " ORDER BY lineItemId DESC  ";
         //and limit statements
-        ordersQuery += " LIMIT " + posStart + "," + count;
+        transactionsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(ordersQuery);
+        resultSet = statement.executeQuery(transactionsQuery);
 
-        long prcnId, qty;
-        int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, locationName, nrc, beneficiaryName;
+        long lineItemId = 0;
+        String ulast,ufirst,first, last, saleType,productId;
         DateTime receiptDate;
+        int quantity = 0;
+        double unitPriceAtSale = 0;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            prcnId = resultSet.getLong("prcnId");
-            qty = resultSet.getLong("qtyReceived");
-            productName = resultSet.getString("productName");
-            locationName = resultSet.getString("locationName");
-            nrc = resultSet.getString("NRC");
-            beneficiaryName = resultSet.getString("beneficiaryName");
-            prcnNumber = resultSet.getString("prcnNumber");
-            receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
-
-            /*currentStatus = LoadStatus.resolve("PENDING");
-            deliveryType = resultSet.getString("status");*/
+            lineItemId = resultSet.getLong("lineItemId");
+            productId = resultSet.getString("inputName");
+            quantity = resultSet.getInt("quantity");
+            unitPriceAtSale = resultSet.getDouble("unitPriceAtSale");
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + prcnId + "'>");
-            out.println("<cell>");
-            out.println(number);
-            out.println("</cell>");
+            out.println("<row id='" + lineItemId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
-
             out.println("<cell>");
-            out.println(prcnNumber);
+            out.println(productId);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(productName));
+            out.println(quantity);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(CurrencyFormatter.format(unitPriceAtSale,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(locationName));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(beneficiaryName));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(nrc));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(dateFormat.format(receiptDate.toDate()));
+            out.println(CurrencyFormatter.format(unitPriceAtSale*quantity,true));
             out.println("</cell>");
             out.println("</row>");
-            number++;
         }
 
         out.write("</rows>");

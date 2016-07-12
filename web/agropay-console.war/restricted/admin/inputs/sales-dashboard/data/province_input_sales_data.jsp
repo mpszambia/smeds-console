@@ -28,7 +28,7 @@
 		String sql =
 				"select l.locationName as location, l.locationCode as locationCode, SUM(sl.quantity) as totalVolume, " +
 						" l.locationId as locationId, p.provinceName as province " +
-						" from terminal_transaction_items sl, locations l, towns t, provinces p, districts d " +
+						" from retail_transaction_items sl, locations l, towns t, provinces p, districts d " +
 						" where sl.locationId = l.locationId " +
 						" and d.provinceId = p.provinceId " +
 						" and l.townId = t.townId and t.districtId = d.districtId " +

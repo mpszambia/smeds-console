@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AgroPayTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
@@ -33,6 +34,7 @@
         posStart = "0";
     }
 
+    String type = request.getParameter("type");
     String count = request.getParameter("count");
     if (count == null) {
         count = "100";
@@ -53,7 +55,8 @@
                         " LEFT JOIN  schemes s " +
                         " ON s.schemeId = tt.schemeId " +
                         " LEFT JOIN  locations l " +
-                        " ON l.locationId = tt.locationId ";
+                        " ON l.locationId = tt.locationId "+
+                        " WHERE tt.saleType = '"+ type+"'";
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
@@ -70,7 +73,7 @@
         }
 
 
-        // sqlCount += userConstraint;
+        RetailTransactionType retailTransactionType = RetailTransactionType.resolve(type);
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -94,22 +97,28 @@
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
+        AgroPayTransactionStatus status = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             transactionId = resultSet.getLong("transactionId");
             receiptNumber = resultSet.getString("receiptNumber");
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
+
+
             schemeName = resultSet.getString("schemeName");
             first = resultSet.getString("firstName");
             last = resultSet.getString("lastName");
+
+
             saleType = resultSet.getString("saleType");
             transactionTotal = resultSet.getDouble("transactionTotal");
             ufirst = resultSet.getString("ufirst");
             ulast = resultSet.getString("ulast");
+            status = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
             currentStatus = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
-            if (active) {
+            if (status == AgroPayTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -131,14 +140,24 @@
             out.println("<cell>");
             out.println(saleType);
             out.println("</cell>");
+
+
+            if(retailTransactionType==RetailTransactionType.E_MONEY){
+                out.println("<cell>");
+                out.println(first+" "+last);
+                out.println("</cell>");
+            }
+
+            if(retailTransactionType==RetailTransactionType.SCHEME_LOAN){
+                out.println("<cell>");
+                out.println(schemeName);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(first+" "+last);
+                out.println("</cell>");
+            }
             out.println("<cell>");
             out.println(CurrencyFormatter.format(transactionTotal,true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(schemeName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(first+" "+last);
             out.println("</cell>");
             out.println("<cell>");
             out.println(ufirst+" "+ulast);

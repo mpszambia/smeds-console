@@ -80,14 +80,16 @@
         double unitPriceAtSale = 0;
         String contextPath = application.getContextPath();
         Boolean active = false;
+        AgroPayTransactionStatus status = null;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             lineItemId = resultSet.getLong("lineItemId");
             productId = resultSet.getString("inputName");
+            status = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
             quantity = resultSet.getInt("quantity");
             unitPriceAtSale = resultSet.getDouble("unitPriceAtSale");
-            if (active) {
+            if (status == AgroPayTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

@@ -6,14 +6,14 @@
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
-    Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
-    Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(beneficiaryId).getPayload();
+    Long farmerId = Long.valueOf(request.getParameter("farmerId"));
+    Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = false;
     try {
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
-        RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(beneficiaryId);
+        RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
         if(registeredResponse.isSuccess()) {
             isRegisteredWithBank = registeredResponse.getPayload();
             if(isRegisteredWithBank) {
@@ -41,7 +41,7 @@
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
-    pageContext.setAttribute("beneficiaryId", beneficiary.getBeneficiaryId());
+    pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("account", savingsAccountTransactions);
     pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
@@ -102,7 +102,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/icons/${param.moduleImage}"/>" width="24"
+                    <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>" width="24"
                                                      height="24"></td>
                     <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Account.</b></td>
                 </tr>
@@ -166,7 +166,7 @@
 
     function setupToolBar(toolbar) {
 
-        toolbar.setIconsPath("<c:url value="/images/icons"/>");
+        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.addButton('btnRegister', 0, "Open E-Money Account", "credit_card-add.png", "credit_card-add-disabled.png");
         toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
         toolbar.addSeparator("sep", 1);
@@ -196,7 +196,7 @@
     }
 
     function registerBankAccount(){
-        var url = '<c:url value="../empower-account/ActionCreateMPowerAccount.jsp?beneficiaryId=${beneficiaryId}"/>';
+        var url = '<c:url value="../empower-account/ActionCreateMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

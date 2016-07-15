@@ -60,7 +60,7 @@
 
     var dataUrl = '<c:url value="sub_farmers_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupFarmersGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -110,7 +110,7 @@
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupFarmersGrid();
 </script>
 </body>
 </html>

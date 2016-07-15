@@ -42,7 +42,7 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String allocationDisbursementsQuery = "SELECT sia.*, inp.inputName, b.firstName, b.lastName, b.NRC, t.townName, d.districtName " +
                 " FROM scheme_input_allocations sia, inputs inp, beneficiaries b, towns t, districts d " +
-                " WHERE inp.inputId =  sia.productId " +
+                " WHERE inp.inputId =  sia.inputId " +
                 " AND t.townId = b.town " +
                 " AND b.beneficiaryId = sia.farmerId " +
                 " AND t.districtId = d.districtId " +
@@ -85,7 +85,7 @@
         resultSet = statement.executeQuery(allocationDisbursementsQuery);
 
         long id, qtyCollected,allocationQty;
-        String lastName, productName, satellite,districtName, nrc,locationName, firstName,lastCollectionDate;
+        String lastName, inputName, satellite,districtName, nrc,locationName, firstName,lastCollectionDate;
         Timestamp allocationDate;
         String contextPath = application.getContextPath();
         String img = null;
@@ -96,7 +96,7 @@
             locationName = "-";
             id = resultSet.getLong("id");
             allocationQty = resultSet.getInt("allocationQty");
-            productName = resultSet.getString("productName");
+            inputName = resultSet.getString("inputName");
             satellite = resultSet.getString("townName");
             districtName = resultSet.getString("districtName");
             nrc = resultSet.getString("NRC");
@@ -135,13 +135,13 @@
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(satellite));
+            out.println(satellite);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(districtName));
+            out.println(districtName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(allocationQty+" units");

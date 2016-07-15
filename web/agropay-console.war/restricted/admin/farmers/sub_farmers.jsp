@@ -62,9 +62,6 @@
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
 
-        /**
-         * Filter toolbar
-         */
         loadFarmersGrid();
         return true;
     }
@@ -122,7 +119,7 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep", 7);
+     /*   toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnCreateBeneficiary', 8, "&nbsp;Create New Farmer", "people_recipient_add.png",
                 "people_recipient_add.png");
         toolbar.setItemToolTip('btnCreateBeneficiary', 'Create a Farmer');
@@ -130,7 +127,7 @@
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnPrintAllFarmers', 10, "&nbsp;Print Farmers", "beneficiary.png",
                 "beneficiary.png");
-        toolbar.setItemToolTip('btnPrintAllFarmers', 'Print Farmers');
+        toolbar.setItemToolTip('btnPrintAllFarmers', 'Print Farmers');*/
 
         toolbar.addSeparator("sep3", 11);
         toolbar.addButton('btnClose', 12, "Close", "button_close.gif", "button_cancel.gif");
@@ -173,6 +170,7 @@
             case 'btnRefresh' :
             {
                 loadFarmersGrid();
+                loadNoContext();
             }
                 break;
 
@@ -205,7 +203,7 @@
     }
 
     function displayBeneficiaryDetails(beneficiaryId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?beneficiaryId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerProfile.jsp"/>?farmerId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
     }
 
     function setFilterMode(filterMode) {

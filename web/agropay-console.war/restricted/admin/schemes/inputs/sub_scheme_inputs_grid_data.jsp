@@ -47,7 +47,7 @@
             catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
                     " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
                     " WHERE o.organizationId = ip.productOwner  "+
-                    " AND sp.productId = ip.inputId  "+
+                    " AND sp.inputId = ip.inputId  "+
                     " AND pt.typeId = ip.inputType " +
                     " AND sp.schemeId =  "+schemeId;
         } else {
@@ -57,7 +57,7 @@
                     " AND ip.productOwner = o.organizationId " +
                     " AND pt.typeId = ip.inputType " +
                     " AND so.schemeId = " +schemeId+
-                    " AND ip.inputId NOT IN (SELECT sp.productId FROM scheme_inputs sp)";
+                    " AND ip.inputId NOT IN (SELECT sp.inputId FROM scheme_inputs sp)";
         }
         String userConstraint = "";
         catalogQuery += userConstraint;

@@ -42,11 +42,11 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String allocationDisbursementsQuery = "SELECT sia.*,inp.uom, inp.inputName, b.firstName, b.lastName, b.NRC, t.townName, d.districtName " +
                 " FROM scheme_input_allocations sia, inputs inp, beneficiaries b, towns t, districts d " +
-                " WHERE inp.inputId =  sia.productId " +
+                " WHERE inp.inputId =  sia.inputId " +
                 " AND t.townId = b.town " +
                 " AND b.beneficiaryId = sia.farmerId " +
                 " AND t.districtId = d.districtId " +
-                " AND sia.productId =  "+ productId;
+                " AND sia.inputId =  "+ productId;
 
         String collectedQtyQuery = "SELECT SUM(sid.disburseQty) AS collectedQty, MAX(sid.creationTime) AS lastCollectionDate, l.locationName " +
                 " FROM scheme_input_disbursements sid, locations l " +

@@ -111,7 +111,6 @@
             last = resultSet.getString("lastName");
 
 
-            saleType = resultSet.getString("saleType");
             transactionTotal = resultSet.getDouble("transactionTotal");
             ufirst = resultSet.getString("ufirst");
             ulast = resultSet.getString("ulast");
@@ -138,7 +137,7 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(saleType);
+            out.println(retailTransactionType.getReadableValue());
             out.println("</cell>");
 
 

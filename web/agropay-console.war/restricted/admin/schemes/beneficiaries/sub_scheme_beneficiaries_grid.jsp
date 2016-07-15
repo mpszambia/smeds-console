@@ -94,7 +94,7 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showBeneficiaryDetails(rowID);
+        //showBeneficiaryDetails(rowID);
     }
 
     function showBeneficiaryDetails(rowId) {

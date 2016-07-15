@@ -186,7 +186,7 @@
             dhxCashTransactionDataGridView.setSkin("dhx_skyblue");
             dhxCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,date,str");
-            dhxCashTransactionDataGridView.setInitWidths("20,200,200,200,200,60,110,120,*");
+            dhxCashTransactionDataGridView.setInitWidths("20,200,200,200,110,60,110,120,*");
             dhxCashTransactionDataGridView.setColAlign("left");
             dhxCashTransactionDataGridView.init();
             dhxCashTransactionDataGridView.attachEvent("onRowSelect", doOnCashRowSelected);
@@ -203,7 +203,7 @@
             dhxAgroCashTransactionDataGridView.setSkin("dhx_skyblue");
             dhxAgroCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxAgroCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,date,str");
-            dhxAgroCashTransactionDataGridView.setInitWidths("20,200,200,200,200,60,110,110,120,*");
+            dhxAgroCashTransactionDataGridView.setInitWidths("20,200,200,200,110,200,110,110,120,*");
             dhxAgroCashTransactionDataGridView.setColAlign("left");
             dhxAgroCashTransactionDataGridView.init();
             dhxAgroCashTransactionDataGridView.attachEvent("onRowSelect", doOnAgroCashRowSelected);
@@ -220,7 +220,7 @@
             dhxSchemeTransactionDataGridView.setSkin("dhx_skyblue");
             dhxSchemeTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxSchemeTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date,str,str");
-            dhxSchemeTransactionDataGridView.setInitWidths("20,180,180,200,100,180,160,80,160,120,*");
+            dhxSchemeTransactionDataGridView.setInitWidths("20,180,180,200,110,180,160,80,160,120,*");
             dhxSchemeTransactionDataGridView.setColAlign("left");
             dhxSchemeTransactionDataGridView.init();
             dhxSchemeTransactionDataGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);

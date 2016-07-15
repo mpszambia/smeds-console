@@ -94,25 +94,13 @@
             setupToolBar(dhxToolbar);
 
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
-            dhxTabbar.addTab("dashboardTab", "Transactions Dashboard", "160px");
-            dhxTabbar.addTab("retailTab", "Retail Transactions", "130px");
-           /* dhxTabbar.addTab("tab2", "Processed Transactions", "130px");
-            dhxTabbar.addTab("tab3", "Transaction History", "130px");*/
+            dhxTabbar.addTab("dashboardTab", "Global Transactions Dashboard", "220px");
+            dhxTabbar.addTab("globalTransactionsTab", "Global Transactions", "130px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupDashboardTab();
-            setupRetailTransactionsTab();
+            setupGlobalTransactionsTab();
 
-           /* dhxLayoutProcessed = dhxTabbar.cells("tab2").attachLayout("1C");
-            setupProcessedTransactionsLayout(dhxLayoutProcessed);
-            dhxTabbar.setTabActive('tab2');
-
-
-            dhxLayoutHistory = dhxTabbar.cells("tab3").attachLayout("1C");
-            setupTransactionHistoryLayout(dhxLayoutHistory);
-            dhxTabbar.setTabActive('tab3');*/
-
-
-            dhxTabbar.setTabActive('retailTab');
+            dhxTabbar.setTabActive('globalTransactionsTab');
             dhxTabbar.setTabActive('dashboardTab');
 
 
@@ -144,33 +132,31 @@
         }
 
 
-
         function setupDashboardTab() {
             dhxLayoutDashboard = dhxTabbar.cells('dashboardTab').attachLayout("1C");
             dhxLayoutDashboard.cells("a").hideHeader();
-            dhxLayoutDashboard.cells("a").attachURL("<c:url value="dashboard/sub_transactions_dashboard.jsp"/>");
+            dhxLayoutDashboard.cells("a").attachURL("<c:url value="dashboard/sub_global_transactions_dashboard.jsp"/>");
 
         }
 
-        function setupRetailTransactionsTab() {
-            dhxRetailTabLayout = dhxTabbar.cells('retailTab').attachLayout("2E");
+        function setupGlobalTransactionsTab() {
+            dhxRetailTabLayout = dhxTabbar.cells('globalTransactionsTab').attachLayout("2E");
             dhxRetailTabLayout.cells("a").hideHeader();
             dhxTransactionDataGridView = dhxRetailTabLayout.cells("a").attachGrid();
             setupTransactionsGrid();
-            dhxRetailTabLayout.cells("b").setText("");
-            dhxTransactionLineItemsDataGridView = dhxRetailTabLayout.cells("b").attachGrid();
-            setupTransactionLineItemsGrid();
+           /* dhxRetailTabLayout.cells("b").setText("");
+            dhxTransactionLineItemsDataGridView = dhxRetailTabLayout.cells("b").attachGrid();*/
         }
 
         function setupTransactionsGrid() {
             var qString;
             dhxTransactionDataGridView.preventIECaching(true);
-            dhxTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Location,Transaction Type,Total,Scheme,Payee,Cashier,Time,Status");
+            dhxTransactionDataGridView.setHeader("&nbsp;,Transaction Code,Class,Type,Value,Status,Created By,Time");
             dhxTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxTransactionDataGridView.setSkin("dhx_skyblue");
-            dhxTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date,str");
-            dhxTransactionDataGridView.setInitWidths("20,200,200,200,200,60,110,110,110,120,*");
+            dhxTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+            dhxTransactionDataGridView.setColSorting("na,str,int,str,str,str,str,date");
+            dhxTransactionDataGridView.setInitWidths("20,200,200,200,200,60,110,*");
             dhxTransactionDataGridView.setColAlign("left");
             dhxTransactionDataGridView.init();
             dhxTransactionDataGridView.attachEvent("onRowSelect", doOnRowSelected);

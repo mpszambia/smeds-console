@@ -53,10 +53,10 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_disbursements_grid.jsp?schemeId=${param.schemeId}"/>';
-    var harvestedGridUrl = '<c:url value="sub_disbursements_grid.jsp?schemeId=${param.schemeId}"/>';
+    var gridUrl = '<c:url value="sub_allocations_grid.jsp?schemeId=${param.schemeId}"/>';
+    var harvestedGridUrl = '<c:url value="sub_allocations_grid.jsp?schemeId=${param.schemeId}"/>';
 
-    var dataUrl = '<c:url value="sub_disbursements_grid_data.jsp"/>?schemeId=${param.schemeId}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_allocations_grid_data.jsp"/>?schemeId=${param.schemeId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
 
     function setupLayout() {

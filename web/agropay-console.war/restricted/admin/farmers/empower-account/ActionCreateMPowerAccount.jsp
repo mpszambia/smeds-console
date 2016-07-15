@@ -13,9 +13,9 @@
 
   String html = "0|";
   try {
-    Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
+    Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
-    RestResponse<Long> restResponse = beneficiaryResource.registerWithBank(beneficiaryId);
+    RestResponse<Long> restResponse = beneficiaryResource.registerBankAccount(farmerId);
     html = html+restResponse.getMessage();
   } catch (Exception ex) {
     ex.printStackTrace();

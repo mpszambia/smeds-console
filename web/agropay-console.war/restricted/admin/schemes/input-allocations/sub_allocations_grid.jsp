@@ -57,7 +57,7 @@
     var displayRows = 100;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_disbursements_grid_data.jsp"/>?schemeId=${param.schemeId}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_allocations_grid_data.jsp"/>?schemeId=${param.schemeId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupLoadGrid() {
 

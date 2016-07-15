@@ -57,7 +57,7 @@
     var displayRows = 20;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_list_schemes_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_schemes_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupSchemesGrid() {
         searchField = "${searchField}";

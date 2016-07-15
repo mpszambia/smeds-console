@@ -12,16 +12,13 @@
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     Long inputOrderId = Long.parseLong(request.getParameter("productOrderId"));
-    System.out.println("inputOrderId = " + inputOrderId);
     InputOrder inputOrder = ConsoleApplicationCore.getInstance().getInputOrderResource().getInputOrderById(inputOrderId).getPayload();
     Timestamp creationTime = inputOrder.getCreationTime();
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     pageContext.setAttribute("formattedRequestDate", dateFormat.format(creationTime));
     pageContext.setAttribute("inputOrderId", inputOrderId);
     pageContext.setAttribute("inputOrder", inputOrder);
-    pageContext.setAttribute("reviewApproved", DualControlStatus.APPROVAL_GRANTED);
-    pageContext.setAttribute("reviewRejected", DualControlStatus.APPROVAL_DENIED);
-    pageContext.setAttribute("approvalGranted", DualControlStatus.AUTHORIZATION_GRANTED);
+    pageContext.setAttribute("authorizationGranted", DualControlStatus.AUTHORIZATION_GRANTED);
     pageContext.setAttribute("approvalDenied", DualControlStatus.AUTHORIZATION_DENIED);
     pageContext.setAttribute("currentUser", currentUser);
 
@@ -68,13 +65,14 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            <c:if test="${inputOrder.pendingApproval}">
+            <%--<c:if test="${inputOrder.pendingApproval}">
             myToolbar.addButton("btnApproveOrder", 0, "&nbsp;Approve Order", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnApproveOrder', 'Approve this order');
-            </c:if>
+            </c:if>--%>
             <c:if test="${inputOrder.pendingAuthorization}">
             myToolbar.addButton("btnAuthorizeOrder", 0, "&nbsp;Authorize Order", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnAuthorizeOrder', 'Authorise this order');
+            myToolbar.disableItem('btnAuthorizeOrder');
             </c:if>
             myToolbar.addSeparator("sep1", 1);
             myToolbar.addButton("btnClose", 2, "&nbsp;Close", "button_close.gif", "button_close.gif");
@@ -103,7 +101,7 @@
         }
 
         function authorizeOrder(){
-            document.getElementById("action").value='${approvalGranted}';
+            document.getElementById("action").value='${authorizationGranted}';
             submitForm();
         }
 
@@ -322,7 +320,7 @@
                                 stockStatusField.style.color = 'green';
                                 stockStatusField.innerHTML = 'Available '+inputName+' Stock.';
                                 if(fieldRequiresEnabling) {
-                                    enableIfStockAvailable(qty,fieldToEnable)
+                                    myToolbar.enableItem('btnAuthorizeOrder');
                                 }
                             }else{
                                 htmlField.style.color = 'red';
@@ -462,12 +460,12 @@
                                 </td>
                                 <td width="40%">
                                     <c:choose>
-                                        <c:when test="${inputOrder.pendingApproval}">
+                                        <c:when test="${inputOrder.pendingAuthorization}">
                                             <select id="srcLocationId"
                                                     name="srcLocationId"
                                                     size="1"
                                                     tabindex="2"
-                                                    onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'qty');">
+                                                    onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'btnAuthorizeOrder');">
                                                 <option value="-1" selected>Select Source Location</option>
                                                 <c:forEach items="${transferFromResultSet.rows}" var="data">
                                                     <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>

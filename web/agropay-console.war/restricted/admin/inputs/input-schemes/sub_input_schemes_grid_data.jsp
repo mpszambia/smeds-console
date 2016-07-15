@@ -44,10 +44,10 @@
         catalogQuery = " SELECT ip.*,o.organizationName,s.schemeName,it.typeName as typeName, si.schemeCost, si.allocationQty " +
                 " FROM scheme_inputs si, schemes s, inputs ip, input_types it, organizations o " +
                 " WHERE si.schemeId = s.schemeId " +
-                " AND ip.inputId = si.productId " +
+                " AND ip.inputId = si.inputId " +
                 " AND it.typeId = ip.inputType " +
                 " AND o.organizationId = s.schemeOwner " +
-                " AND si.productId = "+ productId;
+                " AND si.inputId = "+ productId;
 
         String userConstraint = "";
         catalogQuery += userConstraint;

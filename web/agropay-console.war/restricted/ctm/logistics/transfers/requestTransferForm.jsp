@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.BusinessResource" %>
+<%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.ArrayList" %>

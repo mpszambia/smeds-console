@@ -1,7 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.BusinessResource" %>
+<%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AgroPayModule" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -41,6 +42,7 @@
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
         pageContext.setAttribute("type", StockMovementType.INTER_DEPOT.getType());
+        pageContext.setAttribute("linkageType", BusinessLinkType.AGENCY.getType());
         pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
@@ -88,7 +90,11 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="productResultSet">
-                                        SELECT productName, productId FROM products WHERE agropayModule = 'ISM' order by productName
+                                        SELECT inp.inputName, inp.inputId FROM inputs inp, stock_levels sl
+                                        WHERE productOwner = ?
+                                        and sl.productId =  inp.inputId
+                                        and sl.qty > 0
+                                        <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="40%">
                                         <select id="productId"
@@ -96,10 +102,10 @@
                                                 size="1"
                                                 tabindex="2"
                                                 onchange="enableField('transferFrom');">
-                                            <option value="-1" selected>Select Product</option>
+                                            <option value="-1" selected>Select Input</option>
                                             <c:forEach items="${productResultSet.rows}" var="productsData">
                                                 <option
-                                                        value="${productsData.productId}">${productsData.productName}</option>
+                                                        value="${productsData.inputId}">${productsData.inputName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -139,20 +145,22 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="transferToResultSet">
-                                        SELECT l.locationName, l.locationId, o.organizationCode
+                                        SELECT l.locationName, l.locationId, o.organizationCode, bl.businessLinkType
                                         FROM business_links bl, organizations o, locations l
                                         WHERE l.parentOrganizationId = bl.providerId
                                         AND o.organizationId = l.parentOrganizationId
                                         AND bl.recipientId = ?
+                                        AND bl.businessLinkType = ?
                                         ORDER BY l.locationName
                                         <sql:param value="${currentUser.organizationId}"/>
+                                        <sql:param value="${linkageType}"/>
                                     </sql:query>
                                     <td width="40%">
                                         <select disabled id="transferTo" name="transferTo" size="1" tabindex="2"
                                                 onchange="setTransferToName(this);retrieveCurrentStockLevels(this,false,'qty');">
                                             <option value="-1" selected>Select Destination Location</option>
                                             <c:forEach items="${transferToResultSet.rows}" var="data">
-                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
+                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName} | ${data.businessLinkType}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -191,11 +199,6 @@
                 </td>
             </tr>
         </table>
-<%--
-        <div id="fspGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-        <div id="satelliteGrid" style="width:${widgetWidth+5}%;height:60%;background-color:white;position: relative;float: left;"></div>
-        <div id="fspPagingArea"></div>
-        <div id="fspRecInfoArea"></div>--%>
     </form>
 </div>
 
@@ -454,7 +457,6 @@
                         qty = resultList[1];
                         var htmlField = document.getElementById(htmlDiv);
                         var stockStatusField = document.getElementById('stockStatus');
-                        alert(htmlDiv+"Value");
                         var fieldValue = document.getElementById(htmlDiv+"Value");
                         var product = document.getElementById("productId");
                         var productName = product[product.selectedIndex].text;

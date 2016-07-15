@@ -42,7 +42,7 @@
         String purchasesQuery =
                 "select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
                 "from produce_receipts pr, products p, locations l, beneficiaries b,towns t, districts d " +
-                "where p.productId = pr.product " +
+                "where p.productId = pr.commodityId " +
                 "AND pr.deliveredTo = l.locationId " +
                 "AND l.townId = t.townId " +
                 "AND t.districtId = d.districtId " +

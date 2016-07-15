@@ -57,7 +57,7 @@
 
     var dataUrl = '<c:url value="sub_supply_chain_orders_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupProductOrderGrid() {
+    function setupInputOrderGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -94,14 +94,14 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showTransferDetails(rowID);
+        showInputOrderDetails(rowID);
     }
 
-    function showTransferDetails(rowId) {
+    function showInputOrderDetails(rowId) {
         /**
          * parent is sub_orders.jsp
          */
-        parent.displayStockMovementDetails(rowId);
+        parent.displayInputOrderDetails(rowId);
     }
 
 </script>
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupProductOrderGrid();
+    setupInputOrderGrid();
 </script>
 </body>
 </html>

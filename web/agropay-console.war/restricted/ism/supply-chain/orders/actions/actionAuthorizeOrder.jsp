@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.BusinessResource" %>
+<%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.InputOrder" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
@@ -19,7 +19,7 @@
             restResponse = businessResource.authorizeInputOrder(inputOrderId, srcLocationId, currentUser.getUserId());
             html = html+restResponse.getMessage();
         }else if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED){
-            restResponse = businessResource.reviewInputOrder(inputOrderId, currentUser.getUserId());
+            restResponse = businessResource.approveInputOrder(inputOrderId,currentUser.getUserId());
             html = html+restResponse.getMessage();
         }
 

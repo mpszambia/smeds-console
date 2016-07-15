@@ -42,7 +42,7 @@
         String prcnQuery =
                 " select prcnId,bclId, prcnNumber, prcnStatus,ba.accountNumber, p.productName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
                 " from produce_receipts pr, products p, locations l, beneficiaries b, beneficiary_mpower_accounts ba " +
-                " where p.productId = pr.product " +
+                " where p.productId = pr.commodityId " +
                 " AND pr.deliveredTo = l.locationId " +
                 " AND b.beneficiaryId = ba.beneficiaryId " +
                 " AND l.locationId = " +satelliteId +

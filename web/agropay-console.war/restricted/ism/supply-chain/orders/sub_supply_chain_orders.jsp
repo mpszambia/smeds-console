@@ -202,7 +202,7 @@
 
 
 
-    function displayStockMovementDetails(productOrderId) {
+    function displayInputOrderDetails(productOrderId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputOrderDetails.jsp"/>?productOrderId=" + productOrderId);
     }
 

@@ -442,7 +442,7 @@
             dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
             detailsCell = dhxDetailsTab.cells('a');
             detailsCell.hideHeader();
-            detailsCell.attachURL("<c:url value="locations/sub_locations.jsp?organizationName=${organization.organizationName}&organizationId=${param.organizationId}"/>");
+            detailsCell.attachURL("<c:url value="locations/sub_organization_locations.jsp?moduleImage=location-info.png&organizationName=${organization.organizationName}&organizationId=${param.organizationId}"/>");
         }
 
         function setUpDashboardTab(name,tabbar) {

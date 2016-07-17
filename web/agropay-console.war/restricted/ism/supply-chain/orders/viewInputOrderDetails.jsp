@@ -73,8 +73,9 @@
             myToolbar.addButton("btnAuthorizeOrder", 0, "&nbsp;Authorize Order", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnAuthorizeOrder', 'Authorise this order');
             myToolbar.disableItem('btnAuthorizeOrder');
-            </c:if>
             myToolbar.addSeparator("sep1", 1);
+            </c:if>
+
             myToolbar.addButton("btnClose", 2, "&nbsp;Close", "button_close.gif", "button_close.gif");
             myToolbar.setItemToolTip('btnClose', 'Close this window');
             myToolbar.attachEvent("onClick", onButtonClick);

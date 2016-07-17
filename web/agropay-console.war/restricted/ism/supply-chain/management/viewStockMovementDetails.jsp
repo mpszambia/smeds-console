@@ -74,12 +74,14 @@
             <c:if test="${stockMovement.pendingApproval}">
             myToolbar.addButton("btnApproveTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnApproveTransfer', 'Review this request');
+            myToolbar.addSeparator("sep1", 1);
             </c:if>
             <c:if test="${stockMovement.pendingAuthorization}">
             myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Authorize Transfer", "document_ok.gif", "document_ok.gif");
             myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorize this transfer');
-            </c:if>
             myToolbar.addSeparator("sep1", 1);
+            </c:if>
+
             myToolbar.attachEvent("onClick", onButtonClick);
         }
 

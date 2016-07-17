@@ -162,7 +162,7 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the display');
         toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnNewLocation', 8, "New Location", "office-building.png", "office-building.png");
+        toolbar.addButton('btnNewLocation', 8, "New Location", "location-add.png", "location-add.png");
         toolbar.setItemToolTip('btnNewLocation', 'Create a new location');
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnNewTown', 10, "New Town", "international_location.png", "international_location.png");
@@ -198,7 +198,7 @@
             launchDHXWindow(400, 240, targetURL, 0, windowTitle);
         }
         else if (buttonId == 'btnNewLocation') {
-            targetURL = '<c:url value="CreateLocation.jsp?type=location"/>';
+            targetURL = '<c:url value="createLocation.jsp?type=location"/>';
             windowTitle = 'New Location Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);
         }

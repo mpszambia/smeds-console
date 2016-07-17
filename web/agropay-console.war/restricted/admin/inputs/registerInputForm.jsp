@@ -88,7 +88,7 @@
                                 <td align="left">
                                     <select id="inputType" name="inputType" class="textfield_effect">
                                         <c:forEach items="${inputTypes}" var="type">
-                                            <option value="${type.typeId}">${type.inputType}</option>
+                                            <option value="${type.typeId}">${type.typeName}</option>
                                         </c:forEach>
                                     </select>
                                 </td>
@@ -197,7 +197,7 @@
 
 
         var urlParams = "?unitPrice="+unitPrice+"&inputDescription="+inputDescription+"&inputName="+inputName+"&inputType="+inputType+"&inputOwner="+inputOwner;
-        var url = '<c:url value="actions/actionRegisterInputOnAgroPay.jsp"/>'+urlParams;
+        var url = '<c:url value="actions/actionRegisterOrganizationInput.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

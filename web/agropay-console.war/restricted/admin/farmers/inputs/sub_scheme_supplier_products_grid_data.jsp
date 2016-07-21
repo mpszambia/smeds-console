@@ -40,11 +40,10 @@
     connection = DatabaseConnector.getConnection();
     try {
         String organizationsQuery = "SELECT o.organizationId,o.organizationType,o.creationTime, o.organizationName " +
-                "FROM scheme_business_links sbl, organizations o, business_links bl, schemes sc " +
-                "WHERE sbl.linkId = bl.businessLinkId " +
-                "AND o.organizationId = bl.providerId " +
-                "AND sc.schemeId = sbl.schemeId " +
-                "AND sc.schemeId =  "+ schemeOwnerId;
+                " FROM organizations o, business_links bl, schemes sc " +
+                " WHERE  o.organizationId = bl.providerId " +
+                " AND bl.schemeLink = TRUE " +
+                " AND sc.schemeOwnerId =  "+ schemeOwnerId;
         String userConstraint = "";
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -52,9 +51,8 @@
 
          /*query for number of linkages that the agro-dealer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
-                " FROM scheme_business_links sbl, business_links bl " +
-                " WHERE sbl.linkId = bl.businessLinkId " +
-                " AND sbl.schemeId = ? "+
+                " FROM business_links bl " +
+                " WHERE bl.schemeId = ? "+
                 " AND bl.providerId = ? ";
 
 

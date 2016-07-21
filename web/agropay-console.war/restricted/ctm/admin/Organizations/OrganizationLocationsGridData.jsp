@@ -9,7 +9,7 @@
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 
@@ -71,7 +71,7 @@
                 " WHERE sl.providerId = (SELECT parentBankId FROM bank_branches bb " +
                 " WHERE bb.branchId = ?) " +
                 " AND sl.recipientId = ? " +
-                " AND sl.BusinessLinkType = ? ";
+                " AND sl.OrganizationServiceType = ? ";
         serviceLinkPreparedStatement = connection.prepareStatement(serviceLinkQuery);
 
         String totalCount = "";
@@ -113,7 +113,7 @@
             /*get the service link details*/
             serviceLinkPreparedStatement.setLong(1,branchId);
             serviceLinkPreparedStatement.setLong(2, satelliteId);
-            serviceLinkPreparedStatement.setString(3, BusinessLinkType.FINANCIAL.getType());
+            serviceLinkPreparedStatement.setString(3, OrganizationServiceType.FINANCIAL.getType());
             countsResultSet = serviceLinkPreparedStatement.executeQuery();
             while(countsResultSet.next()){
                 serviceLinkCount = countsResultSet.getInt("serviceLinkCnt");

@@ -3,7 +3,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.BusinessLink" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -32,7 +32,7 @@
             businessLink.setCreatedBy(currentUser.getUserId());
             businessLink.setProviderId(providerId);
             businessLink.setRecipientId(recipientId);
-            businessLink.setBusinessLinkType(BusinessLinkType.FINANCIAL);
+            businessLink.setOrganizationServiceType(OrganizationServiceType.FINANCIAL);
             restResponse = serviceLinkResource.create(businessLink);
             if(restResponse.isSuccess()) {
                 output = "0|Success";
@@ -43,7 +43,7 @@
 
         }else{
            //a delete because user unchecked the box
-            restResponse = serviceLinkResource.getByProviderRecipientAndType(providerId, recipientId, BusinessLinkType.FINANCIAL);
+            restResponse = serviceLinkResource.getByProviderRecipientAndType(providerId, recipientId, OrganizationServiceType.FINANCIAL);
             if(restResponse.isSuccess()) {
                 output = "0|Success";
                 businessLink = restResponse.getPayload();

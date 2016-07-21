@@ -27,21 +27,15 @@
     <script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
 
-    <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
+    <script language="javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
     <script language="javascript">
 
-        function submitForm() {
-            if (document.form1.onsubmit()) {
-                document.form1.submit();
-            }
 
-        }
         function setupToolBar(toolbar) {
-            toolbar.setIconsPath("<c:url value="/images/icons" />");
-            toolbar.addButton('btnSave', 0, "Save", "button_save.gif", null);
+            toolbar.setIconsPath("<c:url value="/images/icons/" />");
+            toolbar.addButton('btnSave', 0, "Save", "save.png", null);
             toolbar.setItemToolTip('btnSave', 'Save Organization');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnClose', 2, "Close", "button_cancel.gif", null);
@@ -53,13 +47,57 @@
 
         function onButtonClick(buttonId) {
             if (buttonId == 'btnSave') {
-                submitForm();
-                parent.refreshOrganizationList();
+                registerOrganization();
             }
             else if (buttonId == 'btnClose') {
-                parent.closeWindow();
+                closeWindow();
             }
         }
+
+        function closeWindow(){
+            parent.refreshWindow();
+            parent.closeWindow();
+        }
+
+
+        function registerOrganization(){
+            if (document.form1.onsubmit()) {
+
+                var name = document.getElementById("organizationName").value;
+                var desc = document.getElementById("description").value;
+                var number = document.getElementById("contactNumber").value;
+                var code = document.getElementById("organizationCode").value;
+                var street = document.getElementById("street").value;
+                var typeField = document.getElementById("organizationType");
+                var type = typeField.options[typeField.selectedIndex].value;
+                var townIdField = document.getElementById("townId");
+                var townId = townIdField.options[townIdField.selectedIndex].value;
+
+                var url = "<c:url value="actionSaveOrganization.jsp"/>?number="+number+"&name=" + name + "&desc=" + desc + "&code=" + code + "&type=" + type + "&street=" + street + "&townId=" + townId;
+                var ajaxRequest = GetBrowserXMLHttpRequest();
+                // Create a function that will receive data sent from the server
+                ajaxRequest.onreadystatechange = function () {
+                    if (ajaxRequest.readyState == 4) {
+                        var response = ajaxRequest.responseText;
+                        response = response.trimAll();
+                        var resultList = response.split('|');
+                        if (resultList.length > 1) {
+                            var code = resultList[0];
+                            if (code == 0) {
+                                //update successful, refresh satellite grid
+                                closeWindow();
+                            } else {
+                                //not successful with update, notify user
+                                alert(resultList[1]);
+                            }
+                        }
+                    }
+                };
+                ajaxRequest.open("GET", url, true);
+                ajaxRequest.send(null);
+            }
+        }
+
     </script>
     <%
         pageContext.setAttribute("district","district");
@@ -73,7 +111,7 @@
       leftmargin="0"
       topmargin="0"
       marginwidth="0" marginheight="0">
-<form action="<c:url value="actionSaveOrganization.jsp"/>" method="post"id="form1" name="form1">
+<form action="#" method="post"id="form1" name="form1">
     <sql:setDataSource dataSource="jdbc/ads"/>
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
@@ -82,8 +120,25 @@
         <tr>
             <td>
                 <FIELDSET>
-                    <LEGEND>Organization Details :</LEGEND>
+                    <LEGEND>New Organization Details :</LEGEND>
                     <table class="fieldbox" width="100%" cellspacing="4">
+                        <tr>
+                            <td width="32%" align="right">
+                                <label for="organizationType"><font size="1" face="Tahoma"><b>Organization Type:&nbsp;&nbsp;</b><em><font
+                                        color="red">*</font></em></font></label>
+                            </td>
+
+                            <td width="68%">
+                                <select tabindex="1"
+                                        id="organizationType"
+                                        name="organizationType">
+                                    <option value="-1">Select Type</option>
+                                    <c:forEach items="${organizationTypes}" var="type">
+                                        <option value="${type.type}">${type.name}</option>
+                                    </c:forEach>
+                                </select>
+                            </td>
+                        </tr>
                         <tr>
                             <td width="32%" align="right">
                                 <label for="organizationName"><font size="1"
@@ -92,9 +147,8 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
-                                       tabindex="1"
+                                       tabindex="2"
                                        type="text"
-                                       class="textfield_effect"
                                        value=""
                                        id="organizationName"
                                        name="organizationName"
@@ -110,13 +164,29 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
-                                       tabindex="2"
+                                       tabindex="3"
                                        type="text"
                                        id="organizationCode"
                                        name="organizationCode"
-                                       size="30"
+                                       size="15"
                                        value=""
-                                       maxlength="200">
+                                       maxlength="10">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top" width="32%" align="right">
+                                <label for="description"><font size="1"
+                                                               face="Tahoma"><b>Description:&nbsp;&nbsp;</b><em><font
+                                        color="red">*</font></em></font></label>
+                            </td>
+                            <td width="68%">
+                                <textarea onfocus="highlight(event);"
+                                          tabindex="4"
+                                          id="description"
+                                          name="description"
+                                          cols="50"
+                                          rows="8">
+                                </textarea>
                             </td>
                         </tr>
                         <tr>
@@ -127,7 +197,7 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
-                                       tabindex="2"
+                                       tabindex="5"
                                        type="text"
                                        id="contactNumber"
                                        name="contactNumber"
@@ -136,41 +206,7 @@
                                        maxlength="20">
                             </td>
                         </tr>
-                        <tr>
-                            <td width="32%" align="right">
-                                <label for="description"><font size="1"
-                                                                    face="Tahoma"><b>Description:&nbsp;&nbsp;</b><em><font
-                                        color="red">*</font></em></font></label>
-                            </td>
-                            <td width="68%">
-                                <input onfocus="highlight(event);"
-                                       tabindex="3"
-                                       type="text"
-                                       class="textfield_effect"
-                                       value=""
-                                       id="description"
-                                       name="description"
-                                       size="30"
-                                       maxlength="200">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td width="32%" align="right">
-                                <label for="organizationType"><font size="1" face="Tahoma"><b>Type:&nbsp;&nbsp;</b><em><font
-                                        color="red">*</font></em></font></label>
-                            </td>
 
-                            <td width="68%">
-                                <select tabindex="4"
-                                        id="organizationType"
-                                        name="organizationType">
-                                    <option value="-1">Select Type</option>
-                                    <c:forEach items="${organizationTypes}" var="type">
-                                        <option value="${type.type}">${type.name}</option>
-                                    </c:forEach>
-                                </select>
-                            </td>
-                        </tr>
                         <tr>
                             <td width="32%" align="right">
                                 <label for="street"><font size="1"
@@ -179,9 +215,8 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
-                                       tabindex="5"
+                                       tabindex="6"
                                        type="text"
-                                       class="textfield_effect"
                                        value=""
                                        id="street"
                                        name="street"
@@ -220,9 +255,10 @@
     validator.addValidation("organizationType", "req", "Please select a type");
     validator.addValidation("description", "req", "Please enter a description");
     validator.addValidation("street", "req", "Please enter a street address");
+    validator.addValidation("townId", "req", "Please select a town");
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
-    document.getElementById("organizationName").focus();
+    document.getElementById("organizationType").focus();
 
 </script>
 </body>

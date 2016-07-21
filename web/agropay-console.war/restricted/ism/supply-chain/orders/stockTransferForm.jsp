@@ -513,7 +513,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.addButton('btnSave', 0, "Save", "button_save.gif", "disk_yellow.gif");
+        toolbar.addButton('btnSave', 0, "Save", "save.png", "disk_yellow.gif");
         toolbar.setItemToolTip('btnSave', 'Save new transfer');
         toolbar.addSeparator("sep", 1);
 

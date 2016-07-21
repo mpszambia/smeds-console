@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
@@ -41,10 +41,10 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
 
-        List<BusinessLinkType> serviceTypes = new ArrayList<BusinessLinkType>();
-        Collections.addAll(serviceTypes, BusinessLinkType.values());
+        List<OrganizationServiceType> serviceTypes = new ArrayList<OrganizationServiceType>();
+        Collections.addAll(serviceTypes, OrganizationServiceType.values());
 
-        pageContext.setAttribute("organizationType", OrganizationType.CT.getType());
+        pageContext.setAttribute("organizationType", OrganizationType.COMMODITY_TRADER.getType());
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("serviceTypes", serviceTypes);
         Date today = new Date();
@@ -85,12 +85,12 @@
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="BusinessLinkType">Select Contract Type:<em><font
+                                        <label for="OrganizationServiceType">Select Contract Type:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select id="BusinessLinkType"
-                                                name="BusinessLinkType"
+                                        <select id="OrganizationServiceType"
+                                                name="OrganizationServiceType"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" selected>-Select Type-</option>
@@ -382,13 +382,13 @@
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
-        var BusinessLinkType = document.getElementById("BusinessLinkType").value;
+        var OrganizationServiceType = document.getElementById("OrganizationServiceType").value;
         var contractDescription = document.getElementById("contractDescription").value;
         var contractVolume = document.getElementById("contractVolume").value;
         var effectiveDate = document.getElementById("effectiveDate").value;
         var duration = document.getElementById("duration").value;
         var createdBy = document.getElementById("createdBy").value;
-        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&BusinessLinkType='+BusinessLinkType
+        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&OrganizationServiceType='+OrganizationServiceType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume
                 +'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 
@@ -427,7 +427,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.addButton('btnSave', 0, "Save", "button_save.gif", "button_save.gif");
+        toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
         toolbar.setItemToolTip('btnSave', 'Register contract');
         toolbar.addSeparator("sep", 1);
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");

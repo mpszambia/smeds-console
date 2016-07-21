@@ -2,7 +2,7 @@
 <%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AgroPayModule" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -42,7 +42,7 @@
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
         pageContext.setAttribute("type", StockMovementType.INTER_DEPOT.getType());
-        pageContext.setAttribute("linkageType", BusinessLinkType.AGENCY.getType());
+        pageContext.setAttribute("linkageType", OrganizationServiceType.AGENCY.getType());
         pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
@@ -518,7 +518,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.addButton('btnSave', 0, "Save", "button_save.gif", "disk_yellow.gif");
+        toolbar.addButton('btnSave', 0, "Save", "save.png", "disk_yellow.gif");
         toolbar.setItemToolTip('btnSave', 'Save new transfer');
         toolbar.addSeparator("sep", 1);
 

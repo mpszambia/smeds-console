@@ -58,10 +58,6 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
         loadSubSchemeGrid();
         return true;
     }
@@ -69,7 +65,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(700);
+        layout.cells("a").setWidth(850);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }

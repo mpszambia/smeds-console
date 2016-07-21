@@ -31,7 +31,7 @@
                 <table cellspacing="0">
                     <tr>
                         <td class="toolBarButton" id=btnSave onaction="javascript:ProcessForm(form1)"><img
-                                src="<c:url value="/images/icons/button_save.gif"/>" align="absmiddle" width="16"
+                                src="<c:url value="/images/icons/save.png"/>" align="absmiddle" width="16"
                                 height="20">&nbsp;Apply and Close
                         </td>
                         <td class="toolBarButton" id=btnCancel onaction="javascript:window.close();"><img

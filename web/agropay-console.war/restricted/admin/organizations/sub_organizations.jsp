@@ -192,7 +192,7 @@
         else if (buttonId == 'btnNewOrganization') {
             targetURL = '<c:url value="createOrganizationForm.jsp"/>';
             title = 'New Organization';
-            launchDHXWindow(500, 325, targetURL, 0, title);
+            launchDHXWindow(560, 415, targetURL, 0, title);
         }
         else if (buttonId == 'btnClose') {
             loadNoContext();

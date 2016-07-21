@@ -1,9 +1,9 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.SchemeBusinessResource" %>
+<%@ page import="com.ads.agropay.domain.rest.resources.SchemeBusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BusinessLinkResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.BusinessLink" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.SchemeBusinessLink" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -26,7 +26,7 @@
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Long providerId = Long.valueOf(request.getParameter("providerId"));
         Boolean register = Boolean.valueOf(request.getParameter("state"));
-        RestResponse<SchemeBusinessLink> schemeBusinessLinkRestResponse = null;
+        RestResponse<BusinessLink> schemeBusinessLinkRestResponse = null;
         RestResponse<Long> creationResponse = null;
         if(register) {
             //register this provider on the scheme
@@ -53,7 +53,6 @@
         output = "-4|Internal server error. "+ex.getMessage()+".";
         ex.printStackTrace();
     }
-    System.out.println("output = " + output);
     out.print(output);
 
 %>

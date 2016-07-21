@@ -47,7 +47,7 @@
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setHeader("#,&nbsp;,Organization Name,Type,Town");
         dhxDataGridView.setColTypes("ro,img,ro,ro,ro");
-        dhxDataGridView.setInitWidths("30,20,180,180,*");
+        dhxDataGridView.setInitWidths("30,20,270,130,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str");
         dhxDataGridView.init();

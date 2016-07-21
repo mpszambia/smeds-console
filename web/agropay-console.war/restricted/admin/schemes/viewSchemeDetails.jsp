@@ -14,6 +14,7 @@
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Scheme scheme  = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
         pageContext.setAttribute("scheme",scheme);
+
     %>
 
     <style>
@@ -165,7 +166,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpLinkagesTab('linkagesTab',dhxTabbar);
+        setUpPartnersTab('linkagesTab',dhxTabbar);
         /*setUpScoreCardTab('monitoringTab',dhxTabbar);*/
         setUpInputsTab('inputsTab',dhxTabbar);
         setUpInputAllocationsTab('inputAllocationsTab',dhxTabbar);
@@ -235,11 +236,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?schemeId=${param.schemeId}"/>");
     }
 
-    function setUpLinkagesTab(name,tabbar) {
+    function setUpPartnersTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="linkages/businessLinkages.jsp?schemeId=${param.schemeId}"/>");
+        dashboardCell.attachURL("<c:url value="partners/schemePartners.jsp?schemeId=${param.schemeId}&organizationId=${scheme.schemeOwnerId}"/>");
     }
 
     function setUpScoreCardTab(name,tabbar) {

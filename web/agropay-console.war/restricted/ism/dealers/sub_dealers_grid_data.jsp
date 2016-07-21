@@ -48,7 +48,7 @@
     Boolean searching = Boolean.parseBoolean(request.getParameter("searching"));
     String searchValue = request.getParameter("searchValue");
     searchValue = (searchValue == null) ? "" : searchValue;
-    String organizationType = OrganizationType.AD.getType();
+    String organizationType = OrganizationType.AGRO_DEALER.getType();
     List<AgroDealer> agroDealers = null;
     if (searching) {
             agroDealers = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealersByNameLike(searchValue).getPayload().getValues();

@@ -1,7 +1,9 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="java.util.Date" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -40,10 +42,13 @@
         String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String schemeCreationUrl = contextPath + SchemeResource.URI + "/create/form";
 
+        List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getAllCommoditiesByTrader(currentUser.getOrganizationId()).getPayload().getValues();
+
         String location = "";
 
         pageContext.setAttribute("location", location);
         pageContext.setAttribute("schemeOwner", schemeOwner);
+        pageContext.setAttribute("commodities", commodities);
         pageContext.setAttribute("url", schemeCreationUrl);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
@@ -77,12 +82,28 @@
                 <td width="33%" valign="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Beneficiary Data Entry Form</legend>
+                            <legend>Scheme Creation Form</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="schemeName">Scheme Name #:<em><font
+                                        <label for="commodityId">Scheme Commodity:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <select tabindex="2"
+                                                id="commodityId"
+                                                name="commodityId"
+                                                class="textfield_effect">
+                                            <c:forEach items="${commodities}" var="commodity">
+                                                <option value="${commodity.commodityId}">${commodity.commodityName}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="schemeName">Scheme Name:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -95,7 +116,6 @@
                                                onfocus="highlight(event);"
                                                 />
                                     </td>
-
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
@@ -135,25 +155,36 @@
         beneficiaryIdField.value = field.options[field.selectedIndex].text;
     }
 
-    function ensureSchemeNameUnique(field) {
-        var beneficiaryNrc = field.value;
-        if (!isBlank(beneficiaryNrc)) {
 
-            //alert('ensureSchemeNameUnique[' + vehicleRegistration + ']');
-            var url = '<c:url value="retrieveFarmerData.jsp"/>?nrc=' + beneficiaryNrc + '&time=' +${time};
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
-                    var xml = ajaxRequest.responseText;
-                    xml = xml.trimAll();
-                    processBeneficiarySearchOutcome(xml,beneficiaryNrc)
+    function createScheme(){
+        var schemeName, schemeCapital, commodityIdField,commodityId;
+        schemeName = document.getElementById("schemeName").value;
+        schemeCapital = document.getElementById("schemeCapital").value;
+        commodityIdField = document.getElementById("commodityId");
+        commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;
+        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeName="+schemeName+"&schemeCapital="+schemeCapital+"&commodityId="+commodityId;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function() {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        parent.loadSubSchemeGrid();
+                        parent.loadNoContext();
+                    }else{
+                        //not successful with update, notify user
+                        alert(resultList[1]);
+                    }
                 }
-            };
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
-        }
-
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
     }
 
     function processBeneficiarySearchOutcome(beneficiaryData, nrc) {
@@ -236,6 +267,7 @@
     function blurField(field) {
         field.blur();
     }
+
     function setDocumentFieldValue(xmlObject, tag) {
         try {
             var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
@@ -346,9 +378,8 @@
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
             parent.loadModuleContext();
-            clearFormFields();
         } else if (buttonId == 'btnSave') {
-            submitForm();
+            createScheme();
         }
     }
 
@@ -389,7 +420,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.addButton('btnSave', 0, "Save", "button_save.gif", "button_save.gif");
+        toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
         toolbar.setItemToolTip('btnSave', 'Save new scheme');
         toolbar.addSeparator("sep", 1);
 

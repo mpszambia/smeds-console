@@ -1,10 +1,13 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
+<%@ page import="com.ads.agropay.persistence.views.DataTransferList" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="javax.json.Json" %>
 <%@ page import="javax.json.stream.JsonGenerator" %>
 <%@ page import="javax.json.stream.JsonGeneratorFactory" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Map" %>
@@ -22,25 +25,31 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/json");
     try {
-        Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-        Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
-        List<Organization> organizations = scheme.getSchemeParticipants();
+        Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
+        AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
+        List<Organization> organizations = new ArrayList<Organization>();
+        RestResponse<DataTransferList<Organization>> restResponse = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerPartners(agroDealerId);
+        if (restResponse.isSuccess()) {
+            DataTransferList<Organization> dtl = restResponse.getPayload();
+            organizations = dtl.getValues();
+        }
+
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
         JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);
         JsonGenerator generator = factory.createGenerator(out);
         generator.writeStartObject()
-                .write("name", scheme.getSchemeName())
+                .write("name", agroDealer.getOrganizationCode())
                 .writeStartArray("children")
                /*Add the banks*/
                 .writeStartObject()
-                .write("name", OrganizationType.BANK.getName()+"s")
+                .write("name", OrganizationType.BANK.getName())
                 .writeStartArray("children");
 
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.BANK) {
                 generator.writeStartObject()
-                        .write("name", organization.getOrganizationCode())
+                        .write("name", organization.getOrganizationName())
                         .write("size", 3534)
                         .writeEnd();//close this bank
             }
@@ -50,12 +59,12 @@
             /*End the banks*/
             /*Add the input suppliers*/
         generator.writeStartObject()
-                .write("name", OrganizationType.AIS.getName()+"s")
+                .write("name", OrganizationType.AIS.getName())
                 .writeStartArray("children");
         for (Organization organization : organizations) {
             if (organization.getOrganizationType() == OrganizationType.AIS) {
                 generator.writeStartObject()
-                        .write("name", organization.getOrganizationCode())
+                        .write("name", organization.getOrganizationName())
                         .write("size", 3534)
                         .writeEnd();//close this AIS
             }
@@ -65,12 +74,12 @@
             /*End the input suppliers*/
             /*Add the Commodity Traders*/
         generator.writeStartObject()
-                .write("name", OrganizationType.AD.getName()+"s")
+                .write("name", OrganizationType.COMMODITY_TRADER.getName())
                 .writeStartArray("children");
         for (Organization organization : organizations) {
-            if (organization.getOrganizationType() == OrganizationType.AD) {
+            if (organization.getOrganizationType() == OrganizationType.COMMODITY_TRADER) {
                 generator.writeStartObject()
-                        .write("name", organization.getOrganizationCode())
+                        .write("name", organization.getOrganizationName())
                         .write("size", 3534)
                         .writeEnd(); //close this CT
             }
@@ -80,7 +89,7 @@
             /*End the Commodity Traders*/
         generator.writeEnd()//close the children array
                 .writeEnd();//close the agro-dealer object
-        System.out.println("agroDealerId = " + schemeId);
+        System.out.println("agroDealerId = " + agroDealerId);
         generator.close();
 
     }catch(Throwable throwable){

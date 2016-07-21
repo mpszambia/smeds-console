@@ -8,7 +8,7 @@
 <%
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
     Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
-    Long schemeOwnerId = scheme.getSchemeOwner();
+    Long schemeOwnerId = scheme.getSchemeOwnerId();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
 
     pageContext.setAttribute("scheme", scheme);
@@ -92,7 +92,7 @@
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupGridToolbar();
             setupOrganizationsGrid(${param.schemeId});
-            setupBusinessLinkagesDendogram(${param.schemeId});
+            setupBusinessLinkagesDendogram();
         }
 
         function setupBusinessLinkagesDendogram(){
@@ -117,11 +117,11 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Registered On,Link Now");
-                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,date,str");
-                dhxOrganizationsDataGridView.setInitWidths("45,20,200,100,120,60");
-                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,center");
-                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Service,Contract#,Registered On");
+                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,date");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,200,150,200,150,120");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,left");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
                 dhxOrganizationsDataGridView.init();
                 dhxOrganizationsDataGridView.attachEvent("onCheck", updateSchemeBusinessLink);
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -148,18 +148,41 @@
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
             dhxToolbar.setSkin('dhx_skyblue');
 
-            dhxToolbar.addButton('btnRefresh', 1, "Refresh", "refresh.png", "refresh.png");
+            dhxToolbar.addButton('btnAddPartner', 1, "Add Partner", "add_button.png", "add_button_off.png");
+            dhxToolbar.setItemToolTip('btnAddPartner', 'Add a new partner to this scheme');
+            dhxToolbar.addSeparator("sep",2);
+
+            dhxToolbar.addButton('btnRefresh', 3, "Refresh", "refresh.png", "refresh.png");
             dhxToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
-            dhxToolbar.addSeparator("sep", 2);
+            dhxToolbar.addSeparator("sep", 4);
 
             dhxToolbar.attachEvent("onClick", onButtonClick);
 
             return true;
         }
 
+        function launchDHXWindow(w, h, srcURL, resizable, title) {
+            dhxWins = new dhtmlXWindows();
+            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+            dhtmlxWin.attachURL(srcURL);
+            dhtmlxWin.setText(title);
+            dhtmlxWin.button("park").hide();
+            dhtmlxWin.centerOnScreen();
+            if (resizable)
+                dhtmlxWin.allowResize();
+            else
+                dhtmlxWin.denyResize();
+        }
+
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
-                setupOrganizationsGrid(${param.schemeId})
+                setupOrganizationsGrid(${param.schemeId});
+            }else if(buttonId == 'btnAddPartner'){
+                var targetURL;
+                var windowTitle;
+                targetURL = '<c:url value="registerPartnerOrganization.jsp?schemeId=${param.schemeId}&organizationId=${param.organizationId}"/>';
+                windowTitle = 'New Partner Registration';
+                launchDHXWindow(500, 250, targetURL, 0, windowTitle);
             }
         }
 
@@ -190,8 +213,6 @@
             }
         }
 
-
-
         function updateSchemeBusinessLink(recipientId, columnId,state){
 
             var url = "<c:url value="../actions/actionRegisterOrganizationOnScheme.jsp"/>?schemeId=${param.schemeId}&providerId="+recipientId+"&state="+state;
@@ -221,7 +242,6 @@
             ajaxRequest.send(null);
         }
 
-
         function clearSatelliteCheckBoxes(state){
             dhxSatelliteDataGridView.forEachRow(function(id){
                 var cell = dhxSatelliteDataGridView.cells(id,5);
@@ -242,6 +262,12 @@
 
         function closeWindow() {
             dhtmlxWin.close();
+
+        }
+
+        function refreshPartners(){
+            setupOrganizationsGrid(${param.schemeId});
+            setupBusinessLinkagesDendogram();
         }
 
         function createNewLocation(schemeId){

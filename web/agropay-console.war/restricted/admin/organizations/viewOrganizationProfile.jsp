@@ -175,7 +175,7 @@
 
         function setupToolBar(toolbar) {
 
-            toolbar.setIconsPath("<c:url value="/images/icons"/>");
+            toolbar.setIconsPath("<c:url value="/images/icons/"/>");
             toolbar.addButton('btnRegister', 0, "Open Account", "credit_card-add.png", "credit_card-add-disabled.png");
             toolbar.setItemToolTip('btnRegister', 'Open AgroPay operational account');
             toolbar.addSeparator("sep", 1);

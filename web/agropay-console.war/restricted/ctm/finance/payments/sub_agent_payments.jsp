@@ -744,7 +744,7 @@ function printAgentReconciliation() {
                                 <table>
                                     <tr>
                                         <td valign="middle"><img
-                                                src="<c:url value="/images/icons/button_save.gif"/>"
+                                                src="<c:url value="/images/icons/save.png"/>"
                                                 width="16"
                                                 height="16"></td>
                                         <td valign="middle">Save</td>

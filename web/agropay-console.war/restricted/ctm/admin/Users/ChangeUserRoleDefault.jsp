@@ -53,7 +53,7 @@
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-            toolbar.addButton('btnNext', 0, "Save & Close", "button_save.gif", null);
+            toolbar.addButton('btnNext', 0, "Save & Close", "save.png", null);
             toolbar.setItemToolTip('btnNext', 'Save and close the dialog');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);

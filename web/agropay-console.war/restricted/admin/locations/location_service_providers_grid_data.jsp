@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -24,7 +24,7 @@
     Statement statement = null;
     ResultSet resultSet = null;
     Long locationId = Long.valueOf(request.getParameter("locationId"));
-    BusinessLinkType businessLinkType = BusinessLinkType.FINANCIAL;
+    OrganizationServiceType businessLinkType = OrganizationServiceType.FINANCIAL;
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -42,13 +42,13 @@
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String serviceProviderQuery =
-                "SELECT sl.businessLinkId, l.locationName,b.organizationCode, bb.locationName as lname, sl.businessLinkType,bb.active " +
+                "SELECT sl.businessLinkId, l.locationName,b.organizationCode, bb.locationName as lname, sl.organizationServiceType,bb.active " +
                 " FROM locations l, locations bb, organizations b, business_links sl " +
                 " WHERE sl.recipientId = " +locationId+
                 " AND bb.locationId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.organizationId = bb.parentOrganizationId " +
-                " AND sl.BusinessLinkType = '"+businessLinkType.getType()+"'";
+                " AND sl.OrganizationServiceType = '"+businessLinkType.getType()+"'";
         String userConstraint = "";
         serviceProviderQuery += userConstraint;
 
@@ -114,7 +114,7 @@
             out.println(branchName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(BusinessLinkType.resolve(type).toString());
+            out.println(OrganizationServiceType.resolve(type).toString());
             out.println("</cell>");
             out.println("</row>");
             number++;

@@ -40,7 +40,10 @@
     String schemeOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String schemeQuery = "SELECT sc.*, o.organizationName FROM schemes sc, organizations o where sc.schemeOwner = o.organizationId";
+        String schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
+                " FROM schemes sc, organizations o, commodities c " +
+                " where sc.schemeCommodityId = c.commodityId "+
+                " and sc.schemeOwnerId = o.organizationId";
         String userConstraint = "";
         schemeQuery += userConstraint;
 
@@ -71,7 +74,7 @@
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
         resultSet = statement.executeQuery(schemeQuery);
-        String schemeName,schemeCode, schemeAccountId;
+        String schemeName,schemeCode, commodityName;
         long schemeId;
         boolean active = false;
         double schemeCapital = 0;
@@ -84,6 +87,7 @@
 
             schemeId = resultSet.getLong("schemeId");
             schemeName = resultSet.getString("schemeName");
+            commodityName = resultSet.getString("commodityName");
             schemeCode = resultSet.getString("schemeCode");
             schemeOwner = resultSet.getString("o.organizationName");
             schemeCapital = resultSet.getDouble("schemeCapital");
@@ -103,11 +107,15 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(schemeCode);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(schemeName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(schemeCode);
+            out.println(commodityName);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(schemeOwner);
             out.println("</cell>");

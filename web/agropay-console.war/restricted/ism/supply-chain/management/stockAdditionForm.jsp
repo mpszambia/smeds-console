@@ -348,7 +348,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.addButton('btnSave', 0, "Save", "button_save.gif", "button_save.gif");
+        toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
         toolbar.setItemToolTip('btnSave', 'Save stock addition');
         toolbar.addSeparator("sep", 1);
 

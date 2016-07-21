@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -27,7 +28,6 @@
     ResultSet organizationsResultSet = null, mySchemeLinkageResult = null;
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
     Long schemeOwnerId = Long.valueOf(request.getParameter("schemeOwnerId"));
-    //Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(schemeOwnerId).getPayload();
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
 
@@ -40,17 +40,19 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String organizationsQuery = "SELECT * from organizations o where o.organizationId <> "+ schemeOwnerId;
+        String contractsQuery = "SELECT o.*, c.contractType,c.contractNumber FROM scheme_contracts sc, contracts c, organizations o " +
+                " WHERE sc.contractId = c.contractId " +
+                " AND c.contractorId = o.organizationId " +
+                " AND sc.schemeId = "+ schemeId;
         String userConstraint = "";
-        organizationsQuery += userConstraint;
+        contractsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM ("+contractsQuery+") as tbl";
 
          /*query for number of linkages that the agro-dealer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
-                " FROM scheme_business_links sbl, business_links bl " +
-                " WHERE sbl.linkId = bl.businessLinkId " +
-                " AND sbl.schemeId = ? "+
+                " FROM business_links bl " +
+                " WHERE bl.schemeId = ? "+
                 " AND bl.providerId = ? ";
 
 
@@ -65,24 +67,27 @@
             organizationsResultSet.close();
         }
         //add order by
-        organizationsQuery += " ORDER BY organizationType,organizationName ASC  ";
+        contractsQuery += " ORDER BY organizationType,organizationName DESC  ";
         //and limit statements
-        organizationsQuery += " LIMIT " + posStart + "," + count;
+        contractsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         int number = Integer.parseInt(posStart)+1;
         int  mySchemeLinkageCnt = 0;
-        String organizationName,creationTime;
+        String organizationName,creationTime,contractNumber;
         long organizationId = 0;
-        OrganizationType type = null;
+        OrganizationType organizationType = null;
+        OrganizationServiceType contractType = null;
         String contextPath = application.getContextPath();
         String img = null;
         int checked = 0;
-        organizationsResultSet = statement.executeQuery(organizationsQuery);
+        organizationsResultSet = statement.executeQuery(contractsQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (organizationsResultSet.next()) {
             organizationId = organizationsResultSet.getLong("organizationId");
             organizationName = organizationsResultSet.getString("organizationName");
-            type = OrganizationType.resolve(organizationsResultSet.getString("organizationType"));
+            contractNumber = organizationsResultSet.getString("contractNumber");
+            organizationType = OrganizationType.resolve(organizationsResultSet.getString("organizationType"));
+            contractType = OrganizationServiceType.resolve(organizationsResultSet.getString("contractType"));
             creationTime = dateFormat.format(organizationsResultSet.getTimestamp("creationTime"));
 
             mySchemeLinkagePreparedStatement.setLong(1, schemeId);
@@ -111,12 +116,18 @@
             out.println(StringCaseTag.title(organizationName));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(type.getName());
+            out.println(organizationType.getName());
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(contractType.getReadableValue());
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(contractNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+            /*out.println("<cell>"+checked+"</cell>");*/
             out.println("</row>");
             number++;
         }

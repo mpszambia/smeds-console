@@ -458,7 +458,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.addButton('btnSave', 0, "Register LFR", "button_save.gif", "button_save.gif");
+        toolbar.addButton('btnSave', 0, "Register LFR", "save.png", "save.png");
         toolbar.setItemToolTip('btnSave', 'Register LFR');
         toolbar.addSeparator("sep", 1);
         toolbar.addButton('btnCancel', 3, "Close", "button_cancel.gif", "button_cancel.gif");

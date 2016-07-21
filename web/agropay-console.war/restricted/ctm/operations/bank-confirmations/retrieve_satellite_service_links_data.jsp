@@ -7,7 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.BusinessLinkType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -31,13 +31,13 @@
             " WHERE sl.recipientId = ? " +
             " AND bb.locationId  = sl.providerId " +
             " AND b.organizationId  = bb.parentOrganizationId " +
-            " AND sl.BusinessLinkType = ?;";
+            " AND sl.OrganizationServiceType = ?;";
     PreparedStatement serviceLinkPreparedStatement = null;
     try{
         serviceLinkPreparedStatement = connection.prepareStatement(serviceLinkQuery);
       /*get the service link details*/
         serviceLinkPreparedStatement.setLong(1, satelliteId);
-        serviceLinkPreparedStatement.setString(2, BusinessLinkType.FINANCIAL.getType());
+        serviceLinkPreparedStatement.setString(2, OrganizationServiceType.FINANCIAL.getType());
         resultSet = serviceLinkPreparedStatement.executeQuery();
         String bankName = "";
         String branchName = "";

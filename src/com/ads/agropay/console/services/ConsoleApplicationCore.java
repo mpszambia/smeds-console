@@ -75,6 +75,8 @@ public class ConsoleApplicationCore {
     private ProduceReceiptPaymentResource produceReceiptPaymentResource;
     private SchemeResource schemeResource;
     private InputsResource inputsResource;
+    private CommoditiesResource commoditiesResource;
+    private AgroServicesResource agroServicesResource;
     private RetailTransactionsResource retailTransactionsResource;
     private SchemeBusinessResource schemeBusinessResource;
     private ProductResource productResource;
@@ -151,7 +153,17 @@ public class ConsoleApplicationCore {
         retailTransactionsResource = ProxyFactory.create(RetailTransactionsResource.class, url, executor);
         inputOrderResource = ProxyFactory.create(InputOrderResource.class, url, executor);
         terminalResource = ProxyFactory.create(TerminalResource.class, url, executor);
+        commoditiesResource = ProxyFactory.create(CommoditiesResource.class, url, executor);
+        agroServicesResource = ProxyFactory.create(AgroServicesResource.class, url, executor);
 
+    }
+
+    public AgroServicesResource getAgroServicesResource() {
+        return agroServicesResource;
+    }
+
+    public CommoditiesResource getCommoditiesResource() {
+        return commoditiesResource;
     }
 
     public TerminalResource getTerminalResource() {

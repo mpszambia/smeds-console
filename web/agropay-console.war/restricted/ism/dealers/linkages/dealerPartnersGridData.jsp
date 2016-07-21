@@ -36,7 +36,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String organizationsQuery = "SELECT * from organizations o where o.organizationType <> '"+OrganizationType.AD.getType()+"'";
+        String organizationsQuery = "SELECT * from organizations o where o.organizationType <> '"+OrganizationType.AGRO_DEALERgetType()+"'";
         String userConstraint = "";
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only

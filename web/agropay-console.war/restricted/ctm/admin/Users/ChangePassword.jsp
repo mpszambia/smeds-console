@@ -86,7 +86,7 @@
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-            toolbar.addButton('btnSave', 0, "Save", "button_save.gif", null);
+            toolbar.addButton('btnSave', 0, "Save", "save.png", null);
             toolbar.setItemToolTip('btnSave', 'Save new password');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
@@ -121,7 +121,7 @@
     <%--<table cellspacing="0">--%>
     <%--<tr>--%>
     <%--<td class="toolBarButton" id=btnSave onaction="ProcessForm();"><img--%>
-    <%--src="<c:url value="/images/icons/button_save.gif"/>" align="absmiddle" width="16"--%>
+    <%--src="<c:url value="/images/icons/save.png"/>" align="absmiddle" width="16"--%>
     <%--height="20">&nbsp;Save--%>
     <%--</td>--%>
     <%--<td><img src="<c:url value="/images/icons/button_seperator.gif"/>" align="absmiddle" width="12"--%>

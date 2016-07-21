@@ -59,7 +59,7 @@
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-            toolbar.addButton('btnSave', 0, "Save and Close", "button_save.gif", null);
+            toolbar.addButton('btnSave', 0, "Save and Close", "save.png", null);
             toolbar.setItemToolTip('btnSave', 'Search for a transfer');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);

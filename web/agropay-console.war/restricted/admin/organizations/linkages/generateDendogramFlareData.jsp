@@ -73,10 +73,10 @@
             /*End the input suppliers*/
             /*Add the Commodity Traders*/
             generator.writeStartObject()
-                    .write("name", OrganizationType.AD.getName() + "s")
+                    .write("name", OrganizationType.AGRO_DEALER.getName() + "s")
                     .writeStartArray("children");
             for (Organization organization : organizations) {
-                if (organization.getOrganizationType() == OrganizationType.AD) {
+                if (organization.getOrganizationType() == OrganizationType.AGRO_DEALER) {
                     generator.writeStartObject()
                             .write("name", organization.getOrganizationCode())
                             .write("size", 3534)

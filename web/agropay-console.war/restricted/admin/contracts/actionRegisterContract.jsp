@@ -6,6 +6,7 @@
 
     String html = "0|";
     try {
+        String productType = request.getParameter("productType");
         Long contractorId = Long.valueOf(request.getParameter("contractorId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
         Long productId = Long.valueOf(request.getParameter("productId"));
@@ -17,7 +18,7 @@
         Integer duration = Integer.valueOf(request.getParameter("duration"));
         Long createdBy = Long.valueOf(request.getParameter("createdBy"));
 
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productId,contractDescription,contractType,contractVolume,effectiveDate,duration,createdBy);
+        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,effectiveDate,duration,createdBy);
         html = html+restResponse.getMessage();
     } catch (Exception ex) {
         ex.printStackTrace();

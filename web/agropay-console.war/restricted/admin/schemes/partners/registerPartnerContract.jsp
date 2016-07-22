@@ -88,7 +88,7 @@
             //save this field
             var organizationIdField = document.getElementById("organizationId");
             removeOptions(organizationIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationData.jsp"/>?organizationType="+organizationType;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationData.jsp"/>?organizationId=${param.organizationId}&organizationType="+organizationType;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -134,7 +134,7 @@
             //save this field
             var contractIdField = document.getElementById("contractId");
             removeOptions(contractIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationContractsData.jsp"/>?recipientId=${param.organizationId}&providerId="+providerId;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationContractsData.jsp"/>?schemeId=${param.schemeId}&recipientId=${param.organizationId}&providerId="+providerId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {

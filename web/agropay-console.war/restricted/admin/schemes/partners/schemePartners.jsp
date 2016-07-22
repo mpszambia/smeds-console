@@ -90,7 +90,7 @@
 
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
-            setupGridToolbar();
+            setupPartnerToolbar();
             setupOrganizationsGrid(${param.schemeId});
             setupBusinessLinkagesDendogram();
         }
@@ -106,7 +106,7 @@
         }
 
         function setupOrganizationsGrid(schemeId){
-            var qString = "<c:url value="schemeParticipantsGridData.jsp"/>?schemeOwnerId=${schemeOwnerId}&schemeId="+schemeId;
+            var qString = "<c:url value="schemePartnerContractsGridData.jsp"/>?schemeOwnerId=${schemeOwnerId}&schemeId="+schemeId;
             if(dhxOrganizationsDataGridView){
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();
@@ -129,8 +129,8 @@
             }
             if(schemeId!=0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
-                dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
-                dhxOrganizationsDataGridView.collapseAllGroups();
+                //dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
+                //dhxOrganizationsDataGridView.collapseAllGroups();
 
             }
         }
@@ -142,14 +142,14 @@
             moduleProgressOff();
         }
 
-        function setupGridToolbar(){
+        function setupPartnerToolbar(){
 
             dhxToolbar = applicationLayout.cells("a").attachToolbar();
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
             dhxToolbar.setSkin('dhx_skyblue');
 
-            dhxToolbar.addButton('btnAddPartner', 1, "Add Partner", "add_button.png", "add_button_off.png");
-            dhxToolbar.setItemToolTip('btnAddPartner', 'Add a new partner to this scheme');
+            dhxToolbar.addButton('btnAddContract', 1, "Add Contract", "add_button.png", "add_button_off.png");
+            dhxToolbar.setItemToolTip('btnAddContract', 'Add a new partner contract to this scheme');
             dhxToolbar.addSeparator("sep",2);
 
             dhxToolbar.addButton('btnRefresh', 3, "Refresh", "refresh.png", "refresh.png");
@@ -177,11 +177,11 @@
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
                 setupOrganizationsGrid(${param.schemeId});
-            }else if(buttonId == 'btnAddPartner'){
+            }else if(buttonId == 'btnAddContract'){
                 var targetURL;
                 var windowTitle;
-                targetURL = '<c:url value="registerPartnerOrganization.jsp?schemeId=${param.schemeId}&organizationId=${param.organizationId}"/>';
-                windowTitle = 'New Partner Registration';
+                targetURL = '<c:url value="registerPartnerContract.jsp?schemeId=${param.schemeId}&organizationId=${param.organizationId}"/>';
+                windowTitle = 'Partner Contract Registration';
                 launchDHXWindow(500, 250, targetURL, 0, windowTitle);
             }
         }
@@ -269,41 +269,7 @@
             setupOrganizationsGrid(${param.schemeId});
             setupBusinessLinkagesDendogram();
         }
-
-        function createNewLocation(schemeId){
-            if(schemeId>0){
-                //save this field
-                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?schemeId=${param.schemeId}";
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
-                        moduleProgressOff();
-                        var response = ajaxRequest.responseText;
-                        response = response.trimAll();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            var newValue = resultList[1];
-                            if (code == 0) {
-                                //update successful, refresh satellite grid
-                                reloadMe(schemeId);
-                            }else{
-                                //not successful with update, notify user
-                            }
-                        }
-
-                    }
-                };
-                ajaxRequest.open("GET", submitUrl, true);
-                ajaxRequest.send(null);
-                moduleProgressOn();
-
-            }else{
-                alert("Enter a value for this field.");
-            }
-        }
-
+        
         function reloadMe(schemeId){
             parent.displaySchemeDetails(schemeId);
         }

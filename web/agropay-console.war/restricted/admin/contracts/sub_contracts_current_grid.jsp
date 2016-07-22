@@ -47,12 +47,12 @@
         }
         currentContractsGrid = new dhtmlXGridObject('gridbox');
         currentContractsGrid.preventIECaching(true);
-        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Effective Date,Volume,Transit,Delivered,Status");
+        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Product,Contractor,Client,Effective Date,Volume,Transit,Delivered,Status");
         currentContractsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         currentContractsGrid.setSkin("dhx_skyblue");
         currentContractsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        currentContractsGrid.setColSorting("na,str,str,str,str,str,str,str,str,str"); // define sorting state for columns 0-3
-        currentContractsGrid.setInitWidths("20,110,150,200,200,100,100,100,100,*");
+        currentContractsGrid.setColSorting("na,str,str,str,str,str,str,str,str,str,str"); // define sorting state for columns 0-3
+        currentContractsGrid.setInitWidths("20,110,150,150,200,200,100,100,100,100,*");
         currentContractsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left");
         currentContractsGrid.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         currentContractsGrid.setPagingSkin("bricks");

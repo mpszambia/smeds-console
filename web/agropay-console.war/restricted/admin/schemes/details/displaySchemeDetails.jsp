@@ -1,7 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.ads.agropay.persistence.views.*" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -14,14 +15,28 @@
         scheme = restResponse.getPayload();
     }
 
-    Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwner()).getPayload();
-
-
+    Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwnerId()).getPayload();
     pageContext.setAttribute("scheme", scheme);
     pageContext.setAttribute("businessLinkCount", scheme.getBusinessLinks().size());
-    pageContext.setAttribute("banks", scheme.getSchemeBanks());
-    pageContext.setAttribute("suppliers", scheme.getSchemeInputSuppliers());
-    pageContext.setAttribute("agroDealers", scheme.getSchemeAgroDealers());
+    List<Bank> banks = new ArrayList<Bank>();
+    List<AgroInputSupplier> suppliers = new ArrayList<AgroInputSupplier>();
+    List<AgroDealer> agroDealers = new ArrayList<AgroDealer>();
+    List<Organization> all = scheme.getSchemeParticipants();
+    for (Organization organization : all) {
+        if(organization!=null) {
+            if (organization.getOrganizationType() == OrganizationType.BANK) {
+                banks.add((Bank) organization);
+            } else if (organization.getOrganizationType() == OrganizationType.AIS) {
+                suppliers.add((AgroInputSupplier) organization);
+            } else if (organization.getOrganizationType() == OrganizationType.AGRO_DEALER) {
+                agroDealers.add((AgroDealer) organization);
+            }
+        }
+    }
+
+    pageContext.setAttribute("banks", banks);
+    pageContext.setAttribute("suppliers", suppliers);
+    pageContext.setAttribute("agroDealers", agroDealers);
     pageContext.setAttribute("schemeOwner", schemeOwner);
     pageContext.setAttribute("farmers", scheme.getSchemeFarmers().size());
 

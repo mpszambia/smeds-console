@@ -95,6 +95,7 @@
                                                 id="commodityId"
                                                 name="commodityId"
                                                 class="textfield_effect">
+                                            <option value="">-Registered Commodities-</option>
                                             <c:forEach items="${commodities}" var="commodity">
                                                 <option value="${commodity.commodityId}">${commodity.commodityName}</option>
                                             </c:forEach>

@@ -54,6 +54,9 @@
         pageContext.setAttribute("productTypes", productTypes);
         Date today = new Date();
         pageContext.setAttribute("today", today);
+        pageContext.setAttribute("commodity", ProductType.COMMODITY);
+        pageContext.setAttribute("input", ProductType.INPUT);
+        pageContext.setAttribute("service", ProductType.SERVICE);
     %>
 
 </head>
@@ -119,7 +122,7 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select onchange="loadContractTypes(this);"
+                                        <select onchange="loadProductContractTypes(this);"
                                                 id="productType"
                                                 name="productType"
                                                 size="1"
@@ -164,7 +167,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label  for="productId"><span id="productIdLabel">Select Commodity:</span><em><font
+                                        <label  for="productId"><span id="productIdLabel">Select Product:</span><em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
@@ -172,7 +175,7 @@
                                                 name="productId"
                                                 size="1"
                                                 tabindex="2">
-                                            <option value="-1" selected>-Select Commodity-</option>
+                                            <option value="-1" selected>-Select Product-</option>
                                         </select>
                                     </td>
                                 </tr>
@@ -276,65 +279,12 @@
         field.disabled = false;
     }
 
-    function loadServiceTypes(productType){
-        //save this field
-        var organizationIdField = document.getElementById("organizationId");
-        removeOptions(organizationIdField);
-        var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?organizationType="+organizationType;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    var json = resultList[1];
-                    if (code == 0) {
-                        //update successful, refresh satellite grid
-                        var organizations = JSON.parse(json);
-                        var arr = [];
-                        for(var x in organizations){
-                            arr.push(organizations[x]);
-                        }
-                        var arrayLength = arr.length;
-                        for (var i = 0; i < arrayLength; i++) {
-                            var opt = document.createElement('option');
-                            opt.value = arr[i].id;
-                            opt.innerHTML = arr[i].name;
-                            organizationIdField.appendChild(opt);
-                        }
-                    }else{
-                        //not successful with update, notify user
-                    }
-                }
 
-            }
-        };
-        ajaxRequest.open("GET", submitUrl, true);
-        ajaxRequest.send(null);
-
-    }
-
-    function loadContractTypes(field){
+    function loadProductContractTypes(field){
         //adjust the labels relating to the selected value
         var contractType = field.options[field.selectedIndex].innerHTML;
-        var productIdLabel = document.getElementById("productIdLabel");
-        productIdLabel.innerHTML = "Select "+contractType+":";
         var contractTypeLabel = document.getElementById("contractTypeLabel");
         contractTypeLabel.innerHTML = "Select "+contractType+" Type:";
-        //now change the select text
-        var productIdField = document.getElementById("productId");
-        var i;
-        for(i = productIdField.options.length - 1 ; i >= 0 ; i--)
-        {
-            productIdField.remove(i);
-        }
-        var opt = document.createElement('option');
-        opt.value = "-1";
-        opt.innerHTML = "-Select "+contractType+"-";
-        productIdField.appendChild(opt);
         //done with that, we move on to the next issue
         var contractTypeField = document.getElementById("contractType");
         removeOptions(contractTypeField);
@@ -613,6 +563,7 @@
 
     function submitForm() {
         parent.moduleProgressOn();
+        var productType = document.getElementById("productType").value;
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
@@ -622,7 +573,7 @@
         var effectiveDate = document.getElementById("effectiveDate").value;
         var duration = document.getElementById("duration").value;
         var createdBy = document.getElementById("createdBy").value;
-        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
+        var params = 'productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume
                 +'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

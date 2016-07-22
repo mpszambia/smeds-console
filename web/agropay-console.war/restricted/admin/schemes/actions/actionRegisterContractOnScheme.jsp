@@ -5,7 +5,6 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.BusinessLink" %>
-<%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%--
  Created by IntelliJ IDEA.
@@ -37,18 +36,7 @@
             //register this provider on the scheme
             creationResponse = schemeBusinessResource.registerContract(contractId, schemeId, currentUser.getUserId());
             if(creationResponse.isSuccess()) {
-                Contract contract = contractResource.getById(contractId).getPayload();
-                //create a new entry business link entry
-                BusinessLink businessLink = contract.getBusinessLink();
-                businessLink.setSchemeLink(true);
-                businessLink.setSchemeId(schemeId);
-                RestResponse<BusinessLink> restResponse  = serviceLinkResource.update(businessLink);
-                if(restResponse.isSuccess()){
-                    output = "0|Success";
-                }else{
-                    output = "4|" + restResponse.getMessage();
-                }
-
+                output = "0|Success";
             } else {
                 //some disaster at the db end
                 output = "4|" + creationResponse.getMessage();
@@ -68,6 +56,7 @@
         output = "-4|Internal server error. "+ex.getMessage()+".";
         ex.printStackTrace();
     }
+    System.out.println("currentUser = " + currentUser);
     out.print(output);
 
 %>

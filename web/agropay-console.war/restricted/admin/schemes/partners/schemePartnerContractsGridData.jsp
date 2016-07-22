@@ -40,7 +40,8 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String contractsQuery = "SELECT o.*, c.contractType,c.contractNumber FROM scheme_contracts sc, contracts c, organizations o " +
+        String contractsQuery = "SELECT o.*, c.contractType,c.contractNumber,c.contractId " +
+                " FROM scheme_contracts sc, contracts c, organizations o " +
                 " WHERE sc.contractId = c.contractId " +
                 " AND c.contractorId = o.organizationId " +
                 " AND sc.schemeId = "+ schemeId;
@@ -67,14 +68,14 @@
             organizationsResultSet.close();
         }
         //add order by
-        contractsQuery += " ORDER BY organizationType,organizationName DESC  ";
+        contractsQuery += " ORDER BY contractId DESC  ";
         //and limit statements
         contractsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         int number = Integer.parseInt(posStart)+1;
         int  mySchemeLinkageCnt = 0;
         String organizationName,creationTime,contractNumber;
-        long organizationId = 0;
+        long contractId = 0;
         OrganizationType organizationType = null;
         OrganizationServiceType contractType = null;
         String contextPath = application.getContextPath();
@@ -83,7 +84,7 @@
         organizationsResultSet = statement.executeQuery(contractsQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (organizationsResultSet.next()) {
-            organizationId = organizationsResultSet.getLong("organizationId");
+            contractId = organizationsResultSet.getLong("contractId");
             organizationName = organizationsResultSet.getString("organizationName");
             contractNumber = organizationsResultSet.getString("contractNumber");
             organizationType = OrganizationType.resolve(organizationsResultSet.getString("organizationType"));
@@ -91,7 +92,7 @@
             creationTime = dateFormat.format(organizationsResultSet.getTimestamp("creationTime"));
 
             mySchemeLinkagePreparedStatement.setLong(1, schemeId);
-            mySchemeLinkagePreparedStatement.setLong(2, organizationId);
+            mySchemeLinkagePreparedStatement.setLong(2, contractId);
             mySchemeLinkageResult =  mySchemeLinkagePreparedStatement.executeQuery();
             while(mySchemeLinkageResult.next()){
                 mySchemeLinkageCnt = mySchemeLinkageResult.getInt("myLinkageCnt");
@@ -105,7 +106,7 @@
                 checked = 0;
             }
 
-            out.println("<row id='" + organizationId + "'>");
+            out.println("<row id='" + contractId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");

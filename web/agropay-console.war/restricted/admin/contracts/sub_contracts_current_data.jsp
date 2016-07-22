@@ -46,6 +46,7 @@
     int delivered = 0,transferCount =0;
     ContractStatus contractStatus = null;
     String contractNumber = null;
+    String productName = null;
     String clientName = "";
     String contractorName = "";
     long contractId = 0;
@@ -96,7 +97,7 @@
             resultSet.close();
         }
         //add contract by
-        contractQuery += " ORDER BY c.contractNumber DESC  ";
+        contractQuery += " ORDER BY c.contractId DESC  ";
         //and limit statements
         contractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -108,7 +109,8 @@
             contractId = resultSet.getLong("contractId");
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
-            contractType = contractType.resolve(resultSet.getString("contractType"));
+            contractType = OrganizationServiceType.resolve(resultSet.getString("contractType"));
+            productName = "";
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
             contractVolume = resultSet.getInt("contractVolume");
@@ -142,6 +144,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(contractorName));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(clientName));

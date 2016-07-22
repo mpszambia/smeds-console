@@ -15,7 +15,7 @@
     Long providerId = Long.valueOf(request.getParameter("providerId"));
     Long recipientId = Long.valueOf(request.getParameter("recipientId"));
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    List<Contract> targetContracts = contractResource.getClientContractsNotOnScheme(recipientId, schemeId).getPayload().getValues();
+    List<Contract> targetContracts = contractResource.getAllContractsNotOnScheme(providerId,recipientId, schemeId).getPayload().getValues();
     Map<String,String> map = null;
     List<Map> jsonData = new ArrayList<Map>();
     for (Contract contract : targetContracts) {

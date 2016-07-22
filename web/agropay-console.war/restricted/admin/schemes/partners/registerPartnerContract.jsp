@@ -84,11 +84,11 @@
             }
         }
 
-        function loadOrganizations(organizationType){
+        function loadOrganizationsTypesWithContracts(organizationType){
             //save this field
             var organizationIdField = document.getElementById("organizationId");
             removeOptions(organizationIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationData.jsp"/>?organizationId=${param.organizationId}&organizationType="+organizationType;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationsWithContracts.jsp"/>?schemeId=${param.schemeId}&recipientId=${param.organizationId}&organizationType="+organizationType;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -201,7 +201,7 @@
       leftmargin="0"
       topmargin="0"
       marginwidth="0" marginheight="0">
-<form action="actionSaveNewOrganizationLocation.jsp" method="post" name="form1">
+<form action="#" method="post" name="form1">
     <sql:setDataSource dataSource="jdbc/ads"/>
     <input type="hidden" name="organizationId" value="${param.organizationId}">
     <%--Setup toolbar container--%>
@@ -219,7 +219,7 @@
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <select onchange="loadOrganizations(this.value);"
+                                <select onchange="loadOrganizationsTypesWithContracts(this.value);"
                                         tabindex="1"
                                         id="organizationType"
                                         name="organizationType">

@@ -3,7 +3,10 @@
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType"%>
-<%@ page import="com.google.gson.Gson"%><%@ page import="java.util.*"%>
+<%@ page import="com.google.gson.Gson"%><%@ page import="java.util.ArrayList"%>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus
@@ -16,20 +19,21 @@
   String output = "-4|Unknown error.";
 
   try {
+
+
     ContractResource contractResource  = ConsoleApplicationCore.getInstance().getContractResource();
     OrganizationType organizationType = OrganizationType.resolve(request.getParameter("organizationType"));
-    Long organizationId = Long.valueOf(request.getParameter("organizationId"));
-    List<Contract> contractList = contractResource.getAllContractsForOrganization(organizationId).getPayload().getValues();
-    Set<Organization> organizations = new HashSet<Organization>();
-    Organization contractor,client = null;
+    Long recipientId = Long.valueOf(request.getParameter("recipientId"));
+    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+    List<Contract> contractList = contractResource.getClientContractsNotOnScheme(recipientId, schemeId).getPayload().getValues();
+    List<Organization> organizations = new ArrayList<Organization>();
+    Organization contractor = null;
     for(Contract contract: contractList){
-      contractor =  contract.getContractor();
-      if(contractor.getOrganizationType()==organizationType) {
-        organizations.add(contractor);
-      }
-      client =  contract.getClient();
-      if(client.getOrganizationType()==organizationType) {
-        organizations.add(client);
+      contractor = contract.getContractor();
+      if(contractor.getOrganizationType()==organizationType){
+        if(!organizations.contains(contractor)) {
+          organizations.add(contractor);
+        }
       }
     }
     //Collections.sort(organizations);

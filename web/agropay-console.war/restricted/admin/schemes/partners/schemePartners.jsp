@@ -148,8 +148,8 @@
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
             dhxToolbar.setSkin('dhx_skyblue');
 
-            dhxToolbar.addButton('btnAddContract', 1, "Add Contract", "add_button.png", "add_button_off.png");
-            dhxToolbar.setItemToolTip('btnAddContract', 'Add a new partner contract to this scheme');
+            dhxToolbar.addButton('btnAddContract', 1, "Add Participant", "add_button.png", "add_button_off.png");
+            dhxToolbar.setItemToolTip('btnAddContract', 'Add a new partner to this scheme');
             dhxToolbar.addSeparator("sep",2);
 
             dhxToolbar.addButton('btnRefresh', 3, "Refresh", "refresh.png", "refresh.png");
@@ -176,7 +176,7 @@
 
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
-                setupOrganizationsGrid(${param.schemeId});
+                refreshPartners();
             }else if(buttonId == 'btnAddContract'){
                 var targetURL;
                 var windowTitle;

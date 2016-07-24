@@ -277,7 +277,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_scheme_beneficiaries.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleImage=${param.moduleImage}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_scheme_farmers.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleImage=${param.moduleImage}"/>");
     }
 
     function displayAgentFarmers(schemeId){

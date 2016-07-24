@@ -349,7 +349,7 @@
         if (!isBlank(beneficiaryNrc)) {
 
             //alert('retrieveBeneficiaryDetails[' + vehicleRegistration + ']');
-            var url = '<c:url value="retrieveBeneficiaryData.jsp"/>?nrc=' + beneficiaryNrc + '&time=' +${time};
+            var url = '<c:url value="retrieveFarmerData.jsp"/>?nrc=' + beneficiaryNrc + '&time=' +${time};
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {

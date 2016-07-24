@@ -39,7 +39,6 @@
         dhxDataView = new dhtmlXDataView({
             container: "data_container",
             type: {
-
                 template: "<br><center><img src='#Image#'><br>#ModuleName#</center>",
                 margin: 0,
                 padding: 0,
@@ -51,8 +50,6 @@
             }
 
         });
-
-
 
         <%
          try {
@@ -159,6 +156,7 @@
             dynamic = false;
         }
         moduleUrl = moduleUrl +"?moduleImage="+moduleImage;
+        //parent here is application.jsp
         parent.displayModule('${applicationName}',itemId, moduleUrl,dynamic);
     }
 

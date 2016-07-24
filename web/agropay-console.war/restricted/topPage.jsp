@@ -58,7 +58,7 @@
             closeWins();
         }
 
-        function SwitchLocation() {
+        function switchLocation() {
             if (setBy == null) {
                 isLoad = !isLoad;
                 parent.setSearchBar(isLoad);
@@ -82,7 +82,6 @@
                 document.getElementById('divLocationSwitch').style.display = "none";
             }
         }
-
 
         function switchRole() {
 

@@ -36,8 +36,8 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var unregisteredGridUrl = '<c:url value="sub_scheme_beneficiaries_grid.jsp?schemeId=${param.schemeId}&registered=false"/>';
-    var registeredGridUrl = '<c:url value="sub_scheme_beneficiaries_grid.jsp?schemeId=${param.schemeId}&registered=true"/>';
+    var unregisteredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?schemeId=${param.schemeId}&registered=false"/>';
+    var registeredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?schemeId=${param.schemeId}&registered=true"/>';
 
 
     function setupLayout() {
@@ -162,7 +162,7 @@
 
             case 'btnCreateBeneficiary' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="createBeneficiaryForm.jsp"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="createFarmerForm.jsp"/> ");
             }
                 break;
 
@@ -182,8 +182,8 @@
         }
     }
 
-    function displayBeneficiaryDetails(beneficiaryId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewBeneficiaryDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
+    function displayFarmerDetails(beneficiaryId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
     }
 
     function setFilterMode(filterMode) {

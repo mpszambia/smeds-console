@@ -57,7 +57,7 @@
     var displayRows = 100;
     var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_scheme_beneficiaries_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=${param.registered}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=${param.registered}&count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupFarmersGrid() {
         searchField = "${searchField}";
@@ -94,14 +94,14 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        //showBeneficiaryDetails(rowID);
+        showFarmerDetails(rowID);
     }
 
-    function showBeneficiaryDetails(rowId) {
+    function showFarmerDetails(rowId) {
         /**
          * parent is sub_orders.jsp
          */
-        parent.displayBeneficiaryDetails(rowId);
+        parent.displayFarmerDetails(rowId);
     }
 
 </script>

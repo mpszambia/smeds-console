@@ -1,10 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.domain.rest.resources.SchemeBusinessResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BusinessLinkResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.BusinessLink" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%--
  Created by IntelliJ IDEA.
@@ -24,13 +22,11 @@
 
     try {
         SchemeResource schemeResource = ConsoleApplicationCore.getInstance().getSchemeResource();
-        BusinessLinkResource serviceLinkResource = ConsoleApplicationCore.getInstance().getBusinessLinkResource();
         SchemeBusinessResource schemeBusinessResource = ConsoleApplicationCore.getInstance().getSchemeBusinessResource();
         ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Boolean register = Boolean.valueOf(request.getParameter("state"));
-        RestResponse<BusinessLink> schemeBusinessLinkRestResponse = null;
         RestResponse<Long> creationResponse = null;
         if(register) {
             //register this provider on the scheme

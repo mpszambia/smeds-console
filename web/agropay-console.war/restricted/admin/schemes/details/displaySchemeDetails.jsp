@@ -17,7 +17,7 @@
 
     Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwnerId()).getPayload();
     pageContext.setAttribute("scheme", scheme);
-    pageContext.setAttribute("businessLinkCount", scheme.getBusinessLinks().size());
+    pageContext.setAttribute("businessLinkCount", scheme.getSchemeParticipants().size());
     List<Bank> banks = new ArrayList<Bank>();
     List<AgroInputSupplier> suppliers = new ArrayList<AgroInputSupplier>();
     List<AgroDealer> agroDealers = new ArrayList<AgroDealer>();

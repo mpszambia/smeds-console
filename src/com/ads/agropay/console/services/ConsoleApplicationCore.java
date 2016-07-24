@@ -217,7 +217,6 @@ public class ConsoleApplicationCore {
     }
 
 
-
     public TransferRequestResource getTransferRequestResource() {
         return transferRequestResource;
     }

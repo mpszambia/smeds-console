@@ -61,7 +61,7 @@
 
         var dhxTabbar;
         var dhxAdminApplicationTab,dhxFSMApplicationTab, dhxISMApplicationTab;
-        var   registeredOwnersGrid, registeredDriversGrid,
+        var registeredOwnersGrid, registeredDriversGrid,
                 registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
                 registeredVehicleLayout, applicationLayout, adminCell,fsmCell,ismCell, foldersCell, topCell,
                 titleCell,loadedCTMApplications, loadedISMApplications,loadedAdminApplications;
@@ -74,7 +74,7 @@
         function setUpPageTopCell(mainLayout) {
             topCell = mainLayout.cells('a');
             topCell.attachURL("<c:url value="/restricted/topPage.jsp"/>");
-            topCell.setText("AIMS::Agricultural Information Management System");
+            topCell.setText("AIMS::AgroPay Information Management System");
             topCell.setHeight(topCellHeight);
             topCell.fixSize(true, true);
         }
@@ -82,7 +82,6 @@
         function displayModule(applicationName,moduleId, moduleUrl,dynamic) {
 
             if(applicationName=='admin') {
-
                 if (loadedAdminApplications[moduleId] == null) { //if not loaded yet
                     //load it
                     loadedAdminApplications[moduleId] = moduleUrl;
@@ -93,8 +92,8 @@
                 if (dynamic) {
                     adminCell.view(moduleId).attachURL(moduleUrl);
                 }
-
                 adminCell.view(moduleId).setActive();
+                //adminCell.showView(moduleId);
 
             }else if(applicationName=='ctm') {
 
@@ -181,6 +180,7 @@
             adminCell.setText(name+' Application Version ${version}');
 
         }
+
         function setUpFSMApplicationsCell(name,tabbedPane) {
             fsmCell = tabbedPane.cells('b');
             fsmCell.showHeader();
@@ -211,6 +211,7 @@
             }
             return true;
         }
+
         function setActiveTabCookie(tabId,lastId){
             var cookieEntry = 'LastViewedApplicationTab='+tabId+'; expires=${cookieExpiry}; path=/';
             document.cookie = cookieEntry;

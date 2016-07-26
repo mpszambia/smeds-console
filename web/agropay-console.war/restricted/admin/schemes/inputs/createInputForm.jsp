@@ -199,7 +199,6 @@
                                 </tr>
 
                                 <tr>
-
                                     <td width="40%" align="right">
                                         <label for="townId">Town:<em><font
                                                 color="red">*</font></em></label>
@@ -218,6 +217,7 @@
                                             </c:forEach>
                                         </select>
                                     </td>
+                                </tr>
                                 <tr>
                                     <td width="40%" align="right">
                                         <label for="newPhoneNumber">Phone Number:<em><font

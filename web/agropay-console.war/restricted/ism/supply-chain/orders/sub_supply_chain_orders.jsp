@@ -157,9 +157,7 @@
      */
     function searchOrders(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -199,8 +197,6 @@
                 break;
         }
     }
-
-
 
     function displayInputOrderDetails(productOrderId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputOrderDetails.jsp"/>?productOrderId=" + productOrderId);

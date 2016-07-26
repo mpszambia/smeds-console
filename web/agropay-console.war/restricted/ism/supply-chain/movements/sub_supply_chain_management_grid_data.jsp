@@ -55,6 +55,7 @@
                         " WHERE sm.originId = l1.locationId " +
                         " AND sm.destinationId = l2.locationId " +
                         " AND sm.organizationId = o.organizationId " +
+                        " AND sm.stockMovementStatus <> '" +StockMovementStatus.FULFILLED.getStatus()+"'"+
                         " AND p.inputId = sm.inputId ";
         String userConstraint = "";
         stockMovementsQuery += userConstraint;

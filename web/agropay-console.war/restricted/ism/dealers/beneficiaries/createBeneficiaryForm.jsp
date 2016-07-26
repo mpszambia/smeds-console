@@ -34,9 +34,7 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
         String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-
         String beneficiaryCreationUrl = contextPath + BusinessResource.URI + "/beneficiary/save/form";
 
         String location = "";

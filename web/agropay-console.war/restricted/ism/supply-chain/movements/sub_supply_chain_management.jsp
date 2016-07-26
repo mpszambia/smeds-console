@@ -76,7 +76,6 @@
     }
 
     function loadNoContext() {
-
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
     }
 
@@ -85,7 +84,6 @@
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Stock Management Records");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -171,7 +169,6 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
@@ -207,8 +204,6 @@
                 break;
         }
     }
-
-
 
     function displayStockMovementDetails(stockMovementId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewStockMovementDetails.jsp"/>?stockMovementId=" + stockMovementId);

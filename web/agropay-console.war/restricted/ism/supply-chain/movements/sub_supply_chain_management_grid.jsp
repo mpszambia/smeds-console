@@ -55,9 +55,9 @@
     var displayRows = 100;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_list_supply_chain_management_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_supply_chain_management_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupStockMovementsGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupStockMovementsGrid();
 </script>
 </body>
 </html>

@@ -10,7 +10,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
     pageContext.setAttribute("currentUser", currentUser);
     String version = application.getInitParameter("Version");
     String applicationName = application.getInitParameter("applicationName");

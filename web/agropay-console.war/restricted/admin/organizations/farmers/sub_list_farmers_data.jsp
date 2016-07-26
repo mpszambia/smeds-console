@@ -49,7 +49,7 @@
         farmersQuery = "  SELECT b.beneficiaryId, schemeName, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime" +
                 " FROM scheme_farmers sf, schemes sch, organizations o, beneficiaries b, towns t,beneficiary_mobile_numbers bmn  " +
                 "  WHERE sf.schemeId = sch.schemeId " +
-                "  AND sch.schemeOwner = o.organizationId " +
+                "  AND sch.schemeOwnerId = o.organizationId " +
                 "  AND b.beneficiaryId = sf.farmerId " +
                 "  AND b.town = t.townId " +
                 "  AND bmn.beneficiaryId = b.beneficiaryId " +

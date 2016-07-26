@@ -107,7 +107,7 @@
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("dashboardTab", "Stock Dashboard", "200px");
         dhxTabbar.addTab("ordersTab", "Input Orders", "150px");
-        dhxTabbar.addTab("transferTab", "Stock Management", "160px");
+        dhxTabbar.addTab("transferTab", "Stock Movements", "160px");
         dhxTabbar.addTab("movementTab", "Movements Viewer", "160px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -133,7 +133,7 @@
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="supply_chain_dashboard.jsp"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/supply_chain_dashboard.jsp"/>");
     }
 
     function setUpOrdersTab(name,tabbar) {
@@ -163,7 +163,7 @@
         dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
         transfersCell = dhxStockTransferTab.cells('a');
         transfersCell.hideHeader();
-        transfersCell.attachURL("<c:url value="management/sub_supply_chain_management.jsp?moduleImage=${param.moduleImage}"/>");
+        transfersCell.attachURL("<c:url value="movements/sub_supply_chain_management.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
 

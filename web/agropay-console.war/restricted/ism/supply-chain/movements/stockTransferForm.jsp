@@ -4,7 +4,10 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.AgroPayModule" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -40,12 +43,17 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-        String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
-        pageContext.setAttribute("type", StockMovementType.INTER_DEPOT.getType());
+        final String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
+        List<StockMovementType> stockMovementTypes = new ArrayList<StockMovementType>();
+
+        Collections.addAll(stockMovementTypes,StockMovementType.values());
+
         pageContext.setAttribute("linkageType", OrganizationServiceType.AGENCY.getType());
         pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
+        pageContext.setAttribute("contractType", OrganizationServiceType.INPUT_SUPPLY.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
+        pageContext.setAttribute("stockMovementTypes", stockMovementTypes);
         pageContext.setAttribute("time", (new Date()).getTime());
         pageContext.setAttribute("widgetWidth", 30);
 
@@ -62,7 +70,7 @@
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <input type="hidden" name="transferFromQtyValue" id="transferFromQtyValue" value="-1"/>
         <input type="hidden" name="transferToQtyValue" id="transferToQtyValue" value="-1"/>
-        <input type="hidden" name="stockMovementType" id="stockMovementType" value="${type}"/>
+        <input type="hidden" name="supplyContractId" id="supplyContractId" value="-1"/>
         <input type="hidden" name="agropayModule" id="agropayModule" value="${agropayModule}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -86,31 +94,111 @@
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="productId">Product:<em><font
+                                        <label for="stockMovementType">Transfer Type:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td width="40%">
+                                        <select id="stockMovementType"
+                                                name="stockMovementType"
+                                                size="1"
+                                                tabindex="1">
+                                            <option value="-1" selected>Select Transfer Type</option>
+                                            <c:forEach items="${stockMovementTypes}" var="movementType">
+                                                <option value="${movementType.type}">${movementType.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                    <td width="20%"  align="left"/>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="productId">Input:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="productResultSet">
-                                        SELECT inp.inputName, inp.inputId FROM inputs inp, stock_levels sl
+                                        SELECT inp.inputName, inp.inputId, sl.qty
+                                        FROM inputs inp, stock_levels sl
                                         WHERE productOwner = ?
                                         and sl.productId =  inp.inputId
-                                        and sl.qty > 0
+                                        and sl.locationId = ?
                                         <sql:param value="${currentUser.organizationId}"/>
+                                        <sql:param value="${currentUser.locationId}"/>
                                     </sql:query>
                                     <td width="40%">
                                         <select id="productId"
                                                 name="productId"
                                                 size="1"
                                                 tabindex="2"
-                                                onchange="enableField('transferFrom');">
+                                                onchange="enableField('transferFrom');setInputContracts(this);">
                                             <option value="-1" selected>Select Input</option>
                                             <c:forEach items="${productResultSet.rows}" var="productsData">
-                                                <option
-                                                        value="${productsData.inputId}">${productsData.inputName}</option>
+                                                <option value="${productsData.inputId}">${productsData.inputName} | ${productsData.qty}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
                                     <td width="20%" id="stockStatus" align="left">Available Stock</td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="supplyContract">Select Supply Contract:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <sql:query var="supplyContractResultSet">
+                                        SELECT cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType
+                                        FROM contracts cnt, inputs inp
+                                        WHERE cnt.productId = inp.inputId
+                                        AND cnt.clientId = ?
+                                        AND cnt.contractType = ?
+                                        AND cnt.productId = ?
+                                        <sql:param value="${currentUser.organizationId}"/>
+                                        <sql:param value="${contractType}"/>
+                                        <sql:param value="${linkageType}"/>
+                                    </sql:query>
+                                    <td width="40%">
+                                        <select id="supplyContract"
+                                                name="supplyContract"
+                                                size="1"
+                                                tabindex="3"
+                                                onchange="loadContractClientLocations(this);">
+                                            <option value="-1" selected>Select Contract</option>
+                                            <c:forEach items="${supplyContractResultSet.rows}" var="contract">
+                                                <option value="${contract.contractId}">${contract.contractNumber} | ${contract.contractType} | ${contract.transactionType}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                    <td width="20%" align="left"></td>
+                                </tr>
 
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="transferTo">Transfer To:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <sql:query var="transferToResultSet">
+                                        SELECT l.locationName, l.locationId, o.organizationCode, cnt.contractType
+                                        FROM contracts cnt, organizations o, locations l
+                                        WHERE l.parentOrganizationId = cnt.contractorId
+                                        AND o.organizationId = l.parentOrganizationId
+                                        AND cnt.clientId = ?
+                                        AND cnt.contractType = ?
+                                        ORDER BY l.locationName
+                                        <sql:param value="${currentUser.organizationId}"/>
+                                        <sql:param value="${linkageType}"/>
+                                    </sql:query>
+                                    <td width="40%">
+                                        <select
+                                                id="transferTo"
+                                                name="transferTo"
+                                                size="1"
+                                                tabindex="2"
+                                                onchange="setTransferToName(this);retrieveCurrentStockLevels(this,false,null);">
+                                            <option value="-1" selected>Select Destination Location</option>
+                                            <c:forEach items="${transferToResultSet.rows}" var="data">
+                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName} | ${data.contractType}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                    <td width="20%" id="transferToQty" align="left"></td>
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
@@ -126,11 +214,12 @@
                                         <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="40%">
-                                        <select disabled id="transferFrom"
+                                        <select disabled
+                                                id="transferFrom"
                                                 name="transferFrom"
                                                 size="1"
                                                 tabindex="2"
-                                                onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'transferTo');">
+                                                onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'qty');">
                                             <option value="-1" selected>Select Source Location</option>
                                             <c:forEach items="${transferFromResultSet.rows}" var="data">
                                                 <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
@@ -139,40 +228,16 @@
                                     </td>
                                     <td width="20%" id="transferFromQty" align="left"></td>
                                 </tr>
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="transferTo">Transfer To:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <sql:query var="transferToResultSet">
-                                        SELECT l.locationName, l.locationId, o.organizationCode, bl.businessLinkType
-                                        FROM business_links bl, organizations o, locations l
-                                        WHERE l.parentOrganizationId = bl.providerId
-                                        AND o.organizationId = l.parentOrganizationId
-                                        AND bl.recipientId = ?
-                                        AND bl.businessLinkType = ?
-                                        ORDER BY l.locationName
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                        <sql:param value="${linkageType}"/>
-                                    </sql:query>
-                                    <td width="40%">
-                                        <select disabled id="transferTo" name="transferTo" size="1" tabindex="2"
-                                                onchange="setTransferToName(this);retrieveCurrentStockLevels(this,false,'qty');">
-                                            <option value="-1" selected>Select Destination Location</option>
-                                            <c:forEach items="${transferToResultSet.rows}" var="data">
-                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName} | ${data.businessLinkType}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-                                    <td width="20%" id="transferToQty" align="left"></td>
-                                </tr>
+
                                 <tr>
                                     <td width="40%" align="right">
                                         <label for="qty">Transfer Qty:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
-                                        <input tabindex="3"
+                                        <input
+                                                disabled
+                                                tabindex="4"
                                                class="textfield_effect"
                                                name="qty"
                                                id="qty"
@@ -297,6 +362,61 @@
          transferTofield.value = field.options[field.selectedIndex].text;*/
     }
 
+    function loadContractClientLocations(field){
+        var supplyContractIdField = document.getElementById("supplyContractId");
+        supplyContractIdField.value = field.options[field.selectedIndex].value;
+        //now get the data we need
+        var transferToField = document.getElementById("transferTo");
+        removeOptions(transferToField);
+        var params = 'supplyContractId='+supplyContractIdField.value;
+        var url = '<c:url value="retrieve_contract_client_locations_data.jsp?"/>'+params;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Destination-";
+                        transferToField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            transferToField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+
+    }
+
+    function setInputContracts(field){
+        var selectedInput = field.options[field.selectedIndex].value;
+        //now load this input's contracts
+        retrieveProductContractsData(selectedInput);
+
+    }
+
     function isBlank(str) {
         return (!str || /^\s*$/.test(str));
     }
@@ -417,13 +537,102 @@
             parent.loadNoContext();
             clearFormFields();
         } else if (buttonId == 'btnSave') {
-            submitForm();
+            //submitForm();
+            saveDataAjax();
         }
     }
 
     function submitForm() {
         //parent.moduleProgressOn();//sub_registration.jsp
         document.transferStockForm.submit();
+    }
+
+    function saveDataAjax(){
+
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        var b, c, d, e, f, h,i;
+        f = document.getElementById("stockMovementType").value;
+        h = document.getElementById("productId").value;
+        b = document.getElementById("supplyContract").value;
+        d = document.getElementById("transferTo").value;
+        c = document.getElementById("transferFrom").value;
+        e = document.getElementById("qty").value;
+        i = document.getElementById("requiresLoadingOrder").value;
+
+        var url = "<c:url value="actions/actionSaveStockTransfer.jsp"/>?a=${currentUser.userId}&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f+"&g=${agropayModule}&h="+h+"&i="+i;
+
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code == 0) {
+                      parent.loadSubOrderGrid();
+                    } else {
+                        //not successful with create, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function retrieveProductContractsData(productId,contractType) {
+        //parent.moduleProgressOn();
+        var supplyContractField = document.getElementById("supplyContract");
+        removeOptions(supplyContractField);
+        var params = 'locationId=${currentUser.locationId}&selectedProductId='+productId+'&organizationId=${currentUser.organizationId}';
+        var url = '<c:url value="retrieve_product_contracts_data.jsp?"/>'+params;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Product Contract-";
+                        supplyContractField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            supplyContractField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function removeOptions(selectbox) {
+        var i;
+        for(i = selectbox.options.length - 1 ; i >= 0 ; i--)
+        {
+            selectbox.remove(i);
+        }
     }
 
 
@@ -492,7 +701,6 @@
             field.focus();
         }
     }
-
 
     function clearFormFields() {
         document.transferStockForm.vehicleRegistration.value = "";

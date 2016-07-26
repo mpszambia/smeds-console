@@ -21,7 +21,6 @@
     final Long organizationId = Long.valueOf((request.getParameter("organizationId")));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
     Organization organization  = organizationResource.getOrganizationById(organizationId).getPayload();
-    System.out.println("organization.toXML() = " + organization.toXML());
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
@@ -367,8 +366,8 @@
             dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            dhxTabbar.addTab("detailsTab", "${organization.organizationName} Details", "200px");
-            dhxTabbar.addTab("locationsTab", "${organization.organizationName} Locations", "200px");
+            dhxTabbar.addTab("detailsTab", "${organization.organizationCode} Details", "200px");
+            dhxTabbar.addTab("locationsTab", "${organization.organizationCode} Locations", "200px");
             dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
             dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
             dhxTabbar.addTab("beneficiariesTab", "Affiliated Farmers", "130px");

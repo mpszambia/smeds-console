@@ -1,5 +1,4 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AgroPayModule" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
@@ -43,7 +42,6 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-        final String transferCreationURL = serverIp + BusinessResource.URI + "/stock-movement/transfer/form";
         List<StockMovementType> stockMovementTypes = new ArrayList<StockMovementType>();
 
         Collections.addAll(stockMovementTypes,StockMovementType.values());
@@ -51,7 +49,6 @@
         pageContext.setAttribute("linkageType", OrganizationServiceType.AGENCY.getType());
         pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
         pageContext.setAttribute("contractType", OrganizationServiceType.INPUT_SUPPLY.getType());
-        pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("stockMovementTypes", stockMovementTypes);
         pageContext.setAttribute("time", (new Date()).getTime());
@@ -63,7 +60,7 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="${transferCreationURL}"
+    <form method="POST" action="#"
           name="transferStockForm"
           id="transferStockForm"
           class="mpsform">
@@ -108,7 +105,7 @@
                                             </c:forEach>
                                         </select>
                                     </td>
-                                    <td width="20%"  align="left"/>
+                                    <td width="20%"  align="left"></td>
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
@@ -483,7 +480,6 @@
         }
     }
 
-
     function setFormSelectValue(xmlObject, tag) {
         try {
             var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
@@ -531,23 +527,18 @@
         }
     }
 
-
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
             parent.loadNoContext();
             clearFormFields();
         } else if (buttonId == 'btnSave') {
             //submitForm();
-            saveDataAjax();
+            submitFormAjax();
         }
     }
 
-    function submitForm() {
-        //parent.moduleProgressOn();//sub_registration.jsp
-        document.transferStockForm.submit();
-    }
 
-    function saveDataAjax(){
+    function submitFormAjax(){
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var b, c, d, e, f, h,i;
@@ -570,7 +561,7 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if (code == 0) {
-                      parent.loadSubOrderGrid();
+                      parent.loadStockMovementsGrid();
                     } else {
                         //not successful with create, notify user
                         alert(resultList[1]);

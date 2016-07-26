@@ -59,11 +59,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
-        loadSubOrderGrid();
+        loadStockMovementsGrid();
         return true;
     }
 
@@ -79,16 +75,16 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
     }
 
-    function loadSubOrderGrid() {
+    function loadStockMovementsGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Stock Management Records");
+        dhxLayoutCenter.cells("a").setText("Stock Movement Records");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
     function refreshGrid(){
-        loadSubOrderGrid();
+        loadStockMovementsGrid();
     }
 
     function setupToolBar(toolbar) {
@@ -174,7 +170,7 @@
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadSubOrderGrid();
+                loadStockMovementsGrid();
             }
                 break;
 

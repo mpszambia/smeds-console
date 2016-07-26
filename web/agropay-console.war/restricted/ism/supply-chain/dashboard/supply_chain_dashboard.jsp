@@ -83,8 +83,8 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var currentInputName = "";
     var stateMap;
 
-    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
-    var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
+    var provinceDataUrl = '<c:url value="data/all_input_locations_stock_levels_data.jsp"/>';
+    var locationDataUrl = '<c:url value="data/single_location_stock_levels_data.jsp"/>';
 
     var searchProvince = 5;
     var searchLocation = 1;
@@ -108,12 +108,12 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
      *
      */
     function loadCharts(){
-        loadNationalVolumeChart();
+        loadNationalInputsVolumeChart();
     }
 
     function refreshCharts(){
-        loadNationalVolumeChart();
-        loadProvinceVolumeChart();
+        loadNationalInputsVolumeChart();
+        loadAllLocationsVolumeChart();
         loadLocationLevelChart();
 
     }
@@ -193,7 +193,8 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         dhxToolbar.setItemText('btnLabel', "( " + currentInputName + " )");
     }
 
-    function loadNationalVolumeChart(){
+
+    function loadNationalInputsVolumeChart(){
 
 
         if(nationalVolumeChart){
@@ -221,7 +222,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             xAxis:{
                 title: " National "+currentInputName+" Levels",
-                template: "#province#",
+                template: "#input#",
                 lines: true
 
             },
@@ -235,13 +236,13 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
             }
         });
 
-        var dataUrl = "<c:url value="data/national_stock_levels_data.jsp?inputId="/>"+currentInputId;
-        nationalVolumeChart.attachEvent("onItemClick", loadProvinceVolumeChart);
+        var dataUrl = "<c:url value="data/all_inputs_stock_levels_data.jsp?organizationId=${currentUser.organizationId}"/>";
+        nationalVolumeChart.attachEvent("onItemClick", loadAllLocationsVolumeChart);
         nationalVolumeChart.load(dataUrl,"xml");
 
     }
 
-    function loadProvinceVolumeChart(compoundIds){
+    function loadAllLocationsVolumeChart(compoundIds){
         if(provinceVolumeChart){
             provinceVolumeChart.destructor();
         }
@@ -252,11 +253,11 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         }
         //var provinceName = split me using @ as delimiter
         var array = compoundIds.split('@');
-        var id = array[0];
-        var provinceName = array[1];
+        currentInputId = array[0];
+        var inputName = array[1];
 
         if(nationalVolumeChart){
-//            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
+//            alert('What color is '+inputName+'? Color-code my bar graph to the same color for intuitive user-experience');
             //alert(nationalVolumeChart.item[id].color.value);
         }
 
@@ -281,7 +282,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: provinceName+" "+currentInputName+" Stock Levels" ,
+                title: inputName+" Stock Levels" ,
                 template: "#locationCode#",
                 lines: true
 
@@ -299,7 +300,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         });
 
         provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
-        provinceVolumeChart.load(provinceDataUrl + "?provinceId=" + id+"&inputId="+currentInputId,"xml");
+        provinceVolumeChart.load(provinceDataUrl + "?inputId="+currentInputId,"xml");
         document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
     }
 
@@ -354,9 +355,11 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
     }
 
-
-    dhxToolbar = new dhtmlXToolbarObject("toolBarObj");
+  /*
+  dhxToolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(dhxToolbar);
+    */
+
 </script>
 
 </body>

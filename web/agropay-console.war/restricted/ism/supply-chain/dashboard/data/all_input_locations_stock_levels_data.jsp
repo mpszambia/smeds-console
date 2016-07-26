@@ -6,9 +6,8 @@
 <%@ page import="java.sql.SQLException" %>
 <%
 	String provinceId;
-	provinceId = request.getParameter("provinceId");
+	//provinceId = request.getParameter("provinceId");
 	Long inputId = Long.valueOf(request.getParameter("inputId"));
-	provinceId = (provinceId != null) ? provinceId.trim() : "";
 	// set content type and xml tag
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");
@@ -30,7 +29,6 @@
 						" from stock_levels sl, locations l, towns t, provinces p, districts d " +
 						"where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
 						"and l.townId = t.townId and t.districtId = d.districtId " +
-						"and d.provinceId = " + provinceId +
 						" and sl.productId =  " +inputId+
 						" and sl.qty > 0";
 

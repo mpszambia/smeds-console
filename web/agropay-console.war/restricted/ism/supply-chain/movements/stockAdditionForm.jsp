@@ -1,5 +1,3 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
@@ -35,11 +33,7 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-        final String stockAdditionURL = serverIp + BusinessResource.URI + "/stock-movement/addition/form";
-
         pageContext.setAttribute("movementType", StockMovementType.ADDITION.getType());
-        pageContext.setAttribute("stockAdditionURL", stockAdditionURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
 
@@ -49,9 +43,9 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="${stockAdditionURL}" name="stockAdditionForm" id="stockAdditionForm" class="mpsform">
-        <input type="hidden" name="stockMovementType" value="${movementType}"/>
-        <input type="hidden" name="organizationId" value="${currentUser.organizationId}"/>
+    <form method="POST" action="#" name="stockAdditionForm" id="stockAdditionForm" class="mpsform">
+        <input type="hidden" name="stockMovementType" id="stockMovementType" value="${movementType}"/>
+        <input type="hidden" name="organizationId"  id="organizationId" value="${currentUser.organizationId}"/>
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -87,7 +81,10 @@
                                         <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="60%">
-                                        <select id="productId" name="productId" size="1" tabindex="2">
+                                        <select id="productId"
+                                                name="productId"
+                                                size="1"
+                                                tabindex="2">
                                             <option value="" selected></option>
                                             <c:forEach items="${productResultSet.rows}" var="inputsData">
                                                 <option
@@ -310,12 +307,52 @@
             parent.loadNoContext();
             clearFormFields();
         } else if (buttonId == 'btnSave') {
-            submitForm();
+            submitFormAjax();
         }
     }
 
-    function submitForm() {
-        document.stockAdditionForm.submit();
+
+
+    function submitFormAjax(){
+
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        var a,b, c, d, e, f;
+        a = document.getElementById("createdBy").value;
+        alert('a='+a);
+        b = document.getElementById("organizationId").value;
+        alert('b='+b);
+        c = document.getElementById("productId").value;
+        alert('c='+c);
+        d = document.getElementById("qty").value;
+        alert('d='+d);
+        e = document.getElementById("stockMovementType").value;
+        alert('e='+e);
+        f = document.getElementById("destinationId").value;
+        alert('f='+f);
+
+
+        var url = "<c:url value="actions/actionSaveStockAddition.jsp"/>?a="+a+"&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f;
+
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code == 0) {
+                        parent.loadStockMovementsGrid();
+                    } else {
+                        //not successful with create, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+        alert(url);
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
     }
 
     function refreshForm() {
@@ -355,8 +392,6 @@
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnCancel', 'Close this window');
         toolbar.attachEvent("onClick", onButtonClick);
-
-        //hideToolBarItem('btnSave');
         return true;
     }
 

@@ -121,9 +121,12 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
+        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
+        toolbar.setSkin('dhx_skyblue');
 
-        <c:forEach items="${inputs}" var="input">
+        /*
+               stateMap = new Array();
+               <c:forEach items="${inputs}" var="input">
         stateMap["${input.inputId}"] = "${input.inputName} Stock";
         </c:forEach>
         stateMap[""] = "";
@@ -133,13 +136,15 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
                 </c:forEach>
                 new Array('', 'obj', '')
         );
-        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-        toolbar.setSkin('dhx_skyblue');
+
         toolbar.addButtonSelect('btnSelect', 1, "        - Filter -       ", opts, null, null);
         toolbar.addButton('btnLabel', 2, "( None )", null, null);
         toolbar.setItemToolTip('btnLabel','Select an input to view');
         toolbar.disableItem('btnLabel');
-        toolbar.addSeparator("sep", 3);
+         toolbar.addSeparator("sep", 3);
+    */
+
+
         toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the charts');
         toolbar.addSeparator("sep", 5);
@@ -304,8 +309,6 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
     }
 
-
-    /*New Chart for receipt volume*/
     function loadLocationLevelChart(compoundIds){
         if(locationVolumeChart){
             locationVolumeChart.destructor();
@@ -355,10 +358,10 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
     }
 
-  /*
+
   dhxToolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(dhxToolbar);
-    */
+
 
 </script>
 

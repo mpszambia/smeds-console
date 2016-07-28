@@ -3,6 +3,7 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.util.Set" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -21,7 +22,7 @@
     List<Bank> banks = new ArrayList<Bank>();
     List<AgroInputSupplier> suppliers = new ArrayList<AgroInputSupplier>();
     List<AgroDealer> agroDealers = new ArrayList<AgroDealer>();
-    List<Organization> all = scheme.getSchemeParticipants();
+    Set<Organization> all = scheme.getSchemeParticipants();
     for (Organization organization : all) {
         if(organization!=null) {
             if (organization.getOrganizationType() == OrganizationType.BANK) {

@@ -133,9 +133,9 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
             yAxis:{
                 start:0,
-                end:200,
-                step:10,
-                title:"&nbsp;&nbsp;Units",
+                end:20000,
+                step:5000,
+                title:"&nbsp;&nbsp;Transactions",
                 lines:true
             }
 

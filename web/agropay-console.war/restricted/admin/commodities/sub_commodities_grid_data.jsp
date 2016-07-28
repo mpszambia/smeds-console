@@ -8,6 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -40,14 +41,18 @@
     String productOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String commodityQuery = " SELECT cc.*, c.commodityName, o.organizationName " +
+        String commodityQuery = " SELECT cc.*, c.commodityName, o.organizationName, o.organizationId " +
                 " FROM commodities_catalog cc, commodities c, organizations o " +
                 " WHERE c.commodityId = cc.commodityId " +
                 " AND o.organizationId = cc.commodityTraderId ";
         String userConstraint = "";
         commodityQuery += userConstraint;
 
-        String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
+        String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal " +
+                " FROM stock_levels sl " +
+                " WHERE sl.productId = ? " +
+                " AND sl.productType = ? " +
+                " AND sl.locationId IN (select locationId from locations l where l.parentOrganizationId = ?)";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -75,7 +80,7 @@
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
         resultSet = statement.executeQuery(commodityQuery);
         String productName;
-        long productId;
+        long commodityCatalogId,commodityId,organizationId;
         int purchaseVolume;
         boolean active = false;
         double unitPrice = 0;
@@ -86,13 +91,17 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            productId = resultSet.getLong("commodityId");
+            commodityCatalogId = resultSet.getLong("commodityCatalogId");
+            commodityId = resultSet.getLong("commodityId");
+            organizationId = resultSet.getLong("organizationId");
             productName = resultSet.getString("commodityName");
             productOwner = resultSet.getString("o.organizationName");
             unitPrice = resultSet.getDouble("purchasePrice");
             purchaseVolume = resultSet.getInt("purchaseVolume");
             creationTime = resultSet.getTimestamp("creationTime");
-            schemeFarmerCntStatement.setLong(1, productId);
+            schemeFarmerCntStatement.setLong(1, commodityId);
+            schemeFarmerCntStatement.setString(2, ProductType.COMMODITY.getType());
+            schemeFarmerCntStatement.setLong(3, organizationId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
             while(schemeFarmerSet.next()){
                 stockTotal = schemeFarmerSet.getInt("stockTotal");
@@ -102,7 +111,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + productId + "'>");
+            out.println("<row id='" + commodityCatalogId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

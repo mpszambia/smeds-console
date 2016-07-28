@@ -6,8 +6,8 @@
 <%@ page import="javax.json.stream.JsonGenerator" %>
 <%@ page import="javax.json.stream.JsonGeneratorFactory" %>
 <%@ page import="java.util.HashMap" %>
-<%@ page import="java.util.List" %>
 <%@ page import="java.util.Map" %>
+<%@ page import="java.util.Set" %>
 <%@ page autoFlush="true" %>
 <%--
   Created by IntelliJ IDEA.
@@ -24,7 +24,7 @@
     try {
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
-        List<Organization> organizations = scheme.getSchemeParticipants();
+        Set<Organization> organizations = scheme.getSchemeParticipants();
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
         JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);

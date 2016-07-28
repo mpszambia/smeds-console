@@ -168,8 +168,8 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-        toolbar.addButton('btnRegister', 2, "Register", "credit_card-add.png", "credit_card-add-disabled.png");
-        toolbar.setItemToolTip('btnRegister', 'Register on ${param.schemeName}');
+        toolbar.addButton('btnRegister', 2, "Register", "add_button.png", "add_button_off.png");
+        toolbar.setItemToolTip('btnRegister', 'Add ${beneficiary.firstName} ${beneficiary.lastName} to ${param.schemeName}');
         toolbar.addSeparator("sep", 3);
         toolbar.addButton('btnCancel', 4, "Cancel", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnCancel', 'Cancel search');

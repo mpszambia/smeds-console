@@ -22,7 +22,7 @@
     try {
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
-        final List<Organization> organizations = scheme.getSchemeParticipants();
+        final Set<Organization> organizations = scheme.getSchemeParticipants();
         System.out.println("organizations.size() = " + organizations.size());
         List<OrganizationType> types = new ArrayList<OrganizationType>();
         Collections.addAll(types, OrganizationType.values());

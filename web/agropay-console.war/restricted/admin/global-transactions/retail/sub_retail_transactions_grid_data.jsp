@@ -7,7 +7,9 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.AgroPayTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionClass" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
@@ -38,22 +40,14 @@
         count = "100";
     }
 
-    AgroPayTransactionStatus currentStatus = null;
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT tt.*, l.locationName,u.firstName as ufirst, u.lastName as ulast, IFNULL(s.schemeName,'-') as schemeName , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
-                        " FROM retail_transactions tt " +
-                        " LEFT JOIN  beneficiaries b " +
-                        " ON b.beneficiaryId = tt.payeeId " +
-                        " LEFT JOIN  users u " +
-                        " ON u.userId = tt.createdBy " +
-                        " LEFT JOIN  schemes s " +
-                        " ON s.schemeId = tt.schemeId " +
-                        " LEFT JOIN  locations l " +
-                        " ON l.locationId = tt.locationId ";
+                "SELECT gt.*, CONCAT(u.firstName,' ',u.lastName) as creator " +
+                        " FROM global_transactions gt, users u "+
+                        " WHERE gt.createdBy =  u.userId ";
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
@@ -64,7 +58,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND receiptNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND transactionNumber like '%" + fieldValue + "%' ";
             transactionsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -82,74 +76,60 @@
             resultSet.close();
         }
         //add order by
-        transactionsQuery += " ORDER BY transactionId DESC  ";
+        transactionsQuery += " ORDER BY globalTransactionId DESC  ";
         //and limit statements
         transactionsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
-        long transactionId, qty;
-        String ulast,ufirst,first, last, saleType,receiptNumber, locationName, terminalId, schemeName;
+        long globalTransactionId, qty;
+        String status, createdBy,transactionNumber, globalTransactionClass, globalTransactionType;
+        Double value = null;
         DateTime receiptDate;
+        GlobalTransactionStatus globalTransactionStatus = null;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
-        AgroPayTransactionStatus status = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            transactionId = resultSet.getLong("transactionId");
-            receiptNumber = resultSet.getString("receiptNumber");
-            locationName = resultSet.getString("locationName");
-            terminalId = resultSet.getString("terminalId");
-            schemeName = resultSet.getString("schemeName");
-            first = resultSet.getString("firstName");
-            last = resultSet.getString("lastName");
-            saleType = resultSet.getString("saleType");
-            transactionTotal = resultSet.getDouble("transactionTotal");
-            ufirst = resultSet.getString("ufirst");
-            ulast = resultSet.getString("ulast");
-            status = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
-            currentStatus = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
+            globalTransactionId = resultSet.getLong("globalTransactionId");
+            transactionNumber = resultSet.getString("transactionNumber");
+            globalTransactionClass = resultSet.getString("globalTransactionClass");
+            globalTransactionType = resultSet.getString("globalTransactionType");
+            value = resultSet.getDouble("value");
+            globalTransactionStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
+            createdBy = resultSet.getString("creator");
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
-            if (status == AgroPayTransactionStatus.PROCESSED) {
+            if (globalTransactionStatus == GlobalTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + transactionId + "'>");
+            out.println("<row id='" + globalTransactionId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(receiptNumber);
+            out.println(transactionNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(terminalId);
+            out.println(GlobalTransactionClass.resolve(globalTransactionClass).getReadAbleValue()+" Transaction");
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(GlobalTransactionType.resolve(globalTransactionType).getReadAbleValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(saleType);
+            out.println(CurrencyFormatter.format(value,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(transactionTotal,true));
+            out.println(globalTransactionStatus.getReadAbleValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(schemeName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(first+" "+last);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(ufirst+" "+ulast);
+            out.println(createdBy);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(currentStatus.getReadAbleValue());
             out.println("</cell>");
             out.println("</row>");
         }

@@ -73,7 +73,7 @@
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
 
         String transferCountQuery = "select IFNULL(sum(tr.transferVolume),0) as TOTAL" +
-                " FROM TRANSFER_REQUESTS tr, contract_fulfillments ctr, CONTRACTS c " +
+                " FROM TRANSFER_REQUESTS tr, contract_stock_movements ctr, CONTRACTS c " +
                 " WHERE tr.requestId = ctr.stockMovementId " +
                 " AND c.contractId = ctr.contractId " +
                 " AND c.contractId = ?";

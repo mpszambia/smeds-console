@@ -364,9 +364,9 @@
         supplyContractIdField.value = field.options[field.selectedIndex].value;
         //now get the data we need
         var transferToField = document.getElementById("transferTo");
-        removeOptions(transferToField);
+        removeSelectBoxOptions(transferToField);
         var params = 'supplyContractId='+supplyContractIdField.value;
-        var url = '<c:url value="retrieve_contract_client_locations_data.jsp?"/>'+params;
+        var url = '<c:url value="actions/retrieve_contract_client_locations_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -405,6 +405,13 @@
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
 
+    }
+
+    function removeSelectBoxOptions(selectbox) {
+        var i;
+        for(i = selectbox.options.length - 1 ; i >= 0 ; i--){
+            selectbox.remove(i);
+        }
     }
 
     function setInputContracts(field){
@@ -576,9 +583,9 @@
     function retrieveProductContractsData(productId,contractType) {
         //parent.moduleProgressOn();
         var supplyContractField = document.getElementById("supplyContract");
-        removeOptions(supplyContractField);
+        removeSelectBoxOptions(supplyContractField);
         var params = 'locationId=${currentUser.locationId}&selectedProductId='+productId+'&organizationId=${currentUser.organizationId}';
-        var url = '<c:url value="retrieve_product_contracts_data.jsp?"/>'+params;
+        var url = '<c:url value="actions/retrieve_product_contracts_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -616,14 +623,6 @@
         };
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
-    }
-
-    function removeOptions(selectbox) {
-        var i;
-        for(i = selectbox.options.length - 1 ; i >= 0 ; i--)
-        {
-            selectbox.remove(i);
-        }
     }
 
 

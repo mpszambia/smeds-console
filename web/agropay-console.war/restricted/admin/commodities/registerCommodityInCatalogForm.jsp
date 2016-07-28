@@ -65,7 +65,7 @@
                 <td width="33%" valign="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                        <legend>Commodity Data Entry Form</legend>
+                        <legend>Commodity Catalog Data Entry Form</legend>
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>

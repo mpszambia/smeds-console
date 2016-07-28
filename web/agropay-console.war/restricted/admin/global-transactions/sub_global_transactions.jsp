@@ -104,14 +104,11 @@
             dhxTabbar.setTabActive('dashboardTab');
 
 
+            setActiveTab(dhxTabbar);
+            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+
         }
 
-
-
-        /**
-         *
-         * @param itemId
-         */
         function handleEnter(itemId) {
             if (itemId == 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
@@ -144,19 +141,18 @@
             dhxRetailTabLayout.cells("a").hideHeader();
             dhxTransactionDataGridView = dhxRetailTabLayout.cells("a").attachGrid();
             setupTransactionsGrid();
-           /* dhxRetailTabLayout.cells("b").setText("");
-            dhxTransactionLineItemsDataGridView = dhxRetailTabLayout.cells("b").attachGrid();*/
+            dhxRetailTabLayout.cells("b").setText("Global Transaction Details");
+            dhxTransactionLineItemsDataGridView = dhxRetailTabLayout.cells("b").attachGrid();
         }
 
         function setupTransactionsGrid() {
-            var qString;
             dhxTransactionDataGridView.preventIECaching(true);
-            dhxTransactionDataGridView.setHeader("&nbsp;,Transaction Code,Class,Type,Value,Status,Created By,Time");
+            dhxTransactionDataGridView.setHeader("&nbsp;,Transaction #,Class,Type,Value,Status,Created By,Time");
             dhxTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxTransactionDataGridView.setSkin("dhx_skyblue");
-            dhxTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-            dhxTransactionDataGridView.setColSorting("na,str,int,str,str,str,str,date");
-            dhxTransactionDataGridView.setInitWidths("20,200,200,200,200,60,110,*");
+            dhxTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxTransactionDataGridView.setColSorting("na,str,int,str,str,str,str,str,date,str");
+            dhxTransactionDataGridView.setInitWidths("20,200,175,175,75,75,110,*");
             dhxTransactionDataGridView.setColAlign("left");
             dhxTransactionDataGridView.init();
             dhxTransactionDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -188,7 +184,9 @@
 
         function transactionDataLoadingEnded(grid_obj) {
             dhxTransactionDataGridView.groupBy(groupByColumn);
-            dhxTransactionDataGridView.collapseAllGroups();
+            if(dhxTransactionDataGridView.rows()>100) {
+                dhxTransactionDataGridView.collapseAllGroups();
+            }
 
         }
 
@@ -207,15 +205,18 @@
         }
 
         function refreshRetailTransactions(){
-            dhxTransactionDataGridView.clearAll();
-            dhxTransactionLineItemsDataGridView.clearAll();
+            if(dhxTransactionDataGridView) {
+                dhxTransactionDataGridView.clearAll();
+            }
+            if(dhxTransactionLineItemsDataGridView) {
+                dhxTransactionLineItemsDataGridView.clearAll();
+            }
             dhxTransactionDataGridView.loadXML(transactionDataUrl);
 
         }
 
         function setupProcessedTransactionsLayout(layout) {
             layout.cells("a").hideHeader();
-
             layout.cells("a").attachURL("<c:url value="/restricted/ism/transactions/processed/sub_processed.jsp"/> ");
         }
 
@@ -265,12 +266,9 @@
             return true;
         }
 
-
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-
-
 
                 case 'btnRefresh' :
                 {
@@ -278,11 +276,6 @@
                 }
                     break;
 
-                case 'btnClose' :
-                {
-                    loadNoContext();
-                }
-                    break;
                 default:
                 {
                     filterText = buttonId;
@@ -292,6 +285,31 @@
                 }
                     break;
             }
+        }
+
+        function setFilterMode(filterMode) {
+            dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+        }
+
+        function setActiveTab(){
+            //now let's see what the user was looking at last before we set the active
+            var activeTab =  '${cookie.LastViewedGlobalTransactionTab.value}';
+            if(activeTab){
+                if(activeTab.indexOf('dashboardTab')>-1){
+                    dhxTabbar.setTabActive('dashboardTab');
+                }else if(activeTab.indexOf('globalTransactionsTab')>-1){
+                    dhxTabbar.setTabActive('globalTransactionsTab');
+                }
+            }else{
+                dhxTabbar.setTabActive('dashboardTab');
+            }
+            return true;
+        }
+
+        function setActiveTabCookie(tabId,lastId){
+            var cookieEntry = 'LastViewedGlobalTransactionTab='+tabId+'; expires=${cookieExpiry}; path=/';
+            document.cookie = cookieEntry;
+            return true;
         }
 
     </script>

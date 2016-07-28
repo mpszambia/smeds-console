@@ -50,7 +50,9 @@
         String stockMovementsQuery = null;
 
 
-        stockMovementsQuery = "SELECT po.inputOrderId, inp.inputName,it.typeName, o.organizationName,l.locationName, po.qty, po.inputOrderStatus, po.creationTime " +
+        stockMovementsQuery = "SELECT po.inputOrderId, inp.inputName,it.typeName, " +
+                " o.organizationName,l.locationName,  " +
+                " po.qty, po.inputOrderStatus, po.creationTime " +
                 " FROM input_orders po, inputs inp, organizations o, locations l, input_types it " +
                 " WHERE po.inputId = inp.inputId " +
                 " AND po.destLocationId = l.locationId " +
@@ -89,7 +91,7 @@
         long productOrderId;
         int number = Integer.parseInt(posStart)+1;
         int qty;
-        String inputName,typeName,organizationName,locationName, destinationLocation;
+        String inputName,typeName,organizationName,locationName;
         DateTime date;
         String contextPath = application.getContextPath();
         InputOrderStatus InputOrderStatus = null;

@@ -139,7 +139,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${commodity.inputId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${commodity.commodityId}"/>","xml");
     }
 
     function doOnLoad() {
@@ -152,7 +152,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "${commodity.inputName} Details", "120px");
+        dhxTabbar.addTab("detailsTab", "${commodity.commodityName} Details", "120px");
         dhxTabbar.addTab("stockTab", "Stock Dashboard", "120px");
         dhxTabbar.addTab("salesTab", "Sales Dashboard", "120px");
         dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
@@ -275,7 +275,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="farmers/sub_input_farmers.jsp?inputName=${commodity.inputName}&productId=${param.productId}&moduleImage=${param.moduleImage}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_input_farmers.jsp?inputName=${commodity.commodityName}&productId=${param.productId}&moduleImage=${param.moduleImage}"/>");
     }
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {

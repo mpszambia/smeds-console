@@ -2,9 +2,9 @@
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroServicesResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.AgroService" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.Service" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -19,10 +19,10 @@
         String serviceName = request.getParameter("serviceName");
         String serviceDescription = request.getParameter("serviceDescription");
         serviceName = StringCaseTag.capitalizeWords(serviceName);
-        OrganizationServiceType serviceType = OrganizationServiceType.resolve(request.getParameter("serviceType"));
+        ServicesType serviceType = ServicesType.resolve(request.getParameter("serviceType"));
         Long serviceProvider = Long.valueOf(request.getParameter("serviceProvider"));
         Double unitPrice = Double.valueOf(request.getParameter("unitPrice"));
-        AgroService agroService = new AgroService();
+        Service agroService = new Service();
         agroService.setServiceName(serviceName);
         agroService.setServiceDescription(serviceDescription);
         agroService.setOrganizationServiceType(serviceType);

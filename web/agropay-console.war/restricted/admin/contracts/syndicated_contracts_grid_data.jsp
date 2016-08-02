@@ -8,11 +8,10 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -22,14 +21,18 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Long organizationId = currentUser.getOrganizationId();
+
     Connection connection = null;
     Statement statement = null;
-    PreparedStatement transferPreparedStatement = null;
+    PreparedStatement syndicatedPreparedStatement = null;
     PreparedStatement deliveredPreparedStatement = null;
     ResultSet resultSet = null;
-    ResultSet transferResultSet = null;
+    ResultSet syndicatedResultSet = null;
     ResultSet deliveredResultSet = null;
     // define variables from incoming columnValuesArray
+    Long parentContractId = Long.valueOf(request.getParameter("parentContractId"));
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
@@ -43,23 +46,27 @@
     }
 
     int contractVolume = 0;
-    int delivered = 0,transferCount =0;
+    int delivered = 0, syndicatedCount =0;
     ContractStatus contractStatus = null;
+    Boolean syndicated,active;
     String contractNumber = null;
     String productName = null;
     String clientName = "";
     String contractorName = "";
     long contractId = 0;
+    boolean globalQuery = false;
     String img = null;
     java.util.Date effectiveDate;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
-        String contractQuery = "SELECT c.*,client.organizationName as clientName, " +
+        String contractQuery = "SELECT c.*, client.organizationName as clientName, " +
                 " contractor.organizationName AS contractorName " +
-                " FROM contracts c , organizations client, organizations contractor " +
+                " FROM contracts c , organizations client, organizations contractor, services s " +
                 " WHERE c.contractorId = contractor.organizationId " +
-                " AND c.clientId = client.organizationId ";
+                " AND c.clientId = client.organizationId "+
+                " AND c.contractId <>  "+parentContractId;
+
 
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
 
@@ -72,13 +79,12 @@
 
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
 
-        String transferCountQuery = "select IFNULL(sum(tr.transferVolume),0) as TOTAL" +
-                " FROM TRANSFER_REQUESTS tr, contract_stock_movements ctr, CONTRACTS c " +
-                " WHERE tr.requestId = ctr.stockMovementId " +
-                " AND c.contractId = ctr.contractId " +
-                " AND c.contractId = ?";
+        String syndicatedQuery = " select count(*) as syndicatedCount" +
+                " FROM contract_syndicates cs  " +
+                " WHERE cs.parentContractId = ? " +
+                " AND cs.syndicatedContractId = ?";
 
-        transferPreparedStatement = connection.prepareStatement(transferCountQuery);
+        syndicatedPreparedStatement = connection.prepareStatement(syndicatedQuery);
 
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
@@ -103,21 +109,23 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(contractQuery);
         String contextPath = application.getContextPath();
-        OrganizationServiceType contractType = null;
+        ServicesType contractType = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             contractId = resultSet.getLong("contractId");
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
-            contractType = OrganizationServiceType.resolve(resultSet.getString("contractType"));
-            productName = "";
+            contractType = ServicesType.resolve(resultSet.getString("contractType"));
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
             contractVolume = resultSet.getInt("contractVolume");
-            transferPreparedStatement.setLong(1,contractId);
-            transferResultSet = transferPreparedStatement.executeQuery();
-            if(transferResultSet.next()){
-                transferCount = transferResultSet.getInt("total");
+            syndicated = resultSet.getBoolean("syndicated");
+            active = resultSet.getBoolean("active");
+            syndicatedPreparedStatement.setLong(1,parentContractId);
+            syndicatedPreparedStatement.setLong(2,contractId);
+            syndicatedResultSet = syndicatedPreparedStatement.executeQuery();
+            if(syndicatedResultSet.next()){
+                syndicatedCount = syndicatedResultSet.getInt("syndicatedCount");
             }
             deliveredPreparedStatement.setString(1, StockMovementStatus.DELIVERED.getValue());
             deliveredPreparedStatement.setLong(2, contractId);
@@ -143,29 +151,12 @@
             out.println(contractType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(contractorName));
+            out.println(contractorName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
+            out.println(clientName);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(clientName));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(dateFormat.format(effectiveDate));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(contractVolume));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(transferCount));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(delivered));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(contractStatus.toString());
-            out.println("</cell>");
+            out.println("<cell>"+syndicatedCount+"</cell>");
             out.println("</row>");
         }
 
@@ -177,11 +168,11 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(transferResultSet!=null){
-                transferResultSet.close();
+            if(syndicatedResultSet !=null){
+                syndicatedResultSet.close();
             }
-            if(transferPreparedStatement!=null){
-                transferPreparedStatement.close();
+            if(syndicatedPreparedStatement !=null){
+                syndicatedPreparedStatement.close();
             }
             if (statement != null)
                 statement.close();

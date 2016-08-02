@@ -507,8 +507,7 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if (code == 0) {
-                        parent.loadNoContext();
-                        parent.reloadShipmentsGrid();
+                        parent.refreshAll();
                     } else {
                         //not successful with create, notify user
                         alert(resultList[1]);
@@ -557,7 +556,7 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save_off.png");
-        toolbar.setItemToolTip('btnSave', 'Save new fulfillment');
+        toolbar.setItemToolTip('btnSave', 'Save new Shipment');
         toolbar.addSeparator("sep", 1);
 
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");

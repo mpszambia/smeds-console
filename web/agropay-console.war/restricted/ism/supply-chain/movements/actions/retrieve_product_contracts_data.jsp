@@ -7,7 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.google.gson.Gson" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -30,7 +30,7 @@
     Long locationId  = Long.valueOf(request.getParameter("locationId"));
     Long selectedProductId  = Long.valueOf(request.getParameter("selectedProductId"));
     Long organizationId  = Long.valueOf(request.getParameter("organizationId"));
-    String contractType  = OrganizationServiceType.INPUT_SUPPLY.getType();
+    String contractType  = ServicesType.INPUT_SUPPLY.getType();
 
     connection = DatabaseConnector.getConnection();
 

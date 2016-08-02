@@ -18,7 +18,7 @@
             restResponse = businessResource.authorizeStockMovement(stockMovementId,currentUser.getUserId());
             html = html+restResponse.getMessage();
         }else if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED){
-            restResponse = businessResource.reviewStockMovement(stockMovementId,currentUser.getUserId());
+            restResponse = businessResource.approveStockMovement(stockMovementId,currentUser.getUserId());
             html = html+restResponse.getMessage();
         }
 

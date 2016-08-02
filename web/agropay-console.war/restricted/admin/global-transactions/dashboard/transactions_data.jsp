@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionClass" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -21,32 +22,28 @@
 		rs = null;
 
 		String sql =
-				"SELECT p.provinceName AS province, SUM(sl.transactionId) AS totalVolume, p.provinceId AS provinceId " +
-						" FROM retail_transactions sl, locations l, provinces p, towns t, districts d " +
-						" WHERE sl.locationId = l.locationId " +
-						" AND d.provinceId = p.provinceId " +
-						" AND l.townId = t.townId " +
-						" AND t.districtId = d.districtId " +
-						" GROUP BY province";
+				"SELECT  gt.globalTransactionClass AS transactionClass,gt.globalTransactionType AS transactionType, SUM(gt.globalTransactionId) AS totalVolume " +
+						" FROM global_transactions gt " +
+						" GROUP BY transactionClass ";
 		// Execute the query
 		statement = connection.prepareStatement(sql);
 		rs = statement.executeQuery();
-		String province;
+		String transactionClass;
 		long volume = 0;
 		// output data in XML format
 		out.println("<data>");
 
 		while (rs.next()) {
 			volume = rs.getLong("totalVolume");
-			province = rs.getString("province");
-			String provinceId = rs.getString("provinceId");
-			out.println("<item id='" + provinceId+"@"+province + "'>");
+			transactionClass = GlobalTransactionClass.resolve(rs.getString("transactionClass")).getReadAbleValue();
+			String transactionType = rs.getString("transactionType");
+			out.println("<item id='" + transactionType+"@"+transactionClass + "'>");
 			out.println("<volume>");
 			out.println(volume); //show millions of kwacha
 			out.println("</volume>");
-			out.println("<province>");
-			out.println(province);
-			out.println("</province>");
+			out.println("<class>");
+			out.println(transactionClass);
+			out.println("</class>");
 			out.println("</item>");
 
 		}

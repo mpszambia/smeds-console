@@ -1,7 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AgroPayModule" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
@@ -46,9 +46,9 @@
 
         Collections.addAll(stockMovementTypes,StockMovementType.values());
 
-        pageContext.setAttribute("linkageType", OrganizationServiceType.AGENCY.getType());
+        pageContext.setAttribute("linkageType", ServicesType.AGENCY.getType());
         pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
-        pageContext.setAttribute("contractType", OrganizationServiceType.INPUT_SUPPLY.getType());
+        pageContext.setAttribute("contractType", ServicesType.INPUT_SUPPLY.getType());
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("stockMovementTypes", stockMovementTypes);
         pageContext.setAttribute("time", (new Date()).getTime());

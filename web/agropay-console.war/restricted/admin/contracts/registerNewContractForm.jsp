@@ -1,7 +1,8 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
@@ -45,18 +46,29 @@
         List<ProductType> productTypes = new ArrayList<ProductType>();
         Collections.addAll(productTypes, ProductType.values());
         productTypes.remove(ProductType.UNKNOWN);
-        List<OrganizationServiceType> organizationTypeServices = new ArrayList<OrganizationServiceType>();
-        Collections.addAll(organizationTypeServices, OrganizationServiceType.values());
-        organizationTypeServices.remove(OrganizationServiceType.UNKNOWN);
-        pageContext.setAttribute("organizationType", OrganizationType.COMMODITY_TRADER.getType());
+        List<ServicesType> organizationTypeServices = new ArrayList<ServicesType>();
+        Collections.addAll(organizationTypeServices, ServicesType.values());
+        organizationTypeServices.remove(ServicesType.UNKNOWN);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("organizationTypeServices", organizationTypeServices);
         pageContext.setAttribute("productTypes", productTypes);
+
+        List<GlobalTransactionType> globalTransactionTypes = new ArrayList<GlobalTransactionType>();
+        Collections.addAll(globalTransactionTypes,GlobalTransactionType.values());
+        globalTransactionTypes.remove(GlobalTransactionType.UNKNOWN);
+        pageContext.setAttribute("globalTransactionTypes",globalTransactionTypes);
+
+        List<ServicesTypeUOM> servicesTypeUOM = new ArrayList<ServicesTypeUOM>();
+        Collections.addAll(servicesTypeUOM,ServicesTypeUOM.values());
+        servicesTypeUOM.remove(ServicesTypeUOM.UNKNOWN);
+        pageContext.setAttribute("servicesTypeUOM",servicesTypeUOM);
+
         Date today = new Date();
         pageContext.setAttribute("today", today);
         pageContext.setAttribute("commodity", ProductType.COMMODITY);
         pageContext.setAttribute("input", ProductType.INPUT);
         pageContext.setAttribute("service", ProductType.SERVICE);
+
     %>
 
 </head>
@@ -197,7 +209,40 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="contractVolume">Volume (Tonnes):<em><font
+                                        <label for="syndicated">Is Syndicated:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input  onclick="displayCandidateSyndicateContracts(this);"
+                                                type="checkbox"
+                                                tabindex="4"
+                                               class="textfield_effect"
+                                               name="syndicated"
+                                               id="syndicated"
+                                                value="isSyndicated"
+                                                />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="uom">UOM:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <select id="uom"
+                                                name="uom"
+                                                size="1"
+                                                tabindex="2">
+                                            <option value="-1" selected>-Select UOM-</option>
+                                            <c:forEach items="${servicesTypeUOM}" var="type">
+                                                <option value="${type.type}">${type.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="contractVolume">Units:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -207,6 +252,37 @@
                                                maxlength="20"
                                                value="0"
                                                onfocus="highlight(event);"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="unitPrice">Unit Price:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input tabindex="3"
+                                               id="unitPrice"
+                                               name="unitPrice"
+                                               maxlength="10"
+                                               value="0"
+                                               onfocus="highlight(event);"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="transactionType">Transaction Type:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <select id="transactionType"
+                                                name="transactionType"
+                                                size="1"
+                                                tabindex="2">
+                                            <option value="-1" selected>-Select Transaction Type-</option>
+                                            <c:forEach items="${globalTransactionTypes}" var="type">
+                                                <option value="${type.type}">${type.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
                                     </td>
                                 </tr>
                                 <tr>
@@ -267,6 +343,14 @@
 
 </body>
 <script>
+
+    function displayCandidateSyndicateContracts(field){
+        if(field.checked){
+            alert('Display a list of contract below');
+        }else{
+            alert('Hide the list of contracts below');
+        }
+    }
 
     function replaceForwardSlash(field) {
         var val = field.value;
@@ -569,14 +653,25 @@
         var contractType = document.getElementById("contractType").value;
         var contractDescription = document.getElementById("contractDescription").value;
         var contractVolume = document.getElementById("contractVolume").value;
+        var unitPrice = document.getElementById("unitPrice").value;
+        var transactionType = document.getElementById("transactionType").value;
         var effectiveDate = document.getElementById("effectiveDate").value;
         var duration = document.getElementById("duration").value;
         var createdBy = document.getElementById("createdBy").value;
-        var params = 'productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
-                +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume
-                +'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
+        var uom = document.getElementById("uom").value;
 
-        var url = '<c:url value="actionRegisterContract.jsp?"/>'+params;
+        var isSyndicated = false;
+        var syndicatedField = document.getElementById("syndicated");
+        if(syndicatedField.checked){
+            isSyndicated = true;
+        }
+
+
+        var params = 'uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
+                +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
+                +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
+
+        var url = '<c:url value="actions/actionRegisterContract.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

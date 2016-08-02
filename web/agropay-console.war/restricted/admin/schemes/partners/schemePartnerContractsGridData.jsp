@@ -8,8 +8,8 @@
 
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -77,7 +77,7 @@
         String organizationName,creationTime,contractNumber;
         long contractId = 0;
         OrganizationType organizationType = null;
-        OrganizationServiceType contractType = null;
+        ServicesType contractType = null;
         String contextPath = application.getContextPath();
         String img = null;
         int checked = 0;
@@ -88,7 +88,7 @@
             organizationName = organizationsResultSet.getString("organizationName");
             contractNumber = organizationsResultSet.getString("contractNumber");
             organizationType = OrganizationType.resolve(organizationsResultSet.getString("organizationType"));
-            contractType = OrganizationServiceType.resolve(organizationsResultSet.getString("contractType"));
+            contractType = ServicesType.resolve(organizationsResultSet.getString("contractType"));
             creationTime = dateFormat.format(organizationsResultSet.getTimestamp("creationTime"));
 
             mySchemeLinkagePreparedStatement.setLong(1, schemeId);

@@ -37,7 +37,7 @@
         var filterText = "${param.filterText}";
         searchMode = "";
         var qString;
-        qString = '<c:url value="sub_contracts_completed_data.jsp"/>';
+        qString = '<c:url value="sub_contracts_completed_grid_data.jsp"/>';
         if (searchValue == null || searchValue == "") {
             qString = qString + "?searching=false";
         } else {

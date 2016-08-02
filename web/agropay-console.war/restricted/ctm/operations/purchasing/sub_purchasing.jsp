@@ -134,10 +134,10 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep", 7);
+      /*  toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
                 "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');
+        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
 
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");

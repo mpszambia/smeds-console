@@ -34,8 +34,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_fulfillments_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_fulfillments_grid.jsp"/>';
+    var gridUrl = '<c:url value="sub_contract_stock_movements_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -63,7 +62,7 @@
         /**
          * Filter toolbar
          */
-        loadSubOrderGrid();
+        loadContractMovementsGrid();
         return true;
     }
 
@@ -77,16 +76,16 @@
 
 
 
-    function loadSubOrderGrid() {
+    function loadContractMovementsGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Transfers");
+        dhxLayoutCenter.cells("a").setText("Contract Shipments");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
     function refreshGrid(){
-        loadSubOrderGrid();
+        loadContractMovementsGrid();
     }
 
     function setupToolBar(toolbar) {
@@ -115,7 +114,7 @@
         toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for a fulfillment request');
+        toolbar.setItemToolTip('btnSearch', 'Search for a Shipment request');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep", 5);
 
@@ -167,7 +166,7 @@
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadSubOrderGrid();
+                loadContractMovementsGrid();
             }
                 break;
 
@@ -226,9 +225,9 @@
 
     }
 
-    function reloadShipmentsGrid() {
-        dhxLayoutCenter.cells("a").attachURL(gridUrl);
-
+    function refreshAll() {
+        loadNoContext();
+        loadContractMovementsGrid();
     }
 
 </script>

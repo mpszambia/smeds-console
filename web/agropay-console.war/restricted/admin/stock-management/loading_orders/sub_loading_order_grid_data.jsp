@@ -47,7 +47,7 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String ordersQuery = "SELECT lo.loadOrderId, lo.loadOrderNumber, qty, lf.locationName AS source, " +
+        String ordersQuery = "SELECT lo.loadOrderId,t.stockMovementNumber, lo.loadOrderNumber, qty, lf.locationName AS source, " +
                 " lt.locationName AS destination, t.creationTime, lo.loadingOrderStatus " +
                 "FROM stock_movements t, locations lf, locations lt, loading_orders lo " +
                 "WHERE lf.locationId = t.originId " +
@@ -86,7 +86,7 @@
         resultSet = statement.executeQuery(ordersQuery);
         long loadOrderId;
         long transferVolume;
-        String loadOrderNumber,source, destination,loadingOrderStatus;
+        String stockMovementNumber,loadOrderNumber,source, destination,loadingOrderStatus;
         DateTime date;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -95,6 +95,7 @@
         while (resultSet.next()) {
             loadOrderId = resultSet.getLong("loadOrderId");
             loadOrderNumber = resultSet.getString("loadOrderNumber");
+            stockMovementNumber = resultSet.getString("stockMovementNumber");
             loadingOrderStatus = resultSet.getString("loadingOrderStatus");
             StockMovementStatus status =  StockMovementStatus.resolve(loadingOrderStatus);
             source = resultSet.getString("source");
@@ -113,7 +114,10 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(loadOrderNumber));
+            out.println(loadOrderNumber);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(stockMovementNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(transferVolume));

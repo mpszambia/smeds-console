@@ -44,15 +44,16 @@
     String status = null;
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         String transfersQuery =
-                "SELECT t.stockMovementId, t.stockMovementNumber,t.stockMovementType,c.contractNumber, t.stockMovementStatus, t.qty,t.dualControlStatus, " +
+                "SELECT t.stockMovementId, cm.commodityName, t.stockMovementNumber,t.stockMovementType,c.contractNumber, t.stockMovementStatus, t.qty,t.dualControlStatus, " +
                         " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime " +
-                        " FROM stock_movements t, locations lf, locations lt, contracts c,contract_stock_movements cf " +
+                        " FROM commodities cm, stock_movements t, locations lf, locations lt, contracts c,contract_stock_movements cf " +
                         " WHERE lf.locationId = t.originId " +
                         " AND  t.stockMovementType IN ('" + StockMovementType.SALES_FULFILLMENT.getType()+"')"+
                         " AND lt.locationId = t.destinationId  "+
                         " AND c.contractId = cf.contractId  "+
+                        " AND cm.commodityId = c.productId  "+
                         " AND cf.stockMovementId = t.stockMovementId  ";
         String userConstraint = "";
         transfersQuery += userConstraint;
@@ -87,7 +88,7 @@
         long stockMovementId;
         int number = Integer.parseInt(posStart)+1;
         int qty;
-        String stockMovementNumber,contractNumber,transferFrom, transferTo;
+        String stockMovementNumber,contractNumber,transferFrom, transferTo,commodityName;
         DateTime date;
         String contextPath = application.getContextPath();
         StockMovementStatus currentStatus = null;
@@ -99,6 +100,7 @@
         while (resultSet.next()) {
             stockMovementId = resultSet.getLong("stockMovementId");
             stockMovementNumber = resultSet.getString("stockMovementNumber");
+            commodityName = resultSet.getString("commodityName");
             contractNumber = resultSet.getString("contractNumber");
             stockMovementType = StockMovementType.resolve(resultSet.getString("stockMovementType"));
             dualControlStatus = DualControlStatus.resolve(resultSet.getString("dualControlStatus"));
@@ -129,6 +131,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(contractNumber);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(commodityName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(qty);

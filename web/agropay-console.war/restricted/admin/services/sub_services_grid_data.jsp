@@ -8,7 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -75,7 +75,7 @@
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
         resultSet = statement.executeQuery(productsQuery);
         String productName = null;
-        OrganizationServiceType productType;
+        ServicesType productType;
         long productId;
         boolean active = false;
         double unitPrice = 0;
@@ -88,7 +88,7 @@
 
             productId = resultSet.getLong("serviceId");
             productName = resultSet.getString("serviceName");
-            productType = OrganizationServiceType.resolve(resultSet.getString("serviceType"));
+            productType = ServicesType.resolve(resultSet.getString("serviceType"));
             productOwner = resultSet.getString("o.organizationName");
             unitPrice = resultSet.getDouble("unitPrice");
             creationTime = resultSet.getTimestamp("creationTime");

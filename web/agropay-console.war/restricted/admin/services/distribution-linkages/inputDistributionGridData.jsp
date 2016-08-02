@@ -8,8 +8,8 @@
 
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -30,7 +30,7 @@
     Long serviceRecipientId = Long.valueOf(request.getParameter("serviceRecipientId"));
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    OrganizationServiceType distributionOrganizationServiceType = OrganizationServiceType.DISTRIBUTION;
+    ServicesType distributionOrganizationServiceType = ServicesType.DISTRIBUTION;
 
 
     if (posStart == null) {
@@ -44,7 +44,7 @@
     try {
         String productDistributorQuery = "SELECT p.* " +
                 " FROM business_links bl, organizations p " +
-                " WHERE bl.organizationServiceType = '" + distributionOrganizationServiceType.getType()+"'"+
+                " WHERE bl.ServicesType = '" + distributionOrganizationServiceType.getType()+"'"+
                 " AND p.organizationId = bl.providerId " +
                 " AND bl.recipientId = "+ serviceRecipientId;
         String userConstraint = "";

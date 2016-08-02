@@ -104,6 +104,7 @@
         pageContext.setAttribute("town","town");
         List<OrganizationType> organizationTypes = new ArrayList<OrganizationType>();
         Collections.addAll(organizationTypes, OrganizationType.values());
+        organizationTypes.remove(OrganizationType.UNKNOWN);
         pageContext.setAttribute("organizationTypes",organizationTypes);
     %>
 </head>

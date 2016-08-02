@@ -161,7 +161,7 @@
         dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
         supplyCell = dhxStockSupplyTab.cells('a');
         supplyCell.hideHeader();
-        supplyCell.attachURL("<c:url value="contract-shipments/sub_fulfillment.jsp?moduleImage=delivery_fast-certificate.png"/>");
+        supplyCell.attachURL("<c:url value="contract-shipments/sub_contract_stock_movements.jsp?moduleImage=delivery_fast-certificate.png"/>");
     }
 
     function setUpLoadingOrdersTab(name,tabbar) {

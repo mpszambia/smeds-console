@@ -94,9 +94,6 @@
             out.println(status);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(approvedBy.getFullName());
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
             out.println("</row>");

@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.LoadFulfillmentRecord" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -11,29 +12,99 @@
     <title>RDA</title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style type="text/css">
+        .tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
+        .tg th{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
+            border: 1px solid #ccc; font-weight:bold;
+            color:#333;background-color:#f0f0f0;}
+        .tg td{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
+            border: 1px solid #ccc;
+            color:#333;background-color:#fff;}
+        .tg .tg-yw4l{vertical-align:top}
+
+        .even{
+            background-color:#E6E6FA;
+        }
+        .uneven{
+            background-color:#F0F8FF;
+        }
         BODY {
             border: 0;
             margin: 0;
             cursor: default;
-        <c:if test="${transferExpired}"> background-color: #ece8e8;
-        </c:if>
+        }
+
+        .cashClassification {
+            font-family: Tahoma;
+            font-weight: bold;
+        }
+
+        .valueField {
+            font-family: Tahoma;
+            font-weight: normal;
+        }
+
+        .cashClassification_consolidation {
+            font-family: Tahoma;
+            font-weight: bold;
+            color: #009999;
+        }
+
+        .cashClassification_summary {
+            font-family: Tahoma;
+            font-weight: bold;
+            color: #006666;
+        }
+
+        .header {
+            font-family: Tahoma;
+            font-weight: bolder;
+        }
+
+        .actual {
+            font-family: Tahoma;
+            font-weight: bold;
+        }
+
+        DIV {
+            font-family: Tahoma;
+            font-weight: bold;
+        }
+
+        .warning {
+            /*visibility:hidden;*/
+            display: none;
+            font-family: Tahoma;
+            font-weight: bold; /*color:red;           */
+        }
+
+        HR {
+            width: 100%; /*font-size:smaller;*/
+            color: green;
+            vertical-align: bottom;
+        }
+
+        .specialTD {
+            border-bottom-color: green;
+            border-bottom-style: dashed;
+            border-bottom-width: 1px;
+
         }
     </style>
 
+
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase"/>"></script>
-
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/WindowTracking.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
@@ -228,144 +299,79 @@
 
     </script>
     <%
-        String lfrId = request.getParameter("lfrId");
-        LoadFulfillmentRecord lfr = ConsoleApplicationCore.getInstance().getLoadFulfillmentRecordResource().getLoadFulfillment(lfrId).getPayload();
-
-        PriorityTable priorityTable = null;
-        RestResponse<PriorityTable> restResponse = ConsoleApplicationCore.getInstance().getPriorityTableResource().getPriorityTableByOfrId(Long.valueOf(lfrId));
-        if (restResponse.isSuccess()) {
-            priorityTable = restResponse.getPayload();
-        }
-
-        pageContext.setAttribute("lfr", lfr);
-        pageContext.setAttribute("lfrStatus", lfr.getLfrStatus());
-        pageContext.setAttribute("isQueued", restResponse.isSuccess());
-        pageContext.setAttribute("priorityTable", priorityTable);
+        Long contractId = Long.valueOf(request.getParameter("contractId"));
+        Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+        pageContext.setAttribute("contract", contract);
+        System.out.println("contract.toXML() = " + contract.toXML());
+        List<Contract> syndicates = contract.getSyndicateContracts();
+        pageContext.setAttribute("syndicates", syndicates);
     %>
 
-    <style type="text/css">
-        BODY {
-            border: 0;
-            margin: 0;
-            cursor: default;
-        }
-
-        .cashClassification {
-            font-family: Tahoma;
-            font-weight: bold;
-        }
-
-        .valueField {
-            font-family: Tahoma;
-            font-weight: normal;
-        }
-
-        .cashClassification_consolidation {
-            font-family: Tahoma;
-            font-weight: bold;
-            color: #009999;
-        }
-
-        .cashClassification_summary {
-            font-family: Tahoma;
-            font-weight: bold;
-            color: #006666;
-        }
-
-        .header {
-            font-family: Tahoma;
-            font-weight: bolder;
-        }
-
-        .actual {
-            font-family: Tahoma;
-            font-weight: bold;
-        }
-
-        DIV {
-            font-family: Tahoma;
-            font-weight: bold;
-        }
-
-        .warning {
-            /*visibility:hidden;*/
-            display: none;
-            font-family: Tahoma;
-            font-weight: bold; /*color:red;           */
-        }
-
-        HR {
-            width: 100%; /*font-size:smaller;*/
-            color: green;
-            vertical-align: bottom;
-        }
-
-        .specialTD {
-            border-bottom-color: green;
-            border-bottom-style: dashed;
-            border-bottom-width: 1px;
-
-        }
-    </style>
 </head>
-<body>
+<body onload="setupCurrentContractsGrid();">
 <div id="divControlForm" style="position:absolute; width:100%; height:100%; overflow:auto; visibility:visible;">
     <form action="#" name="viewOFRForm" id="viewOFRForm" class="mpsform">
-        <c:set var="iFrameSrc" value="/html/blank.html"/>
         <c:set var="dateFormat" value="dd MMM yyyy HH:mm"/>
-        <iframe name="codeframe" src="<c:url value="${iFrameSrc}" />"
-                style="position: absolute; top: 0px; left: 0px; width: 0; height: 0; display:none"></iframe>
         <%--place toolbar here--%>
         <div id="toolBarObj"></div>
         <%--end toolbar--%>
         <%--start form here--%>
-        <table id="controlDetailsTable" style="width: 100%;">
-            <tr>
-                <td valign="top">
-                    <fieldset style="width:90%;margin-left:8pt;">
-                        <legend>LFR Details</legend>
+        <fieldset style="width:90%;margin-left:8pt;">
+            <legend>Contract Details</legend>
+            <table id="controlDetailsTable" style="width: 100%;">
+                <tr>
+                    <td valign="top">
+
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>LFR Number</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Contract Number</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${lfr.lfrNumber}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.contractNumber}</font></label>
 
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Vehicle Registration</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Contract Description</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${lfr.vehicle.licensePlateNumber}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.contractDescription}</font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Customer</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Client</b>:</font></label>
                                 </td>
                                 <td align="left">
                                     <label><font size="1"
-                                                 face="Tahoma">${lfr.load.customer.customerName}</font></label>
+                                                 face="Tahoma">${contract.client.organizationName}</font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Load #</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Contractor </b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${lfr.load.orderNumber}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.contractor.organizationName}</font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Status</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Contract Type</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${lfr.lfrStatus.value}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.contractType.readableValue}</font></label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right">
+                                    <label><font size="1" face="Tahoma"><b>Transaction Type</b>:</font></label>
+                                </td>
+                                <td align="left">
+                                    <label><font size="1" face="Tahoma">${contract.transactionType.readableValue}</font></label>
                                 </td>
                             </tr>
                             <tr>
@@ -374,105 +380,313 @@
                                 </td>
                                 <td align="left">
                                     <label><font size="1" face="Tahoma"><fmt:formatDate
-                                            value="${lfr.creationTime}"
+                                            value="${contract.creationTime}"
                                             pattern="${dateFormat}"/></font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Contact Person</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Syndicated</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${lfr.vehicle.contactPerson}</font></label>
+                                    <c:choose>
+                                        <c:when test="${contract.syndicated}">
+                                            <label><font size="1" face="Tahoma">Yes</font></label>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <label><font size="1" face="Tahoma">No</font></label>
+                                        </c:otherwise>
+                                    </c:choose>
                                 </td>
                             </tr>
+
                         </table>
-                    </fieldset>
-                </td>
-                <td valign="top">
-                    <fieldset style="width:90%;margin-left:8pt;">
-                        <legend>LFR Priority Values</legend>
+                    </td>
+                    <td valign="top">
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>LFR Number</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Status</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${lfr.lfrNumber}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.contractStatus.readableValue}</font></label>
 
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="2">
-                                    <hr width="100%" size="1" style="color:green;" align="center">
-                                </td>
-                            </tr>
-                            <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Client Priority Score</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Service/Product</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${priorityTable.clientPriority}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.productType.readableValue}</font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Region Of Delivery Score</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Unit of Measure</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${priorityTable.regionOfDeliveryPriority}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.uom.readableValue}</font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Delivery Type Score</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Unit Price</b>:</font></label>
                                 </td>
                                 <td align="left">
                                     <label><font size="1"
-                                                 face="Tahoma">${priorityTable.deliveryTypePriority}</font></label>
+                                                 face="Tahoma"><fmt:formatNumber
+                                            value="${contract.unitPrice}"/></font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Load Volume</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b> Volume</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${priorityTable.orderVolume}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.contractVolume}</font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Check-In Time</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Duration (Months)</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${priorityTable.checkInTime}</font></label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2">
-                                    <hr width="100%" size="1" style="color:green;" align="center">
-                                </td>
-                            </tr>
-                            <tr>
-                                <td align="right">
-                                    <label><font size="1" face="Tahoma"><b>Total Priority Score</b>:</font></label>
-                                </td>
-                                <td align="left">
-                                    <label><font size="1" face="Tahoma">${priorityTable.priorityScore}</font></label>
+                                    <label><font size="1" face="Tahoma">${contract.duration}</font></label>
                                 </td>
                             </tr>
                         </table>
-                    </fieldset>
-                </td>
-            </tr>
-        </table>
+                    </td>
+                </tr>
+                <c:if test="${contract.syndicated}">
+                    <tr>
+                        <td colspan="2">
+                            <table>
+                                <tr>
+                                    <td valign="top" align="right" >
+                                        <label for="contractSyndicateTable"><font size="1" face="Tahoma"><b>Syndicated Contracts</b>:</font></label>
+                                    </td>
+                                    <td width="left">
+                                        <table class="tg" id="contractSyndicateTable">
+                                            <tr>
+                                                <th class="tg-yw4l">Contract</th>
+                                                <th class="tg-yw4l">Type</th>
+                                                <th class="tg-yw4l">Contractor</th>
+                                                <th class="tg-yw4l">Effective Date</th>
+                                            </tr>
+                                            <tr style="height: 10px;">
+                                                <td colspan="4">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </c:if>
+            </table>
+        </fieldset>
     </form>
 </div>
+<div id="gridbox" style="position:fixed; top: 50%; width:100%; height:40%; visibility:visible;"></div>
+<div id="recinfoArea"></div>
+<div id="pagingArea"></div>
 </body>
 <script type="text/javascript">
-    var toolbar = new dhtmlXToolbarObject("toolbarObj");
-    setupToolBar(toolbar);
+
+    var dhxDataGridView;
+    var checkBoxColumn = 5;
+
+    function setupCurrentContractsGrid() {
+
+        <c:if test="${contract.syndicated}"> //only display if the contract is syndicated
+
+        var qString;
+        qString = '<c:url value="syndicated_contracts_grid_data.jsp?parentContractId=${contract.contractId}"/>';
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+        dhxDataGridView.preventIECaching(true);
+        dhxDataGridView.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Syndicated");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ch");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,100,150,200,150,*");
+        dhxDataGridView.setColAlign("left,left,left,left,left,center");
+        dhxDataGridView.attachEvent("onCheck", updateContractLinks);
+        dhxDataGridView.attachEvent("onRowSelect", doOnSatelliteSelection);
+        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxDataGridView.init();
+        dhxDataGridView.loadXML(qString);
+
+        </c:if>
+
+    }
+
+    function dataLoadingStarted(){
+
+    }
+
+    function dataLoadingEnded(){
+        <c:forEach items="${syndicates}" var="syndicatedContract">
+        updateContractSyndicateTable('${syndicatedContract.contractNumber}',
+                '${syndicatedContract.contractType.readableValue}',
+                '${syndicatedContract.contractor.organizationName}',
+                '<fmt:formatDate value="${syndicatedContract.effectiveDate}" />');
+        </c:forEach>
+    }
+
+
+    /**
+     * Clears the disbursing banks table if it has any values in it
+     */
+    function clearDisbursingBanksTable(){
+        var contractSyndicateTable = document.getElementById("contractSyndicateTable");
+        var rowCount = contractSyndicateTable.rows.length;
+        while(--rowCount){
+            contractSyndicateTable.deleteRow(rowCount);
+        }
+
+
+    }
+
+    function updateContractSyndicateTable(contractNumber,contractType,contractor,product){
+        var contractSyndicateTable = document.getElementById("contractSyndicateTable");
+        var tableReference = contractSyndicateTable.getElementsByTagName('tbody')[0];
+        // Insert a row in the table in the 1st row
+        var newRow = tableReference.insertRow(1);
+        // Insert the cells in the row
+        var contractNumberCell  = newRow.insertCell(0);
+        var contractTypeCell  = newRow.insertCell(1);
+        var contractorNameCell  = newRow.insertCell(2);
+        var productCell  = newRow.insertCell(3);
+
+        contractNumberCell.setAttribute("class", "tg-yw4l");
+        contractTypeCell.setAttribute("class", "tg-yw4l");
+        contractorNameCell.setAttribute("class", "tg-yw4l");
+        productCell.setAttribute("class", "tg-yw4l");
+
+        //set values
+        contractNumberCell.innerHTML = contractNumber;
+        contractTypeCell.innerHTML = contractType;
+        contractorNameCell.innerHTML = contractor;
+        productCell.innerHTML = product;
+
+        /*now adjust the UI*/
+        //reduce the height of dhxIncludedPRCNLayout
+        var prcnGridDiv = document.getElementById("gridbox");
+        var currentHeight = parseInt(prcnGridDiv.style.height);
+        var newHeight = (currentHeight/100)*10;//I too should lose 3% of my height because my grid has reduced
+        newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
+        newHeight = Math.round(newHeight);
+        prcnGridDiv.style.height  = newHeight+"px";
+        //refresh the layout to suit the div adjustment
+        dhxDataGridView.setSizes();
+    }
+
+    /**
+     *
+     * @param satelliteId
+     */
+    function doOnSatelliteSelection(satelliteId) {
+        //clear everything in the table
+        clearDisbursingBanksTable();
+        setupPendingPRCNGrid(satelliteId);
+        clearBCLSummaryValues();
+        //now make a call to the service-links jsp
+        moduleProgressOn();
+        var url = "<c:url value="retrieve_satellite_service_links_data.jsp"/>?satelliteId="+satelliteId;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        var banks, bank,entryList, bankName,branchName,branchId,balance;
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function() {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code == 0) {
+                        //update successful, update table
+                        banks = resultList[1].split(';');
+                        for (var i = 0; i < banks.length; i++) {
+                            bank = banks[i];
+                            //each entry is a name@id combination, so that needs splitting
+                            entryList = bank.split('@');
+                            if(entryList.length>1) {
+                                bankName = entryList[0];
+                                branchName = entryList[1];
+                                branchId = entryList[2];
+                                balance = entryList[3];
+                                updateContractSyndicateTable(bankName,branchName,branchId, balance);
+                            }
+                        }
+                        moduleProgressOff();
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+
+    function clearSatelliteCheckBoxes(state){
+        dhxDataGridView.forEachRow(function(id){
+            var cell = dhxDataGridView.cells(id,checkBoxColumn);
+            if (cell.isCheckbox()){
+                cell.setValue(state);
+            }
+        });
+    }
+
+
+    function updateContractLinks(contractId, columnId,state){
+
+        var url = "<c:url value="actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId="+contractId+"&state="+state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        moduleProgressOn();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function() {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        moduleProgressOff();
+                        //reloadMe(${param.organizationId});
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function loadNoContext() {
+        //parent is sub_confirmations.jsp
+        parent.loadNoContext();
+    }
+
+    function moduleProgressOn() {
+        //parent is sub_confirmations.jsp
+        parent.moduleProgressOn();
+    }
+
+    function moduleProgressOff() {
+        //parent is sub_confirmations.jsp
+        parent.moduleProgressOff();
+    }
+
 
     function displayTicket(ticket) {
 
@@ -483,83 +697,6 @@
         ticketTable.style.visibility = "visible";
         parent.hideControlsGrid(200);
 
-    }
-
-    function displayControlViolations(controlNumber) {
-        alert('displaying violations for ' + controlNumber);
-        var controlViolationsGrid = document.getElementById("controlViolationsGrid");
-        var cntrlNumber = document.getElementById("controlNumber");
-        cntrlNumber.innerHTML = controlNumber;
-        //retrieveViolations(controlNumber);
-        controlViolationsGrid.style.visibility = "visible";
-
-    }
-
-
-    function displayTicketDetails(request) {
-        var xml = request.responseText;
-        xml = trim(xml);
-        var xmlObject = parseXml(xml);
-
-        var ticketData = xmlObject.getElementsByTagName('weighInTicket');
-        var scale1, scale2, scale3, scale4, gvm, violation, bridgeId, axleConfig, missingTires;
-        if (containsData(ticketData)) {
-            for (var i = 0; i < ticketData.length; i++) {
-                scale1 = setDocumentSpanValue(ticketData[i], 'scale1Weight', 'scale1', true);
-                scale2 = setDocumentSpanValue(ticketData[i], 'scale2Weight', 'scale2', true);
-                scale3 = setDocumentSpanValue(ticketData[i], 'scale3Weight', 'scale3', true);
-                scale4 = setDocumentSpanValue(ticketData[i], 'scale4Weight', 'scale4', true);
-                scale1 = setDocumentSpanValue(ticketData[i], 'axleConfig', 'scale1Axle', false);
-                scale2 = setDocumentSpanValue(ticketData[i], 'axleConfig', 'scale2Axle', false);
-                scale3 = setDocumentSpanValue(ticketData[i], 'axleConfig', 'scale3Axle', false);
-                scale4 = setDocumentSpanValue(ticketData[i], 'axleConfig', 'scale4Axle', false);
-                scale1 = setDocumentSpanValue(ticketData[i], '&nbsp;', 'scale1Result', true);
-                scale2 = setDocumentSpanValue(ticketData[i], '&nbsp;', 'scale2Result', true);
-                scale3 = setDocumentSpanValue(ticketData[i], '&nbsp;', 'scale3Result', true);
-                scale4 = setDocumentSpanValue(ticketData[i], '&nbsp;', 'scale4Result', true);
-                gvm = setDocumentSpanValue(ticketData[i], 'totalWeight', 'gvm', true);
-                violation = setDocumentSpanBooleanValue(ticketData[i], 'violation', 'violation', 'Yes', 'No');
-                bridgeId = setDocumentSpanValue(ticketData[i], 'bridgeId', 'bridgeId', false);
-                axleConfig = setDocumentSpanValue(ticketData[i], 'axleConfig', 'axleConfig', false);
-                axleConfig = setDocumentSpanValue(ticketData[i], 'axleConfig', 'gvmConfig', false);
-                missingTires = setDocumentSpanValue(ticketData[i], 'missingTires', 'missingTires', false);
-            }
-        }
-    }
-
-
-    function setDocumentSpanValue(xmlObject, tag, span, formatNumber) {
-        try {
-            var spanField = document.getElementById(span);
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            if (formatNumber) {
-                var intValue = parseInt(value);
-                value = numberToCurrency(intValue, '.', ',', 0);
-            }
-            spanField.innerHTML = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setDocumentSpanBooleanValue(xmlObject, tag, span, trueValue, falseValue) {
-        try {
-            var spanField = document.getElementById(span);
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var returnValue;
-            if (value == 'true') {
-                returnValue = trueValue;
-            } else {
-                returnValue = falseValue;
-            }
-            spanField.innerHTML = returnValue;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
     }
 
     /**

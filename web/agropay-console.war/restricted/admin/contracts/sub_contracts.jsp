@@ -116,7 +116,7 @@
     function setupTabbar() {
         searchField = (searchField != null) ? searchField : "";
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("currentTab", "Current Contracts", "130px");
+        dhxTabbar.addTab("currentTab", "Active Contracts", "130px");
         dhxTabbar.addTab("completedTab", "Completed Contracts", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         dhxEntryLayout = dhxTabbar.cells('currentTab').attachLayout("1C");
@@ -178,8 +178,8 @@
 
 
         toolbar.addSeparator("sep", 5);
-        toolbar.addButton('btnRegister', 6, "Register Contract", "document_add.gif", "document_add.gif");
-        toolbar.setItemToolTip('btnRegister', 'Register a new contract with AgroPay');
+        toolbar.addButton('btnRegister', 6, "Register Contract", "add_button.png", "add_button_off.png");
+        toolbar.setItemToolTip('btnRegister', 'Register a new contract on AgroPay');
 
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
@@ -253,6 +253,7 @@
     function displayCurrentContractForm(contractId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewContractDetails.jsp"/>?contractId=" + contractId);
     }
+
     function setFilterMode(filterMode) {
         dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
     }

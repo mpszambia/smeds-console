@@ -39,7 +39,7 @@
         var filterText = "${param.filterText}";
         searchMode = "";
         var qString;
-        qString = '<c:url value="sub_contracts_current_data.jsp"/>';
+        qString = '<c:url value="sub_contracts_current_grid_data.jsp"/>';
         if (searchValue == null || searchValue == "") {
             qString = qString + "?searching=false";
         } else {
@@ -47,17 +47,15 @@
         }
         currentContractsGrid = new dhtmlXGridObject('gridbox');
         currentContractsGrid.preventIECaching(true);
-        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Product,Contractor,Client,Effective Date,Volume,Transit,Delivered,Status");
+        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Effective Date,Volume,Syndicated,Active,Status");
         currentContractsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         currentContractsGrid.setSkin("dhx_skyblue");
         currentContractsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
         currentContractsGrid.setColSorting("na,str,str,str,str,str,str,str,str,str,str"); // define sorting state for columns 0-3
-        currentContractsGrid.setInitWidths("20,110,150,150,200,200,100,100,100,100,*");
-        currentContractsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left");
-        currentContractsGrid.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        currentContractsGrid.setPagingSkin("bricks");
+        currentContractsGrid.setInitWidths("20,110,150,200,200,100,100,85,65,*");
+        currentContractsGrid.setColAlign("left,left,left,left,left,left,left,center,center,left,left");
 
-        currentContractsGrid.attachEvent("onRowSelect", doOnLoadingRowSelected);
+        currentContractsGrid.attachEvent("onRowSelect", doOnRowSelected);
         currentContractsGrid.attachEvent("onXLS", dataLoadingStarted);
         currentContractsGrid.attachEvent("onXLE", dataLoadingEnded);
         currentContractsGrid.init();
@@ -79,14 +77,11 @@
         currentContractsGrid.toExcel('path/to/folder/generate.php')
     }
 
-    function doOnLoadingRowSelected(rowID, celInd) {
-        displayLoadingOFR(rowID);
+    function doOnRowSelected(rowID, celInd) {
+        //parent is
+        parent.displayCurrentContractForm(rowID);
     }
 
-    function displayLoadingOFR(lfrId) {
-        //parent is
-        parent.displayWeighInForm(lfrId);
-    }
 
 </script>
 

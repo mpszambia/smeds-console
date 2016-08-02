@@ -1,8 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
@@ -43,10 +43,10 @@
         //List<AgroServiceType> serviceTypes = ConsoleApplicationCore.getInstance().getAgroServicesResource().getAllAgroServiceTypes().getPayload().getValues();
 
         ProductType productType = ProductType.SERVICE;
-        List<OrganizationServiceType> organizationTypeServices = new ArrayList<OrganizationServiceType>();
-        Collections.addAll(organizationTypeServices, OrganizationServiceType.values());
-        List<OrganizationServiceType> serviceTypes = new ArrayList<OrganizationServiceType>();
-        for(OrganizationServiceType organizationTypeService: organizationTypeServices){
+        List<ServicesType> organizationTypeServices = new ArrayList<ServicesType>();
+        Collections.addAll(organizationTypeServices, ServicesType.values());
+        List<ServicesType> serviceTypes = new ArrayList<ServicesType>();
+        for(ServicesType organizationTypeService: organizationTypeServices){
             if(productType.getServices().contains(organizationTypeService)){
                 serviceTypes.add(organizationTypeService);
             }
@@ -134,6 +134,21 @@
                                             id="serviceDescription"
                                             onfocus="highlight(event);">
                                            </textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="unitPrice">Service Unit:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <input tabindex="3"
+                                           size="10"
+                                           class="textfield_effect"
+                                           name="serviceUnit"
+                                           id="serviceUnit"
+                                           onfocus="highlight(event);"
+                                            />
                                 </td>
                             </tr>
                             <tr>

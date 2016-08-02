@@ -57,7 +57,7 @@
 </div>
 
 <%--first row of charts here--%>
-<div id="global_transactions_chart_container" style="width:97%;height:90%;background-color:#fff6ac;
+<div id="global_transactions_chart_container" style="width:45%;height:45%;background-color:#fff6ac;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -95,8 +95,6 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
     function refreshCharts(){
         loadGlobalTransactionsChart();
-        loadProvinceVolumeChart();
-        loadLocationLevelChart();
 
     }
 
@@ -112,7 +110,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
             color:"#64FE2E",
             radius:0,
             label:"#volume#",
-            tooltip: "Click to view further details.",
+            tooltip: "",
 
             item:{
                 borderColor:"#ffffff",
@@ -125,8 +123,8 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
 
             xAxis:{
-                title: "Input Transactions",
-                template: "#province#",
+                title: "Transaction Class",
+                template: "#class#",
                 lines: true
 
             },
@@ -135,7 +133,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
                 start:0,
                 end:20000,
                 step:5000,
-                title:"&nbsp;&nbsp;Transactions",
+                title:"&nbsp;&nbsp;Volume",
                 lines:true
             }
 

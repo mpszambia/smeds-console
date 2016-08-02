@@ -22,6 +22,8 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 <%
     String searchField;
@@ -54,8 +56,9 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 30;
+    var groupByContractColumn = 3;
 
-    var dataUrl = '<c:url value="sub_fulfillments_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_contract_stock_movements_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupFulfillmentGrid() {
         searchField = "${searchField}";
@@ -65,12 +68,12 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,Fulfillment#,Contract,Volume,Origin,Destination,Workflow,Status,Request Date");
+        dhxDataGridView.setHeader("#,&nbsp;,Shipment#,Contract,Commodity,Qty,Origin,Destination,Approval,Status,Request Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,str,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("45,20,100,100,60,150,150,120,120,*");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,na,str,str,str,str,str,str,str,str,str,date");
+        dhxDataGridView.setInitWidths("45,20,90,90,90,40,150,140,100,120,*");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
@@ -89,6 +92,7 @@
     }
 
     function dataLoadingEnded(grid_obj) {
+        dhxDataGridView.groupBy(groupByContractColumn);
         parent.moduleProgressOff();
     }
 

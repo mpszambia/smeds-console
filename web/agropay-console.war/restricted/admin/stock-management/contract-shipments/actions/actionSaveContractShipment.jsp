@@ -27,7 +27,7 @@
         Long createdBy = Long.valueOf(request.getParameter("g"));
 
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
-        RestResponse<StockMovement> restResponse = businessResource.createContractFulfillmentRequest(contractId,
+        RestResponse<StockMovement> restResponse = businessResource.createContractShipmentRequest(contractId,
                 transferType,transferTo,transferFrom, volume,createdBy,request);
         if(restResponse.isSuccess()){
             output ="0|"+restResponse.getMessage();

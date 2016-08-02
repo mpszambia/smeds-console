@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
@@ -41,8 +41,8 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
 
-        List<OrganizationServiceType> serviceTypes = new ArrayList<OrganizationServiceType>();
-        Collections.addAll(serviceTypes, OrganizationServiceType.values());
+        List<ServicesType> serviceTypes = new ArrayList<ServicesType>();
+        Collections.addAll(serviceTypes, ServicesType.values());
 
         pageContext.setAttribute("organizationType", OrganizationType.COMMODITY_TRADER.getType());
         pageContext.setAttribute("currentUser", currentUser);
@@ -85,12 +85,12 @@
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="OrganizationServiceType">Select Contract Type:<em><font
+                                        <label for="ServicesType">Select Contract Type:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select id="OrganizationServiceType"
-                                                name="OrganizationServiceType"
+                                        <select id="ServicesType"
+                                                name="ServicesType"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" selected>-Select Type-</option>
@@ -382,13 +382,13 @@
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
-        var OrganizationServiceType = document.getElementById("OrganizationServiceType").value;
+        var ServicesType = document.getElementById("ServicesType").value;
         var contractDescription = document.getElementById("contractDescription").value;
         var contractVolume = document.getElementById("contractVolume").value;
         var effectiveDate = document.getElementById("effectiveDate").value;
         var duration = document.getElementById("duration").value;
         var createdBy = document.getElementById("createdBy").value;
-        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&OrganizationServiceType='+OrganizationServiceType
+        var params = 'clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&ServicesType='+ServicesType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume
                 +'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

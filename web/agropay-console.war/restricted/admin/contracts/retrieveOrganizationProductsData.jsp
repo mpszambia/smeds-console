@@ -2,9 +2,9 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroServicesResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.CommoditiesResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.InputsResource" %>
-<%@ page import="com.ads.agropay.persistence.views.AgroService"%>
 <%@ page import="com.ads.agropay.persistence.views.Commodity"%>
 <%@ page import="com.ads.agropay.persistence.views.Input"%>
+<%@ page import="com.ads.agropay.persistence.views.Service"%>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType"%>
 <%@ page import="com.google.gson.Gson"%>
 <%@ page import="java.util.ArrayList"%>
@@ -51,8 +51,8 @@
      }else if(productType==ProductType.SERVICE){
        //check service catalog
         AgroServicesResource agroServicesResource = ConsoleApplicationCore.getInstance().getAgroServicesResource();
-       List<AgroService> agroServices = agroServicesResource.getAllAgroServicesByProvider(organizationId).getPayload().getValues();
-        for(AgroService agroService: agroServices){
+       List<Service> agroServices = agroServicesResource.getAllAgroServicesByProvider(organizationId).getPayload().getValues();
+        for(Service agroService: agroServices){
         map = new HashMap<String,String>();
         map.put("id",agroService.getAgroServiceId().toString());
         map.put("name",agroService.getServiceName());

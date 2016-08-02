@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -40,7 +40,7 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String agencyQuery = "SELECT bl.businessLinkId, l.locationName,b.organizationName, bl.organizationServiceType,bl.active " +
+        String agencyQuery = "SELECT bl.businessLinkId, l.locationName,b.organizationName, bl.ServicesType,bl.active " +
                 " FROM locations l, organizations b, business_links bl " +
                 " WHERE (bl.providerId = " + agroDealerId +
                 " OR bl.recipientId = " +agroDealerId +")"+
@@ -111,7 +111,7 @@
             out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(OrganizationServiceType.resolve(type).toString());
+            out.println(ServicesType.resolve(type).toString());
             out.println("</cell>");
             out.println("</row>");
             number++;

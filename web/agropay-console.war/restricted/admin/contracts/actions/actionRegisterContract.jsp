@@ -14,11 +14,15 @@
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
         Integer contractVolume = Integer.valueOf(request.getParameter("contractVolume"));
+        Double unitPrice = Double.valueOf(request.getParameter("unitPrice"));
+        String transactionType = request.getParameter("transactionType");
         String effectiveDate = request.getParameter("effectiveDate");
         Integer duration = Integer.valueOf(request.getParameter("duration"));
         Long createdBy = Long.valueOf(request.getParameter("createdBy"));
+        Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
+        String uom = request.getParameter("uom");
 
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,effectiveDate,duration,createdBy);
+        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
         html = html+restResponse.getMessage();
     } catch (Exception ex) {
         ex.printStackTrace();

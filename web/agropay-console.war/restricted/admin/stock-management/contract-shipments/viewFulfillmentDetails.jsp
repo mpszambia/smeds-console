@@ -81,12 +81,12 @@
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
             <c:if test="${stockMovement.pendingApproval}">
-            myToolbar.addButton("btnApproveTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnApproveTransfer', 'Approve this request');
+            myToolbar.addButton("btnApproveShipment", 0, "&nbsp;Approve Shipment", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnApproveShipment', 'Approve this shipment');
             </c:if>
             <c:if test="${stockMovement.pendingAuthorization}">
-            myToolbar.addButton("btnAuthorizeTransfer", 0, "&nbsp;Approve Transfer", "document_ok.gif", "document_ok.gif");
-            myToolbar.setItemToolTip('btnAuthorizeTransfer', 'Authorise this transfer');
+            myToolbar.addButton("btnAuthorizeShipment", 0, "&nbsp;Authorize Shipment", "document_ok.gif", "document_ok.gif");
+            myToolbar.setItemToolTip('btnAuthorizeShipment', 'Authorise this shipment');
             </c:if>
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
@@ -96,11 +96,11 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnAuthorizeTransfer' :{
+                case 'btnAuthorizeShipment' :{
                     authorizeTransfer();
                 }
                     break;
-                case 'btnApproveTransfer' :{
+                case 'btnApproveShipment' :{
                     reviewedTransfer();
                 }
                     break;
@@ -124,7 +124,7 @@
         //3. Loading Order is in a state of PENDING-COLLECTION
         function submitForm() {
             var actionValue = document.getElementById("action").value;
-            var url = '<c:url value="actions/actionAuthorizeFulfillment.jsp"/>?stockMovementId=${stockMovement.stockMovementId}&action='+actionValue;
+            var url = '<c:url value="actions/actionAuthorizeShipment.jsp"/>?stockMovementId=${stockMovement.stockMovementId}&action='+actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -154,13 +154,13 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows Fulfillment Request ${stockMovementNumber} details.</b></td>
+                    <td width="100%"><b>Contract Shipment ${stockMovementNumber} details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Fulfillment Request #: ${stockMovementNumber}</b>
+                            <b>Shipment #: ${stockMovementNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;From: ${stockMovement.origin.locationName},
                                 ${stockMovement.origin.townName}</li>

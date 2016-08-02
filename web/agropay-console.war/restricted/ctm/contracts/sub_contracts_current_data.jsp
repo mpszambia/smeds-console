@@ -9,7 +9,7 @@
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
@@ -56,7 +56,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy");
         String contractQuery = "SELECT c.*,client.organizationName as clientName, " +
-                " contractor.organizationName AS contractorName, p.productName, sl.OrganizationServiceType " +
+                " contractor.organizationName AS contractorName, p.productName, sl.ServicesType " +
                 " FROM contracts c , organizations client, organizations contractor, products p, business_links sl " +
                 " WHERE c.contractorId = contractor.organizationId " +
                 " AND c.clientId = client.organizationId "+
@@ -105,14 +105,14 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(contractQuery);
         String contextPath = application.getContextPath();
-        OrganizationServiceType OrganizationServiceType = null;
+        ServicesType ServicesType = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             contractId = resultSet.getLong("contractId");
             contractNumber = resultSet.getString("contractNumber");
             productName = resultSet.getString("productName");
             clientName = resultSet.getString("clientName");
-            OrganizationServiceType = OrganizationServiceType.resolve(resultSet.getString("OrganizationServiceType"));
+            ServicesType = ServicesType.resolve(resultSet.getString("ServicesType"));
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
             contractVolume = resultSet.getInt("contractVolume");
@@ -142,7 +142,7 @@
             out.println(contractNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(OrganizationServiceType.getReadableValue());
+            out.println(ServicesType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(effectiveDate));

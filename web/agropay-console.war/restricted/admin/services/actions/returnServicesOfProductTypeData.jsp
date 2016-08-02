@@ -1,5 +1,5 @@
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationServiceType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.google.gson.Gson" %>
 <%@ page import="java.util.*" %>
 <%--
@@ -15,17 +15,17 @@
 
   try {
     ProductType productType = ProductType.resolve(request.getParameter("productType"));
-    List<OrganizationServiceType> organizationTypeServices = new ArrayList<OrganizationServiceType>();
-    Collections.addAll(organizationTypeServices,OrganizationServiceType.values());
-    List<OrganizationServiceType> required = new ArrayList<OrganizationServiceType>();
-    for(OrganizationServiceType organizationTypeService: organizationTypeServices){
+    List<ServicesType> organizationTypeServices = new ArrayList<ServicesType>();
+    Collections.addAll(organizationTypeServices,ServicesType.values());
+    List<ServicesType> required = new ArrayList<ServicesType>();
+    for(ServicesType organizationTypeService: organizationTypeServices){
       if(productType.getServices().contains(organizationTypeService)){
           required.add(organizationTypeService);
       }
     }
     Map<String,String> map = null;
     List<Map> jsonData = new ArrayList<Map>();
-    for(OrganizationServiceType organizationTypeService: required){
+    for(ServicesType organizationTypeService: required){
         map = new HashMap<String,String>();
         map.put("id",organizationTypeService.getType());
         map.put("name",organizationTypeService.getReadableValue());

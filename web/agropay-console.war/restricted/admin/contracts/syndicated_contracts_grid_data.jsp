@@ -82,7 +82,8 @@
         String syndicatedQuery = " select count(*) as syndicatedCount" +
                 " FROM contract_syndicates cs  " +
                 " WHERE cs.parentContractId = ? " +
-                " AND cs.syndicatedContractId = ?";
+                " AND cs.syndicatedContractId = ? "+
+                " AND cs.active = TRUE ";
 
         syndicatedPreparedStatement = connection.prepareStatement(syndicatedQuery);
 

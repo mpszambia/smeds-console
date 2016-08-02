@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -241,29 +242,16 @@
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
 
-            /*toolbar.addButton('btnEdit', 2, "Edit", "edit.gif", "edit.gif");
-             toolbar.setItemToolTip('btnEdit', 'Edit Transfer');
-             toolbar.addSeparator("sep3", 3);*/
 
             toolbar.addButton('btnPrint', 4, "Print", "printer.png", "printer.png");
             toolbar.setItemToolTip('btnPrint', 'Print Transfer');
             toolbar.addSeparator("sep5", 5);
 
-            /*   toolbar.addButton('btnCancel', 6, "Delete", "garbage.png", "garbage.png");
-             toolbar.setItemToolTip('btnCancel', 'Delete Transfer');
-             toolbar.addSeparator("sep7", 7);*/
-
-            toolbar.addButton('btnClose', 6, "Close", "button_close.gif", "button_cancel.gif");
+                     toolbar.addButton('btnClose', 6, "Close", "button_close.gif", "button_cancel.gif");
             toolbar.setItemToolTip('btnClose', 'Close');
             toolbar.attachEvent("onClick", onButtonClick);
         }
 
-        function returnAxleConfiguration(configuration, scaleId) {
-            var required;
-            required = configuration;
-
-            return required;
-        }
 
         function onButtonClick(buttonId) {
             switch (buttonId) {
@@ -291,20 +279,23 @@
             }
         }
 
-        function onChange() {
-            var consultantId = document.viewOFRForm.activeConsultants.value;
-            var disbursementLocationId = document.viewOFRForm.disbursementLocationId.value;
-            document.viewOFRForm.consultantId.value = consultantId;
-        }
+
 
     </script>
     <%
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
         pageContext.setAttribute("contract", contract);
-        System.out.println("contract.toXML() = " + contract.toXML());
         List<Contract> syndicates = contract.getSyndicateContracts();
-        pageContext.setAttribute("syndicates", syndicates);
+        List<Contract> activeSyndicates = new ArrayList<Contract>();
+        if(syndicates!=null && syndicates.size()>0){
+            for (Contract syndicate : syndicates) {
+                if(syndicate.isActive()) {
+                    activeSyndicates.add(syndicate);
+                }
+            }
+        }
+        pageContext.setAttribute("syndicates", activeSyndicates);
     %>
 
 </head>
@@ -515,7 +506,6 @@
         dhxDataGridView.setInitWidths("20,100,150,200,150,*");
         dhxDataGridView.setColAlign("left,left,left,left,left,center");
         dhxDataGridView.attachEvent("onCheck", updateContractLinks);
-        dhxDataGridView.attachEvent("onRowSelect", doOnSatelliteSelection);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.init();
@@ -533,7 +523,7 @@
         <c:forEach items="${syndicates}" var="syndicatedContract">
         updateContractSyndicateTable('${syndicatedContract.contractNumber}',
                 '${syndicatedContract.contractType.readableValue}',
-                '${syndicatedContract.contractor.organizationName}',
+                '${syndicatedContract.contractor.organizationCode}',
                 '<fmt:formatDate value="${syndicatedContract.effectiveDate}" />');
         </c:forEach>
     }
@@ -542,7 +532,7 @@
     /**
      * Clears the disbursing banks table if it has any values in it
      */
-    function clearDisbursingBanksTable(){
+    function clearContractSyndicateTable(){
         var contractSyndicateTable = document.getElementById("contractSyndicateTable");
         var rowCount = contractSyndicateTable.rows.length;
         while(--rowCount){
@@ -552,7 +542,7 @@
 
     }
 
-    function updateContractSyndicateTable(contractNumber,contractType,contractor,product){
+    function updateContractSyndicateTable(contractNumber,contractType,contractor,effectiveDate){
         var contractSyndicateTable = document.getElementById("contractSyndicateTable");
         var tableReference = contractSyndicateTable.getElementsByTagName('tbody')[0];
         // Insert a row in the table in the 1st row
@@ -572,67 +562,21 @@
         contractNumberCell.innerHTML = contractNumber;
         contractTypeCell.innerHTML = contractType;
         contractorNameCell.innerHTML = contractor;
-        productCell.innerHTML = product;
+        productCell.innerHTML = effectiveDate;
 
         /*now adjust the UI*/
         //reduce the height of dhxIncludedPRCNLayout
-        var prcnGridDiv = document.getElementById("gridbox");
-        var currentHeight = parseInt(prcnGridDiv.style.height);
+        var gridboxDiv = document.getElementById("gridbox");
+        var currentHeight = parseInt(gridboxDiv.style.height);
         var newHeight = (currentHeight/100)*10;//I too should lose 3% of my height because my grid has reduced
         newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
         newHeight = Math.round(newHeight);
-        prcnGridDiv.style.height  = newHeight+"px";
+        gridboxDiv.style.height  = newHeight+"px";
         //refresh the layout to suit the div adjustment
         dhxDataGridView.setSizes();
     }
 
-    /**
-     *
-     * @param satelliteId
-     */
-    function doOnSatelliteSelection(satelliteId) {
-        //clear everything in the table
-        clearDisbursingBanksTable();
-        setupPendingPRCNGrid(satelliteId);
-        clearBCLSummaryValues();
-        //now make a call to the service-links jsp
-        moduleProgressOn();
-        var url = "<c:url value="retrieve_satellite_service_links_data.jsp"/>?satelliteId="+satelliteId;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        var banks, bank,entryList, bankName,branchName,branchId,balance;
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code == 0) {
-                        //update successful, update table
-                        banks = resultList[1].split(';');
-                        for (var i = 0; i < banks.length; i++) {
-                            bank = banks[i];
-                            //each entry is a name@id combination, so that needs splitting
-                            entryList = bank.split('@');
-                            if(entryList.length>1) {
-                                bankName = entryList[0];
-                                branchName = entryList[1];
-                                branchId = entryList[2];
-                                balance = entryList[3];
-                                updateContractSyndicateTable(bankName,branchName,branchId, balance);
-                            }
-                        }
-                        moduleProgressOff();
-                    }else{
-                        //not successful with update, notify user
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
+
 
 
     function clearSatelliteCheckBoxes(state){
@@ -661,7 +605,7 @@
                     if (code == 0) {
                         //update successful, refresh satellite grid
                         moduleProgressOff();
-                        //reloadMe(${param.organizationId});
+                        reloadMe();
                     }else{
                         //not successful with update, notify user
                     }
@@ -670,6 +614,10 @@
         };
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
+    }
+
+    function reloadMe(){
+        parent.displayCurrentContractForm(${param.contractId});
     }
 
     function loadNoContext() {

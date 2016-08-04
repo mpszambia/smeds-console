@@ -213,8 +213,7 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
-                                        <input  onclick="displayCandidateSyndicateContracts(this);"
-                                                type="checkbox"
+                                        <input  type="checkbox"
                                                 tabindex="4"
                                                class="textfield_effect"
                                                name="syndicated"
@@ -344,13 +343,6 @@
 </body>
 <script>
 
-    function displayCandidateSyndicateContracts(field){
-        if(field.checked){
-            alert('Display a list of contract below');
-        }else{
-            alert('Hide the list of contracts below');
-        }
-    }
 
     function replaceForwardSlash(field) {
         var val = field.value;

@@ -342,7 +342,7 @@
 
 
     function retrieveContractData(field) {
-        var supplyContractId = field.options[field.selectedIndex].value;
+        var supplyContractId = field.value;
         var url = '<c:url value="actions/retrieve_contract_data.jsp?supplyContractId="/>'+supplyContractId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

@@ -63,7 +63,7 @@
         /**
          * Filter toolbar
          */
-        loadSubOrderGrid();
+        loadTransfersGrid();
         return true;
     }
 
@@ -80,7 +80,7 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=delivery_fast-package.png"/>");
     }
 
-    function loadSubOrderGrid() {
+    function loadTransfersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Transfers");
@@ -90,7 +90,7 @@
     }
 
     function refreshGrid(){
-        loadSubOrderGrid();
+        loadTransfersGrid();
     }
 
     function setupToolBar(toolbar) {
@@ -167,13 +167,19 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
+    function refreshAll(){
+        loadTransfersGrid();
+        loadNoContext();
+
+    }
+
 
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadSubOrderGrid();
+                loadTransfersGrid();
             }
                 break;
 
@@ -185,7 +191,7 @@
 
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=delivery_fast-package.png"/> ");
+                loadNoContext();
             }
                 break;
             default:

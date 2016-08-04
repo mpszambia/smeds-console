@@ -40,19 +40,19 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         List<Organization> organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
-        //List<AgroServiceType> serviceTypes = ConsoleApplicationCore.getInstance().getAgroServicesResource().getAllAgroServiceTypes().getPayload().getValues();
+        //List<AgroServiceType> requiredValues = ConsoleApplicationCore.getInstance().getAgroServicesResource().getAllAgroServiceTypes().getPayload().getValues();
 
         ProductType productType = ProductType.SERVICE;
-        List<ServicesType> organizationTypeServices = new ArrayList<ServicesType>();
-        Collections.addAll(organizationTypeServices, ServicesType.values());
-        List<ServicesType> serviceTypes = new ArrayList<ServicesType>();
-        for(ServicesType organizationTypeService: organizationTypeServices){
-            if(productType.getServices().contains(organizationTypeService)){
-                serviceTypes.add(organizationTypeService);
+        List<ServicesType> servicesTypes = new ArrayList<ServicesType>();
+        Collections.addAll(servicesTypes, ServicesType.values());
+        List<ServicesType> requiredValues = new ArrayList<ServicesType>();
+        for(ServicesType servicesType : servicesTypes){
+            if(productType.getServices().contains(servicesType)){
+                requiredValues.add(servicesType);
             }
         }
         pageContext.setAttribute("organizations", organizations);
-        pageContext.setAttribute("serviceTypes", serviceTypes);
+        pageContext.setAttribute("serviceTypes", requiredValues);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
 

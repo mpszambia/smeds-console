@@ -1,5 +1,3 @@
-
-<%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
   User: marcus
@@ -54,13 +52,7 @@
 
 <%
 
-    String[] monthName = {"January", "February",
-            "March", "April", "May", "June", "July",
-            "August", "September", "October", "November",
-            "December"};
-    Calendar cal = Calendar.getInstance();
-    String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+
     String pageColor = "#e6f5fb";
     pageContext.setAttribute("pageColor",pageColor);
 

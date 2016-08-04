@@ -1,8 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType"%><%@ page import="com.google.gson.Gson"%><%@ page import="java.util.*"%>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
+<%@ page import="com.google.gson.Gson"%><%@ page import="java.util.*"%>
 <%--
   Created by IntelliJ IDEA.
   User: marcus
@@ -17,8 +17,7 @@
   try {
     OrganizationResource organizationResource  = ConsoleApplicationCore.getInstance().getOrganizationResource();
     ServicesType serviceType = ServicesType.resolve(request.getParameter("serviceType"));
-    OrganizationType organizationType = OrganizationType.fromServiceType(serviceType);
-    List<Organization> organizations = organizationResource.getAllOrganizationsOfType(organizationType.getType()).getPayload().getValues();
+    List<Organization> organizations = organizationResource.getAllServiceProviders(serviceType.getType()).getPayload().getValues();
     Collections.sort(organizations);
     Map<String,String> map = null;
     List<Map> jsonData = new ArrayList<Map>();

@@ -50,7 +50,7 @@
                         " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
                 " FROM stock_movements t, locations lf, locations lt " +
                 " WHERE lf.locationId = t.originId " +
-                " AND  t.stockMovementType IN ('" + StockMovementType.INTER_DEPOT.getType()+"','"+StockMovementType.INTER_PROVINCIAL.getType()+"')"+
+                " AND  t.stockMovementType IN ('" + StockMovementType.INTER_DEPOT.getType()+"','"+StockMovementType.INTER_PROVINCIAL.getType()+"','"+StockMovementType.CONTRACT+"')"+
                 " AND lt.locationId = t.destinationId  ";
         String userConstraint = "";
         transfersQuery += userConstraint;

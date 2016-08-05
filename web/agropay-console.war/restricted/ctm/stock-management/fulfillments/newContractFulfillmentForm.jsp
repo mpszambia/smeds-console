@@ -1,7 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.TransferRequestType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -38,8 +38,8 @@
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
 
         final String transferCreationURL = serverIp+ BusinessResource.URI + BusinessResource.CREATE_CONTRACT_FULFILLMENT_REQUEST_URI;
-        pageContext.setAttribute("transferTypeText", TransferRequestType.SALES_FULFILLMENT.getReadAbleValue());
-        pageContext.setAttribute("transferType", TransferRequestType.SALES_FULFILLMENT.getType());
+        pageContext.setAttribute("transferTypeText", StockMovementType.CONTRACT_FULFILLMENT.getReadableValue());
+        pageContext.setAttribute("transferType", StockMovementType.CONTRACT_FULFILLMENT.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());

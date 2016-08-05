@@ -88,7 +88,7 @@
 
             productId = resultSet.getLong("serviceId");
             productName = resultSet.getString("serviceName");
-            productType = ServicesType.resolve(resultSet.getString("serviceType"));
+            productType = ServicesType.resolve(resultSet.getString("servicesType"));
             productOwner = resultSet.getString("o.organizationName");
             unitPrice = resultSet.getDouble("unitPrice");
             creationTime = resultSet.getTimestamp("creationTime");

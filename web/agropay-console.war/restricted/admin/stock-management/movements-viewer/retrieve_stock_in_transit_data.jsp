@@ -12,6 +12,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.List" %>
@@ -35,7 +36,7 @@
     }
     try {
         StockMovementResource stockMovementResource = ConsoleApplicationCore.getInstance().getStockMovementResource();
-        List<StockMovement> stockMovements = stockMovementResource.getAllStockMovementsForOrganization(organizationId).getPayload().getValues();
+        List<StockMovement> stockMovements = stockMovementResource.getAllStockMovementsForOrganization(organizationId, ProductType.COMMODITY.getType()).getPayload().getValues();
         int totalCount = stockMovements.size();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         Organization owner = null;

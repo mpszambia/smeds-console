@@ -22,13 +22,13 @@
         Long transferFrom = Long.valueOf(request.getParameter("b"));
         Long transferTo = Long.valueOf(request.getParameter("c"));
         Integer volume = Integer.valueOf(request.getParameter("d"));
-        String productId = request.getParameter("e");
+        Long productId = Long.valueOf(request.getParameter("e"));
         String transferType = request.getParameter("f");
         Long createdBy = Long.valueOf(request.getParameter("g"));
 
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
         RestResponse<StockMovement> restResponse = businessResource.createContractShipmentRequest(contractId,
-                transferType,transferTo,transferFrom, volume,createdBy,request);
+                productId,transferType,transferTo,transferFrom, volume,createdBy,request);
         if(restResponse.isSuccess()){
             output ="0|"+restResponse.getMessage();
         }else{

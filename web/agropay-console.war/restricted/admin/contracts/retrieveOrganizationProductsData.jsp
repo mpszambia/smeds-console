@@ -6,6 +6,7 @@
 <%@ page import="com.ads.agropay.persistence.views.Input"%>
 <%@ page import="com.ads.agropay.persistence.views.Service"%>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType"%>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType"%>
 <%@ page import="com.google.gson.Gson"%>
 <%@ page import="java.util.ArrayList"%>
 <%@ page import="java.util.HashMap"%>
@@ -28,6 +29,7 @@
 
      Long organizationId = Long.valueOf(request.getParameter("organizationId"));
      ProductType productType = ProductType.resolve(request.getParameter("productType"));
+     ServicesType servicesType = ServicesType.resolve(request.getParameter("contractType"));
      if(productType==ProductType.COMMODITY){
       //check commodity catalog
     CommoditiesResource commoditiesResource =  ConsoleApplicationCore.getInstance().getCommoditiesResource();
@@ -53,10 +55,12 @@
         AgroServicesResource agroServicesResource = ConsoleApplicationCore.getInstance().getAgroServicesResource();
        List<Service> agroServices = agroServicesResource.getAllAgroServicesByProvider(organizationId).getPayload().getValues();
         for(Service agroService: agroServices){
+        if(agroService.getServicesType()==servicesType){
         map = new HashMap<String,String>();
         map.put("id",agroService.getAgroServiceId().toString());
         map.put("name",agroService.getServiceName());
         jsonData.add(map);
+        }
       }
      }
     output = new Gson().toJson(jsonData);

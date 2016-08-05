@@ -1,10 +1,9 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.TransferRequestType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
-<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -38,14 +37,14 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-        List<Location> locationList = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(currentUser.getOrganizationId()).getPayload().getValues();
 
         final String transferCreationURL = serverIp+ BusinessResource.URI + BusinessResource.CREATE_CONTRACT_FULFILLMENT_REQUEST_URI;
-        pageContext.setAttribute("transferTypeText", TransferRequestType.SALES_FULFILLMENT.getReadAbleValue());
-        pageContext.setAttribute("transferType", TransferRequestType.SALES_FULFILLMENT.getType());
+        pageContext.setAttribute("transferTypeText", StockMovementType.CONTRACT_FULFILLMENT.getReadableValue());
+        pageContext.setAttribute("transferType", StockMovementType.CONTRACT_FULFILLMENT.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
-        pageContext.setAttribute("locationList", locationList);
+        pageContext.setAttribute("purchasing", ServicesType.PURCHASING);
+        pageContext.setAttribute("supply", ServicesType.COMMODITY_SUPPLY);
         pageContext.setAttribute("time", (new Date()).getTime());
 
     %>
@@ -62,7 +61,7 @@
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
         <div id="toolBarObj"></div>
-        <table width="60%">
+        <table width="90%">
             <tr>
                 <td colspan="2">&nbsp;</td>
             </tr>
@@ -73,61 +72,68 @@
                 </td>
             </tr>
             <tr>
-                <td width="33%" colspan="2" valign="top">
+                <td width="66%" colspan="2" valign="top">
                     <div>
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                             <legend>Shipment Details</legend>
                             <table>
                                 <tr>
-                                    <td width="40%" align="right">
-                                        <label for="contractId">Supply Contract:<em><font
+                                    <td width="20%" align="right">
+                                        <label for="contractId">Select Contract:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="contractResultSet">
-                                        SELECT * FROM contracts c, commodities p
-                                        WHERE (c.contractorId = ?)
-                                        AND p.commodityId = c.productId
-                                        ORDER BY contractNumber
+                                        SELECT * FROM contracts c, contract_commodities cc, commodities cm, commodities_catalog cct
+                                        WHERE (c.contractorId = ? or c.clientId = ?)
+                                        AND c.contractType IN ('${purchasing}','${supply}')
+                                        AND c.contractId = cc.contractId
+                                        AND cc.commodityCatalogId = cct.commodityCatalogId
+                                        AND cm.commodityId = cct.commodityId
+                                        ORDER BY c.contractId
+                                        <sql:param value="${currentUser.organizationId}"/>
                                         <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
-                                    <td width="60%">
-                                        <select onchange="retrieveContractData(this);loadContractClientLocations(this);"
+                                    <td width="40%">
+                                        <select onchange="retrieveContractData(this);loadShipmentSourceLocations(this);loadShipmentDestinationLocations(this);"
                                                 id="contractId"
                                                 name="contractId"
                                                 size="1"
                                                 tabindex="2">
-                                            <option value="-1" selected>-Select Supply Contract-</option>
+                                            <option value="-1" selected>-Select Contract-</option>
                                             <c:forEach items="${contractResultSet.rows}" var="contractData">
-                                                <option value="${contractData.contractId}">${contractData.contractNumber} | ${contractData.commodityName} </option>
+                                                <option value="${contractData.contractId}">${contractData.contractNumber} | ${contractData.contractType} | ${contractData.commodityName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
+                                    <td>
+                                        <span id="contractMessageBoard"></span>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td width="40%" align="right">
+                                    <td width="20%" align="right">
                                         <label for="transferFrom">Ship From:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <td width="60%">
-                                        <select onchange="retrieveLocationVirtualStockLevel(this);"
+                                    <td width="40%">
+                                        <select disabled
+                                                onchange="retrieveLocationVirtualStockLevel(this);"
                                                 id="transferFrom"
                                                 name="transferFrom"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" selected>-Select Stock Source-</option>
-                                            <c:forEach items="${locationList}" var="locationsFromData">
-                                                <option value="${locationsFromData.locationId}">${locationsFromData.locationName} | ${locationsFromData.locationType.name}</option>
-                                            </c:forEach>
                                         </select>
                                     </td>
-
+                                    <td>
+                                        <span id="sourceStockMessageBoard"></span>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td width="40%" align="right">
+                                    <td width="20%" align="right">
                                         <label for="transferTo">Ship To:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <td width="60%">
+                                    <td width="40%">
                                         <select  disabled
                                                 id="transferTo"
                                                 name="transferTo"
@@ -138,14 +144,18 @@
                                         </select>
                                     </td>
 
+                                    <td>
+                                        <span id="destinationStockMessageBoard"></span>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td width="40%" align="right">
+                                    <td width="20%" align="right">
                                         <label for="volume">Volume:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
                                         <input tabindex="3"
+                                               size="5"
                                                disabled
                                                class="textfield_effect"
                                                name="volume"
@@ -155,6 +165,9 @@
                                                onkeyup="enableSaveButton('btnSave');"
                                                 />
                                     </td>
+                                    <td>
+                                        <span id="volumeMessageBoard"></span>
+                                    </td>
                                 </tr>
                             </table>
                         </FIELDSET>
@@ -163,7 +176,7 @@
             </tr>
             <tr >
                 <td  valign="top" id="contractDetails" style="display:none">
-                    <%--this section is displayed if the control already exists within the system--%>
+                    <%--this section is displayed when the contract is returned--%>
                         <hr width="100%" size="1" style="color:green;" align="center">
                     <table>
                         <tr>
@@ -187,11 +200,20 @@
                         </tr>
                         <tr>
                             <td align="right">
-                                <label><font size="1" face="Tahoma"><b>Client Name</b>:&nbsp; </font></label>
+                                <label><font size="1" face="Tahoma"><b>Client</b>:&nbsp; </font></label>
                             </td>
                             <td align="left">
                                 <label><font size="1" face="Tahoma"><span
                                         id="clientName"></span></font></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right">
+                                <label><font size="1" face="Tahoma"><b>Contractor</b>:&nbsp; </font></label>
+                            </td>
+                            <td align="left">
+                                <label><font size="1" face="Tahoma"><span
+                                        id="contractorName"></span></font></label>
                             </td>
                         </tr>
 
@@ -292,14 +314,105 @@
         }
     }
 
-    function loadContractClientLocations(field){
+    function retrieveContractData(field) {
+        var message;
+        var contractId = field.value;
+        var url = '<c:url value="actions/retrieve_contract_data.jsp?contractId="/>'+contractId;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var contract = JSON.parse(json);
+                        document.getElementById("contractNumber").innerHTML = contract[0].contractNumber;
+                        document.getElementById("contractDescription").innerHTML = contract[0].contractDescription;
+                        document.getElementById("clientName").innerHTML = contract[0].clientName;
+                        document.getElementById("contractorName").innerHTML = contract[0].contractorName;
+                        document.getElementById("transactionType").innerHTML = contract[0].transactionType;
+                        document.getElementById("unitPrice").innerHTML = contract[0].unitPrice;
+                        document.getElementById("contractVolume").innerHTML = contract[0].contractVolume;
+                        document.getElementById("deliveredVolume").innerHTML = contract[0].deliveredVolume;
+                        document.getElementById("productId").value = contract[0].productId;
+                        document.getElementById("productName").value = contract[0].productName;
+                        document.getElementById("contractDetails").style.display = 'block';
+                        message = contract[0].contractDescription;
+                        document.getElementById("contractMessageBoard").innerHTML = message;
+                        document.getElementById("contractMessageBoard").style.color = "black";
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
 
-        var supplyContractId = field.options[field.selectedIndex].value;
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function loadShipmentSourceLocations(field){
+
+        var contractId = field.value;
+        //now get the data we need
+        var transferFromField = document.getElementById("transferFrom");
+        transferFromField.disabled = false;
+        removeSelectBoxOptions(transferFromField);
+        var params = 'contractId='+contractId+'&type=source';
+        var url = '<c:url value="actions/retrieve_contract_locations_data.jsp?"/>'+params;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Stock Source-";
+                        transferFromField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            transferFromField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+
+    }
+
+    function loadShipmentDestinationLocations(field){
+
+        var contractId = field.value;
         //now get the data we need
         var transferToField = document.getElementById("transferTo");
         removeSelectBoxOptions(transferToField);
-        var params = 'supplyContractId='+supplyContractId;
-        var url = '<c:url value="actions/retrieve_contract_client_locations_data.jsp?"/>'+params;
+        var params = 'contractId='+contractId+'&type=destination';
+        var url = '<c:url value="actions/retrieve_contract_locations_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -340,45 +453,13 @@
 
     }
 
-
-    function retrieveContractData(field) {
-        var supplyContractId = field.value;
-        var url = '<c:url value="actions/retrieve_contract_data.jsp?supplyContractId="/>'+supplyContractId;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    var json = resultList[1];
-                    if (code == 0) {
-                        //update successful, refresh satellite grid
-                        var contract = JSON.parse(json);
-                        document.getElementById("contractNumber").innerHTML = contract[0].contractNumber;
-                        document.getElementById("contractDescription").innerHTML = contract[0].contractDescription;
-                        document.getElementById("clientName").innerHTML = contract[0].clientName;
-                        document.getElementById("transactionType").innerHTML = contract[0].transactionType;
-                        document.getElementById("unitPrice").innerHTML = contract[0].unitPrice;
-                        document.getElementById("contractVolume").innerHTML = contract[0].contractVolume;
-                        document.getElementById("deliveredVolume").innerHTML = contract[0].deliveredVolume;
-                        document.getElementById("productId").value = contract[0].productId;
-                        document.getElementById("contractDetails").style.display = 'block';
-                    }else{
-                        //not successful with update, notify user
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
-
     function retrieveLocationVirtualStockLevel(field) {
-        var locationId = field.options[field.selectedIndex].value;
+        var message;
+        var locationId = field.value;
         var productId = document.getElementById("productId").value;
+        var productName = document.getElementById("productName").value;
+        var transferFromField = document.getElementById("transferFrom");
+        var location = transferFromField.options[transferFromField.selectedIndex].text;
         var params = 'locationId='+locationId+'&productId='+productId;
         var url = '<c:url value="actions/retrieve_virtual_stock_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -403,12 +484,18 @@
                             document.getElementById("incomingQty").innerHTML = virtualStock[0].incomingQty;
                             document.getElementById("outgoingQty").innerHTML = virtualStock[0].outgoingQty;
                             document.getElementById("stockDetails").style.display = 'block';
+                            message = location+" "+productName+" stock is "+actualQty+".";
+                            document.getElementById("sourceStockMessageBoard").innerHTML = message;
+                            document.getElementById("sourceStockMessageBoard").style.color = "green";
+                            document.getElementById("volumeMessageBoard").innerHTML = " Limit shipment volume to "+actualQty;
                         }else{
                             document.getElementById("transferTo").disabled = true;
                             document.getElementById("volume").disabled = true;
                             document.getElementById("stockDetails").style.display = 'none';
-                            alert("This location does not have any stock of this commodity");
+                            message = location+" does not have any "+productName+" stock.";
 
+                            document.getElementById("sourceStockMessageBoard").innerHTML = message;
+                            document.getElementById("sourceStockMessageBoard").style.color = "red";
                         }
                     }else{
                         //not successful with update, notify user
@@ -420,37 +507,9 @@
         ajaxRequest.send(null);
     }
 
-
-    function setTransferFromName(field){
-        var transferFromField = document.getElementById("transferFrom");
-        transferFromField.value = field.options[field.selectedIndex].text;
-    }
-
     function setTransferToName(field){
         /*var transferToField = document.getElementById("transferTo");
          transferToField.value = field.options[field.selectedIndex].text;*/
-    }
-
-
-    function isBlank(str) {
-        return (!str || /^\s*$/.test(str));
-    }
-
-    function isEmpty(str) {
-        return (!str || 0 === str.length);
-    }
-
-    function tabOnEntry(element, fieldSize, nextElement) {
-        var value = element.value;
-        if (value.length == fieldSize) {
-            var next = document.getElementById(nextElement);
-            next.focus();
-        }
-        return true;
-    }
-
-    function blurField(field) {
-        field.blur();
     }
 
     function activateField(tag) {
@@ -523,13 +582,11 @@
         parent.loadNoContext();
     }
 
-
     function refreshForm() {
         document.supplyTransferForm.newTransferFrom.focus();
         clearFormFields();
         parent.moduleProgressOff();
     }
-
 
     function clearFormFields() {
         document.supplyTransferForm.vehicleRegistration.value = "";
@@ -578,16 +635,6 @@
     function initiateValidator() {
         frmValidator = new Validator("supplyTransferForm");
         frmValidator.EnableMsgsTogether();
-    }
-
-    function setupVehicleValidation(validator) {
-        validator.addValidation("vehicleRegistration", "req", "Please enter the vehicle's registration");
-        validator.addValidation("ownerCountry", "req", "Please enter the vehicle country of registration");
-        validator.addValidation("vehicleMake", "req", "Please enter the vehicle's make");
-        validator.addValidation("vehicleColor", "req", "Please enter a vehicle's color");
-        validator.addValidation("ownerName", "req", "Please enter the owner's name");
-        validator.addValidation("ownerAddress", "req", "Please enter the owner's address");
-        validator.addValidation("ownerTown", "req", "Please enter the owner's town of residence");
     }
 
     var frmValidator;

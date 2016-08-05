@@ -68,6 +68,7 @@
         pageContext.setAttribute("commodity", ProductType.COMMODITY);
         pageContext.setAttribute("input", ProductType.INPUT);
         pageContext.setAttribute("service", ProductType.SERVICE);
+        pageContext.setAttribute("purchasingService", ServicesType.PURCHASING.getType());
 
     %>
 
@@ -152,7 +153,7 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select onchange="loadContractTypeOrganizations(this.value);"
+                                        <select onchange="loadServiceTypeOrganizations(this.value);"
                                                 id="contractType"
                                                 name="contractType"
                                                 size="1"
@@ -187,7 +188,31 @@
                                                 name="productId"
                                                 size="1"
                                                 tabindex="2">
-                                            <option value="-1" selected>-Select Product-</option>
+                                            <option value="" selected>-Select Product-</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label  for="commodityCatalogId"><span id="commodityIdLabel">Select Commodity:</span><em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <sql:query var="commodityResultSet">
+                                        select c.*,cc.commodityCatalogId, cc.purchasePrice
+                                        from commodities c, commodities_catalog cc
+                                        where c.commodityId = cc.commodityId
+                                        AND cc.commodityTraderId =  ?
+                                        <sql:param value="${currentUser.organizationId}"/>
+                                    </sql:query>
+                                    <td width="40%">
+                                        <select disabled id="commodityCatalogId"
+                                                name="commodityCatalogId"
+                                                size="1"
+                                                tabindex="2">
+                                            <option value="" >-Select Commodity-</option>
+                                            <c:forEach items="${commodityResultSet.rows}" var="data">
+                                                <option value="${data.commodityCatalogId}">${data.commodityName} | <fmt:formatNumber type="currency" value="${data.purchasePrice}" currencySymbol="K"/></option>
+                                            </c:forEach>
                                         </select>
                                     </td>
                                 </tr>
@@ -215,9 +240,9 @@
                                     <td align="left">
                                         <input  type="checkbox"
                                                 tabindex="4"
-                                               class="textfield_effect"
-                                               name="syndicated"
-                                               id="syndicated"
+                                                class="textfield_effect"
+                                                name="syndicated"
+                                                id="syndicated"
                                                 value="isSyndicated"
                                                 />
                                     </td>
@@ -361,9 +386,16 @@
         var contractType = field.options[field.selectedIndex].innerHTML;
         var contractTypeLabel = document.getElementById("contractTypeLabel");
         contractTypeLabel.innerHTML = "Select "+contractType+" Type:";
+        var productIdLabel = document.getElementById("productIdLabel");
+        productIdLabel.innerHTML = "Select "+contractType.replace("Contract", "");
         //done with that, we move on to the next issue
         var contractTypeField = document.getElementById("contractType");
+        var contractorIdField = document.getElementById("contractorId");
+        var productIdField = document.getElementById("productId");
+
         removeOptions(contractTypeField);
+        removeOptions(contractorIdField);
+        removeOptions(productIdField);
         var dataUrl = "<c:url value="returnServicesOfProductTypeData.jsp"/>?productType="+field.options[field.selectedIndex].value;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -408,11 +440,14 @@
 
     }
 
-    function loadContractTypeOrganizations(serviceType){
+    function loadServiceTypeOrganizations(serviceType){
 
-        //save this field
         var contractorIdField = document.getElementById("contractorId");
         removeOptions(contractorIdField);
+        //display the commodities iff it is a PURCHASING type
+        if(serviceType=='${purchasingService}'){
+            document.getElementById("commodityCatalogId").disabled = false;
+        }
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -459,8 +494,9 @@
         //save this field
         var productIdField = document.getElementById("productId");
         var productType = document.getElementById("productType").value;
+        var contractType = document.getElementById("contractType").value;
         removeOptions(productIdField);
-        var organizationProductsUrl = "<c:url value="retrieveOrganizationProductsData.jsp"/>?productType="+productType+"&organizationId="+organizationId;
+        var organizationProductsUrl = "<c:url value="retrieveOrganizationProductsData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -482,7 +518,7 @@
                         //now begin to populate the list
                         var opt = document.createElement('option');
                         opt.value = "";
-                        opt.innerHTML = "-Select Product-";
+                        opt.innerHTML = "-Select-";
                         productIdField.appendChild(opt);
                         for (var i = 0; i < arrayLength; i++) {
                             opt = document.createElement('option');
@@ -511,120 +547,6 @@
     }
 
 
-    function isBlank(str) {
-        return (!str || /^\s*$/.test(str));
-    }
-
-    function isEmpty(str) {
-        return (!str || 0 === str.length);
-    }
-
-    function tabOnEntry(element, fieldSize, nextElement) {
-        var value = element.value;
-        if (value.length == fieldSize) {
-            var next = document.getElementById(nextElement);
-            next.focus();
-        }
-        return true;
-    }
-
-    function blurField(field) {
-        field.blur();
-    }
-
-    function setDocumentFieldValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var element = document.getElementById(tag);
-            element.value = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setFormSpanFieldValue(tag, text) {
-        try {
-            var spanField = document.getElementById(tag);
-            spanField.innerHTML = text;
-            return true;
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function getXmlValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            return value;
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setDocumentSpanValue(xmlObject, tag, span) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var spanField = document.getElementById(span);
-            spanField.innerHTML = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setFormSelectValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var element = document.getElementById(tag);
-            element.value = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function activateField(tag) {
-        var element = document.getElementById(tag);
-        element.className = element.className.replace('/(?:^|\s)textfield_effect_read_only(?!\S)/g', '');
-        element.className = "textfield_effect";
-        element.readonly = false;
-        element.onfocus = highlight;
-        element.onclick = highlight;
-    }
-
-    function deActivateField(tag) {
-        var element = document.getElementById(tag);
-        element.className = element.className.replace('/(?:^|\s)textfield_effect(?!\S)/g', '');
-        element.className = "textfield_effect_read_only";
-        element.onfocus = function () {
-            element.blur();
-        };
-        element.onclick = function () {
-            element.blur();
-        };
-        element.blur();
-        return true;
-    }
-
-    function containsData(data) {
-
-        if (typeof data !== 'object') {
-            if (!!data) {
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            return true;
-        }
-
-    }
 
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
@@ -639,6 +561,7 @@
     function submitForm() {
         parent.moduleProgressOn();
         var productType = document.getElementById("productType").value;
+        var commodityCatalogId = document.getElementById("commodityCatalogId").value;
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
@@ -658,8 +581,7 @@
             isSyndicated = true;
         }
 
-
-        var params = 'uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
+        var params = 'commodityCatalogId='+commodityCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

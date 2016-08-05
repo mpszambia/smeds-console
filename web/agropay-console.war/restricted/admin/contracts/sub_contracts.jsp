@@ -51,7 +51,7 @@
     var searchField, controlSearch = false;
     var filterText = "*";
     var stateMap;
-    var currentGridUrl = '<c:url value="sub_contracts_current_grid.jsp"/>';
+    var currentGridUrl = '<c:url value="sub_contracts_active_grid.jsp"/>';
     var completedGridUrl = '<c:url value="sub_contracts_completed_grid.jsp"/>';
 
 

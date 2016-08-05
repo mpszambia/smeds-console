@@ -7,7 +7,10 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
+<%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.google.gson.Gson" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.HashMap" %>
@@ -21,21 +24,33 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
     String output = "-4|Unknown error.";
+    long commodityId = 0;
+    String productName = null;
     try{
 
-        Long supplyContractId = Long.valueOf(request.getParameter("supplyContractId"));
-        Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(supplyContractId).getPayload();
+        Long contractId = Long.valueOf(request.getParameter("contractId"));
+        ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
+        Contract contract = contractResource.getById(contractId).getPayload();
+        if(contract.getContractType()== ServicesType.PURCHASING
+                || contract.getContractType()== ServicesType.COMMODITY_SUPPLY){
+            //we need to find out what product is being purchased
+            Commodity commodity = contractResource.getContractCommodity(contractId).getPayload();
+            commodityId = commodity.getCommodityId();
+            productName = commodity.getCommodityName();
+        }
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         map = new HashMap<String,String>();
         map.put("contractNumber",contract.getContractNumber());
         map.put("contractDescription",contract.getContractDescription());
         map.put("clientName",contract.getClient().getOrganizationName());
-        map.put("transactionType",contract.getTransactionType().getReadAbleValue());
+        map.put("contractorName",contract.getContractor().getOrganizationName());
+        map.put("transactionType",contract.getTransactionType().getReadableValue());
         map.put("unitPrice",contract.getUnitPrice());
         map.put("contractVolume",contract.getContractVolume());
         map.put("deliveredVolume",contract.getDeliveredVolume());
-        map.put("productId",contract.getProductId());
+        map.put("productId",commodityId);
+        map.put("productName",productName);
         jsonData.add(map);
 
         output = new Gson().toJson(jsonData);
@@ -44,6 +59,7 @@
         output = "-4|Internal server error. "+ex.getMessage()+".";
         ex.printStackTrace();
     }
+    System.out.println("output = " + output);
     out.print(output);
 
 %>

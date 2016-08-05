@@ -299,7 +299,7 @@
     %>
 
 </head>
-<body onload="setupCurrentContractsGrid();">
+<body onload="setupSyndicateContractsGrid();">
 <div id="divControlForm" style="position:absolute; width:100%; height:100%; overflow:auto; visibility:visible;">
     <form action="#" name="viewOFRForm" id="viewOFRForm" class="mpsform">
         <c:set var="dateFormat" value="dd MMM yyyy HH:mm"/>
@@ -427,16 +427,26 @@
                                 </td>
                                 <td align="left">
                                     <label><font size="1"
-                                                 face="Tahoma"><fmt:formatNumber
+                                                 face="Tahoma"><fmt:formatNumber type="currency" currencySymbol="K"
                                             value="${contract.unitPrice}"/></font></label>
                                 </td>
                             </tr>
                             <tr>
                                 <td align="right">
-                                    <label><font size="1" face="Tahoma"><b> Volume</b>:</font></label>
+                                    <label><font size="1" face="Tahoma"><b>Contract Volume</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${contract.contractVolume}</font></label>
+                                    <label><font size="1" face="Tahoma"><fmt:formatNumber groupingUsed="true"
+                                                                                          value="${contract.contractVolume}"/> ${contract.uom.readableValue}</font></label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right">
+                                    <label><font size="1" face="Tahoma"><b> Delivered Volume</b>:</font></label>
+                                </td>
+                                <td align="left">
+                                    <label><font size="1" face="Tahoma"><fmt:formatNumber groupingUsed="true"
+                                                                                          value="${contract.deliveredVolume}"/> ${contract.uom.readableValue}</font></label>
                                 </td>
                             </tr>
                             <tr>
@@ -490,7 +500,7 @@
     var dhxDataGridView;
     var checkBoxColumn = 5;
 
-    function setupCurrentContractsGrid() {
+    function setupSyndicateContractsGrid() {
 
         <c:if test="${contract.syndicated}"> //only display if the contract is syndicated
 
@@ -575,9 +585,6 @@
         //refresh the layout to suit the div adjustment
         dhxDataGridView.setSizes();
     }
-
-
-
 
     function clearSatelliteCheckBoxes(state){
         dhxDataGridView.forEachRow(function(id){

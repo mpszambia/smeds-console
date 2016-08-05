@@ -10,10 +10,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.google.gson.Gson" %>
-<%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.HashMap" %>
-<%@ page import="java.util.List" %>
-<%@ page import="java.util.Map" %>
+<%@ page import="java.util.*" %>
 
 
 <%
@@ -22,13 +19,20 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
     String output = "-4|Unknown error.";
-    Long supplyContractId  = Long.valueOf(request.getParameter("supplyContractId"));
+    Long contractId = Long.valueOf(request.getParameter("contractId"));
+    String type = request.getParameter("type");
+    Long organizationId = null;
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
-        Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(supplyContractId).getPayload();
-        Long clientId = contract.getClientId();
-        List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(clientId).getPayload().getValues();
+        Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+        if(Objects.equals(type, "source")){
+            organizationId = contract.getContractorId();
+        }else if(Objects.equals(type, "destination")){
+            organizationId = contract.getClientId();
+        }
+
+        List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(organizationId).getPayload().getValues();
         for (Location location : locations) {
 
             map = new HashMap<String,String>();

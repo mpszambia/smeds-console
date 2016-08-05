@@ -12,7 +12,6 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -30,7 +29,9 @@
     Statement statement = null;
     PreparedStatement transferPreparedStatement = null;
     PreparedStatement deliveredPreparedStatement = null;
+    PreparedStatement commodityPreparedStatement = null;
     ResultSet resultSet = null;
+    ResultSet commodityNameResultSet = null;
     ResultSet transferResultSet = null;
     ResultSet deliveredResultSet = null;
     // define variables from incoming columnValuesArray
@@ -61,8 +62,15 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
+
+        String commodityNameQuery = " SELECT ct.commodityName " +
+                " FROM commodities_catalog cct, commodities ct, contract_commodities cc " +
+                " WHERE cct.commodityId = ct.commodityId " +
+                " AND cct.commodityCatalogId = cc.commodityCatalogId " +
+                " AND cc.contractId = ?";
+
         String contractQuery = "SELECT c.*, client.organizationName as clientName, " +
-                " contractor.organizationName AS contractorName " +
+                " contractor.organizationName AS contractorName, s.serviceName " +
                 " FROM contracts c , organizations client, organizations contractor, services s " +
                 " WHERE c.contractorId = contractor.organizationId " +
                 " AND c.clientId = client.organizationId ";
@@ -86,6 +94,7 @@
                 " AND c.contractId = ?";
 
         transferPreparedStatement = connection.prepareStatement(transferCountQuery);
+        commodityPreparedStatement = connection.prepareStatement(commodityNameQuery);
 
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
@@ -122,6 +131,17 @@
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
+
+            if(contractType == ServicesType.PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
+                commodityPreparedStatement.setLong(1, contractId);
+                commodityNameResultSet = commodityPreparedStatement.executeQuery();
+                if (commodityNameResultSet.next()) {
+                    productName = commodityNameResultSet.getString("commodityName");
+                }
+            }else{
+                productName = resultSet.getString("serviceName");
+            }
+
             transferPreparedStatement.setLong(1,contractId);
             transferResultSet = transferPreparedStatement.executeQuery();
             if(transferResultSet.next()){
@@ -151,16 +171,16 @@
             out.println(contractType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println( (contractorName));
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println( (clientName));
+            out.println(contractorName);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(clientName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(effectiveDate));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(contractVolume));
             out.println("</cell>");
             out.println("<cell>");
             out.println(syndicated?"Yes":"No");
@@ -185,8 +205,15 @@
             if(transferResultSet!=null){
                 transferResultSet.close();
             }
+            if(commodityNameResultSet!=null){
+                commodityNameResultSet.close();
+            }
+
             if(transferPreparedStatement!=null){
                 transferPreparedStatement.close();
+            }
+            if(commodityPreparedStatement!=null){
+                commodityPreparedStatement.close();
             }
             if (statement != null)
                 statement.close();

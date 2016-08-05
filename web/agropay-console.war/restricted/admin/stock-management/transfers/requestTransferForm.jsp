@@ -1,10 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -41,15 +39,12 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.CREATE_STOCK_TRANSFER_URI;
-        String purchaseType = ServicesType.PURCHASING.getType();
         List<StockMovementType> stockMovementTypes = new ArrayList<StockMovementType>();
-
-        Collections.addAll(stockMovementTypes,StockMovementType.values());
-        stockMovementTypes.remove(StockMovementType.UNKNOWN);
+        stockMovementTypes.add(StockMovementType.INTER_DEPOT);
+        stockMovementTypes.add(StockMovementType.INTER_PROVINCIAL);
         pageContext.setAttribute("stockMovementTypes", stockMovementTypes);
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
-        pageContext.setAttribute("purchaseType", purchaseType);
         pageContext.setAttribute("time", (new Date()).getTime());
 
     %>
@@ -58,7 +53,7 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="#" name="requestNewStockMovement" id="requestNewStockMovement" class="mpsform">
+    <form method="POST" action="${transferCreationURL}" name="requestNewStockMovement" id="requestNewStockMovement" class="mpsform">
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -77,59 +72,45 @@
             <tr>
                 <%--Vehicle details here--%>
                 <td width="33%" valign="top">
-                    <div id="requestTransferForm" style="display:block">
+                    <div id="vehicleSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                             <legend>Stock Transfer Details</legend>
                             <table>
                                 <tr>
 
                                     <td width="40%" align="right">
-                                        <label for="commodityId">Product:<em><font
+                                        <label for="productId">Product:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="productResultSet">
-                                        SELECT commodityName, commodityId FROM commodities order by commodityName
+                                        SELECT productName, productId FROM products order by productName
                                     </sql:query>
                                     <td width="60%">
-                                        <select id="commodityId" name="commodityId" size="1" tabindex="2">
+                                        <select id="productId" name="productId" size="1" tabindex="2">
                                             <option value="" selected></option>
                                             <c:forEach items="${productResultSet.rows}" var="productsData">
                                                 <option
-                                                        value="${productsData.commodityId}">${productsData.commodityName}</option>
+                                                        value="${productsData.productId}">${productsData.productName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
 
                                 </tr>
                                 <tr>
+
                                     <td width="40%" align="right">
                                         <label for="stockMovementType">Stock Movement Type:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="60%">
-                                        <select  onchange="retrievePurchaseContracts(this);"
-                                                id="stockMovementType"
-                                                name="stockMovementType" size="1" tabindex="2">
+                                        <select id="stockMovementType" name="stockMovementType" size="1" tabindex="2">
                                             <option value="" selected></option>
                                             <c:forEach items="${stockMovementTypes}" var="stockMovementType">
                                                 <option value="${stockMovementType.type}">${stockMovementType.readableValue}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
-                                </tr>
-                                <tr id="purchaseContractRow" >
-                                    <td width="40%" align="right">
-                                        <label for="purchaseContractId">Select Contract:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td width="60%">
-                                        <select onchange="loadPurchaseContractLocations(this);"
-                                                id="purchaseContractId"
-                                                name="purchaseContractId"
-                                                size="1" tabindex="2">
-                                            <option value="" selected></option>
-                                        </select>
-                                    </td>
+
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
@@ -208,116 +189,161 @@
 </body>
 <script>
 
+
+    function isBlank(str) {
+        return (!str || /^\s*$/.test(str));
+    }
+
+    function isEmpty(str) {
+        return (!str || 0 === str.length);
+    }
+
+    function tabOnEntry(element, fieldSize, nextElement) {
+        var value = element.value;
+        if (value.length == fieldSize) {
+            var next = document.getElementById(nextElement);
+            next.focus();
+        }
+        return true;
+    }
+
+    function blurField(field) {
+        field.blur();
+    }
+    function setDocumentFieldValue(xmlObject, tag) {
+        try {
+            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
+            var element = document.getElementById(tag);
+            element.value = value;
+            return !isBlank(value);
+        }
+        catch (err) {
+            return false;
+        }
+    }
+
+    function setFormSpanFieldValue(tag, text) {
+        try {
+            var spanField = document.getElementById(tag);
+            spanField.innerHTML = text;
+            return true;
+        }
+        catch (err) {
+            return false;
+        }
+    }
+
+    function getXmlValue(xmlObject, tag) {
+        try {
+            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
+            return value;
+        }
+        catch (err) {
+            return false;
+        }
+    }
+
+    function setDocumentSpanValue(xmlObject, tag, span) {
+        try {
+            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
+            var spanField = document.getElementById(span);
+            spanField.innerHTML = value;
+            return !isBlank(value);
+        }
+        catch (err) {
+            return false;
+        }
+    }
+
+    function setBirthDateValue(xmlObject, tag) {
+        try {
+            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
+            var element = document.getElementById(tag);
+            element.value = value;
+            return !isBlank(value);
+        }
+        catch (err) {
+            return false;
+        }
+    }
+
+    function setFormSelectValue(xmlObject, tag) {
+        try {
+            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
+            var element = document.getElementById(tag);
+            element.value = value;
+            return !isBlank(value);
+        }
+        catch (err) {
+            return false;
+        }
+    }
+
+    function activateField(tag) {
+        var element = document.getElementById(tag);
+        element.className = element.className.replace('/(?:^|\s)textfield_effect_read_only(?!\S)/g', '');
+        element.className = "textfield_effect";
+        element.readonly = false;
+        element.onfocus = highlight;
+        element.onclick = highlight;
+    }
+
+    function deActivateField(tag) {
+        var element = document.getElementById(tag);
+        element.className = element.className.replace('/(?:^|\s)textfield_effect(?!\S)/g', '');
+        element.className = "textfield_effect_read_only";
+        element.onfocus = function () {
+            element.blur();
+        };
+        element.onclick = function () {
+            element.blur();
+        };
+        element.blur();
+        return true;
+    }
+
+    function containsData(data) {
+
+        if (typeof data !== 'object') {
+            if (!!data) {
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+
+    }
+
+
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
             parent.loadModuleContext();
+            clearFormFields();
         } else if (buttonId == 'btnSave') {
-            submitFormAjax();
+            submitForm();
         }
     }
 
-
-    function submitFormAjax(){
-
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        var a,b,c, d, e, f,g;
-        a = document.getElementById("purchaseContractId").value;
-        b = document.getElementById("transferFrom").value;
-        c = document.getElementById("transferTo").value;
-        d = document.getElementById("qty").value;
-        e = document.getElementById("commodityId").value;
-        f = document.getElementById("stockMovementType").value;
-        g = document.getElementById("createdBy").value;
-
-        var url = "<c:url value="actions/actionSaveCommodityTransfer.jsp"/>?a="+a+"&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f+"&g="+g;
-
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code == 0) {
-                        parent.refreshAll();
-                    } else {
-                        //not successful with create, notify user
-                        alert(resultList[1]);
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
+    function submitForm() {
+        //parent.moduleProgressOn();//sub_registration.jsp
+        document.requestNewStockMovement.submit();
     }
 
-    function closeForm(){
-        parent.loadNoContext();
-    }
-
-
-    function removeSelectBoxOptions(selectbox) {
-        var i;
-        for(i = selectbox.options.length - 1 ; i >= 0 ; i--){
-            selectbox.remove(i);
+    function saveStockMovement() {
+        var produceReceiptsField =  document.getElementById("produceReceipts");
+        var disbursementBranchId =  document.getElementById("disbursementBranchId");
+        if(disbursementBranchId<1){
+            alert("Please select a disbursing branch from the Satellite's banks.");
+            return false;
         }
-    }
-
-
-    function loadPurchaseContractLocations(field){
-
-        var supplyContractId = field.value;
-        //now get the data we need
-        var transferFromField = document.getElementById("transferFrom");
-        removeSelectBoxOptions(transferFromField);
-        var params = 'supplyContractId='+supplyContractId;
-        var url = '<c:url value="actions/retrieve_contract_provider_locations_data.jsp?"/>'+params;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    var json = resultList[1];
-                    if (code == 0) {
-                        //update successful, refresh satellite grid
-                        var organizations = JSON.parse(json);
-                        var arr = [];
-                        for(var x in organizations){
-                            arr.push(organizations[x]);
-                        }
-                        //now begin to populate the list
-                        var opt = document.createElement('option');
-                        opt.value = "";
-                        opt.innerHTML = "-Select Stock Source-";
-                        transferFromField.appendChild(opt);
-                        var arrayLength = arr.length;
-                        for (var i = 0; i < arrayLength; i++) {
-                            opt = document.createElement('option');
-                            opt.value = arr[i].id;
-                            opt.innerHTML = arr[i].name;
-                            transferFromField.appendChild(opt);
-                        }
-                    }else{
-                        //not successful with update, notify user
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-
-    }
-
-    function retrievePurchaseContracts(field) {
-        var contractType = field.value;
-        if(contractType=='<%=StockMovementType.CONTRACT.getType()%>') {
-            var purchaseContractField = document.getElementById("purchaseContractId");
-            var url = '<c:url value="actions/retrieve_contract_data.jsp?contractType=${purchaseType}"/>';
+        if(produceReceiptsField.value.length>0) {
+            moduleProgressOn();
+            var regionalOfficeId = document.getElementById('regionalOfficeId').value;
+            var branchBankId = document.getElementById('disbursementBranchId').value;
+            var produceReceipts = produceReceiptsField.value;
+            var url = "<c:url value="actions/actionSaveStockMovement.jsp"/>?produceReceipts="+produceReceipts+"&disbursementBranchId=" + branchBankId + '&regionalOfficeId=' + regionalOfficeId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -327,48 +353,63 @@
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        var json = resultList[1];
                         if (code == 0) {
-                            //update successful, refresh satellite grid
-                            var contracts = JSON.parse(json);
-                            var arr = [];
-                            for (var x in contracts) {
-                                arr.push(contracts[x]);
-                            }
-                            //now begin to populate the list
-                            var opt = document.createElement('option');
-                            opt.value = "";
-                            opt.innerHTML = "-Select Purchase Contract-";
-                            purchaseContractField.appendChild(opt);
-                            purchaseContractField.selectedIndex = 1;
-                            var arrayLength = arr.length;
-                            for (var i = 0; i < arrayLength; i++) {
-                                opt = document.createElement('option');
-                                opt.value = arr[i].contractId;
-                                opt.innerHTML = arr[i].contractNumber;
-                                purchaseContractField.appendChild(opt);
-                            }
+                            var bclCode = resultList[1];
+                            var msgBoard = document.getElementById('messageBoard');
+                            msgBoard.innerHTML = bclCode;
+                            msgBoard.style.color = bgSuccessColor;
+                            refreshBCLGrid();
                         } else {
-                            //not successful with update, notify user
+                            msgBoard.style.color = bgErrorColor;
+                            toolbar.enableItem('btnSave');
                         }
+                        moduleProgressOff();
                     }
+
                 }
             };
             ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
+        }else{
+            alert("Please select at least one PRCN to include in this BCL.")
         }
     }
 
+
+
     function refreshForm() {
         document.requestNewStockMovement.newTransferFrom.focus();
+        clearFormFields();
         parent.moduleProgressOff();
+    }
+
+
+    function clearFormFields() {
+        document.requestNewStockMovement.vehicleRegistration.value = "";
+        document.requestNewStockMovement.vehicleColor.value = "";
+        document.requestNewStockMovement.vehicleType.value = "";
+        document.requestNewStockMovement.vehicleMake.value = "";
+        document.requestNewStockMovement.controlNumber.value = "";
+        document.requestNewStockMovement.lastName.value = "";
+        document.requestNewStockMovement.firstName.value = "";
+        document.requestNewStockMovement.country.value = "";
+        document.requestNewStockMovement.licenseNumber.value = "";
+        document.requestNewStockMovement.ownerTown.value = "";
+        document.requestNewStockMovement.ownerAddress.value = "";
+        document.requestNewStockMovement.ownerName.value = "";
+        document.requestNewStockMovement.ownerCountry.value = "";
+        document.requestNewStockMovement.destinationPlace.value = "";
+        document.requestNewStockMovement.originationPlace.value = "";
+        document.requestNewStockMovement.cargoType.value = "";
+        document.requestNewStockMovement.driverIsRegistered.value = false;
+        document.requestNewStockMovement.vehicleIsRegistered.value = false;
     }
 
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
-        toolbar.setItemToolTip('btnSave', 'Save new stock transfer');
+        toolbar.setItemToolTip('btnSave', 'Save new vehicle');
         toolbar.addSeparator("sep", 1);
 
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
@@ -388,6 +429,16 @@
     function initiateValidator() {
         frmValidator = new Validator("requestNewStockMovement");
         frmValidator.EnableMsgsTogether();
+    }
+
+    function setupVehicleValidation(validator) {
+        validator.addValidation("vehicleRegistration", "req", "Please enter the vehicle's registration");
+        validator.addValidation("ownerCountry", "req", "Please enter the vehicle country of registration");
+        validator.addValidation("vehicleMake", "req", "Please enter the vehicle's make");
+        validator.addValidation("vehicleColor", "req", "Please enter a vehicle's color");
+        validator.addValidation("ownerName", "req", "Please enter the owner's name");
+        validator.addValidation("ownerAddress", "req", "Please enter the owner's address");
+        validator.addValidation("ownerTown", "req", "Please enter the owner's town of residence");
     }
 
 

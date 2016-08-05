@@ -50,7 +50,7 @@
                         " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime " +
                         " FROM stock_movements t, locations lf, locations lt, contracts c,contract_stock_movements cf " +
                         " WHERE lf.locationId = t.originId " +
-                        " AND  t.stockMovementType IN ('" + StockMovementType.SALES_FULFILLMENT.getType()+"')"+
+                        " AND  t.stockMovementType IN ('" + StockMovementType.CONTRACT_FULFILLMENT.getType()+"')"+
                         " AND lt.locationId = t.destinationId  "+
                         " AND c.contractId = cf.contractId  "+
                         " AND cf.stockMovementId = t.stockMovementId  ";

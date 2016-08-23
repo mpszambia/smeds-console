@@ -72,7 +72,7 @@
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,int,str,str,str,str,date");
+        dhxDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date");
         dhxDataGridView.setInitWidths("30,20,70,140,45,160,90,110,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.init();
@@ -89,7 +89,7 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(productColumn,["","","","#title","#stat_total","","","","",""]);
+        dhxDataGridView.groupBy(productColumn,["","","","","#stat_total","","","","",""]);
         dhxDataGridView.collapseAllGroups();
     }
 

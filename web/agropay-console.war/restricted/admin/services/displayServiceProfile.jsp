@@ -11,8 +11,8 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        Long productId = Long.valueOf(request.getParameter("productId"));
-        Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+        Long serviceId = Long.valueOf(request.getParameter("serviceId"));
+        Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(serviceId).getPayload();
         pageContext.setAttribute("input",input);
     %>
 
@@ -139,7 +139,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${input.inputId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?serviceId=${input.inputId}&serviceId=1"/>","xml");
     }
 
     function doOnLoad() {
@@ -153,29 +153,20 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "120px");
-        dhxTabbar.addTab("stockTab", "Stock Dashboard", "120px");
-        dhxTabbar.addTab("salesTab", "Sales Dashboard", "120px");
-        dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
+        dhxTabbar.addTab("serviceTab", "Service Dashboard", "120px");
+        dhxTabbar.addTab("serviceGraphTab", "Service Graph", "120px");
         dhxTabbar.addTab("farmersTab", "Purchasing Farmers", "150");
-        dhxTabbar.addTab("schemesTab", "Input Schemes", "100px");
-        dhxTabbar.addTab("inputDisbursementsTab", "Scheme Disbursements", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpStockDashboardTab('stockTab',dhxTabbar);
-        setUpSalesDashboardTab('salesTab',dhxTabbar);
-        setUpDistributionLinkagesTab('distributionTab',dhxTabbar);
+        setUpStockDashboardTab('serviceTab',dhxTabbar);
+        setUpDistributionLinkagesTab('serviceGraphTab',dhxTabbar);
         setUpFarmersTab('farmersTab',dhxTabbar);
-        setUpInputSchemesTab('schemesTab',dhxTabbar);
-        setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
-        dhxTabbar.setTabActive('stockTab');
-        dhxTabbar.setTabActive('salesTab');
-        dhxTabbar.setTabActive('distributionTab');
-        dhxTabbar.setTabActive('schemesTab');
-        dhxTabbar.setTabActive('inputDisbursementsTab');
+        dhxTabbar.setTabActive('serviceTab');
+        dhxTabbar.setTabActive('serviceGraphTab');
         dhxTabbar.setTabActive('farmersTab');
 
         setLastViewedTab(dhxTabbar);
@@ -190,12 +181,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         if(activeTab){
             if(activeTab.indexOf('detailsTab')>-1){
                 tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('stockTab')>-1){
-                tabbar.setTabActive('stockTab');
+            }else if(activeTab.indexOf('serviceTab')>-1){
+                tabbar.setTabActive('serviceTab');
             }else if(activeTab.indexOf('salesTab')>-1){
                 tabbar.setTabActive('salesTab');
-            }else if(activeTab.indexOf('distributionTab')>-1){
-                tabbar.setTabActive('distributionTab');
+            }else if(activeTab.indexOf('serviceGraphTab')>-1){
+                tabbar.setTabActive('serviceGraphTab');
             }else if(activeTab.indexOf('monitoringTab')>-1){
                 tabbar.setTabActive('monitoringTab');
             }else if(activeTab.indexOf('schemesTab')>-1){
@@ -225,34 +216,29 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        detailsCell.attachURL("<c:url value="details/displayInputDetails.jsp?productId=${param.productId}"/>");
+        detailsCell.attachURL("<c:url value="details/displayServiceDetails.jsp?serviceId=${param.serviceId}"/>");
     }
 
     function setUpStockDashboardTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="stock-dashboard/sub_input_dashboard.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="service-dashboard/sub_input_dashboard.jsp?serviceId=${param.serviceId}"/>");
     }
-    function setUpSalesDashboardTab(name,tabbar) {
-        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
-        dashboardCell = dhxDashboardTab.cells('a');
-        dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="sales-dashboard/sub_input_sales_dashboard.jsp?productId=${param.productId}"/>");
-    }
+
 
     function setUpDistributionLinkagesTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="distribution-linkages/distributionLinkages.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="service-contracts/serviceLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?productId=${param.productId}"/>");
+        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?serviceId=${param.serviceId}"/>");
 
     }
 
@@ -260,7 +246,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDisbursementsTab = tabbar.cells(name).attachLayout("1C");
         disbursementsCell = dhxDisbursementsTab.cells('a');
         disbursementsCell.hideHeader();
-        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_input_disbursements.jsp?productId=${param.productId}"/>");
+        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_input_disbursements.jsp?serviceId=${param.serviceId}"/>");
 
     }
 
@@ -268,14 +254,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="input-schemes/sub_input_schemes.jsp?productId=${param.productId}"/>");
+        purchasingCell.attachURL("<c:url value="input-schemes/sub_input_schemes.jsp?serviceId=${param.serviceId}"/>");
     }
 
     function setUpFarmersTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="farmers/sub_input_farmers.jsp?inputName=${input.inputName}&productId=${param.productId}&moduleImage=${param.moduleImage}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_service_farmers.jsp?inputName=${input.inputName}&serviceId=${param.serviceId}&moduleImage=${param.moduleImage}"/>");
     }
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {
@@ -314,10 +300,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhtmlxWin.close();
     }
 
-    function createNewLocation(productId){
-        if(productId>0){
+    function createNewLocation(serviceId){
+        if(serviceId>0){
             //save this field
-            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?productId=${param.productId}";
+            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?serviceId=${param.serviceId}";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -331,7 +317,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                         var newValue = resultList[1];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                            displayDealerDetails(productId);
+                            displayDealerDetails(serviceId);
                         }else{
                             //not successful with update, notify user
                         }
@@ -348,8 +334,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         }
     }
 
-    function displaySchemeDetails(productId){
-        parent.displaySchemeDetails(productId);
+    function displaySchemeDetails(serviceId){
+        parent.displaySchemeDetails(serviceId);
     }
 
     function saveFieldValue(field){
@@ -360,7 +346,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             if(ifFieldValueChanged(field,"tempField")){
                 //moduleProgressOn();
                 //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?productId=${param.productId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {

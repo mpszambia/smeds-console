@@ -40,19 +40,11 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         List<Organization> organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
-        //List<AgroServiceType> requiredValues = ConsoleApplicationCore.getInstance().getAgroServicesResource().getAllAgroServiceTypes().getPayload().getValues();
-
         ProductType productType = ProductType.SERVICE;
         List<ServicesType> servicesTypes = new ArrayList<ServicesType>();
         Collections.addAll(servicesTypes, ServicesType.values());
-        List<ServicesType> requiredValues = new ArrayList<ServicesType>();
-        for(ServicesType servicesType : servicesTypes){
-            if(productType.getServices().contains(servicesType)){
-                requiredValues.add(servicesType);
-            }
-        }
         pageContext.setAttribute("organizations", organizations);
-        pageContext.setAttribute("serviceTypes", requiredValues);
+        pageContext.setAttribute("serviceTypes", servicesTypes);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
 
@@ -132,6 +124,7 @@
                                             rows="4" cols="50"
                                             name="serviceDescription"
                                             id="serviceDescription"
+                                            onkeyup="restrictIllegalChars(this);"
                                             onfocus="highlight(event);">
                                            </textarea>
                                 </td>

@@ -68,7 +68,7 @@
         pageContext.setAttribute("commodity", ProductType.COMMODITY);
         pageContext.setAttribute("input", ProductType.INPUT);
         pageContext.setAttribute("service", ProductType.SERVICE);
-        pageContext.setAttribute("purchasingService", ServicesType.PURCHASING.getType());
+        pageContext.setAttribute("purchasingService", ServicesType.COMMODITY_PURCHASING.getType());
 
     %>
 
@@ -209,7 +209,7 @@
                                                 name="commodityCatalogId"
                                                 size="1"
                                                 tabindex="2">
-                                            <option value="" >-Select Commodity-</option>
+                                            <option value="-1" >-Select Commodity-</option>
                                             <c:forEach items="${commodityResultSet.rows}" var="data">
                                                 <option value="${data.commodityCatalogId}">${data.commodityName} | <fmt:formatNumber type="currency" value="${data.purchasePrice}" currencySymbol="K"/></option>
                                             </c:forEach>
@@ -219,11 +219,13 @@
 
                                 <tr>
                                     <td width="40%" align="right" valign="top">
-                                        <label for="contractDescription">Description:<em><font
+                                        <label for="contractDescription"> Contract Description:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
                                         <textarea tabindex="3"
+                                                  onkeyup="restrictIllegalChars(this);"
+                                                  onchange="restrictIllegalChars(this);"
                                                   onfocus="highlight(event);"
                                                   name="contractDescription"
                                                   id="contractDescription"
@@ -273,7 +275,8 @@
                                         <input tabindex="3"
                                                id="contractVolume"
                                                name="contractVolume"
-                                               maxlength="20"
+                                               maxlength="10"
+                                               size="10"
                                                value="0"
                                                onfocus="highlight(event);"/>
                                     </td>
@@ -288,6 +291,7 @@
                                                id="unitPrice"
                                                name="unitPrice"
                                                maxlength="10"
+                                               size="10"
                                                value="0"
                                                onfocus="highlight(event);"/>
                                     </td>

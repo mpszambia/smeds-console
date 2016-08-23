@@ -52,7 +52,7 @@
             dhxDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
             dhxDataGridView.setInitWidths("120,120,180,40,68,60,*");
             dhxDataGridView.setColAlign("left");
-            dhxDataGridView.setColSorting("str,str,str,int,int,iny,date");
+            dhxDataGridView.setColSorting("str,str,str,int,int,int,date");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", displayExistingConfirmationList);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);

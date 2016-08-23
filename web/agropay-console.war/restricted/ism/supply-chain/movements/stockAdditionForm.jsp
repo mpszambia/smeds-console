@@ -312,24 +312,16 @@
     }
 
 
-
     function submitFormAjax(){
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var a,b, c, d, e, f;
         a = document.getElementById("createdBy").value;
-        alert('a='+a);
         b = document.getElementById("organizationId").value;
-        alert('b='+b);
         c = document.getElementById("productId").value;
-        alert('c='+c);
         d = document.getElementById("qty").value;
-        alert('d='+d);
         e = document.getElementById("stockMovementType").value;
-        alert('e='+e);
         f = document.getElementById("destinationId").value;
-        alert('f='+f);
-
 
         var url = "<c:url value="actions/actionSaveStockAddition.jsp"/>?a="+a+"&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f;
 
@@ -350,7 +342,6 @@
                 }
             }
         };
-        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

@@ -31,7 +31,7 @@
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
         Contract contract = contractResource.getById(contractId).getPayload();
-        if(contract.getContractType()== ServicesType.PURCHASING
+        if(contract.getContractType()== ServicesType.COMMODITY_PURCHASING
                 || contract.getContractType()== ServicesType.COMMODITY_SUPPLY){
             //we need to find out what product is being purchased
             Commodity commodity = contractResource.getContractCommodity(contractId).getPayload();

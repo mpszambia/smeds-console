@@ -35,7 +35,7 @@
 
 		while (rs.next()) {
 			volume = rs.getLong("totalVolume");
-			transactionClass = GlobalTransactionClass.resolve(rs.getString("transactionClass")).getReadAbleValue();
+			transactionClass = GlobalTransactionClass.resolve(rs.getString("transactionClass")).getReadableValue();
 			String transactionType = rs.getString("transactionType");
 			out.println("<item id='" + transactionType+"@"+transactionClass + "'>");
 			out.println("<volume>");

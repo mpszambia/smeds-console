@@ -7,7 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.AgroPayTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -41,7 +41,7 @@
         count = "100";
     }
 
-    AgroPayTransactionStatus currentStatus = null;
+    GlobalTransactionStatus currentStatus = null;
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
@@ -80,16 +80,16 @@
         double unitPriceAtSale = 0;
         String contextPath = application.getContextPath();
         Boolean active = false;
-        AgroPayTransactionStatus status = null;
+        GlobalTransactionStatus status = null;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             lineItemId = resultSet.getLong("lineItemId");
             productId = resultSet.getString("inputName");
-            status = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
+            status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             quantity = resultSet.getInt("quantity");
             unitPriceAtSale = resultSet.getDouble("unitPriceAtSale");
-            if (status == AgroPayTransactionStatus.PROCESSED) {
+            if (status == GlobalTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

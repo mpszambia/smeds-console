@@ -74,8 +74,14 @@
             locationId = agroDealer.getOrganizationId();
             dealerName = agroDealer.getOrganizationName();
             headOffice  = agroDealer.getHeadOffice();
-            districtName = headOffice.getDistrictName();
-            town = headOffice.getTownName();
+            if(headOffice!=null) {
+                districtName = headOffice.getDistrictName();
+                town = headOffice.getTownName();
+            }else{
+                districtName = "-";
+                town = "-";
+            }
+
             type = agroDealer.getOrganizationType().getName();
             if (agroDealer.getActive()) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -95,7 +101,7 @@
             out.println(dealerName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(districtName+" District");
+            out.println(districtName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(town);

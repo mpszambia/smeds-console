@@ -130,7 +130,7 @@
             out.println(StringEscaper.escapeXMLForMozilla(transferTo));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(currentStatus.getReadAbleValue()));
+            out.println(StringEscaper.escapeXMLForMozilla(currentStatus.getReadableValue()));
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

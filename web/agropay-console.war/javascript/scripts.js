@@ -571,7 +571,8 @@ function makePhone(formName, elementName, phoneValue, elementClass, tabIndex1, t
 
 }
 
-function restrictIllegalChars() {
+function restrictIllegalChars(myfield) {
+    myfield.value = myfield.value.replace(/([^0-9A-Z\/])/g, "");
 
 
 }
@@ -677,6 +678,7 @@ function checkel(which) {
     else
         return false;
 }
+
 function highlight(e) {
     eventobj = ns6 ? e.target : event.srcElement;
     if (previous != '') {

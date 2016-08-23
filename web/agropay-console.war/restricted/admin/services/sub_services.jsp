@@ -152,7 +152,6 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
@@ -186,8 +185,8 @@
         }
     }
 
-    function displayInputDetails(productId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayServiceProfile.jsp"/>?productId=" + productId);
+    function displayServiceDetails(serviceId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayServiceProfile.jsp"/>?serviceId=" + serviceId);
     }
 
     function loadAddServiceForm() {
@@ -205,7 +204,6 @@
     function moduleProgressOff() {
         dhxModuleLayout.progressOff();
     }
-
 
     function childProgressOn() {
         dhxLayoutCenter.cells("b").progressOn();

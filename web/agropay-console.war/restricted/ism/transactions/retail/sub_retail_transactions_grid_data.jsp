@@ -7,7 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.AgroPayTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -40,7 +40,7 @@
         count = "100";
     }
 
-    AgroPayTransactionStatus currentStatus = null;
+    GlobalTransactionStatus currentStatus = null;
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
@@ -97,7 +97,7 @@
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
-        AgroPayTransactionStatus status = null;
+        GlobalTransactionStatus status = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             transactionId = resultSet.getLong("transactionId");
@@ -114,10 +114,10 @@
             transactionTotal = resultSet.getDouble("transactionTotal");
             ufirst = resultSet.getString("ufirst");
             ulast = resultSet.getString("ulast");
-            status = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
-            currentStatus = AgroPayTransactionStatus.resolve(resultSet.getString("status"));
+            status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
+            currentStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
-            if (status == AgroPayTransactionStatus.PROCESSED) {
+            if (status == GlobalTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -165,7 +165,7 @@
             out.println(dateFormat.format(receiptDate.toDate()));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(currentStatus.getReadAbleValue());
+            out.println(currentStatus.getReadableValue());
             out.println("</cell>");
             out.println("</row>");
         }

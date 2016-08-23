@@ -30,7 +30,7 @@
     Long serviceRecipientId = Long.valueOf(request.getParameter("serviceRecipientId"));
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    ServicesType distributionOrganizationServiceType = ServicesType.DISTRIBUTION;
+    ServicesType distributionOrganizationServiceType = ServicesType.INPUT_DISTRIBUTION;
 
 
     if (posStart == null) {

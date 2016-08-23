@@ -25,7 +25,7 @@
         Service agroService = new Service();
         agroService.setServiceName(serviceName);
         agroService.setServiceDescription(serviceDescription);
-        agroService.setOrganizationServiceType(serviceType);
+        agroService.setServicesType(serviceType);
         agroService.setServiceProviderId(serviceProvider);
         agroService.setCreatedBy(currentUser.getUserId());
         agroService.setActive(true);

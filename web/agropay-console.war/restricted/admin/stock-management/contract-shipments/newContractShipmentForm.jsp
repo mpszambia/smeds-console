@@ -43,7 +43,7 @@
         pageContext.setAttribute("transferType", StockMovementType.CONTRACT_FULFILLMENT.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
-        pageContext.setAttribute("purchasing", ServicesType.PURCHASING);
+        pageContext.setAttribute("purchasing", ServicesType.COMMODITY_PURCHASING);
         pageContext.setAttribute("supply", ServicesType.COMMODITY_SUPPLY);
         pageContext.setAttribute("time", (new Date()).getTime());
 

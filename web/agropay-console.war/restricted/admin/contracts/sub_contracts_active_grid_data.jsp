@@ -30,14 +30,17 @@
     PreparedStatement transferPreparedStatement = null;
     PreparedStatement deliveredPreparedStatement = null;
     PreparedStatement commodityPreparedStatement = null;
+    PreparedStatement inputPreparedStatement = null;
     ResultSet resultSet = null;
     ResultSet commodityNameResultSet = null;
+    ResultSet inputNameResultSet = null;
     ResultSet transferResultSet = null;
     ResultSet deliveredResultSet = null;
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
+    Boolean all = Boolean.valueOf(request.getParameter("all"));
 
     if (posStart == null) {
         posStart = "0";
@@ -69,11 +72,34 @@
                 " AND cct.commodityCatalogId = cc.commodityCatalogId " +
                 " AND cc.contractId = ?";
 
-        String contractQuery = "SELECT c.*, client.organizationName as clientName, " +
-                " contractor.organizationName AS contractorName, s.serviceName " +
-                " FROM contracts c , organizations client, organizations contractor, services s " +
-                " WHERE c.contractorId = contractor.organizationId " +
-                " AND c.clientId = client.organizationId ";
+        String inputNameQuery = " SELECT inp.inputName " +
+                " FROM inputs inp, contract_inputs ci " +
+                " WHERE ci.inputId = inp.inputId " +
+                " AND ci.contractId = ?";
+
+        String contractQuery = null;
+
+        System.out.println("all = " + all);
+
+        if(all) {
+            contractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName" +
+                    " contractors.organizationName AS contractorName  " +
+                    " FROM contracts c , organizations clients, organizations contractors,services s " +
+                    " WHERE c.contractorId = contractors.organizationId " +
+                    " AND c.clientId = clients.organizationId "+
+                    " AND c.contractId = contractors.organizationId "+
+                    " AND s.serviceId = c.productId ";
+
+        }else {
+
+            contractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName   " +
+                    " FROM contracts c , organizations clients, organizations contractors,services s  " +
+                    " WHERE (c.clientId =   " +organizationId+
+                    " OR c.contractorId =    " +organizationId+")"+
+                    " AND clients.organizationId = c.clientId " +
+                    " AND contractors.organizationId = c.contractorId "+
+                    " AND s.serviceId = c.productId ";
+        }
 
 
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
@@ -91,14 +117,15 @@
                 " FROM TRANSFER_REQUESTS tr, contract_stock_movements ctr, CONTRACTS c " +
                 " WHERE tr.requestId = ctr.stockMovementId " +
                 " AND c.contractId = ctr.contractId " +
-                " AND c.contractId = ?";
+                " AND c.contractId = ? ";
 
         transferPreparedStatement = connection.prepareStatement(transferCountQuery);
         commodityPreparedStatement = connection.prepareStatement(commodityNameQuery);
+        inputPreparedStatement = connection.prepareStatement(inputNameQuery);
 
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
-            String fieldConstraint = " AND (client.organizationName LIKE '%" + searchValue + "%' OR contractor.organizationName LIKE  '%" + searchValue + "%')";
+            String fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
             contractQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -126,17 +153,24 @@
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
             contractType = ServicesType.resolve(resultSet.getString("contractType"));
+            System.out.println("contractType = " + contractType);
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
 
-            if(contractType == ServicesType.PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
+            if(contractType == ServicesType.COMMODITY_PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
                 commodityPreparedStatement.setLong(1, contractId);
                 commodityNameResultSet = commodityPreparedStatement.executeQuery();
                 if (commodityNameResultSet.next()) {
                     productName = commodityNameResultSet.getString("commodityName");
+                }
+            }else if(contractType == ServicesType.INPUT_DISTRIBUTION || contractType == ServicesType.INPUT_SUPPLY) {
+                inputPreparedStatement.setLong(1, contractId);
+                inputNameResultSet = inputPreparedStatement.executeQuery();
+                if (inputNameResultSet.next()) {
+                    productName = inputNameResultSet.getString("inputName");
                 }
             }else{
                 productName = resultSet.getString("serviceName");
@@ -208,12 +242,18 @@
             if(commodityNameResultSet!=null){
                 commodityNameResultSet.close();
             }
+            if(inputNameResultSet!=null){
+                inputNameResultSet.close();
+            }
 
             if(transferPreparedStatement!=null){
                 transferPreparedStatement.close();
             }
             if(commodityPreparedStatement!=null){
                 commodityPreparedStatement.close();
+            }
+            if(inputPreparedStatement!=null){
+                inputPreparedStatement.close();
             }
             if (statement != null)
                 statement.close();

@@ -7,13 +7,14 @@
 <%
 
     String html = "0|";
+    String message = "";
     try {
         String productType = request.getParameter("productType");
         Long commodityCatalogId = Long.valueOf(request.getParameter("commodityCatalogId"));
         Long contractorId = Long.valueOf(request.getParameter("contractorId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
         Long productId = Long.valueOf(request.getParameter("productId"));
-        String contractDescription = request.getParameter("contractDescription");
+        String contractDescription =  request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
         Integer contractVolume = Integer.valueOf(request.getParameter("contractVolume"));
@@ -28,12 +29,25 @@
         RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
         if(restResponse.isSuccess()){
             Contract contract = restResponse.getPayload();
-            if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.PURCHASING) {
+            message = restResponse.getMessage();
+            RestResponse<Long> longResponse = null;
+            if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.COMMODITY_PURCHASING) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                RestResponse<Long> longResponse = contractResource.registerContractCommodity(commodityCatalogId, contract.getContractId());
+                longResponse = contractResource.registerContractCommodity(commodityCatalogId, contract.getContractId());
+                if(!longResponse.isSuccess()){
+                    message = longResponse.getMessage();
+                }
+
+            }
+            if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
+                ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
+                longResponse = contractResource.registerContractInput(productId, contract.getContractId());
+                if(!longResponse.isSuccess()){
+                    message = longResponse.getMessage();
+                }
             }
         }
-        html = html+restResponse.getMessage();
+        html = html+message;
     } catch (Exception ex) {
         ex.printStackTrace();
         html = "-1|"+ex.getMessage();

@@ -9,10 +9,10 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.InputOrderStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -27,10 +27,10 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");//this is an absolute must for Mozilla family.
 
-    Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -57,7 +57,8 @@
                 " WHERE po.inputId = inp.inputId " +
                 " AND po.destLocationId = l.locationId " +
                 " AND it.typeId = inp.inputType " +
-                " AND o.organizationId = l.parentOrganizationId";
+                " AND o.organizationId = l.parentOrganizationId "+
+                " AND inp.productOwner = "+currentUser.getOrganizationId();
         String userConstraint = "";
         stockMovementsQuery += userConstraint;
 

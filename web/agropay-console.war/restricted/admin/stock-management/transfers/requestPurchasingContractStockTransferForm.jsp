@@ -41,7 +41,7 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.CREATE_STOCK_TRANSFER_URI;
-        String purchaseType = ServicesType.PURCHASING.getType();
+        String purchaseType = ServicesType.COMMODITY_PURCHASING.getType();
         List<StockMovementType> stockMovementTypes = new ArrayList<StockMovementType>();
 
         Collections.addAll(stockMovementTypes,StockMovementType.values());

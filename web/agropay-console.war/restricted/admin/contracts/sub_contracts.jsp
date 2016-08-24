@@ -101,7 +101,8 @@
 
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
-        layout.cells("a").setWidth(1200);
+        var width = screen.availWidth;
+        layout.cells("a").setWidth(width/1.65);
 
         layout.cells("b").hideHeader();
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");

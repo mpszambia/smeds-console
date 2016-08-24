@@ -40,7 +40,7 @@
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
-    Boolean all = Boolean.valueOf(request.getParameter("all"));
+    Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
 
     if (posStart == null) {
         posStart = "0";
@@ -79,9 +79,7 @@
 
         String contractQuery = null;
 
-        System.out.println("all = " + all);
-
-        if(all) {
+        if(globalContracts) {
             contractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName" +
                     " contractors.organizationName AS contractorName  " +
                     " FROM contracts c , organizations clients, organizations contractors,services s " +

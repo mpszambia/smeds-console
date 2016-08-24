@@ -9,7 +9,6 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -40,13 +39,13 @@
         count = "100";
     }
 
-    GlobalTransactionStatus currentStatus = null;
+    GlobalTransactionStatus lineStatus = null;
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT tt.*,rti.quantity, l.locationName,u.firstName as ufirst, u.lastName as ulast, contractNumber , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
+                "SELECT tt.*,rti.quantity,rti.status AS lineStatus, l.locationName,u.firstName as ufirst, u.lastName as ulast, contractNumber , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
                         " FROM retail_transactions tt " +
                         " JOIN retail_transaction_items rti " +
                         " ON tt.transactionId = rti.parentSaleId  " +
@@ -74,10 +73,6 @@
             transactionsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
-
-
-
-
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -94,7 +89,7 @@
         statement = connection.createStatement();
 
         resultSet = statement.executeQuery(transactionsQuery);
-        int transactionTotal = 0;
+        int quantity = 0;
         long transactionId, qty;
         String ulast,ufirst,first, last, saleType,receiptNumber, locationName, terminalId, contractNumber;
         DateTime receiptDate;
@@ -102,7 +97,6 @@
         Boolean active = false;
         String img = null;
         RetailTransactionType retailTransactionType = null;
-        GlobalTransactionStatus status = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             transactionId = resultSet.getLong("transactionId");
@@ -110,18 +104,17 @@
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
 
-
             contractNumber = resultSet.getString("contractNumber");
             first = resultSet.getString("firstName");
             last = resultSet.getString("lastName");
 
             retailTransactionType = RetailTransactionType.resolve(resultSet.getString("saleType"));
-            transactionTotal = resultSet.getInt("quantity");
+            quantity = resultSet.getInt("quantity");
             ufirst = resultSet.getString("ufirst");
             ulast = resultSet.getString("ulast");
-            currentStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
+            lineStatus = GlobalTransactionStatus.resolve(resultSet.getString("lineStatus"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
-            if (currentStatus == GlobalTransactionStatus.PROCESSED) {
+            if (lineStatus == GlobalTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -143,33 +136,14 @@
             out.println("<cell>");
             out.println(retailTransactionType.getReadableValue());
             out.println("</cell>");
-
-
-            if(retailTransactionType==RetailTransactionType.E_MONEY){
-                out.println("<cell>");
-                out.println(first+" "+last);
-                out.println("</cell>");
-            }
-
-            if(retailTransactionType==RetailTransactionType.SCHEME_LOAN){
-                out.println("<cell>");
-                out.println(contractNumber);
-                out.println("</cell>");
-                out.println("<cell>");
-                out.println(first+" "+last);
-                out.println("</cell>");
-            }
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(transactionTotal,false));
+            out.println(quantity);
             out.println("</cell>");
             out.println("<cell>");
             out.println(ufirst+" "+ulast);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(currentStatus.getReadableValue());
             out.println("</cell>");
             out.println("</row>");
         }

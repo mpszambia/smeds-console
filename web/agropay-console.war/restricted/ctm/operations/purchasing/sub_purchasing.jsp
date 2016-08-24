@@ -75,14 +75,15 @@
         /**
          * Filter toolbar
          */
-        loadSubOrderGrid();
+        loadPurchasingGrid();
         return true;
     }
 
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
+        var availWidth = screen.availWidth;
+        layout.cells("a").setWidth(availWidth/1.75);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
@@ -92,7 +93,7 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
     }
 
-    function loadSubOrderGrid() {
+    function loadPurchasingGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Receipts");
@@ -179,7 +180,7 @@
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadSubOrderGrid();
+                loadPurchasingGrid();
             }
                 break;
 

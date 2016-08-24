@@ -35,11 +35,11 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
 
 <script type="text/javascript">
 
@@ -75,10 +75,10 @@
         dhxContractTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
         dhxContractTransactionsDataGridView.setColSorting("na,str,str,str,str,int,str,date");
         dhxContractTransactionsDataGridView.setInitWidths("20,100,180,100,60,40,80,*");
-        dhxContractTransactionsDataGridView.setColAlign("left");
-        dhxContractTransactionsDataGridView.init();
+        dhxContractTransactionsDataGridView.setColAlign("left,left,left,left,left,left,right,right");
         dhxContractTransactionsDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxContractTransactionsDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxContractTransactionsDataGridView.init();
         dhxContractTransactionsDataGridView.loadXML(gridData);
 
     }
@@ -97,8 +97,11 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxContractTransactionsDataGridView.groupBy(columnGrouping);
-        dhxContractTransactionsDataGridView.collapseAllGroups();
+        dhxContractTransactionsDataGridView.groupBy(columnGrouping,["","","#title","","","#stat_total","",""]);
+        //dhxContractTransactionsDataGridView.groupBy(columnGrouping);
+        if(dhxContractTransactionsDataGridView.rows()>25) {
+            dhxContractTransactionsDataGridView.collapseAllGroups();
+        }
 
     }
 
@@ -125,7 +128,7 @@
         /**
          * Filter toolbar
          */
-     setupContractTransactionsGrid()
+     setupContractTransactionsGrid();
         return true;
     }
     
@@ -194,7 +197,6 @@
         dhxModuleLayout.cells("a").attachURL(gridData);
     }
 
-
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
@@ -218,7 +220,6 @@
     function showSchemeInputDisbursements() {
         dhxModuleLayout.cells("a").attachURL("<c:url value="viewSchemeInputDisbursements.jsp"/>?schemeId=${param.schemeId}");
     }
-
 
     function setFilterMode(filterMode) {
         dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");

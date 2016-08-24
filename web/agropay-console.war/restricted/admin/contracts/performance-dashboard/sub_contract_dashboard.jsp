@@ -128,7 +128,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
             yAxis:{
                 start:0,
-                end:30,
+                end:35,
                 step:5,
                 title:"&nbsp;&nbsp;Tonnes",
                 lines:true

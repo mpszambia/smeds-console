@@ -67,8 +67,6 @@
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
-
-        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
         dhxDataGridView.setHeader("&nbsp;,Location,Code,Type,Town,Province,Available,Min., Max.,Long.,Lat.");

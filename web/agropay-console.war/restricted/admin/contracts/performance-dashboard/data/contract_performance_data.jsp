@@ -9,39 +9,37 @@
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");
 	response.setContentType("text/xml");
-	long actualQty,incomingQty,outgoingQty,soldQty = 0;
+	long contractVolume, deliveredVolume, volumeSold,soldQty = 0;
 	DateTime snapshotTime = new DateTime();
 	try{
 		snapshotTime = new DateTime(System.currentTimeMillis());
 		// output data in XML format
 		out.println("<data>");
-		actualQty = contract.getContractVolume();
-		out.println("<item id='actualQty'>");
+		contractVolume = contract.getContractVolume();
+		out.println("<item id='contractVolume'>");
 		out.println("<totalVolume>");
-		out.println(actualQty); //show thousands of kwacha
+		out.println(contractVolume); //show thousands of kwacha
 		out.println("</totalVolume>");
 		out.println("<stockState>");
-		out.println("Actual");
+		out.println("Contract Volume");
 		out.println("</stockState>");
 		out.println("</item>");
-
-		incomingQty =  contract.getDeliveredVolume();
-		out.println("<item id='incomingQty'>");
+		deliveredVolume =  contract.getDeliveredVolume();
+		out.println("<item id='deliveredVolume'>");
 		out.println("<totalVolume>");
-		out.println(incomingQty); //show thousands of kwacha
+		out.println(deliveredVolume); //show thousands of kwacha
 		out.println("</totalVolume>");
 		out.println("<stockState>");
-		out.println("Incoming");
+		out.println("Delivered");
 		out.println("</stockState>");
 		out.println("</item>");
-
-		outgoingQty = contract.getSoldVolume();
-		out.println("<item id='outgoingQty'>");
+		volumeSold = contract.getSoldVolume();
+		out.println("<item id='volumeSold'>");
 		out.println("<totalVolume>");
-		out.println(outgoingQty); //show thousands of kwacha
+		out.println(volumeSold/100); //show thousands of kwacha
 		out.println("</totalVolume>");
 		out.println("<stockState>");
-		out.println("Outgoing");
+		out.println("Sold");
 		out.println("</stockState>");
 		out.println("</item>");
 

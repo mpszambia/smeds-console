@@ -81,6 +81,10 @@
         dhxContractTransactionsDataGridView.init();
         dhxContractTransactionsDataGridView.loadXML(gridData);
 
+        dhxContractTransactionsDataGridView.customGroupFormat=function(text,count){
+            return text+", volume sold = "+dhxContractTransactionsDataGridView.groupStat(text,5,"stat_total")
+        };
+
     }
 
     function refreshTransactions(){
@@ -97,8 +101,8 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxContractTransactionsDataGridView.groupBy(columnGrouping,["","","#title","","","#stat_total","",""]);
-        //dhxContractTransactionsDataGridView.groupBy(columnGrouping);
+        //dhxContractTransactionsDataGridView.groupBy(columnGrouping,["","","#title","","","#stat_total","",""]);
+        dhxContractTransactionsDataGridView.groupBy(columnGrouping);
         if(dhxContractTransactionsDataGridView.rows()>25) {
             dhxContractTransactionsDataGridView.collapseAllGroups();
         }

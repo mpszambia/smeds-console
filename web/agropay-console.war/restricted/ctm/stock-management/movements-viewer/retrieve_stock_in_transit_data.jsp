@@ -10,7 +10,6 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.StockMovementResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
@@ -43,7 +42,7 @@
         Organization owner = null;
         long provinceId;
         int counter = Integer.parseInt(posStart)+1;
-        String provinceName;
+        String productName;
         String contextPath = application.getContextPath();
         Boolean active = true;
         String img = null;
@@ -52,7 +51,7 @@
             long stockMovementId = stockMovement.getStockMovementId();
             String stockMovementNumber = stockMovement.getStockMovementNumber();
             owner = stockMovement.getStockOwner();
-            Commodity commodity = stockMovement.getCommodity();
+            productName = stockMovement.getProductName();
             long qty = stockMovement.getQty();
             Location origin = stockMovement.getOrigin();
             Location destination = stockMovement.getDestination();
@@ -87,16 +86,13 @@
             out.println(destination.getLocationName());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(commodity.getCommodityName());
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));
             out.println("</cell>");
             out.println("<cell>");
             out.println(status);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(approvedBy.getFullName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(creationTime);

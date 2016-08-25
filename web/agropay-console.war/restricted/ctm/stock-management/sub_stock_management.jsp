@@ -1,3 +1,5 @@
+
+<%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
   User: marcus
@@ -52,7 +54,13 @@
 
 <%
 
-
+    String[] monthName = {"January", "February",
+            "March", "April", "May", "June", "July",
+            "August", "September", "October", "November",
+            "December"};
+    Calendar cal = Calendar.getInstance();
+    String month = monthName[cal.get(Calendar.MONTH)];
+    pageContext.setAttribute("month",month);
     String pageColor = "#e6f5fb";
     pageContext.setAttribute("pageColor",pageColor);
 
@@ -101,8 +109,8 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("dashboardTab", "Stock Dashboard", "200px");
-        dhxTabbar.addTab("transferTab", "Stock Transfers", "200px");
-        dhxTabbar.addTab("fulfillmentTab", "Contract Fulfillment", "200px");
+        dhxTabbar.addTab("transferTab", "Warehouse Transfers", "200px");
+        dhxTabbar.addTab("fulfillmentTab", "Contract Shipments", "200px");
         dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
         dhxTabbar.addTab("transitTab", "Stock In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
@@ -153,7 +161,7 @@
         dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
         supplyCell = dhxStockSupplyTab.cells('a');
         supplyCell.hideHeader();
-        supplyCell.attachURL("<c:url value="fulfillments/sub_fulfillment.jsp?moduleImage=delivery_fast-certificate.png"/>");
+        supplyCell.attachURL("<c:url value="contract-shipments/sub_contract_stock_movements.jsp?moduleImage=delivery_fast-certificate.png"/>");
     }
 
     function setUpLoadingOrdersTab(name,tabbar) {
@@ -165,12 +173,18 @@
 
     function setActiveTab(){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedTab.value}';
+        var activeTab =  '${cookie.AdminStockManagementLastViewedTab.value}';
         if(activeTab){
-            if(activeTab.indexOf('transitTab')>-1){
-                dhxTabbar.setTabActive('transitTab');
-            }else{
+            if(activeTab.indexOf('dashboardTab')>-1){
                 dhxTabbar.setTabActive('dashboardTab');
+            }else  if(activeTab.indexOf('transferTab')>-1){
+                dhxTabbar.setTabActive('transferTab');
+            }else  if(activeTab.indexOf('fulfillmentTab')>-1){
+                dhxTabbar.setTabActive('fulfillmentTab');
+            }else  if(activeTab.indexOf('loadingTab')>-1){
+                dhxTabbar.setTabActive('loadingTab');
+            }else  if(activeTab.indexOf('transitTab')>-1){
+                dhxTabbar.setTabActive('transitTab');
             }
         }else{
             dhxTabbar.setTabActive('dashboardTab');
@@ -178,7 +192,7 @@
         return true;
     }
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        var cookieEntry = 'AdminStockManagementLastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }

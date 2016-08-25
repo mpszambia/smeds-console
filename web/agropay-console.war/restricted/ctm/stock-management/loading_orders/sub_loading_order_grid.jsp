@@ -55,9 +55,9 @@
     var displayRows = 100;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_list_loading_order_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_loading_order_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupLoadOrderGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -65,13 +65,13 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Load Order,Volume,Origin,Destination,Status, Request Date");
+        dhxDataGridView.setHeader("&nbsp;,Loading Order#,StockMovement,Volume,Origin,Destination,Status, Request Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("20,150,70,200,200,100,*");
-        dhxDataGridView.setColAlign("left,left,right,left,left,left");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,date");
+        dhxDataGridView.setInitWidths("20,150,150,70,200,200,100,*");
+        dhxDataGridView.setColAlign("left,left,left,right,left,left,left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupLoadOrderGrid();
 </script>
 </body>
 </html>

@@ -87,14 +87,15 @@
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
             <c:if test="${loadingOrder.loadingOrderStatus==LO_GENERATED}">
-            myToolbar.addButton("btnIssue", 0, "&nbsp;Issue LO", "document_ok.gif", "document_ok.gif");
+            myToolbar.addButton("btnIssue", 0, "&nbsp;Issue Order", "delivery_fast-mail_24.png", "delivery_fast-mail_24.png");
             myToolbar.setItemToolTip('btnIssue', 'Issue to transporter');
             </c:if>
             <c:if test="${loadingOrder.loadingOrderStatus==LO_ISSUED}">
-            myToolbar.addButton("btnReceive", 0, "&nbsp;Receive LO", "document_ok.gif", "document_ok.gif");
+            myToolbar.addButton("btnReceive", 0, "&nbsp;Receive Order", "delivery_fast-mail_24.png", "delivery_fast-mail_24.png");
+            myToolbar.addSeparator("sep1", 1);
             myToolbar.setItemToolTip('btnReceive', 'Mark received');
             </c:if>
-            myToolbar.addSeparator("sep1", 1);
+
             myToolbar.attachEvent("onClick", onButtonClick);
         }
 
@@ -134,7 +135,7 @@
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
-                    parent.refreshGrid();
+                    parent.loadSubOrderGrid();
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -165,19 +166,18 @@
                             <b>Loading Order #: ${loadingOrder.loadingOrderNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
-                            <li>&nbsp;&nbsp;Approved by: ${stockMovement.approvedBy.firstName}
+                            <li>&nbsp;&nbsp;Requested by: ${stockMovement.approvedBy.firstName}
                             ${stockMovement.approvedBy.lastName}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
-                            <hr/>
+                            <li>&nbsp;&nbsp;Status: ${loadingOrder.loadingOrderStatus.readableValue}</li>
                             <li>&nbsp;&nbsp;From: ${stockMovement.origin.locationName},
                             ${stockMovement.origin.townName}</li>
                             <li>&nbsp;&nbsp;To: ${stockMovement.destination.locationName},
                                 ${stockMovement.destination.townName}</li>
                             <li>&nbsp;&nbsp;Volume: ${transferVolume}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Authorized by: ${stockMovement.authorizedBy.firstName}
-                            ${stockMovement.authorizedBy.lastName}</li>
+                            <li>&nbsp;&nbsp;Authorised by: ${stockMovement.approvedBy.firstName}
+                            ${stockMovement.approvedBy.lastName}</li>
                             <li>&nbsp;&nbsp;Date: ${formattedAuthorizationDate}</li>
 
                         </ul>

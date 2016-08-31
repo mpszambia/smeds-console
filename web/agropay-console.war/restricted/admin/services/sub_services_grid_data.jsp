@@ -115,9 +115,9 @@
             out.println("<cell>");
             out.println(productOwner);
             out.println("</cell>");
-            out.println("<cell>");
+        /*    out.println("<cell>");
             out.println(CurrencyFormatter.format(unitPrice,true));
-            out.println("</cell>");
+            out.println("</cell>");*/
             out.println("<cell>");
             out.println(CurrencyFormatter.format(engagements,false));
             out.println("</cell>");

@@ -241,7 +241,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxContractTransactionsTab = tabbar.cells(name).attachLayout("1C");
         contractTransactionsCell = dhxContractTransactionsTab.cells('a');
         contractTransactionsCell.hideHeader();
-        contractTransactionsCell.attachURL("<c:url value="contract-transactions/sub_contract_transactions.jsp?contractId=${param.contractId}"/>");
+        contractTransactionsCell.attachURL("<c:url value="contract-transactions/sub_contract_purchases.jsp?contractId=${param.contractId}"/>");
 
     }
 

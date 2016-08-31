@@ -48,15 +48,14 @@
         String transfersQuery =
                 " SELECT t.stockMovementId, cm.commodityName, t.stockMovementNumber,t.stockMovementType,c.contractNumber, t.stockMovementStatus, t.qty,t.dualControlStatus, " +
                         " lf.locationName AS transferFrom, lt.locationName AS transferTo, t.creationTime " +
-                        " FROM commodities cm, stock_movements t, locations lf, locations lt, contracts c,contract_stock_movements cf, contract_commodities cc , commodities_catalog cct " +
+                        " FROM commodities cm, stock_movements t, locations lf, locations lt, contracts c, contract_commodities cc , commodities_catalog cct " +
                         " WHERE lf.locationId = t.originId " +
                         " AND  t.stockMovementType IN ('" + StockMovementType.CONTRACT_FULFILLMENT.getType()+"')"+
                         " AND lt.locationId = t.destinationId  " +
-                        " AND c.contractId = cf.contractId  " +
+                        " AND c.contractId = t.contractId  " +
                         " AND cm.commodityId = cct.commodityId " +
                         " AND cct.commodityCatalogId = cc.commodityCatalogId " +
-                        " AND cc.contractId = c.contractId " +
-                        " AND cf.stockMovementId = t.stockMovementId  ";
+                        " AND cc.contractId = c.contractId ";
         String userConstraint = "";
         transfersQuery += userConstraint;
 

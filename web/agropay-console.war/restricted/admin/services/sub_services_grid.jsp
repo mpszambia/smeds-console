@@ -62,13 +62,13 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Service Name,Type,Provider,Fee,Engagements,Registered");
+        dhxDataGridView.setHeader("&nbsp;,Service Name,Type,Provider,Engagements,Registered");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,250,150,150,80,120,*");
-        dhxDataGridView.setColAlign("left,left,left,left,right,center,left");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,250,200,180,120,*");
+        dhxDataGridView.setColAlign("left,left,left,left,center,left");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

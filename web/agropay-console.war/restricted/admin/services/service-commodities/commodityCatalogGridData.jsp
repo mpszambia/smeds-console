@@ -8,7 +8,6 @@
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -40,7 +39,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String serviceCommodityQuery = " SELECT o.organizationName,cc.commodityCatalogId, cm.commodityId,cm.commodityName,cm.creationTime, cc.purchasePrice, cc.purchaseVolume  " +
+        String serviceCommodityQuery = " SELECT o.organizationName,cc.commodityCatalogId, cm.commodityId,cm.commodityName,cm.creationTime, cc.catalogPrice  " +
                 " FROM commodities cm, commodities_catalog cc, organizations o " +
                 " WHERE cm.commodityId = cc.commodityId "+
                 " AND o.organizationId = cc.commodityTraderId "+
@@ -73,8 +72,8 @@
         serviceCommodityQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         int number = Integer.parseInt(posStart)+1;
-        int  purchaseVolume,links = 0;
-        String commodityName,creationTime,purchasePrice,commodityTrader;
+        int links = 0;
+        String commodityName,creationTime,catalogPrice,commodityTrader;
         long commodityCatalogId = 0,commodityId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
@@ -87,8 +86,7 @@
             commodityId = organizationsResultSet.getLong("commodityId");
             commodityName = organizationsResultSet.getString("commodityName");
             commodityTrader = organizationsResultSet.getString("organizationName");
-            purchasePrice = organizationsResultSet.getString("purchasePrice");
-            purchaseVolume = organizationsResultSet.getInt("purchaseVolume");
+            catalogPrice = organizationsResultSet.getString("catalogPrice");
             creationTime = dateFormat.format(organizationsResultSet.getTimestamp("creationTime"));
 
             linkedServicesPreparedStatement.setLong(1, serviceId);
@@ -120,10 +118,7 @@
             out.println(commodityTrader);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(purchasePrice);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(purchaseVolume));
+            out.println(catalogPrice);
             out.println("</cell>");
             out.println("<cell>");
             out.println(creationTime);

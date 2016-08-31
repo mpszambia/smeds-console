@@ -22,6 +22,8 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 <%
     String searchField;
@@ -57,6 +59,36 @@
 
     var dataUrl = '<c:url value="sub_list_purchasing_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
+
+    function setupPurchaseTransactionsGrid() {
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+        dhxDataGridView.preventIECaching(true);
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setHeader("#,&nbsp;,Trans. #,Contract#,Commodity,Qty,Location,District, Farmer, NRC, Date");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,na,str,str,str,int,str,str,str,str,date");
+        dhxDataGridView.setInitWidths("45,20,120,120,180,45,160,80,120,80,*");
+        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.init();
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxDataGridView.loadXML(dataUrl);
+
+    }
+
+    function dataLoadingStarted(grid_obj) {
+        parent.moduleProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        parent.moduleProgressOff();
+        dhxDataGridView.groupBy(groupColumn,["","","","","#title","#stat_total","","","","",""]);
+    }
+
+
     function setupLoadGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
@@ -85,13 +117,7 @@
 
     }
 
-    function dataLoadingStarted(grid_obj) {
-        parent.moduleProgressOn();
-    }
 
-    function dataLoadingEnded(grid_obj) {
-        parent.moduleProgressOff();
-    }
 
     function doOnRowSelected(rowID, cellInd) {
         showPrcnDetails(rowID);
@@ -111,7 +137,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupPurchaseTransactionsGrid();
 </script>
 </body>
 </html>

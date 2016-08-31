@@ -26,8 +26,8 @@
         if(commodityCatalog!=null && commodityCatalog.isValid()) {
             if(state) {
                 AgroServiceCatalog agroServiceCatalog = new AgroServiceCatalog();
-                agroServiceCatalog.setServiceCost(commodityCatalog.getPurchasePrice());
-                agroServiceCatalog.setPurchaseVolume(commodityCatalog.getPurchaseVolume());
+                agroServiceCatalog.setServiceCost(commodityCatalog.getCatalogPrice());
+                agroServiceCatalog.setPurchaseVolume(0);
                 agroServiceCatalog.setServiceId(serviceId);
                 agroServiceCatalog.setActive(true);
                 agroServiceCatalog.setProviderId(serviceProviderId);

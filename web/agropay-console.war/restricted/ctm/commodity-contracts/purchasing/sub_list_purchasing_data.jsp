@@ -38,15 +38,24 @@
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy, HH:mm");
         String purchasesQuery =
-                "select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                "from produce_receipts pr, products p, locations l, beneficiaries b,towns t, districts d " +
-                "where p.productId = pr.commodityId " +
-                "AND pr.deliveredTo = l.locationId " +
-                "AND l.townId = t.townId " +
-                "AND t.districtId = d.districtId " +
-                "AND pr.deliveredBy = b.beneficiaryId";
+                "select purchaseId, cnt.contractNumber, IFNULL(b.NRC, '-') as NRC, CONCAT(IFNULL(b.firstName,'-'),' ',IFNULL(b.lastName,'-')) as beneficiaryName," +
+                        "  purchaseNumber, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName," +
+                        " cp.creationTime " +
+                        " from commodity_purchases cp " +
+                        " JOIN commodities c " +
+                        " ON c.commodityId = cp.commodityId " +
+                        " JOIN locations l " +
+                        " ON cp.deliveredTo = l.locationId " +
+                        " JOIN contracts cnt " +
+                        " ON cnt.contractId = cp.contractId " +
+                        " JOIN towns t " +
+                        " ON l.townId = t.townId " +
+                        " JOIN districts d " +
+                        " ON t.districtId = d.districtId " +
+                        " LEFT JOIN beneficiaries b ON cp.deliveredBy = b.beneficiaryId ";
+
         String userConstraint = "";
         purchasesQuery += userConstraint;
 
@@ -57,7 +66,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND purchaseNumber like '%" + fieldValue + "%' ";
             purchasesQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -72,30 +81,30 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY prcnId DESC  ";
+        purchasesQuery += " ORDER BY purchaseId DESC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(purchasesQuery);
-
-        long prcnId, qty;
+        long purchaseId, qty;
         int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, satellite,districtName, nrc, beneficiaryName;
+        String prcnNumber, contractNumber,commodityName, satellite,districtName, nrc, beneficiaryName;
         Timestamp receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            prcnId = resultSet.getLong("prcnId");
+            purchaseId = resultSet.getLong("purchaseId");
+            contractNumber = resultSet.getString("contractNumber");
             qty = resultSet.getLong("qtyReceived");
-            productName = resultSet.getString("productName");
+            commodityName = resultSet.getString("commodityName");
             satellite = resultSet.getString("locationName");
             districtName = resultSet.getString("districtName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
-            prcnNumber = resultSet.getString("prcnNumber");
-            receiptDate = resultSet.getTimestamp("pr.creationTime");
+            prcnNumber = resultSet.getString("purchaseNumber");
+            receiptDate = resultSet.getTimestamp("cp.creationTime");
 
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -103,7 +112,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + prcnId + "'>");
+            out.println("<row id='" + purchaseId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");
@@ -114,13 +123,16 @@
             out.println(prcnNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productName);
+            out.println(contractNumber);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(commodityName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(qty);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(satellite));
+            out.println(satellite);
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(districtName));

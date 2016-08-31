@@ -57,7 +57,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridData = '<c:url value="sub_retail_transactions_grid_data.jsp?contractId=${param.contractId}"/>';
+    var gridData = '<c:url value="sub_commodity_purchases_grid_data.jsp?contractId=${param.contractId}"/>';
     var columnGrouping = 2;
 
     function setupLayout() {
@@ -69,20 +69,20 @@
         dhxContractTransactionsDataGridView = dhxModuleLayout.cells("a").attachGrid();
 
         dhxContractTransactionsDataGridView.preventIECaching(true);
-        dhxContractTransactionsDataGridView.setHeader("&nbsp;,RCPT#,Location,Terminal,Type,Qty,Cashier,Time");
         dhxContractTransactionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxContractTransactionsDataGridView.setSkin("dhx_skyblue");
-        dhxContractTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxContractTransactionsDataGridView.setColSorting("na,str,str,str,str,int,str,date");
-        dhxContractTransactionsDataGridView.setInitWidths("20,100,180,100,60,40,80,*");
-        dhxContractTransactionsDataGridView.setColAlign("left,left,left,left,left,left,right,right");
+        dhxContractTransactionsDataGridView.setHeader("&nbsp;,Trans #,Contract,Qty,Location,Cashier,Time");
+        dhxContractTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+        dhxContractTransactionsDataGridView.setColSorting("na,str,str,int,str,str,date");
+        dhxContractTransactionsDataGridView.setInitWidths("20,140,120,60,160,100,*");
+        dhxContractTransactionsDataGridView.setColAlign("left,left,left,right,left,right,right");
         dhxContractTransactionsDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxContractTransactionsDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxContractTransactionsDataGridView.init();
         dhxContractTransactionsDataGridView.loadXML(gridData);
 
         dhxContractTransactionsDataGridView.customGroupFormat=function(text,count){
-            return text+", volume sold = "+dhxContractTransactionsDataGridView.groupStat(text,5,"stat_total")
+            return text+", volume purchased = "+dhxContractTransactionsDataGridView.groupStat(text,3,"stat_total")
         };
 
     }

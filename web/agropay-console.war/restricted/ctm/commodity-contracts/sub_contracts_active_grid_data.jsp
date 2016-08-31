@@ -10,7 +10,6 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="java.sql.*" %>
@@ -67,17 +66,17 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
 
-        String commodityNameQuery = " SELECT cm.commodityName " +
-                "FROM contracts c, services_catalog sc, commodities cm " +
-                "WHERE c.serviceId = sc.serviceId " +
-                "AND sc.register = ? " +
-                "AND sc.registerId = cm.commodityId " +
-                "AND c.contractId = ? ";
+        String commodityNameQuery = "SELECT cm.commodityName " +
+                " FROM contracts c,contract_commodities cc, commodities_catalog cct, commodities cm " +
+                " WHERE c.contractId = cc.contractId " +
+                " AND cc.commodityCatalogId = cct.commodityCatalogId " +
+                " AND cct.commodityId = cm.commodityId " +
+                " AND c.contractId = ?";
 
         String inputNameQuery = " SELECT inp.inputName " +
                 " FROM inputs inp, contract_inputs ci " +
                 " WHERE ci.inputId = inp.inputId " +
-                " AND ci.contractId = ?";
+                " AND ci.contractId = ? ";
 
         String contractQuery = null;
 
@@ -142,7 +141,6 @@
         //and limit statements
         contractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("contractQuery = " + contractQuery);
         resultSet = statement.executeQuery(contractQuery);
         String contextPath = application.getContextPath();
         ServicesType contractType = null;
@@ -157,11 +155,8 @@
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
-            System.out.println("contractType = " + contractType.getType());
-            System.out.println("contractId = " + contractId);
             if(contractType == ServicesType.COMMODITY_PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
-                commodityPreparedStatement.setString(1, ProductType.COMMODITY.getType());
-                commodityPreparedStatement.setLong(2, contractId);
+                commodityPreparedStatement.setLong(1, contractId);
                 commodityNameResultSet = commodityPreparedStatement.executeQuery();
                 if (commodityNameResultSet.next()) {
                     productName = commodityNameResultSet.getString("commodityName");

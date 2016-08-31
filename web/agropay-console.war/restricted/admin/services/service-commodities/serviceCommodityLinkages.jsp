@@ -113,11 +113,11 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Commodity,Trader,Buying Price,Target Volume,Registered On,Linked");
-                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,int,date,str");
-                dhxOrganizationsDataGridView.setInitWidths("45,20,200,200,100,100,120,100");
-                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,left,center");
-                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ch");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Commodity,Trader,Buying Price,Registered On,Linked");
+                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,date,str");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,200,200,100,120,100");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,center");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ch");
                 dhxOrganizationsDataGridView.init();
                 dhxOrganizationsDataGridView.attachEvent("onCheck", updateServiceCommodityLink);
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);

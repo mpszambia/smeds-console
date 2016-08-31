@@ -40,9 +40,10 @@
     connection = DatabaseConnector.getConnection();
     try {
         String organizationsQuery = "SELECT o.organizationId,o.organizationType,o.creationTime, o.organizationName " +
-                " FROM  organizations o, business_links bl, schemes sc " +
-                " WHERE o.organizationId = bl.providerId " +
-                " AND sc.schemeId = bl.schemeId " +
+                " FROM  organizations o, contracts cn, schemes sc, scheme_contracts scn " +
+                " WHERE o.organizationId = cn.contractorId " +
+                " AND sc.schemeId = scn.schemeId " +
+                " AND cn.contractId = scn.contractId " +
                 " AND sc.schemeOwnerId =  "+ schemeOwnerId;
         String userConstraint = "";
         organizationsQuery += userConstraint;
@@ -51,9 +52,10 @@
 
          /*query for number of linkages that the agro-dealer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
-                " FROM business_links bl " +
-                " WHERE bl.schemeId = ? "+
-                " AND bl.providerId = ? ";
+                " FROM scheme_contracts sc, contracts cn " +
+                " WHERE sc.schemeId = ? "+
+                " AND sc.contractId = ? "+
+                " AND sc.contractId = cn.contractId ";
 
 
         mySchemeLinkagePreparedStatement = connection.prepareStatement(mySchemeLinkagesQuery);

@@ -46,7 +46,7 @@
                 " FROM schemes s, scheme_farmers sc, organizations o " +
                 " WHERE sc.farmerId = " +farmerId+
                 " AND sc.schemeId = s.schemeId " +
-                " AND o.organizationId = s.schemeOwner";
+                " AND o.organizationId = s.schemeOwnerId";
         String userConstraint = "";
         schemeQuery += userConstraint;
 

@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -11,7 +12,9 @@
 	response.addHeader("Pragma","no-cache");
 	response.setContentType("text/xml");
 
-	Long productId = Long.valueOf(request.getParameter("productId"));
+	Long commodityId = Long.valueOf(request.getParameter("commodityId"));
+	User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+	Long traderId = currentUser.getOrganizationId();
 	Connection connection = null;
 	PreparedStatement statement = null;
 	ResultSet rs = null;
@@ -27,8 +30,9 @@
 						" where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
 						" and l.townId = t.townId " +
 						" and t.districtId = d.districtId " +
-						" and sl.productId =  " +productId+
-						" and sl.productType =  '"+ProductType.INPUT.getType()+"'"+
+						" and sl.productId =  " + commodityId +
+						" and l.parentOrganizationId =  " +traderId+
+						" and sl.productType =  '"+ProductType.COMMODITY.getType()+"'"+
 						" group by p.provinceName";
 		// Execute the query
 		statement = connection.prepareStatement(sql);

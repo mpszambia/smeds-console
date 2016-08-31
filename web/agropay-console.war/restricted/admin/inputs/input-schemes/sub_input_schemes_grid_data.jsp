@@ -46,7 +46,7 @@
                 " WHERE si.schemeId = s.schemeId " +
                 " AND ip.inputId = si.inputId " +
                 " AND it.typeId = ip.inputType " +
-                " AND o.organizationId = s.schemeOwner " +
+                " AND o.organizationId = s.schemeOwnerId " +
                 " AND si.inputId = "+ productId;
 
         String userConstraint = "";

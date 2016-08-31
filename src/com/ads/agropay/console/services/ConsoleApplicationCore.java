@@ -56,7 +56,6 @@ public class ConsoleApplicationCore {
     private UserRoleResource userRoleResource;
     private ProduceReceiptResource produceReceiptResource;
     private BeneficiaryResource beneficiaryResource;
-    private TransferRequestResource transferRequestResource;
     private LoadingOrderResource loadingOrderResource;
     private BusinessResource businessResource;
     private ReportResource reportResource;
@@ -131,7 +130,6 @@ public class ConsoleApplicationCore {
         produceReceiptResource = ProxyFactory.create(ProduceReceiptResource.class, url, executor);
         beneficiaryResource = ProxyFactory.create(BeneficiaryResource.class, url, executor);
         loadingOrderResource = ProxyFactory.create(LoadingOrderResource.class, url, executor);
-        transferRequestResource = ProxyFactory.create(TransferRequestResource.class, url,executor);
         reportResource = ProxyFactory.create(ReportResource.class, url,executor);
         agroDealerResource = ProxyFactory.create(AgroDealerResource.class, url, executor);
         provinceResource = ProxyFactory.create(ProvinceResource.class, url, executor);
@@ -217,9 +215,6 @@ public class ConsoleApplicationCore {
     }
 
 
-    public TransferRequestResource getTransferRequestResource() {
-        return transferRequestResource;
-    }
 
     public BeneficiaryResource getBeneficiaryResource() {
         return beneficiaryResource;

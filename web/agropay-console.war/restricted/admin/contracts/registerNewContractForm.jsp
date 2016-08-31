@@ -180,7 +180,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label  for="productId"><span id="productIdLabel">Select Product:</span><em><font
+                                        <label  for="productId"><span id="productIdLabel">Select Contractor Service:</span><em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
@@ -193,6 +193,20 @@
                                     </td>
                                 </tr>
                                 <tr>
+                                    <td width="40%" align="right">
+                                        <label  for="productId"><span id="productIdLabel">Select Product:</span><em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td width="40%">
+                                        <select id="productId"
+                                                name="productId"
+                                                size="1"
+                                                tabindex="2">
+                                            <option value="" selected>-Select Product-</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <%--<tr>
                                     <td width="40%" align="right">
                                         <label  for="commodityCatalogId"><span id="commodityIdLabel">Select Commodity:</span><em><font
                                                 color="red">*</font></em></label>
@@ -215,7 +229,7 @@
                                             </c:forEach>
                                         </select>
                                     </td>
-                                </tr>
+                                </tr>--%>
 
                                 <tr>
                                     <td width="40%" align="right" valign="top">
@@ -384,7 +398,6 @@
         field.disabled = false;
     }
 
-
     function loadProductContractTypes(field){
         //adjust the labels relating to the selected value
         var contractType = field.options[field.selectedIndex].innerHTML;
@@ -426,7 +439,7 @@
                         contractTypeField.appendChild(opt);
                         var arrayLength = arr.length;
                         for (var i = 0; i < arrayLength; i++) {
-                            var opt = document.createElement('option');
+                            opt = document.createElement('option');
                             opt.value = arr[i].id;
                             opt.innerHTML = arr[i].name;
                             contractTypeField.appendChild(opt);
@@ -438,6 +451,7 @@
 
             }
         };
+
         ajaxRequest.open("GET", dataUrl, true);
         ajaxRequest.send(null);
 
@@ -449,9 +463,9 @@
         var contractorIdField = document.getElementById("contractorId");
         removeOptions(contractorIdField);
         //display the commodities iff it is a PURCHASING type
-        if(serviceType=='${purchasingService}'){
-            document.getElementById("commodityCatalogId").disabled = false;
-        }
+
+        document.getElementById("productId").disabled = false;
+
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -550,8 +564,6 @@
         }
     }
 
-
-
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
             parent.loadModuleContext();
@@ -565,7 +577,7 @@
     function submitForm() {
         parent.moduleProgressOn();
         var productType = document.getElementById("productType").value;
-        var commodityCatalogId = document.getElementById("commodityCatalogId").value;
+        //var commodityCatalogId = document.getElementById("commodityCatalogId").value;
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
@@ -585,7 +597,7 @@
             isSyndicated = true;
         }
 
-        var params = 'commodityCatalogId='+commodityCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
+        var params = 'uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 
@@ -606,6 +618,7 @@
                 }
             }
         };
+        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

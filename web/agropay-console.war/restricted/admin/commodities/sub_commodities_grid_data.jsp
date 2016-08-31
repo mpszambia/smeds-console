@@ -8,6 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
@@ -20,6 +21,7 @@
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
     Connection connection = null;
     Statement statement = null;
@@ -44,7 +46,8 @@
         String commodityQuery = " SELECT cc.*, c.commodityName, o.organizationName, o.organizationId " +
                 " FROM commodities_catalog cc, commodities c, organizations o " +
                 " WHERE c.commodityId = cc.commodityId " +
-                " AND o.organizationId = cc.commodityTraderId ";
+                " AND o.organizationId = cc.commodityTraderId "+
+                " AND o.organizationId = "+currentUser.getOrganizationId();
         String userConstraint = "";
         commodityQuery += userConstraint;
 
@@ -83,7 +86,7 @@
         long commodityCatalogId,commodityId,organizationId;
         int purchaseVolume;
         boolean active = false;
-        double unitPrice = 0;
+        double catalogPrice = 0;
         int stockTotal=0,capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
@@ -96,8 +99,8 @@
             organizationId = resultSet.getLong("organizationId");
             productName = resultSet.getString("commodityName");
             productOwner = resultSet.getString("o.organizationName");
-            unitPrice = resultSet.getDouble("purchasePrice");
-            purchaseVolume = resultSet.getInt("purchaseVolume");
+            catalogPrice = resultSet.getDouble("catalogPrice");
+
             creationTime = resultSet.getTimestamp("creationTime");
             schemeFarmerCntStatement.setLong(1, commodityId);
             schemeFarmerCntStatement.setString(2, ProductType.COMMODITY.getType());
@@ -122,10 +125,7 @@
             out.println(productOwner);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(unitPrice,true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(purchaseVolume,false));
+            out.println("K"+CurrencyFormatter.format(catalogPrice,true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(stockTotal,false));

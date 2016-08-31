@@ -13,20 +13,20 @@
         Long commodityCatalogId = Long.valueOf(request.getParameter("commodityCatalogId"));
         Long contractorId = Long.valueOf(request.getParameter("contractorId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
-        Long productId = Long.valueOf(request.getParameter("productId"));
+        Long serviceId = Long.valueOf(request.getParameter("serviceId"));
         String contractDescription =  request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
         Integer contractVolume = Integer.valueOf(request.getParameter("contractVolume"));
         Double unitPrice = Double.valueOf(request.getParameter("unitPrice"));
+        String uom = request.getParameter("uom");
         String transactionType = request.getParameter("transactionType");
         String effectiveDate = request.getParameter("effectiveDate");
         Integer duration = Integer.valueOf(request.getParameter("duration"));
         Long createdBy = Long.valueOf(request.getParameter("createdBy"));
         Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
-        String uom = request.getParameter("uom");
 
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
+        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,serviceId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
         if(restResponse.isSuccess()){
             Contract contract = restResponse.getPayload();
             message = restResponse.getMessage();
@@ -41,7 +41,7 @@
             }
             if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractInput(productId, contract.getContractId());
+                longResponse = contractResource.registerContractInput(serviceId, contract.getContractId());
                 if(!longResponse.isSuccess()){
                     message = longResponse.getMessage();
                 }

@@ -14,7 +14,7 @@
 	response.setContentType("text/xml");
 
 
-	Long productId = Long.valueOf(request.getParameter("productId"));
+	Long commodityId = Long.valueOf(request.getParameter("commodityId"));
 
 	Connection connection = null;
 	PreparedStatement statement = null;
@@ -32,8 +32,8 @@
 						" where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
 						" and l.townId = t.townId and t.districtId = d.districtId " +
 						" and d.provinceId = " + provinceId +
-						" and sl.productId = " +productId+
-						" and sl.productType = '" + ProductType.INPUT.getType()+"'";
+						" and sl.productId = " + commodityId +
+						" and sl.productType = '" + ProductType.COMMODITY.getType()+"'";
 
 		// Execute the query
 		statement = connection.prepareStatement(sql);

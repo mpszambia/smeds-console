@@ -42,9 +42,9 @@
         // if this is the first query - get total number of records in the query result
 
         /*query for a service link with the bank for this satellite*/
-        String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM business_links bl " +
-                " WHERE bl.recipientId = ? " +
-                " OR bl.providerId = ? ";
+        String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM contracts bl " +
+                " WHERE bl.clientId = ? " +
+                " OR bl.contractorId = ? ";
 
         /*query for a service link with the bank for this satellite*/
         String contractQuery = "SELECT COUNT(*) as contractCnt FROM contracts c " +

@@ -36,10 +36,10 @@
 
     String stockLevelQuery = "  SELECT cnt.contractId, cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType " +
             " FROM contracts cnt, inputs inp " +
-            " WHERE cnt.productId = inp.inputId " +
+            " WHERE cnt.serviceId = inp.inputId " +
             " AND cnt.contractorId = ? " +
             " AND cnt.contractType = ? " +
-            " AND cnt.productId = ? ";
+            " AND cnt.serviceId = ? ";
 
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;

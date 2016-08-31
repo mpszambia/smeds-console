@@ -25,7 +25,7 @@
     response.setContentType("text/xml");
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Long organizationId = currentUser.getOrganizationId();
-
+    Boolean active = true;
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -44,7 +44,7 @@
         int counter = Integer.parseInt(posStart)+1;
         String productName;
         String contextPath = application.getContextPath();
-        Boolean active = true;
+        Location origin,destination;
         String img = null, fullName = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (StockMovement stockMovement : stockMovements) {
@@ -53,8 +53,8 @@
             owner = stockMovement.getStockOwner();
             productName = stockMovement.getProductName();
             long qty = stockMovement.getQty();
-            Location origin = stockMovement.getOrigin();
-            Location destination = stockMovement.getDestination();
+            origin = stockMovement.getOrigin();
+            destination = stockMovement.getDestination();
             long createdById = stockMovement.getCreatedBy();
             User createdBy =  ConsoleApplicationCore.getInstance().getUser(createdById);
             if(createdBy!=null){

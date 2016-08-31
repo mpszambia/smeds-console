@@ -23,9 +23,9 @@
 
     Connection connection = null;
     Statement statement = null;
-    PreparedStatement schemeFarmerCntStatement = null;
+    PreparedStatement contractEngagementStatement = null;
     ResultSet resultSet = null;
-    ResultSet schemeFarmerSet = null;
+    ResultSet engagementSet = null;
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -47,7 +47,7 @@
         String userConstraint = "";
         productsQuery += userConstraint;
 
-        String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
+        String stockTotalQuery = "SELECT count(c.contractId) AS engagements FROM contracts c WHERE c.serviceId = ?";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -68,41 +68,41 @@
             resultSet.close();
         }
         //add order by
-        productsQuery += " ORDER BY  inp.serviceTypeId DESC  ";
+        productsQuery += " ORDER BY  inp.serviceId DESC  ";
         //and limit statements
         productsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
+        contractEngagementStatement = connection.prepareStatement(stockTotalQuery);
         resultSet = statement.executeQuery(productsQuery);
         String productName = null;
         ServicesType productType;
-        long productId;
+        long serviceId;
         boolean active = false;
         double unitPrice = 0;
-        int stockTotal=0,capacity, minimum, maximum;
+        int engagements=0,capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            productId = resultSet.getLong("serviceId");
+            serviceId = resultSet.getLong("serviceId");
             productName = resultSet.getString("serviceName");
             productType = ServicesType.resolve(resultSet.getString("servicesType"));
             productOwner = resultSet.getString("o.organizationName");
             unitPrice = resultSet.getDouble("unitPrice");
             creationTime = resultSet.getTimestamp("creationTime");
-            schemeFarmerCntStatement.setLong(1, productId);
-            schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
-            while(schemeFarmerSet.next()){
-                stockTotal = schemeFarmerSet.getInt("stockTotal");
+            contractEngagementStatement.setLong(1, serviceId);
+            engagementSet = contractEngagementStatement.executeQuery();
+            while(engagementSet.next()){
+                engagements = engagementSet.getInt("engagements");
             }
-            if (stockTotal>0) {
+            if (engagements>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + productId + "'>");
+            out.println("<row id='" + serviceId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
@@ -119,7 +119,7 @@
             out.println(CurrencyFormatter.format(unitPrice,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(stockTotal,false));
+            out.println(CurrencyFormatter.format(engagements,false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));

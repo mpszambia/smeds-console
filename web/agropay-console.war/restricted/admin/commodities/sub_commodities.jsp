@@ -187,8 +187,8 @@
         }
     }
 
-    function displayInputDetails(productId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayCommodityProfile.jsp"/>?productId=" + productId);
+    function displayCommodityDetails(commodityId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayCommodityProfile.jsp"/>?commodityId=" + commodityId);
     }
 
     function loadAddCommodityCatalogForm() {

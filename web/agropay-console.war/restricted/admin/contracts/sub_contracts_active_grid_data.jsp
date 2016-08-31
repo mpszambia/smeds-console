@@ -27,14 +27,12 @@
 
     Connection connection = null;
     Statement statement = null;
-    PreparedStatement transferPreparedStatement = null;
     PreparedStatement deliveredPreparedStatement = null;
     PreparedStatement commodityPreparedStatement = null;
     PreparedStatement inputPreparedStatement = null;
     ResultSet resultSet = null;
     ResultSet commodityNameResultSet = null;
     ResultSet inputNameResultSet = null;
-    ResultSet transferResultSet = null;
     ResultSet deliveredResultSet = null;
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -96,7 +94,7 @@
                     " OR c.contractorId =    " +organizationId+")"+
                     " AND clients.organizationId = c.clientId " +
                     " AND contractors.organizationId = c.contractorId "+
-                    " AND s.serviceId = c.productId ";
+                    " AND s.serviceId = c.serviceId ";
         }
 
 
@@ -112,12 +110,11 @@
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
 
         String transferCountQuery = "select IFNULL(sum(tr.transferVolume),0) as TOTAL" +
-                " FROM TRANSFER_REQUESTS tr, contract_stock_movements ctr, CONTRACTS c " +
+                " FROM input_orders tr, contract_stock_movements ctr, CONTRACTS c " +
                 " WHERE tr.requestId = ctr.stockMovementId " +
                 " AND c.contractId = ctr.contractId " +
                 " AND c.contractId = ? ";
 
-        transferPreparedStatement = connection.prepareStatement(transferCountQuery);
         commodityPreparedStatement = connection.prepareStatement(commodityNameQuery);
         inputPreparedStatement = connection.prepareStatement(inputNameQuery);
 
@@ -174,11 +171,7 @@
                 productName = resultSet.getString("serviceName");
             }
 
-            transferPreparedStatement.setLong(1,contractId);
-            transferResultSet = transferPreparedStatement.executeQuery();
-            if(transferResultSet.next()){
-                transferCount = transferResultSet.getInt("total");
-            }
+
             deliveredPreparedStatement.setString(1, StockMovementStatus.DELIVERED.getValue());
             deliveredPreparedStatement.setLong(2, contractId);
             deliveredResultSet = deliveredPreparedStatement.executeQuery();
@@ -234,9 +227,7 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(transferResultSet!=null){
-                transferResultSet.close();
-            }
+
             if(commodityNameResultSet!=null){
                 commodityNameResultSet.close();
             }
@@ -244,9 +235,6 @@
                 inputNameResultSet.close();
             }
 
-            if(transferPreparedStatement!=null){
-                transferPreparedStatement.close();
-            }
             if(commodityPreparedStatement!=null){
                 commodityPreparedStatement.close();
             }

@@ -55,21 +55,14 @@
     var filterOn;
     var filterText;
     var mode = true;
-    var displayRows = 20;
-    var brickCount = 30;
+    var dataUrl = '<c:url value="sub_services_grid_data.jsp"/>';
     var groupByColumn = 2;
 
-    var dataUrl = '<c:url value="sub_services_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
-
     function setupServicesGrid() {
-        searchField = "${searchField}";
-        filterText = "${filterText}";
-        var qString;
 
-        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Service Name,Type,Provider,Fee,Contracts,Registered");
+        dhxDataGridView.setHeader("&nbsp;,Service Name,Type,Provider,Fee,Engagements,Registered");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
@@ -81,7 +74,7 @@
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxDataGridView.loadXML(qString);
+        dhxDataGridView.loadXML(dataUrl);
 
 
     }
@@ -92,12 +85,14 @@
 
     function dataLoadingEnded(grid_obj) {
         dhxDataGridView.groupBy(groupByColumn); //district
-        dhxDataGridView.collapseAllGroups();
+        if(dhxDataGridView.rows > 45) {
+            dhxDataGridView.collapseAllGroups();
+        }
         parent.moduleProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        parent.displayServiceDetails(rowID);
+        parent.displayServiceProfile(rowID);
     }
 
 

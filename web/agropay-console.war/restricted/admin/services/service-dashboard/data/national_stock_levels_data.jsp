@@ -24,7 +24,8 @@
 		String sql =
 				"select p.provinceName as province, sum(sl.qty) as totalVolume, p.provinceId as provinceId " +
 						" from stock_levels sl, locations l, provinces p, towns t, districts d " +
-						" where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
+						" where sl.locationId = l.locationId " +
+						" and d.provinceId = p.provinceId " +
 						" and l.townId = t.townId " +
 						" and t.districtId = d.districtId " +
 						" and sl.productId =  " +productId+

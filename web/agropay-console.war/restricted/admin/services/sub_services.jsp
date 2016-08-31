@@ -64,7 +64,8 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
+        var width = screen.availWidth/2;
+        layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
@@ -185,7 +186,7 @@
         }
     }
 
-    function displayServiceDetails(serviceId) {
+    function displayServiceProfile(serviceId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="displayServiceProfile.jsp"/>?serviceId=" + serviceId);
     }
 

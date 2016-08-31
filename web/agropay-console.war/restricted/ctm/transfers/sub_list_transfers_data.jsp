@@ -9,6 +9,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -47,23 +48,23 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String ordersQuery =
                 "SELECT requestId, transferRequestNumber, transferRequestStatus, transferVolume, " +
-                        " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime " +
-                "FROM transfer_requests t, locations lf, locations lt " +
-                "WHERE lf.locationId = t.transferFrom " +
-                "AND lt.locationId = t.transferTo  ";
+                        " lf.locationName as transferFrom, lt.locationName as transferTo, sm.creationTime " +
+                "FROM stock_movements sm, locations lf, locations lt " +
+                "WHERE lf.locationId = sm.originId " +
+                "AND lt.locationId = sm.destinationId  ";
         String userConstraint = "";
         ordersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM transfer_requests t, locations lf, locations lt " +
-                "WHERE lf.locationId = t.transferFrom " +
-                "AND lt.locationId = t.transferTo  ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM stock_movements sm, locations lf, locations lt " +
+                "WHERE lf.locationId = sm.originId " +
+                "AND lt.locationId = sm.destinationId  ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE transferRequestNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " WHERE stockMovementNumber like '%" + fieldValue + "%' ";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -89,22 +90,22 @@
         String transferRequestNumber,transferFrom, transferTo;
         DateTime date;
         String contextPath = application.getContextPath();
-        TransferRequestStatus currentStatus = null;
+        DualControlStatus currentStatus = null;
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             requestId = resultSet.getLong("requestId");
-            transferRequestNumber = resultSet.getString("transferRequestNumber");
+            transferRequestNumber = resultSet.getString("stockMovementNumber");
             transferFrom = resultSet.getString("transferFrom");
             transferTo = resultSet.getString("transferTo");
             transferVolume = resultSet.getInt("transferVolume");
             status = resultSet.getString("transferRequestStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
 
-            currentStatus = TransferRequestStatus.resolve(status);
+            currentStatus = DualControlStatus.resolve(status);
 
-            if (currentStatus==TransferRequestStatus.AUTHORIZED) {
+            if (currentStatus==DualControlStatus.AUTHORIZATION_GRANTED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

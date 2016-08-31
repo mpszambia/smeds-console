@@ -248,10 +248,10 @@
     }
 
     function displayContractAddForm(){
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewContractForm.jsp"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewCommodityContractForm.jsp"/>");
     }
     function displayCurrentContractForm(contractId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayContractProfile.jsp"/>?contractId=" + contractId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayCommodityContractProfile.jsp"/>?contractId=" + contractId);
     }
 
     function setFilterMode(filterMode) {

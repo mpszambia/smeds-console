@@ -1,13 +1,13 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.AgroInputSupplier" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
-    AgroInputSupplier agroInputSupplier = input.getAgroInputSupplier();
+    Organization agroInputSupplier = input.getAgroInputSupplier();
 
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("widgetWidth", 100);

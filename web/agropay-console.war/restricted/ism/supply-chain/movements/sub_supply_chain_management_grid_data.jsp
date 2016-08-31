@@ -9,11 +9,11 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -28,7 +28,8 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");//this is an absolute must for Mozilla family.
 
-    Session hbmSession = null;
+
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
@@ -50,13 +51,15 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String stockMovementsQuery =
-                "SELECT sm.*,p.inputName, o.organizationName, l1.locationName AS originLocation, l2.locationName AS destinationLocation " +
-                        " FROM stock_movements sm, organizations o, locations l1, locations l2, inputs p " +
+                "SELECT sm.*,p.inputName, l1.locationName AS originLocation, l2.locationName AS destinationLocation " +
+                        " FROM stock_movements sm, locations l1, locations l2, inputs p " +
                         " WHERE sm.originId = l1.locationId " +
                         " AND sm.destinationId = l2.locationId " +
-                        " AND sm.organizationId = o.organizationId " +
-                       /* " AND sm.stockMovementStatus <> '" +StockMovementStatus.FULFILLED.getStatus()+"'"+*/
+                        " AND p.inputId = sm.inputId  " +
+                        " AND (l1.parentOrganizationId =  "+currentUser.getOrganizationId()+
+                        " OR l2.parentOrganizationId =  "+currentUser.getOrganizationId()+")"+
                         " AND p.inputId = sm.inputId ";
+
         String userConstraint = "";
         stockMovementsQuery += userConstraint;
 
@@ -90,7 +93,7 @@
         long stockMovementId;
         int number = Integer.parseInt(posStart)+1;
         int qty;
-        String stockMovementNumber,productName,organizationName,originLocation, destinationLocation;
+        String stockMovementNumber,productName,originLocation, destinationLocation;
         DateTime date;
         String contextPath = application.getContextPath();
         StockMovementStatus stockMovementStatus = null;
@@ -100,7 +103,6 @@
         while (resultSet.next()) {
             stockMovementId = resultSet.getLong("stockMovementId");
             stockMovementNumber = resultSet.getString("stockMovementNumber");
-            organizationName = resultSet.getString("organizationName");
             originLocation = resultSet.getString("originLocation");
             productName = resultSet.getString("inputName");
             destinationLocation = resultSet.getString("destinationLocation");

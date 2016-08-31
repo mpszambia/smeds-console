@@ -1,7 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
@@ -40,13 +39,15 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         List<Organization> organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
-        ProductType productType = ProductType.SERVICE;
         List<ServicesType> servicesTypes = new ArrayList<ServicesType>();
         Collections.addAll(servicesTypes, ServicesType.values());
         pageContext.setAttribute("organizations", organizations);
         pageContext.setAttribute("serviceTypes", servicesTypes);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
+        //now add the service types
+        pageContext.setAttribute("commoditySupply",ServicesType.COMMODITY_SUPPLY);
+        pageContext.setAttribute("commodityPurchasing",ServicesType.COMMODITY_PURCHASING);
 
     %>
 
@@ -67,7 +68,7 @@
                 <td width="33%" valign="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                        <legend>Service Data Entry Form</legend>
+                        <legend>Service Registration Form</legend>
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
@@ -76,7 +77,7 @@
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
-                                    <select id="serviceType" name="serviceType" class="textfield_effect">
+                                    <select onchange="adjustFormFields(this);" id="serviceType" name="serviceType" class="textfield_effect">
                                         <c:forEach items="${serviceTypes}" var="serviceType">
                                             <option value="${serviceType.type}">${serviceType.readableValue}</option>
                                         </c:forEach>
@@ -96,7 +97,6 @@
                                     </select>
                                 </td>
                             </tr>
-
 
                             <tr>
                                 <td width="40%" align="right">
@@ -124,14 +124,14 @@
                                             rows="4" cols="50"
                                             name="serviceDescription"
                                             id="serviceDescription"
-                                            onkeyup="restrictIllegalChars(this);"
+                                           <%-- onkeyup="restrictIllegalChars(this);"--%>
                                             onfocus="highlight(event);">
                                            </textarea>
                                 </td>
                             </tr>
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="unitPrice">Service Unit:<em><font
+                                    <label for="serviceUnit">Service Unit:<em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
@@ -244,6 +244,16 @@
         ajaxRequest.send(null);
     }
 
+    function adjustFormFields(field){
+        var selectedServiceType = field.value;
+        if(selectedServiceType=='${commodityPurchasing}' || selectedServiceType=='${commoditySupply}'){
+           //hide the service unit and price fields
+            document.getElementById("unitPrice").disabled = true;
+            document.getElementById("serviceUnit").disabled = true;
+            document.getElementById("unitPrice").value = "0";
+            document.getElementById("serviceUnit").value = "0";
+        }
+    }
 
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");

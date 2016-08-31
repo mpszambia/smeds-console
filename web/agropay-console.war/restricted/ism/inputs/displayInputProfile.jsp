@@ -164,7 +164,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpStockDashboardTab('stockTab',dhxTabbar);
         setUpSalesDashboardTab('salesTab',dhxTabbar);
-        setUpDistributionLinkagesTab('distributionTab',dhxTabbar);
+        setUpDistributionGraphTab('distributionTab',dhxTabbar);
         setUpFarmersTab('farmersTab',dhxTabbar);
         setUpInputSchemesTab('schemesTab',dhxTabbar);
         setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
@@ -241,7 +241,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.attachURL("<c:url value="sales-dashboard/sub_input_sales_dashboard.jsp?productId=${param.productId}"/>");
     }
 
-    function setUpDistributionLinkagesTab(name,tabbar) {
+    function setUpDistributionGraphTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();

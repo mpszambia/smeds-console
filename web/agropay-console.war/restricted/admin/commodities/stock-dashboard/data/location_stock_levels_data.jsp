@@ -4,11 +4,10 @@
 <%@ page import="org.joda.time.DateTime" %>
 <%
 	Long locationId = Long.valueOf(request.getParameter("locationId"));
-	Long productId = Long.valueOf(request.getParameter("productId"));
-
+	Long commodityId = Long.valueOf(request.getParameter("commodityId"));
 
 	VirtualStockLevel virtualStockLevel =
-			ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, productId, ProductType.INPUT.getType()).getPayload();
+			ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, commodityId, ProductType.COMMODITY.getType()).getPayload();
 
 	// set content type and xml tag
 	response.addHeader("Expires","-1");

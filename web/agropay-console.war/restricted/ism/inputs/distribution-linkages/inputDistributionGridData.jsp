@@ -43,10 +43,10 @@
     connection = DatabaseConnector.getConnection();
     try {
         String productDistributorQuery = "SELECT p.* " +
-                " FROM business_links bl, organizations p " +
-                " WHERE bl.ServicesType = '" + distributionOrganizationServiceType.getType()+"'"+
-                " AND p.organizationId = bl.providerId " +
-                " AND bl.recipientId = "+ serviceRecipientId;
+                " FROM contracts bl, organizations p " +
+                " WHERE bl.contractType = '" + distributionOrganizationServiceType.getType()+"'"+
+                " AND p.organizationId = bl.contractorId " +
+                " AND bl.clientId = "+ serviceRecipientId;
         String userConstraint = "";
         productDistributorQuery += userConstraint;
         //the count query should match the where clause above for discrimination only

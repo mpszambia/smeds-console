@@ -572,9 +572,8 @@ function makePhone(formName, elementName, phoneValue, elementClass, tabIndex1, t
 }
 
 function restrictIllegalChars(myfield) {
-    myfield.value = myfield.value.replace(/([^0-9A-Z\/])/g, "");
-
-
+    //myfield.value = myfield.value.replace(/([^a-z0-9]+)/gi, '');
+    //myfield.value = myfield.value.replace(/[|&;$%@"<>()+,]/g, "");
 }
 
 // create as many regular expressions here as you need:

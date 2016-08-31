@@ -9,7 +9,6 @@
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     Long stockMovementId = Long.parseLong(request.getParameter("stockMovementId"));
-    System.out.println("stockMovementId = " + stockMovementId);
     StockMovement stockMovement = ConsoleApplicationCore.getInstance().getStockMovementResource().getStockMovementById(stockMovementId).getPayload();
     String stockMovementNumber = stockMovement.getStockMovementNumber();
     pageContext.setAttribute("formattedRequestDate", dateFormat.format(stockMovement.getCreationTime()));

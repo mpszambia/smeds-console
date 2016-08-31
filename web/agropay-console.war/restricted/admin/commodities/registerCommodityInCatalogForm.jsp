@@ -102,32 +102,15 @@
                             </tr>
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="purchasePrice">Purchase Price:<em><font
+                                    <label for="catalogPrice">Catalog Price:<em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
                                     <input tabindex="3"
                                            size="10"
                                            class="textfield_effect"
-                                           name="purchasePrice"
-                                           id="purchasePrice"
-                                           onkeyup="ensureNumeric(this);"
-                                           onfocus="highlight(event);"
-                                            />
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td width="40%" align="right">
-                                    <label for="purchaseVolume">Purchase Volume:<em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td align="left">
-                                    <input tabindex="4"
-                                           size="10"
-                                           class="textfield_effect"
-                                           name="purchaseVolume"
-                                           id="purchaseVolume"
+                                           name="catalogPrice"
+                                           id="catalogPrice"
                                            onkeyup="ensureNumeric(this);"
                                            onfocus="highlight(event);"
                                             />
@@ -178,16 +161,16 @@
 
 
     function createCatalogEntry(){
-        var commodityType, commodityTrader,purchaseVolume,purchasePrice;
-        purchaseVolume = document.getElementById("purchaseVolume").value;
-        purchasePrice = document.getElementById("purchasePrice").value;
+        var commodityType, commodityTrader,catalogPrice;
+
+        catalogPrice = document.getElementById("catalogPrice").value;
         commodityType = document.getElementById("commodityType");
         commodityType = commodityType.options[commodityType.selectedIndex].value;
         commodityTrader = document.getElementById("commodityTrader");
         commodityTrader = commodityTrader.options[commodityTrader.selectedIndex].value;
 
 
-        var urlParams = "?purchasePrice="+purchasePrice+"&purchaseVolume="+purchaseVolume+"&commodityType="+commodityType+"&commodityType="+commodityType+"&commodityTrader="+commodityTrader;
+        var urlParams = "?catalogPrice="+catalogPrice+"&commodityType="+commodityType+"&commodityType="+commodityType+"&commodityTrader="+commodityTrader;
         var url = '<c:url value="actions/actionRegisterCommodityInCatalog.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();

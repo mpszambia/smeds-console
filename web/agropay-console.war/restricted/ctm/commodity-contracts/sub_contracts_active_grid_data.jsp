@@ -10,6 +10,7 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="java.sql.*" %>
@@ -66,11 +67,12 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
 
-        String commodityNameQuery = " SELECT ct.commodityName " +
-                " FROM commodities_catalog cct, commodities ct, contract_commodities cc " +
-                " WHERE cct.commodityId = ct.commodityId " +
-                " AND cct.commodityCatalogId = cc.commodityCatalogId " +
-                " AND cc.contractId = ?";
+        String commodityNameQuery = " SELECT cm.commodityName " +
+                "FROM contracts c, services_catalog sc, commodities cm " +
+                "WHERE c.serviceId = sc.serviceId " +
+                "AND sc.register = ? " +
+                "AND sc.registerId = cm.commodityId " +
+                "AND c.contractId = ? ";
 
         String inputNameQuery = " SELECT inp.inputName " +
                 " FROM inputs inp, contract_inputs ci " +
@@ -80,32 +82,29 @@
         String contractQuery = null;
 
         if(globalContracts) {
-            contractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName" +
-                    " contractors.organizationName AS contractorName  " +
-                    " FROM contracts c , organizations clients, organizations contractors,services s " +
-                    " WHERE c.contractorId = contractors.organizationId " +
-                    " AND c.clientId = clients.organizationId "+
-                    " AND c.contractId = contractors.organizationId "+
-                    " AND s.serviceId = c.productId "+
-                    " AND c.contractType IN ('"+ServicesType.COMMODITY_SUPPLY.getType()+"','"+ServicesType.COMMODITY_PURCHASING.getType()+"')";
+            contractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
+                    " FROM contracts c " +
+                    " JOIN organizations clients ON c.clientId = clients.organizationId " +
+                    " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
+                    " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
+                    " WHERE c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')";
 
         }else {
 
-            contractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName   " +
-                    " FROM contracts c , organizations clients, organizations contractors,services s  " +
-                    " WHERE (c.clientId =   " +organizationId+
-                    " OR c.contractorId =    " +organizationId+")"+
-                    " AND clients.organizationId = c.clientId " +
-                    " AND contractors.organizationId = c.contractorId "+
-                    " AND s.serviceId = c.productId "+
-                    " AND c.contractType IN ('"+ServicesType.COMMODITY_SUPPLY.getType()+"','"+ServicesType.COMMODITY_PURCHASING.getType()+"')";
+            contractQuery = " SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
+                    " FROM contracts c " +
+                    " JOIN organizations clients ON clients.organizationId = c.clientId " +
+                    " JOIN organizations contractors ON contractors.organizationId = c.contractorId " +
+                    " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
+                    " WHERE (c.clientId =   "+organizationId+" OR c.contractorId =  "+organizationId+") " +
+                    " AND c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')";
         }
 
 
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
 
         String deliveredCountQuery = "select IFNULL(sum(lo.volumeLoaded),0) as TOTAL" +
-                " FROM LOADING_ORDERS lo, CONTRACT_LOADING_ORDERS clo, CONTRACTS c " +
+                " FROM loading_orders lo, contract_loading_orders clo, contracts c " +
                 " WHERE lo.loadOrderId = clo.loadOrderId " +
                 " AND c.contractId = clo.contractId " +
                 " AND lo.loadingOrderStatus = ? " +
@@ -113,13 +112,12 @@
 
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
 
-        String transferCountQuery = "select IFNULL(sum(tr.transferVolume),0) as TOTAL" +
-                " FROM TRANSFER_REQUESTS tr, contract_stock_movements ctr, CONTRACTS c " +
-                " WHERE tr.requestId = ctr.stockMovementId " +
-                " AND c.contractId = ctr.contractId " +
-                " AND c.contractId = ? ";
+        String transferCountQuery = "select IFNULL(sum(sm.qty),0) as TOTAL" +
+                " FROM stock_movements sm " +
+                " WHERE sm.contractId = ? ";
 
         transferPreparedStatement = connection.prepareStatement(transferCountQuery);
+        System.out.println("commodityNameQuery = " + commodityNameQuery);
         commodityPreparedStatement = connection.prepareStatement(commodityNameQuery);
         inputPreparedStatement = connection.prepareStatement(inputNameQuery);
 
@@ -144,6 +142,7 @@
         //and limit statements
         contractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("contractQuery = " + contractQuery);
         resultSet = statement.executeQuery(contractQuery);
         String contextPath = application.getContextPath();
         ServicesType contractType = null;
@@ -153,15 +152,16 @@
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
             contractType = ServicesType.resolve(resultSet.getString("contractType"));
-            System.out.println("contractType = " + contractType);
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
-
+            System.out.println("contractType = " + contractType.getType());
+            System.out.println("contractId = " + contractId);
             if(contractType == ServicesType.COMMODITY_PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
-                commodityPreparedStatement.setLong(1, contractId);
+                commodityPreparedStatement.setString(1, ProductType.COMMODITY.getType());
+                commodityPreparedStatement.setLong(2, contractId);
                 commodityNameResultSet = commodityPreparedStatement.executeQuery();
                 if (commodityNameResultSet.next()) {
                     productName = commodityNameResultSet.getString("commodityName");

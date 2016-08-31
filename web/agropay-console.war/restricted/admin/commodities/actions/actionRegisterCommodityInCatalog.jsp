@@ -16,15 +16,14 @@
         CommoditiesResource commoditiesResource = ConsoleApplicationCore.getInstance().getCommoditiesResource();
         Long commodityType = Long.valueOf(request.getParameter("commodityType"));
         Long commodityTrader = Long.valueOf(request.getParameter("commodityTrader"));
-        Double purchasePrice = Double.valueOf(request.getParameter("purchasePrice"));
-        Integer purchaseVolume = Integer.valueOf(request.getParameter("purchaseVolume"));
+        Double catalogPrice = Double.valueOf(request.getParameter("catalogPrice"));
+
         CommodityCatalog commodityCatalog = new CommodityCatalog();
         commodityCatalog.setCommodityId(commodityType);
         commodityCatalog.setCommodityTraderId(commodityTrader);
         commodityCatalog.setCreatedBy(currentUser.getUserId());
         commodityCatalog.setActive(true);
-        commodityCatalog.setPurchasePrice(purchasePrice);
-        commodityCatalog.setPurchaseVolume(purchaseVolume);
+        commodityCatalog.setCatalogPrice(catalogPrice);
         RestResponse<Long> restResponse = commoditiesResource.createCommodityCatalog(commodityCatalog);
         if (restResponse.isSuccess()) {
             output = "0|" + restResponse.getMessage();

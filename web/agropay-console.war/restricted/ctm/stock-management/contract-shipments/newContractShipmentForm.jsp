@@ -56,7 +56,7 @@
     <form method="POST" action="#" name="supplyTransferForm" id="supplyTransferForm" class="mpsform">
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <input type="hidden" name="transferType" id="transferType" value="${transferType}"/>
-        <input type="hidden" name="productId" id="productId" value="-1"/>
+        <input type="hidden" name="commodityId" id="commodityId" value="-1"/>
         <%--start form here--%>
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
@@ -116,7 +116,7 @@
                                     </td>
                                     <td width="40%">
                                         <select disabled
-                                                onchange="retrieveLocationVirtualStockLevel(this);"
+                                                onchange="retrieveSourceLocationStockLevel(this);"
                                                 id="transferFrom"
                                                 name="transferFrom"
                                                 size="1"
@@ -135,11 +135,11 @@
                                     </td>
                                     <td width="40%">
                                         <select  disabled
-                                                id="transferTo"
-                                                name="transferTo"
-                                                size="1"
-                                                tabindex="2"
-                                                onchange="setTransferToName(this);">
+                                                 id="transferTo"
+                                                 name="transferTo"
+                                                 size="1"
+                                                 tabindex="2"
+                                                 onchange="setTransferToName(this);">
                                             <option value="-1" selected>-Select Stock Destination-</option>
                                         </select>
                                     </td>
@@ -177,7 +177,7 @@
             <tr >
                 <td  valign="top" id="contractDetails" style="display:none">
                     <%--this section is displayed when the contract is returned--%>
-                        <hr width="100%" size="1" style="color:green;" align="center">
+                    <hr width="100%" size="1" style="color:green;" align="center">
                     <table>
                         <tr>
                             <td align="right">
@@ -257,7 +257,7 @@
                 </td>
                 <td  id="stockDetails" style="display:none">
                     <%--this section is displayed if the control already exists within the system--%>
-                        <hr width="100%" size="1" style="color:green;" align="center">
+                    <hr width="100%" size="1" style="color:green;" align="center">
                     <table>
                         <tr>
                             <td align="right">
@@ -330,24 +330,30 @@
                     var json = resultList[1];
                     if (code == 0) {
                         //update successful, refresh satellite grid
-                        var contract = JSON.parse(json);
-                        document.getElementById("contractNumber").innerHTML = contract[0].contractNumber;
-                        document.getElementById("contractDescription").innerHTML = contract[0].contractDescription;
-                        document.getElementById("clientName").innerHTML = contract[0].clientName;
-                        document.getElementById("contractorName").innerHTML = contract[0].contractorName;
-                        document.getElementById("transactionType").innerHTML = contract[0].transactionType;
-                        document.getElementById("unitPrice").innerHTML = contract[0].unitPrice;
-                        document.getElementById("contractVolume").innerHTML = contract[0].contractVolume;
-                        document.getElementById("deliveredVolume").innerHTML = contract[0].deliveredVolume;
-                        document.getElementById("productId").value = contract[0].productId;
-                        document.getElementById("productName").value = contract[0].productName;
-                        document.getElementById("contractDetails").style.display = 'block';
-                        message = contract[0].contractDescription;
-                        document.getElementById("contractMessageBoard").innerHTML = message;
-                        document.getElementById("contractMessageBoard").style.color = "black";
+                        try {
+                            document.getElementById("contractDetails").style.display = 'block';
+                            var contract = JSON.parse(json);
+                            document.getElementById("contractNumber").innerHTML = contract[0].contractNumber;
+                            document.getElementById("contractDescription").innerHTML = contract[0].contractDescription;
+                            document.getElementById("clientName").innerHTML = contract[0].clientName;
+                            document.getElementById("contractorName").innerHTML = contract[0].contractorName;
+                            document.getElementById("transactionType").innerHTML = contract[0].transactionType;
+                            document.getElementById("unitPrice").innerHTML = contract[0].unitPrice;
+                            document.getElementById("contractVolume").innerHTML = contract[0].contractVolume;
+                            document.getElementById("deliveredVolume").innerHTML = contract[0].deliveredVolume;
+                            document.getElementById("commodityId").value = contract[0].commodityId;
+                            document.getElementById("productName").value = contract[0].productName;
+                            message = contract[0].contractDescription;
+                            document.getElementById("contractMessageBoard").innerHTML = message;
+                            document.getElementById("contractMessageBoard").style.color = "black";
+                        }catch(err) {
+                            alert(err.message);
+                        }
                     }else{
                         //not successful with update, notify user
+                        alert(resultList[1]);
                     }
+                    return true;
                 }
             }
         };
@@ -397,6 +403,7 @@
                     }else{
                         //not successful with update, notify user
                     }
+                    return true;
                 }
             }
         };
@@ -424,6 +431,7 @@
                     var code = resultList[0];
                     var json = resultList[1];
                     if (code == 0) {
+                        transferToField.disabled = false;
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -453,14 +461,14 @@
 
     }
 
-    function retrieveLocationVirtualStockLevel(field) {
+    function retrieveSourceLocationStockLevel(field) {
         var message;
         var locationId = field.value;
-        var productId = document.getElementById("productId").value;
+        var commodityId = document.getElementById("commodityId").value;
         var productName = document.getElementById("productName").value;
         var transferFromField = document.getElementById("transferFrom");
         var location = transferFromField.options[transferFromField.selectedIndex].text;
-        var params = 'locationId='+locationId+'&productId='+productId;
+        var params = 'locationId='+locationId+'&commodityId='+commodityId;
         var url = '<c:url value="actions/retrieve_virtual_stock_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -551,7 +559,7 @@
         b = document.getElementById("transferFrom").value;
         c = document.getElementById("transferTo").value;
         d = document.getElementById("volume").value;
-        e = document.getElementById("productId").value;
+        e = document.getElementById("commodityId").value;
         f = document.getElementById("transferType").value;
         g = document.getElementById("createdBy").value;
 

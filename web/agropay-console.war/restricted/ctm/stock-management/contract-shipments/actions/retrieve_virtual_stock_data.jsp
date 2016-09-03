@@ -26,10 +26,8 @@
 
         VirtualStockLevel virtualStockLevel = null;
         Long locationId = Long.valueOf(request.getParameter("locationId"));
-        System.out.println("locationId = " + locationId);
-        Long productId = Long.valueOf(request.getParameter("productId"));
-        System.out.println("productId = " + productId);
-        virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId,productId, ProductType.COMMODITY.getType()).getPayload();
+        Long commodityId = Long.valueOf(request.getParameter("commodityId"));
+        virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId,commodityId, ProductType.COMMODITY.getType()).getPayload();
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         map = new HashMap<String,String>();
@@ -46,6 +44,7 @@
         output = "-4|Internal server error. "+ex.getMessage()+".";
         ex.printStackTrace();
     }
+    System.out.println("output = " + output);
     out.print(output);
 
 %>

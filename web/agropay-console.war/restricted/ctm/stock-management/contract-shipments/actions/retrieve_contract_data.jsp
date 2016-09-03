@@ -49,7 +49,7 @@
         map.put("unitPrice",contract.getUnitPrice());
         map.put("contractVolume",contract.getContractVolume());
         map.put("deliveredVolume",contract.getDeliveredVolume());
-        map.put("productId",commodityId);
+        map.put("commodityId",commodityId);
         map.put("productName",productName);
         jsonData.add(map);
 

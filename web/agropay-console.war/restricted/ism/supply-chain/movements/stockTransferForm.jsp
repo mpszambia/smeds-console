@@ -51,6 +51,7 @@
         pageContext.setAttribute("contractType", ServicesType.INPUT_SUPPLY.getType());
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("stockMovementTypes", stockMovementTypes);
+        pageContext.setAttribute("contractMovement", StockMovementType.CONTRACT_FULFILLMENT.getType());
         pageContext.setAttribute("time", (new Date()).getTime());
         pageContext.setAttribute("widgetWidth", 30);
 
@@ -98,7 +99,8 @@
                                         <select id="stockMovementType"
                                                 name="stockMovementType"
                                                 size="1"
-                                                tabindex="1">
+                                                tabindex="1"
+                                                onchange="adjustRequiredFields(this);">
                                             <option value="-1" selected>Select Transfer Type</option>
                                             <c:forEach items="${stockMovementTypes}" var="movementType">
                                                 <option value="${movementType.type}">${movementType.readableValue}</option>
@@ -135,7 +137,7 @@
                                     </td>
                                     <td width="20%" id="stockStatus" align="left">Available Stock</td>
                                 </tr>
-                                <tr>
+                                <tr id="contractSelection" style="display: none">
                                     <td width="40%" align="right">
                                         <label for="supplyContract">Select Supply Contract:<em><font
                                                 color="red">*</font></em></label>
@@ -143,10 +145,10 @@
                                     <sql:query var="supplyContractResultSet">
                                         SELECT cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType
                                         FROM contracts cnt, inputs inp
-                                        WHERE cnt.productId = inp.inputId
+                                        WHERE cnt.serviceId = inp.inputId
                                         AND cnt.clientId = ?
                                         AND cnt.contractType = ?
-                                        AND cnt.productId = ?
+                                        AND cnt.serviceId = ?
                                         <sql:param value="${currentUser.organizationId}"/>
                                         <sql:param value="${contractType}"/>
                                         <sql:param value="${linkageType}"/>
@@ -274,6 +276,17 @@
     var branchPagesToDisplay = 10;
     var selectedProductId = 0;
 
+    function adjustRequiredFields(field){
+        var contractSelectionField = document.getElementById("contractSelection");
+        if(field.value=='${contractMovement}'){
+            contractSelectionField.style.display = 'block';
+        }else{
+            contractSelectionField.style.display = 'none';
+            //load the destination locations for this organization
+            loadContractClientLocations(null);
+        }
+    }
+
     function prepareFormForSubmission(){
         //check that all values are available before enabling the save button
         if(document.getElementById('productId').value>0) {
@@ -360,13 +373,20 @@
     }
 
     function loadContractClientLocations(field){
-        var supplyContractIdField = document.getElementById("supplyContractId");
-        supplyContractIdField.value = field.options[field.selectedIndex].value;
+        var stockMovementTypeField = document.getElementById("stockMovementType");
+        var params;
+        if(stockMovementTypeField.value=='${contractMovement}'){
+            var supplyContractIdField = document.getElementById("supplyContractId");
+            supplyContractIdField.value = field.options[field.selectedIndex].value;
+            params = 'supplyContractId='+supplyContractIdField.value;
+        }else{
+            params = 'supplyContractId=-1';
+        }
+
         //now get the data we need
         var transferToField = document.getElementById("transferTo");
         removeSelectBoxOptions(transferToField);
-        var params = 'supplyContractId='+supplyContractIdField.value;
-        var url = '<c:url value="actions/retrieve_contract_client_locations_data.jsp?"/>'+params;
+        var url = '<c:url value="actions/retrieve_destination_locations_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -402,6 +422,8 @@
                 }
             }
         };
+
+
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
 
@@ -551,7 +573,11 @@
         var b, c, d, e, f, h,i;
         f = document.getElementById("stockMovementType").value;
         h = document.getElementById("productId").value;
+
         b = document.getElementById("supplyContract").value;
+        if(!b){//not a contract transfer
+            b="-1";
+        }
         d = document.getElementById("transferTo").value;
         c = document.getElementById("transferFrom").value;
         e = document.getElementById("qty").value;
@@ -576,6 +602,7 @@
                 }
             }
         };
+        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

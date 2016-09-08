@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.google.gson.Gson" %>
 <%@ page import="java.util.ArrayList" %>
@@ -17,17 +18,24 @@
 
 
 <%
+
     // set content type and xml tag
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
     String output = "-4|Unknown error.";
     Long supplyContractId  = Long.valueOf(request.getParameter("supplyContractId"));
+    long clientId = 0;
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
-        Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(supplyContractId).getPayload();
-        Long clientId = contract.getClientId();
+        if(supplyContractId<1){
+            User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+            clientId =  currentUser.getOrganizationId();
+        }else {
+            Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(supplyContractId).getPayload();
+            clientId = contract.getClientId();
+        }
         List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(clientId).getPayload().getValues();
         for (Location location : locations) {
 

@@ -206,13 +206,13 @@
             var qString = "<c:url value="retrieve_stock_in_transit_data.jsp"/>";
             if(!refresh) {
                 dhxMovementDataGridView = new dhtmlXGridObject('stockMovementsGrid');
-                dhxMovementDataGridView.setHeader("#,&nbsp;,Reference#,Origin Organization,Source Location, Destination Location,Commodity,Qty,Status,Date");
+                dhxMovementDataGridView.setHeader("#,&nbsp;,Reference#,Origin Organization,Source Location, Destination Location,Commodity,Qty,Approvals,Status,Date");
                 dhxMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxMovementDataGridView.setSkin("dhx_skyblue");
-                dhxMovementDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro");
-                dhxMovementDataGridView.setColSorting("int,na,str,str,str,str,str,str,str,str");
-                dhxMovementDataGridView.setInitWidths("45,20,140,200,200,200,120,100,100,150,100");
-                dhxMovementDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left");
+                dhxMovementDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+                dhxMovementDataGridView.setColSorting("int,na,str,str,str,str,str,str,str,str,str");
+                dhxMovementDataGridView.setInitWidths("45,20,140,200,200,200,120,100,180,120,100");
+                dhxMovementDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left,left");
                 dhxMovementDataGridView.enablePaging(true, movementRecordsPerPage, movementPagesToDisplay, "stockMovementsPagingArea", true, "stockMovementsRecInfoArea");
                 dhxMovementDataGridView.setPagingSkin("bricks");
                 dhxMovementDataGridView.init();

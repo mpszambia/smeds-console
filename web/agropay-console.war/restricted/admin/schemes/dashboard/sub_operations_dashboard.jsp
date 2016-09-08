@@ -181,7 +181,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: " National Maize Stock Levels",
+                title: " Stock Levels",
                 template: "#province#",
                 lines: true
 

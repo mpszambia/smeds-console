@@ -112,13 +112,13 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("dashboardTab", "Supply Management Dashboard", "200px");
-        dhxTabbar.addTab("schemeTab", "Scheme Dashboard", "140px");
+        /*dhxTabbar.addTab("schemeTab", "Scheme Dashboard", "140px");*/
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpSchemeTab('schemeTab',dhxTabbar);
+        /*setUpSchemeTab('schemeTab',dhxTabbar);*/
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
-        dhxTabbar.setTabActive('schemeTab');
+        /*dhxTabbar.setTabActive('schemeTab');*/
         setActiveTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
 

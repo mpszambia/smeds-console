@@ -26,6 +26,20 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
@@ -34,7 +48,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_contract_stock_movements_grid.jsp"/>';
+    var gridDataUrl = '<c:url value="sub_contract_stock_movements_grid_data.jsp"/>';
 
 
     function setupLayout() {
@@ -62,7 +76,7 @@
         /**
          * Filter toolbar
          */
-        loadContractMovementsGrid();
+        setupFulfillmentGrid();
         return true;
     }
 
@@ -72,21 +86,25 @@
         var width = screen.availWidth/
         layout.cells("a").setWidth(1000);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
-
+        layout.cells("a").showHeader();
+        layout.cells("a").setText("Contract Shipments");
     }
 
 
 
-    function loadContractMovementsGrid() {
-        searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Contract Shipments");
-        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
 
     function refreshGrid(){
-        loadContractMovementsGrid();
+        try {
+           /* if (dhxDataGridView) {
+                dhxDataGridView.clearAll();
+                dhxDataGridView.loadXML(dataUrl);
+            }*/
+            setupFulfillmentGrid();
+            loadNoContext();
+        }catch(exception){
+            alert(exception);
+        }
+
     }
 
     function setupToolBar(toolbar) {
@@ -127,9 +145,20 @@
                 "delivery_fast-certificate.png");
         toolbar.setItemToolTip('btnCreateShipment', 'Create a shipment for a contract');
 
+        toolbar.addSeparator("sep", 9);
+        toolbar.addButton('btnToExcel', 10, "&nbsp;Excel", "excel.png",
+                "excel.png");
+        toolbar.setItemToolTip('btnToExcel', 'Export to Excel');
 
-        toolbar.addSeparator("sep3", 11);
-        toolbar.addButton('btnClose', 12, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addSeparator("sep", 11);
+        toolbar.addButton('btnToPDF', 12, "&nbsp;PDF", "pdf.png",
+                "pdf.png");
+        toolbar.setItemToolTip('btnToPDF', 'Export to PDF');
+
+
+
+        toolbar.addSeparator("sep3", 13);
+        toolbar.addButton('btnClose', 14, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -150,30 +179,30 @@
         }
     }
 
-    /**
-     *
-     * @param searchValue
-     */
-    function searchOrders(searchValue) {
-        searchValue = (searchValue != null) ? searchValue : "";
-
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
-
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadContractMovementsGrid();
+                refreshGrid();
             }
                 break;
 
             case 'btnCreateShipment' :
             {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="newContractShipmentForm.jsp"/> ");
+            }
+                break;
+
+            case 'btnToExcel' :
+            {
+                dhxDataGridView.toExcel('/XML2Excel/generate', 'color');
+            }
+                break;
+
+            case 'btnToPDF' :
+            {
+                dhxDataGridView.toPDF('/XML2PDF/generate', 'color');
             }
                 break;
 
@@ -186,7 +215,6 @@
             {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchOrders(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;
@@ -228,8 +256,59 @@
 
     function refreshAll() {
         loadNoContext();
-        loadContractMovementsGrid();
+        refreshGrid();
     }
+
+    //grid functions below
+
+
+    var dhxDataGridView;
+    var filterOn;
+    var mode = true;
+    var displayRows = 100;
+    var brickCount = 30;
+    var groupByContractColumn = 3;
+
+    var dataUrl = '<c:url value="sub_contract_stock_movements_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+
+
+    function setupFulfillmentGrid() {
+
+        dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
+        dhxDataGridView.preventIECaching(true);
+        dhxDataGridView.setHeader("#,&nbsp;,Shipment#,Contract,Commodity,Qty,Origin,Destination,Approval,Status,Request Date");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,na,str,str,str,str,str,str,str,str,str,date");
+        dhxDataGridView.setInitWidths("45,20,90,90,90,40,150,140,100,120,*");
+        dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
+
+
+        dhxDataGridView.init();
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxDataGridView.loadXML(dataUrl);
+
+    }
+
+    function dataLoadingStarted(grid_obj) {
+        //moduleProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        dhxDataGridView.groupBy(groupByContractColumn);
+       // moduleProgressOff();
+    }
+
+    function doOnRowSelected(rowID, cellInd) {
+        displayTransferDetails(rowID);
+    }
+
+
 
 </script>
 

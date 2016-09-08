@@ -43,14 +43,12 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String purchasesQuery =
-                "select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                "from produce_receipts pr, products p, locations l, beneficiaries b,towns t, districts d " +
-                "where p.productId = pr.commodityId " +
-                "AND pr.deliveredTo = l.locationId " +
-                "AND l.townId = t.townId " +
-                "AND t.districtId = d.districtId " +
-                "AND pr.deliveredBy = b.beneficiaryId";
+        String purchasesQuery = " SELECT purchaseId, purchaseNumber, purchaseStatus, c.commodityName, qtyReceived, l.locationName, IFNULL(b.NRC,'-') AS NRC, CONCAT(IFNULL(b.firstName,'-'),' ',IFNULL(b.lastName,'-')) AS beneficiaryName, cp.creationTime " +
+                "                FROM commodity_purchases cp                 " +
+                " JOIN commodities c ON cp.commodityId = c.commodityId " +
+                " JOIN locations l ON cp.deliveredTo = l.locationId " +
+                " LEFT JOIN  beneficiaries b ON cp.deliveredBy = b.beneficiaryId";
+
         String userConstraint = "";
         purchasesQuery += userConstraint;
 
@@ -61,7 +59,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND purchaseNumber like '%" + fieldValue + "%' ";
             purchasesQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -76,7 +74,7 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY prcnId DESC  ";
+        purchasesQuery += " ORDER BY purchaseId DESC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -84,21 +82,20 @@
 
         long prcnId, qty;
         int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, satellite,districtName, nrc, beneficiaryName;
+        String prcnNumber, productName, satellite, nrc, beneficiaryName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            prcnId = resultSet.getLong("prcnId");
+            prcnId = resultSet.getLong("purchaseId");
             qty = resultSet.getLong("qtyReceived");
-            productName = resultSet.getString("productName");
+            productName = resultSet.getString("commodityName");
             satellite = resultSet.getString("locationName");
-            districtName = resultSet.getString("districtName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
-            prcnNumber = resultSet.getString("prcnNumber");
+            prcnNumber = resultSet.getString("purchaseNumber");
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
 
             /*currentStatus = LoadStatus.resolve("PENDING");
@@ -127,9 +124,6 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(satellite));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(districtName));
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(beneficiaryName));

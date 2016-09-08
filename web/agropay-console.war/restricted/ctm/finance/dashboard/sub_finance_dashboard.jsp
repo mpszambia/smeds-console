@@ -57,14 +57,8 @@
 </div>
 
 <%--first row of charts here--%>
-<div id="national_location_stock_level_chart_container" style="width:97%;height:45%;background-color:#fff6ac;;
+<div id="month_purchases_chart_container" style="width:97%;height:90%;background-color:#fff6ac;;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
-<%--below--%>
-<div id="province_location_stock_level_chart_container" style="display: block; width:70%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
- <%--adjacent--%>
-<div id="location_stock_level_chart_container" style=" display: block; width:27%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
 
@@ -96,78 +90,26 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
      *
      */
     function loadCharts(){
-        loadNationalVolumeChart();
+        loadFinancialChart();
     }
 
     function refreshCharts(){
-        loadNationalVolumeChart();
-        loadProvinceVolumeChart();
-        loadLocationLevelChart();
-
+        loadFinancialChart();
     }
 
-    /*New Chart for receipt volume*/
-    function loadLocationLevelChart(compoundIds){
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-        }
 
-        //var locationName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var locationId = array[0];
-        var locationName = array[1];
-
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stock_level_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
-            radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:10
-            },
-            xAxis:{
-                title: locationName+" Maize Snapshot ",
-                template: "#stockState#",
-                lines: true
-            },
-
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
-            }
-
-        });
-
-        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-        document.getElementById("location_input_sales_chart_container").style.display = 'block';
-
-
-    }
-
-    function loadNationalVolumeChart(){
+    function loadFinancialChart(){
         if(nationalVolumeChart){
             nationalVolumeChart.destructor();
         }
         nationalVolumeChart =  new dhtmlXChart({
             view:"bar",
             width:60,
-            container:"national_location_stock_level_chart_container",
-            value:"#volume#",
+            container:"month_purchases_chart_container",
+            value:"#totalVolume#",
             color:"#64FE2E",
             radius:0,
-            label:"#volume#",
+            label:"#totalVolume#",
             tooltip: "Click to view further details.",
 
             item:{
@@ -181,88 +123,28 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: " National Maize Stock Levels",
-                template: "#province#",
+                title: " ${month} Purchases ",
+                template: "#purchaseDate#",
                 lines: true
 
             },
 
             yAxis:{
                 start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:1000000,
+                step:100000,
+                title:"&nbsp;&nbsp;Kwacha",
                 lines:true
             }
 
 
         });
 
-        nationalVolumeChart.attachEvent("onItemClick", loadProvinceVolumeChart);
-        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp" />","xml");
+
+        nationalVolumeChart.load("<c:url value="data/receipt_volumes_data.jsp" />","xml");
     }
 
-    function loadProvinceVolumeChart(compoundIds){
-        if(provinceVolumeChart){
-            provinceVolumeChart.destructor();
-        }
 
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-            locationVolumeChart = null;
-        }
-        //var provinceName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var id = array[0];
-        var provinceName = array[1];
-
-        if(nationalVolumeChart){
-//            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(nationalVolumeChart.item[id].color.value);
-        }
-
-        provinceVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"province_location_stock_level_chart_container",
-            value:"#volume#",
-            color:"#69C47A",
-            radius:0,
-            label:"#volume#",
-            tooltip: "Click to view further details",
-
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-
-
-            xAxis:{
-                title: provinceName+" Maize Stock Levels" ,
-                template: "#locationCode#",
-                lines: true
-
-            },
-
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
-            }
-
-
-        });
-
-        provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
-        provinceVolumeChart.load(provinceDataUrl + "?provinceId=" + id,"xml");
-        document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
-    }
 </script>
 
 </body>

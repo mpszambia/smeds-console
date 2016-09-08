@@ -126,11 +126,13 @@
         toolbar.addButton('btnCreateBeneficiary', 8, "&nbsp;Create New Farmer", "people_recipient_add.png",
                 "people_recipient_add.png");
         toolbar.setItemToolTip('btnCreateBeneficiary', 'Create a Farmer');
+        toolbar.disableItem('btnCreateBeneficiary');
 
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnPrintAllFarmers', 10, "&nbsp;Print Farmers", "beneficiary.png",
                 "beneficiary.png");
         toolbar.setItemToolTip('btnPrintAllFarmers', 'Print Farmers');
+        toolbar.disableItem('btnPrintAllFarmers');
 
         toolbar.addSeparator("sep3", 11);
         toolbar.addButton('btnClose', 12, "Close", "button_close.gif", "button_cancel.gif");

@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.ProduceReceipt" %>
+<%@ page import="com.ads.agropay.persistence.views.CommodityPurchase" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
@@ -11,20 +11,16 @@
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     String id = request.getParameter("prcnId");
-    System.out.println("prcnId = " + id);
     long prcnId = Long.parseLong(id);
 
-    ProduceReceipt produceReceipt = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId).getPayload();
-    String prcnNumber = produceReceipt.getPrcnNumber();
+    CommodityPurchase commodityPurchase = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId).getPayload();
     DateTime receiptDate;
-    Timestamp timestamp = produceReceipt.getCreationTime();
+    Timestamp timestamp = commodityPurchase.getCreationTime();
     receiptDate = new DateTime(timestamp);
 
-
     pageContext.setAttribute("formattedReceiptDate", dateFormat.format(receiptDate.toDate()));
-    pageContext.setAttribute("prcnNumber", prcnNumber);
-    pageContext.setAttribute("produceReceipt", produceReceipt);
-    pageContext.setAttribute("cropValue", CurrencyFormatter.format(produceReceipt.getCropValue()));
+    pageContext.setAttribute("commodityPurchase", commodityPurchase);
+    pageContext.setAttribute("cropValue", CurrencyFormatter.format(commodityPurchase.getCropValue()));
 
 %>
 
@@ -79,6 +75,7 @@
             myToolbar.addButton("btnViewReceipt", 0, "&nbsp;View Receipt", "document_ok.gif",
                     "document_ok.gif");
             myToolbar.setItemToolTip('btnViewReceipt', 'View this receipt');
+            myToolbar.disableItem('btnViewReceipt');
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
 
@@ -98,7 +95,7 @@
             switch (buttonId) {
                 case 'btnViewReceipt' :
                 {
-                    viewReceipt('${produceReceipt.prcnId}');
+                    viewReceipt('${commodityPurchase.purchaseNumber}');
                 }
                     break;
             }
@@ -129,29 +126,29 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows static Produce Receipt details.</b></td>
+                    <td width="100%"><b>Shows Purchase Receipt details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>PRCN #: ${prcnNumber}</b>
+                            <b>PRCN #: ${commodityPurchase.purchaseNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Receipt Date: ${formattedReceiptDate}</li>
-                            <li>&nbsp;&nbsp;Location: ${produceReceipt.issuedFrom.locationName},
-                                ${produceReceipt.issuedFrom.townName}</li>
+                            <li>&nbsp;&nbsp;Location: ${commodityPurchase.issuedFrom.locationName},
+                                ${commodityPurchase.issuedFrom.townName}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Status: ${produceReceipt.prcnStatus}</li>
+                            <li>&nbsp;&nbsp;Status: ${commodityPurchase.purchaseStatus.status}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Beneficiary Name: ${produceReceipt.issuedTo.firstName}
-                                ${produceReceipt.issuedTo.lastName}</li>
-                            <li>&nbsp;&nbsp;Beneficiary NRC: ${produceReceipt.issuedTo.NRC}</li>
+                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.issuedTo.firstName}
+                                ${commodityPurchase.issuedTo.lastName}</li>
+                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.issuedTo.NRC}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Qty Inspected: ${produceReceipt.qtyInspected}</li>
+                            <li>&nbsp;&nbsp;Qty Inspected: ${commodityPurchase.qtyInspected}</li>
                             <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Product: ${produceReceipt.product.productName}</li>
-                            <li>&nbsp;&nbsp;Qty Received: ${produceReceipt.qtyReceived}</li>
+                            <li>&nbsp;&nbsp;Product: ${commodityPurchase.commodity.commodityName}</li>
+                            <li>&nbsp;&nbsp;Qty Received: ${commodityPurchase.qtyReceived}</li>
                             <li>&nbsp;&nbsp;Crop Value: K${cropValue}</li>
                         </ul>
                     </td>

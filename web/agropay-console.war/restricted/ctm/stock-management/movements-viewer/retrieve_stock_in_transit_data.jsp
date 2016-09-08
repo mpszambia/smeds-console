@@ -58,6 +58,7 @@
             User approvedBy = stockMovement.getApprovedBy();
             String creationTime = dateFormat.format(stockMovement.getCreationTime());
             String status = stockMovement.getStockMovementStatus().toString();
+            String dualControlStatus =  stockMovement.getDualControlStatus().getReadableValue();
             String identifier = stockMovementId+"|"+origin.getLocationId()+"|"+destination.getLocationId();
 
             if (true) {
@@ -90,6 +91,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(dualControlStatus);
             out.println("</cell>");
             out.println("<cell>");
             out.println(status);

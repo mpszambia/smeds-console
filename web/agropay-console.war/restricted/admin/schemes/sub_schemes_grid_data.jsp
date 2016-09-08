@@ -43,7 +43,8 @@
         String schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
                 " FROM schemes sc, organizations o, commodities c " +
                 " where sc.schemeCommodityId = c.commodityId "+
-                " and sc.schemeOwnerId = o.organizationId";
+                " and sc.schemeOwnerId = o.organizationId "+
+                " and sc.active = true ";
         String userConstraint = "";
         schemeQuery += userConstraint;
 

@@ -55,8 +55,8 @@
 
     %>
     <TITLE>${applicationName}</TITLE>
-    <link rel="shortcut icon" href="<c:url value="/images/icons/favicon.ico"/>">
-    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/favicon.ico"/>">
+    <link rel="shortcut icon" href="<c:url value="/images/icons/mps-icon.jpg"/>">
+    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/mps-icon.jpg"/>">
     <link rel=stylesheet href="<c:url value="/css/login.css"/>" type="text/css">
     <script type="text/javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/OnLoadEvents.js"/>"></script>
@@ -124,14 +124,14 @@
                 <table width="400" border="0" cellspacing="0" cellpadding="0">
                     <tr>
                         <td width="100%" valign="middle" style="padding-right:20px">
-                            <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
-                                 alt="First National Bank" title="First National Bank">
+                           <%-- <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
+                                 alt="First National Bank" title="First National Bank">--%>
                             <img src="<c:url value="/images/logo.png"/>" align="right"
-                                 alt="AgroPay~Agri-Intelligence" title="Food Reserve Agency">
-                            <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
+                                 alt="AgroPay~Agrobusiness Digital Intelligence" title="AgroPay~Agrobusiness Digital Intelligence">
+                           <%-- <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
                                  alt="Cargill" title="Cargill">
                             <img src="<c:url value="/images/clients/nwk-logo.png"/>" align="right"
-                                 alt="NWK Service" title="NWK">
+                                 alt="NWK Service" title="NWK">--%>
                         </td>
                         <td>
                             <div align="center"><img src="<c:url value="/images/softspacer.gif"/>" width="12"

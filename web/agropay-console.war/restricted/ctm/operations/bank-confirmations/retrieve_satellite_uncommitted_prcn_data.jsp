@@ -40,8 +40,8 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String prcnQuery =
-                " select prcnId,bclId, prcnNumber, prcnStatus,ba.accountNumber, p.productName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                " from produce_receipts pr, commodities p, locations l, beneficiaries b, beneficiary_mpower_accounts ba " +
+                " select purchaseId,bclId, purchaseNumber, purchaseStatus,ba.accountNumber, p.commodityName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
+                " from commodity_purchases pr, commodities p, locations l, beneficiaries b, beneficiary_mpower_accounts ba " +
                 " where p.commodityId = pr.commodityId " +
                 " AND pr.deliveredTo = l.locationId " +
                 " AND b.beneficiaryId = ba.beneficiaryId " +
@@ -75,7 +75,7 @@
             resultSet.close();
         }
         //add order by
-        prcnQuery += " ORDER BY prcnId ASC  ";
+        prcnQuery += " ORDER BY purchaseId ASC  ";
         //and limit statements
         prcnQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -93,16 +93,16 @@
         Timestamp now = new Timestamp(System.currentTimeMillis());
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            prcnId = resultSet.getLong("prcnId");
+            prcnId = resultSet.getLong("purchaseId");
             bclId = resultSet.getLong("bclId");
             qty = resultSet.getLong("qtyReceived");
             cropValue = resultSet.getDouble("cropValue");
-            productName = resultSet.getString("productName");
+            productName = resultSet.getString("commodityName");
             accountNumber = resultSet.getString("accountNumber");
             locationName = resultSet.getString("locationName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
-            prcnNumber = resultSet.getString("prcnNumber");
+            prcnNumber = resultSet.getString("purchaseNumber");
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
             age = new Duration(receiptDate.getMillis(),now.getTime());
             if (bclId>0) {

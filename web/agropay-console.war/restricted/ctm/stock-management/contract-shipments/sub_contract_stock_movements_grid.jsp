@@ -77,12 +77,10 @@
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
-
-
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        //dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        //dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
 
     }
@@ -104,6 +102,7 @@
         /**
          * parent is sub_orders.jsp
          */
+
         parent.displayTransferDetails(rowId);
     }
 

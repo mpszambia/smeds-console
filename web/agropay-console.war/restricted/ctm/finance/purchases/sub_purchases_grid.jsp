@@ -57,7 +57,7 @@
 
     var dataUrl = '<c:url value="sub_list_purchases_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupPurchasesGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -65,12 +65,12 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,PRCN#,Product,Qty,Satellite,District, Name, NRC, Date");
+        dhxDataGridView.setHeader("#,&nbsp;,PRCN#,Product,Qty,Location, Name, NRC, Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,int,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("45,20,70,70,45,160,160,110,80,*");
+        dhxDataGridView.setColSorting("int,na,str,str,int,str,str,str,date");
+        dhxDataGridView.setInitWidths("45,20,140,120,45,180,110,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupPurchasesGrid();
 </script>
 </body>
 </html>

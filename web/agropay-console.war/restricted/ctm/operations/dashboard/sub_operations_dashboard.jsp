@@ -71,7 +71,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
-    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
+    var provinceDataUrl = '<c:url value="data/provinces_volume_data.jsp"/>';
     var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
 
     var searchProvince = 5;

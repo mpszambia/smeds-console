@@ -24,7 +24,7 @@
     PreparedStatement businessLinkPreparedStatement = null;
     PreparedStatement myLinkagePreparedStatement = null;
     ResultSet resultSet = null, countsResultSet = null, myLinkageResult = null;
-    Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+    Long myId = Long.valueOf(request.getParameter("organizationId"));
     String posStart = request.getParameter("posStart");
 
     if (posStart == null) {
@@ -43,9 +43,9 @@
         String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
 
         /*query for number of linkages this organization has*/
-        String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM business_links bl " +
-                " WHERE bl.recipientId = ? " +
-                " OR bl.providerId = ? ";
+        String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM contracts c " +
+                " WHERE c.clientId = ? " +
+                " OR c.contractorId = ? ";
 
         /*query for number of contracts this organization has*/
         String contractQuery = "SELECT COUNT(*) as contractCnt FROM contracts c " +
@@ -53,9 +53,9 @@
                 " OR c.clientId = ? ";
 
          /*query for number of linkages that the agro-dealer is providing to an organization*/
-        String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM business_links bl " +
-                " WHERE bl.providerId = ? "+
-                " AND bl.recipientId = ? ";
+        String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM contracts c " +
+                " WHERE c.contractorId = ? "+
+                " AND c.clientId = ? ";
 
 
         businessLinkPreparedStatement = connection.prepareStatement(businessLinkQuery);
@@ -79,6 +79,7 @@
         int number = Integer.parseInt(posStart)+1;
         int businessLinkCnt = 0, contractCnt = 0, myLinkageCnt = 0;
         String organizationName,creationTime;
+        long organizationId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -104,7 +105,7 @@
                 contractCnt = countsResultSet.getInt("contractCnt");
             }
 
-            myLinkagePreparedStatement.setLong(1,organizationId);
+            myLinkagePreparedStatement.setLong(1, myId);
             myLinkagePreparedStatement.setLong(2,organizationId);
             myLinkageResult =  myLinkagePreparedStatement.executeQuery();
             while(myLinkageResult.next()){

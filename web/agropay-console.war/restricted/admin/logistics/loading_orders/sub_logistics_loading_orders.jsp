@@ -1,4 +1,3 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
@@ -21,9 +20,6 @@
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_black.css"/>">
-
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
@@ -31,13 +27,7 @@
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 
-<%
-    String persistenceUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
 
-    persistenceUrl = persistenceUrl + "/resources/report/prcn/id/";
-
-    pageContext.setAttribute("persistenceUrl", persistenceUrl);
-%>
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
@@ -46,7 +36,9 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_purchasing_grid.jsp?organizationId=${param.organizationId}"/>';
+    var gridUrl = '<c:url value="sub_logistics_loading_order_grid.jsp"/>';
+    var harvestedGridUrl = '<c:url value="sub_logistics_loading_order_grid.jsp"/>';
+
 
     function setupLayout() {
         setupInnerLayout();
@@ -69,6 +61,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
+
         /**
          * Filter toolbar
          */
@@ -79,7 +72,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
+        layout.cells("a").setWidth(1000);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
@@ -92,8 +85,9 @@
     function loadSubOrderGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Receipts");
-        var url = gridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("a").setText("Loading Orders");
+        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -113,7 +107,7 @@
                 new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
@@ -130,11 +124,12 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
+     /*
         toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
-                "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');
-
+        toolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
+                "label_shipment-add.png");
+        toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
+*/
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
@@ -164,7 +159,7 @@
     function searchOrders(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
 
-        var url = gridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
+        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -179,9 +174,9 @@
             }
                 break;
 
-            case 'btnCreateReceipt' :
+            case 'btnCreateTransfer' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="purchasingReceiptForm.jsp"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="requestTransferForm.jsp"/> ");
             }
                 break;
 
@@ -201,14 +196,8 @@
         }
     }
 
-    function displayPrcnDetails(prcnId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?prcnId=" + prcnId);
-    }
-
-    function displayPrcnPDF(prcnId){
-        var url = "${persistenceUrl}" + prcnId;
-
-        dhxLayoutCenter.cells("b").attachURL(url);
+    function displayTransferDetails(loadingOrderId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLoadingOrderDetails.jsp"/>?loadingOrderId=" + loadingOrderId);
     }
 
     function setFilterMode(filterMode) {

@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
@@ -7,10 +7,10 @@
 
 <%
     Long organizationId = Long.valueOf(request.getParameter("organizationId"));
-    AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(organizationId).getPayload();
+    Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
 
-    pageContext.setAttribute("agroDealer", agroDealer);
+    pageContext.setAttribute("organization", organization);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
 
@@ -95,7 +95,7 @@
 
         function setupAgentLinkagesDendogram(){
             dhxLayout = applicationLayout.cells("b").attachLayout("1C");
-            var graphUrl = "<c:url value="businessLinkagesDendogram.jsp?organizationId=${param.organizationId}"/>";
+            var graphUrl = "<c:url value="dealerBusinessLinkagesDendogram.jsp?organizationId=${param.organizationId}"/>";
             dhxLayout.setSkin("dhx_skyblue");
             dhxLayout.cells("a").showHeader();
             dhxLayout.cells("a").setText("${agroDealer.organizationName} Business Linkage Graph");
@@ -104,7 +104,7 @@
         }
 
         function setupOrganizationsGrid(organizationId){
-            var qString = "<c:url value="partnersGridData.jsp"/>?organizationId="+organizationId;
+            var qString = "<c:url value="dealerPartnersGridData.jsp"/>?organizationId="+organizationId;
             if(dhxOrganizationsDataGridView){
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();

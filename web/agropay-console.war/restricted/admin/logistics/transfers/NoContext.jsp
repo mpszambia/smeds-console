@@ -46,15 +46,15 @@
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a PRCN.</b></td>
+                    <td width="100%"><b>Use to view & manage Stock Transfer Requests.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows PRCN currently in the system.</li>
-                            <li> Select a PRCN you would like to view in detail.</li>
-                            <li> Or search for a specific PNCR using the search dialog.</li>
+                            <li> The grid shows Stock Transfer Requests</li>
+                            <li> Select a Stock Transfer Requests you would like to view in detail.</li>
+                            <li> Or search for a specific Stock Transfer Requests using the search dialog.</li>
                             <br><br>
                             <br><br>
                         </ul>

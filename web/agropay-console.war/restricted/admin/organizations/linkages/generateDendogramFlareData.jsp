@@ -1,15 +1,12 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.DataTransferList" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="javax.json.Json" %>
 <%@ page import="javax.json.stream.JsonGenerator" %>
 <%@ page import="javax.json.stream.JsonGeneratorFactory" %>
-<%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.HashMap" %>
-<%@ page import="java.util.List" %>
-<%@ page import="java.util.Map" %>
+<%@ page import="java.util.*" %>
 <%@ page autoFlush="true" %>
 <%--
   Created by IntelliJ IDEA.
@@ -25,75 +22,51 @@
     response.setContentType("text/json");
     try {
         Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+        ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
         Organization me = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
-        List<Organization> organizations = new ArrayList<Organization>();
-        RestResponse<DataTransferList<Organization>> restResponse = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerPartners(organizationId);
-        if (restResponse.isSuccess()) {
-            DataTransferList<Organization> dtl = restResponse.getPayload();
-            organizations = dtl.getValues();
-
-
-            Map<String, Object> properties = new HashMap<String, Object>(1);
-            properties.put(JsonGenerator.PRETTY_PRINTING, true);
-            JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);
-            JsonGenerator generator = factory.createGenerator(out);
-            generator.writeStartObject()
-                    .write("name", me.getOrganizationCode())
-                    .writeStartArray("children")
-               /*Add the banks*/
-                    .writeStartObject()
-                    .write("name", OrganizationType.BANK.getName() + "s")
-                    .writeStartArray("children");
-
-            for (Organization organization : organizations) {
-                if (organization.getOrganizationType() == OrganizationType.BANK) {
-                    generator.writeStartObject()
-                            .write("name", organization.getOrganizationCode())
-                            .write("size", 3534)
-                            .writeEnd();//close this bank
-                }
-            }
-            generator.writeEnd()//close banks children array
-                    .writeEnd();//close banks
-            /*End the banks*/
-            /*Add the input suppliers*/
-            generator.writeStartObject()
-                    .write("name", OrganizationType.AIS.getName() + "s")
-                    .writeStartArray("children");
-            for (Organization organization : organizations) {
-                if (organization.getOrganizationType() == OrganizationType.AIS) {
-                    generator.writeStartObject()
-                            .write("name", organization.getOrganizationCode())
-                            .write("size", 3534)
-                            .writeEnd();//close this AIS
-                }
-            }
-            generator.writeEnd()//close the AIS array
-                    .writeEnd();//close the AIS object
-            /*End the input suppliers*/
-            /*Add the Commodity Traders*/
-            generator.writeStartObject()
-                    .write("name", OrganizationType.AGRO_DEALER.getName() + "s")
-                    .writeStartArray("children");
-            for (Organization organization : organizations) {
-                if (organization.getOrganizationType() == OrganizationType.AGRO_DEALER) {
-                    generator.writeStartObject()
-                            .write("name", organization.getOrganizationCode())
-                            .write("size", 3534)
-                            .writeEnd(); //close this CT
-                }
-            }
-            generator.writeEnd()//close the CT array
-                    .writeEnd();//close the CT object
-            /*End the Commodity Traders*/
-            generator.writeEnd()//close the children array
-                    .writeEnd();//close the agro-dealer object
-            System.out.println("organizationId = " + organizationId);
-            generator.close();
+        List<Contract> contractList = contractResource.getAllContractsForOrganization(organizationId).getPayload().getValues();
+        Set<Organization> organizations = new HashSet<Organization>();
+        List<OrganizationType> types = new ArrayList<OrganizationType>();
+        Collections.addAll(types, OrganizationType.values());
+        types.remove(OrganizationType.UNKNOWN);
+        types.remove(OrganizationType.GENERIC);
+        for (Contract contract : contractList) {
+            organizations.add(contract.getClient());
+            organizations.add(contract.getContractor());
         }
+        organizations.remove(me);
+
+        Map<String, Object> properties = new HashMap<String, Object>(1);
+        properties.put(JsonGenerator.PRETTY_PRINTING, true);
+        JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);
+        JsonGenerator generator = factory.createGenerator(out);
+        generator.writeStartObject()
+                .write("name", me.getOrganizationName())
+                .writeStartArray("children");
+        /*begin adding the organization types here*/
+        for (OrganizationType organizationType : types) {
+            //open the type object
+            generator.writeStartObject()
+                    .write("name", organizationType.getName()+"s")
+                    .writeStartArray("children");
+            //now add its children
+            for (Organization organization : organizations) {
+                if (organization.getOrganizationType() == organizationType) {
+                    generator.writeStartObject()
+                            .write("name", organization.getOrganizationName())
+                            .write("size", 3534)
+                            .writeEnd();//close this organization
+                }
+            }
+            generator.writeEnd()//close the children array
+                    .writeEnd();//close the type object
+            /*End the type*/
+        }
+        generator.writeEnd()//close the children array
+                .writeEnd();//close the scheme object
+        generator.close();
 
     }catch(Throwable throwable){
         throwable.printStackTrace();
     }
-
 %>

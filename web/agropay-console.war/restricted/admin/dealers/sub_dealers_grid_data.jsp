@@ -61,7 +61,7 @@
         constraints += orderBy;
 
         String town = "";
-        long locationId;
+        long organizationId;
         String districtName,dealerName;
         String img = null;
         String isActive;
@@ -71,7 +71,7 @@
         Location headOffice = null;
         out.write("<rows>");
         for (AgroDealer agroDealer : agroDealers) {
-            locationId = agroDealer.getOrganizationId();
+            organizationId = agroDealer.getOrganizationId();
             dealerName = agroDealer.getOrganizationName();
             headOffice  = agroDealer.getHeadOffice();
             if(headOffice!=null) {
@@ -90,7 +90,7 @@
             }
 
             isActive = agroDealer.getActive()?"Active":"Inactive";
-            out.println("<row id='" + locationId + "'>");
+            out.println("<row id='" + organizationId + "'>");
             out.println("<cell>");
             out.println(numbers);
             out.println("</cell>");

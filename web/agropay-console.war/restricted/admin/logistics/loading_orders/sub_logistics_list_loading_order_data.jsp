@@ -6,10 +6,18 @@
   To change this template use File | Settings | File Templates.
 --%>
 
+
+
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
-<%@ page import="java.sql.*" %>
+<%@ page import="org.joda.time.DateTime" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -23,9 +31,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-
     // define variables from incoming columnValuesArray
-    Long organizationId = Long.valueOf(request.getParameter("organizationId"));
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -36,31 +42,28 @@
         count = "100";
     }
 
-    String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy, HH:mm");
-        String purchasesQuery =
-                "select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                " from produce_receipts pr, products p, locations l, beneficiaries b,towns t, districts d " +
-                " where p.productId = pr.commodityId " +
-                " AND pr.deliveredTo = l.locationId " +
-                " AND l.townId = t.townId " +
-                " AND t.districtId = d.districtId " +
-                " AND pr.purchasingOrganizationId =  " + organizationId+
-                " AND pr.deliveredBy = b.beneficiaryId";
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
+        String ordersQuery = "SELECT lo.loadOrderId, lo.loadOrderNumber, t.qty, lf.locationName AS source, " +
+                " lt.locationName AS destination, t.creationTime, lo.loadingOrderStatus " +
+                " FROM stock_movements t, locations lf, locations lt, loading_orders lo " +
+                " WHERE lf.locationId = t.originId " +
+                " AND lo.stockMovementId = t.stockMovementId " +
+                " AND lt.locationId = t.destinationId ";
         String userConstraint = "";
-        purchasesQuery += userConstraint;
+        ordersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "select count(*) as cnt from ("+purchasesQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt " +
+                "FROM ("+ordersQuery+") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
-            purchasesQuery += fieldConstraint;
+            String fieldConstraint = " WHERE loadOrderNumber like '%" + fieldValue + "%' ";
+            ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -74,70 +77,62 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY prcnId DESC  ";
+        ordersQuery += " ORDER BY loadOrderId DESC  ";
         //and limit statements
-        purchasesQuery += " LIMIT " + posStart + "," + count;
+        ordersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(purchasesQuery);
-
-        long prcnId, qty;
-        int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, satellite,districtName, nrc, beneficiaryName;
-        Timestamp receiptDate;
+        resultSet = statement.executeQuery(ordersQuery);
+        long loadOrderId;
+        long transferVolume;
+        String loadOrderNumber,source, destination,loadingOrderStatus,productName;
+        DateTime date;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            prcnId = resultSet.getLong("prcnId");
-            qty = resultSet.getLong("qtyReceived");
-            productName = resultSet.getString("productName");
-            satellite = resultSet.getString("locationName");
-            districtName = resultSet.getString("districtName");
-            nrc = resultSet.getString("NRC");
-            beneficiaryName = resultSet.getString("beneficiaryName");
-            prcnNumber = resultSet.getString("prcnNumber");
-            receiptDate = resultSet.getTimestamp("pr.creationTime");
+            loadOrderId = resultSet.getLong("loadOrderId");
+            loadOrderNumber = resultSet.getString("loadOrderNumber");
+            productName = "Product Name";
+            loadingOrderStatus = resultSet.getString("loadingOrderStatus");
+            StockMovementStatus status =  StockMovementStatus.resolve(loadingOrderStatus);
+            source = resultSet.getString("source");
+            destination = resultSet.getString("destination");
+            transferVolume = resultSet.getLong("qty");
+            date = new DateTime(resultSet.getTimestamp("creationTime"));
 
-            if (active) {
+            if (status == StockMovementStatus.FULFILLED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + prcnId + "'>");
-            out.println("<cell>");
-            out.println(number);
-            out.println("</cell>");
+            out.println("<row id='" + loadOrderId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(prcnNumber);
+            out.println(loadOrderNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(CurrencyFormatter.format(transferVolume));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(satellite));
+            out.println(StringEscaper.escapeXMLForMozilla(source));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(districtName));
+            out.println(StringEscaper.escapeXMLForMozilla(destination));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(beneficiaryName));
+            out.println(status.toString());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(nrc);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(dateFormat.format(receiptDate));
+            out.println(dateFormat.format(date.toDate()));
             out.println("</cell>");
             out.println("</row>");
-            number++;
         }
 
         out.write("</rows>");

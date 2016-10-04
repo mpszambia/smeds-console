@@ -69,7 +69,7 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSearch', 0, "Search and Close", "view.png", null);
-        toolbar.setItemToolTip('btnSearch', 'Search for a record');
+        toolbar.setItemToolTip('btnSearch', 'Search for a load');
         toolbar.addSeparator("sep", 1);
         toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", null);
         toolbar.setItemToolTip('btnCancel', 'Cancel search');
@@ -121,6 +121,7 @@
 </form>
 <script>
     var toolbar = new dhtmlXToolbarObject("toolbarObj");
+
     setupToolBar(toolbar);
 </script>
 </html>

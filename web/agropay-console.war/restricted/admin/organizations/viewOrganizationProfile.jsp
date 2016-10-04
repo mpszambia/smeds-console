@@ -372,13 +372,11 @@
             dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
             dhxTabbar.addTab("beneficiariesTab", "Affiliated Farmers", "130px");
             dhxTabbar.addTab("inputSalesTab", "Input Sales", "120px");
-            dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "150px");
 
             setUpDetailsTab('detailsTab',dhxTabbar);
             setUpLocationsTab('locationsTab',dhxTabbar);
             setUpDashboardTab('dashboardTab',dhxTabbar);
             setUpLinkagesTab('linkagesTab',dhxTabbar);
-            setUpPurchasingTab('purchasingTab',dhxTabbar);
             setupInputSalesTab('inputSalesTab',dhxTabbar);
             setUpFarmersTab('beneficiariesTab',dhxTabbar);
 
@@ -387,7 +385,6 @@
             dhxTabbar.setTabActive('locationsTab');
             dhxTabbar.setTabActive('dashboardTab');
             dhxTabbar.setTabActive('linkagesTab');
-            dhxTabbar.setTabActive('purchasingTab');
             dhxTabbar.setTabActive('inputSalesTab');
             dhxTabbar.setTabActive('beneficiariesTab');
 

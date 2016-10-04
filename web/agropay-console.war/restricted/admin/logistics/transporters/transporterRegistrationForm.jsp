@@ -37,7 +37,7 @@
 
         String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
 
-        String vehicleCreationUrl = contextPath + BusinessResource.URI + "/produce-receipt/create";
+        String vehicleCreationUrl = contextPath + BusinessResource.URI + "/vehicle/save/form";
 
         String location = "";
         String locationCode = "";
@@ -57,11 +57,12 @@
 
 </head>
 <body onload="refreshForm();">
+<sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="${url}" name="purchasingForm" id="purchasingForm" class="mpsform">
-        <input type="hidden" name="locationName" id="locationName" value="${location}"/>
+    <form method="POST" action="${url}" name="registerOFRForm" id="registerOFRForm" class="mpsform">
+        <input type="hidden" name="locationName" value="${location}"/>
+        <input type="hidden" name="carrierName" value=""/>
         <input type="hidden" name="vehicleIsRegistered" id="vehicleIsRegistered" value="false"/>
-        <input type="hidden" name="beneficiaryId" id="beneficiaryId" value=""/>
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -73,37 +74,37 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Receipt</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Vehicle</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
             <tr>
-                <%--Beneficiary details here--%>
+                <%--Vehicle details here--%>
                 <td width="33%" valign="top">
-                    <div id="beneficiarySearchForm" style="display:block">
+                    <div id="vehicleSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Beneficiary Search</legend>
+                            <legend>Vehicle Search</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td align="right">
-                                        <label id="beneficiaryNrcLabel"
-                                               for="beneficiaryNrcInput">NRC:<em><font
+                                        <label id="vehicleRegistrationLabel"
+                                               for="vehicleRegistration">1. Registration:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
                                         <input tabindex="1"
                                                onfocus="highlight(event);"
+                                               onkeyup="restrictToAlphaNumericUpper(this);"
                                                onclick="highlight(event);"
-                                               onblur="retrieveBeneficiaryDetails(this);"
+                                               onblur="retrieveVehicleDetails(this);"
                                                class="textfield_effect_uppercase"
-                                               name="beneficiaryNrcInput"
-                                               id="beneficiaryNrcInput" value=""/>
+                                               name="vehicleRegistration"
+                                               id="vehicleRegistration" value=""/>
                                     </td>
                                     <td align="right">
-                                        <button type="button" title="Search for beneficiary"
-                                                name="beneficiarySearchButton"
-                                                id="beneficiarySearchButton">Search
+                                        <button type="button" title="Search for vehicle" name="vehicleSearchButton"
+                                                id="vehicleSearchButton">Search
                                         </button>
                                     </td>
                                     <td align="left">
@@ -114,161 +115,171 @@
                             </table>
                         </FIELDSET>
                     </div>
-                    <%--this section is displayed if the beneficairy does not exist within the system--%>
-                    <div id="nonExistingBeneficiaryPage" style="display:none">
+                    <%--this section is displayed if the vehicle already exists within the system--%>
+                    <div id="vehicleDataPage" style="display:none">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Beneficiary Search</legend>
+                            <legend>Vehicle Data Entry Form</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td colspan="2" align="right">
                                         <p align="left" style="display:block; color:red;">
-                                            [<span id="beneficiaryNrc"></span>] is not in System. Please create
-                                            this Farmer.
+                                            Vehicle [<span id="vehiclePlate"></span>] is not in the QMaster. Please create a new record for it.
                                         </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="newVehiclePlate">1. License #:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input tabindex="2"
+                                               size="30"
+                                               class="textfield_effect"
+                                               name="newVehiclePlate"
+                                               id="newVehiclePlate"
+                                               onkeyup="restrictToAlphaNumericUpper(this);"
+                                               onfocus="highlight(event);"
+                                                />
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td width="40%" align="right">
+                                        <label for="carrierId">2. Carrier:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <sql:setDataSource dataSource="jdbc/ads"/>
+                                    <sql:query var="transferToResultSet">
+                                        SELECT carrierName, carrierId FROM carriers order by id
+                                    </sql:query>
+                                    <td width="60%">
+                                        <select id="carrierId" name="carrierId" size="1" tabindex="2"
+                                                onchange="setCarrierName(this);">
+                                            <option value="" selected></option>
+                                            <c:forEach items="${transferToResultSet.rows}" var="locationsData">
+                                                <option value="${locationsData.carrierId}">${locationsData.carrierName}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="newTruckId">3. Truck Id:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input tabindex="4"
+                                               size="30"
+                                               class="textfield_effect"
+                                               name="newTruckId"
+                                               id="newTruckId"
+                                               onkeyup="restrictToAlphaNumericUpper(this);"
+                                               onfocus="highlight(event);"
+                                                />
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="tareWeight">4. Tare Weight:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input tabindex="4"
+                                               class="textfield_effect"
+                                               name="tareWeight"
+                                               id="tareWeight"
+                                               maxlength="5"
+                                               onfocus="highlight(event);"
+                                               onkeyup="restrictToAlphaNumericUpper(this);"
+                                                />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="grossWeight">5. Gross Weight:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <input tabindex="5"
+                                               class="textfield_effect"
+                                               name="grossWeight"
+                                               maxlength="5"
+                                               id="grossWeight"
+                                               onfocus="highlight(event);"
+                                               onkeyup="restrictToAlphaNumericUpper(this);"
+                                                />
                                     </td>
                                 </tr>
                             </table>
                         </FIELDSET>
                     </div>
-                    <%--this section is displayed if the beneficiary already exists within the system--%>
-                    <div id="existingBeneficiaryPage" style="display:none">
+                    <%--this section is displayed if the control already exists within the system--%>
+                    <div id="existingVehicleDataPage" style="display:none">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Farmer Details</legend>
+                            <legend>Vehicle Details</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>NRC</b>:&nbsp;
+                                        <label><font size="1" face="Tahoma"><b>Vehicle Registration</b>:&nbsp;
                                         </font></label>
                                     </td>
                                     <td align="left">
                                         <label><font size="1" face="Tahoma"><b><span
-                                                id="r_nrc"></span></b></font></label>
+                                                id="r_vehicleRegistrationText"></span></b></font></label>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Name</b>:&nbsp; </font></label>
+                                        <label><font size="1" face="Tahoma"><b>Truck Id</b>:&nbsp; </font></label>
                                     </td>
                                     <td align="left">
                                         <label><font size="1" face="Tahoma"><span
-                                                id="r_name"></span></font></label>
+                                                id="r_truckId"></span></font></label>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Town</b>:&nbsp; </font></label>
+                                        <label><font size="1" face="Tahoma"><b>Carrier Name</b>:&nbsp; </font></label>
                                     </td>
                                     <td align="left">
                                         <label><font size="1" face="Tahoma"><span
-                                                id="r_town"></span></font></label>
+                                                id="r_vehicleOwner"></span></font></label>
                                     </td>
                                 </tr>
-                            </table>
-                        </FIELDSET>
-                        <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Other Details</legend>
-                            <hr width="100%" size="1" style="color:green;" align="center">
-                            <table>
-                                <tr>
 
-                                    <td width="40%" align="right">
-                                        <label for="productId">Product:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <sql:setDataSource dataSource="jdbc/ads"/>
-                                    <sql:query var="productResultSet">
-                                        SELECT productName, productId FROM products order by productName
-                                    </sql:query>
-                                    <td width="60%">
-                                        <select id="productId" name="productId" size="1" tabindex="2">
-                                            <option value="" selected></option>
-                                            <c:forEach items="${productResultSet.rows}" var="productsData">
-                                                <option
-                                                        value="${productsData.productId}">${productsData.productName}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-
-                                </tr>
                                 <tr>
-                                    <td width="40%" align="right">
-                                        <label for="qtyInspected">Qty Inspected:<em><font
-                                                color="red">*</font></em></label>
+                                    <td align="right">
+                                        <label><font size="1" face="Tahoma"><b>Tare Weight</b>:&nbsp; </font></label>
                                     </td>
                                     <td align="left">
-                                        <input tabindex="2"
-                                               size="5"
-                                               class="textfield_effect"
-                                               name="qtyInspected"
-                                               id="qtyInspected"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                               onfocus="highlight(event);"
-                                                />
+                                        <label><font size="1" face="Tahoma"><span
+                                                id="r_tareWeight"></span></font></label>
                                     </td>
-
                                 </tr>
                                 <tr>
-                                    <td width="40%" align="right">
-                                        <label for="qtyReceived">Qty Received:<em><font
-                                                color="red">*</font></em></label>
+                                    <td align="right">
+                                        <label><font size="1" face="Tahoma"><b>Gross Weight</b>:&nbsp; </font></label>
                                     </td>
                                     <td align="left">
-                                        <input tabindex="2"
-                                               size="5"
-                                               class="textfield_effect"
-                                               name="qtyReceived"
-                                               id="qtyReceived"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                               onfocus="highlight(event);"
-                                                />
+                                        <label><font size="1" face="Tahoma"><span
+                                                id="r_grossWeight"></span></font></label>
                                     </td>
-
-                                </tr>
-
-                                <tr>
-
-                                    <td width="40%" align="right">
-                                        <label for="locationId">Issued From:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <sql:setDataSource dataSource="jdbc/ads"/>
-                                    <sql:query var="issuedFromResultSet">
-                                        SELECT locationName, locationId FROM locations l
-                                        where l.locationType = 'SATELLITE_DEPOT' order by locationName
-                                    </sql:query>
-                                    <td width="60%">
-                                        <select id="locationId" name="locationId" size="1" tabindex="2">
-                                            <option value="" selected></option>
-                                            <c:forEach items="${issuedFromResultSet.rows}" var="issuedFromData">
-                                                <option
-                                                        value="${issuedFromData.locationId}">${issuedFromData.locationName}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-
                                 </tr>
                                 <tr>
-
-                                    <td width="40%" align="right">
-                                        <label for="inspectedBy">Inspected By:<em><font
-                                                color="red">*</font></em></label>
+                                    <td align="right">
+                                        <label><font size="1" face="Tahoma"><b>Created On</b>:&nbsp;</font></label>
                                     </td>
-                                    <sql:setDataSource dataSource="jdbc/ads"/>
-                                    <sql:query var="inspectorsResultSet">
-                                        SELECT CONCAT(firstName,' ',lastName) as name, userId FROM users order by name
-                                    </sql:query>
-                                    <td width="60%">
-                                        <select id="inspectedBy" name="inspectedBy" size="1" tabindex="2" onchange="showToolBarItem('btnSave');">
-                                            <option value="" selected></option>
-                                            <c:forEach items="${inspectorsResultSet.rows}" var="inspectorsData">
-                                                <option
-                                                        value="${inspectorsData.userId}">${inspectorsData.name}</option>
-                                            </c:forEach>
-                                        </select>
+                                    <td align="left">
+                                        <label><font size="1" face="Tahoma"><span
+                                                id="r_createdOn"></span></font></label>
                                     </td>
-
                                 </tr>
                             </table>
                         </FIELDSET>
@@ -288,23 +299,18 @@
         carrierNameField.value = field.options[field.selectedIndex].text;
     }
 
-    function setBeneficiaryId(field){
-        var beneficiaryIdField = document.getElementById("beneficiaryId");
-        beneficiaryIdField.value = field.options[field.selectedIndex].text;
-    }
-
-    function retrieveBeneficiaryDetails(field) {
-        var tempNrc = field.value;
-        if (!isBlank(tempNrc)) {
-            var beneficiaryNrc = tempNrc.replace(/\//g, "-");
-            var url = '<c:url value="../beneficiaries/retrieveBeneficiaryData.jsp"/>?nrc=' + beneficiaryNrc + '&time=' +${time};
+    function retrieveVehicleDetails(field) {
+        var vehicleRegistration = field.value;
+        if (!isBlank(vehicleRegistration)) {
+            //alert('retrieveVehicleDetails[' + vehicleRegistration + ']');
+            var url = '<c:url value="retrieveTransporterData.jsp"/>?registration=' + vehicleRegistration + '&time=' +${time};
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
-                    processBeneficiarySearchOutcome(xml,beneficiaryNrc)
+                    processVehicleSearchOutcome(xml,vehicleRegistration)
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -313,38 +319,52 @@
 
     }
 
-    function processBeneficiarySearchOutcome(beneficiaryData, nrc) {
+    function processVehicleSearchOutcome(vehicleData, licensePlate) {
+        var vehicleSearchForm = document.getElementById("vehicleSearchForm");
 
-
-
-        var beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
-        var tokens = beneficiaryData.split(',');
-        var nonExistingBeneficiaryDataPage = null;
-        var beneficiaryNrc = null;
+        var tokens = vehicleData.split(',');
+        var vehicleDataPage = null;
+        var vehiclePlate = null;
         var newVehiclePlate = document.getElementById("newVehiclePlate");
+        var vehicleSearchMessageBoard = null;
         var exists = tokens[0];
-        var beneficiaryIdField = document.getElementById("beneficiaryId");
-        beneficiaryIdField.value = tokens[1];
-        if (exists == "true") {
-            //showToolBarItem('btnSave');
-            var existingBeneficiaryDataPage = document.getElementById("existingBeneficiaryPage");
+        var committed = tokens[1];
+        var vehicleIsRegisteredField = document.getElementById("vehicleIsRegistered");
+        vehicleIsRegisteredField.value = exists;
+        if (exists == 'true') {
+            showToolBarItem('btnSave');
+            var existingVehicleDataPage = document.getElementById("existingVehicleDataPage");
             //and now change the control we are looking at
-            beneficiarySearchForm.style.display = "none";
-            existingBeneficiaryDataPage.style.display = "block";
-            setFormSpanFieldValue('r_nrc', tokens[3]);
-            setFormSpanFieldValue('r_name', tokens[4] + " " + tokens[5]);
-            setFormSpanFieldValue('r_town', tokens[7]);
+            vehicleSearchForm.style.display = "none";
+            existingVehicleDataPage.style.display = "block";
+            setFormSpanFieldValue('r_vehicleRegistrationText', tokens[3]);
+            setFormSpanFieldValue('r_vehicleOwner', tokens[4]);
+            setFormSpanFieldValue('r_truckId', tokens[10]);
+            setFormSpanFieldValue('r_tareWeight', tokens[8]);
+            setFormSpanFieldValue('r_grossWeight', tokens[9]);
+            setFormSpanFieldValue('r_createdOn', tokens[11]);
+
+        }else if(committed == 'true'){
+            //provide feedback to user
+            vehicleDataPage = document.getElementById("vehicleDataPage");
+            vehicleSearchMessageBoard = document.getElementById("vehicleSearchMessageBoard");
+            vehicleSearchMessageBoard.innerHTML = "This vehicle is currently committed to an LFR. Please check the license number and try again.";
+            vehicleSearchMessageBoard.style.display = "block";
+            vehicleDataPage.style.display = "block";
 
         }else {
             //provide feedback to user
-            beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
-            beneficiaryNrc = document.getElementById("beneficiaryNrc");
-            beneficiaryNrc.innerHTML = nrc;
-
-            nonExistingBeneficiaryDataPage = document.getElementById("nonExistingBeneficiaryPage");
-            beneficiarySearchForm.style.display = "none";
-            nonExistingBeneficiaryDataPage.style.display = "block";
-
+            vehicleSearchForm = document.getElementById("vehicleSearchForm");
+            var newTruckIdField = document.getElementById("newTruckId");
+            newTruckIdField.focus();
+            vehiclePlate = document.getElementById("vehiclePlate");
+            vehiclePlate.innerHTML = licensePlate;
+            newVehiclePlate.value = licensePlate;
+            vehicleDataPage = document.getElementById("vehicleDataPage");
+            vehicleSearchForm.style.display = "none";
+            vehicleDataPage.style.display = "block";
+            //add a new save button to the toolbar
+            showToolBarItem('btnSave');
         }
 
     }
@@ -386,6 +406,7 @@
     function blurField(field) {
         field.blur();
     }
+
     function setDocumentFieldValue(xmlObject, tag) {
         try {
             var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
@@ -495,7 +516,7 @@
 
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
-            parent.loadModuleContext();
+            parent.loadNoContext();
             clearFormFields();
         } else if (buttonId == 'btnSave') {
             submitForm();
@@ -504,36 +525,36 @@
 
     function submitForm() {
         //parent.moduleProgressOn();//sub_registration.jsp
-        document.purchasingForm.submit();
+        document.registerOFRForm.submit();
     }
 
 
     function refreshForm() {
-        document.purchasingForm.vehicleRegistration.focus();
+        document.registerOFRForm.vehicleRegistration.focus();
         clearFormFields();
         parent.moduleProgressOff();
     }
 
 
     function clearFormFields() {
-        document.purchasingForm.vehicleRegistration.value = "";
-        document.purchasingForm.vehicleColor.value = "";
-        document.purchasingForm.vehicleType.value = "";
-        document.purchasingForm.vehicleMake.value = "";
-        document.purchasingForm.controlNumber.value = "";
-        document.purchasingForm.lastName.value = "";
-        document.purchasingForm.firstName.value = "";
-        document.purchasingForm.country.value = "";
-        document.purchasingForm.licenseNumber.value = "";
-        document.purchasingForm.ownerTown.value = "";
-        document.purchasingForm.ownerAddress.value = "";
-        document.purchasingForm.ownerName.value = "";
-        document.purchasingForm.ownerCountry.value = "";
-        document.purchasingForm.destinationPlace.value = "";
-        document.purchasingForm.originationPlace.value = "";
-        document.purchasingForm.cargoType.value = "";
-        document.purchasingForm.driverIsRegistered.value = false;
-        document.purchasingForm.vehicleIsRegistered.value = false;
+        document.registerOFRForm.vehicleRegistration.value = "";
+        document.registerOFRForm.vehicleColor.value = "";
+        document.registerOFRForm.vehicleType.value = "";
+        document.registerOFRForm.vehicleMake.value = "";
+        document.registerOFRForm.controlNumber.value = "";
+        document.registerOFRForm.lastName.value = "";
+        document.registerOFRForm.firstName.value = "";
+        document.registerOFRForm.country.value = "";
+        document.registerOFRForm.licenseNumber.value = "";
+        document.registerOFRForm.ownerTown.value = "";
+        document.registerOFRForm.ownerAddress.value = "";
+        document.registerOFRForm.ownerName.value = "";
+        document.registerOFRForm.ownerCountry.value = "";
+        document.registerOFRForm.destinationPlace.value = "";
+        document.registerOFRForm.originationPlace.value = "";
+        document.registerOFRForm.cargoType.value = "";
+        document.registerOFRForm.driverIsRegistered.value = false;
+        document.registerOFRForm.vehicleIsRegistered.value = false;
     }
 
     function setupToolBar(toolbar) {
@@ -560,7 +581,7 @@
     }
 
     function initiateValidator() {
-        frmValidator = new Validator("purchasingForm");
+        frmValidator = new Validator("registerOFRForm");
         frmValidator.EnableMsgsTogether();
     }
 
@@ -578,7 +599,7 @@
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
-    document.purchasingForm.vehicleRegistration.focus();
+    document.registerOFRForm.vehicleRegistration.focus();
 
 
 </script>

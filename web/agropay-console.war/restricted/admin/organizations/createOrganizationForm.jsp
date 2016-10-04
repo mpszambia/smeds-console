@@ -59,6 +59,50 @@
             parent.closeWindow();
         }
 
+        function generateOrganizationAcronym(s){
+            var words, acronym, nextWord;
+
+            words = s.split(/\s/);
+            acronym= "";
+            var index = 0;
+            while (index<words.length) {
+                nextWord = words[index];
+                acronym = acronym + nextWord.charAt(0);
+                index = index + 1 ;
+            }
+
+            return acronym;
+        }
+
+        function checkCodeAvailable(orgCode,field){
+
+            var url = "<c:url value="actions/actionCheckCodeUnique.jsp"/>?candidate="+orgCode;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState == 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trimAll();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code == 0) {
+                            var textField = document.getElementById(field);
+                            textField.value = orgCode;
+                            return true;
+                        } else {
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                            return false;
+                        }
+                    }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
+
+
 
         function registerOrganization(){
             if (document.form1.onsubmit()) {
@@ -66,6 +110,8 @@
                 var name = document.getElementById("organizationName").value;
                 var desc = document.getElementById("description").value;
                 var number = document.getElementById("contactNumber").value;
+                var pointOfContact = document.getElementById("pointOfContact").value;
+                var pocEmail = document.getElementById("pocEmail").value;
                 var code = document.getElementById("organizationCode").value;
                 var street = document.getElementById("street").value;
                 var typeField = document.getElementById("organizationType");
@@ -73,7 +119,7 @@
                 var townIdField = document.getElementById("townId");
                 var townId = townIdField.options[townIdField.selectedIndex].value;
 
-                var url = "<c:url value="actionSaveOrganization.jsp"/>?number="+number+"&name=" + name + "&desc=" + desc + "&code=" + code + "&type=" + type + "&street=" + street + "&townId=" + townId;
+                var url = "<c:url value="actions/actionSaveOrganization.jsp"/>?pocEmail="+pocEmail+"&pointOfContact="+pointOfContact+"&number="+number+"&name=" + name + "&desc=" + desc + "&code=" + code + "&type=" + type + "&street=" + street + "&townId=" + townId;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -97,6 +143,7 @@
                 ajaxRequest.send(null);
             }
         }
+
 
     </script>
     <%
@@ -148,6 +195,7 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
+                                       onblur="capitalize(this);checkCodeAvailable(generateOrganizationAcronym(this.value),'organizationCode');"
                                        tabindex="2"
                                        type="text"
                                        value=""
@@ -164,14 +212,16 @@
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <input onfocus="highlight(event);"
-                                       tabindex="3"
-                                       type="text"
-                                       id="organizationCode"
-                                       name="organizationCode"
-                                       size="15"
-                                       value=""
-                                       maxlength="10">
+                                <input
+                                        disabled
+                                        onfocus="highlight(event);"
+                                        tabindex="3"
+                                        type="text"
+                                        id="organizationCode"
+                                        name="organizationCode"
+                                        size="15"
+                                        value=""
+                                        maxlength="10">
                             </td>
                         </tr>
                         <tr>
@@ -192,13 +242,47 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="contactNumber"><font size="1"
-                                                                    face="Tahoma"><b>Contact Number:&nbsp;&nbsp;</b><em><font
+                                <label for="pointOfContact"><font size="1"
+                                                                  face="Tahoma"><b>Contact Person:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
                                        tabindex="5"
+                                       type="text"
+                                       id="pointOfContact"
+                                       name="pointOfContact"
+                                       size="40"
+                                       value=""
+                                       maxlength="40">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="32%" align="right">
+                                <label for="pocEmail"><font size="1"
+                                                            face="Tahoma"><b>Contact Email:&nbsp;&nbsp;</b><em><font
+                                        color="red">*</font></em></font></label>
+                            </td>
+                            <td width="68%">
+                                <input onfocus="highlight(event);"
+                                       tabindex="6"
+                                       type="text"
+                                       id="pocEmail"
+                                       name="pocEmail"
+                                       size="50"
+                                       value=""
+                                       maxlength="55">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="32%" align="right">
+                                <label for="contactNumber"><font size="1"
+                                                                 face="Tahoma"><b>Contact Number:&nbsp;&nbsp;</b><em><font
+                                        color="red">*</font></em></font></label>
+                            </td>
+                            <td width="68%">
+                                <input onfocus="highlight(event);"
+                                       tabindex="7"
                                        type="text"
                                        id="contactNumber"
                                        name="contactNumber"
@@ -216,7 +300,7 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
-                                       tabindex="6"
+                                       tabindex="8"
                                        type="text"
                                        value=""
                                        id="street"
@@ -234,7 +318,7 @@
                                 select townId, townName from towns ORDER BY townName ASC
                             </sql:query>
                             <td width="68%">
-                                <select tabindex="6" name="townId" id="townId">
+                                <select tabindex="9" name="townId" id="townId">
                                     <option value="">Select</option>
                                     <c:forEach items="${townData.rows}" var="town">
                                         <option value="${town.townId}">${town.townName}</option>
@@ -255,6 +339,9 @@
     validator.addValidation("organizationName", "req", "Please enter an organization name");
     validator.addValidation("organizationType", "req", "Please select a type");
     validator.addValidation("description", "req", "Please enter a description");
+    validator.addValidation("pointOfContact", "req", "Please enter a Contact Person");
+    validator.addValidation("pocEmail", "req", "Please enter an Email for the Contact Person");
+    validator.addValidation("contactNumber", "req", "Please enter a contact number");
     validator.addValidation("street", "req", "Please enter a street address");
     validator.addValidation("townId", "req", "Please select a town");
     var toolbar = new dhtmlXToolbarObject("toolBarObj");

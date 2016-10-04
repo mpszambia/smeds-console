@@ -20,8 +20,9 @@
     String description = request.getParameter("desc");
     String organizationCode = request.getParameter("code");
     String number = request.getParameter("number");
+    String pocEmail = request.getParameter("pocEmail");
+    String pointOfContact = request.getParameter("pointOfContact");
     String organizationType = request.getParameter("type");
-    System.out.println("organizationType = " + organizationType);
     String street = request.getParameter("street");
     Long townId = Long.valueOf(request.getParameter("townId"));
 
@@ -29,6 +30,8 @@
     organization.setOrganizationName(organizationName);
     organization.setDescription(description);
     organization.setPointOfContactNumber(number);
+    organization.setPointOfContactEmail(pocEmail);
+    organization.setPointOfContact(pointOfContact);
     organization.setActive(true);
     organization.setCreatedBy(currentUser.getUserId());
     organization.setOrganizationType(OrganizationType.resolve(organizationType));

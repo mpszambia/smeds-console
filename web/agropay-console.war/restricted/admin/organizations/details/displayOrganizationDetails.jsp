@@ -19,7 +19,6 @@
     final Long organizationId = Long.valueOf((request.getParameter("organizationId")));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
     Organization organization  = organizationResource.getOrganizationById(organizationId).getPayload();
-    System.out.println("organization.toXML() = " + organization.toXML());
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
@@ -417,6 +416,64 @@
                                 </c:otherwise>
                             </c:choose>
                         </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td/>
+                    <td colspan="2">
+                        <hr/>
+                    </td>
+                    <td/>
+                </tr>
+                <tr style="vertical-align: top;">
+                    <td style="width: 20px;"></td>
+                    <td style="width: 40%;vertical-align: top;" ><label for="pointOfContact">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('pointOfContact')"
+                           title="Click here to edit the organization code">Point of Contact:</a></label></td>
+                    <td id="pointOfContactHtml">${organization.pointOfContact}</td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="pointOfContact"
+                               id="pointOfContact"
+                               value="${organization.pointOfContact}" maxlength="50">
+                    </td>
+                </tr>
+                <tr style="vertical-align: top;">
+                    <td style="width: 20px;"></td>
+                    <td style="width: 40%;vertical-align: top;" ><label for="pocEmail">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('pocEmail')"
+                           title="Click here to edit the organization code">Contact Email:</a></label></td>
+                    <td id="pocEmailHtml">${organization.pointOfContactEmail}</td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="pocEmail"
+                               id="pocEmail"
+                               value="${organization.pointOfContactEmail}" maxlength="50">
+                    </td>
+                </tr>
+                <tr style="vertical-align: top;">
+                    <td style="width: 20px;"></td>
+                    <td style="width: 40%;vertical-align: top;" ><label for="contactNumber">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('contactNumber')"
+                           title="Click here to edit the organization code">Contact Number:</a></label></td>
+                    <td id="contactNumberHtml">${organization.pointOfContactNumber}</td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="contactNumber"
+                               id="contactNumber"
+                               value="${organization.pointOfContactNumber}" maxlength="50">
                     </td>
                 </tr>
             </table>

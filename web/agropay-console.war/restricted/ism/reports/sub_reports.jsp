@@ -54,7 +54,7 @@
     function setupReportGroups() {
         dhxLayoutCenter.cells("a").setText("Report Groups");
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/reports/reportGroupDisplay.jsp"/> ");
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/ctm/reports/reportGroupDisplay.jsp"/> ");
     }
 
     function showReportSelector(groupId, groupName) {
@@ -63,15 +63,13 @@
 
 
     function moduleProgressOn() {
-        dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").progressOn();
+        parent.applicationProgressOn();
     }
 
     function moduleProgressOff() {
-        dhxLayoutCenter.cells("a").progressOff();
-        dhxLayoutCenter.cells("b").progressOff();
-
+        parent.applicationProgressOff();
     }
+
 
 
 </script>

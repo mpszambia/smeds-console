@@ -22,8 +22,6 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 <%
     String searchField;
@@ -55,12 +53,11 @@
     var filterText;
     var mode = true;
     var displayRows = 100;
-    var brickCount = 30;
-    var productColumn = 3;
+    var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_list_purchasing_data.jsp"/>?organizationId=${param.organizationId}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_list_transporters_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupTransporterGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -68,13 +65,14 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,PRCN#,Product,Qty,Location,District, Name, NRC, Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("30,20,70,140,45,160,90,110,80,*");
-        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.setHeader("#,&nbsp;,Carrier Name,Home District,Truck Count,Registration Date");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,str,str,str,int,date");
+        dhxDataGridView.setInitWidths("30,20,240,110,80,*");
+        dhxDataGridView.setColAlign("left,center,left,left,center,left");
+
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -89,19 +87,17 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(productColumn,["","","","","#stat_total","","","","",""]);
-        dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showPrcnDetails(rowID);
+        showTransferLifecycle(rowID);
     }
 
-    function showPrcnDetails(rowId) {
+    function showTransferLifecycle(rowId) {
         /**
-         * parent is sub_orders.jsp
+         * parent is sub_loading.jsp
          */
-        parent.displayPrcnDetails(rowId);
+        parent.displayOrderDetails(rowId, 'false');
     }
 
 </script>
@@ -111,7 +107,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupTransporterGrid();
 </script>
 </body>
 </html>

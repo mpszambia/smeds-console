@@ -112,7 +112,6 @@
         dhxTabbar.addTab("dashboardTab", "Logistics Dashboard", "200px");
         dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
         dhxTabbar.addTab("transportersTab", "Transporters", "200px");
-        /*dhxTabbar.addTab("vehiclesTab", "Registered Vehicles", "200px");*/
         dhxTabbar.addTab("transitTab", "Vehicles In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -120,14 +119,12 @@
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpLoadingOrdersTab('loadingTab',dhxTabbar);
         setUpTransportersTab('transportersTab',dhxTabbar);
-        /*setUpVehiclesTab('vehiclesTab',dhxTabbar);*/
         setUpStockMovementTab('transitTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('loadingTab');
         dhxTabbar.setTabActive('transportersTab');
-        /*dhxTabbar.setTabActive('vehiclesTab');*/
         dhxTabbar.setTabActive('transitTab');
 
         setActiveTab(dhxTabbar);
@@ -156,14 +153,6 @@
         transportersCell = dhxTransportersTab.cells('a');
        transportersCell.hideHeader();
        transportersCell.attachURL("<c:url value="transporters/sub_transporters.jsp?moduleImage=agropay_vehicle.png"/>");
-
-    }
-
-    function setUpVehiclesTab(name,tabbar) {
-       dhxVehiclesTab = tabbar.cells(name).attachLayout("1C");
-        vehiclesCell = dhxVehiclesTab.cells('a');
-       vehiclesCell.hideHeader();
-       vehiclesCell.attachURL("<c:url value="vehicles/sub_vehicles.jsp?moduleImage=agropay_vehicle.png"/>");
 
     }
 

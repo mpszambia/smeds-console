@@ -48,7 +48,7 @@
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,str,str");
         dhxDataGridView.setInitWidths("20,150,200,120,120,*");
-        dhxDataGridView.setColAlign("left,left,left,right,right,left");
+        dhxDataGridView.setColAlign("left,left,left,right,center,left");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

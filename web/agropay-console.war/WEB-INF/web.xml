@@ -78,7 +78,6 @@
       <listener>
           <listener-class>com.ads.agropay.console.security.web.SecuritySessionListener</listener-class>
       </listener>
-
     <session-config>
         <session-timeout>45</session-timeout>
     </session-config>
@@ -110,6 +109,7 @@
         <dispatcher>INCLUDE</dispatcher>
         <dispatcher>ERROR</dispatcher>
     </filter-mapping>
+
 
     <servlet>
         <description>Manages all security for the web module</description>

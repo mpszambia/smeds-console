@@ -88,7 +88,7 @@
         pageContext.setAttribute("currentUser", currentUser);
         DateTime now = new DateTime();
         pageContext.setAttribute("creationTime", dateFormat.format(now.toDate()));
-        pageContext.setAttribute("widgetWidth", 80);
+        pageContext.setAttribute("widgetWidth", 90);
     %>
 
     <script type="text/javascript">
@@ -208,13 +208,13 @@
             var qString = "<c:url value="retrieve_vehicles_in_transit_data.jsp"/>";
             if(!refresh) {
                 dhxMovementDataGridView = new dhtmlXGridObject('stockMovementsGrid');
-                dhxMovementDataGridView.setHeader("#,Vehicle,LO#,SM#,Origin Organization,Product,Qty,Source Location, Destination Location,Status,Requested By,Date");
+                dhxMovementDataGridView.setHeader("#,Vehicle,Transporter,LO#,SM#,Product,Qty,Stock Owner,Source Location, Destination Location,Status,Requested By,Date");
                 dhxMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxMovementDataGridView.setSkin("dhx_skyblue");
-                dhxMovementDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-                dhxMovementDataGridView.setColSorting("int,str,str,str,str,str,str,str,str,str,str,str");
-                dhxMovementDataGridView.setInitWidths("45,80,140,140,200,90,100,200,200,100,150,100");
-                dhxMovementDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left,left");
+                dhxMovementDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+                dhxMovementDataGridView.setColSorting("int,str,str,str,str,str,str,str,str,str,str,str,str");
+                dhxMovementDataGridView.setInitWidths("45,80,160,140,140,90,100,200,200,200,100,150,100");
+                dhxMovementDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left,left,left");
                 dhxMovementDataGridView.enablePaging(true, movementRecordsPerPage, movementPagesToDisplay, "stockMovementsPagingArea", true, "stockMovementsRecInfoArea");
                 dhxMovementDataGridView.setPagingSkin("bricks");
                 dhxMovementDataGridView.init();

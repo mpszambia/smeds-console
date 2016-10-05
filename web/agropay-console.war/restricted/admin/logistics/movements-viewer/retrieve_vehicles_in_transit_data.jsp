@@ -41,7 +41,6 @@
         LoadingOrderResource loadingOrderResource = ConsoleApplicationCore.getInstance().getLoadingOrderResource();
         List<LoadingOrder> loadingOrders = loadingOrderResource.getLoadingOrdersInState(StockMovementStatus.IN_TRANSIT.getStatus()).getPayload().getValues();
         int totalCount = loadingOrders.size();
-        System.out.println("totalCount = " + totalCount);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         Organization owner = null;
         long loadOrderId;
@@ -49,7 +48,7 @@
         String loadingOrderNumber,creationTime,status,identifier;
         String contextPath = application.getContextPath();
         Boolean active = true;
-        String product = null, vehicleNumber = null;
+        String product = null, vehicleNumber = null,vehicleOwner="-";
         Location origin,destination;
         User reviewedBy;
         long qty = 0;
@@ -63,8 +62,10 @@
             vehicle = loadingOrder.getVehicle();
              if(vehicle==null || !vehicle.isValid()){
                  vehicleNumber = "-";
+                 vehicleOwner = "-";
              }else{
                  vehicleNumber = vehicle.getLicensePlateNumber();
+                 vehicleOwner = vehicle.getParentOrganization().getOrganizationName();
              }
             loadingOrderNumber = loadingOrder.getLoadingOrderNumber();
             owner = stockMovement.getStockOwner();
@@ -95,19 +96,22 @@
             out.println(vehicleNumber);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(vehicleOwner);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(loadingOrderNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(stockMovement.getStockMovementNumber());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(owner.getOrganizationName());
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(product);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(owner.getOrganizationName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(origin.getLocationName());

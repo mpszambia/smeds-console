@@ -51,7 +51,7 @@
     String organizationType = OrganizationType.AGRO_DEALER.getType();
     List<AgroDealer> agroDealers = null;
     if (searching) {
-            agroDealers = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealersByNameLike(searchValue).getPayload().getValues();
+            agroDealers = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealersWithNameLike(searchValue).getPayload().getValues();
     }else{
         agroDealers = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAllAgroDealers().getPayload().getValues();
     }

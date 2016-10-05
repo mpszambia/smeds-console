@@ -65,7 +65,7 @@
     }
 
     function setupModuleContentPane() {
-        var width = screen.width/3;
+        var width = screen.availWidth/3;
         dhxLayoutCenter.cells("a").hideHeader();
         dhxLayoutCenter.cells("b").hideHeader();
         dhxLayoutCenter.cells("c").hideHeader();

@@ -74,7 +74,7 @@
         }
 
         //add order by
-        vehicleQuery += " ORDER BY vc.licensePlateNumber DESC  ";
+        vehicleQuery += " ORDER BY vc.licensePlateNumber,vc.committed ASC  ";
         //and limit statements
         vehicleQuery += " LIMIT " + posStart + "," + count;
 

@@ -112,7 +112,7 @@
         dhxTabbar.addTab("dashboardTab", "Logistics Dashboard", "200px");
         dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
         dhxTabbar.addTab("transportersTab", "Transporters", "200px");
-        dhxTabbar.addTab("vehiclesTab", "Registered Vehicles", "200px");
+        /*dhxTabbar.addTab("vehiclesTab", "Registered Vehicles", "200px");*/
         dhxTabbar.addTab("transitTab", "Vehicles In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -120,14 +120,14 @@
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpLoadingOrdersTab('loadingTab',dhxTabbar);
         setUpTransportersTab('transportersTab',dhxTabbar);
-        setUpVehiclesTab('vehiclesTab',dhxTabbar);
+        /*setUpVehiclesTab('vehiclesTab',dhxTabbar);*/
         setUpStockMovementTab('transitTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('loadingTab');
         dhxTabbar.setTabActive('transportersTab');
-        dhxTabbar.setTabActive('vehiclesTab');
+        /*dhxTabbar.setTabActive('vehiclesTab');*/
         dhxTabbar.setTabActive('transitTab');
 
         setActiveTab(dhxTabbar);

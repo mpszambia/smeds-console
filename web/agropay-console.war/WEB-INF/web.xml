@@ -7,9 +7,8 @@
     <context-param>
         <description>Specifies the location for the load schedule files.</description>
         <param-name>loadingSchedulePath</param-name>
-        <param-value>C:\runtime\data\qms\data\excel\inbox\</param-value>
+        <param-value>C:\runtime\data\agropay\data\excel\inbox\</param-value>
     </context-param>
-
     <context-param>
         <description>
             Display name to be used in the Application
@@ -60,7 +59,7 @@
             Display name for the email account used to send mail
         </description>
         <param-name>DisplayName</param-name>
-        <param-value>Agility Dataflow Systems</param-value>
+        <param-value>AgroPay</param-value>
     </context-param>
 
     <context-param>
@@ -83,11 +82,9 @@
     <session-config>
         <session-timeout>45</session-timeout>
     </session-config>
-
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
     </listener>
-
     <!--Servlet Filter that handles site authorization.-->
     <filter>
         <description>This Filter authorizes user access to application

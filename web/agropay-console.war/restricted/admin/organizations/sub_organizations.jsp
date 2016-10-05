@@ -97,7 +97,8 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(550);
+        var width = screen.width/3;
+        layout.cells("a").setWidth(width);
         loadNoContext();
     }
 

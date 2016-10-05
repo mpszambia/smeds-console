@@ -9,8 +9,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
-<%@ page import="org.hibernate.Session" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -21,12 +20,12 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
-    Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
+    final Long vehicleId = Long.valueOf(request.getParameter("vehicleId"));
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -44,19 +43,23 @@
 
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String vehicleQuery = " SELECT * from transporter_vehicles vc ";
+        String vehicleQuery = " SELECT lo.*, c.contractNumber,c.productType" +
+                " from loading_orders lo, contracts c " +
+                " where vehicleId =  "+ vehicleId+
+                " AND lo.contractId = c.contractId";
         String userConstraint = "";
         vehicleQuery += userConstraint;
         String vehicleOwner = null;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM transporter_vehicles vc";
+        String sqlCount = "SELECT COUNT(*) as cnt " +
+                " FROM ("+vehicleQuery+") as tbl ";
         sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE vc.licensePlateNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " WHERE lo.loadOrderNumber like '%" + fieldValue + "%' ";
             vehicleQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -73,74 +76,66 @@
         }
 
         //add order by
-        vehicleQuery += " ORDER BY vc.licensePlateNumber DESC  ";
+        vehicleQuery += " ORDER BY lo.loadOrderNumber DESC  ";
         //and limit statements
         vehicleQuery += " LIMIT " + posStart + "," + count;
 
         statement = connection.createStatement();
         resultSet = statement.executeQuery(vehicleQuery);
 
-        String licensePlateNumber;
-        long vehicleId;
-        String truckId;
-        String tareWeight;
-        String grossWeight;
+        String contractNumber;
+        Long loadOrderId;
+        String loadOrderNumber;
+        String productType;
+        StockMovementStatus loadingOrderStatus;
         Timestamp creationTime;
         String contextPath = application.getContextPath();
         String img = null;
-        boolean on_site = true;
+        Integer volumeLoaded = null;
         boolean loading = true;
         long hoursOnSite = 0;
         int number = Integer.parseInt(posStart)+1;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            vehicleId = resultSet.getLong("vc.vehicleId");
-            truckId = resultSet.getString("vc.truckId");
-            vehicleOwner = resultSet.getString("vc.description");
-            tareWeight = resultSet.getString("vc.tareWeight");
-            grossWeight = resultSet.getString("vc.grossWeight");
-            creationTime = resultSet.getTimestamp("vc.creationTime");
+            loadOrderId = resultSet.getLong("lo.loadOrderId");
+            loadOrderNumber = resultSet.getString("lo.loadOrderNumber");
+            loadingOrderStatus = StockMovementStatus.resolve(resultSet.getString("lo.loadingOrderStatus"));
+            creationTime = resultSet.getTimestamp("lo.creationTime");
+            volumeLoaded = resultSet.getInt("lo.volumeLoaded");
+            contractNumber = resultSet.getString("c.contractNumber");
+            productType = resultSet.getString("c.productType");
+
             if (creationTime == null) {
                 creationTime = new Timestamp(System.currentTimeMillis());
             }
 
-            licensePlateNumber = resultSet.getString("vc.licensePlateNumber");
-            //if (resultSet.getBoolean("on_site")) {
-            if (on_site) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                on_site = false;
-            } else {
+            if (loadingOrderStatus != StockMovementStatus.FULFILLED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-                on_site = true;
+            } else {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
-            if(tareWeight==null || tareWeight.length()<1){
-                tareWeight = "-";
-            }
-
-            if(grossWeight==null || grossWeight.length()<1){
-                grossWeight = "-";
-            }
-
-            licensePlateNumber = (licensePlateNumber == null) ? "" : licensePlateNumber;
-            out.println("<row id='" + vehicleId +"'>");
+            out.println("<row id='" + loadOrderId +"'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(licensePlateNumber));
+            out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(vehicleOwner));
+            out.println(loadOrderNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(truckId));
+            out.println(contractNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(tareWeight));
+            out.println(productType);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(grossWeight));
+            out.println(volumeLoaded);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(loadingOrderStatus.toString());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));

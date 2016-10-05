@@ -154,14 +154,14 @@
                                     </td>
                                     <sql:setDataSource dataSource="jdbc/ads"/>
                                     <sql:query var="transferToResultSet">
-                                        SELECT carrierName, carrierId FROM carriers order by id
+                                        SELECT carrierName, transporterId FROM carriers order by id
                                     </sql:query>
                                     <td width="60%">
                                         <select id="carrierId" name="carrierId" size="1" tabindex="2"
                                                 onchange="setCarrierName(this);">
                                             <option value="" selected></option>
                                             <c:forEach items="${transferToResultSet.rows}" var="locationsData">
-                                                <option value="${locationsData.carrierId}">${locationsData.carrierName}</option>
+                                                <option value="${locationsData.transporterId}">${locationsData.carrierName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>

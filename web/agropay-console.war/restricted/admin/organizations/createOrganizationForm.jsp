@@ -105,6 +105,7 @@
 
 
         function registerOrganization(){
+
             if (document.form1.onsubmit()) {
 
                 var name = document.getElementById("organizationName").value;
@@ -180,7 +181,7 @@
                                 <select tabindex="1"
                                         id="organizationType"
                                         name="organizationType">
-                                    <option value="-1">Select Type</option>
+                                    <option value="">Select Type</option>
                                     <c:forEach items="${organizationTypes}" var="type">
                                         <option value="${type.type}">${type.name}</option>
                                     </c:forEach>
@@ -248,6 +249,7 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
+                                       onblur="capitalize(this);"
                                        tabindex="5"
                                        type="text"
                                        id="pointOfContact"
@@ -300,6 +302,7 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
+                                       onblur="capitalize(this);"
                                        tabindex="8"
                                        type="text"
                                        value=""
@@ -336,8 +339,8 @@
     var validator = new Validator("form1");
     validator.EnableMsgsTogether();
     validator.addValidation("organizationCode", "req", "Please enter a code");
-    validator.addValidation("organizationName", "req", "Please enter an organization name");
-    validator.addValidation("organizationType", "req", "Please select a type");
+    validator.addValidation("organizationName", "req", "Please enter an Organization Name");
+    validator.addValidation("organizationType", "req", "Please select Organization Type");
     validator.addValidation("description", "req", "Please enter a description");
     validator.addValidation("pointOfContact", "req", "Please enter a Contact Person");
     validator.addValidation("pocEmail", "req", "Please enter an Email for the Contact Person");

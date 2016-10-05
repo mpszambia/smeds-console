@@ -55,7 +55,7 @@
     var displayRows = 100;
     var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_list_vehicles_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_transporter_vehicles_grid_data.jsp"/>?transporterId=${param.transporterId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupVehicleGrid() {
         searchField = "${searchField}";
@@ -65,12 +65,12 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,Vehicle#,Carrier Name,Truck Id,Tare Weight, Gross Weight,Created On");
+        dhxDataGridView.setHeader("#,&nbsp;,Vehicle#,Tare Weight, Gross Weight,Created On");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,str,str,str,int,int,date");
-        dhxDataGridView.setInitWidths("45,102,250,150,100,100,*");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,str,str,int,int,date");
+        dhxDataGridView.setInitWidths("45,20,102,100,100,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
@@ -78,30 +78,22 @@
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
 
     }
 
     function dataLoadingStarted(grid_obj) {
-        parent.moduleProgressOn();
+        //parent.moduleProgressOn();
     }
 
     function dataLoadingEnded(grid_obj) {
-        parent.moduleProgressOff();
+        //parent.moduleProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showTransferLifecycle(rowID);
+        parent.displayVehicleTrips(rowID);
     }
 
-    function showTransferLifecycle(rowId) {
-        /**
-         * parent is sub_loading.jsp
-         */
-        parent.displayOrderDetails(rowId, 'false');
-    }
 
 </script>
 

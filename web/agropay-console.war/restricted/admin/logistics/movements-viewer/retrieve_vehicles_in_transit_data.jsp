@@ -13,6 +13,7 @@
 <%@ page import="com.ads.agropay.persistence.views.LoadingOrder" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
+<%@ page import="com.ads.agropay.persistence.views.Vehicle" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
@@ -48,16 +49,23 @@
         String loadingOrderNumber,creationTime,status,identifier;
         String contextPath = application.getContextPath();
         Boolean active = true;
-        String product = null;
+        String product = null, vehicleNumber = null;
         Location origin,destination;
         User reviewedBy;
         long qty = 0;
         StockMovement stockMovement;
         String img = null;
+        Vehicle vehicle = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (LoadingOrder loadingOrder : loadingOrders) {
             stockMovement = loadingOrder.getStockMovement();
             loadOrderId = loadingOrder.getLoadOrderId();
+            vehicle = loadingOrder.getVehicle();
+             if(vehicle==null || !vehicle.isValid()){
+                 vehicleNumber = "-";
+             }else{
+                 vehicleNumber = vehicle.getLicensePlateNumber();
+             }
             loadingOrderNumber = loadingOrder.getLoadingOrderNumber();
             owner = stockMovement.getStockOwner();
             if(stockMovement.getProductType()== ProductType.COMMODITY){
@@ -84,7 +92,7 @@
             out.println(counter);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(img);
+            out.println(vehicleNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(loadingOrderNumber);

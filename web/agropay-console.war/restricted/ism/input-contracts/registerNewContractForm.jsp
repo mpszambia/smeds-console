@@ -198,7 +198,7 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="commodityResultSet">
-                                        select c.*,cc.commodityCatalogId, cc.purchasePrice
+                                        select c.*,cc.commodityCatalogId, cc.catalogPrice
                                         from commodities c, commodities_catalog cc
                                         where c.commodityId = cc.commodityId
                                         AND cc.commodityTraderId =  ?

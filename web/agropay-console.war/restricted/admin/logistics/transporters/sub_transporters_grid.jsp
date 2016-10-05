@@ -90,15 +90,9 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showTransferLifecycle(rowID);
+        parent.displayTransporterVehicles(rowID, 'false');
     }
 
-    function showTransferLifecycle(rowId) {
-        /**
-         * parent is sub_loading.jsp
-         */
-        parent.displayOrderDetails(rowId, 'false');
-    }
 
 </script>
 

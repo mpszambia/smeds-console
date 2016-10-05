@@ -58,22 +58,19 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
-        loadSubOrderGrid();
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3W");
+        setupModuleContentPane();
+        loadSubTransporterGrid();
         return true;
     }
 
-    function setupModuleContentPane(layout) {
-        layout.cells("a").hideHeader();
-        layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
-
+    function setupModuleContentPane() {
+        var width = screen.width/3;
+        dhxLayoutCenter.cells("a").hideHeader();
+        dhxLayoutCenter.cells("b").hideHeader();
+        dhxLayoutCenter.cells("c").hideHeader();
+        dhxLayoutCenter.cells("a").setWidth(width);
+        dhxLayoutCenter.cells("b").setWidth(width*0.8);
     }
 
     function loadNoContext() {
@@ -81,13 +78,15 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
     }
 
-    function loadSubOrderGrid() {
+    function loadSubTransporterGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Vehicles");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+
     }
 
     function setupToolBar(toolbar) {
@@ -114,21 +113,21 @@
         toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
         toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
         toolbar.disableItem('btnLabel');
+        toolbar.addSeparator("sep", 4);
 
-        toolbar.addInput("searchText", 4, "", 200);
+        toolbar.addInput("searchText", 5, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for a vehicle');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
+        toolbar.addSeparator("sep", 6);
 
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-        toolbar.addSeparator("sep", 7);
+        toolbar.addSeparator("sep", 8);
 
-        toolbar.addButton('btnCreateVehicle', 8, "Register Transporter", "agropay_vehicle_add.png", "agropay_vehicle_add.png");
+       /* toolbar.addButton('btnCreateVehicle', 9, "Register Transporter", "agropay_vehicle_add.png", "agropay_vehicle_add.png");
         toolbar.setItemToolTip('btnCreateVehicle', 'Register new vehicle');
-        toolbar.addSeparator("sep", 9);
+        toolbar.addSeparator("sep", 10);*/
 
-        toolbar.addSeparator("sep3", 10);
         toolbar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
@@ -168,7 +167,7 @@
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadSubOrderGrid();
+                loadSubTransporterGrid();
             }
                 break;
 
@@ -193,8 +192,14 @@
         }
     }
 
-    function displayOrderDetails(loadId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTransporterDetails.jsp"/>?vehicleId=" + loadId);
+    function displayTransporterVehicles(transporterId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="sub_transporter_vehicles_grid.jsp"/>?transporterId=" + transporterId);
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+    }
+
+    function displayVehicleTrips(vehicleId) {
+        var url = "<c:url value="sub_transporter_vehicle_trips_grid.jsp"/>?vehicleId=" + vehicleId;
+        dhxLayoutCenter.cells("c").attachURL(url);
     }
 
     function setFilterMode(filterMode) {

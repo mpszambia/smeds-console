@@ -12,7 +12,6 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -27,7 +26,7 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
-    Session hbmSession = null;
+
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;

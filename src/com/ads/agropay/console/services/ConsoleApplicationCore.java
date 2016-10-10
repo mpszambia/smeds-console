@@ -1,8 +1,6 @@
 package com.ads.agropay.console.services;
 
 
-import com.ads.agropay.domain.rest.resources.BusinessResource;
-import com.ads.agropay.domain.rest.resources.SchemeBusinessResource;
 import com.ads.agropay.persistence.rest.resources.*;
 import com.ads.agropay.persistence.security.views.Location;
 import com.ads.agropay.persistence.security.views.Role;

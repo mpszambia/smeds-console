@@ -1,11 +1,15 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.LoadingOrder" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
+<%@ page import="com.ads.agropay.persistence.views.Transporter" %>
+<%@ page import="com.ads.agropay.persistence.views.Vehicle" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -14,7 +18,16 @@
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     String id = request.getParameter("loadingOrderId");
     long loadingOrderId = Long.parseLong(id);
+    List<Transporter> transporterList = new ArrayList<Transporter>();
+    List<Vehicle> vehicleList = new ArrayList<Vehicle>();
     LoadingOrder loadingOrder = ConsoleApplicationCore.getInstance().getLoadingOrderResource().getLoadingOrderById(loadingOrderId).getPayload();
+    if(loadingOrder.getLoadingOrderStatus()==StockMovementStatus.LO_GENERATED) {
+         transporterList = ConsoleApplicationCore.getInstance().getTransporterResource().getAllTransporters().getPayload().getValues();
+    }
+
+    if(loadingOrder.getLoadingOrderStatus()==StockMovementStatus.LO_ISSUED) {
+        vehicleList = ConsoleApplicationCore.getInstance().getVehicleResource().getOrganizationVehicles(loadingOrder.getTransporterId()).getPayload().getValues();
+    }
     StockMovement stockMovement = loadingOrder.getStockMovement();
     String transferNumber = stockMovement.getStockMovementNumber();
     DateTime transferDate, authorizationDate;
@@ -30,6 +43,8 @@
     pageContext.setAttribute("stockMovement", stockMovement);
     pageContext.setAttribute("loadingOrder", loadingOrder);
     pageContext.setAttribute("transferVolume", CurrencyFormatter.format(stockMovement.getQty()));
+    pageContext.setAttribute("transporterList", transporterList);
+    pageContext.setAttribute("vehicleList", vehicleList);
     pageContext.setAttribute("LO_GENERATED", StockMovementStatus.LO_GENERATED);
     pageContext.setAttribute("LO_ISSUED", StockMovementStatus.LO_ISSUED);
     pageContext.setAttribute("LO_RECEIVED", StockMovementStatus.LO_RECEIVED);
@@ -98,7 +113,6 @@
             myToolbar.attachEvent("onClick", onButtonClick);
         }
 
-
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
@@ -129,7 +143,8 @@
         //3. Loading Order is in a state of PENDING-COLLECTION
         function submitForm() {
             var actionValue = document.getElementById("action").value;
-            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?loadOrderId=${loadingOrder.loadOrderId}&action='+actionValue;
+            var transporterId = document.getElementById("transporterId").value;
+            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?transporterId='+transporterId+'&loadOrderId=${loadingOrder.loadOrderId}&action='+actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -154,36 +169,55 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
-                                                     height="22"></td>
-                    <td width="100%"><b>${loadingOrder.loadingOrderNumber} details.</b></td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="2">
+                    <td valign="top" width="100%" colspan="2">
                         <BR>
                         <ul>
                             <b>Loading Order #: ${loadingOrder.loadingOrderNumber}</b>
                             <hr/>
+                            <c:if test="${loadingOrder.loadingOrderStatus eq LO_GENERATED}">
+                                Assign Transporter:
+                                <select id="transporterId" name="transporterId" size="1">
+                                    <c:forEach items="${transporterList}" var="transporter">
+                                        <c:set var="selected" value=""/>
+                                        <c:if test="${transporter.organizationId == 0}">
+                                            <c:set var="selected" value="SELECTED"/>
+                                        </c:if>
+                                        <option value="${transporter.organizationId}" ${selected}>${transporter.organizationName}</option>
+                                    </c:forEach>
+                                </select>
+                            </c:if>
+                            <c:if test="${loadingOrder.loadingOrderStatus eq LO_ISSUED}">
+                                Assign Vehicle:
+                                <select id="vehicleId" name="vehicleId" size="1">
+                                    <c:forEach items="${vehicleList}" var="vehicle">
+                                        <c:set var="selected" value=""/>
+                                        <c:if test="${vehicle.vehicleId == 0}">
+                                            <c:set var="selected" value="SELECTED"/>
+                                        </c:if>
+                                        <option value="${vehicle.vehicleId}" ${selected}>${vehicle.licensePlateNumber}</option>
+                                    </c:forEach>
+                                </select>
+                            </c:if>
+                            <hr/>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
                             <li>&nbsp;&nbsp;Requested by: ${stockMovement.approvedBy.firstName}
-                            ${stockMovement.approvedBy.lastName}</li>
+                                ${stockMovement.approvedBy.lastName}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;From: ${stockMovement.origin.locationName},
-                            ${stockMovement.origin.townName}</li>
+                                ${stockMovement.origin.townName}</li>
                             <li>&nbsp;&nbsp;To: ${stockMovement.destination.locationName},
                                 ${stockMovement.destination.townName}</li>
                             <li>&nbsp;&nbsp;Volume: ${transferVolume}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Authorised by: ${stockMovement.authorizedBy.firstName}
-                            ${stockMovement.authorizedBy.lastName}</li>
+                                ${stockMovement.authorizedBy.lastName}</li>
                             <li>&nbsp;&nbsp;Date: ${formattedAuthorizationDate}</li>
 
                         </ul>
                     </td>
                 </tr>
-
             </table>
         </td>
     </tr>

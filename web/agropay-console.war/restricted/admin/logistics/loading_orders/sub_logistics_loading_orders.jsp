@@ -196,7 +196,7 @@
         }
     }
 
-    function displayTransferDetails(loadingOrderId) {
+    function showLoadingOrderDetails(loadingOrderId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLoadingOrderDetails.jsp"/>?loadingOrderId=" + loadingOrderId);
     }
 

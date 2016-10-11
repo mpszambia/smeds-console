@@ -53,9 +53,6 @@
         <param-name>Sender</param-name>
         <param-value>notifications@adszambia.com</param-value>
     </context-param>
-
-
-
     <context-param>
         <description>
             Display name for the email account used to send mail

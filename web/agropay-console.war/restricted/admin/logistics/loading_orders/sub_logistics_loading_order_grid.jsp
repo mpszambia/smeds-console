@@ -94,14 +94,14 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showTransferDetails(rowID);
+        showLoadingOrderDetails(rowID);
     }
 
-    function showTransferDetails(rowId) {
+    function showLoadingOrderDetails(rowId) {
         /**
          * parent is sub_orders.jsp
          */
-        parent.displayTransferDetails(rowId);
+        parent.showLoadingOrderDetails(rowId);
     }
 
 </script>

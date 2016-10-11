@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.resources.BusinessResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.LoadingOrder" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
@@ -15,10 +15,12 @@
     String html = "0|";
     try {
         if(stockMovementStatus== StockMovementStatus.LO_ISSUED) {
-            restResponse = businessResource.issueLoadingOrderToTransporter(loadOrderId, currentUser.getUserId());
+            Long transporterId = Long.valueOf(request.getParameter("transporterId"));
+            restResponse = businessResource.issueLoadingOrderToTransporter(transporterId,loadOrderId, currentUser.getUserId());
             html = html+restResponse.getMessage();
         }else if(stockMovementStatus==StockMovementStatus.LO_RECEIVED){
-            restResponse = businessResource.receiveLoadingOrderFromClient(loadOrderId, currentUser.getUserId());
+            Long vehicleId = Long.valueOf(request.getParameter("vehicleId"));
+            restResponse = businessResource.receiveLoadingOrderFromClient(vehicleId,loadOrderId, currentUser.getUserId());
             html = html+restResponse.getMessage();
         }
 

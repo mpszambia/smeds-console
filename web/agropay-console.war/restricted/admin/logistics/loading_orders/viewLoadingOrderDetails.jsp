@@ -26,7 +26,7 @@
     }
 
     if(loadingOrder.getLoadingOrderStatus()==StockMovementStatus.LO_ISSUED) {
-        vehicleList = ConsoleApplicationCore.getInstance().getVehicleResource().getOrganizationVehicles(loadingOrder.getTransporterId()).getPayload().getValues();
+        vehicleList = ConsoleApplicationCore.getInstance().getVehicleResource().getOrganizationVehicles(loadingOrder.getTransporterId(),false).getPayload().getValues();
     }
     StockMovement stockMovement = loadingOrder.getStockMovement();
     String transferNumber = stockMovement.getStockMovementNumber();
@@ -37,6 +37,7 @@
     transferDate = new DateTime(requestTimestamp);
     authorizationDate = new DateTime(authorizationTimestamp);
 
+    pageContext.setAttribute("recordSet", new Boolean(false));
     pageContext.setAttribute("formattedRequestDate", dateFormat.format(transferDate.toDate()));
     pageContext.setAttribute("formattedAuthorizationDate", dateFormat.format(authorizationDate.toDate()));
     pageContext.setAttribute("transferNumber", transferNumber);
@@ -130,26 +131,26 @@
 
         function issueLoadingOrder(){
             document.getElementById("action").value='${LO_ISSUED}';
-            submitForm();
+            submitForm('transporterId');
         }
 
         function receiveLoadingOrder(){
             document.getElementById("action").value='${LO_RECEIVED}';
-            submitForm();
+            submitForm('vehicleId');
         }
 
         //1. Update request to AUTHORIZED state
         //2. StockManager then converts into Loading Order
         //3. Loading Order is in a state of PENDING-COLLECTION
-        function submitForm() {
+        function submitForm(fieldName) {
             var actionValue = document.getElementById("action").value;
-            var transporterId = document.getElementById("transporterId").value;
-            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?transporterId='+transporterId+'&loadOrderId=${loadingOrder.loadOrderId}&action='+actionValue;
+            var value = document.getElementById(fieldName).value;
+            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?targetField='+value+'&loadOrderId=${loadingOrder.loadOrderId}&action='+actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
-                    parent.refreshGrid();
+                    parent.loadSubOrderGrid();
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -177,28 +178,32 @@
                             <c:if test="${loadingOrder.loadingOrderStatus eq LO_GENERATED}">
                                 Assign Transporter:
                                 <select id="transporterId" name="transporterId" size="1">
+                                    <option value="-1" SELECTED>Select Transporter</option>
                                     <c:forEach items="${transporterList}" var="transporter">
                                         <c:set var="selected" value=""/>
-                                        <c:if test="${transporter.organizationId == 0}">
+                                        <c:if test="${transporter.organizationId == loadingOrder.transporterId}">
                                             <c:set var="selected" value="SELECTED"/>
                                         </c:if>
                                         <option value="${transporter.organizationId}" ${selected}>${transporter.organizationName}</option>
                                     </c:forEach>
                                 </select>
+                                <hr/>
                             </c:if>
+                            <c:set var="recordSet" value="false"/>
                             <c:if test="${loadingOrder.loadingOrderStatus eq LO_ISSUED}">
                                 Assign Vehicle:
                                 <select id="vehicleId" name="vehicleId" size="1">
+                                    <option value="-1" SELECTED>Select Vehicle</option>
                                     <c:forEach items="${vehicleList}" var="vehicle">
                                         <c:set var="selected" value=""/>
-                                        <c:if test="${vehicle.vehicleId == 0}">
+                                        <c:if test="${vehicle.vehicleId == loadingOrder.vehicleId}">
                                             <c:set var="selected" value="SELECTED"/>
                                         </c:if>
                                         <option value="${vehicle.vehicleId}" ${selected}>${vehicle.licensePlateNumber}</option>
                                     </c:forEach>
                                 </select>
+                                <hr/>
                             </c:if>
-                            <hr/>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
                             <li>&nbsp;&nbsp;Requested by: ${stockMovement.approvedBy.firstName}
                                 ${stockMovement.approvedBy.lastName}</li>

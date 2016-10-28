@@ -9,18 +9,17 @@
 
     Long loadOrderId = Long.valueOf(request.getParameter("loadOrderId"));
     StockMovementStatus stockMovementStatus = StockMovementStatus.resolve(request.getParameter("action"));
+    Long targetFieldValue = Long.valueOf(request.getParameter("targetField"));
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     RestResponse<LoadingOrder> restResponse = null;
     BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
     String html = "0|";
     try {
         if(stockMovementStatus== StockMovementStatus.LO_ISSUED) {
-            Long transporterId = Long.valueOf(request.getParameter("transporterId"));
-            restResponse = businessResource.issueLoadingOrderToTransporter(transporterId,loadOrderId, currentUser.getUserId());
+            restResponse = businessResource.issueLoadingOrderToTransporter(targetFieldValue,loadOrderId, currentUser.getUserId());
             html = html+restResponse.getMessage();
         }else if(stockMovementStatus==StockMovementStatus.LO_RECEIVED){
-            Long vehicleId = Long.valueOf(request.getParameter("vehicleId"));
-            restResponse = businessResource.receiveLoadingOrderFromClient(vehicleId,loadOrderId, currentUser.getUserId());
+            restResponse = businessResource.receiveLoadingOrderFromClient(targetFieldValue,loadOrderId, currentUser.getUserId());
             html = html+restResponse.getMessage();
         }
 

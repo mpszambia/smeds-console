@@ -117,7 +117,7 @@
         <servlet-class>com.ads.agropay.console.security.web.SecurityManagementServlet</servlet-class>
         <init-param>
             <param-name>applicationName</param-name>
-            <param-value>Agility Dataflow Systems | AgroPay</param-value>
+            <param-value>Mobile Payment Solutions | AgroPay</param-value>
         </init-param>
         <init-param>
             <param-name>applicationHome</param-name>
@@ -129,7 +129,6 @@
         </init-param>
         <load-on-startup>1</load-on-startup>
     </servlet>
-
 
     <servlet-mapping>
         <servlet-name>SecurityManagementServlet</servlet-name>

@@ -198,12 +198,12 @@
 
         function setupAgroCashTransactionsGrid() {
             dhxAgroCashTransactionDataGridView.preventIECaching(true);
-            dhxAgroCashTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Location,Transaction Type,Payee,Total,Cashier,Time,Status");
+            dhxAgroCashTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Location,Transaction Type,Payee,Card/Mobile,Total,Cashier,Time,Status");
             dhxAgroCashTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxAgroCashTransactionDataGridView.setSkin("dhx_skyblue");
-            dhxAgroCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxAgroCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,date,str");
-            dhxAgroCashTransactionDataGridView.setInitWidths("20,200,200,200,110,200,110,110,120,*");
+            dhxAgroCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxAgroCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date,str");
+            dhxAgroCashTransactionDataGridView.setInitWidths("20,200,200,200,110,110,200,110,110,120,*");
             dhxAgroCashTransactionDataGridView.setColAlign("left");
             dhxAgroCashTransactionDataGridView.init();
             dhxAgroCashTransactionDataGridView.attachEvent("onRowSelect", doOnAgroCashRowSelected);

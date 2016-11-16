@@ -10,12 +10,14 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
+<%@ page import="com.mps.util.strings.CharacterMasker" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.Objects" %>
 
 
 <%
@@ -33,6 +35,8 @@
     if (posStart == null) {
         posStart = "0";
     }
+
+    CharacterMasker characterMasker = new CharacterMasker();
 
     String type = request.getParameter("type");
     String count = request.getParameter("count");
@@ -92,7 +96,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
         long transactionId, qty;
-        String ulast,ufirst,first, last, saleType,receiptNumber, locationName, terminalId, schemeName;
+        String ulast,ufirst,first, last,card, receiptNumber, locationName, terminalId, schemeName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -109,7 +113,10 @@
             schemeName = resultSet.getString("schemeName");
             first = resultSet.getString("firstName");
             last = resultSet.getString("lastName");
-
+            card = resultSet.getString("account");
+            if(!Objects.equals(card, "UNKNOWN")){
+                card = characterMasker.maskString(4,card,4,'*');
+            }
 
             transactionTotal = resultSet.getDouble("transactionTotal");
             ufirst = resultSet.getString("ufirst");
@@ -144,6 +151,9 @@
             if(retailTransactionType==RetailTransactionType.E_MONEY){
                 out.println("<cell>");
                 out.println(first+" "+last);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(card);
                 out.println("</cell>");
             }
 

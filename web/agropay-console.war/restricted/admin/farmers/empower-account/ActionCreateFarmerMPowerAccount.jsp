@@ -8,6 +8,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.TransactionPlatform" %>
 <%@ page contentType="text/html" %>
 <%
 
@@ -15,7 +16,7 @@
   try {
     Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
-    RestResponse<Long> restResponse = beneficiaryResource.registerBankAccount(farmerId);
+    RestResponse<Long> restResponse = beneficiaryResource.registerBankAccount(farmerId, TransactionPlatform.AGROPAY.getType());
     html = html+restResponse.getMessage();
   } catch (Exception ex) {
     ex.printStackTrace();

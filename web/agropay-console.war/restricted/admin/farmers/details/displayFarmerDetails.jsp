@@ -196,7 +196,7 @@
     }
 
     function registerBankAccount(){
-        var url = '<c:url value="../empower-account/ActionCreateMPowerAccount.jsp?farmerId=${farmerId}"/>';
+        var url = '<c:url value="../empower-account/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

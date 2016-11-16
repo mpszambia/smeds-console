@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>

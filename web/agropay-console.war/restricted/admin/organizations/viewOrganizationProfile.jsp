@@ -1,10 +1,10 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page import="java.util.ArrayList" %>
@@ -31,7 +31,7 @@
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = organization.hasBankAccount();
     if(isRegisteredWithBank) {
-        Long agropayMPowerRefId = organization.getBankAccount().getBankClientId();
+        Long agropayMPowerRefId = organization.getBankAccount().getBankClientId().longValue();
         RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(agropayMPowerRefId.intValue());
         if (completeAccountTransactions.isSuccess()) {
             if (completeAccountTransactions.getPayload() != null) {
@@ -145,7 +145,7 @@
         }
 
         function registerBankAccount(){
-            var url = '<c:url value="empower-account/ActionCreateMPowerAccount.jsp?organizationId=${organization.organizationId}"/>';
+            var url = '<c:url value="empower-account/ActionCreateOrganizationMPowerAccount.jsp?organizationId=${organization.organizationId}"/>';
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {

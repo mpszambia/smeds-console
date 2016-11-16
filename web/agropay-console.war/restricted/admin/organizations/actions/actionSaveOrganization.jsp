@@ -2,10 +2,10 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>

@@ -1,11 +1,11 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroDealerResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.RetailOutlet" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>

@@ -1,10 +1,10 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page import="java.util.ArrayList" %>
@@ -34,18 +34,28 @@
     }else{
         mapTextColor = "red";
     }
+    final Boolean isRegisteredWithBank = organization.hasBankAccount();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
-    Boolean isRegisteredWithBank = organization.hasBankAccount();
-    if(isRegisteredWithBank) {
-        Long agropayMPowerRefId = organization.getBankAccount().getBankClientId();
-        RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(agropayMPowerRefId.intValue());
-        if (completeAccountTransactions.isSuccess()) {
-            if (completeAccountTransactions.getPayload() != null) {
-                savingsAccountTransactions = completeAccountTransactions.getPayload();
+    try{
+        if(isRegisteredWithBank) {
+            RestResponse<Boolean> registeredResponse = organizationResource.isRegisteredWithBank(organizationId);
+            if (registeredResponse.isSuccess()) {
+                Long bankClientId = organization.getBankAccount().getBankClientId().longValue();
+                RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(bankClientId.intValue());
+                if (completeAccountTransactions.isSuccess()) {
+                    if (completeAccountTransactions.getPayload() != null) {
+                        savingsAccountTransactions = completeAccountTransactions.getPayload();
+                    }
+                } else {
+                    System.err.println("restResponse = " + completeAccountTransactions.getMessage());
+                }
+            } else {
+                System.err.println("registeredResponse.getMessage() = " + registeredResponse.getMessage());
             }
-        } else {
-            System.err.println("restResponse = " + completeAccountTransactions.getMessage());
         }
+
+    } catch (Throwable exception) {
+        exception.printStackTrace();
     }
 
     pageContext.setAttribute("currentTown", town);
@@ -100,11 +110,18 @@
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+
 
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
-    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
@@ -256,6 +273,67 @@
         }
 
 
+        function setupToolBar(toolbar) {
+
+            toolbar.setIconsPath("<c:url value="/images/icons/"/>");
+            toolbar.addButton('btnRegister', 0, "Open E-Money Account", "credit_card-add.png", "credit_card-add-disabled.png");
+            toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
+            toolbar.addSeparator("sep", 1);
+            toolbar.disableItem("btnRegister");
+            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", "button_close.gif");
+            toolbar.setItemToolTip('btnCancel', 'Cancel search');
+            toolbar.addSeparator("sep", 3);
+            toolbar.attachEvent("onClick", onButtonClick);
+            <%
+                if(!isRegisteredWithBank){
+            %>
+            toolbar.enableItem("btnRegister");
+            <%
+             }
+            %>
+
+        }
+
+        function onButtonClick(buttonId) {
+            if (buttonId == 'btnSearch') {
+
+            }else if (buttonId == 'btnRegister') {
+                registerBankAccount()
+            } else if (buttonId == 'btnCancel') {
+                parent.closeWindow();
+            }
+        }
+
+        function registerBankAccount(){
+            var url = '<c:url value="../empower-account/ActionCreateOrganizationMPowerAccount.jsp?organizationId=${organization.organizationId}"/>';
+
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState == 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trimAll();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        var messageBoard = document.getElementById("MessageBoard");
+                        if(code==0) {
+                            messageBoard.style.color = "green";
+                        }else{
+                            messageBoard.style.color = "red";
+                        }
+                        messageBoard.innerHTML = resultList[1];
+                        parent.moduleProgressOff();
+                        parent.loadFarmersGrid();
+                    }
+                }
+            };
+            parent.moduleProgressOn();
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
+
+
         function moduleProgressOn() {
             //parent is sub_confirmations.jsp
             parent.moduleProgressOn();
@@ -282,15 +360,11 @@
                     <td align="left" id="MessageBoard" valign="top" colspan="4"></td>
                 </tr>
                 <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>"
-                                                     width="30"
-                                                     height="22">
-                    </td>
-                    <td width="100%" colspan="3"><b>${organization.organizationName} Details</b></td>
+                    <td  width="100%" colspan="4"><b>${organization.organizationName} Details</b></td>
                 </tr>
                 <tr>
-                    <td style="width:20px;"></td>
-                    <td style="width: 40%;">
+
+                    <td style="width: 20%;">
                         <a style="cursor:hand;"
                            onclick="enableFieldEditing('organizationName')"
                            title="Click here to edit the organization name">Organization Name:</a></td>
@@ -306,9 +380,10 @@
                                id="organizationName"
                                value="${organization.organizationName}" maxlength="50">
                     </td>
+                    <td style="width:20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width:20px;"></td>
+
                     <td style="width: 40%; vertical-align: top;">
                         <a style="cursor:hand;"
                            onclick="enableFieldEditing('organizationDescription')"
@@ -325,9 +400,10 @@
                                id="organizationDescription"
                                value="${organization.description}" maxlength="50">
                     </td>
+                    <td style="width:20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
+
                     <td style="width: 40%;vertical-align: top;" ><label for="organizationCode">
                         <a style="cursor:hand;" onclick="enableFieldEditing('organizationCode')"
                            title="Click here to edit the organization code">Organization Code:</a></label></td>
@@ -342,9 +418,10 @@
                                id="organizationCode"
                                value="${organization.organizationCode}" maxlength="50">
                     </td>
+                    <td style="width: 20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
+
                     <td style="width: 40%;vertical-align: top;" >
                         <a style="cursor:hand;"
                            onclick="enableFieldEditing('organizationType')"
@@ -367,9 +444,9 @@
                             </c:forEach>
                         </select>
                     </td>
+                    <td style="width: 20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
                     <td style="width: 40%; vertical-align: top;">
                         <a style="cursor:hand;"
                            onclick="enableFieldEditing('organizationHeadOffice')"
@@ -391,9 +468,10 @@
                             </c:forEach>
                         </select>
                     </td>
+                    <td style="width: 20px;"></td>
+
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
                     <td style="width: 40%;vertical-align: top;"><a style="cursor:hand;" onclick="enableFieldEditing('organizationStatus')"
                                                                    title="Click here to edit the organization status capacity">Active:</a></td>
                     <td id="organizationStatusHtml">${active}</td>
@@ -417,16 +495,14 @@
                             </c:choose>
                         </select>
                     </td>
+                    <td style="width: 20px;"></td>
                 </tr>
                 <tr>
-                    <td/>
-                    <td colspan="2">
+                    <td colspan="4">
                         <hr/>
                     </td>
-                    <td/>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
                     <td style="width: 40%;vertical-align: top;" ><label for="pointOfContact">
                         <a style="cursor:hand;" onclick="enableFieldEditing('pointOfContact')"
                            title="Click here to edit the organization code">Point of Contact:</a></label></td>
@@ -441,9 +517,9 @@
                                id="pointOfContact"
                                value="${organization.pointOfContact}" maxlength="50">
                     </td>
+                    <td style="width: 20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
                     <td style="width: 40%;vertical-align: top;" ><label for="pocEmail">
                         <a style="cursor:hand;" onclick="enableFieldEditing('pocEmail')"
                            title="Click here to edit the organization code">Contact Email:</a></label></td>
@@ -458,9 +534,9 @@
                                id="pocEmail"
                                value="${organization.pointOfContactEmail}" maxlength="50">
                     </td>
+                    <td style="width: 20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
-                    <td style="width: 20px;"></td>
                     <td style="width: 40%;vertical-align: top;" ><label for="contactNumber">
                         <a style="cursor:hand;" onclick="enableFieldEditing('contactNumber')"
                            title="Click here to edit the organization code">Contact Number:</a></label></td>
@@ -475,64 +551,75 @@
                                id="contactNumber"
                                value="${organization.pointOfContactNumber}" maxlength="50">
                     </td>
+                    <td style="width: 20px;"></td>
                 </tr>
+                <tr>
+                    <td colspan="4">
+                        <hr/>
+                    </td>
+                </tr>
+                <c:if test="${isRegisteredWithBank}">
+                    <tr>
+                    <td valign="top" width="${widgetWidth}%">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td width="100%" colspan="2"><b>Financial Details</b></td>
+                            </tr>
+                        </table>
+                        <table id=ViewOrganizationFinancialsBox
+                               class="findercontexttableborder"
+                               width="100%"
+                               border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td>
+                                    <table class="findercontexttable" width="100%" border="0" cellspacing="0" cellpadding="2">
+                                        <tr style="vertical-align: top;">
+                                            <td style="width: 20px;"></td>
+                                            <td style="width: 40%;">Account Number:</td>
+                                            <td valign="top">${account.accountNo}</td>
+                                        </tr>
+                                        <tr style="vertical-align: top;">
+                                            <td style="width:20px;"></td>
+                                            <td style="width: 40%; vertical-align: top;">Date Activated:</td>
+                                            <td>${account.timeline.activatedOnDate}</td>
+                                        </tr>
+                                        <tr style="vertical-align: top;">
+                                            <td style="width: 20px;"></td>
+                                            <td style="width: 40%;vertical-align: top;" >Account Balance:</td>
+                                            <td>${account.summary.accountBalance}</td>
+                                        </tr>
+                                        <tr style="vertical-align: top;">
+                                            <td style="width: 20px;"></td>
+                                            <td style="width: 40%;vertical-align: top;" >Transaction Count:</td>
+                                            <td>${transactionTotal}</td>
+                                        </tr>
+                                        <tr style="vertical-align: top;">
+                                            <td style="width: 20px;"></td>
+                                            <td style="width: 40%; vertical-align: top;">Total Deposits:</td>
+                                            <td>${account.summary.totalDeposits}</td>
+                                        </tr>
+                                        <tr style="vertical-align: top;">
+                                            <td style="width: 20px;"></td>
+                                            <td style="width: 40%;vertical-align: top;">Total Withdrawals:</td>
+                                            <td>${account.summary.totalWithdrawals}</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <hr/>
+                        </td>
+                    </tr>
+                </c:if>
             </table>
         </td>
     </tr>
 </table>
-<%--<c:if test="${isRegisteredWithBank}">
-    <td valign="top" width="${widgetWidth}%">
-        <table width="100%" border="0" cellspacing="0" cellpadding="0">
-            <tr>
-                <td style="width:20px;"><img
-                        src="<c:url value="/images/icons/credit_card-info.png"/>" width="16" height="16">
-                </td>
-                <td width="100%" colspan="2"><b>Financial Details</b></td>
-            </tr>
-        </table>
-        <table id=ViewOrganizationFinancialsBox
-               class="findercontexttableborder"
-               width="100%"
-               border="0" cellspacing="0" cellpadding="0">
-            <tr>
-                <td>
-                    <table class="findercontexttable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                        <tr style="vertical-align: top;">
-                            <td style="width: 20px;"></td>
-                            <td style="width: 40%;">Account Number:</td>
-                            <td valign="top">${account.accountNo}</td>
-                        </tr>
-                        <tr style="vertical-align: top;">
-                            <td style="width:20px;"></td>
-                            <td style="width: 40%; vertical-align: top;">Date Activated:</td>
-                            <td>${account.timeline.activatedOnDate}</td>
-                        </tr>
-                        <tr style="vertical-align: top;">
-                            <td style="width: 20px;"></td>
-                            <td style="width: 40%;vertical-align: top;" >Account Balance:</td>
-                            <td>${account.summary.accountBalance}</td>
-                        </tr>
-                        <tr style="vertical-align: top;">
-                            <td style="width: 20px;"></td>
-                            <td style="width: 40%;vertical-align: top;" >Transaction Count:</td>
-                            <td>${transactionTotal}</td>
-                        </tr>
-                        <tr style="vertical-align: top;">
-                            <td style="width: 20px;"></td>
-                            <td style="width: 40%; vertical-align: top;">Total Deposits:</td>
-                            <td>${account.summary.totalDeposits}</td>
-                        </tr>
-                        <tr style="vertical-align: top;">
-                            <td style="width: 20px;"></td>
-                            <td style="width: 40%;vertical-align: top;">Total Withdrawals:</td>
-                            <td>${account.summary.totalWithdrawals}</td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-        </table>
-    </td>
-</c:if>--%>
+
 <BR>
 <div id="organizationHeadOfficeMap" style="color:${mapTextColor};width:100%;height:70%;position: relative;float: left;">
     <p>
@@ -546,5 +633,8 @@
 </div>
 <script type="text/javascript">
     doOnLoad();
+
+    var toolbar = new dhtmlXToolbarObject("toolBarObj");
+    setupToolBar(toolbar);
 </script>
 </body>

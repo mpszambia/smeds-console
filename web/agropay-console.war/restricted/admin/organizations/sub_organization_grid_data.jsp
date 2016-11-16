@@ -88,9 +88,9 @@
             locationName = organization.getOrganizationName();
             type = organization.getOrganizationType();
             if (organization.hasBankAccount()) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-            } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+            } else {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
             isActive = organization.getActive()?"Active":"Inactive";

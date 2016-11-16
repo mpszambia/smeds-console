@@ -108,8 +108,6 @@
         <dispatcher>INCLUDE</dispatcher>
         <dispatcher>ERROR</dispatcher>
     </filter-mapping>
-
-
     <servlet>
         <description>Manages all security for the web module</description>
         <display-name>Security Management Servlet</display-name>
@@ -129,11 +127,9 @@
         </init-param>
         <load-on-startup>1</load-on-startup>
     </servlet>
-
     <servlet-mapping>
         <servlet-name>SecurityManagementServlet</servlet-name>
         <url-pattern>/security/*</url-pattern>
     </servlet-mapping>
-
 
 </web-app>

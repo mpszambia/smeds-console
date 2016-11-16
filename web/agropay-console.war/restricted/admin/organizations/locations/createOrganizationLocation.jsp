@@ -1,4 +1,4 @@
-<%@ page import="com.ads.agropay.persistence.security.views.LocationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.List" %>

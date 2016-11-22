@@ -44,7 +44,7 @@
         String farmersQuery = "";
 
         if (purchased) {
-            farmersQuery = "SELECT b.beneficiaryId, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
                     " FROM retail_transactions tt, retail_transaction_items tti, beneficiaries b, inputs ip,towns t, beneficiary_mobile_numbers bmn " +
                     " WHERE tt.transactionId = tti.parentSaleId " +
                     " AND b.beneficiaryId = tt.payeeId " +
@@ -53,7 +53,7 @@
                     " AND bmn.beneficiaryId = b.beneficiaryId"+
                     " AND tti.productId = "+ productId;
         } else {
-            farmersQuery = "select b.beneficiaryId, firstName,b.agropayMPowerRefId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
+            farmersQuery = "select b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
                     " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
                     " where b.town = t.townId " +
                     " AND bmn.beneficiaryId = b.beneficiaryId"+
@@ -89,7 +89,7 @@
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
-        long beneficiaryId,agropayMPowerRefId;
+        long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, qty, phoneNumber, town, gender;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
@@ -97,7 +97,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             beneficiaryId = resultSet.getLong("beneficiaryId");
-            agropayMPowerRefId = resultSet.getLong("agropayMPowerRefId");
+            bankAccountReferenceId = resultSet.getLong("bankAccountReferenceId");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
             gender = resultSet.getString("gender");
@@ -115,7 +115,7 @@
             }
 
 
-            if (agropayMPowerRefId > 0) {
+            if (bankAccountReferenceId > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

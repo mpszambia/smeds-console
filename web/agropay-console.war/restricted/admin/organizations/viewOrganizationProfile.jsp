@@ -31,8 +31,8 @@
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = organization.hasBankAccount();
     if(isRegisteredWithBank) {
-        Long agropayMPowerRefId = organization.getBankAccount().getBankClientId().longValue();
-        RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(agropayMPowerRefId.intValue());
+        Long bankAccountReferenceId = organization.getBankAccount().getBankClientId().longValue();
+        RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(bankAccountReferenceId.intValue());
         if (completeAccountTransactions.isSuccess()) {
             if (completeAccountTransactions.getPayload() != null) {
                 savingsAccountTransactions = completeAccountTransactions.getPayload();

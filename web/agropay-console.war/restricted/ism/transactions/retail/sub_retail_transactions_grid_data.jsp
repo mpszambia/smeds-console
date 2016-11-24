@@ -157,7 +157,7 @@
                 out.println("</cell>");
             }
 
-            if(retailTransactionType==RetailTransactionType.SCHEME_LOAN){
+            if(retailTransactionType==RetailTransactionType.SCHEME){
                 out.println("<cell>");
                 out.println(schemeName);
                 out.println("</cell>");

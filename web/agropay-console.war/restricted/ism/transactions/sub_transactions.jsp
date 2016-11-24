@@ -22,7 +22,7 @@
 
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
     pageContext.setAttribute("agroCash",RetailTransactionType.E_MONEY.getType());
-    pageContext.setAttribute("scheme",RetailTransactionType.SCHEME_LOAN.getType());
+    pageContext.setAttribute("scheme",RetailTransactionType.SCHEME.getType());
 
 %>
 

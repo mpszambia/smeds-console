@@ -16,7 +16,6 @@
         <param-name>applicationName</param-name>
         <param-value>AgroPay Information System</param-value>
     </context-param>
-
     <context-param>
         <description>
             A value that indicates the version of the application
@@ -24,7 +23,6 @@
         <param-name>Version</param-name>
         <param-value>1.0</param-value>
     </context-param>
-
     <context-param>
         <param-name>contextConfigLocation</param-name>
         <param-value>/WEB-INF/applicationContext.xml</param-value>
@@ -37,7 +35,6 @@
         <param-name>SMTPHost</param-name>
         <param-value>pro.turbo-smtp.com</param-value>
     </context-param>
-
     <context-param>
         <description>
             Port to connect to mail server on
@@ -45,7 +42,6 @@
         <param-name>SMTPPort</param-name>
         <param-value>587</param-value>
     </context-param>
-
     <context-param>
         <description>
             Email account used to send mail

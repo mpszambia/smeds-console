@@ -7,14 +7,10 @@
 --%>
 
 
-<%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 
 
 <%
@@ -26,7 +22,10 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement schemeFarmerCntStatement = null;
     ResultSet resultSet = null;
+    ResultSet schemeFarmerSet = null;
+    SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -38,31 +37,28 @@
         count = "100";
     }
 
-    String locationType = null;
+    String schemeOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String locationQuery =
-                " SELECT l.*, p.provinceName, t.townName, sl.qty FROM locations l, provinces p, towns t, stock_levels sl, districts d " +
-                " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
+        String schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
+                " FROM schemes sc, organizations o, commodities c " +
+                " where sc.schemeCommodityId = c.commodityId "+
+                " and sc.schemeOwnerId = o.organizationId "+
+                " and sc.active = true ";
         String userConstraint = "";
-        locationQuery += userConstraint;
+        schemeQuery += userConstraint;
 
-        //the count query should match the where clause above for discrimination only
-        String sqlCount =
-                " SELECT COUNT(*) as cnt FROM locations l, provinces p, towns t, stock_levels sl, districts d " +
-                " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1 ";
-        // sqlCount += userConstraint;
+        String schemeFarmerCntQuery = "SELECT COUNT(*) AS farmerCnt FROM scheme_farmers sf WHERE sf.schemeId = ?";
+
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
             if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%"+fieldValue+"%' ";
-            locationQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
+            String fieldConstraint = " AND sc.schemeName like '%" + fieldValue + "%' OR sc.schemeCode like '%"+fieldValue+"%' ";
+            schemeQuery += fieldConstraint;
         }
-
+        //the count query should match the where clause above for discrimination only
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+schemeQuery+") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -73,67 +69,65 @@
             resultSet.close();
         }
         //add order by
-        locationQuery += " ORDER BY  p.provinceName ,l.locationName ASC  ";
+        schemeQuery += " ORDER BY  sc.schemeId DESC  ";
         //and limit statements
-        locationQuery += " LIMIT " + posStart + "," + count;
+        schemeQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(locationQuery);
-        String locationId = null;
-        String locationName,locationCode, city,province;
-        long loadId;
+        schemeFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
+        resultSet = statement.executeQuery(schemeQuery);
+        String schemeName,schemeCode, commodityName;
+        long schemeId;
         boolean active = false;
-        int qty,capacity, minimum, maximum;
+        double schemeCapital = 0;
+        int farmerCnt=0,capacity, minimum, maximum;
+        Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            locationId = resultSet.getString("locationId");
-            locationName = resultSet.getString("locationName");
-            locationName = StringCaseTag.title(locationName);
-            locationCode = resultSet.getString("locationCode");
-            locationType = resultSet.getString("locationType");
-            city = resultSet.getString("t.townName");
-            province = resultSet.getString("p.provinceName");
-            qty = resultSet.getInt("sl.qty");
-            capacity = resultSet.getInt("capacity");
-            minimum = resultSet.getInt("minLevel");
-            maximum = resultSet.getInt("maxLevel");
-            if (qty>0) {
+            schemeId = resultSet.getLong("schemeId");
+            schemeName = resultSet.getString("schemeName");
+            commodityName = resultSet.getString("commodityName");
+            schemeCode = resultSet.getString("schemeCode");
+            schemeOwner = resultSet.getString("o.organizationName");
+            schemeCapital = resultSet.getDouble("schemeCapital");
+            creationTime = resultSet.getTimestamp("sc.creationTime");
+            schemeFarmerCntStatement.setLong(1, schemeId);
+            schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
+            while(schemeFarmerSet.next()){
+                farmerCnt = schemeFarmerSet.getInt("farmerCnt");
+            }
+            if (farmerCnt>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + locationId + "'>");
+            out.println("<row id='" + schemeId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(schemeCode);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationCode);
+            out.println(schemeName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(LocationType.resolve(locationType).getName());
+            out.println(commodityName);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(schemeOwner);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(city);
+            out.println("K"+CurrencyFormatter.format(schemeCapital,false));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(province);
+            out.println(farmerCnt);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(capacity));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(minimum));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(maximum));
+            out.println(dateFormat.format(creationTime));
             out.println("</cell>");
             out.println("</row>");
         }

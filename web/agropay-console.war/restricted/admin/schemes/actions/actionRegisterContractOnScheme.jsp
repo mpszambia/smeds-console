@@ -1,7 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.domain.rest.resources.SchemeBusinessResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.SchemeBusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%--
@@ -21,9 +19,7 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
     try {
-        SchemeResource schemeResource = ConsoleApplicationCore.getInstance().getSchemeResource();
         SchemeBusinessResource schemeBusinessResource = ConsoleApplicationCore.getInstance().getSchemeBusinessResource();
-        ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Boolean register = Boolean.valueOf(request.getParameter("state"));

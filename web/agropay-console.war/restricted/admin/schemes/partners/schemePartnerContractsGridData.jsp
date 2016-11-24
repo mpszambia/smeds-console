@@ -52,9 +52,9 @@
 
          /*query for number of linkages that the agro-dealer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
-                " FROM business_links bl " +
+                " FROM scheme_contracts bl " +
                 " WHERE bl.schemeId = ? "+
-                " AND bl.providerId = ? ";
+                " AND bl.contractId = ? ";
 
 
         mySchemeLinkagePreparedStatement = connection.prepareStatement(mySchemeLinkagesQuery);

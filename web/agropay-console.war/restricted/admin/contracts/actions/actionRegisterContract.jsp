@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
@@ -9,11 +10,12 @@
     String html = "0|";
     String message = "";
     try {
+        BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
         String productType = request.getParameter("productType");
         Long commodityCatalogId = Long.valueOf(request.getParameter("commodityCatalogId"));
         Long contractorId = Long.valueOf(request.getParameter("contractorId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
-        Long serviceId = Long.valueOf(request.getParameter("serviceId"));
+        Long serviceId = Long.valueOf(request.getParameter("productId"));
         String contractDescription =  request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
@@ -26,7 +28,7 @@
         Long createdBy = Long.valueOf(request.getParameter("createdBy"));
         Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
 
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,serviceId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
+        RestResponse<Contract> restResponse = businessResource.registerContract(contractorId, clientId, productType, serviceId, contractDescription, contractType, contractVolume, unitPrice, transactionType, effectiveDate, duration, isSyndicated, uom, createdBy);
         if(restResponse.isSuccess()){
             Contract contract = restResponse.getPayload();
             message = restResponse.getMessage();

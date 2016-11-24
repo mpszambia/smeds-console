@@ -83,10 +83,10 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY town,creationTime DESC  ";
+        farmersQuery += " ORDER BY bankAccountReferenceId DESC  ";
         //and limit statements
-        farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("farmersQuery = " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender;

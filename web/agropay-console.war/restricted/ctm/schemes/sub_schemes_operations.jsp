@@ -64,7 +64,7 @@
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.addTab("tab1", "Details", "100px");
             dhxTabbar.addTab("tab2", "Manage", "100px");
-            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs"/>");
+            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
             /**
              * Setting out the transfer details tab

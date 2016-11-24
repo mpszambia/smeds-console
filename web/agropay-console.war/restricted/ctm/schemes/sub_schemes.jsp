@@ -33,8 +33,8 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_locations_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_locations_grid.jsp"/>';
+    var gridUrl = '<c:url value="sub_schemes_grid.jsp"/>';
+    var harvestedGridUrl = '<c:url value="sub_schemes_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -58,18 +58,14 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
-        loadSubLocationGrid();
+        loadSubSchemeGrid();
         return true;
     }
 
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(1000);
+        layout.cells("a").setWidth(850);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
@@ -79,12 +75,11 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
     }
 
-    function loadSubLocationGrid() {
+    function loadSubSchemeGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Registered Locations");
+        dhxLayoutCenter.cells("a").setText("Registered Schemes");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -118,11 +113,15 @@
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep", 5);
 
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.addButton('btnAdd', 6, "Add", "link-add.png", "link-add.png");
+        toolbar.setItemToolTip('btnAdd', 'Add a new scheme');
+        toolbar.addSeparator("sep", 7);
+
+        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep3", 7);
-        toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addSeparator("sep3", 9);
+        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -139,7 +138,7 @@
     function handleEnter(itemId) {
         if (itemId == 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchOrders(searchValue);
+            searchSchemes(searchValue);
         }
     }
 
@@ -147,7 +146,7 @@
      *
      * @param searchValue
      */
-    function searchOrders(searchValue) {
+    function searchSchemes(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
 
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
@@ -159,30 +158,42 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
+
+            case 'btnAdd' :
+            {
+                loadAddSchemeForm();
+            }
+                break;
+
             case 'btnRefresh' :
             {
-                loadSubLocationGrid();
+                loadSubSchemeGrid();
+                loadNoContext();
             }
                 break;
 
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                loadNoContext();
             }
                 break;
             default:
             {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchOrders(searchValue);
+                searchSchemes(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;
         }
     }
 
-    function displayLocationDetails(locationId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLocationDetails.jsp"/>?locationId=" + locationId);
+    function displaySchemeDetails(schemeId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSchemeDetails.jsp"/>?schemeId=" + schemeId);
+    }
+
+    function loadAddSchemeForm() {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="createSchemeForm.jsp"/>");
     }
 
     function setFilterMode(filterMode) {

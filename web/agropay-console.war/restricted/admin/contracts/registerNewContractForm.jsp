@@ -192,7 +192,7 @@
                                         </select>
                                     </td>
                                 </tr>
-                                <tr>
+                                <%--<tr>
                                     <td width="40%" align="right">
                                         <label  for="productId"><span id="productIdLabel">Select Product:</span><em><font
                                                 color="red">*</font></em></label>
@@ -205,7 +205,7 @@
                                             <option value="" selected>-Select Product-</option>
                                         </select>
                                     </td>
-                                </tr>
+                                </tr>--%>
                                 <%--<tr>
                                     <td width="40%" align="right">
                                         <label  for="commodityCatalogId"><span id="commodityIdLabel">Select Commodity:</span><em><font
@@ -577,7 +577,6 @@
     function submitForm() {
         parent.moduleProgressOn();
         var productType = document.getElementById("productType").value;
-        //var commodityCatalogId = document.getElementById("commodityCatalogId").value;
         var clientId = document.getElementById("clientId").value;
         var contractorId = document.getElementById("contractorId").value;
         var productId = document.getElementById("productId").value;
@@ -590,14 +589,14 @@
         var duration = document.getElementById("duration").value;
         var createdBy = document.getElementById("createdBy").value;
         var uom = document.getElementById("uom").value;
-
+        var commodityCatalogId = "0";
         var isSyndicated = false;
         var syndicatedField = document.getElementById("syndicated");
         if(syndicatedField.checked){
             isSyndicated = true;
         }
 
-        var params = 'uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
+        var params = 'commodityCatalogId='+commodityCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

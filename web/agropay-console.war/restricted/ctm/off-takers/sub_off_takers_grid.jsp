@@ -55,7 +55,7 @@
     var displayRows = 100;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_list_suppliers_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_list_off_takers_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupLoadGrid() {
         searchField = "${searchField}";

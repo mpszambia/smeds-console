@@ -34,8 +34,8 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_suppliers_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_suppliers_grid.jsp"/>';
+    var gridUrl = '<c:url value="sub_off_takers_grid.jsp"/>';
+    var harvestedGridUrl = '<c:url value="sub_off_takers_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -183,7 +183,7 @@
     }
 
     function displaySupplierDetails(organizationId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSupplierDetails.jsp"/>?organizationId=" + organizationId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewOfftakerDetails.jsp"/>?organizationId=" + organizationId);
     }
 
     function setFilterMode(filterMode) {

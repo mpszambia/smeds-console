@@ -79,6 +79,7 @@ public class ConsoleApplicationCore {
     private InputOrderResource inputOrderResource;
     private TerminalResource terminalResource;
     private TransporterResource transporterResource;
+    private DeliveryNoteResource deliveryNoteResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -151,7 +152,12 @@ public class ConsoleApplicationCore {
         commoditiesResource = ProxyFactory.create(CommoditiesResource.class, url, executor);
         agroServicesResource = ProxyFactory.create(AgroServicesResource.class, url, executor);
         transporterResource = ProxyFactory.create(TransporterResource.class, url, executor);
+        deliveryNoteResource = ProxyFactory.create(DeliveryNoteResource.class, url, executor);
 
+    }
+
+    public DeliveryNoteResource getDeliveryNoteResource() {
+        return deliveryNoteResource;
     }
 
     public TransporterResource getTransporterResource() {

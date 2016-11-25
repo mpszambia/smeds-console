@@ -9,8 +9,8 @@
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -24,7 +24,6 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
-    Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
@@ -44,7 +43,11 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String organizationQuery = "SELECT * FROM organizations o where o.organizationType = '"+ OrganizationType.AIS.getType()+"'";
+        String organizationQuery = "SELECT o.*, COUNT(l.locationId) AS outlets " +
+                " FROM organizations o, locations l " +
+                " where o.organizationType = '"+ OrganizationType.COMMODITY_TRADER.getType()+"'" +
+                " AND l.parentOrganizationId = o.organizationId " +
+                " GROUP BY o.organizationCode ";
         String userConstraint = "";
         organizationQuery += userConstraint;
 
@@ -78,6 +81,7 @@
         long organizationId;
         int number = Integer.parseInt(posStart)+1;
         String organizationName, description, organizationCode;
+        Float outlets  = null;
         String contextPath = application.getContextPath();
         Boolean active;
         String img = null;
@@ -87,6 +91,7 @@
             organizationName = resultSet.getString("organizationName");
             description = resultSet.getString("description");
             organizationCode = resultSet.getString("organizationCode");
+            outlets = resultSet.getFloat("outlets");
             active = resultSet.getBoolean("active");
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -108,7 +113,7 @@
             out.println(StringEscaper.escapeXMLForMozilla(organizationCode));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(0);
+            out.println(CurrencyFormatter.format(outlets));
             out.println("</cell>");
             out.println("</row>");
             number++;

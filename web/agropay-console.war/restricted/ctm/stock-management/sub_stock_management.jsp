@@ -80,11 +80,11 @@
 <script type="text/javascript">
 
     var dhxTabbar;
-    var dhxDashboardTab, dhxStockMovementTab,dhxStockSupplyTab,dhxStockTransferTab,dhxLoadingOrdersTab;
+    var dhxDashboardTab, dhxStockMovementTab,dhxStockDeliveryTab,dhxStockSupplyTab,dhxStockTransferTab,dhxLoadingOrdersTab;
     var   registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
             registeredVehicleLayout, applicationLayout, dashboardCell,
-            stockMovementCell, foldersCell, transfersCell,supplyCell,loadingOrdersCell,
+            stockMovementCell, foldersCell, transfersCell,supplyCell,deliveryCell,loadingOrdersCell,
             titleCell,loadedStockSubModules;
 
     var topCellHeight = 50;
@@ -111,6 +111,7 @@
         dhxTabbar.addTab("dashboardTab", "Stock Dashboard", "200px");
         dhxTabbar.addTab("transferTab", "Warehouse Transfers", "200px");
         dhxTabbar.addTab("fulfillmentTab", "Contract Shipments", "200px");
+        dhxTabbar.addTab("deliveryTab", "Contract Deliveries", "200px");
         dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
         dhxTabbar.addTab("transitTab", "Stock In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
@@ -119,6 +120,7 @@
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpStockTransferTab('transferTab',dhxTabbar);
         setUpContractFulfillmentTab('fulfillmentTab',dhxTabbar);
+        setUpContractDeliveryTab('deliveryTab',dhxTabbar);
         setUpLoadingOrdersTab('loadingTab',dhxTabbar);
         setUpStockMovementTab('transitTab',dhxTabbar);
 
@@ -126,6 +128,7 @@
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('transferTab');
         dhxTabbar.setTabActive('fulfillmentTab');
+        dhxTabbar.setTabActive('deliveryTab');
         dhxTabbar.setTabActive('loadingTab');
         dhxTabbar.setTabActive('transitTab');
 
@@ -164,6 +167,13 @@
         supplyCell.attachURL("<c:url value="contract-shipments/sub_contract_stock_movements.jsp?moduleImage=delivery_fast-certificate.png"/>");
     }
 
+    function setUpContractDeliveryTab(name,tabbar) {
+        dhxStockDeliveryTab = tabbar.cells(name).attachLayout("1C");
+        deliveryCell = dhxStockDeliveryTab.cells('a');
+        deliveryCell.hideHeader();
+        deliveryCell.attachURL("<c:url value="delivery-notes/sub_delivery_notes.jsp?moduleImage=delivery_fast-certificate.png"/>");
+    }
+
     function setUpLoadingOrdersTab(name,tabbar) {
         dhxLoadingOrdersTab = tabbar.cells(name).attachLayout("1C");
         loadingOrdersCell = dhxLoadingOrdersTab.cells('a');
@@ -181,6 +191,8 @@
                 dhxTabbar.setTabActive('transferTab');
             }else  if(activeTab.indexOf('fulfillmentTab')>-1){
                 dhxTabbar.setTabActive('fulfillmentTab');
+            }else  if(activeTab.indexOf('deliveryTab')>-1){
+                dhxTabbar.setTabActive('deliveryTab');
             }else  if(activeTab.indexOf('loadingTab')>-1){
                 dhxTabbar.setTabActive('loadingTab');
             }else  if(activeTab.indexOf('transitTab')>-1){

@@ -21,7 +21,7 @@
             A value that indicates the version of the application
         </description>
         <param-name>Version</param-name>
-        <param-value>1.0</param-value>
+        <param-value>0.9</param-value>
     </context-param>
     <context-param>
         <param-name>contextConfigLocation</param-name>
@@ -56,7 +56,6 @@
         <param-name>DisplayName</param-name>
         <param-value>AgroPay</param-value>
     </context-param>
-
     <context-param>
         <description>
             Authorization code for the account used to send mail
@@ -126,5 +125,5 @@
         <servlet-name>SecurityManagementServlet</servlet-name>
         <url-pattern>/security/*</url-pattern>
     </servlet-mapping>
-
 </web-app>
+

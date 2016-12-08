@@ -3,8 +3,6 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.InputsResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
-<%@ page import="com.ads.agropay.persistence.views.InputSupplier" %>
-<%@ page import="com.ads.agropay.persistence.views.InputsSuppliers" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -36,16 +34,8 @@
         RestResponse<Long> restResponse = inputsResource.create(input);
         if (restResponse.isSuccess()) {
             message = restResponse.getMessage();
-            InputsSuppliers inputSupplier = new InputsSuppliers();
-            inputSupplier.setActive(true);
-            inputSupplier.setInputId(restResponse.getPayload());
-            inputSupplier.setSupplierId(inputOwner);
-            restResponse = inputsResource.createInputSupplier(inputSupplier);
-            if(restResponse.isSuccess()) {
-                output = "0|" + message;
-            }else{
-                output = "1|"+restResponse.getMessage();
-            }
+            output = "0|" + message;
+
         }else{
             output = "1|"+restResponse.getMessage();
         }

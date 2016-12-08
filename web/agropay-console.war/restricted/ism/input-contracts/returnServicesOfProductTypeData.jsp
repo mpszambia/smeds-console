@@ -15,6 +15,7 @@
 
   try {
     ProductType productType = ProductType.resolve(request.getParameter("productType"));
+    System.out.println("productType ==> " + productType);
     List<ServicesType> organizationTypeServices = new ArrayList<ServicesType>();
     Collections.addAll(organizationTypeServices,ServicesType.values());
     List<ServicesType> required = new ArrayList<ServicesType>();

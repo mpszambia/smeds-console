@@ -248,7 +248,7 @@
     }
 
     function displayContractAddForm(){
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewContractForm.jsp"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewInputContractForm.jsp"/>");
     }
     function displayCurrentContractForm(contractId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="displayContractProfile.jsp"/>?contractId=" + contractId);

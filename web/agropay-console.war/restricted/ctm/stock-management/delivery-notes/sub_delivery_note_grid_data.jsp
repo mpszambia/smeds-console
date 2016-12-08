@@ -80,7 +80,6 @@
         //and limit statements
         notesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("notesQuery = " + notesQuery);
         resultSet = statement.executeQuery(notesQuery);
         long loadOrderId;
         long transferVolume;

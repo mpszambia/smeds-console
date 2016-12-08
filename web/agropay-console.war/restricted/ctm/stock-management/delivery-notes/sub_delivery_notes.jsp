@@ -109,19 +109,23 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.setSkin('dhx_skyblue');
-        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+
+        toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
+        toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');
+
+        toolbar.addButton('btnSearch', 2, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
+        toolbar.addButtonSelect('btnSelect', 3, "        - Filter -       ", opts, null, null);
+        toolbar.addButton('btnLabel', 4, "( ALL )", null, null);
         toolbar.disableItem('btnLabel');
 
-        toolbar.addInput("searchText", 4, "", 200);
+        toolbar.addInput("searchText", 5, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for an load');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
+        toolbar.addSeparator("sep", 6);
 
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
      /*
@@ -141,6 +145,27 @@
         return true;
     }
 
+
+    function setupModuleToolBar(toolbar) {
+        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+
+        toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
+        toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');
+        toolbar.addSeparator("sep1", 2);
+        toolbar.addButton('btnSearch', 3, "", "view.png", "view.png");
+        toolbar.disableItem("btnSearch");
+        toolbar.addSeparator("sep2", 4);
+        toolbar.addInput("searchText", 5, "", 200);
+        toolbar.setItemToolTip('btnSearch', 'Search for a work package');
+        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        toolbar.addSeparator("sep3", 4);
+        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
+        toolbar.addSeparator("sep4", 7);
+        toolbar.attachEvent("onClick", onButtonClick);
+        toolbar.attachEvent("onEnter", handleEnter);
+    }
+
     /**
      *
      * @param itemId
@@ -149,7 +174,26 @@
         if (itemId == 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
+        }else if (itemId == 'btnNew') {
+            createNewBankConfirmationList();
         }
+    }
+
+    function createNewBankConfirmationList() {
+        var createForm = '<c:url value="delivery-confirmations/createBankConfirmationList.jsp"/> ';
+        dhxLayoutCenter.cells("b").attachURL(createForm);
+        refreshBCLGrid();
+    }
+
+    function refreshBCLGrid(){
+        populateBCLGrid('');
+    }
+
+    function populateBCLGrid(searchValue) {
+        moduleProgressOn();
+        var gridUrl = "<c:url value="delivery-confirmations/displayBankConfirmationListGrid.jsp"/>?searchValue=" + searchValue;
+        dhxLayoutCenter.cells("a").attachURL(gridUrl);
+        moduleProgressOff();
     }
 
     /**

@@ -101,6 +101,7 @@
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
             moduleProgressOff();
         }
+
         function displayBankConfirmationList(satelliteId) {
             alert("displayBankConfirmationList");
             dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=free&satelliteId=' + satelliteId);
@@ -112,8 +113,7 @@
                 dhxToolbar.setValue('searchText', '');
                 populateBCLGrid(searchValue);
                 loadNoContext();
-            }
-            else if (buttonId == 'btnNew') {
+            }else if (buttonId == 'btnNew') {
                 createNewBankConfirmationList();
             }
         }

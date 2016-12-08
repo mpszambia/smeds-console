@@ -8,6 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -20,6 +21,7 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Connection connection = null;
     Statement statement = null;
     PreparedStatement schemeFarmerCntStatement = null;
@@ -44,6 +46,7 @@
                 " FROM schemes sc, organizations o, commodities c " +
                 " where sc.schemeCommodityId = c.commodityId "+
                 " and sc.schemeOwnerId = o.organizationId "+
+                " and o.organizationId = "+currentUser.getOrganizationId()+
                 " and sc.active = true ";
         String userConstraint = "";
         schemeQuery += userConstraint;

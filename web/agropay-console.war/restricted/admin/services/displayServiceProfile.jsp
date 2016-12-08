@@ -193,12 +193,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         <c:if test="${service.servicesType eq inputDistribution || service.servicesType eq inputSupply  }">
         dhxTabbar.addTab("associatedGoodsTab", "Associated Inputs", "200px");
-        setUpAssociatedGoodsTab('associatedGoodsTab',dhxTabbar);
+        setUpAssociatedInputsTab('associatedGoodsTab',dhxTabbar);
         </c:if>
 
         <c:if test="${service.servicesType eq commodityPurchasing || service.servicesType eq commoditySupply  }">
         dhxTabbar.addTab("associatedGoodsTab", "Associated Commodities", "200px");
-        setUpAssociatedGoodsTab('associatedGoodsTab',dhxTabbar);
+        setUpAssociatedCommoditiesTab('associatedGoodsTab',dhxTabbar);
         </c:if>
 
         /*run the following code to make the tabs look good*/
@@ -265,11 +265,18 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     }
 
 
-    function setUpAssociatedGoodsTab(name,tabbar) {
+    function setUpAssociatedCommoditiesTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="service-commodities/serviceCommodityLinkages.jsp?serviceId=${param.serviceId}"/>");
+    }
+
+    function setUpAssociatedInputsTab(name,tabbar) {
+        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+        dashboardCell = dhxDashboardTab.cells('a');
+        dashboardCell.hideHeader();
+        dashboardCell.attachURL("<c:url value="service-inputs/serviceInputLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
     function setUpRegisteredInputsTab(name,tabbar) {
@@ -279,12 +286,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.attachURL("<c:url value="service-commodities/serviceCommodityLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
-    function setUpRegisteredCommoditiesTab(name,tabbar) {
+  /*  function setUpRegisteredCommoditiesTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="service-links/serviceLinkages.jsp?serviceId=${param.serviceId}"/>");
-    }
+    }*/
 
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");

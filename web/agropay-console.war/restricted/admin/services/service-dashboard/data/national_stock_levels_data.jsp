@@ -11,7 +11,7 @@
 	response.addHeader("Pragma","no-cache");
 	response.setContentType("text/xml");
 
-	Long productId = Long.valueOf(request.getParameter("productId"));
+	Long serviceId = Long.valueOf(request.getParameter("serviceId"));
 	Connection connection = null;
 	PreparedStatement statement = null;
 	ResultSet rs = null;
@@ -28,7 +28,7 @@
 						" and d.provinceId = p.provinceId " +
 						" and l.townId = t.townId " +
 						" and t.districtId = d.districtId " +
-						" and sl.productId =  " +productId+
+						" and sl.productId =  " + serviceId +
 						" and sl.productType =  '"+ProductType.INPUT.getType()+"'"+
 						" group by p.provinceName";
 		// Execute the query

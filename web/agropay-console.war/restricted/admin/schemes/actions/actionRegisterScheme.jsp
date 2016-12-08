@@ -20,9 +20,11 @@
     try {
         SchemeResource schemeResource = ConsoleApplicationCore.getInstance().getSchemeResource();
         String schemeName = request.getParameter("schemeName");
+        String schemeType = request.getParameter("schemeType");
         Double schemeCapital = Double.valueOf(request.getParameter("schemeCapital"));
         Long commodityId = Long.valueOf(request.getParameter("commodityId"));
-        RestResponse<Long> creationResponse =  schemeResource.create(schemeName,commodityId,schemeCapital,currentUser.getOrganizationId(),currentUser.getUserId());
+
+        RestResponse<Long> creationResponse =  schemeResource.create(schemeName,commodityId,schemeType,schemeCapital,currentUser.getOrganizationId(),currentUser.getUserId());
         if(creationResponse.isSuccess()) {
             //create a new entry business link entry
             output = "0|Success";

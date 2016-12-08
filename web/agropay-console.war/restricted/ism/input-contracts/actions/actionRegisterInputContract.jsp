@@ -13,7 +13,7 @@
         Long commodityCatalogId = Long.valueOf(request.getParameter("commodityCatalogId"));
         Long contractorId = Long.valueOf(request.getParameter("contractorId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
-        Long productId = Long.valueOf(request.getParameter("productId"));
+        Long productId = Long.valueOf(request.getParameter("serviceId"));
         String contractDescription =  request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
@@ -25,6 +25,8 @@
         Long createdBy = Long.valueOf(request.getParameter("createdBy"));
         Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
         String uom = request.getParameter("uom");
+
+
 
         RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
         if(restResponse.isSuccess()){
@@ -52,6 +54,7 @@
         ex.printStackTrace();
         html = "-1|"+ex.getMessage();
     } finally{
+        System.out.println("html = " + html);
         out.write(html);
     }
 

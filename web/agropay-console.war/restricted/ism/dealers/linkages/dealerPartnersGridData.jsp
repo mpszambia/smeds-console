@@ -43,9 +43,9 @@
         String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
 
         /*query for number of linkages this organization has*/
-        String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM business_links bl " +
-                " WHERE bl.recipientId = ? " +
-                " OR bl.providerId = ? ";
+        String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM contracts cn " +
+                " WHERE cn.clientId = ? " +
+                " OR cn.contractorId = ? ";
 
         /*query for number of contracts this organization has*/
         String contractQuery = "SELECT COUNT(*) as contractCnt FROM contracts c " +
@@ -53,9 +53,9 @@
                 " OR c.clientId = ? ";
 
          /*query for number of linkages that the agro-dealer is providing to an organization*/
-        String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM business_links bl " +
-                " WHERE bl.providerId = ? "+
-                " AND bl.recipientId = ? ";
+        String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM contracts cn " +
+                " WHERE cn.contractorId = ? "+
+                " AND cn.clientId = ? ";
 
 
         businessLinkPreparedStatement = connection.prepareStatement(businessLinkQuery);

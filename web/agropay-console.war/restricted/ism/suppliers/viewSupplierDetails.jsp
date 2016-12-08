@@ -49,7 +49,7 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows static Supplier details.</b></td>
+                    <td width="100%"><b>Supplier details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
@@ -58,11 +58,11 @@
                             <li>&nbsp;&nbsp;Organization Code: ${organization.organizationCode}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${organization.organizationName}</li>
-                            <li>&nbsp;&nbsp;Address: ${organization.location.street}</li>
+                            <li>&nbsp;&nbsp;Address: ${organization.headOffice.street}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Point Of Contact: ${organization.point_of_contact}</li>
-                            <li>&nbsp;&nbsp;Phone Number: ${organization.poc_number}</li>
-                            <li>&nbsp;&nbsp;Email Address: ${organization.poc_email}</li>
+                            <li>&nbsp;&nbsp;Point Of Contact: ${organization.pointOfContact}</li>
+                            <li>&nbsp;&nbsp;Phone Number: ${organization.pointOfContactNumber}</li>
+                            <li>&nbsp;&nbsp;Email Address: ${organization.pointOfContactEmail}</li>
                         </ul>
                     </td>
                 </tr>

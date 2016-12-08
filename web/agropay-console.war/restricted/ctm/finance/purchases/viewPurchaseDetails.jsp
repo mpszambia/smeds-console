@@ -10,10 +10,10 @@
 
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    String id = request.getParameter("prcnId");
-    long prcnId = Long.parseLong(id);
+    String id = request.getParameter("purchaseId");
+    long purchaseId = Long.parseLong(id);
+    CommodityPurchase commodityPurchase = ConsoleApplicationCore.getInstance().getCommodityPurchaseResource().getById(purchaseId).getPayload();
 
-    CommodityPurchase commodityPurchase = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId).getPayload();
     DateTime receiptDate;
     Timestamp timestamp = commodityPurchase.getCreationTime();
     receiptDate = new DateTime(timestamp);
@@ -162,8 +162,6 @@
 <script type="text/javascript">
         myToolbar = new dhtmlXToolbarObject("toolbarObj");
         setupToolBar(myToolbar);
-
-
 
 </script>
 </body>

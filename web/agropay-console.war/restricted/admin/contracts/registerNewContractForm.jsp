@@ -463,9 +463,7 @@
         var contractorIdField = document.getElementById("contractorId");
         removeOptions(contractorIdField);
         //display the commodities iff it is a PURCHASING type
-
         document.getElementById("productId").disabled = false;
-
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -617,7 +615,6 @@
                 }
             }
         };
-        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

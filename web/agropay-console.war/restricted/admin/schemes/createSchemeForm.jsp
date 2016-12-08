@@ -2,6 +2,7 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Commodity" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeType" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -47,6 +48,7 @@
         String location = "";
 
         pageContext.setAttribute("location", location);
+        pageContext.setAttribute("schemeTypes", SchemeType.values());
         pageContext.setAttribute("schemeOwner", schemeOwner);
         pageContext.setAttribute("commodities", commodities);
         pageContext.setAttribute("url", schemeCreationUrl);
@@ -116,6 +118,23 @@
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
                                                 />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="schemeType">Scheme Commodity:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <select tabindex="2"
+                                                id="schemeType"
+                                                name="schemeType"
+                                                class="textfield_effect">
+                                            <option value="">-Scheme Type-</option>
+                                            <c:forEach items="${schemeTypes}" var="schemeType">
+                                                <option value="${schemeType.type}">${schemeType.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
                                     </td>
                                 </tr>
                                 <tr>

@@ -108,7 +108,7 @@
                 <td width="33%" valign="top">
                     <div id="orderSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Contract Details</legend>
+                            <legend>Commodity Contract Details</legend>
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
@@ -520,7 +520,6 @@
                         //not successful with update, notify user
                     }
                 }
-
             }
         };
         serviceIdField.disabled = false;
@@ -631,7 +630,7 @@
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 
-        var url = '<c:url value="actions/actionRegisterContract.jsp?"/>'+params;
+        var url = '<c:url value="actions/actionRegisterCommodityContract.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -689,12 +688,6 @@
         frmValidator.EnableMsgsTogether();
     }
 
-    function setupDriverValidation(validator) {
-        validator.addValidation("licenseNumber", "req", "Please enter the driver's License Number");
-        validator.addValidation("country", "req", "Please enter the license issuing country");
-        validator.addValidation("firstName", "req", "Please enter the driver's first name");
-        validator.addValidation("lastName", "req", "Please enter the driver's last name");
-    }
 
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");

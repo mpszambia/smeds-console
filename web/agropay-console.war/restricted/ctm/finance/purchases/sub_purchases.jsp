@@ -80,9 +80,11 @@
     }
 
     function setupModuleContentPane(layout) {
+        var screenWidth = screen.width;
+        var split = screenWidth/3;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
+        layout.cells("a").setWidth(split*2);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
 
     }
@@ -205,12 +207,12 @@
         }
     }
 
-    function displayPrcnDetails(prcnId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?prcnId=" + prcnId);
+    function displayPrcnDetails(purchaseId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?purchaseId=" + purchaseId);
     }
 
-    function displayPrcnPDF(prcnId){
-        var url = "${persistenceUrl}" + prcnId;
+    function displayPrcnPDF(purchaseId){
+        var url = "${persistenceUrl}" + purchaseId;
 
         dhxLayoutCenter.cells("b").attachURL(url);
     }

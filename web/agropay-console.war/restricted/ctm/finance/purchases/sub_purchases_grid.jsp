@@ -55,7 +55,7 @@
     var displayRows = 100;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_list_purchases_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_list_purchases_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupPurchasesGrid() {
         searchField = "${searchField}";
@@ -65,12 +65,12 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,PRCN#,Product,Qty,Location, Name, NRC, Date");
+        dhxDataGridView.setHeader("#,&nbsp;,Receipt#,Purchase Type,Product,Qty,Purchased At, Seller, NRC, Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,int,str,str,str,date");
-        dhxDataGridView.setInitWidths("45,20,140,120,45,180,110,80,*");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("int,na,str,str,str,int,str,str,str,date");
+        dhxDataGridView.setInitWidths("45,20,140,140,120,45,180,110,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");

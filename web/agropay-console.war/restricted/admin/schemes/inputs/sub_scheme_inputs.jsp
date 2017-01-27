@@ -120,7 +120,6 @@
         setupSchemeInputsGrid(false);
     }
 
-
     function displayInputDetails(productId) {
         dhxLayoutCenter.cells("b").detachObject(true);
         dhxProductsDataGridView = null;

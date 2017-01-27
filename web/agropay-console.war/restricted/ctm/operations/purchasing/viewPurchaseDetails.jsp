@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.ProduceReceipt" %>
+<%@ page import="com.ads.agropay.persistence.views.CommodityPurchase" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
@@ -14,17 +14,17 @@
     System.out.println("prcnId = " + id);
     long prcnId = Long.parseLong(id);
 
-    ProduceReceipt produceReceipt = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId).getPayload();
-    String prcnNumber = produceReceipt.getPrcnNumber();
+    CommodityPurchase commodityPurchase = ConsoleApplicationCore.getInstance().getCommodityPurchaseResource().getById(prcnId).getPayload();
+    String prcnNumber = commodityPurchase.getPurchaseNumber();
     DateTime receiptDate;
-    Timestamp timestamp = produceReceipt.getCreationTime();
+    Timestamp timestamp = commodityPurchase.getCreationTime();
     receiptDate = new DateTime(timestamp);
 
 
     pageContext.setAttribute("formattedReceiptDate", dateFormat.format(receiptDate.toDate()));
     pageContext.setAttribute("prcnNumber", prcnNumber);
-    pageContext.setAttribute("produceReceipt", produceReceipt);
-    pageContext.setAttribute("cropValue", CurrencyFormatter.format(produceReceipt.getCropValue()));
+    pageContext.setAttribute("produceReceipt", commodityPurchase);
+    pageContext.setAttribute("cropValue", CurrencyFormatter.format(commodityPurchase.getCropValue()));
 
 %>
 
@@ -98,7 +98,7 @@
             switch (buttonId) {
                 case 'btnViewReceipt' :
                 {
-                    viewReceipt('${produceReceipt.prcnId}');
+                    viewReceipt('${produceReceipt.purchaseId}');
                 }
                     break;
             }
@@ -141,7 +141,7 @@
                             <li>&nbsp;&nbsp;Location: ${produceReceipt.issuedFrom.locationName},
                                 ${produceReceipt.issuedFrom.townName}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Status: ${produceReceipt.prcnStatus}</li>
+                            <li>&nbsp;&nbsp;Status: ${produceReceipt.purchaseStatus}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Beneficiary Name: ${produceReceipt.issuedTo.firstName}
                                 ${produceReceipt.issuedTo.lastName}</li>
@@ -150,7 +150,6 @@
                             <li>&nbsp;&nbsp;Qty Inspected: ${produceReceipt.qtyInspected}</li>
                             <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Product: ${produceReceipt.product.productName}</li>
                             <li>&nbsp;&nbsp;Qty Received: ${produceReceipt.qtyReceived}</li>
                             <li>&nbsp;&nbsp;Crop Value: K${cropValue}</li>
                         </ul>

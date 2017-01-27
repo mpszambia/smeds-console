@@ -44,20 +44,22 @@
         String catalogQuery = "";
 
         if (schemeRegisteredInputs) {
-            catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
-                    " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
+            catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.typeName as typeOfInput " +
+                    " FROM inputs ip, organizations o,input_types pt, scheme_inputs sp  " +
                     " WHERE o.organizationId = ip.productOwner  "+
                     " AND sp.inputId = ip.inputId  "+
                     " AND pt.typeId = ip.inputType " +
                     " AND sp.schemeId =  "+schemeId;
         } else {
-            catalogQuery = "SELECT ip.*,o.organizationName, pt.productType as typeOfInput" +
-                    " FROM scheme_organizations so, organizations o,product_types pt, inputs ip " +
-                    " WHERE so.organizationId = o.organizationId " +
-                    " AND ip.productOwner = o.organizationId " +
+            catalogQuery = " SELECT ip.*,o.organizationName, pt.typeName AS typeOfInput " +
+                    " FROM scheme_contracts sc, schemes s, contracts c, organizations o,input_types pt, inputs ip " +
+                    " WHERE sc.schemeId = s.schemeId " +
                     " AND pt.typeId = ip.inputType " +
-                    " AND so.schemeId = " +schemeId+
-                    " AND ip.inputId NOT IN (SELECT sp.inputId FROM scheme_inputs sp)";
+                    " AND ip.inputId NOT IN (SELECT sp.inputId FROM scheme_inputs sp) " +
+                    " AND c.contractId = sc.contractId " +
+                    " AND ip.productOwner = c.contractorId " +
+                    " AND c.contractorId = o.organizationId " +
+                    " AND s.schemeId = "+schemeId;
         }
         String userConstraint = "";
         catalogQuery += userConstraint;

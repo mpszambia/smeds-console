@@ -40,7 +40,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String prcnQuery =
-                " select purchaseId,bclId, purchaseNumber, purchaseStatus,ba.accountNumber, p.commodityName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
+                " select purchaseId, purchaseNumber, purchaseStatus,ba.accountNumber, p.commodityName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
                 " from commodity_purchases pr, commodities p, locations l, beneficiaries b, beneficiary_mpower_accounts ba " +
                 " where p.commodityId = pr.commodityId " +
                 " AND pr.deliveredTo = l.locationId " +
@@ -60,7 +60,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND prcnNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " AND purchaseNumber like '%" + fieldValue + "%' ";
             prcnQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -94,7 +94,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             prcnId = resultSet.getLong("purchaseId");
-            bclId = resultSet.getLong("bclId");
+            bclId = -1;
             qty = resultSet.getLong("qtyReceived");
             cropValue = resultSet.getDouble("cropValue");
             productName = resultSet.getString("commodityName");

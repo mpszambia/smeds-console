@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.ProduceReceipt" %>
+<%@ page import="com.ads.agropay.persistence.views.CommodityPurchase" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
@@ -10,12 +10,12 @@
 
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    String id = request.getParameter("prcnId");
+    String id = request.getParameter("purchaseId");
     System.out.println("prcnId = " + id);
     long prcnId = Long.parseLong(id);
 
-    ProduceReceipt produceReceipt = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId).getPayload();
-    String prcnNumber = produceReceipt.getPrcnNumber();
+    CommodityPurchase produceReceipt = ConsoleApplicationCore.getInstance().getCommodityPurchaseResource().getById(prcnId).getPayload();
+    String prcnNumber = produceReceipt.getPurchaseNumber();
     DateTime receiptDate;
     Timestamp timestamp = produceReceipt.getCreationTime();
     receiptDate = new DateTime(timestamp);

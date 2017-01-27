@@ -192,44 +192,6 @@
                                         </select>
                                     </td>
                                 </tr>
-                                <%--<tr>
-                                    <td width="40%" align="right">
-                                        <label  for="productId"><span id="productIdLabel">Select Product:</span><em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td width="40%">
-                                        <select id="productId"
-                                                name="productId"
-                                                size="1"
-                                                tabindex="2">
-                                            <option value="" selected>-Select Product-</option>
-                                        </select>
-                                    </td>
-                                </tr>--%>
-                                <%--<tr>
-                                    <td width="40%" align="right">
-                                        <label  for="commodityCatalogId"><span id="commodityIdLabel">Select Commodity:</span><em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <sql:query var="commodityResultSet">
-                                        select c.*,cc.commodityCatalogId, cc.purchasePrice
-                                        from commodities c, commodities_catalog cc
-                                        where c.commodityId = cc.commodityId
-                                        AND cc.commodityTraderId =  ?
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                    </sql:query>
-                                    <td width="40%">
-                                        <select disabled id="commodityCatalogId"
-                                                name="commodityCatalogId"
-                                                size="1"
-                                                tabindex="2">
-                                            <option value="-1" >-Select Commodity-</option>
-                                            <c:forEach items="${commodityResultSet.rows}" var="data">
-                                                <option value="${data.commodityCatalogId}">${data.commodityName} | <fmt:formatNumber type="currency" value="${data.purchasePrice}" currencySymbol="K"/></option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-                                </tr>--%>
 
                                 <tr>
                                     <td width="40%" align="right" valign="top">

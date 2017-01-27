@@ -17,7 +17,7 @@
         Long productId = Long.valueOf(request.getParameter("productId"));
         Double schemeCost = Double.valueOf(request.getParameter("schemeCost"));
         Integer allocation = Integer.valueOf(request.getParameter("allocation"));
-        RestResponse<Long> restResponse = schemeResource.registerProduct(productId, schemeId,allocation,schemeCost, currentUser.getUserId());
+        RestResponse<Long> restResponse = schemeResource.registerInput(productId, schemeId,allocation,schemeCost, currentUser.getUserId());
         if (restResponse.isSuccess()) {
             output = "0|"+restResponse.getMessage();
         }else{

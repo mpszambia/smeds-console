@@ -1,0 +1,60 @@
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.AgroServicesResource" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.AgroServiceCatalog" %>
+<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
+<%@ page contentType="text/html" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+<%@ taglib prefix="util" uri="mps-util" %>
+
+<util:noCache/>
+<%
+    String output = "0|";
+    try {
+        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+        RestResponse<Long> restResponse = null;
+        AgroServicesResource agroServicesResource = ConsoleApplicationCore.getInstance().getAgroServicesResource();
+        Long serviceId = Long.valueOf(request.getParameter("serviceId"));
+        Long serviceProviderId = Long.valueOf(request.getParameter("providerId"));
+        Long inputCatalogId = Long.valueOf(request.getParameter("catalogId"));
+        Boolean state = Boolean.valueOf(request.getParameter("state"));
+        RestResponse<AgroServiceCatalog> catalogRestResponse = null;
+        InputCatalog inputCatalog =  ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputCatalogId).getPayload();
+        if(inputCatalog!=null && inputCatalog.isValid()) {
+            if(state) {
+                AgroServiceCatalog agroServiceCatalog = new AgroServiceCatalog();
+                agroServiceCatalog.setServiceCost((double) 0);
+                agroServiceCatalog.setPurchaseVolume(0);
+                agroServiceCatalog.setServiceId(serviceId);
+                agroServiceCatalog.setActive(true);
+                agroServiceCatalog.setProviderId(serviceProviderId);
+                agroServiceCatalog.setCreatedBy(currentUser.getUserId());
+                agroServiceCatalog.setRegisterId(inputCatalog.getInputId());
+                agroServiceCatalog.setRegister(ProductType.INPUT);
+                restResponse = agroServicesResource.createAgroServiceCatalog(agroServiceCatalog);
+                if (restResponse.isSuccess()) {
+                    output = "0|" + restResponse.getMessage();
+                } else {
+                    output = "1|" + restResponse.getMessage();
+                }
+            }else{
+                catalogRestResponse = agroServicesResource.deRegisterAgroServiceCatalog(serviceId,serviceProviderId,inputCatalog.getInputId());
+                if (catalogRestResponse.isSuccess()) {
+                    output = "0|" + catalogRestResponse.getMessage();
+                }else{
+                    output = "1|"+catalogRestResponse.getMessage();
+                }
+            }
+        }else{
+            output = "1|The input catalog["+inputCatalogId+"] does not exist.";
+        }
+    } catch (Exception ex) {
+        ex.printStackTrace();
+        output = "-1|"+ex.getMessage();
+    }
+    System.out.println("output ==> " + output);
+    out.print(output);
+%>

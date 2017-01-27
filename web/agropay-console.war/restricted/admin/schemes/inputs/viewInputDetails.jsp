@@ -143,13 +143,13 @@
         if (buttonId == 'btnSearch') {
 
         }else if (buttonId == 'btnRegister') {
-            registerProductOnScheme()
+            registerInputOnScheme()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerProductOnScheme(){
+    function registerInputOnScheme(){
         var allocationField = document.getElementById("allocation");
         var schemeCost = document.getElementById("schemeCost").value;
         var allocation = allocationField.options[allocationField.selectedIndex].value;

@@ -184,7 +184,7 @@
                                                            type="text"
                                                            name="username"
                                                            title="enter your username"
-                                                           value="enaluba"
+                                                           value="jphiri"
                                                            onkeypress="return submitViaEnter(event);">
                                                 </td>
                                             </tr>

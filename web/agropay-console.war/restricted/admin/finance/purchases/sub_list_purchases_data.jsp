@@ -44,9 +44,9 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String purchasesQuery =
-                "select prcnId, prcnNumber, prcnStatus, p.productName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                "from produce_receipts pr, products p, locations l, beneficiaries b,towns t, districts d " +
-                "where p.productId = pr.commodityId " +
+                "select purchaseId, purchaseNumber, purchaseStatus, p.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
+                "from commodity_purchases pr, commodities p, locations l, beneficiaries b,towns t, districts d " +
+                "where p.commodityId = pr.commodityId " +
                 "AND pr.deliveredTo = l.locationId " +
                 "AND l.townId = t.townId " +
                 "AND t.districtId = d.districtId " +
@@ -76,13 +76,13 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY prcnId DESC  ";
+        purchasesQuery += " ORDER BY purchaseId DESC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(purchasesQuery);
 
-        long prcnId, qty;
+        long purchaseId, qty;
         int number = Integer.parseInt(posStart)+1;
         String prcnNumber, productName, satellite,districtName, nrc, beneficiaryName;
         DateTime receiptDate;
@@ -91,14 +91,14 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            prcnId = resultSet.getLong("prcnId");
+            purchaseId = resultSet.getLong("purchaseId");
             qty = resultSet.getLong("qtyReceived");
-            productName = resultSet.getString("productName");
+            productName = resultSet.getString("commodityName");
             satellite = resultSet.getString("locationName");
             districtName = resultSet.getString("districtName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
-            prcnNumber = resultSet.getString("prcnNumber");
+            prcnNumber = resultSet.getString("purchaseNumber");
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
 
             /*currentStatus = LoadStatus.resolve("PENDING");
@@ -109,7 +109,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + prcnId + "'>");
+            out.println("<row id='" + purchaseId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");

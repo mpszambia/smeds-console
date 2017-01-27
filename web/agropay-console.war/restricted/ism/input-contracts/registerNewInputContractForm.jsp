@@ -165,7 +165,7 @@
                                     </td>
                                     <td width="40%">
                                         <select disabled
-                                                onchange="loadServiceInputs(this.value);"
+                                                onchange="loadServiceInputsFromCatalog(this.value);"
                                                 id="serviceId"
                                                 name="serviceId"
                                                 size="1"
@@ -184,7 +184,7 @@
                                                 name="inputCatalogId"
                                                 size="1"
                                                 tabindex="2">
-                                            <option value="-1" >-Select Service-</option>
+                                            <option value="-1" >-Select Service Input-</option>
                                         </select>
                                     </td>
                                 </tr>
@@ -477,8 +477,16 @@
     }
 
 
-    function loadServiceInputs(serviceId){
+    /**
+     *  This method returns the inputs that a given supplier has registered on AgroPay.
+     *  The inputs are sitting in the Inputs Catalog table, implying the supplier offers them for sale, hence
+     *  this contract of type DISTRIBUTION,
+     *
+     */
+    function loadServiceInputsFromCatalog(serviceId){
 
+       /* var vendorId = document.getElementById("inputCatalogId");
+        var contractType = document.getElementById("inputCatalogId");*/
         var inputCatalogId = document.getElementById("inputCatalogId");
         removeOptions(inputCatalogId);
         var organizationProductsUrl = "<c:url value="data/retrieveServiceInputData.jsp"/>?serviceId="+serviceId;
@@ -524,8 +532,6 @@
         ajaxRequest.send(null);
 
     }
-
-
 
 
     function loadServiceTypeOrganizations(serviceType){

@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
@@ -18,6 +19,8 @@
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
+
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
     Session hbmSession = null;
     Connection connection = null;

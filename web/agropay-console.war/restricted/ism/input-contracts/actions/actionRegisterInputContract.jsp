@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page contentType="text/html" %>
@@ -10,10 +11,10 @@
     String message = "";
     try {
         String productType = request.getParameter("productType");
-        Long commodityCatalogId = Long.valueOf(request.getParameter("commodityCatalogId"));
-        Long contractorId = Long.valueOf(request.getParameter("contractorId"));
+        Long inputCatalogId = Long.valueOf(request.getParameter("inputCatalogId"));
+        Long serviceProviderId = Long.valueOf(request.getParameter("serviceProviderId"));
+        Long serviceId = Long.valueOf(request.getParameter("serviceId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
-        Long productId = Long.valueOf(request.getParameter("serviceId"));
         String contractDescription =  request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
@@ -26,26 +27,20 @@
         Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
         String uom = request.getParameter("uom");
 
-
-
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(contractorId,clientId,productType,productId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
+        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(serviceProviderId,clientId,productType,serviceId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
         if(restResponse.isSuccess()){
             Contract contract = restResponse.getPayload();
             message = restResponse.getMessage();
             RestResponse<Long> longResponse = null;
-            if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.COMMODITY_PURCHASING) {
-                ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractCommodity(commodityCatalogId, contract.getContractId());
-                if(!longResponse.isSuccess()){
-                    message = longResponse.getMessage();
-                }
-
-            }
             if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
-                ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractInput(productId, contract.getContractId());
-                if(!longResponse.isSuccess()){
-                    message = longResponse.getMessage();
+               RestResponse<InputCatalog> catalogResponse =  ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputCatalogId);
+                if(catalogResponse.isSuccess()) {
+                    InputCatalog inputCatalog = catalogResponse.getPayload();
+                    ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
+                    longResponse = contractResource.registerContractInput(inputCatalog.getInputId(), contract.getContractId());
+                    if (!longResponse.isSuccess()) {
+                        message = longResponse.getMessage();
+                    }
                 }
             }
         }

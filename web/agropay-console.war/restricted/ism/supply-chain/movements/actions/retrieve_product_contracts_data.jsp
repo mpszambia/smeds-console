@@ -29,27 +29,32 @@
     String output = "-4|Unknown error.";
     Long locationId  = Long.valueOf(request.getParameter("locationId"));
     Long selectedProductId  = Long.valueOf(request.getParameter("selectedProductId"));
+    System.out.println("selectedProductId = " + selectedProductId);
     Long organizationId  = Long.valueOf(request.getParameter("organizationId"));
-    String contractType  = ServicesType.INPUT_SUPPLY.getType();
+    System.out.println("organizationId = " + organizationId);
 
     connection = DatabaseConnector.getConnection();
 
-    String stockLevelQuery = "  SELECT cnt.contractId, cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType " +
+    String productQuery = "  SELECT cnt.contractId, cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType " +
             " FROM contracts cnt, inputs inp " +
             " WHERE cnt.serviceId = inp.inputId " +
-            " AND cnt.contractorId = ? " +
-            " AND cnt.contractType = ? " +
+            " AND (cnt.contractorId = ? OR cnt.clientId = ?) " +
+            " AND cnt.contractType IN ('"+ServicesType.INPUT_SUPPLY.getType()+"','"+ServicesType.INPUT_DISTRIBUTION.getType()+"') " +
             " AND cnt.serviceId = ? ";
 
+    productQuery = "SELECT cnt.contractNumber,cnt.contractId" +
+            " FROM contract_inputs ci, contracts cnt " +
+            " WHERE ci.inputId = ? " +
+            " AND ci.contractId = cnt.contractId ";
+
+    System.out.println("productQuery ==> " + productQuery);
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
-        stockPreparedStatement = connection.prepareStatement(stockLevelQuery);
-        stockPreparedStatement.setLong(1, organizationId);
-        stockPreparedStatement.setString(2, contractType);
-        stockPreparedStatement.setLong(3, selectedProductId);
+        stockPreparedStatement = connection.prepareStatement(productQuery);
+        stockPreparedStatement.setLong(1, selectedProductId);
         resultSet = stockPreparedStatement.executeQuery();
         while (resultSet.next()) {
             map = new HashMap<String,String>();

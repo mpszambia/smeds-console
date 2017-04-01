@@ -42,6 +42,7 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
+        Boolean global = Boolean.valueOf(request.getParameter("global"));
 
         List<ProductType> productTypes = new ArrayList<ProductType>();
         Collections.addAll(productTypes, ProductType.values());
@@ -64,6 +65,7 @@
         pageContext.setAttribute("servicesTypeUOM",servicesTypeUOM);
 
         Date today = new Date();
+        pageContext.setAttribute("global", global);
         pageContext.setAttribute("today", today);
         pageContext.setAttribute("commodity", ProductType.COMMODITY);
         pageContext.setAttribute("input", ProductType.INPUT);
@@ -108,11 +110,22 @@
                                         <label for="clientId">Contract Client:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <sql:query var="clientResultSet">
-                                        select * from organizations o
-                                        where o.organizationId = ?
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                    </sql:query>
+                                    <c:choose>
+                                        <c:when test="${global}">
+                                            <sql:query var="clientResultSet">
+                                                select * from organizations o
+                                                where o.organizationId = ?
+                                                order by o.organizationName
+                                                <sql:param value="${currentUser.organizationId}"/>
+                                            </sql:query>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <sql:query var="clientResultSet">
+                                                select * from organizations o
+                                                order by o.organizationName
+                                            </sql:query>
+                                        </c:otherwise>
+                                    </c:choose>
                                     <td width="40%">
                                         <select id="clientId"
                                                 name="clientId"

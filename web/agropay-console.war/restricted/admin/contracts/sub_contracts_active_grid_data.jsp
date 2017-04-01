@@ -38,7 +38,8 @@
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
-    Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
+    final Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
+    System.out.println("globalContracts ==> " + globalContracts);
 
     if (posStart == null) {
         posStart = "0";
@@ -75,30 +76,31 @@
                 " WHERE ci.inputId = inp.inputId " +
                 " AND ci.contractId = ?";
 
-        String contractQuery = null;
+        String activeContractQuery = null;
 
         if(globalContracts) {
-            contractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName" +
+            activeContractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName, " +
                     " contractors.organizationName AS contractorName  " +
-                    " FROM contracts c , organizations clients, organizations contractors,services s " +
+                    " FROM contracts c , organizations clients, organizations contractors, services s " +
                     " WHERE c.contractorId = contractors.organizationId " +
                     " AND c.clientId = clients.organizationId "+
-                    " AND c.contractId = contractors.organizationId "+
-                    " AND s.serviceId = c.productId ";
+                    " AND s.serviceId = c.serviceId "+
+                    " AND c.contractStatus <> '"+ ContractStatus.COMPLETE+"'";
 
         }else {
 
-            contractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName   " +
+            activeContractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName   " +
                     " FROM contracts c , organizations clients, organizations contractors,services s  " +
                     " WHERE (c.clientId =   " +organizationId+
                     " OR c.contractorId =    " +organizationId+")"+
                     " AND clients.organizationId = c.clientId " +
                     " AND contractors.organizationId = c.contractorId "+
-                    " AND s.serviceId = c.serviceId ";
+                    " AND s.serviceId = c.serviceId "+
+                    " AND c.contractStatus <> '"+ ContractStatus.COMPLETE+"'";
         }
 
 
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+activeContractQuery+") as tbl";
 
         String deliveredCountQuery = "select IFNULL(sum(lo.volumeLoaded),0) as TOTAL" +
                 " FROM LOADING_ORDERS lo, CONTRACT_LOADING_ORDERS clo, CONTRACTS c " +
@@ -116,7 +118,7 @@
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
             String fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
-            contractQuery += fieldConstraint;
+            activeContractQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -124,17 +126,19 @@
         String totalCount = "";
         if (posStart.equals("0")) {
             statement = connection.createStatement();
+            System.out.println("sqlCount ==> " + sqlCount);
             resultSet = statement.executeQuery(sqlCount);
             resultSet.next();
             totalCount = resultSet.getString("cnt");
             resultSet.close();
         }
         //add contract by
-        contractQuery += " ORDER BY c.contractId DESC  ";
+        activeContractQuery += " ORDER BY c.contractId DESC  ";
         //and limit statements
-        contractQuery += " LIMIT " + posStart + "," + count;
+        activeContractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(contractQuery);
+        System.out.println("contractQuery ==> " + activeContractQuery);
+        resultSet = statement.executeQuery(activeContractQuery);
         String contextPath = application.getContextPath();
         ServicesType contractType = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -175,7 +179,7 @@
             }
             contractStatus = ContractStatus.resolve(resultSet.getString("contractStatus"));
 
-            if (contractStatus==ContractStatus.ACTIVE) {
+            if (contractStatus==ContractStatus.COMPLETE) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

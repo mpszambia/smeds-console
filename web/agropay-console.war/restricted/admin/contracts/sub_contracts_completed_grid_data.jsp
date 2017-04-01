@@ -99,7 +99,7 @@
             delivered = contract.getDeliveredVolume();
             contractStatus = contract.getContractStatus();
 
-            if (contractStatus==ContractStatus.ACTIVE) {
+            if (contractStatus==ContractStatus.COMPLETE) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

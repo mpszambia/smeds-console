@@ -25,18 +25,18 @@
     response.setContentType("text/xml");
     String output = "-4|Unknown error.";
     Long supplyContractId  = Long.valueOf(request.getParameter("supplyContractId"));
-    long clientId = 0;
+    long organizationId = 0;
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         if(supplyContractId<1){
             User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-            clientId =  currentUser.getOrganizationId();
+            organizationId =  currentUser.getOrganizationId();
         }else {
             Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(supplyContractId).getPayload();
-            clientId = contract.getClientId();
+            organizationId = contract.getContractorId();
         }
-        List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(clientId).getPayload().getValues();
+        List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(organizationId).getPayload().getValues();
         for (Location location : locations) {
 
             map = new HashMap<String,String>();

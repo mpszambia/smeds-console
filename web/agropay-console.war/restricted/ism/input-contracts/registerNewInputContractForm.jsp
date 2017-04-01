@@ -111,7 +111,7 @@
                             <table>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="role">${organization.organizationName} Role:<em><font
+                                        <label for="role">${organization.organizationCode} Role:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
@@ -120,7 +120,7 @@
                                                 size="1"
                                                 onchange="setContractRoles(this);loadProductContractTypes();"
                                                 tabindex="2">
-                                            <option value="-1">-Select ${organization.organizationName} Role-</option>
+                                            <option value="-1">-Select ${organization.organizationCode} Role-</option>
                                             <option value="client">Client</option>
                                             <option value="contractor">Contractor</option>
                                         </select>
@@ -144,14 +144,14 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="contractorId"><span id="thirdPartyLabel">Select 3rd Party</span>:<em><font
+                                        <label for="serviceProviderId"><span id="thirdPartyLabel">Select 3rd Party</span>:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
 
                                     <td width="40%">
                                         <select disabled onchange="loadOrganizationServices(this.value);"
-                                                id="contractorId"
-                                                name="contractorId"
+                                                id="serviceProviderId"
+                                                name="serviceProviderId"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" selected>-Select Contractor-</option>
@@ -165,7 +165,7 @@
                                     </td>
                                     <td width="40%">
                                         <select disabled
-                                                onchange="loadServiceInputsFromCatalog(this.value);"
+                                                onchange="loadSupplierInputsFromCatalog(${organization.organizationId});"
                                                 id="serviceId"
                                                 name="serviceId"
                                                 size="1"
@@ -363,7 +363,7 @@
         document.getElementById("selectedRole").value = selectedRole;
         var clientIdField = document.getElementById("clientId");
         var contractTypeField = document.getElementById("contractType");
-        var contractorIdField = document.getElementById("contractorId");
+        var serviceProviderIdField = document.getElementById("serviceProviderId");
         contractTypeField.disabled = false;
         var providerIdField = document.getElementById("providerId");
         var thirdPartyLabel = document.getElementById("thirdPartyLabel");
@@ -371,11 +371,11 @@
         if(selectedRole=="client"){
             //this company is the client, so change the provider value to -1;
             thirdPartyLabel.innerHTML = "Select Service Provider";
-            contractorIdField.options[contractorIdField.selectedIndex].text = "Select Service Provider";
+            serviceProviderIdField.options[serviceProviderIdField.selectedIndex].text = "Select Service Provider";
         }else if (selectedRole=="contractor"){
             //this company is the contractor, so change the client value to -1
             thirdPartyLabel.innerHTML = "Select Client";
-            contractorIdField.options[contractorIdField.selectedIndex].text = "Select Client";
+            serviceProviderIdField.options[serviceProviderIdField.selectedIndex].text = "Select Client";
         }
         return true;
     }
@@ -479,17 +479,16 @@
 
     /**
      *  This method returns the inputs that a given supplier has registered on AgroPay.
-     *  The inputs are sitting in the Inputs Catalog table, implying the supplier offers them for sale, hence
-     *  this contract of type DISTRIBUTION,
+     *  The inputs are sitting in the Inputs Catalog table, implying the supplier offers them for sale,
+     *  hence this contract of type DISTRIBUTION,
      *
      */
-    function loadServiceInputsFromCatalog(serviceId){
+    function loadSupplierInputsFromCatalog(supplierId){
 
-       /* var vendorId = document.getElementById("inputCatalogId");
-        var contractType = document.getElementById("inputCatalogId");*/
+       /* var vendorId = document.getElementById("inputCatalogId");*/
         var inputCatalogId = document.getElementById("inputCatalogId");
         removeOptions(inputCatalogId);
-        var organizationProductsUrl = "<c:url value="data/retrieveServiceInputData.jsp"/>?serviceId="+serviceId;
+        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputData.jsp"/>?supplierId="+supplierId;
         inputCatalogId.disabled = false;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -535,13 +534,12 @@
 
 
     function loadServiceTypeOrganizations(serviceType){
-
-        var contractorIdField = document.getElementById("contractorId");
-        contractorIdField.disabled = false;
-        removeOptions(contractorIdField);
+        var serviceProviderIdField = document.getElementById("serviceProviderId");
+        serviceProviderIdField.disabled = false;
+        removeOptions(serviceProviderIdField);
         //display the commodities iff it is a PURCHASING type
         /*if(serviceType=='${purchasingService}'){
-         document.getElementById("commodityCatalogId").disabled = false;
+         document.getElementById("inputCatalogId").disabled = false;
          }*/
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -566,13 +564,13 @@
                         opt.value = "";
                         var displayedText = document.getElementById("thirdPartyLabel").innerHTML;
                         opt.innerHTML = "-"+displayedText+"-";
-                        contractorIdField.appendChild(opt);
+                        serviceProviderIdField.appendChild(opt);
                         var arrayLength = arr.length;
                         for (var i = 0; i < arrayLength; i++) {
                             opt = document.createElement('option');
                             opt.value = arr[i].id;
                             opt.innerHTML = arr[i].name;
-                            contractorIdField.appendChild(opt);
+                            serviceProviderIdField.appendChild(opt);
                         }
                     }else{
                         //not successful with update, notify user
@@ -610,17 +608,17 @@
     function submitForm() {
         parent.moduleProgressOn();
         var selectedRole = document.getElementById("selectedRole").value;
-        var contractorId, clientId;
+        var serviceProviderId, clientId;
         if(selectedRole=="client"){
-            contractorId = document.getElementById("contractorId").value;
+            serviceProviderId = document.getElementById("serviceProviderId").value;
             clientId = document.getElementById("clientId").value;
         }else if(selectedRole=="contractor"){
-            clientId = document.getElementById("contractorId").value;
-            contractorId = document.getElementById("clientId").value;
+            clientId = document.getElementById("serviceProviderId").value;
+            serviceProviderId = document.getElementById("clientId").value;
         }
 
         var productType = document.getElementById("productType").value;
-        var commodityCatalogId = document.getElementById("inputCatalogId").value;
+        var inputCatalogId = document.getElementById("inputCatalogId").value;
         var serviceId = document.getElementById("serviceId").value;
         var contractType = document.getElementById("contractType").value;
         var contractDescription = document.getElementById("contractDescription").value;
@@ -638,7 +636,7 @@
             isSyndicated = true;
         }
 
-        var params = 'commodityCatalogId='+commodityCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&serviceId='+serviceId+'&contractType='+contractType
+        var params = 'inputCatalogId='+inputCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&serviceProviderId='+serviceProviderId+'&serviceId='+serviceId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

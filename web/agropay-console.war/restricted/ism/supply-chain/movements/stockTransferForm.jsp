@@ -17,7 +17,18 @@
         border: 0;
         margin: 0;
         cursor: default;
-    }</style>
+
+    }
+    .visible
+    {
+        display: block;
+    }
+
+    .hidden {
+        display:none;
+    }
+
+    </style>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/util.js"/>"></script>
@@ -45,6 +56,10 @@
         List<StockMovementType> stockMovementTypes = new ArrayList<StockMovementType>();
 
         Collections.addAll(stockMovementTypes,StockMovementType.values());
+
+        stockMovementTypes.remove(StockMovementType.RECEIPT);
+        stockMovementTypes.remove(StockMovementType.ADDITION);
+        stockMovementTypes.remove(StockMovementType.UNKNOWN);
 
         pageContext.setAttribute("linkageType", ServicesType.AGENCY.getType());
         pageContext.setAttribute("agropayModule", AgroPayModule.ISM.getType());
@@ -137,35 +152,22 @@
                                     </td>
                                     <td width="20%" id="stockStatus" align="left">Available Stock</td>
                                 </tr>
-                                <tr id="contractSelection" style="display: none">
+
+                                <tr id="contractSelection" >
                                     <td width="40%" align="right">
-                                        <label for="supplyContract">Select Supply Contract:<em><font
+                                        <label for="supplyContract">Select Contract:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <sql:query var="supplyContractResultSet">
-                                        SELECT cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType
-                                        FROM contracts cnt, inputs inp
-                                        WHERE cnt.serviceId = inp.inputId
-                                        AND cnt.clientId = ?
-                                        AND cnt.contractType = ?
-                                        AND cnt.serviceId = ?
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                        <sql:param value="${contractType}"/>
-                                        <sql:param value="${linkageType}"/>
-                                    </sql:query>
                                     <td width="40%">
                                         <select id="supplyContract"
                                                 name="supplyContract"
                                                 size="1"
                                                 tabindex="3"
-                                                onchange="loadContractClientLocations(this);">
+                                                onchange="loadContractLocations(this);">
                                             <option value="-1" selected>Select Contract</option>
-                                            <c:forEach items="${supplyContractResultSet.rows}" var="contract">
-                                                <option value="${contract.contractId}">${contract.contractNumber} | ${contract.contractType} | ${contract.transactionType}</option>
-                                            </c:forEach>
                                         </select>
                                     </td>
-                                    <td width="20%" align="left"></td>
+                                    <td width="20%" ></td>
                                 </tr>
 
                                 <tr>
@@ -173,17 +175,7 @@
                                         <label for="transferTo">Transfer To:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <sql:query var="transferToResultSet">
-                                        SELECT l.locationName, l.locationId, o.organizationCode, cnt.contractType
-                                        FROM contracts cnt, organizations o, locations l
-                                        WHERE l.parentOrganizationId = cnt.contractorId
-                                        AND o.organizationId = l.parentOrganizationId
-                                        AND cnt.clientId = ?
-                                        AND cnt.contractType = ?
-                                        ORDER BY l.locationName
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                        <sql:param value="${linkageType}"/>
-                                    </sql:query>
+
                                     <td width="40%">
                                         <select
                                                 id="transferTo"
@@ -192,9 +184,6 @@
                                                 tabindex="2"
                                                 onchange="setTransferToName(this);retrieveCurrentStockLevels(this,false,null);">
                                             <option value="-1" selected>Select Destination Location</option>
-                                            <c:forEach items="${transferToResultSet.rows}" var="data">
-                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName} | ${data.contractType}</option>
-                                            </c:forEach>
                                         </select>
                                     </td>
                                     <td width="20%" id="transferToQty" align="left"></td>
@@ -275,15 +264,21 @@
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
     var selectedProductId = 0;
+    var contractMovement = true;
 
     function adjustRequiredFields(field){
         var contractSelectionField = document.getElementById("contractSelection");
         if(field.value=='${contractMovement}'){
-            contractSelectionField.style.display = 'block';
+           //reload page
+            if(contractMovement==false) {
+                location.reload();
+            }
+            contractMovement = true;
         }else{
             contractSelectionField.style.display = 'none';
             //load the destination locations for this organization
-            loadContractClientLocations(null);
+            loadContractLocations(null);
+            contractMovement = false;
         }
     }
 
@@ -372,7 +367,7 @@
          transferTofield.value = field.options[field.selectedIndex].text;*/
     }
 
-    function loadContractClientLocations(field){
+    function loadContractLocations(field){
         var stockMovementTypeField = document.getElementById("stockMovementType");
         var params;
         if(stockMovementTypeField.value=='${contractMovement}'){
@@ -773,5 +768,7 @@
     setupToolBar(toolbar);
     displayOrganizationLocations(${param.organizationId});
     //displayLocationSatellites(0);
+
+
 </script>
 </html>

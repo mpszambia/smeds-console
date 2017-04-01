@@ -47,12 +47,12 @@
         }
         currentContractsGrid = new dhtmlXGridObject('gridbox');
         currentContractsGrid.preventIECaching(true);
-        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Input/Commodity/Service,Contractor,Client,Effective Date,Syndicated,Active,Status");
+        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Input,Effective Date,Syndicated,Active,Status");
         currentContractsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         currentContractsGrid.setSkin("dhx_skyblue");
         currentContractsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
         currentContractsGrid.setColSorting("na,str,str,str,str,str,str,str,str,str"); // define sorting state for columns 0-3
-        currentContractsGrid.setInitWidths("20,110,150,180,200,200,85,68,55,*");
+        currentContractsGrid.setInitWidths("20,110,150,200,220,120,85,68,55,*");
         currentContractsGrid.setColAlign("left,left,left,left,left,left,left,center,left,left");
 
         currentContractsGrid.attachEvent("onRowSelect", doOnRowSelected);

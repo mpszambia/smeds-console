@@ -6,7 +6,7 @@
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
-    Long farmerId = Long.valueOf(request.getParameter("farmerId"));
+    final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
@@ -17,16 +17,13 @@
         if(registeredResponse.isSuccess()) {
             isRegisteredWithBank = registeredResponse.getPayload();
             if(isRegisteredWithBank) {
-                String mobileNumber = beneficiary.getActiveMobileNumber();
-                if(mobileNumber!=null) {
-                    RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByMobileNumber(mobileNumber);
-                    if (completeAccountTransactions.isSuccess()) {
-                        if (completeAccountTransactions.getPayload() != null) {
-                            savingsAccountTransactions = completeAccountTransactions.getPayload();
-                        }
-                    } else {
-                        System.err.println("restResponse = " + completeAccountTransactions.getMessage());
+                RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(beneficiary.getBankAccount().getBankClientId());
+                if (completeAccountTransactions.isSuccess()) {
+                    if (completeAccountTransactions.getPayload() != null) {
+                        savingsAccountTransactions = completeAccountTransactions.getPayload();
                     }
+                } else {
+                    System.err.println("restResponse = " + completeAccountTransactions.getMessage());
                 }
             }
         }else{
@@ -104,7 +101,7 @@
                 <tr>
                     <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>" width="24"
                                                      height="24"></td>
-                    <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Account.</b></td>
+                    <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Details.</b></td>
                 </tr>
                 <tr>
                     <td align="left" id="MessageBoard" valign="top" colspan="2"></td>
@@ -113,7 +110,7 @@
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Personal Details: ${beneficiaryNumber}</b>
+                            <b>Personal Information: ${beneficiaryNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
@@ -128,7 +125,7 @@
                         <td valign="top" colspan="2">
                             <BR>
                             <ul>
-                                <b>Account Details:</b>
+                                <b>Financial Profile:</b>
                                 <hr/>
                                 <li>&nbsp;&nbsp;Account Number: ${account.accountNo}</li>
                                 <li>&nbsp;&nbsp;Date Activated: ${account.timeline.activatedOnDate}</li>

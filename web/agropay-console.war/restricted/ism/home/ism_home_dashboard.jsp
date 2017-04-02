@@ -1,4 +1,5 @@
 
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Calendar" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -9,6 +10,7 @@
         response.addHeader("Expires","-1");
         response.addHeader("Pragma","no-cache");
         response.setContentType("text/html");
+        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
         String[] monthName = {"January", "February",
                 "March", "April", "May", "June", "July",
@@ -20,6 +22,7 @@
         pageContext.setAttribute("month",month);
         String pageColor = "#e6f5fb";
         pageContext.setAttribute("pageColor",pageColor);
+        pageContext.setAttribute("productOwner",currentUser.getOrganizationId());
 
     %>
     <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
@@ -74,18 +77,19 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
      *
      */
     function loadCharts(){
-        loadReceiptVolumeChart();
+        loadCurrentMonthPurchasesChart();
         loadProvinceVolumeChart();
         loadMonthlyPurchaseVolumeChart();
     }
 
     /*New Chart for receipt volume*/
-    function loadReceiptVolumeChart(){
+    function loadCurrentMonthPurchasesChart(){
         if(receiptVolumeChart){
             receiptVolumeChart.destructor();
         }
         receiptVolumeChart =  new dhtmlXChart({
-            view:"line",
+            view:"bar",
+            width:60,
             container:"volume_chart_container",
             value:"#totalVolume#",
             label:"#totalVolume#",
@@ -106,14 +110,14 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
             yAxis:{
                 start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Volume",
+                end:500,
+                step:50,
+                title:"&nbsp;&nbsp;Items",
                 lines:true
             }
         });
 
-        receiptVolumeChart.load("<c:url value="data/receipt_volumes_data.jsp" />","xml");
+        receiptVolumeChart.load("<c:url value="data/current_month_purchases_volumes_data.jsp?productOwner=${productOwner}" />","xml");
     }
 
     function loadProvinceVolumeChart(){
@@ -163,7 +167,8 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
             yearVolumeChart.destructor();
         }
         yearVolumeChart =  new dhtmlXChart({
-            view:"line",
+            view:"bar",
+            width:60,
             container:"monthly_volume_chart_container",
             value:"#totalYearVolume#",
             label:"#totalYearVolume#",
@@ -184,14 +189,14 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
             yAxis:{
                 start:0,
-                end:10000,
-                step:1000,
-                title:"&nbsp;&nbsp;Volume",
+                end:1000,
+                step:100,
+                title:"&nbsp;&nbsp;Items",
                 lines:true
             }
         });
 
-        yearVolumeChart.load("<c:url value="data/year_receipt_volumes_data.jsp" />","xml");
+        yearVolumeChart.load("<c:url value="data/monthly_purchase_volumes_data.jsp?productOwner=${productOwner}" />","xml");
     }
 
     function setupInnerLayout() {

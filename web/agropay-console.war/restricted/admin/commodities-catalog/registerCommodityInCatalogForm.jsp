@@ -195,7 +195,6 @@
             }
         };
         parent.moduleProgressOn();
-        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

@@ -121,7 +121,7 @@
             out.println("K"+CurrencyFormatter.format(unitPrice,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(stockTotal,false));
+            out.println(CurrencyFormatter.format(stockTotal/1000,false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));

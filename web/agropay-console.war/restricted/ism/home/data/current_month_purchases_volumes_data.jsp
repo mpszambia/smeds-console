@@ -1,5 +1,4 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -11,10 +10,11 @@
 	response.addHeader("Pragma","no-cache");
 	response.setContentType("text/xml");
 
+	Long productOwner = Long.valueOf(request.getParameter("productOwner"));
+
 	Connection connection = null;
 	PreparedStatement statement = null;
 	ResultSet rs = null;
-	Session hbSession = null;
 	try{
 		// connect to database
         connection = DatabaseConnector.getConnection();
@@ -25,8 +25,15 @@
 				" from produce_receipts pr " +
 				" where MONTH(NOW()) = MONTH(creationTime) " +
 				" group by purchaseDate ORDER BY purchaseDate";
+
+		sql = "SELECT DISTINCT(rti.productId) AS product, SUM(rti.quantity) AS totalVolume,DAYOFMONTH(creationTime) AS purchaseDate  " +
+				" FROM retail_transaction_items rti " +
+				" WHERE rti.productId IN (SELECT inp.inputId FROM inputs inp WHERE inp.productOwner = ?) " +
+				" AND  MONTH(NOW()) = MONTH(creationTime) " +
+				" GROUP BY purchaseDate,product";
 		// Execute the query
 		statement = connection.prepareStatement(sql);
+		statement.setLong(1,productOwner);
 		rs = statement.executeQuery();
 		String paymentDate;
 		long totalVolume = 0;
@@ -57,8 +64,6 @@
 				statement.close();
 			if(connection!=null)
 				connection.close();
-			if(hbSession!=null)
-				hbSession.close();
 		}catch(SQLException sqe){
 			sqe.printStackTrace();
 		}

@@ -146,7 +146,7 @@
                                                class="textfield_effect"
                                                name="qty"
                                                id="qty"
-                                               maxlength="5"
+                                               maxlength="9"
                                                onfocus="highlight(event);"
                                                onkeyup="showToolBarItem('btnSave');"
                                                 />

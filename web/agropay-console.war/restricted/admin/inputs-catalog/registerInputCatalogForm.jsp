@@ -205,9 +205,9 @@
 
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
-            parent.  loadNoContext();
+            parent.loadNoContext();
         } else if (buttonId == 'btnSave') {
-            createInput();
+            registerInputInCatalog();
         }
     }
 
@@ -231,7 +231,7 @@
         frmValidator.EnableMsgsTogether();
     }
 
-    function createInput(){
+    function registerInputInCatalog(){
         var inputName, inputType, inputOwner,inputDescription,unitPrice;
         inputName = document.getElementById("inputName").value;
         inputDescription = document.getElementById("inputDescription").value;
@@ -267,6 +267,7 @@
             }
         };
         parent.moduleProgressOn();
+        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

@@ -41,7 +41,7 @@
         var qString;
         qString = '<c:url value="sub_contracts_active_grid_data.jsp"/>';
         if (searchValue == null || searchValue == "") {
-            qString = qString + "?all=true&searching=false";
+            qString = qString + "?all=false&searching=false";
         } else {
             qString = qString + "?searching=true&filterText=" + filterText + "&searchValue=" + searchValue;
         }

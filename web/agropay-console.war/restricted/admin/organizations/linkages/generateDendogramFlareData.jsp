@@ -67,6 +67,7 @@
         generator.close();
 
     }catch(Throwable throwable){
-        throwable.printStackTrace();
+        String message = throwable.getMessage();
+        System.err.println(message);
     }
 %>

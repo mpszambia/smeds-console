@@ -87,6 +87,7 @@
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <input type="hidden" name="clientId" id="clientId" value="${organization.organizationId}"/>
         <input type="hidden" name="productType" id="productType" value="${input.type}"/>
+        <input type="hidden" name="inputSupplierId" id="inputSupplierId" value="-1"/>
         <input type="hidden" name="selectedRole" id="selectedRole" value=""/>
         <input type="hidden" name="today" id="today" value="${today}"/>
         <%--start form here--%>
@@ -165,7 +166,7 @@
                                     </td>
                                     <td width="40%">
                                         <select disabled
-                                                onchange="loadSupplierInputsFromCatalog(${organization.organizationId});"
+                                                onchange="loadSupplierInputsFromCatalog();"
                                                 id="serviceId"
                                                 name="serviceId"
                                                 size="1"
@@ -361,6 +362,7 @@
     function setContractRoles(field){
         var selectedRole = field.value;
         document.getElementById("selectedRole").value = selectedRole;
+
         var clientIdField = document.getElementById("clientId");
         var contractTypeField = document.getElementById("contractType");
         var serviceProviderIdField = document.getElementById("serviceProviderId");
@@ -372,10 +374,12 @@
             //this company is the client, so change the provider value to -1;
             thirdPartyLabel.innerHTML = "Select Service Provider";
             serviceProviderIdField.options[serviceProviderIdField.selectedIndex].text = "Select Service Provider";
+
         }else if (selectedRole=="contractor"){
             //this company is the contractor, so change the client value to -1
             thirdPartyLabel.innerHTML = "Select Client";
             serviceProviderIdField.options[serviceProviderIdField.selectedIndex].text = "Select Client";
+            document.getElementById("inputSupplierId").value = ${organization.organizationId};
         }
         return true;
     }
@@ -433,6 +437,7 @@
         var serviceIdField = document.getElementById("serviceId");
         var productType = document.getElementById("productType").value;
         var contractType = document.getElementById("contractType").value;
+        document.getElementById("inputSupplierId").value = organizationId;
         removeOptions(serviceIdField);
         var organizationProductsUrl = "<c:url value="data/retrieveInputServicesData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -483,12 +488,13 @@
      *  hence this contract of type DISTRIBUTION,
      *
      */
-    function loadSupplierInputsFromCatalog(supplierId){
+    function loadSupplierInputsFromCatalog(){
 
        /* var vendorId = document.getElementById("inputCatalogId");*/
+        var inputSupplierId = document.getElementById("inputSupplierId").value;
         var inputCatalogId = document.getElementById("inputCatalogId");
         removeOptions(inputCatalogId);
-        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputData.jsp"/>?supplierId="+supplierId;
+        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputData.jsp"/>?supplierId="+inputSupplierId;
         inputCatalogId.disabled = false;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

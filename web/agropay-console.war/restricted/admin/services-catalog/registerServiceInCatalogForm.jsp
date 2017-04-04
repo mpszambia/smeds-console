@@ -186,7 +186,7 @@
 
 
         var urlParams = "?purchasePrice="+purchasePrice+"&purchaseVolume="+purchaseVolume+"&commodityType="+commodityType+"&commodityType="+commodityType+"&commodityTrader="+commodityTrader;
-        var url = '<c:url value="actions/actionRegisterServiceInCatalog.jsp/actionRegisterServiceInCatalog.jsp"/>'+urlParams;
+        var url = '<c:url value="actions/actionRegisterServiceInCatalog.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

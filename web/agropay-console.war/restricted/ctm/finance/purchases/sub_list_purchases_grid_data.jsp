@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
@@ -85,7 +86,7 @@
 
         long prcnId, qty;
         int number = Integer.parseInt(posStart)+1;
-        String receiptNumber, transactionType,productName, satellite, nrc, beneficiaryName;
+        String receiptNumber, transactionType,productName, satellite, nrc, beneficiaryName,purchaseStatus;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -95,6 +96,7 @@
             prcnId = resultSet.getLong("purchaseId");
             qty = resultSet.getLong("qtyReceived");
             transactionType = resultSet.getString("transactionType");
+            purchaseStatus = resultSet.getString("purchaseStatus");
             productName = resultSet.getString("commodityName");
             satellite = resultSet.getString("locationName");
             nrc = resultSet.getString("NRC");
@@ -104,7 +106,7 @@
 
             /*currentStatus = LoadStatus.resolve("PENDING");
             deliveryType = resultSet.getString("status");*/
-            if (active) {
+            if (CommodityPurchaseStatus.resolve(purchaseStatus)== CommodityPurchaseStatus.PAID) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

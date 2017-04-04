@@ -202,7 +202,6 @@
         frmValidator.EnableMsgsTogether();
     }
 
-
     function createAgroService(){
         var serviceName, serviceType, serviceProvider,serviceDescription,unitPrice;
         serviceName = document.getElementById("serviceName").value;
@@ -215,7 +214,7 @@
 
 
         var urlParams = "?unitPrice="+unitPrice+"&serviceDescription="+serviceDescription+"&serviceName="+serviceName+"&serviceType="+serviceType+"&serviceProvider="+serviceProvider;
-        var url = '<c:url value="actions/actionRegisterOrganizationService.jsp/actionRegisterOrganizationService.jsp"/>'+urlParams;
+        var url = '<c:url value="actions/actionRegisterOrganizationService.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

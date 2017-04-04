@@ -29,7 +29,7 @@
         input.setActive(true);
         input.setInputDescription(inputDescription);
         input.setUnitPrice(unitPrice);
-        input.setInCatalog(false);
+        input.setInCatalog(false);//this is will make the InputManager ignore this product and not place it in the catalog
         String message  = "";
         RestResponse<Long> restResponse = inputsResource.create(input);
         if (restResponse.isSuccess()) {

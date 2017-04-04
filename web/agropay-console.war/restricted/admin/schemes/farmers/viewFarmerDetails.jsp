@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
+<%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
@@ -13,25 +14,19 @@
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = false;
     try {
-        BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
-        RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(beneficiaryId);
-        if(registeredResponse.isSuccess()) {
-            isRegisteredWithBank = registeredResponse.getPayload();
-            if(isRegisteredWithBank) {
-                String mobileNumber = beneficiary.getActiveMobileNumber();
-                if(mobileNumber!=null) {
-                    RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByMobileNumber(mobileNumber);
-                    if (completeAccountTransactions.isSuccess()) {
-                        if (completeAccountTransactions.getPayload() != null) {
-                            savingsAccountTransactions = completeAccountTransactions.getPayload();
-                        }
-                    } else {
-                        System.err.println("restResponse = " + completeAccountTransactions.getMessage());
+        if(beneficiary.getBankAccountReferenceId()>0) {
+            BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
+            BankAccount bankAccount = beneficiary.getBankAccount();
+            if (bankAccount.isValid()) {
+                RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(bankAccount.getBankClientId());
+                if (completeAccountTransactions.isSuccess()) {
+                    if (completeAccountTransactions.getPayload() != null) {
+                        savingsAccountTransactions = completeAccountTransactions.getPayload();
                     }
+                } else {
+                    System.err.println("restResponse = " + completeAccountTransactions.getMessage());
                 }
             }
-        }else{
-            System.err.println("registeredResponse.getMessage() = " + registeredResponse.getMessage());
         }
 
     } catch (Throwable exception) {
@@ -114,7 +109,7 @@
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Personal Details: ${beneficiaryNumber}</b>
+                            <b>Personal Details for farmer ${beneficiaryNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>

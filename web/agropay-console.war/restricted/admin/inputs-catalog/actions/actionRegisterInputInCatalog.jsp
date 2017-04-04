@@ -29,7 +29,7 @@
         input.setActive(true);
         input.setInputDescription(inputDescription);
         input.setUnitPrice(unitPrice);
-        input.setInCatalog(true );
+        input.setInCatalog(true ); //this is will make the InputManager task place this product in the catalog
         RestResponse<Long> restResponse = inputsResource.create(input);
         if (restResponse.isSuccess()) {
             output = "0|" + restResponse.getMessage();

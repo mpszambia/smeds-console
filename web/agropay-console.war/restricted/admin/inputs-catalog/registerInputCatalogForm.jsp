@@ -66,16 +66,18 @@
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                         <legend>Input Catalog Data Entry Form</legend>
                         <ul>
-                            <li>Add an input that an agent or distributor may carry.</li>
+                            <li>Add an input to the Input Catalog that an agent or distributor may carry and sell to other organizations on AgroPay.</li>
+                            <li>The organization may carry and sell this input to other organizations on AgroPay.</li>
                             <li>Select the manufacturer from the list.</li>
                             <li>Select the input from the list.</li>
+                            <li>This will place the input in the Catalog for sale.</li>
                         </ul>
 
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="inputOwner">Input Manufacturer:<em><font
+                                    <label for="inputOwner">Select Input Manufacturer:<em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
@@ -111,11 +113,10 @@
                                     <textarea
                                             tabindex="2"
                                             rows="4" cols="50"
-                                           class="textfield_effect"
-                                           name="inputDescription"
-                                           id="inputDescription"
-                                           onfocus="highlight(event);"
-                                            ></textarea>
+                                            class="textfield_effect"
+                                            name="inputDescription"
+                                            id="inputDescription"
+                                            onfocus="highlight(event);"></textarea>
                                 </td>
                             </tr>
                             <tr>
@@ -158,10 +159,8 @@
     function loadManufacturerInputs(organizationId){
         //save this field
         var productIdField = document.getElementById("productId");
-        var productType = document.getElementById("productType").value;
-        var contractType = document.getElementById("contractType").value;
         removeOptions(productIdField);
-        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputsData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
+        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputsData.jsp"/>?&organizationId="+organizationId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -258,7 +257,7 @@
                     if(code==0) {
 
                     }else{
-                       alert(resultList[1]);
+                        alert(resultList[1]);
                     }
                     parent.loadRegisteredInputsGrid();
                     parent.loadNoContext();

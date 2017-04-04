@@ -83,7 +83,7 @@
             contractQuery = " SELECT c.*,inp.inputName, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
-                    " JOIN organizations contractors ON contractors.organizationId = c.clientId " +
+                    " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
                     " JOIN contract_inputs ci ON ci.contractId = c.contractId "+
                     " JOIN inputs inp ON inp.inputId = ci.inputId "+
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +

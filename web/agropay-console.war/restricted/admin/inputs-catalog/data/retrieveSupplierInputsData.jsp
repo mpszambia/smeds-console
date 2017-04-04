@@ -13,33 +13,32 @@
   Time: 9:09 PM
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page contentType="application/json;charset=UTF-8" language="java" %>
 <%
-  String output = "-4|Unknown error.";
+    String output = "-4|Unknown error.";
 
-  try {
-    Map<String,String> map = null;
-    List<Map> jsonData = new ArrayList<Map>();
+    try {
+        Map<String,String> map = null;
+        List<Map> jsonData = new ArrayList<Map>();
 
-     Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+        Long organizationId = Long.valueOf(request.getParameter("organizationId"));
 
-       //check input catalog
-       InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
-       List<Input> inputs = inputsResource.getAllInputsBySupplier(organizationId).getPayload().getValues();
+        //check input catalog
+        InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
+        List<Input> inputs = inputsResource.getAllInputsBySupplier(organizationId).getPayload().getValues();
         for(Input input: inputs){
-        map = new HashMap<String,String>();
-        map.put("id",input.getInputId().toString());
-        map.put("name",input.getInputName());
-        jsonData.add(map);
+            if(!input.isInCatalog()) {
+                map = new HashMap<String, String>();
+                map.put("id", input.getInputId().toString());
+                map.put("name", input.getInputName());
+                jsonData.add(map);
+            }
+        }
+        output = new Gson().toJson(jsonData);
+        output= "0|"+output;
 
-
-     }
-    output = new Gson().toJson(jsonData);
-    output= "0|"+output;
-
-  }catch (Exception ex) {
-    output = "-4|Internal server error. "+ex.getMessage()+".";
-    ex.printStackTrace();
-  }
-  out.print(output);
+    }catch (Exception ex) {
+        output = "-4|Internal server error. "+ex.getMessage()+".";
+        ex.printStackTrace();
+    }
+    out.print(output);
 %>

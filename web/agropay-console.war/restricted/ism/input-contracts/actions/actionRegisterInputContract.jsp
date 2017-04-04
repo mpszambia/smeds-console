@@ -12,6 +12,7 @@
     try {
         String productType = request.getParameter("productType");
         Long inputCatalogId = Long.valueOf(request.getParameter("inputCatalogId"));
+        System.out.println("inputCatalogId = " + inputCatalogId);
         Long serviceProviderId = Long.valueOf(request.getParameter("serviceProviderId"));
         Long serviceId = Long.valueOf(request.getParameter("serviceId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
@@ -28,6 +29,7 @@
         String uom = request.getParameter("uom");
 
         RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(serviceProviderId,clientId,productType,serviceId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
+        System.out.println("restResponse.toXML() = " + restResponse.toXML());
         if(restResponse.isSuccess()){
             Contract contract = restResponse.getPayload();
             message = restResponse.getMessage();

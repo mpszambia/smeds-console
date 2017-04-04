@@ -23,7 +23,7 @@
     try {
         Long serviceId = Long.valueOf(request.getParameter("serviceId"));
         Service service =  ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
-        List<Input> commodities =  ConsoleApplicationCore.getInstance().getAgroServicesResource().getServiceInputs(serviceId).getPayload().getValues();
+        List<Input> inputs =  ConsoleApplicationCore.getInstance().getAgroServicesResource().getServiceInputs(serviceId).getPayload().getValues();
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
         JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);
@@ -33,10 +33,10 @@
                 .writeStartArray("children")
                /*Add the holding depots*/
                 .writeStartObject()
-                .write("name","Associated Commodities")
+                .write("name","Associated Inputs")
                 .writeStartArray("children");
 
-        for (Input commodity : commodities) {
+        for (Input commodity : inputs) {
                 generator.writeStartObject()
                         .write("name", commodity.getInputName())
                         .write("size", 3534)

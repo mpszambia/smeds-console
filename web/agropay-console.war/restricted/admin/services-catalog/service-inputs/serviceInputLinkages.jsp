@@ -163,21 +163,19 @@
 
         function updateServiceInputLink(catalogId, columnId,state){
 
-            var url = "<c:url value="../actions/actionUpdateInputInServiceCatalog.jsp/"/>?serviceId=${param.serviceId}&catalogId="+catalogId+"&providerId=${organization.organizationId}&state="+state;
+            var url = "<c:url value="../actions/actionUpdateInputInServiceCatalog.jsp"/>?serviceId=${param.serviceId}&catalogId="+catalogId+"&providerId=${organization.organizationId}&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
-                    alert(response);
                     response = response.trimAll();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-
                         }else{
                             //not successful with update, notify user
                             alert(resultList[1]);
@@ -185,7 +183,7 @@
                     }
                     moduleProgressOff();
                     setupOrganizationInputsGrid(${param.serviceId});
-                    //dhxLayout.cells("a").attachURL(graphUrl);
+                    dhxLayout.cells("a").attachURL(graphUrl);
                 }
             };
             ajaxRequest.open("GET", url, true);

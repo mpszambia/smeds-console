@@ -5,6 +5,7 @@
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.Transaction" %>
 <%@ page import="com.mps.fis.core.util.io.DateHelper" %>
+<%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html" %>
@@ -123,39 +124,39 @@
             </table>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td align="left" id="MessageBoard" valign="top" colspan="2"></td>
+                    <td align="left" id="MessageBoard" valign="top" colspan="4"></td>
                 </tr>
                 <tr>
-                    <td valign="top" colspan="2">
+                    <td valign="top" colspan="1">
                         <ul>
                             <b>Personal Information:</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
+                            <li>&nbsp;&nbsp;Gender: <%=Gender.valueOf(((Beneficiary)pageContext.getAttribute("beneficiary")).getGender())%></li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                             <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>
 
                         </ul>
-                </tr>
-            </table>
-            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                <tr>
-                    <td  align="center"><b>Personal Photo</b></td>
-                    <td align="center"><b>National Registration Card</b></td>
-                    <td colspan="2"></td>
-                </tr>
-                <tr>
-                    <td colspan="4">
-                        <hr/>
                     </td>
-                </tr>
-                <tr>
-                    <td align="center"><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}"></td>
-                    <td align="center"><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}"></td>
-                    <td colspan="2"></td>
+                    <td >
+                        <ul>
+                            <b>Personal Photo:</b>
+                            <hr/>
+                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}"></ol>
+                        </ul>
+
+                    </td>
+                    <td>
+                        <ul>
+                            <b>National Registration Card:</b>
+                            <hr/>
+                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}"></ol>
+                        </ul>
+                    </td>
+                    <td>&nbsp;</td>
                 </tr>
             </table>
-
             <c:if test="${isRegisteredWithBank}">
                 <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                     <tr>
@@ -191,7 +192,6 @@
             </c:if>
         </td>
     </tr>
-
 </table>
 <br>
 </body>

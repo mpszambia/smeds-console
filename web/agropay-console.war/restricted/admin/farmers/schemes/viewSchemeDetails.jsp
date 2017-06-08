@@ -2,6 +2,7 @@
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
     Scheme scheme  = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
@@ -71,25 +72,37 @@
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
-                        <b>Scheme Name: ${scheme.schemeName}</b>
-                    </td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="2">
                         <b>Scheme Commodity: ${scheme.schemeCommodity.commodityName}</b>
                     </td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
-                        <BR>
-                        <ul>
-                            <b>Transaction History:</b>
-                            <hr/>
+                        <b>Scheme Allocation</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <table width="100%" style="background-color: #e8e8e8;">
+                            <tr>
+                                <td valign="top" >
+                                    <b>Input</b>
+                                </td>
+                                <td valign="top" >
+                                    <b>Scheme Price</b>
+                                </td>
+                            </tr>
                             <c:forEach items="${scheme.schemeInputs}" var="schemeInput">
-                                <li>&nbsp;&nbsp;${schemeInput.input.inputName} - ${schemeInput.schemeCost}</li>
+                                <tr>
+                                    <td valign="top">
+                                        &nbsp;&nbsp;${schemeInput.input.inputName}
+                                    </td>
+                                    <td valign="top">
+                                        &nbsp;&nbsp; K<fmt:formatNumber value="${schemeInput.schemeCost}" minFractionDigits="2"/>
+                                    </td>
+                                </tr>
                             </c:forEach>
-
-                        </ul>
+                        </table>
                     </td>
                 </tr>
             </table>

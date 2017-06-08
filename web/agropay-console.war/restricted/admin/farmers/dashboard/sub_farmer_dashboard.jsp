@@ -57,10 +57,10 @@
 </div>
 
 <%--below--%>
-<div id="commodity_sales_chart_container" style="display: block; width:97%;height:45%;background-color:#fff6ac;
+<div id="commodity_sales_chart_container" style="display: block; width:97%;height:45%;background-color:#ffdde1;
 border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div>
  <%--adjacent--%>
-<div id="input_sales_chart_container" style=" display: block; width:97%;height:45%;background-color:#fff6ac;
+<div id="input_purchases_chart_container" style=" display: block; width:97%;height:45%;background-color:#c3ff90;
 border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -93,31 +93,31 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
      *
      */
     function loadCharts(){
-        loadCommodityPurchasesChart();
-        loadInputSalesChart();
+        try {
+            loadCommoditySalesChart('${param.farmerId}');
+            loadInputPurchasesChart('${param.farmerId}');
+        }catch(err) {
+           alert(err.message);
+        }
     }
 
     function refreshCharts(){
-        loadCommodityPurchasesChart();
-        loadInputSalesChart();
+        loadCommoditySalesChart();
+        loadInputPurchasesChart();
 
     }
 
     /*New Chart for receipt volume*/
-    function loadInputSalesChart(compoundIds){
+    function loadInputPurchasesChart(id){
+
         if(inputPurchasesChart){
             inputPurchasesChart.destructor();
         }
 
-        //var locationName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var locationId = array[0];
-        var locationName = array[1];
-
         inputPurchasesChart =  new dhtmlXChart({
             view:"bar",
             width:60,
-            container:"input_sales_chart_container",
+            container:"input_purchases_chart_container",
             value:"#totalVolume#",
             color:"#336E3D",
             radius:0,
@@ -132,7 +132,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
                 width:10
             },
             xAxis:{
-                title: locationName+" Maize Snapshot ",
+                title: "Purchases ",
                 template: "#stockState#",
                 lines: true
             },
@@ -146,15 +146,11 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
             }
 
         });
-
-        inputPurchasesChart.load(inputPurchasesDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-
-
+        inputPurchasesChart.load(inputPurchasesDataUrl + "?farmerId=" + id,"xml");
     }
 
 
-
-    function loadCommodityPurchasesChart(compoundIds){
+    function loadCommoditySalesChart(id){
         if(commoditySalesChart){
             commoditySalesChart.destructor();
         }
@@ -163,20 +159,12 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
             inputPurchasesChart.destructor();
             inputPurchasesChart = null;
         }
-        //var provinceName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var id = array[0];
-        var provinceName = array[1];
 
-        if(nationalVolumeChart){
-//            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(nationalVolumeChart.item[id].color.value);
-        }
 
         commoditySalesChart =  new dhtmlXChart({
             view:"bar",
             width:60,
-            container:"commodity_purchases_chart_container",
+            container:"commodity_sales_chart_container",
             value:"#volume#",
             color:"#69C47A",
             radius:0,
@@ -194,7 +182,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
 
             xAxis:{
-                title: provinceName+" Maize Stock Levels" ,
+                title: "Sales" ,
                 template: "#locationCode#",
                 lines: true
 
@@ -211,7 +199,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
         });
 
-        commoditySalesChart.load(commoditySalesDataUrl + "?provinceId=" + id,"xml");
+        commoditySalesChart.load(commoditySalesDataUrl + "?farmerId=" + id,"xml");
     }
 </script>
 

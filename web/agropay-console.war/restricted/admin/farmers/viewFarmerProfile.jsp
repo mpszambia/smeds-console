@@ -187,7 +187,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         schemeCell.attachURL("<c:url value="schemes/sub_farmer_schemes.jsp?farmerId=${param.farmerId}&moduleImage=${param.moduleImage}"/>");
     }
 
-
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');

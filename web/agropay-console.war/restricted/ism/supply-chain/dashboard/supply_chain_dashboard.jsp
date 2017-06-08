@@ -344,8 +344,8 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:50000,
-                step:10000,
+                end:250,
+                step:100,
                 title:"&nbsp;&nbsp;Tonnes",
                 lines:true
             }
@@ -359,7 +359,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     }
 
 
-  dhxToolbar = new dhtmlXToolbarObject("toolBarObj");
+    dhxToolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(dhxToolbar);
 
 

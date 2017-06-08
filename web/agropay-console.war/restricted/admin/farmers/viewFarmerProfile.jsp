@@ -105,10 +105,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Farmer Details", "120px");
+        dhxTabbar.addTab("detailsTab", "Farmer Profile", "120px");
         dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
         dhxTabbar.addTab("schemesTab", "Participating Schemes", "180px");
-        dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements Viewer", "170px");
+        //dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements Viewer", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
@@ -122,8 +122,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('schemesTab');
-        dhxTabbar.setTabActive('inputDisbursementsTab');
-        dhxTabbar.setTabActive('beneficiariesTab');
+        //dhxTabbar.setTabActive('inputDisbursementsTab');
+        //dhxTabbar.setTabActive('beneficiariesTab');
 
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -211,8 +211,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?farmerId=${param.farmerId}"/>");
     }
 
-
-
     function launchDHXWindow(w, h, srcURL, resizable, title) {
         dhxWins = new dhtmlXWindows();
         dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
@@ -230,8 +228,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function refreshParentGrid() {
         displayLocationFSPGrid(${param.locationId})
     }
-
-
 
     function clearSatelliteCheckBoxes(state){
         dhxSatelliteDataGridView.forEachRow(function(id){

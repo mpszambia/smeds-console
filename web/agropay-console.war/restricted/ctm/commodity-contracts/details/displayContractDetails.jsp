@@ -598,7 +598,7 @@
 
     function updateContractLinks(contractId, columnId,state){
 
-        var url = "<c:url value="actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId="+contractId+"&state="+state;
+        var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId="+contractId+"&state="+state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         moduleProgressOn();
         // Create a function that will receive data sent from the server

@@ -177,12 +177,12 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label  for="commodityCatalogId"><span id="commodityIdLabel">Service Commodity:</span><em><font
+                                        <label  for="commodityId"><span id="commodityIdLabel">Service Commodity:</span><em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select disabled id="commodityCatalogId"
-                                                name="commodityCatalogId"
+                                        <select disabled id="commodityId"
+                                                name="commodityId"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" >-Select Service-</option>
@@ -240,7 +240,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="contractVolume">Units:<em><font
+                                        <label for="contractVolume">Contract Units:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -435,7 +435,7 @@
         removeOptions(contractorIdField);
         //display the commodities iff it is a PURCHASING type
         /*if(serviceType=='${purchasingService}'){
-            document.getElementById("commodityCatalogId").disabled = false;
+            document.getElementById("commodityId").disabled = false;
         }*/
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -527,12 +527,13 @@
         ajaxRequest.send(null);
 
     }
+
     function loadServiceCommodities(serviceId){
 
-        var commodityCatalogIdField = document.getElementById("commodityCatalogId");
-        removeOptions(commodityCatalogIdField);
+        var commodityIdField = document.getElementById("commodityId");
+        removeOptions(commodityIdField);
         var organizationProductsUrl = "<c:url value="data/retrieveServiceCommodityData.jsp"/>?serviceId="+serviceId;
-        commodityCatalogIdField.disabled = false;
+        commodityIdField.disabled = false;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -555,12 +556,12 @@
                         var opt = document.createElement('option');
                         opt.value = "";
                         opt.innerHTML = "-Select Contract Commodity-";
-                        commodityCatalogIdField.appendChild(opt);
+                        commodityIdField.appendChild(opt);
                         for (var i = 0; i < arrayLength; i++) {
                             opt = document.createElement('option');
                             opt.value = arr[i].id;
                             opt.innerHTML = arr[i].name;
-                            commodityCatalogIdField.appendChild(opt);
+                            commodityIdField.appendChild(opt);
                         }
                     }else{
                         //not successful with update, notify user
@@ -608,7 +609,7 @@
         }
 
         var productType = document.getElementById("productType").value;
-        var commodityCatalogId = document.getElementById("commodityCatalogId").value;
+        var commodityId = document.getElementById("commodityId").value;
         var serviceId = document.getElementById("serviceId").value;
         var contractType = document.getElementById("contractType").value;
         var contractDescription = document.getElementById("contractDescription").value;
@@ -626,7 +627,7 @@
             isSyndicated = true;
         }
 
-        var params = 'commodityCatalogId='+commodityCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&serviceId='+serviceId+'&contractType='+contractType
+        var params = 'commodityId='+commodityId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&serviceId='+serviceId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 
@@ -647,6 +648,7 @@
                 }
             }
         };
+        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

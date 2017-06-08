@@ -57,7 +57,7 @@
 </div>
 
 <%--below--%>
-<div id="commodity_purchases_chart_container" style="display: block; width:97%;height:45%;background-color:#fff6ac;
+<div id="commodity_sales_chart_container" style="display: block; width:97%;height:45%;background-color:#fff6ac;
 border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div>
  <%--adjacent--%>
 <div id="input_sales_chart_container" style=" display: block; width:97%;height:45%;background-color:#fff6ac;
@@ -68,15 +68,15 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
-    var purchasesDataUrl = '<c:url value="data/farmer_commodity_purchases_data.jsp"/>';
-    var locationDataUrl = '<c:url value="data/farmer_input_sales_data.jsp"/>';
+    var commoditySalesDataUrl = '<c:url value="data/farmer_commodity_sales_data.jsp"/>';
+    var inputPurchasesDataUrl = '<c:url value="data/farmer_input_purchases_data.jsp"/>';
 
     var searchProvince = 5;
     var searchLocation = 1;
     var searchProduct = 1;
 
     var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
-    var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
+    var inputPurchasesChart, nationalVolumeChart, yearVolumeChart, commoditySalesChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
@@ -93,11 +93,11 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
      *
      */
     function loadCharts(){
-        loadNationalVolumeChart();
+        loadCommodityPurchasesChart();
+        loadInputSalesChart();
     }
 
     function refreshCharts(){
-        loadNationalVolumeChart();
         loadCommodityPurchasesChart();
         loadInputSalesChart();
 
@@ -105,8 +105,8 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
     /*New Chart for receipt volume*/
     function loadInputSalesChart(compoundIds){
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
+        if(inputPurchasesChart){
+            inputPurchasesChart.destructor();
         }
 
         //var locationName = split me using @ as delimiter
@@ -114,7 +114,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
         var locationId = array[0];
         var locationName = array[1];
 
-        locationVolumeChart =  new dhtmlXChart({
+        inputPurchasesChart =  new dhtmlXChart({
             view:"bar",
             width:60,
             container:"input_sales_chart_container",
@@ -147,8 +147,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
         });
 
-        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-        document.getElementById("location_input_sales_chart_container").style.display = 'block';
+        inputPurchasesChart.load(inputPurchasesDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
 
 
     }
@@ -156,13 +155,13 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
 
     function loadCommodityPurchasesChart(compoundIds){
-        if(provinceVolumeChart){
-            provinceVolumeChart.destructor();
+        if(commoditySalesChart){
+            commoditySalesChart.destructor();
         }
 
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-            locationVolumeChart = null;
+        if(inputPurchasesChart){
+            inputPurchasesChart.destructor();
+            inputPurchasesChart = null;
         }
         //var provinceName = split me using @ as delimiter
         var array = compoundIds.split('@');
@@ -174,7 +173,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
             //alert(nationalVolumeChart.item[id].color.value);
         }
 
-        provinceVolumeChart =  new dhtmlXChart({
+        commoditySalesChart =  new dhtmlXChart({
             view:"bar",
             width:60,
             container:"commodity_purchases_chart_container",
@@ -212,7 +211,7 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
         });
 
-        provinceVolumeChart.load(purchasesDataUrl + "?provinceId=" + id,"xml");
+        commoditySalesChart.load(commoditySalesDataUrl + "?provinceId=" + id,"xml");
     }
 </script>
 

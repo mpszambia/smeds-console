@@ -3,8 +3,13 @@
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
+<%@ page import="com.mps.fis.core.dto.transactions.savings.Transaction" %>
+<%@ page import="com.mps.fis.core.util.io.DateHelper" %>
+<%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.Date" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
@@ -34,14 +39,26 @@
         exception.printStackTrace();
     }
 
+    SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
+    Date activationDate = null;
+    activationDate = DateHelper.toDate(savingsAccountTransactions.getTimeline().getActivatedOnDate());
+    //change the format for transactions now
+    sdf = new SimpleDateFormat("dd/MM/yyyy");
+    String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
+    String nrcImageUrl = serverUrl+"/resources/files/download/image/"+farmerId+"/NRC";
+    String farmerImageUrl = serverUrl+"/resources/files/download/image/"+farmerId+"/FARMER";
 
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("account", savingsAccountTransactions);
+    pageContext.setAttribute("activationDate", sdf.format(activationDate));
     pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
+    pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
+    pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
+
 
 %>
 <html>
@@ -101,16 +118,17 @@
                 <tr>
                     <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>" width="24"
                                                      height="24"></td>
-                    <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Details.</b></td>
+                    <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Profile</b></td>
                 </tr>
+            </table>
+            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
                     <td align="left" id="MessageBoard" valign="top" colspan="2"></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
-                        <BR>
                         <ul>
-                            <b>Personal Information: ${beneficiaryNumber}</b>
+                            <b>Personal Information:</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
@@ -118,21 +136,40 @@
                             <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>
 
                         </ul>
+                </tr>
+            </table>
+            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
+                <tr>
+                    <td  align="center"><b>Personal Photo</b></td>
+                    <td align="center"><b>National Registration Card</b></td>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <hr/>
                     </td>
                 </tr>
-                <c:if test="${isRegisteredWithBank}">
+                <tr>
+                    <td align="center"><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}"></td>
+                    <td align="center"><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}"></td>
+                    <td colspan="2"></td>
+                </tr>
+            </table>
+
+            <c:if test="${isRegisteredWithBank}">
+                <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                     <tr>
                         <td valign="top" colspan="2">
                             <BR>
                             <ul>
                                 <b>Financial Profile:</b>
                                 <hr/>
-                                <li>&nbsp;&nbsp;Account Number: ${account.accountNo}</li>
-                                <li>&nbsp;&nbsp;Date Activated: ${account.timeline.activatedOnDate}</li>
-                                <li>&nbsp;&nbsp;Account Balance: ${account.summary.accountBalance}</li>
-                                <li>&nbsp;&nbsp;Transaction Count: ${transactionTotal}</li>
-                                <li>&nbsp;&nbsp;Total Deposits: ${account.summary.totalDeposits}</li>
-                                <li>&nbsp;&nbsp;Total Withdrawals: ${account.summary.totalWithdrawals}</li>
+                                <li>&nbsp;&nbsp;Account Number: <b>${account.accountNo}</b></li>
+                                <li>&nbsp;&nbsp;Date Activated: <b>${activationDate}</b></li>
+                                <li>&nbsp;&nbsp;Account Balance: <b>K<fmt:formatNumber value="${account.summary.accountBalance}"/></b></li>
+                                <li>&nbsp;&nbsp;Total Deposits: <font color="green"> <b>K<fmt:formatNumber value="${account.summary.totalDeposits}"/></b></font></li>
+                                <li>&nbsp;&nbsp;Total Withdrawals:<font color="red"> <b>K<fmt:formatNumber value="${account.summary.totalWithdrawals}"/></b></font></li>
+                                <li>&nbsp;&nbsp;Transaction Count: <b><fmt:formatNumber value="${transactionTotal}"/></b> </li>
 
                             </ul>
                         </td>
@@ -143,15 +180,15 @@
                             <ul>
                                 <b>Transaction History:</b>
                                 <hr/>
-                                <c:forEach items="${transactions}" var="transaction">
-                                    <li>&nbsp;&nbsp;${transaction.date} - ${transaction.transactionType.value} - ${transaction.transfer.transferDescription} - ${transaction.amount}</li>
+                                <c:forEach  items="${transactions}" var="transaction" varStatus="outer">
+                                    <ol>${outer.index+1}.&nbsp;<%=sdf.format(DateHelper.toDate(((Transaction)pageContext.getAttribute("transaction")).getDate()))%> - ${transaction.transactionType.value} - ${transaction.transfer.transferDescription} - ${transaction.amount}</ol>
                                 </c:forEach>
 
                             </ul>
                         </td>
                     </tr>
-                </c:if>
-            </table>
+                </table>
+            </c:if>
         </td>
     </tr>
 

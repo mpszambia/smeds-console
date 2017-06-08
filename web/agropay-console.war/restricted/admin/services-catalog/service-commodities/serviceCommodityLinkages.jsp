@@ -163,7 +163,7 @@
 
         function updateServiceCommodityLink(catalogId, columnId,state){
 
-            var url = "<c:url value="../actions/actionUpdateCommodityInServiceCatalog.jsp/actions/actionUpdateCommodityInServiceCatalog.jsp"/>?serviceId=${param.serviceId}&catalogId="+catalogId+"&providerId=${organization.organizationId}&state="+state;
+            var url = "<c:url value="../actions/actionUpdateCommodityInServiceCatalog.jsp"/>?serviceId=${param.serviceId}&catalogId="+catalogId+"&providerId=${organization.organizationId}&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
@@ -219,7 +219,7 @@
         function createNewLocation(serviceId){
             if(serviceId>0){
                 //save this field
-                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp/actions/actionCreateRetailOutlet.jsp"/>?serviceId=${param.serviceId}";
+                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?serviceId=${param.serviceId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -258,7 +258,7 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp/actions/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {

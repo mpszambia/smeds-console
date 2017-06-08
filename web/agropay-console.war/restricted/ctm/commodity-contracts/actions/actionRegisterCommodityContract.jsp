@@ -10,7 +10,7 @@
     String message = "";
     try {
         String productType = request.getParameter("productType");
-        Long commodityCatalogId = Long.valueOf(request.getParameter("commodityCatalogId"));
+        Long commodityId = Long.valueOf(request.getParameter("commodityId"));
         Long contractorId = Long.valueOf(request.getParameter("contractorId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
         Long serviceId = Long.valueOf(request.getParameter("serviceId"));
@@ -33,7 +33,7 @@
             RestResponse<Long> longResponse = null;
             if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.COMMODITY_PURCHASING) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractCommodity(commodityCatalogId, contract.getContractId());
+                longResponse = contractResource.registerContractCommodity(commodityId, contract.getContractId());
                 if(!longResponse.isSuccess()){
                     message = longResponse.getMessage();
                 }

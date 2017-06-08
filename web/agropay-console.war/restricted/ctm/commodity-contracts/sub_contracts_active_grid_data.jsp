@@ -30,7 +30,6 @@
     PreparedStatement transferPreparedStatement = null;
     PreparedStatement deliveredPreparedStatement = null;
     PreparedStatement commodityPreparedStatement = null;
-    PreparedStatement inputPreparedStatement = null;
     ResultSet resultSet = null;
     ResultSet commodityNameResultSet = null;
     ResultSet inputNameResultSet = null;
@@ -66,17 +65,13 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
 
-        String commodityNameQuery = "SELECT cm.commodityName " +
-                " FROM contracts c,contract_commodities cc, commodities_catalog cct, commodities cm " +
-                " WHERE c.contractId = cc.contractId " +
-                " AND cc.commodityCatalogId = cct.commodityCatalogId " +
-                " AND cct.commodityId = cm.commodityId " +
-                " AND c.contractId = ?";
+        String commodityNameQuery = " SELECT cm.commodityName  " +
+                " FROM contracts c,contract_commodities cc, commodities cm  " +
+                " WHERE c.contractId = cc.contractId  " +
+                " AND cc.commodityId = cm.commodityId  " +
+                " AND c.contractId = ? ";
 
-        String inputNameQuery = " SELECT inp.inputName " +
-                " FROM inputs inp, contract_inputs ci " +
-                " WHERE ci.inputId = inp.inputId " +
-                " AND ci.contractId = ? ";
+
 
         String contractQuery = null;
 
@@ -116,9 +111,8 @@
                 " WHERE sm.contractId = ? ";
 
         transferPreparedStatement = connection.prepareStatement(transferCountQuery);
-        System.out.println("commodityNameQuery = " + commodityNameQuery);
+        System.out.println("commodityNameQuery ==> " + commodityNameQuery);
         commodityPreparedStatement = connection.prepareStatement(commodityNameQuery);
-        inputPreparedStatement = connection.prepareStatement(inputNameQuery);
 
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
@@ -147,6 +141,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             contractId = resultSet.getLong("contractId");
+            System.out.println("contractId ==> " + contractId);
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
             contractType = ServicesType.resolve(resultSet.getString("contractType"));
@@ -160,12 +155,6 @@
                 commodityNameResultSet = commodityPreparedStatement.executeQuery();
                 if (commodityNameResultSet.next()) {
                     productName = commodityNameResultSet.getString("commodityName");
-                }
-            }else if(contractType == ServicesType.INPUT_DISTRIBUTION || contractType == ServicesType.INPUT_SUPPLY) {
-                inputPreparedStatement.setLong(1, contractId);
-                inputNameResultSet = inputPreparedStatement.executeQuery();
-                if (inputNameResultSet.next()) {
-                    productName = inputNameResultSet.getString("inputName");
                 }
             }else{
                 productName = resultSet.getString("serviceName");
@@ -247,9 +236,7 @@
             if(commodityPreparedStatement!=null){
                 commodityPreparedStatement.close();
             }
-            if(inputPreparedStatement!=null){
-                inputPreparedStatement.close();
-            }
+
             if (statement != null)
                 statement.close();
             if (connection != null)

@@ -1,7 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
-<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page contentType="text/html" %>
@@ -11,8 +10,8 @@
     String message = "";
     try {
         String productType = request.getParameter("productType");
-        Long inputCatalogId = Long.valueOf(request.getParameter("inputCatalogId"));
-        System.out.println("inputCatalogId = " + inputCatalogId);
+        Long inputId = Long.valueOf(request.getParameter("inputId"));
+        System.out.println("inputCatalogId = " + inputId);
         Long serviceProviderId = Long.valueOf(request.getParameter("serviceProviderId"));
         Long serviceId = Long.valueOf(request.getParameter("serviceId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
@@ -35,7 +34,13 @@
             message = restResponse.getMessage();
             RestResponse<Long> longResponse = null;
             if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
-               RestResponse<InputCatalog> catalogResponse =  ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputCatalogId);
+                ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
+                longResponse = contractResource.registerContractInput(inputId, contract.getContractId());
+                if (!longResponse.isSuccess()) {
+                    message = longResponse.getMessage();
+                }
+                /*
+               RestResponse<InputCatalog> catalogResponse =  ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputId);
                 if(catalogResponse.isSuccess()) {
                     InputCatalog inputCatalog = catalogResponse.getPayload();
                     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
@@ -43,7 +48,9 @@
                     if (!longResponse.isSuccess()) {
                         message = longResponse.getMessage();
                     }
-                }
+                }else{
+                    //we dont have the input in the catalog?
+                }*/
             }
         }
         html = html+message;

@@ -23,7 +23,7 @@
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         RestResponse<AgroServiceCatalog> catalogRestResponse = null;
         InputCatalog inputCatalog =  ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputCatalogId).getPayload();
-        if(inputCatalog!=null && inputCatalog.isValid()) {
+        if(inputCatalog!=null && inputCatalog.objectValid()) {
             if(state) {
                 AgroServiceCatalog agroServiceCatalog = new AgroServiceCatalog();
                 agroServiceCatalog.setServiceCost((double) 0);

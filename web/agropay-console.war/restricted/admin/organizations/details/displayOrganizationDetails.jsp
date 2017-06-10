@@ -25,7 +25,7 @@
     String longitude = "0";
     String latitude = "0";
     String mapTextColor = "";
-    if(headOffice.isValid()) {
+    if(headOffice.objectValid()) {
         long townId = headOffice.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
         longitude = headOffice.getLongitude();
@@ -76,7 +76,7 @@
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("longitude", longitude);
     pageContext.setAttribute("latitude", latitude);
-    pageContext.setAttribute("displayMap", headOffice.isValid());
+    pageContext.setAttribute("displayMap", headOffice.objectValid());
     pageContext.setAttribute("mapTextColor", mapTextColor);
 
 

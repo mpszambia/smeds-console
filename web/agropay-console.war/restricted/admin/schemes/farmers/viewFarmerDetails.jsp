@@ -17,7 +17,7 @@
         if(beneficiary.getBankAccountReferenceId()>0) {
             BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
             BankAccount bankAccount = beneficiary.getBankAccount();
-            if (bankAccount.isValid()) {
+            if (bankAccount.objectValid()) {
                 RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(bankAccount.getBankClientId());
                 if (completeAccountTransactions.isSuccess()) {
                     if (completeAccountTransactions.getPayload() != null) {

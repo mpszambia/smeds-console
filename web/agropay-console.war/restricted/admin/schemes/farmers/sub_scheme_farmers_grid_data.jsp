@@ -56,7 +56,7 @@
                     " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
                     " where b.town = t.townId " +
                     " AND bmn.beneficiaryId = b.beneficiaryId"+
-                    " AND b.beneficiaryId NOT IN (select sf.farmerId from scheme_farmers sf)";
+                    " AND b.beneficiaryId NOT IN (select sf.farmerId from scheme_farmers sf WHERE sf.schemeId = "+schemeId+")";
         }
         String userConstraint = "";
         farmersQuery += userConstraint;

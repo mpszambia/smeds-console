@@ -18,7 +18,7 @@
             beneficiaryNrc = beneficiaryNrc.trim();
             beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerByNrc(beneficiaryNrc).getPayload();
 
-            if (beneficiary == null || !beneficiary.isValid()) {
+            if (beneficiary == null || !beneficiary.objectValid()) {
                 beneficiary = new Beneficiary();
             }
         } else {

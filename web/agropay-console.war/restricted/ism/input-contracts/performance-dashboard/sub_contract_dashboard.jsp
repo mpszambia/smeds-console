@@ -1,6 +1,5 @@
 
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
@@ -25,6 +24,8 @@
 <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
 <%
 
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
     String[] monthName = {"January", "February",
             "March", "April", "May", "June", "July",
             "August", "September", "October", "November",
@@ -34,10 +35,7 @@
     pageContext.setAttribute("month",month);
     String pageColor = "#e6f5fb";
     pageContext.setAttribute("pageColor",pageColor);
-    Long contractId = Long.valueOf(request.getParameter("contractId"));
-    Contract contract  = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
-    pageContext.setAttribute("contract",contract);
-
+    pageContext.setAttribute("productOwner",currentUser.getOrganizationId());
 
 %>
 <style>
@@ -51,7 +49,7 @@
 
 <div id="refresh" style="margin-top:0; margin-left:0;">
     <img style="border:1px solid #a4bed4;"
-         onclick="refreshCharts();"
+         onclick="loadCharts();"
          onmousedown="buttonDown(this);changeBackColor(this,true);"
          onmouseup="buttonUp(this);
          changeBackColor(this,false);"
@@ -61,8 +59,13 @@
          height="24" >
 </div>
 
+
+<div id="chart2" style="display: block; width:45%;height:45%;background-color:#ffffaa;
+border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
+<div id="chart1" style="display: block; width:45%;height:45%;background-color:#ffffaa;
+border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 <%--first row of charts here--%>
-<div id="contract_performance_chart_container" style="width:90%;height:50%;background-color:#fff6ac;
+<div id="monthly_volume_chart_container" style="width:92%;height:45%;background-color:#ffffaa;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -70,12 +73,18 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
+    var salesVolumesDataUrl = '<c:url value="data/contract_sales_volumes_data.jsp?agroDealerId=${param.agroDealerId}&contractId=${param.contractId}"/>';
+    var orderVolumesDataUrl = '<c:url value="data/contract_order_volumes_data.jsp?agroDealerId=${param.agroDealerId}&contractId=${param.contractId}"/>';
+
     var searchProvince = 5;
     var searchLocation = 1;
     var searchProduct = 1;
-    var distributionContractChart;
+
+    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
+    var locationVolumeChart, salesVolumesChart, yearVolumeChart, orderVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
+    var salesVolumesPieChart,orderVolumesPieChart;
 
     function changeBackColor(element,state){
         if(state){
@@ -90,52 +99,79 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
      *
      */
     function loadCharts(){
-        loadDistributionContractChart();
+        loadSalesVolumePieChart();
+        loadOrderVolumePieChart();
+        loadMonthlyPurchaseVolumeChart()
     }
 
-    function refreshCharts(){
-        loadDistributionContractChart();
-
+   function loadSalesVolumePieChart(){
+       if(salesVolumesPieChart){
+           salesVolumesPieChart.destructor();
+       }
+        salesVolumesPieChart = new dhtmlXChart({
+            view:"pie",
+            container:"chart1",
+            value:"#qty#",
+            color:"#color#",
+            label:"#classification#",
+            pieInnerText:"#qty#",
+            shadow:0
+        });
+       salesVolumesPieChart.load(salesVolumesDataUrl,"xml");
     }
 
-    function loadDistributionContractChart(){
-        if(distributionContractChart){
-            distributionContractChart.destructor();
+    function loadOrderVolumePieChart(){
+        if(orderVolumesPieChart){
+            orderVolumesPieChart.destructor();
         }
+        orderVolumesPieChart = new dhtmlXChart({
+            view:"pie",
+            container:"chart2",
+            value:"#qty#",
+            color:"#color#",
+            label:"#classification#",
+            pieInnerText:"#qty#",
+            shadow:0
+        });
+        orderVolumesPieChart.load(orderVolumesDataUrl,"xml");
+    }
 
-        distributionContractChart =  new dhtmlXChart({
-            view:"bar",
+    function loadMonthlyPurchaseVolumeChart(){
+        if(yearVolumeChart){
+            yearVolumeChart.destructor();
+        }
+        yearVolumeChart =  new dhtmlXChart({
+            view:"line",
             width:60,
-            container:"contract_performance_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
-            radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
+            container:"monthly_volume_chart_container",
+            value:"#totalYearVolume#",
+            label:"#totalYearVolume#",
+            tooltip: "#totalYearVolume#",
+
             item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+                borderColor: "#1293f8",
+                color: "#ffffff"
             },
             line:{
-                color:"#ff9900",
-                width:10
+                color:"#1293f8",
+                width:3
             },
             xAxis:{
-                title: "${contract.contractNumber} Snapshot",
-                template: "#stockState#",
+                title: "Monthly Purchases",
+                template: "#purchaseMonth#",
                 lines: true
             },
 
             yAxis:{
                 start:0,
-                end:35,
-                step:5,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:1000,
+                step:100,
+                title:"&nbsp;&nbsp;Items",
                 lines:true
             }
         });
 
-        distributionContractChart.load("<c:url value="data/contract_performance_data.jsp?contractId=${param.contractId}" />","xml");
+        yearVolumeChart.load("<c:url value="data/monthly_purchase_volumes_data.jsp?productOwner=${productOwner}&productId=${param.productId}" />","xml");
     }
 
 

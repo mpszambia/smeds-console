@@ -13,7 +13,7 @@
     pageContext.setAttribute("terminal", terminal);
     pageContext.setAttribute("longitude", terminal.getCurrentLongitude());
     pageContext.setAttribute("latitude", terminal.getCurrentLatitude());
-    pageContext.setAttribute("displayMap", terminal.isValid());
+    pageContext.setAttribute("displayMap", terminal.objectValid());
     pageContext.setAttribute("mapTextColor", "black");
     pageContext.setAttribute("organizations", organizationList);
     pageContext.setAttribute("active", terminal.isActive()?"Yes":"No");

@@ -23,7 +23,7 @@
         Terminal terminal = terminalResource.getTerminal(terminalId).getPayload();
         String updateValue = "";
         boolean updated = false;
-        if(terminal!=null && terminal.isValid()) {
+        if(terminal!=null && terminal.objectValid()) {
             output = "4|No action taken, field not recognized.";
             if(Objects.equals(fieldName, "terminalStatus")) {
                 terminal.setActive(Boolean.parseBoolean(fieldValue));

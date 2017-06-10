@@ -37,7 +37,7 @@
             virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, commodityId, ProductType.COMMODITY.getType()).getPayload();
             Map map = null;
             map = new HashMap<String, String>();
-            if (virtualStockLevel.isValid() && virtualStockLevel.getActualQty()>0) {
+            if (virtualStockLevel.objectValid()&& virtualStockLevel.getActualQty()>0) {
                 map.put("id", virtualStockLevel.getLocationId());
                 map.put("name", virtualStockLevel.getLocationName()+" : "+ CurrencyFormatter.format(virtualStockLevel.getActualQty(),false));
                 map.put("actualQty",virtualStockLevel.getActualQty());

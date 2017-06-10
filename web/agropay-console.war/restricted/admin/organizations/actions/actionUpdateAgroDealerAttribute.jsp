@@ -24,7 +24,7 @@
         AgroDealer agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
         String updateValue = "";
         boolean updated = false;
-        if(agroDealer!=null && agroDealer.isValid()) {
+        if(agroDealer!=null && agroDealer.objectValid()) {
             output = "4|No action taken, field not recognized.";
             if(Objects.equals(fieldName, "organizationName")) {
                 agroDealer.setOrganizationName(fieldValue);

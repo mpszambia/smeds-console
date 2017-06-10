@@ -60,7 +60,7 @@
             stockMovement = loadingOrder.getStockMovement();
             loadOrderId = loadingOrder.getLoadOrderId();
             vehicle = loadingOrder.getVehicle();
-             if(vehicle==null || !vehicle.isValid()){
+             if(vehicle==null || !vehicle.objectValid()){
                  vehicleNumber = "-";
                  vehicleOwner = "-";
              }else{

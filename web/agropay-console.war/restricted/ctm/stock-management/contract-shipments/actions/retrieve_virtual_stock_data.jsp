@@ -31,7 +31,7 @@
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         map = new HashMap<String,String>();
-        if(virtualStockLevel.isValid())
+        if(virtualStockLevel.objectValid())
         map.put("productName",virtualStockLevel.getProductName());
         map.put("actualQty",virtualStockLevel.getActualQty());
         map.put("incomingQty",virtualStockLevel.getIncomingQty());

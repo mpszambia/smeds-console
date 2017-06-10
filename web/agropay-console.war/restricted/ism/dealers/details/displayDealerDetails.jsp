@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
-<%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
@@ -9,12 +9,15 @@
 
 <%
     Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
-    AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
+    System.out.println("agroDealerId ==> " + agroDealerId);
+
+    Organization agroDealer = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(agroDealerId).getPayload();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
-     Location location = agroDealer.getHeadOffice();
+    Location location = agroDealer.getHeadOffice();
     String longitude = location.getLongitude();
     String latitude = location.getLatitude();
     pageContext.setAttribute("agroDealer", agroDealer);
+    pageContext.setAttribute("agroDealerId", agroDealerId);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("longitude", longitude);
@@ -87,7 +90,7 @@
         var agroDealerLocation = new google.maps.LatLng(${latitude},${longitude});
 
         function doOnLoad() {
-            initializeDealerMap(${param.agroDealerId});
+            initializeDealerMap(${agroDealerId});
         }
 
         function initializeDealerMap(dealerId){
@@ -114,11 +117,11 @@
             displayLocationFSPGrid(${param.locationId})
         }
 
-       
+
         function createNewLocation(agroDealerId){
             if(agroDealerId>0){
                 //save this field
-                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
+                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${agroDealerId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -161,7 +164,7 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -319,44 +322,46 @@
                                value="${agroDealer.pointOfContactEmail}" size="50">
                     </td>
                 </tr>
-                <tr>
-                    <td style="width: 20px;"></td>
-                    <td style="width: 15%;" ><label for="storageCapacity">
-                        <a style="cursor:hand;" onclick="enableFieldEditing('storageCapacity')"
-                           title="Click here to edit the location code">Storage Capacity:</a></label></td>
-                    <td id="storageCapacityHtml">${agroDealer.storageCapacity}</td>
-                    <td>
-                        <input style="display: none;"
-                               onblur="saveFieldValue(this);"
-                               onkeypress="saveFieldOnEnter(event);"
-                               class="textfield_effect"
-                               onfocus="highlight(event);"
-                               type="text"
-                               name="storageCapacity"
-                               id="storageCapacity"
-                               value="${agroDealer.storageCapacity}" size="50">
-                    </td>
-                </tr>
-                <tr>
-                    <td style="width: 20px;"></td>
-                    <td style="width: 15%;" ><label for="turnOver">
-                        <a style="cursor:hand;" onclick="enableFieldEditing('turnOver')"
-                           title="Click here to edit the turnover">Turnover:</a></label></td>
-                    <td id="turnOverHtml">${agroDealer.turnOver}</td>
-                    <td>
-                        <input style="display: none;"
-                               onblur="saveFieldValue(this);"
-                               onkeypress="saveFieldOnEnter(event);"
-                               class="textfield_effect"
-                               onfocus="highlight(event);"
-                               type="text"
-                               name="turnOver"
-                               id="turnOver"
-                               value="${agroDealer.turnOver}" size="50">
-                    </td>
-                </tr>
+                <c:if test="${agroDealer.organizationType==OrganizationType.AGRO_DEALER}">
+                    <tr>
+                        <td style="width: 20px;"></td>
+                        <td style="width: 15%;" ><label for="storageCapacity">
+                            <a style="cursor:hand;" onclick="enableFieldEditing('storageCapacity')"
+                               title="Click here to edit the location code">Storage Capacity:</a></label></td>
+                        <td id="storageCapacityHtml">${agroDealer.storageCapacity}</td>
+                        <td>
+                            <input style="display: none;"
+                                   onblur="saveFieldValue(this);"
+                                   onkeypress="saveFieldOnEnter(event);"
+                                   class="textfield_effect"
+                                   onfocus="highlight(event);"
+                                   type="text"
+                                   name="storageCapacity"
+                                   id="storageCapacity"
+                                   value="${agroDealer.storageCapacity}" size="50">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20px;"></td>
+                        <td style="width: 15%;" ><label for="turnOver">
+                            <a style="cursor:hand;" onclick="enableFieldEditing('turnOver')"
+                               title="Click here to edit the turnover">Turnover:</a></label></td>
+                        <td id="turnOverHtml">${agroDealer.turnOver}</td>
+                        <td>
+                            <input style="display: none;"
+                                   onblur="saveFieldValue(this);"
+                                   onkeypress="saveFieldOnEnter(event);"
+                                   class="textfield_effect"
+                                   onfocus="highlight(event);"
+                                   type="text"
+                                   name="turnOver"
+                                   id="turnOver"
+                                   value="${agroDealer.turnOver}" size="50">
+                        </td>
+                    </tr>
+                </c:if>
                 <c:choose>
-                    <c:when test="${agroDealer.headOffice.valid}">
+                    <c:when test="${agroDealer.headOffice.locationId!=null && agroDealer.headOffice.locationId>0 }">
                         <tr>
                             <td style="width: 20px;"></td>
                             <td style="width: 15%;">

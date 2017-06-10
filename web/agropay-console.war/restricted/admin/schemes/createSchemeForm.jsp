@@ -97,7 +97,7 @@
                                                 id="commodityId"
                                                 name="commodityId"
                                                 class="textfield_effect">
-                                            <option value="">-Registered Commodities-</option>
+                                            <option value="">-Select Commodity-</option>
                                             <c:forEach items="${commodities}" var="commodity">
                                                 <option value="${commodity.commodityId}">${commodity.commodityName}</option>
                                             </c:forEach>
@@ -122,7 +122,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="schemeType">Scheme Commodity:<em><font
+                                        <label for="schemeType">Scheme Type:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -139,7 +139,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="schemeCapital">Scheme Capital:<em><font
+                                        <label for="schemeCapital">Scheme Capital: K<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">

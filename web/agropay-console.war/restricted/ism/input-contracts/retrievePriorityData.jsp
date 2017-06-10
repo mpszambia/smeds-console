@@ -20,7 +20,7 @@
             if (restResponse.isSuccess()) {
                 load = restResponse.getPayload();
             }
-            if (load == null || !load.isValid()) {
+            if (load == null || !load.objectValid()) {
                 load = new Load();
             }
         } else {

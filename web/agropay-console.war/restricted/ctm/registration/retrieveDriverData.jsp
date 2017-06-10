@@ -15,7 +15,7 @@
     if (driverRegistration != null) {
       driverRegistration = driverRegistration.trim();
       driver = ConsoleApplicationCore.getInstance().getRegisteredDriver(driverRegistration,false);
-      if (driver == null || !driver.isValid()) {
+      if (driver == null || !driver.objectValid()()()) {
         driver = new Driver();
       }
     } else {

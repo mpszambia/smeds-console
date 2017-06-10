@@ -43,13 +43,13 @@
     String productOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String productsQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
+        String inputsQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
                 "  FROM inputs inp, input_types it, organizations o " +
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND inp.productOwner = " +currentUser.getOrganizationId()+
                 "  AND o.organizationId = inp.productOwner ";
         String userConstraint = "";
-        productsQuery += userConstraint;
+        inputsQuery += userConstraint;
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
 
@@ -57,10 +57,10 @@
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
             if (!fieldValue.equals("")) {
             String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.typeName like '%"+fieldValue+"%' ";
-            productsQuery += fieldConstraint;
+            inputsQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+productsQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+inputsQuery+") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -71,12 +71,12 @@
             resultSet.close();
         }
         //add order by
-        productsQuery += " ORDER BY  inp.inputType DESC  ";
+        inputsQuery += " ORDER BY  inp.inputType DESC  ";
         //and limit statements
-        productsQuery += " LIMIT " + posStart + "," + count;
+        inputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
-        resultSet = statement.executeQuery(productsQuery);
+        resultSet = statement.executeQuery(inputsQuery);
         String productName,productType, schemeAccountId;
         long productId;
         boolean active = false;

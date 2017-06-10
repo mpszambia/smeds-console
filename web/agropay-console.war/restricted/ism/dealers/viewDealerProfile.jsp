@@ -1,19 +1,37 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
-<%@ page import="com.ads.agropay.persistence.views.Town" %>
-<%@ page import="java.util.List" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
-    Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
-    AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
-    List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
+    Long contractId = Long.valueOf(request.getParameter("contractId"));
+    Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+    Long agroDealerId = new Long(-1);
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Long organizationId = currentUser.getOrganizationId();
+    if(Objects.equals(organizationId, contract.getContractorId())){
+        //then the dealer is the client
+        agroDealerId = contract.getClientId();
+    }else if(Objects.equals(organizationId, contract.getClientId())){
+        //then the dealer is the contractor
+        agroDealerId = contract.getContractorId();
+    }
 
+    String productName = contract.getInput().getInputName();
+    Long productId = contract.getInput().getInputId();
+
+    Organization agroDealer = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(agroDealerId).getPayload();
+
+    pageContext.setAttribute("agroDealerId", agroDealerId);
     pageContext.setAttribute("agroDealer", agroDealer);
+    pageContext.setAttribute("productName", productName);
+    pageContext.setAttribute("productId", productId);
+    pageContext.setAttribute("contractId", contractId);
     pageContext.setAttribute("widgetWidth", 47);
-    pageContext.setAttribute("towns", towns);
 
 %>
 
@@ -107,7 +125,6 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "Dealer Details", "120px");
-        dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
         dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
         dhxTabbar.addTab("monitoringTab", "Scorecard", "120px");
         dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
@@ -116,7 +133,6 @@
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpLinkagesTab('linkagesTab',dhxTabbar);
         setUpScoreCardTab('monitoringTab',dhxTabbar);
         setUpPurchasingTab('purchasingTab',dhxTabbar);
@@ -125,7 +141,6 @@
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
-        dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
         dhxTabbar.setTabActive('monitoringTab');
         dhxTabbar.setTabActive('farmerPaymentsTab');
@@ -175,35 +190,29 @@
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        detailsCell.attachURL("<c:url value="details/displayDealerDetails.jsp?agroDealerId=${param.agroDealerId}"/>");
-    }
-
-    function setUpDashboardTab(name,tabbar) {
-        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
-        dashboardCell = dhxDashboardTab.cells('a');
-        dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?agroDealerId=${param.agroDealerId}"/>");
+        var url = "<c:url value="details/displayDealerDetails.jsp?agroDealerId=${agroDealerId}"/>";
+        detailsCell.attachURL(url);
     }
 
     function setUpLinkagesTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="linkages/dealerLinkages.jsp?agroDealerId=${param.agroDealerId}"/>");
+        dashboardCell.attachURL("<c:url value="linkages/dealerLinkages.jsp?agroDealerId=${agroDealerId}"/>");
     }
 
     function setUpScoreCardTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="scorecard/score-card.jsp?agroDealerId=${param.agroDealerId}"/>");
+        dashboardCell.attachURL("<c:url value="scorecard/score-card.jsp?agroDealerId=${agroDealerId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?agroDealerId=${param.agroDealerId}"/>");
+        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?agroDealerId=${agroDealerId}"/>");
 
     }
 
@@ -322,7 +331,7 @@
     function createNewLocation(agroDealerId){
         if(agroDealerId>0){
             //save this field
-            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
+            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${agroDealerId}";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -336,7 +345,7 @@
                         var newValue = resultList[1];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                            displayDealerDetails(agroDealerId);
+                            displayContractDetails(agroDealerId);
                         }else{
                             //not successful with update, notify user
                         }
@@ -353,8 +362,8 @@
         }
     }
 
-    function displayDealerDetails(agroDealerId){
-        parent.displayDealerDetails(agroDealerId);
+    function displayContractDetails(contractId){
+        parent.displayContractDetails(contractId);
     }
 
     function saveFieldValue(field){
@@ -365,7 +374,7 @@
             if(ifFieldValueChanged(field,"tempField")){
                 //moduleProgressOn();
                 //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {

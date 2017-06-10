@@ -177,12 +177,12 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label  for="inputCatalogId"><span id="inputIdLabel">Service Input:</span><em><font
+                                        <label  for="inputId"><span id="inputIdLabel">Service Input:</span><em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select disabled id="inputCatalogId"
-                                                name="inputCatalogId"
+                                        <select disabled id="inputId"
+                                                name="inputId"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="-1" >-Select Service Input-</option>
@@ -439,7 +439,7 @@
         var contractType = document.getElementById("contractType").value;
         document.getElementById("inputSupplierId").value = organizationId;
         removeOptions(serviceIdField);
-        var organizationProductsUrl = "<c:url value="data/retrieveInputServicesData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
+        var organizationProductsUrl = "<c:url value="performance-dashboard/data/retrieveInputServicesData.jsp/retrieveInputServicesData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -490,12 +490,12 @@
      */
     function loadSupplierInputsFromCatalog(){
 
-       /* var vendorId = document.getElementById("inputCatalogId");*/
+       /* var vendorId = document.getElementById("inputId");*/
         var inputSupplierId = document.getElementById("inputSupplierId").value;
-        var inputCatalogId = document.getElementById("inputCatalogId");
-        removeOptions(inputCatalogId);
-        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputData.jsp"/>?supplierId="+inputSupplierId;
-        inputCatalogId.disabled = false;
+        var inputId = document.getElementById("inputId");
+        removeOptions(inputId);
+        var organizationProductsUrl = "<c:url value="performance-dashboard/data/retrieveSupplierInputData.jsp/retrieveSupplierInputData.jsp"/>?supplierId="+inputSupplierId;
+        inputId.disabled = false;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -518,12 +518,12 @@
                         var opt = document.createElement('option');
                         opt.value = "";
                         opt.innerHTML = "-Select Contract Input-";
-                        inputCatalogId.appendChild(opt);
+                        inputId.appendChild(opt);
                         for (var i = 0; i < arrayLength; i++) {
                             opt = document.createElement('option');
                             opt.value = arr[i].id;
                             opt.innerHTML = arr[i].name;
-                            inputCatalogId.appendChild(opt);
+                            inputId.appendChild(opt);
                         }
                     }else{
                         //not successful with update, notify user
@@ -545,7 +545,7 @@
         removeOptions(serviceProviderIdField);
         //display the commodities iff it is a PURCHASING type
         /*if(serviceType=='${purchasingService}'){
-         document.getElementById("inputCatalogId").disabled = false;
+         document.getElementById("inputId").disabled = false;
          }*/
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -624,7 +624,7 @@
         }
 
         var productType = document.getElementById("productType").value;
-        var inputCatalogId = document.getElementById("inputCatalogId").value;
+        var inputId = document.getElementById("inputId").value;
         var serviceId = document.getElementById("serviceId").value;
         var contractType = document.getElementById("contractType").value;
         var contractDescription = document.getElementById("contractDescription").value;
@@ -642,7 +642,7 @@
             isSyndicated = true;
         }
 
-        var params = 'inputCatalogId='+inputCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&serviceProviderId='+serviceProviderId+'&serviceId='+serviceId+'&contractType='+contractType
+        var params = 'inputId='+inputId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&serviceProviderId='+serviceProviderId+'&serviceId='+serviceId+'&contractType='+contractType
                 +'&contractDescription='+contractDescription+'&contractVolume='+contractVolume+'&unitPrice='+unitPrice
                 +'&transactionType='+transactionType+'&effectiveDate='+effectiveDate+'&duration='+duration+'&createdBy='+createdBy;
 

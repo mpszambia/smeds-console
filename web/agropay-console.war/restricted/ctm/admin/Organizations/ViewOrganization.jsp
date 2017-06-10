@@ -25,7 +25,7 @@
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
-    if(headOffice.isValid()) {
+    if(headOffice.objectValid()) {
         long townId = headOffice.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
     }

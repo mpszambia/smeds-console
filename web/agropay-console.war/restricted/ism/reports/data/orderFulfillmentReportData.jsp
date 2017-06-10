@@ -145,7 +145,7 @@
             if (vehicle != null) {
                 licensePlateNumber = vehicle.getLicensePlateNumber();
             }
-            if (load.isValid()) {
+            if (load.objectValid()) {
                 orderNumber = load.getOrder().getOrderNumber();
                 loadingNumber = load.getLoadNumber();
                 product = load.getOrder().getProduct().getProductName();

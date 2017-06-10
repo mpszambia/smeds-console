@@ -33,7 +33,7 @@
 
         String updateValue = "";
         boolean updated = false;
-        if(organization!=null && organization.isValid()) {
+        if(organization!=null && organization.objectValid()) {
             output = "4|No action taken, field not recognized.";
             if(Objects.equals(fieldName, "organizationName")) {
                 organization.setOrganizationName(fieldValue);

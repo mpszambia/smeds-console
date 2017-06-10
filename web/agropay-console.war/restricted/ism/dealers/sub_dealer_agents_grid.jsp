@@ -28,7 +28,7 @@
 
     var dhxDataGridView;
     var organizationType, searchValue;
-    var districtColumn = 3;
+    var serviceColumn = 2;
 
     function setupAgroDealersGrid() {
         var qString;
@@ -36,25 +36,25 @@
         searchValue = "${param.searchValue}";
 
         if (organizationType == null || organizationType == "") {
-            qString = "<c:url value="sub_dealers_grid_data.jsp"/>?searching=false";
+            qString = "<c:url value="sub_dealer_agents_grid_data.jsp"/>?searching=false";
         }else {
-            qString = "<c:url value="sub_dealers_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationType=" + organizationType;
+            qString = "<c:url value="sub_dealer_agents_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationType=" + organizationType;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.setHeader("");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setHeader("#,&nbsp;,Name,District,Town");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro");
-        dhxDataGridView.setInitWidths("30,20,240,110,*");
-        dhxDataGridView.setColAlign("left,center,left,left,left");
-        dhxDataGridView.setColSorting("str,str,str,str");
+        dhxDataGridView.setHeader("#,&nbsp;,Partner,Contract,Type,Product");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
+        dhxDataGridView.setInitWidths("30,20,240,120,150,*");
+        dhxDataGridView.setColAlign("left,center,left,left,left,left");
+        dhxDataGridView.setColSorting("str,str,str,,str,str");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
-        dhxDataGridView.groupBy(districtColumn); //district
+        dhxDataGridView.groupBy(serviceColumn); //district
 
 
     }
@@ -68,7 +68,7 @@
     }
 
     function doOnRowSelected(agroDealerId) {
-        parent.displayDealerDetails(agroDealerId);
+        parent.displayContractDetails(agroDealerId);
     }
 
 

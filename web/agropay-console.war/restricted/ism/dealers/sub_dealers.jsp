@@ -34,8 +34,9 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_dealers_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_dealers_grid.jsp"/>';
+    var gridUrl = '<c:url value="sub_dealer_agents_grid.jsp"/>';
+    var harvestedGridUrl = '<c:url value="sub_dealer_agents_grid.jsp"/>';
+    var gridWidth = screen.width/2;
 
 
     function setupLayout() {
@@ -70,7 +71,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(525);
+        layout.cells("a").setWidth(gridWidth);
         var url = '<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>';
         layout.cells("b").attachURL(url);
 
@@ -84,7 +85,7 @@
     function loadSubOrderGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Registered Agro-Dealers");
+        dhxLayoutCenter.cells("a").setText("Registered Contracts");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);
@@ -184,8 +185,8 @@
         }
     }
 
-    function displayDealerDetails(agroDealerId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDealerProfile.jsp"/>?agroDealerId=" + agroDealerId);
+    function displayContractDetails(contractId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDealerProfile.jsp"/>?contractId=" + contractId);
     }
 
     function setFilterMode(filterMode) {

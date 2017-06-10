@@ -215,15 +215,6 @@
             out.println("<cell>");
             out.println(dateFormat.format(effectiveDate));
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(syndicated?"Yes":"No");
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(active?"Yes":"No");
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(contractStatus.toString());
-            out.println("</cell>");
             out.println("</row>");
         }
 

@@ -1,5 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -13,6 +16,28 @@
     <%
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Contract contract  = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+
+        Long agroDealerId = new Long(-1);
+        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+        Long organizationId = currentUser.getOrganizationId();
+        if(Objects.equals(organizationId, contract.getContractorId())){
+            //then the dealer is the client
+            agroDealerId = contract.getClientId();
+        }else if(Objects.equals(organizationId, contract.getClientId())){
+            //then the dealer is the contractor
+            agroDealerId = contract.getContractorId();
+        }
+
+        String productName = contract.getInput().getInputName();
+        Long productId = contract.getInput().getInputId();
+
+        Organization agroDealer = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(agroDealerId).getPayload();
+
+        pageContext.setAttribute("agroDealerId", agroDealerId);
+        pageContext.setAttribute("agroDealer", agroDealer);
+        pageContext.setAttribute("productName", productName);
+        pageContext.setAttribute("productId", productId);
+        pageContext.setAttribute("contractId", contractId);
         pageContext.setAttribute("contract",contract);
     %>
 
@@ -139,7 +164,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${contract.contractId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="performance-dashboard/data/location_stock_levels_data.jsp/location_stock_levels_data.jsp?productId=${contract.contractId}&productId=1"/>","xml");
     }
 
     function doOnLoad() {
@@ -207,7 +232,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="performance-dashboard/sub_contract_dashboard.jsp?contractId=${param.contractId}"/>");
+        var params = "agroDealerId=${agroDealerId}&contractId=${contractId}&productName=${productName}&productId=${productId}";
+        dashboardCell.attachURL("<c:url value="performance-dashboard/sub_contract_dashboard.jsp?"/>"+params);
     }
 
 

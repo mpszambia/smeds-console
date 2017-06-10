@@ -9,6 +9,7 @@
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
@@ -32,6 +33,10 @@
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
+
+
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Long organizationId = currentUser.getOrganizationId();
 
     if (posStart == null) {
         posStart = "0";
@@ -60,7 +65,9 @@
                 " FROM contracts c , organizations client, organizations contractor " +
                 " WHERE c.contractorId = contractor.organizationId " +
                 " AND c.contractStatus = '" +ContractStatus.COMPLETE+"'"+
-                " AND c.clientId = client.organizationId ";
+                " AND c.clientId = client.organizationId "+
+                " AND (c.clientId =   " +organizationId+
+                " OR c.contractorId =    " +organizationId+")";
 
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
 

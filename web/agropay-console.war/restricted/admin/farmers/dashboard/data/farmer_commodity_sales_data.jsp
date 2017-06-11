@@ -1,65 +1,100 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.VirtualStockLevel" %>
-<%@ page import="org.hibernate.Session" %>
-<%@ page import="org.joda.time.DateTime" %>
+<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
 <%
-	Long locationId = Long.valueOf(request.getParameter("locationId"));
-	Long productId = Long.valueOf(request.getParameter("productId"));
-	VirtualStockLevel virtualStockLevel =
-			ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, productId).getPayload();
-
+	Long farmerId = Long.valueOf(request.getParameter("farmerId"));
 	// set content type and xml tag
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");
 	response.setContentType("text/xml");
-	Connection connection = null;
+	Connection connection = DatabaseConnector.getConnection();
 	PreparedStatement statement = null;
 	ResultSet rs = null;
-	Session hbSession = null;
-	long actualQty,incomingQty,outgoingQty,soldQty = 0;
-	DateTime snapshotTime = new DateTime();
+	String purchasesQuery = "  SELECT SUM(purchasePrice)  AS income, MONTH(cp.creationTime) AS saleMonth " +
+			" FROM commodity_purchases cp " +
+			" WHERE cp.deliveredBy = ? " +
+			" GROUP BY saleMonth";
 	try{
-		snapshotTime = new DateTime(virtualStockLevel.getTimeTaken().getTime());
-		// output data in XML format
-		locationId = virtualStockLevel.getLocationId();
+		statement = connection.prepareStatement(purchasesQuery);
+		statement.setLong(1,farmerId);
 		out.println("<data>");
-		actualQty = virtualStockLevel.getActualQty();
-		out.println("<item id='actualQty'>");
-		out.println("<totalVolume>");
-		out.println(actualQty); //show thousands of kwacha
-		out.println("</totalVolume>");
-		out.println("<stockState>");
-		out.println("Actual");
-		out.println("</stockState>");
-		out.println("</item>");
+		rs = statement.executeQuery();
+		Double income;
+		int month;
+		String paymentMonth ="";
+		while(rs.next()){
+			income = rs.getDouble("income");
+			month = rs.getInt("saleMonth");
+			switch (month){
+				case 1:
+					paymentMonth = "Jan";
+					break;
+				case 2:
+					paymentMonth = "Feb";
+					break;
+				case 3:
+					paymentMonth = "Mar";
+					break;
+				case 4:
+					paymentMonth = "Apr";
+					break;
+				case 5:
+					paymentMonth = "May";
+					break;
+				case 6:
+					paymentMonth = "Jun";
+					break;
+				case 7:
+					paymentMonth = "Jul";
+					break;
+				case 8:
+					paymentMonth = "Aug";
+					break;
+				case 9:
+					paymentMonth = "Sep";
+					break;
+				case 10:
+					paymentMonth = "Oct";
+					break;
+				case 11:
+					paymentMonth = "Nov";
+					break;
+				case 12:
+					paymentMonth = "Dec";
+					break;
 
-		incomingQty =  virtualStockLevel.getIncomingQty();
-		out.println("<item id='incomingQty'>");
-		out.println("<totalVolume>");
-		out.println(incomingQty); //show thousands of kwacha
-		out.println("</totalVolume>");
-		out.println("<stockState>");
-		out.println("Incoming");
-		out.println("</stockState>");
-		out.println("</item>");
+				default:
+					break;
 
-		outgoingQty = virtualStockLevel.getOutgoingQty();
-		out.println("<item id='outgoingQty'>");
-		out.println("<totalVolume>");
-		out.println(outgoingQty); //show thousands of kwacha
-		out.println("</totalVolume>");
-		out.println("<stockState>");
-		out.println("Outgoing");
-		out.println("</stockState>");
-		out.println("</item>");
+			}
 
+			out.println("<item>");
+			out.println("<sales>");
+			out.println(CurrencyFormatter.format(income.floatValue(), "###.##"));
+			out.println("</sales>");
+			out.println("<month>");
+			out.println(paymentMonth);
+			out.println("</month>");
+			out.println("</item>");
+
+
+		}
 		out.write("</data>");
-
-
 	}catch(Exception ex){
 		ex.printStackTrace();
+	} finally{
+		try{
+			if(rs!=null)
+				rs.close();
+			if(statement!=null)
+				statement.close();
+			if(connection!=null)
+				connection.close();
+		}catch(SQLException sqe){
+			sqe.printStackTrace();
+		}
 	}
 %>

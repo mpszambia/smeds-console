@@ -6,6 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -17,31 +18,33 @@
   response.addHeader("Pragma","no-cache");
   response.setContentType("text/xml");
 
+
+  Long farmerId = Long.valueOf(request.getParameter("farmerId"));
+
   Connection connection = null;
   PreparedStatement statement = null;
   ResultSet rs = null;
   try{
     // connect to database
     connection = DatabaseConnector.getConnection();
-
     statement = null;
     rs = null;
-
-    String sql = "select sum(pr.qtyReceived) as totalVolume,MONTH(creationTime) AS purchaseMonth " +
-            " from produce_receipts pr " +
-            " where Year(NOW()) = YEAR(creationTime) " +
-            " group by purchaseMonth ORDER BY purchaseMonth";
+    String sql = "  SELECT SUM(rt.transactionTotal)  AS expenditure, MONTH(rt.creationTime) AS purchaseMonth " +
+            " FROM retail_transactions rt " +
+            " WHERE rt.payeeId = ? " +
+            " GROUP BY purchaseMonth";
     // Execute the query
     statement = connection.prepareStatement(sql);
+    statement.setLong(1,farmerId);
     rs = statement.executeQuery();
     int month;
     String paymentMonth ="";
-    long totalVolume = 0;
+    Double expenditure = null;
     // output data in XML format
     out.println("<data>");
     int i = 1;
     while (rs.next()) {
-      totalVolume = rs.getLong("totalVolume");
+      expenditure = rs.getDouble("expenditure");
       month = rs.getInt("purchaseMonth");
       switch (month){
         case 1:
@@ -85,13 +88,13 @@
           break;
 
       }
-      out.println("<item id='" + i + "'>");
-      out.println("<totalYearVolume>");
-      out.println(totalVolume); //show thousands of kwacha
-      out.println("</totalYearVolume>");
-      out.println("<purchaseMonth>");
+      out.println("<item>");
+      out.println("<expenditure>");
+      out.println(CurrencyFormatter.format(expenditure.floatValue(),"###.##")); //show thousands of kwacha
+      out.println("</expenditure>");
+      out.println("<paymentMonth>");
       out.println(paymentMonth);
-      out.println("</purchaseMonth>");
+      out.println("</paymentMonth>");
       out.println("</item>");
       i++;
     }

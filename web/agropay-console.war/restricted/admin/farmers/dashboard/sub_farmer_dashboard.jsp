@@ -17,8 +17,11 @@
     <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
     <meta http-equiv="pragma" content="no-cache" />
 </head>
-<script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
-<link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
+<script src="<c:url value="/dhtmlx_v51/dhtmlxChart_v51_std/codebase/dhtmlxchart.js" />"></script>
+<link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx_v51/dhtmlxChart_v51_std/codebase/dhtmlxchart.css"/>"/>
+<link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx_v51/dhtmlxChart_v51_std/codebase/fonts/font_roboto/roboto.css"/>"/>
+<script src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js" />"></script>
+<script src="<c:url value="/dhtmlx_v51/dhtmlxChart_v51_std/common/testdata.js"/>"></script>
 <script src="<c:url value="/javascript/scripts.js" />"></script>
 <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
 <%
@@ -42,26 +45,45 @@
 
 </style>
 
-<body onload="loadCharts();" style="background-color:${pageColor};">
-
-<div id="refresh" style="margin-top:0; margin-left:0;">
-    <img style="border:1px solid #a4bed4;"
-         onclick="refreshCharts();"
-         onmousedown="buttonDown(this);changeBackColor(this,true);"
-         onmouseup="buttonUp(this);
+<body onload="loadCharts();" style="background-color:#e6f5fb;">
+<table>
+    <tr>
+        <td colspan="2">
+            <img style="border:1px solid #a4bed4;"
+                 onclick="loadCharts();"
+                 onmousedown="buttonDown(this);changeBackColor(this,true);"
+                 onmouseup="buttonUp(this);
          changeBackColor(this,false);"
-         src="<c:url value="/images/icons/refresh.png"/>"
-         alt="refresh the charts"
-         width="24"
-         height="24" >
-</div>
+                 src="<c:url value="/images/icons/refresh.png"/>"
+                 alt="refresh the charts"
+                 width="24"
+                 height="24" ></td>
+    </tr>
+    <tr>
+        <td>Deposits/Withdrawals Ratio</td>
+        <td>Monthly Transaction Activity</td>
+    </tr>
+    <tr>
+        <td><div id="financialPerformanceSummaryPieChart" style="background-color: #ffffff; width:400px;height:250px;border:1px solid #c0c0c0;"></div></td>
+        <td><div id="transactionsSummaryPieChart" style="background-color: #ffffff;width:400px;height:250px;border:1px solid #c0c0c0;"></div></td>
+    </tr>
+    <tr>
+        <td>Agricultural Activity</td>
+        <td>Financial Activity</td>
+    </tr>
+    <tr>
+        <td><div id="commodity_sales_chart_container" style="width:100%;height:250px;background-color:#ffffff;
+border:1px solid #A4BED4;"></div></td>
+        <td><div id="input_purchases_chart_container" style="width:100%;height:250px;background-color:#ffffff;
+border:1px solid #A4BED4;"></div></td>
+    </tr>
+</table>
 
-<%--below--%>
-<div id="commodity_sales_chart_container" style="display: block; width:97%;height:45%;background-color:#ffdde1;
-border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div>
- <%--adjacent--%>
-<div id="input_purchases_chart_container" style=" display: block; width:97%;height:45%;background-color:#c3ff90;
-border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div>
+
+<%--adjacent--%>
+
+</body>
+
 <script type="text/javascript">
 
 
@@ -70,15 +92,17 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
     var commoditySalesDataUrl = '<c:url value="data/farmer_commodity_sales_data.jsp"/>';
     var inputPurchasesDataUrl = '<c:url value="data/farmer_input_purchases_data.jsp"/>';
+    var monthly_transaction_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=monthly"/>';
+    var transaction_summary_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=summary"/>';
 
     var searchProvince = 5;
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
-    var inputPurchasesChart, nationalVolumeChart, yearVolumeChart, commoditySalesChart;
+    var expenditureChart,incomeChart, financialPerformanceSummaryPieChart,transactionsSummaryPieChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
+
 
     function changeBackColor(element,state){
         if(state){
@@ -93,36 +117,71 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
      *
      */
     function loadCharts(){
+
         try {
-            loadCommoditySalesChart('${param.farmerId}');
-            loadInputPurchasesChart('${param.farmerId}');
+            loadFinancialPerformanceSummaryChart();
+            loadProductivityTimelineChart('${param.farmerId}');
+            loadFinancialTimelineChart('${param.farmerId}');
         }catch(err) {
-           alert(err.message);
+            alert(err.message);
         }
     }
 
-    function refreshCharts(){
-        loadCommoditySalesChart();
-        loadInputPurchasesChart();
+
+    function loadFinancialPerformanceSummaryChart(){
+
+        if(financialPerformanceSummaryPieChart){
+            financialPerformanceSummaryPieChart.destructor();
+        }
+        financialPerformanceSummaryPieChart = new dhtmlXChart({
+            view:"pie3D",
+            container:"financialPerformanceSummaryPieChart",
+            value:"#total#",
+            color:"#color#",
+            label:"#activity#",
+            pieInnerText:"#total#",
+            shadow:0
+        });
+        financialPerformanceSummaryPieChart.load(transaction_summary_datasetUrl,function(){
+
+        });
+
+        if(transactionsSummaryPieChart){
+            transactionsSummaryPieChart.destructor();
+        }
+
+        transactionsSummaryPieChart = new dhtmlXChart({
+            view:"pie3D",
+            container:"transactionsSummaryPieChart",
+            value:"#transactions#",
+            color:"#color#",
+            tooltip:"#month#",
+            label:"#month#",
+            pieInnerText:"#transactions#",
+            shadow:0
+        });
+        transactionsSummaryPieChart.load(monthly_transaction_datasetUrl,function(){
+
+        });
 
     }
 
     /*New Chart for receipt volume*/
-    function loadInputPurchasesChart(id){
+    function loadFinancialTimelineChart(id){
 
-        if(inputPurchasesChart){
-            inputPurchasesChart.destructor();
+        if(expenditureChart){
+            expenditureChart.destructor();
         }
 
-        inputPurchasesChart =  new dhtmlXChart({
+        expenditureChart =  new dhtmlXChart({
             view:"bar",
             width:60,
             container:"input_purchases_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
+            value:"#expenditure#",
+            color:"#E74C3C",
             radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
+            label:"#expenditure#",
+            tooltip: "#expenditure#",
             item:{
                 borderColor:"#ffffff",
                 color:"#000000"
@@ -132,43 +191,43 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
                 width:10
             },
             xAxis:{
-                title: "Purchases ",
-                template: "#stockState#",
+                title: "Retail Expenditure ",
+                template: "#paymentMonth#",
                 lines: true
             },
 
             yAxis:{
                 start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:200000,
+                step:50000,
+                title:"&nbsp;&nbsp;Kwacha",
                 lines:true
             }
 
         });
-        inputPurchasesChart.load(inputPurchasesDataUrl + "?farmerId=" + id,"xml");
+        expenditureChart.load(inputPurchasesDataUrl + "?farmerId=" + id,"xml");
     }
 
 
-    function loadCommoditySalesChart(id){
-        if(commoditySalesChart){
-            commoditySalesChart.destructor();
+    function loadProductivityTimelineChart(id){
+        if(incomeChart){
+            incomeChart.destructor();
         }
 
-        if(inputPurchasesChart){
-            inputPurchasesChart.destructor();
-            inputPurchasesChart = null;
+        if(expenditureChart){
+            expenditureChart.destructor();
+            expenditureChart = null;
         }
 
 
-        commoditySalesChart =  new dhtmlXChart({
+        incomeChart =  new dhtmlXChart({
             view:"bar",
             width:60,
             container:"commodity_sales_chart_container",
-            value:"#volume#",
-            color:"#69C47A",
+            value:"#sales#",
+            color:"#2ECC71",
             radius:0,
-            label:"#volume#",
+            label:"#sales#",
             tooltip: "Click to view further details",
 
             item:{
@@ -182,8 +241,8 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
 
 
             xAxis:{
-                title: "Sales" ,
-                template: "#locationCode#",
+                title: "Crop Income" ,
+                template: "#month#",
                 lines: true
 
             },
@@ -192,16 +251,13 @@ border:1px solid #A4BED4;float:left;margin-left:10px;margin-bottom: 20px;"></div
                 start:0,
                 end:1000,
                 step:100,
-                title:"&nbsp;&nbsp;Tonnes",
+                title:"&nbsp;&nbsp;Kwacha",
                 lines:true
             }
 
 
         });
-
-        commoditySalesChart.load(commoditySalesDataUrl + "?farmerId=" + id,"xml");
+        incomeChart.load(commoditySalesDataUrl + "?farmerId=" + id,"xml");
     }
 </script>
-
-</body>
 </html>

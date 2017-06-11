@@ -59,6 +59,7 @@
     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
+    session.setAttribute("farmerTransactions",savingsAccountTransactions);
 
 
 %>
@@ -161,7 +162,6 @@
                 <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                     <tr>
                         <td valign="top" colspan="2">
-                            <BR>
                             <ul>
                                 <b>Financial Profile:</b>
                                 <hr/>
@@ -177,7 +177,6 @@
                     </tr>
                     <tr>
                         <td valign="top" colspan="2">
-                            <BR>
                             <ul>
                                 <b>Transaction History:</b>
                                 <hr/>

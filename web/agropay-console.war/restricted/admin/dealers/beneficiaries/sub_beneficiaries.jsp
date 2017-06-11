@@ -122,10 +122,10 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep", 7);
+     /*   toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnCreateBeneficiary', 8, "&nbsp;Create New Farmer", "people_recipient_add.png",
                 "people_recipient_add.png");
-        toolbar.setItemToolTip('btnCreateBeneficiary', 'Create a Farmer');
+        toolbar.setItemToolTip('btnCreateBeneficiary', 'Create a Farmer');*/
 
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnPrintAllFarmers', 10, "&nbsp;Print Farmers", "beneficiary.png",

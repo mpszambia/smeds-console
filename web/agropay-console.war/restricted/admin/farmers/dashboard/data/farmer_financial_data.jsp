@@ -114,31 +114,61 @@
         out.write("</data>");
 
       }else if(dataRequested.contains(summaryTransactionsRequest)){
+        String scheme = request.getParameter("scheme");
+        if(scheme.contains("FISP")){
 
-        out.println("<data>");
-        out.println("<item>");
-        out.println("<total>");
-        out.println(CurrencyFormatter.format(savingsAccountTransactions.getSummary().getTotalDeposits().floatValue(),"######.##"));
-        out.println("</total>");
-        out.println("<activity>");
-        out.println("Deposits");
-        out.println("</activity>");
-        out.println("<color>");
-        out.println("#2ECC71");
-        out.println("</color>");
-        out.println("</item>");
-        out.println("<item>");
-        out.println("<total>");
-        out.println(CurrencyFormatter.format(savingsAccountTransactions.getSummary().getTotalWithdrawals().floatValue(),"######.##"));
-        out.println("</total>");
-        out.println("<activity>");
-        out.println("Withdrawals");
-        out.println("</activity>");
-        out.println("<color>");
-        out.println("#E74C3C");
-        out.println("</color>");
-        out.println("</item>");
-        out.write("</data>");
+          out.println("<data>");
+          out.println("<item>");
+          out.println("<total>");
+          out.println(CurrencyFormatter.format(savingsAccountTransactions.getSummary().getTotalDeposits().floatValue(), "######.##"));
+          out.println("</total>");
+          out.println("<activity>");
+          out.println("Deposits");
+          out.println("</activity>");
+          out.println("<color>");
+          out.println("#2ECC71");
+          out.println("</color>");
+          out.println("</item>");
+          out.println("<item>");
+          out.println("<total>");
+          out.println(CurrencyFormatter.format(savingsAccountTransactions.getSummary().getTotalWithdrawals().floatValue(), "######.##"));
+          out.println("</total>");
+          out.println("<activity>");
+          out.println("Withdrawals");
+          out.println("</activity>");
+          out.println("<color>");
+          out.println("#E74C3C");
+          out.println("</color>");
+          out.println("</item>");
+          out.write("</data>");
+
+        }else {
+
+          out.println("<data>");
+          out.println("<item>");
+          out.println("<total>");
+          out.println(CurrencyFormatter.format(savingsAccountTransactions.getSummary().getTotalDeposits().floatValue(), "######.##"));
+          out.println("</total>");
+          out.println("<activity>");
+          out.println("Deposits");
+          out.println("</activity>");
+          out.println("<color>");
+          out.println("#2ECC71");
+          out.println("</color>");
+          out.println("</item>");
+          out.println("<item>");
+          out.println("<total>");
+          out.println(CurrencyFormatter.format(savingsAccountTransactions.getSummary().getTotalWithdrawals().floatValue(), "######.##"));
+          out.println("</total>");
+          out.println("<activity>");
+          out.println("Withdrawals");
+          out.println("</activity>");
+          out.println("<color>");
+          out.println("#E74C3C");
+          out.println("</color>");
+          out.println("</item>");
+          out.write("</data>");
+        }
       }
 
   } catch (Throwable exception) {

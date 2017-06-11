@@ -62,10 +62,12 @@
     <tr>
         <td>Deposits/Withdrawals Ratio</td>
         <td>Monthly Transaction Activity</td>
+        <td>Scheme Contributions</td>
     </tr>
     <tr>
-        <td><div id="financialPerformanceSummaryPieChart" style="background-color: #ffffff; width:400px;height:250px;border:1px solid #c0c0c0;"></div></td>
-        <td><div id="transactionsSummaryPieChart" style="background-color: #ffffff;width:400px;height:250px;border:1px solid #c0c0c0;"></div></td>
+        <td><div id="financialPerformanceSummaryPieChart" style="background-color: #ffffff; width:375px;height:250px;border:1px solid #c0c0c0;"></div></td>
+        <td><div id="transactionsSummaryPieChart" style="background-color: #ffffff;width:375px;height:250px;border:1px solid #c0c0c0;"></div></td>
+        <td><div id="schemeContributionPieChart" style="background-color: #ffffff;width:375px;height:250px;border:1px solid #c0c0c0;"></div></td>
     </tr>
     <tr>
         <td>Agricultural Activity</td>
@@ -75,6 +77,8 @@
         <td><div id="commodity_sales_chart_container" style="width:100%;height:250px;background-color:#ffffff;
 border:1px solid #A4BED4;"></div></td>
         <td><div id="input_purchases_chart_container" style="width:100%;height:250px;background-color:#ffffff;
+border:1px solid #A4BED4;"></div></td>
+        <td><div id="scheme_activity_chart_container" style="width:100%;height:250px;background-color:#ffffff;
 border:1px solid #A4BED4;"></div></td>
     </tr>
 </table>
@@ -93,13 +97,14 @@ border:1px solid #A4BED4;"></div></td>
     var commoditySalesDataUrl = '<c:url value="data/farmer_commodity_sales_data.jsp"/>';
     var inputPurchasesDataUrl = '<c:url value="data/farmer_input_purchases_data.jsp"/>';
     var monthly_transaction_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=monthly"/>';
-    var transaction_summary_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=summary"/>';
+    var scheme_contribution_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=summary&scheme=FISP"/>';
+    var transaction_summary_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=summary&scheme=NONE"/>';
 
     var searchProvince = 5;
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var expenditureChart,incomeChart, financialPerformanceSummaryPieChart,transactionsSummaryPieChart;
+    var expenditureChart,incomeChart,schemeActivityChart, financialPerformanceSummaryPieChart,transactionsSummaryPieChart,schemeContributionPieChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
@@ -120,8 +125,9 @@ border:1px solid #A4BED4;"></div></td>
 
         try {
             loadFinancialPerformanceSummaryChart();
-            loadProductivityTimelineChart('${param.farmerId}');
-            loadFinancialTimelineChart('${param.farmerId}');
+            loadAgricultureActivityChart('${param.farmerId}');
+            loadFinancialActivityChart('${param.farmerId}');
+            loadSchemeActivityChart('${param.farmerId}');
         }catch(err) {
             alert(err.message);
         }
@@ -164,10 +170,28 @@ border:1px solid #A4BED4;"></div></td>
 
         });
 
+        if(schemeContributionPieChart){
+            schemeContributionPieChart.destructor();
+        }
+
+        schemeContributionPieChart = new dhtmlXChart({
+            view:"pie3D",
+            container:"schemeContributionPieChart",
+            value:"#total#",
+            color:"#color#",
+            label:"#activity#",
+            pieInnerText:"#total#",
+            shadow:0
+        });
+        schemeContributionPieChart.load(scheme_contribution_datasetUrl,function(){
+
+        });
+
     }
 
+
     /*New Chart for receipt volume*/
-    function loadFinancialTimelineChart(id){
+    function loadFinancialActivityChart(id){
 
         if(expenditureChart){
             expenditureChart.destructor();
@@ -209,14 +233,11 @@ border:1px solid #A4BED4;"></div></td>
     }
 
 
-    function loadProductivityTimelineChart(id){
+    function loadAgricultureActivityChart(id){
+
         if(incomeChart){
             incomeChart.destructor();
-        }
-
-        if(expenditureChart){
-            expenditureChart.destructor();
-            expenditureChart = null;
+            incomeChart = null;
         }
 
 
@@ -258,6 +279,52 @@ border:1px solid #A4BED4;"></div></td>
 
         });
         incomeChart.load(commoditySalesDataUrl + "?farmerId=" + id,"xml");
+    }
+    function loadSchemeActivityChart(id){
+
+        if(schemeActivityChart){
+            schemeActivityChart.destructor();
+        }
+
+
+        schemeActivityChart =  new dhtmlXChart({
+            view:"bar",
+            width:60,
+            container:"scheme_activity_chart_container",
+            value:"#sales#",
+            color:"#2ECC71",
+            radius:0,
+            label:"#sales#",
+            tooltip: "Click to view further details",
+
+            item:{
+                borderColor:"#ffffff",
+                color:"#000000"
+            },
+            line:{
+                color:"#ff9900",
+                width:3
+            },
+
+
+            xAxis:{
+                title: "Crop Income" ,
+                template: "#month#",
+                lines: true
+
+            },
+
+            yAxis:{
+                start:0,
+                end:1000,
+                step:100,
+                title:"&nbsp;&nbsp;Kwacha",
+                lines:true
+            }
+
+
+        });
+        schemeActivityChart.load(commoditySalesDataUrl + "?farmerId=" + id,"xml");
     }
 </script>
 </html>

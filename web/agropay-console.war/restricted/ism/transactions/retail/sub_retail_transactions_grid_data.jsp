@@ -28,8 +28,10 @@
     Connection connection = null;
     Statement statement = null;
     PreparedStatement customerPreparedStatement = null;
+    PreparedStatement beneficiaryPreparedStatement = null;
     ResultSet customerResultSet = null;
     String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
+    String beneficiaryQuery = "Select firstName,lastName from beneficiaries where beneficiaryId = ? ";
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
@@ -53,12 +55,11 @@
     try {
 
         customerPreparedStatement = connection.prepareStatement(customerQuery);
+        beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT tt.*, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
+                "SELECT tt.*, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName " +
                         " FROM retail_transactions tt " +
-                        " LEFT JOIN  beneficiaries b " +
-                        " ON b.beneficiaryId = tt.payeeId " +
                         " LEFT JOIN  users u " +
                         " ON u.userId = tt.createdBy " +
                         " LEFT JOIN  schemes s " +
@@ -127,8 +128,14 @@
                 card = StringUtils.leftPad(card, 5, "0");
                 locationName = "Online Store";
             }else{
-                first = resultSet.getString("firstName");
-                last = resultSet.getString("lastName");
+
+                beneficiaryPreparedStatement.setLong(1, payeeId);
+                customerResultSet = beneficiaryPreparedStatement.executeQuery();
+                while (customerResultSet.next()) {
+                    //the payeeId is not a beneficiary, but a web customer
+                    first = customerResultSet.getString("firstName");
+                    last = customerResultSet.getString("lastName");
+                }
                 if(!Objects.equals(card, "UNKNOWN")){
                     card = characterMasker.maskString(4,card,4,'*');
                 }

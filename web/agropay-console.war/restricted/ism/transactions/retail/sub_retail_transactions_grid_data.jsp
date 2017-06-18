@@ -12,6 +12,7 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.TransactionPlatform" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.CharacterMasker" %>
+<%@ page import="org.apache.commons.lang3.StringUtils" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -113,7 +114,7 @@
             receiptNumber = resultSet.getString("receiptNumber");
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
-            System.out.println("terminalId = " + terminalId);
+            card = resultSet.getString("account");
             if(terminalId.contains(TransactionPlatform.STORE.getType())) {
                 customerPreparedStatement.setLong(1, payeeId);
                 customerResultSet = customerPreparedStatement.executeQuery();
@@ -123,19 +124,17 @@
                     last = customerResultSet.getString("lastName");
                 }
                 terminalId = TransactionPlatform.STORE.getReadableValue();
+                card = StringUtils.leftPad(card, 5, "0");
+                locationName = "Online Store";
             }else{
                 first = resultSet.getString("firstName");
                 last = resultSet.getString("lastName");
+                if(!Objects.equals(card, "UNKNOWN")){
+                    card = characterMasker.maskString(4,card,4,'*');
+                }
             }
-
 
             schemeName = resultSet.getString("schemeName");
-
-            card = resultSet.getString("account");
-            if(!Objects.equals(card, "UNKNOWN")){
-                card = characterMasker.maskString(4,card,4,'*');
-            }
-
             transactionTotal = resultSet.getDouble("transactionTotal");
             cashierFirst = resultSet.getString("cashierFirst");
             cashierLast = resultSet.getString("cashierLast");

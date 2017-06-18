@@ -9,13 +9,11 @@
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.TransactionPlatform" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.CharacterMasker" %>
 <%@ page import="org.joda.time.DateTime" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Objects" %>
 
@@ -28,6 +26,9 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement customerPreparedStatement = null;
+    ResultSet customerResultSet = null;
+    String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
@@ -47,10 +48,13 @@
     GlobalTransactionStatus currentStatus = null;
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
+
     try {
+
+        customerPreparedStatement = connection.prepareStatement(customerQuery);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT tt.*, l.locationName,u.firstName as ufirst, u.lastName as ulast, IFNULL(s.schemeName,'-') as schemeName , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
+                "SELECT tt.*, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
                         " FROM retail_transactions tt " +
                         " LEFT JOIN  beneficiaries b " +
                         " ON b.beneficiaryId = tt.payeeId " +
@@ -95,8 +99,8 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
-        long transactionId, qty;
-        String ulast,ufirst,first, last,card, receiptNumber, locationName, terminalId, schemeName;
+        long transactionId, qty,payeeId;
+        String cashierLast,cashierFirst,first = null, last = null,card, receiptNumber, locationName, terminalId, schemeName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -105,22 +109,36 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             transactionId = resultSet.getLong("transactionId");
+            payeeId = resultSet.getLong("payeeId");
             receiptNumber = resultSet.getString("receiptNumber");
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
+            System.out.println("terminalId = " + terminalId);
+            if(terminalId.contains(TransactionPlatform.STORE.getType())) {
+                customerPreparedStatement.setLong(1, payeeId);
+                customerResultSet = customerPreparedStatement.executeQuery();
+                while (customerResultSet.next()) {
+                    //the payeeId is not a beneficiary, but a web customer
+                    first = customerResultSet.getString("firstName");
+                    last = customerResultSet.getString("lastName");
+                }
+                terminalId = TransactionPlatform.STORE.getReadableValue();
+            }else{
+                first = resultSet.getString("firstName");
+                last = resultSet.getString("lastName");
+            }
 
 
             schemeName = resultSet.getString("schemeName");
-            first = resultSet.getString("firstName");
-            last = resultSet.getString("lastName");
+
             card = resultSet.getString("account");
             if(!Objects.equals(card, "UNKNOWN")){
                 card = characterMasker.maskString(4,card,4,'*');
             }
 
             transactionTotal = resultSet.getDouble("transactionTotal");
-            ufirst = resultSet.getString("ufirst");
-            ulast = resultSet.getString("ulast");
+            cashierFirst = resultSet.getString("cashierFirst");
+            cashierLast = resultSet.getString("cashierLast");
             status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             currentStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
@@ -169,7 +187,7 @@
             out.println(CurrencyFormatter.format(transactionTotal,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(ufirst+" "+ulast);
+            out.println(cashierFirst+" "+cashierLast);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
@@ -192,6 +210,12 @@
                 statement.close();
             if (connection != null)
                 connection.close();
+            if(customerResultSet!=null){
+                customerResultSet.close();
+            }
+            if(customerPreparedStatement!=null){
+                customerPreparedStatement.close();
+            }
 
 
         } catch (SQLException sqe) {

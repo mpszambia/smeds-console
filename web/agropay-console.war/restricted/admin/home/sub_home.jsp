@@ -108,8 +108,9 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
+        dhxTabbar.addTab("schemeTab", "Schemes Dashboard", "150px");
         dhxTabbar.addTab("dashboardTab", "Input Supply Dashboard", "200px");
-        dhxTabbar.addTab("schemeTab", "Scheme Dashboard", "150px");
+
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpSchemeTab('schemeTab',dhxTabbar);

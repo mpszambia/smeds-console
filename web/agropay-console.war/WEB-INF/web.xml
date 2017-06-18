@@ -64,6 +64,13 @@
         <!--<param-value>QOzL5t9a</param-value>-->
         <param-value>kamp*321</param-value>
     </context-param>
+    <context-param>
+        <description>
+            Google maps API Key
+        </description>
+        <param-name>google-api-key</param-name>
+        <param-value>AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA</param-value>
+    </context-param>
     <welcome-file-list>
         <welcome-file>/index.jsp</welcome-file>
     </welcome-file-list>

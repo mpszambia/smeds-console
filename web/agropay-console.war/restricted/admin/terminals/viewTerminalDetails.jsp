@@ -11,8 +11,8 @@
     Terminal terminal = ConsoleApplicationCore.getInstance().getTerminalResource().getTerminal(terminalId).getPayload();
     List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
     pageContext.setAttribute("terminal", terminal);
-    pageContext.setAttribute("longitude", terminal.getCurrentLongitude());
-    pageContext.setAttribute("latitude", terminal.getCurrentLatitude());
+    pageContext.setAttribute("longitude", terminal.getLongitude());
+    pageContext.setAttribute("latitude", terminal.getLatitude());
     pageContext.setAttribute("displayMap", terminal.objectValid());
     pageContext.setAttribute("mapTextColor", "black");
     pageContext.setAttribute("organizations", organizationList);
@@ -49,7 +49,6 @@
     <script type="text/javascript">
 
         var terminalLocation = new google.maps.LatLng(${latitude},${longitude});
-
 
         function doOnLoad() {
             if(${displayMap}) {

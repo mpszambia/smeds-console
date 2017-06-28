@@ -2,7 +2,9 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -37,6 +39,14 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
+
+        List<OrganizationType> organizationTypes =  new ArrayList<OrganizationType>();
+        Collections.addAll(organizationTypes, OrganizationType.values());
+        organizationTypes.remove(OrganizationType.UNKNOWN);
+        pageContext.setAttribute("organizationTypes", organizationTypes);
+
+
         Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
         List<Organization> organizations = new ArrayList<Organization>();
         organizations.add(organization);
@@ -70,7 +80,25 @@
                         <table>
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="commodityTrader">Commodity Trader:<em><font
+                                    <label for="organizationType">Organization Type:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td width="40%">
+                                    <select id="organizationType"
+                                            name="organizationType"
+                                            onchange="loadOrganizationsOfType(this.value);"
+                                            size="1"
+                                            tabindex="2">
+                                        <option value="-1">-Select Type-</option>
+                                        <c:forEach items="${organizationTypes}" var="data">
+                                            <option value="${data.type}">${data.name}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="commodityTrader">Commodity Provider:<em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
@@ -156,6 +184,53 @@
     function initiateValidator() {
         frmValidator = new Validator("createInputForm");
         frmValidator.EnableMsgsTogether();
+    }
+
+
+    function loadOrganizationsOfType(organizationType){
+
+        var clientIdField = document.getElementById("clientId");
+        removeSelectionOptions(clientIdField);
+        var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Client-";
+                        clientIdField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            clientIdField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+
+            }
+        };
+        ajaxRequest.open("GET", submitUrl, true);
+        ajaxRequest.send(null);
+
     }
 
 

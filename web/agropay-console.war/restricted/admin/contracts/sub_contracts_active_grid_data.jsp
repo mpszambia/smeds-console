@@ -68,7 +68,7 @@
         String commodityNameQuery = " SELECT ct.commodityName " +
                 " FROM commodities_catalog cct, commodities ct, contract_commodities cc " +
                 " WHERE cct.commodityId = ct.commodityId " +
-                " AND cct.commodityCatalogId = cc.commodityCatalogId " +
+                " AND cct.commodityId = cc.commodityId " +
                 " AND cc.contractId = ?";
 
         String inputNameQuery = " SELECT inp.inputName " +

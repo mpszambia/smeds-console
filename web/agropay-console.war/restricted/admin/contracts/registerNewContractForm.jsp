@@ -1,8 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.*" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.Date" %>
@@ -43,6 +40,12 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
         Boolean global = Boolean.valueOf(request.getParameter("global"));
+
+        List<OrganizationType> organizationTypes =  new ArrayList<OrganizationType>();
+        Collections.addAll(organizationTypes,OrganizationType.values());
+        organizationTypes.remove(OrganizationType.UNKNOWN);
+        pageContext.setAttribute("organizationTypes", organizationTypes);
+
 
         List<ProductType> productTypes = new ArrayList<ProductType>();
         Collections.addAll(productTypes, ProductType.values());
@@ -105,6 +108,24 @@
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                             <legend>Contract Details</legend>
                             <table>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="clientType">Client Type:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td width="40%">
+                                        <select id="clientType"
+                                                name="clientType"
+                                                onchange="loadOrganizationsOfType(this.value);"
+                                                size="1"
+                                                tabindex="2">
+                                            <option value="-1">-Select Type-</option>
+                                            <c:forEach items="${organizationTypes}" var="data">
+                                                <option value="${data.type}">${data.name}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                </tr>
                                 <tr>
                                     <td width="40%" align="right">
                                         <label for="clientId">Contract Client:<em><font
@@ -373,6 +394,52 @@
         field.disabled = false;
     }
 
+    function loadOrganizationsOfType(organizationType){
+
+        var clientIdField = document.getElementById("clientId");
+        removeOptions(clientIdField);
+        var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Client-";
+                        clientIdField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            clientIdField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+
+            }
+        };
+        ajaxRequest.open("GET", submitUrl, true);
+        ajaxRequest.send(null);
+
+    }
+
     function loadProductContractTypes(field){
         //adjust the labels relating to the selected value
         var contractType = field.options[field.selectedIndex].innerHTML;
@@ -567,6 +634,11 @@
         var syndicatedField = document.getElementById("syndicated");
         if(syndicatedField.checked){
             isSyndicated = true;
+        }
+        if(contractType=='COMMODITY_SUPPLY' || contractType == 'COMMODITY_PURCHASING'){
+            commodityCatalogId =  productId;
+        }else if(contractType=='INPUT_SUPPLY' || contractType == 'INPUT_DISTRIBUTION'){
+
         }
 
         var params = 'commodityCatalogId='+commodityCatalogId+'&uom='+uom+'&isSyndicated='+isSyndicated+'&productType='+productType+'&clientId='+clientId+'&contractorId='+contractorId+'&productId='+productId+'&contractType='+contractType

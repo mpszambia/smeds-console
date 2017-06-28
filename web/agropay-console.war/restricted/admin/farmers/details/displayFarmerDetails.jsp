@@ -3,9 +3,9 @@
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
+<%@ page import="com.mps.fis.core.dto.transactions.savings.Timeline" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.Transaction" %>
 <%@ page import="com.mps.fis.core.util.io.DateHelper" %>
-<%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html" %>
@@ -17,6 +17,9 @@
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = false;
+    SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
+    Date activationDate = null;
+
     try {
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
         RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
@@ -28,21 +31,28 @@
                     if (completeAccountTransactions.getPayload() != null) {
                         savingsAccountTransactions = completeAccountTransactions.getPayload();
                     }
+                    Timeline timeLine = savingsAccountTransactions.getTimeline();
+                    if(timeLine!=null) {
+                        activationDate = DateHelper.toDate(timeLine.getActivatedOnDate());
+                        pageContext.setAttribute("activationDate", sdf.format(activationDate));
+                        session.setAttribute("farmerTransactions",savingsAccountTransactions);
+                        pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
+                        pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
+                        pageContext.setAttribute("account", savingsAccountTransactions);
+                    }
                 } else {
-                    System.err.println("restResponse = " + completeAccountTransactions.getMessage());
+                    System.err.println("restResponse ==> " + completeAccountTransactions.getMessage());
                 }
             }
         }else{
-            System.err.println("registeredResponse.getMessage() = " + registeredResponse.getMessage());
+            System.err.println("registeredResponse.getMessage() ==> " + registeredResponse.getMessage());
         }
 
     } catch (Throwable exception) {
         exception.printStackTrace();
     }
 
-    SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
-    Date activationDate = null;
-    activationDate = DateHelper.toDate(savingsAccountTransactions.getTimeline().getActivatedOnDate());
+
     //change the format for transactions now
     sdf = new SimpleDateFormat("dd/MM/yyyy");
     String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
@@ -53,13 +63,9 @@
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
-    pageContext.setAttribute("account", savingsAccountTransactions);
-    pageContext.setAttribute("activationDate", sdf.format(activationDate));
-    pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
-    pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
-    session.setAttribute("farmerTransactions",savingsAccountTransactions);
+
 
 
 %>
@@ -134,7 +140,7 @@
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
-                            <li>&nbsp;&nbsp;Gender: <%=Gender.valueOf(((Beneficiary)pageContext.getAttribute("beneficiary")).getGender())%></li>
+                            <li>&nbsp;&nbsp;Gender: <%=((Beneficiary)pageContext.getAttribute("beneficiary")).getGender()%></li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                             <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>
 

@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
-<%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -41,10 +40,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery =
-                "select b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
-                        " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
-                        " where b.town = t.townId " +
-                        " AND bmn.beneficiaryId = b.beneficiaryId";
+                "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime " +
+                        " FROM beneficiaries b " +
+                        " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
+                        " LEFT JOIN towns t ON  t.townId  = b.town ";
         String userConstraint = "";
         farmersQuery += userConstraint;
 
@@ -101,17 +100,14 @@
             }
             if(gender==null||gender.length()<1){
                 gender = "Unknown";
-            }else{
-                gender = Gender.resolve(gender).toString();
             }
-
 
             if (bankAccountReferenceId>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-             String fullName =  firstName +" "+lastName;
+            String fullName =  firstName +" "+lastName;
             out.println("<row id='" + beneficiaryId + "'>");
             out.println("<cell>");
             out.println(img);

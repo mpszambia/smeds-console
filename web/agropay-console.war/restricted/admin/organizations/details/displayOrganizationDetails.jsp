@@ -7,14 +7,18 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
+<%@ page import="com.mps.fis.core.util.io.DateHelper" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
+<%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
+    SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
     Town town = new Town();
     final Long organizationId = Long.valueOf((request.getParameter("organizationId")));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
@@ -25,6 +29,7 @@
     String longitude = "0";
     String latitude = "0";
     String mapTextColor = "";
+    Date dateOpened = new Date();
     if(headOffice.objectValid()) {
         long townId = headOffice.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
@@ -45,6 +50,8 @@
                 if (completeAccountTransactions.isSuccess()) {
                     if (completeAccountTransactions.getPayload() != null) {
                         savingsAccountTransactions = completeAccountTransactions.getPayload();
+                        dateOpened = DateHelper.toDate(savingsAccountTransactions.getTimeline().getActivatedOnDate());
+
                     }
                 } else {
                     System.err.println("restResponse = " + completeAccountTransactions.getMessage());
@@ -69,6 +76,7 @@
     pageContext.setAttribute("organizationTypes", types);
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("account", savingsAccountTransactions);
+    pageContext.setAttribute("dateOpened", sdf.format(dateOpened));
     pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
 
@@ -581,7 +589,7 @@
                                         <tr style="vertical-align: top;">
                                             <td style="width:20px;"></td>
                                             <td style="width: 40%; vertical-align: top;">Date Activated:</td>
-                                            <td>${account.timeline.activatedOnDate}</td>
+                                            <td>${dateOpened}</td>
                                         </tr>
                                         <tr style="vertical-align: top;">
                                             <td style="width: 20px;"></td>

@@ -23,6 +23,7 @@
     String pocEmail = request.getParameter("pocEmail");
     String pointOfContact = request.getParameter("pointOfContact");
     String organizationType = request.getParameter("type");
+    System.out.println("organizationType = " + organizationType);
     String street = request.getParameter("street");
     Long townId = Long.valueOf(request.getParameter("townId"));
 

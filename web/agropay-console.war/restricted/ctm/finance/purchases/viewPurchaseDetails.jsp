@@ -149,7 +149,7 @@
                             <hr/>
                             <li>&nbsp;&nbsp;Product: ${commodityPurchase.commodity.commodityName}</li>
                             <li>&nbsp;&nbsp;Qty Received: ${commodityPurchase.qtyReceived}</li>
-                            <li>&nbsp;&nbsp;Crop Value: K${cropValue}</li>
+                            <li>&nbsp;&nbsp;Product Value: K${cropValue}</li>
                         </ul>
                     </td>
                 </tr>

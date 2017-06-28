@@ -41,6 +41,7 @@
         List<Organization> organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
         List<ServicesType> servicesTypes = new ArrayList<ServicesType>();
         Collections.addAll(servicesTypes, ServicesType.values());
+
         pageContext.setAttribute("organizations", organizations);
         pageContext.setAttribute("serviceTypes", servicesTypes);
         pageContext.setAttribute("currentUser", currentUser);

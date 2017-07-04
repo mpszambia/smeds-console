@@ -117,7 +117,7 @@
 
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpProductsTab('productsTab',dhxTabbar);
-        setUpApplicationsTab('applicationsTab',dhxTabbar);
+        setUpProductApplicationsTab('applicationsTab',dhxTabbar);
 
 
         /*run the following code to make the tabs look good*/
@@ -142,22 +142,14 @@
         productsCell = dhxProductsTab.cells('a');
         productsCell.hideHeader();
         productsCell.attachURL("<c:url value="productCatalog/sub_fsm_product_catalog.jsp?moduleIcon=${param.moduleIcon}"/>");
-
     }
 
 
-    function setUpApplicationsTab(name,tabbar) {
+    function setUpProductApplicationsTab(name,tabbar) {
         dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
         purchasesCell = dhxPurchasesTab.cells('a');
         purchasesCell.hideHeader();
         purchasesCell.attachURL("<c:url value="applications/sub_purchases.jsp?moduleImage=cashier.png"/>");
-    }
-
-    function setUpFundsManagementTab(name,tabbar) {
-        dhxFundsManagementTab = tabbar.cells(name).attachLayout("1C");
-        fundsManagementCell = dhxFundsManagementTab.cells('a');
-        fundsManagementCell.hideHeader();
-        fundsManagementCell.attachURL("<c:url value="funds-management/sub_funds_management.jsp?moduleImage=cashier.png"/>");
     }
 
     function setActiveTab(tabbar){

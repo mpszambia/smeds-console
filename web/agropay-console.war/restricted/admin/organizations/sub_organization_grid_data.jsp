@@ -62,9 +62,6 @@
     }
 
     try {
-        orderBy = " ORDER BY organizationType ASC ";
-        constraints += orderBy;
-
         String town = "";
         long locationId;
         String locationName;

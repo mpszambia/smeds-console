@@ -9,6 +9,10 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="util" uri="mps-util" %>
+<%
+    String productType = FinancialProductType.SCHEME_LOAN.getType();
+    pageContext.setAttribute("productType",productType);
+%>
 
 <util:noCache/>
 <html>
@@ -71,10 +75,17 @@
             toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
             toolbar.disableItem("btnSearch");
             toolbar.addInput("searchText", 2, "", 200);
+
             toolbar.setItemToolTip('btnSearch', 'Search for a work package');
             toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
             toolbar.addSeparator("sep1", 3);
-            toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
+
+            toolbar.addButton('btnAdd', 4, "Add", "add_button.png", "add_button_off.png");
+            toolbar.setItemToolTip('btnAdd', 'Add a new scheme loan product');
+            toolbar.addSeparator("sep", 5);
+
+
+            toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
             toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
 
             toolbar.attachEvent("onClick", onButtonClick);
@@ -93,12 +104,43 @@
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
         }
 
+        function loadProductRegisterForm() {
+            var url = "<c:url value="../registerProductForm.jsp?type=${productType}"/>";
+            dhxLayoutCenter.cells("b").attachURL(url);
+        }
+
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
-                searchValue = '';
-                dhxToolbar.setValue('searchText', '');
-                loadSchemeLoansGrid(searchValue);
-                loadNoContext();
+
+            switch (buttonId) {
+
+                case 'btnAdd' :
+                {
+                    loadProductRegisterForm();
+                }
+                    break;
+
+                case 'btnRefresh' :
+                {
+                    searchValue = '';
+                    dhxToolbar.setValue('searchText', '');
+                    loadSchemeLoansGrid(searchValue);
+                    loadNoContext();
+                }
+                    break;
+
+                case 'btnClose' :
+                {
+                    loadNoContext();
+                }
+                    break;
+                default:
+                {
+                    filterText = buttonId;
+                    var searchValue = dhxToolbar.getValue("searchText");
+                    searchSchemes(searchValue);
+                    setFilterMode(stateMap[buttonId]);
+                }
+                    break;
             }
         }
 

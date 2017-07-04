@@ -58,7 +58,7 @@
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,240,75,150,90,60,120,80,*");
+            dhxDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*");
             dhxDataGridView.setColAlign("left,left,left,left,left,center,left,center,left");
             dhxDataGridView.setColSorting("str");
             dhxDataGridView.enableMultiline(true);

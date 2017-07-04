@@ -45,7 +45,7 @@
         var recordsPerPage = 50;
         var pagesToDisplay = 10;
 
-        function setupSubmissionsGrid() {
+        function setupLoanProductsGrid() {
             searchValue = "${searchValue}";
             var qString;
 
@@ -98,7 +98,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupSubmissionsGrid();
+    setupLoanProductsGrid();
 </script>
 
 </body>

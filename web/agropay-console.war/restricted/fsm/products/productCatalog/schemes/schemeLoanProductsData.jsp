@@ -54,7 +54,7 @@
              // Execute the query
 
         boolean state;
-        Long agroFinProductId,minRepayments;
+        Long agroFinProductId,repayments,repaymentFrequency;
         String accountNumber, productName,bankName,shortName,amortization,frequency;
         Float annualInterestRate = null;
         FinancialProductType productType;
@@ -75,8 +75,9 @@
             bankName = financialProduct.getProvider().getOrganizationName();
             annualInterestRate = loanProduct.getAnnualInterestRate();
             amortization = loanProduct.getAmortizationType().getValue();
-            minRepayments = loanProduct.getMinNumberOfRepayments();
+            repayments = loanProduct.getNumberOfRepayments();
             frequency = loanProduct.getRepaymentFrequencyType().getValue();
+            repaymentFrequency = loanProduct.getRepaymentEvery();
             state = financialProduct.isActive();
             if (state) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -117,12 +118,12 @@
 
 
             out.println("<cell>");
-            out.println(minRepayments);
+            out.println(repayments+" repayments");
             out.println("</cell>");
 
 
             out.println("<cell>");
-            out.println(frequency);
+            out.println("Every "+repaymentFrequency+" "+frequency);
             out.println("</cell>");
 
 

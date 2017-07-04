@@ -89,7 +89,7 @@
         function createNewLocation(agroDealerId){
             if(agroDealerId>0){
                 //save this field
-                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp/actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
+                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -173,7 +173,6 @@
             //parent is sub_confirmations.jsp
             moduleProgressOff();
         }
-
 
         function moduleProgressOn() {
             //parent is sub_confirmations.jsp

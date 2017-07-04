@@ -16,6 +16,8 @@
         Service service = ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
         pageContext.setAttribute("service", service);
 
+        ServicesType banking = ServicesType.BANKING;
+        ServicesType financial = ServicesType.FINANCIAL;
         ServicesType commodityPurchasing = ServicesType.COMMODITY_PURCHASING;
         ServicesType commoditySupply = ServicesType.COMMODITY_SUPPLY;
         ServicesType inputSupply = ServicesType.INPUT_SUPPLY;
@@ -24,6 +26,9 @@
         ServicesType technical = ServicesType.TECHNICAL;
         ServicesType mechanizationSupport = ServicesType.MECHANIZATION_SUPPORT;
         ServicesType schemeParticipant = ServicesType.SCHEME_PARTICIPANT;
+
+        pageContext.setAttribute("financial", financial);
+        pageContext.setAttribute("banking", banking);
 
         pageContext.setAttribute("commodityPurchasing", commodityPurchasing);
         pageContext.setAttribute("commoditySupply", commoditySupply);
@@ -204,6 +209,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpAssociatedCommoditiesTab('associatedGoodsTab', dhxTabbar);
         </c:if>
 
+        <c:if test="${service.servicesType eq financial || service.servicesType eq banking  }">
+        dhxTabbar.addTab("associatedServicesTab", "Associated Services", "200px");
+        setUpAssociatedServicesTab('associatedServicesTab', dhxTabbar);
+        </c:if>
+
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('serviceTab');
@@ -273,6 +283,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="service-commodities/serviceCommodityLinkages.jsp?serviceId=${param.serviceId}"/>");
+    }
+
+  function setUpAssociatedServicesTab(name, tabbar) {
+        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+        dashboardCell = dhxDashboardTab.cells('a');
+        dashboardCell.hideHeader();
+        dashboardCell.attachURL("<c:url value="service-financial-products/serviceFinancialProductsLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
     function setUpAssociatedInputsTab(name, tabbar) {

@@ -23,7 +23,7 @@
     Connection connection = null;
     Statement statement = null;
     PreparedStatement linkedServicesPreparedStatement = null;
-    ResultSet organizationsResultSet = null, myLocationCntResult = null;
+    ResultSet organizationsResultSet = null, myLinkedServicesCntResult = null;
     Long serviceId = Long.valueOf(request.getParameter("serviceId"));
     Long serviceProvider = Long.valueOf(request.getParameter("serviceProvider"));
     String posStart = request.getParameter("posStart");
@@ -51,9 +51,9 @@
 
          /*query for number of locations that the distributor has*/
         String linkedServices = "SELECT COUNT(*) as links FROM services_catalog sc " +
-                "WHERE sc.serviceId = ? " +
-                "AND sc.registerId = ? "+
-                "AND sc.active = true ";
+                " WHERE sc.serviceId = ? " +
+                " AND sc.registerId = ? "+
+                " AND sc.active = true ";
 
 
         linkedServicesPreparedStatement = connection.prepareStatement(linkedServices);
@@ -91,9 +91,9 @@
 
             linkedServicesPreparedStatement.setLong(1, serviceId);
             linkedServicesPreparedStatement.setLong(2, commodityId);
-            myLocationCntResult =  linkedServicesPreparedStatement.executeQuery();
-            while(myLocationCntResult.next()){
-                links = myLocationCntResult.getInt("links");
+            myLinkedServicesCntResult =  linkedServicesPreparedStatement.executeQuery();
+            while(myLinkedServicesCntResult.next()){
+                links = myLinkedServicesCntResult.getInt("links");
             }
 
             if (links>0) {
@@ -137,8 +137,8 @@
             if (organizationsResultSet != null) {
                 organizationsResultSet.close();
             }
-            if (myLocationCntResult != null) {
-                myLocationCntResult.close();
+            if (myLinkedServicesCntResult != null) {
+                myLinkedServicesCntResult.close();
             }
             if (statement != null) {
                 statement.close();

@@ -52,7 +52,6 @@
         totalCount = financialProducts.size();
         // if this is the first query - get total number of records in the query result
              // Execute the query
-
         boolean state;
         Long agroFinProductId,repayments,repaymentFrequency;
         String accountNumber, productName,bankName,shortName,amortization,frequency;

@@ -47,11 +47,11 @@
             searchValue = "${searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue == "")
+            if (searchValue == null || searchValue == "") {
                 qString = "<c:url value="schemeLoanProductsData.jsp"/>?searching=false";
-            else
+            }else {
                 qString = "<c:url value="schemeLoanProductsData.jsp"/>?searching=true&searchValue=" + searchValue;
-
+            }
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
             dhxDataGridView.setHeader("&nbsp;,Loan Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency");

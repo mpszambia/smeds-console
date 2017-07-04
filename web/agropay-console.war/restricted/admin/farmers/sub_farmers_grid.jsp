@@ -56,7 +56,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
-    var townColumn = 5;
+    var townColumn = 6;
 
     var dataUrl = '<c:url value="sub_farmers_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
@@ -69,12 +69,12 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town, Added On");
+        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Card#,Phone#,Gender,Town");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("30,130,100,120,110,110,*");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("30,130,100,120,120,70,*");
         dhxDataGridView.setColAlign("center,left,left");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

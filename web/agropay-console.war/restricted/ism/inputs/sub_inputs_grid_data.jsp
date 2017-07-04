@@ -8,7 +8,9 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RoleType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -22,6 +24,11 @@
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Role currentRole = currentUser.getCurrentRole();
+    boolean globalQuery = false;
+    if(currentRole.getRoleType()== RoleType.ADMIN){
+        globalQuery = true;
+    }
 
     Connection connection = null;
     Statement statement = null;
@@ -41,13 +48,26 @@
     }
 
     String productOwner = null;
+    String inputsQuery = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String inputsQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
-                "  FROM inputs inp, input_types it, organizations o " +
-                "  WHERE inp.inputType = it.typeId " +
-                "  AND inp.productOwner = " +currentUser.getOrganizationId()+
-                "  AND o.organizationId = inp.productOwner ";
+        if (globalQuery){
+            inputsQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
+                    "  FROM inputs inp, input_types it, organizations o " +
+                    "  WHERE inp.inputType = it.typeId " +
+                    "  AND o.organizationId = inp.productOwner ";
+
+    }else{
+
+            inputsQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
+                    "  FROM inputs inp, input_types it, organizations o " +
+                    "  WHERE inp.inputType = it.typeId " +
+                    "  AND inp.productOwner = " + currentUser.getOrganizationId() +
+                    "  AND o.organizationId = inp.productOwner ";
+
+    }
+
+
         String userConstraint = "";
         inputsQuery += userConstraint;
 

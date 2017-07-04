@@ -53,7 +53,6 @@
 
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");

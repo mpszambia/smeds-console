@@ -8,7 +8,9 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RoleType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -22,6 +24,12 @@
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Role currentRole = currentUser.getCurrentRole();
+    boolean globalQuery = false;
+    if(currentRole.getRoleType()== RoleType.ADMIN){
+        globalQuery = true;
+    }
+
     Connection connection = null;
     Statement statement = null;
     PreparedStatement schemeFarmerCntStatement = null;
@@ -41,13 +49,23 @@
 
     String schemeOwner = null;
     connection = DatabaseConnector.getConnection();
+    String schemeQuery = null;
     try {
-        String schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
-                " FROM schemes sc, organizations o, commodities c " +
-                " where sc.schemeCommodityId = c.commodityId "+
-                " and sc.schemeOwnerId = o.organizationId "+
-                " and o.organizationId = "+currentUser.getOrganizationId()+
-                " and sc.active = true ";
+        if(globalQuery) {
+            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
+                    " FROM schemes sc, organizations o, commodities c " +
+                    " where sc.schemeCommodityId = c.commodityId " +
+                    " and sc.schemeOwnerId = o.organizationId " +
+                    " and sc.active = true ";
+        }else{
+            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
+                    " FROM schemes sc, organizations o, commodities c " +
+                    " where sc.schemeCommodityId = c.commodityId " +
+                    " and sc.schemeOwnerId = o.organizationId " +
+                    " and o.organizationId = " + currentUser.getOrganizationId() +
+                    " and sc.active = true ";
+
+        }
         String userConstraint = "";
         schemeQuery += userConstraint;
 

@@ -40,9 +40,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery =
-                "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime " +
+                "SELECT b.beneficiaryId, firstName,bc.cardNumber, b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime " +
                         " FROM beneficiaries b " +
                         " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
+                        " LEFT JOIN beneficiary_cards bc ON bc.beneficiaryId = b.beneficiaryId " +
                         " LEFT JOIN towns t ON  t.townId  = b.town ";
         String userConstraint = "";
         farmersQuery += userConstraint;
@@ -75,7 +76,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
-        String lastName, firstName, nrc, phoneNumber, town, gender;
+        String lastName, firstName, nrc, phoneNumber, town, gender,card;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
         String img = null;
@@ -86,6 +87,7 @@
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
             gender = resultSet.getString("gender");
+            card = resultSet.getString("cardNumber");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
@@ -97,6 +99,9 @@
 
             if(nrc==null||nrc.length()<1){
                 nrc = "-";
+            }
+            if(card==null||card.length()<1){
+                card = "-";
             }
             if(gender==null||gender.length()<1){
                 gender = "Unknown";
@@ -119,6 +124,9 @@
             out.println(StringEscaper.escapeXMLForMozilla(nrc));
             out.println("</cell>");
             out.println("<cell>");
+            out.println(StringEscaper.escapeXMLForMozilla(card));
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(phoneNumber));
             out.println("</cell>");
             out.println("<cell>");
@@ -126,9 +134,6 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(town));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(creationTime));
             out.println("</cell>");
             out.println("</row>");
         }

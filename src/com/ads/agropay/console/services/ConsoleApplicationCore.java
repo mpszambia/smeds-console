@@ -81,6 +81,8 @@ public class ConsoleApplicationCore {
     private TransporterResource transporterResource;
     private DeliveryNoteResource deliveryNoteResource;
     private CommodityPurchaseResource commodityPurchaseResource;
+    private FinancialProductResource financialProductResource;
+    private AgroFinResource agroFinResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -155,7 +157,17 @@ public class ConsoleApplicationCore {
         transporterResource = ProxyFactory.create(TransporterResource.class, url, executor);
         deliveryNoteResource = ProxyFactory.create(DeliveryNoteResource.class, url, executor);
         commodityPurchaseResource = ProxyFactory.create(CommodityPurchaseResource.class, url, executor);
+        financialProductResource = ProxyFactory.create(FinancialProductResource.class, url, executor);
+        agroFinResource = ProxyFactory.create(AgroFinResource.class, url, executor);
 
+    }
+
+    public AgroFinResource getAgroFinResource() {
+        return agroFinResource;
+    }
+
+    public FinancialProductResource getFinancialProductResource() {
+        return financialProductResource;
     }
 
     public CommodityPurchaseResource getCommodityPurchaseResource() {

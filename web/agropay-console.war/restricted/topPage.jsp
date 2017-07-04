@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 
 <%@ page contentType="text/html" %>
@@ -7,7 +8,9 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Role role = currentUser.getCurrentRole();
     pageContext.setAttribute("currentUser", currentUser);
+    pageContext.setAttribute("currentRole", role);
     Location userLocation = currentUser.getLocation();
     pageContext.setAttribute("stationName", userLocation.getLocationName());
     pageContext.setAttribute("parentOrganizationName", userLocation.getParentOrganizationName());
@@ -201,7 +204,7 @@
     <tr valign="top">
         <td width="50%" >&nbsp;&nbsp;
             <nobr>You are logged on as '<span id="identity"
-                                              align="left">${currentUser.firstName} ${currentUser.lastName}</span>'  at ${stationName} - ${parentOrganizationName}
+                                              align="left">${currentUser.firstName} ${currentUser.lastName}</span>' | ${currentRole.roleName} | ${stationName} - ${parentOrganizationName}
                <%-- <ul>
                     <li>${currentUser.firstName} ${currentUser.lastName}</li>
                     <li>${stationName}</li>

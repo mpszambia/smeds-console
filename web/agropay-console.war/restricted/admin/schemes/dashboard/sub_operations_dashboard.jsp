@@ -1,269 +1,208 @@
-
-<%@ page import="java.util.Calendar" %>
 <%--
-  Mobile Payment Solutions.
-  User: marcus
-  Date: Nov 28, 2010
-  Time: 3:33:35 PM
-  Purpose:
+  Created by IntelliJ IDEA.
+  User: marcus.achiume
+  Date: Jul 22, 2010
+  Time: 3:10:12 PM
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+
+
 <html>
-<head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
-</head>
-<script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
-<link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
-<script src="<c:url value="/javascript/scripts.js" />"></script>
-<link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-<%
+<head><title>Simple jsp page</title></head>
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 
-    String[] monthName = {"January", "February",
-            "March", "April", "May", "June", "July",
-            "August", "September", "October", "November",
-            "December"};
-    Calendar cal = Calendar.getInstance();
-    String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
-    String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
-
-
-%>
-<style>
-    .dhx_chart_title{
-        padding-left:3px
-    }
-
-</style>
-
-<body onload="loadCharts();" style="background-color:${pageColor};">
-
-<div id="refresh" style="margin-top:0; margin-left:0;">
-    <img style="border:1px solid #a4bed4;"
-         onclick="refreshCharts();"
-         onmousedown="buttonDown(this);changeBackColor(this,true);"
-         onmouseup="buttonUp(this);
-         changeBackColor(this,false);"
-         src="<c:url value="/images/icons/refresh.png"/>"
-         alt="refresh the charts"
-         width="24"
-         height="24" >
-</div>
-
-<%--first row of charts here--%>
-<div id="national_location_stock_level_chart_container" style="width:97%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
-<%--below--%>
-<div id="province_location_stock_level_chart_container" style="display: block; width:70%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
- <%--adjacent--%>
-<div id="location_stock_level_chart_container" style=" display: block; width:27%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
+<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 <script type="text/javascript">
 
-
     var dhxModuleLayout, dhxLayoutCenter;
-    var dhtmlxWin;
-
-    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
-    var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
-
-    var searchProvince = 5;
-    var searchLocation = 1;
-    var searchProduct = 1;
-
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
-    var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
-    var month = "${month}";
+    var dhtmlxWin;
+    var searchField;
+    var filterText = "*";
+    var stateMap;
+    var chartsDashboard = '<c:url value="sub_scheme_stats_charts_dashboard.jsp"/>';
+    var liquidGaugesDashboard = '<c:url value="sub_scheme_stats_liquid_gauges_dashboard.jsp"/>';
 
-    function changeBackColor(element,state){
-        if(state){
-            element.style.backgroundColor = '#fff2a6';
-        }else{
-            element.style.backgroundColor = '${pageColor}';
 
+    function setupLayout() {
+        setupInnerLayout();
+    }
+
+    function remoteLoad(field) {
+        searchField = field;
+
+        setupLayout();
+    }
+
+    function closeWindow() {
+        dhtmlxWin.close();
+    }
+
+    function setupInnerLayout() {
+        dhxLayoutCenter = new dhtmlXLayoutObject(document.body, "2E");
+        setupModuleContentPane(dhxLayoutCenter);
+        return true;
+    }
+
+    function setupModuleContentPane(layout) {
+        var height = screen.height*(0.2);
+        layout.cells("a").hideHeader();
+        layout.cells("a").setHeight(height);
+        layout.cells("a").attachURL(liquidGaugesDashboard);
+        layout.cells("b").hideHeader();
+        layout.cells("b").attachURL(chartsDashboard);
+
+
+    }
+
+    function loadCategoryBarChart(category){
+        dhxLayoutCenter.cells("b").attachURL(chartsDashboard+"?category="+category);
+    }
+
+    function loadNoContext() {
+
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+    }
+
+
+    function setupToolBar(toolbar) {
+
+        stateMap = new Array();
+
+        stateMap["*"] = "ALL";
+        stateMap["PROVINCE"] = "Provincial";
+        stateMap["LOCATION_TYPE"] = "Location Type";
+        stateMap["AVAILABILITY"] = "Available Stock";
+
+        var opts = new Array(
+                new Array('*', 'obj', 'ALL'),
+                new Array('PROVINCE', 'obj', 'Provincial'),
+                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+                new Array('AVAILABILITY', 'obj', 'Available Stock')
+        );
+
+        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.setSkin('dhx_skyblue');
+        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        toolbar.disableItem("btnSearch");
+
+        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
+        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
+        toolbar.disableItem('btnLabel');
+
+        toolbar.addInput("searchText", 4, "", 200);
+        toolbar.setItemToolTip('btnSearch', 'Search for an load');
+        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        toolbar.addSeparator("sep", 5);
+
+        toolbar.addButton('btnAdd', 6, "Add", "link-add.png", "link-add.png");
+        toolbar.setItemToolTip('btnAdd', 'Add a new scheme');
+        toolbar.addSeparator("sep", 7);
+
+        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
+        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+
+        toolbar.addSeparator("sep3", 9);
+        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.setItemToolTip('btnClose', 'Close');
+
+        toolbar.attachEvent("onClick", onButtonClick);
+        toolbar.attachEvent("onEnter", handleEnter);
+
+
+        return true;
+    }
+
+    /**
+     *
+     * @param itemId
+     */
+    function handleEnter(itemId) {
+        if (itemId == 'searchText') {
+            var searchValue = dhxToolbar.getValue(itemId);
+            searchSchemes(searchValue);
         }
     }
 
     /**
      *
+     * @param searchValue
      */
-    function loadCharts(){
-        loadNationalVolumeChart();
+    function searchSchemes(searchValue) {
+        searchValue = (searchValue != null) ? searchValue : "";
+
+        var url = chartsDashboard + "?searchField=" + searchValue + "&filterText=" + filterText;
+
+        dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function refreshCharts(){
-        loadNationalVolumeChart();
-        loadProvinceVolumeChart();
-        loadLocationLevelChart();
 
-    }
+    function onButtonClick(buttonId) {
 
-    /*New Chart for receipt volume*/
-    function loadLocationLevelChart(compoundIds){
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-        }
+        switch (buttonId) {
 
-        //var locationName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var locationId = array[0];
-        var locationName = array[1];
 
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stock_level_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
-            radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:10
-            },
-            xAxis:{
-                title: locationName+" Maize Snapshot ",
-                template: "#stockState#",
-                lines: true
-            },
-
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            case 'btnRefresh' :
+            {
+                loadNoContext();
             }
+                break;
 
-        });
-
-        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-        document.getElementById("location_input_sales_chart_container").style.display = 'block';
-
-
-    }
-
-    function loadNationalVolumeChart(){
-        if(nationalVolumeChart){
-            nationalVolumeChart.destructor();
-        }
-        nationalVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"national_location_stock_level_chart_container",
-            value:"#volume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#volume#",
-            tooltip: "Click to view further details.",
-
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-
-
-            xAxis:{
-                title: " Stock Levels",
-                template: "#province#",
-                lines: true
-
-            },
-
-            yAxis:{
-                start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            case 'btnClose' :
+            {
+                loadNoContext();
             }
-
-
-        });
-
-        nationalVolumeChart.attachEvent("onItemClick", loadProvinceVolumeChart);
-        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp" />","xml");
-    }
-
-    function loadProvinceVolumeChart(compoundIds){
-        if(provinceVolumeChart){
-            provinceVolumeChart.destructor();
-        }
-
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-            locationVolumeChart = null;
-        }
-        //var provinceName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var id = array[0];
-        var provinceName = array[1];
-
-        if(nationalVolumeChart){
-//            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(nationalVolumeChart.item[id].color.value);
-        }
-
-        provinceVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"province_location_stock_level_chart_container",
-            value:"#volume#",
-            color:"#69C47A",
-            radius:0,
-            label:"#volume#",
-            tooltip: "Click to view further details",
-
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-
-
-            xAxis:{
-                title: provinceName+" Maize Stock Levels" ,
-                template: "#locationCode#",
-                lines: true
-
-            },
-
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+                break;
+            default:
+            {
+                filterText = buttonId;
+                var searchValue = dhxToolbar.getValue("searchText");
+                searchSchemes(searchValue);
+                setFilterMode(stateMap[buttonId]);
             }
-
-
-        });
-
-        provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
-        provinceVolumeChart.load(provinceDataUrl + "?provinceId=" + id,"xml");
-        document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
+                break;
+        }
     }
+
+
+    function setFilterMode(filterMode) {
+        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+    }
+
+    function moduleProgressOn() {
+        parent.applicationProgressOn();
+    }
+
+    function moduleProgressOff() {
+        parent.applicationProgressOff();
+    }
+
+
+    function childProgressOn() {
+        dhxLayoutCenter.cells("b").progressOn();
+    }
+
+    function childProgressOff() {
+        dhxLayoutCenter.cells("b").progressOff();
+
+    }
+
+
 </script>
 
-</body>
+<body onload="setupLayout();"></body>
 </html>

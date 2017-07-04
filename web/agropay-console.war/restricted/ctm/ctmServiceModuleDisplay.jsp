@@ -118,7 +118,7 @@
         if('${counter}'>0){
             dhxDataView.select('${homeModule}_${homeModuleDynamic}');
         }
-        parent.displayModule('${applicationName}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
+        parent.displayApplication('${applicationName}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
 
     }
 
@@ -159,7 +159,7 @@
             dynamic = false;
         }
         moduleUrl = moduleUrl +"?moduleImage="+moduleImage;
-        parent.displayModule('${applicationName}',itemId, moduleUrl,dynamic);
+        parent.displayApplication('${applicationName}',itemId, moduleUrl,dynamic);
     }
 
     /**

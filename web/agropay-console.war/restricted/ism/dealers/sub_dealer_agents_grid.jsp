@@ -44,11 +44,11 @@
         dhxDataGridView.setHeader("");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setHeader("#,&nbsp;,Partner,Contract,Type,Product");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
-        dhxDataGridView.setInitWidths("30,20,240,120,150,*");
-        dhxDataGridView.setColAlign("left,center,left,left,left,left");
-        dhxDataGridView.setColSorting("str,str,str,,str,str");
+        dhxDataGridView.setHeader("#,&nbsp;,Supplier,Dealer,Contract,Type,Product");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
+        dhxDataGridView.setInitWidths("30,20,240,240,150,*");
+        dhxDataGridView.setColAlign("left,center,left,left,left,left,left");
+        dhxDataGridView.setColSorting("str,str,str,str,str,str");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);

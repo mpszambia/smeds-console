@@ -78,7 +78,7 @@
 
     function displayModule(moduleCode) {
         //parent is Stations.jps
-        parent.displayModule(moduleCode);
+        parent.displayApplication(moduleCode);
     }
 
 </script>

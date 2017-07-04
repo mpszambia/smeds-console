@@ -1,7 +1,10 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.InputType" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RoleType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
@@ -37,13 +40,23 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
+        Role currentRole = currentUser.getCurrentRole();
+
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
         List<Organization> inputSuppliers = new ArrayList<Organization>();
-        inputSuppliers.add(organization);
+        if(currentRole.getRoleType()== RoleType.ADMIN){
+            //we should allow the user to see all input suppliers
+            inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
+        }else{
+            //user should only see their organization
+            Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
+            inputSuppliers.add(organization);
+        }
+
         pageContext.setAttribute("inputSuppliers", inputSuppliers);
         pageContext.setAttribute("inputTypes", inputTypes);
         pageContext.setAttribute("currentUser", currentUser);
+        pageContext.setAttribute("currentRole", currentRole);
         pageContext.setAttribute("time", (new Date()).getTime());
 
     %>

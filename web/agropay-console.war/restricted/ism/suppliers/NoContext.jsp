@@ -46,19 +46,16 @@
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a driver.</b></td>
+                    <td width="100%"><b>Use to view complete details of a supplier.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
-                        <BR>
                         <ul>
                             <li> The grid shows drivers registered in TMS.</li>
                             <li> You can sort the drivers using the column header.</li>
                             <li> A green icon shows you the driver is active QMS.</li>
                             <li> Select a driver you would like to view in detail.</li>
                             <li> Or search for a specific driver using the search field.</li>
-                            <br><br>
-                            <br><br>
                         </ul>
                     </td>
                 </tr>

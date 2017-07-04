@@ -8,6 +8,9 @@
 
 
 <%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RoleType" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
@@ -22,6 +25,13 @@
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
+
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Role currentRole = currentUser.getCurrentRole();
+    boolean globalQuery = false;
+    if(currentRole.getRoleType()== RoleType.ADMIN){
+        globalQuery = true;
+    }
 
     Session hbmSession = null;
     Connection connection = null;

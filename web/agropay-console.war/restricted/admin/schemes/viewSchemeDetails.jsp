@@ -233,6 +233,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
+        //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_liquid_gauges_dashboard.jsp?schemeId=${param.schemeId}"/>");
+        //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_charts_dashboard.jsp?schemeId=${param.schemeId}"/>");
         dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?schemeId=${param.schemeId}"/>");
     }
 
@@ -240,14 +242,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="partners/schemePartners.jsp?schemeId=${param.schemeId}&organizationId=${scheme.schemeOwnerId}"/>");
-    }
-
-    function setUpScoreCardTab(name,tabbar) {
-        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
-        dashboardCell = dhxDashboardTab.cells('a');
-        dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="scorecard/score-card.jsp?schemeId=${param.schemeId}"/>");
+        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeId=${param.schemeId}&organizationId=${scheme.schemeOwnerId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
@@ -320,39 +315,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             dhtmlxWin.allowResize();
         else
             dhtmlxWin.denyResize();
-    }
-
-    function refreshParentGrid() {
-        displayLocationFSPGrid(${param.locationId})
-    }
-
-    function displayLocationFSPGrid(locationId){
-
-        var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-        if(dhxBranchesDataGridView){
-            //do nothing
-            dhxBranchesDataGridView.clearAll();
-        }else{
-            dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
-            dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxBranchesDataGridView.setSkin("dhx_skyblue");
-            dhxBranchesDataGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
-            dhxBranchesDataGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
-            dhxBranchesDataGridView.setInitWidths("45,20,100,110,120");
-            dhxBranchesDataGridView.setColTypes("ro,img,ro,ro,ro");
-            dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
-            dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
-            dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
-            dhxBranchesDataGridView.setPagingSkin("bricks");
-            dhxBranchesDataGridView.init();
-            dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-            dhxBranchesDataGridView.attachEvent("onRowSelect", displayLocationSatellites);
-            dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        }
-        if(locationId!=0) {
-            dhxBranchesDataGridView.loadXML(qString);
-        }
     }
 
 

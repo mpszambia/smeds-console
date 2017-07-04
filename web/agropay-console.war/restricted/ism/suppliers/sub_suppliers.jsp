@@ -54,10 +54,9 @@
 
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3L");
         setupModuleContentPane(dhxLayoutCenter);
 
         /**
@@ -68,10 +67,15 @@
     }
 
     function setupModuleContentPane(layout) {
+        var width = screen.width*0.25;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(1000);
+        layout.cells("c").hideHeader();
+        layout.cells("a").setWidth(width);
+        var height = screen.height*0.125;
+        layout.cells("b").setHeight(height);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        layout.cells("c").attachURL("<c:url value="supplier_product_distribution_dashboard.jsp"/>");
 
     }
 
@@ -183,6 +187,10 @@
     }
 
     function displaySupplierDetails(organizationId) {
+        //adjust the layout to accommodate the details page
+        var height = screen.height*0.175;
+        dhxLayoutCenter.cells("b").setHeight(height);
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="supplier_product_distribution_dashboard.jsp?supplierId="/>"+organizationId);
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSupplierDetails.jsp"/>?organizationId=" + organizationId);
     }
 

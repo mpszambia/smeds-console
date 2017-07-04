@@ -64,21 +64,24 @@
                   }
                if(accessModules!=null && accessModules.length()>0 ){
                List<Module> serviceModules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getApplicationModules("admin").getPayload().getValues();
+
                 int counter = 0;
                 String homeModule = "0";
                 boolean homeModuleDynamic = false;
                 String homeModuleUrl = "";
                 pageContext.setAttribute("contextPath",request.getContextPath());
                 for(Module serviceModule:serviceModules){
-                if(serviceModule.isActive()){
+                boolean active = serviceModule.isActive();
+                if(active){
                      if(serviceModule.getDisplayOrder()==0){//this is the first module we display
                         homeModule = ""+serviceModule.getModuleCode();
                         homeModuleUrl = serviceModule.getModuleUrl();
                         homeModuleDynamic = serviceModule.isDynamic();
                     }
-
                     //now we see if this user's role is authorized to view this module
-                    if(accessModules.contains(serviceModule.getModuleCode())){
+                    final String moduleCode = serviceModule.getModuleCode();
+
+                    if(accessModules.contains(moduleCode)){
 
                     pageContext.setAttribute("icon",serviceModule.getModuleIcon());
                     pageContext.setAttribute("description",serviceModule.getModuleDescription());
@@ -115,7 +118,7 @@
         if('${counter}'>0){
             dhxDataView.select('${homeModule}_${homeModuleDynamic}');
         }
-        parent.displayModule('${applicationName}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
+        parent.displayApplication('${applicationName}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
 
     }
 
@@ -157,7 +160,7 @@
         }
         moduleUrl = moduleUrl +"?moduleImage="+moduleImage;
         //parent here is application.jsp
-        parent.displayModule('${applicationName}',itemId, moduleUrl,dynamic);
+        parent.displayApplication('${applicationName}',itemId, moduleUrl,dynamic);
     }
 
     /**

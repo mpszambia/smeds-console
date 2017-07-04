@@ -29,7 +29,7 @@
 
 </style>
 <body>
-<script src="<c:url value="/javascript/d3.v3.min.js"/>"></script>
+<script src="<c:url value="/javascript/d3js/d3.v3.min.js"/>"></script>
 <script>
 
     var width = 900,

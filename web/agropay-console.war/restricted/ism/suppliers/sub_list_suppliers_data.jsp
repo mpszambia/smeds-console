@@ -102,12 +102,6 @@
             out.println(StringEscaper.escapeXMLForMozilla(organizationName));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(description));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(organizationCode));
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(0);
             out.println("</cell>");
             out.println("</row>");

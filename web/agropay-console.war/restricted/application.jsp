@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%--
   Created by IntelliJ IDEA.
@@ -10,7 +11,9 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Role currentRole = currentUser.getCurrentRole();
     pageContext.setAttribute("currentUser", currentUser);
+    pageContext.setAttribute("currentRole", currentRole);
     String version = application.getInitParameter("Version");
     String applicationName = application.getInitParameter("applicationName");
     pageContext.setAttribute("version", version);
@@ -59,11 +62,11 @@
     <script>
 
         var dhxTabbar;
-        var dhxAdminApplicationTab,dhxFSMApplicationTab, dhxISMApplicationTab;
+        var dhxAdminApplicationTab,dhxSOMApplicationTab,dhxFSMApplicationTab, dhxISMApplicationTab,dhxCTMApplicationTab ;
         var registeredOwnersGrid, registeredDriversGrid,
                 registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-                registeredVehicleLayout, applicationLayout, adminCell,fsmCell,ismCell, foldersCell, topCell,
-                titleCell,loadedCTMApplications, loadedISMApplications,loadedAdminApplications;
+                registeredVehicleLayout, applicationLayout,schemeOperatorCell, adminCell,fsmCell,ctmCell,ismCell, foldersCell, topCell,
+                titleCell,loadedSOMApplications,loadedCTMApplications, loadedISMApplications,loadedAdminApplications,loadedFSMApplications;
 
         var topCellHeight = 50;
         var ribbonCellHeight = 70;
@@ -78,12 +81,12 @@
             topCell.fixSize(true, true);
         }
 
-        function displayModule(applicationName,moduleId, moduleUrl,dynamic) {
-
+        function displayApplication(applicationName,moduleId, moduleUrl,dynamic) {
             if(applicationName=='admin') {
                 if (loadedAdminApplications[moduleId] == null) { //if not loaded yet
                     //load it
                     loadedAdminApplications[moduleId] = moduleUrl;
+
                     adminCell.view(moduleId).attachURL(moduleUrl);
                     dynamic = false;
                 }
@@ -94,18 +97,19 @@
                 adminCell.view(moduleId).setActive();
                 //adminCell.showView(moduleId);
 
+
             }else if(applicationName=='ctm') {
 
                 if (loadedCTMApplications[moduleId] == null) { //if not loaded yet
                     //load it
                     loadedCTMApplications[moduleId] = moduleUrl;
-                    fsmCell.view(moduleId).attachURL(moduleUrl);
+                    ctmCell.view(moduleId).attachURL(moduleUrl);
                     dynamic = false;
                 }
                 if (dynamic) {
-                    fsmCell.view(moduleId).attachURL(moduleUrl);
+                    ctmCell.view(moduleId).attachURL(moduleUrl);
                 }
-                fsmCell.view(moduleId).setActive();
+                ctmCell.view(moduleId).setActive();
 
             }else if(applicationName=='ism'){
 
@@ -118,6 +122,29 @@
                     ismCell.view(moduleId).attachURL(moduleUrl);
                 }
                 ismCell.view(moduleId).setActive();
+
+            }else if(applicationName=='fsm'){
+
+                if (loadedFSMApplications[moduleId] == null) {
+                    loadedFSMApplications[moduleId] = moduleUrl;
+                    fsmCell.view(moduleId).attachURL(moduleUrl);
+                    dynamic = false;
+                }
+                if (dynamic) {
+                    fsmCell.view(moduleId).attachURL(moduleUrl);
+                }
+                fsmCell.view(moduleId).setActive();
+            }else if(applicationName=='som'){
+
+                if (loadedSOMApplications[moduleId] == null) {
+                    loadedSOMApplications[moduleId] = moduleUrl;
+                    schemeOperatorCell.view(moduleId).attachURL(moduleUrl);
+                    dynamic = false;
+                }
+                if (dynamic) {
+                    schemeOperatorCell.view(moduleId).attachURL(moduleUrl);
+                }
+                schemeOperatorCell.view(moduleId).setActive();
             }
         }
 
@@ -131,36 +158,55 @@
 
         function setupTabBar(dhxLayoutCenter) {
 
-            loadedAdminApplications = new Array();
-            loadedCTMApplications = new Array();
-            loadedISMApplications = new Array();
+            try {
+                loadedAdminApplications = new Array();
+                loadedCTMApplications = new Array();
+                loadedISMApplications = new Array();
+                loadedFSMApplications = new Array();
+                loadedSOMApplications = new Array();
 
-            dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
-            dhxTabbar.addTab("adminTab", "Administration", "200px");
-            dhxTabbar.addTab("ismTab", "Input Supply Management", "200px");
-            dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
-            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+                dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
+                dhxTabbar.addTab("adminTab", "Administration", "200px");
+                dhxTabbar.addTab("ismTab", "Input Supply Management", "200px");
+                dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
+                dhxTabbar.addTab("fsmTab", "Financial Services Management", "200px");
+                dhxTabbar.addTab("somTab", "Scheme Management", "200px");
+                dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            dhxAdminApplicationTab = dhxTabbar.cells('adminTab').attachLayout("2E");
-            setUpModuleRibbonCell("<c:url value="/restricted/admin/adminServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxAdminApplicationTab);
-            setUpADMINApplicationsCell('ADMIN',dhxAdminApplicationTab);
+                dhxAdminApplicationTab = dhxTabbar.cells('adminTab').attachLayout("2E");
+                setUpModuleRibbonCell("<c:url value="/restricted/admin/adminServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxAdminApplicationTab);
+                setUpADMINApplicationsCell('ADMIN', dhxAdminApplicationTab);
 
 
-            dhxFSMApplicationTab = dhxTabbar.cells('ctmTab').attachLayout("2E");
-            setUpModuleRibbonCell("<c:url value="/restricted/ctm/ctmServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxFSMApplicationTab);
-            setUpFSMApplicationsCell('CTM',dhxFSMApplicationTab);
+                dhxCTMApplicationTab = dhxTabbar.cells('ctmTab').attachLayout("2E");
+                setUpModuleRibbonCell("<c:url value="/restricted/ctm/ctmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxCTMApplicationTab);
+                setUpCTMApplicationsCell('CTM', dhxCTMApplicationTab);
 
-            dhxISMApplicationTab = dhxTabbar.cells('ismTab').attachLayout("2E");
-            setUpModuleRibbonCell("<c:url value="/restricted/ism/ismServiceModuleDisplay.jsp?ribbonCellHeight="/>"+ribbonCellHeight,dhxISMApplicationTab);
-            setUpISMApplicationsCell('ISM',dhxISMApplicationTab);
+                dhxISMApplicationTab = dhxTabbar.cells('ismTab').attachLayout("2E");
+                setUpModuleRibbonCell("<c:url value="/restricted/ism/ismServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxISMApplicationTab);
+                setUpISMApplicationsCell('ISM', dhxISMApplicationTab);
 
-            /*run the following code to make both tabs look good*/
-            dhxTabbar.setTabActive('adminTab');
-            dhxTabbar.setTabActive('ctmTab');
-            dhxTabbar.setTabActive('ismTab');
+                dhxFSMApplicationTab = dhxTabbar.cells('fsmTab').attachLayout("2E");
+                setUpModuleRibbonCell("<c:url value="/restricted/fsm/fsmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxFSMApplicationTab);
+                setUpFSMApplicationsCell('FSM', dhxFSMApplicationTab);
 
-            setActiveTab(dhxTabbar);
-            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+                dhxSOMApplicationTab = dhxTabbar.cells('somTab').attachLayout("2E");
+                setUpModuleRibbonCell("<c:url value="/restricted/som/somServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxSOMApplicationTab);
+                setUpSOMApplicationsCell('SM', dhxSOMApplicationTab);
+
+                /*run the following code to make both tabs look good*/
+                dhxTabbar.setTabActive('adminTab');
+                dhxTabbar.setTabActive('ctmTab');
+                dhxTabbar.setTabActive('ismTab');
+                dhxTabbar.setTabActive('fsmTab');
+                dhxTabbar.setTabActive('somTab');
+
+                setActiveTab(dhxTabbar);
+                dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
+
+            }catch(err){
+                 alert(err.message);
+            }
 
 
         }
@@ -171,6 +217,7 @@
             titleCell.setHeight(ribbonCellHeight);
             titleCell.hideHeader();
             titleCell.fixSize(true, true);
+
         }
 
         function setUpADMINApplicationsCell(name,tabbedPane) {
@@ -179,6 +226,21 @@
             adminCell.setText(name+' Application Version ${version}');
 
         }
+
+        function setUpCTMApplicationsCell(name,tabbedPane) {
+            ctmCell = tabbedPane.cells('b');
+            ctmCell.showHeader();
+            ctmCell.setText(name+' Application Version ${version}');
+
+        }
+
+        function setUpSOMApplicationsCell(name,tabbedPane) {
+            schemeOperatorCell = tabbedPane.cells('b');
+            schemeOperatorCell.showHeader();
+            schemeOperatorCell.setText(name+' Application Version ${version}');
+
+        }
+
 
         function setUpFSMApplicationsCell(name,tabbedPane) {
             fsmCell = tabbedPane.cells('b');
@@ -194,6 +256,8 @@
 
         }
 
+
+
         function setActiveTab(){
             //now let's see what the user was looking at last before we set the active
             var activeTab =  '${cookie.LastViewedApplicationTab.value}';
@@ -204,6 +268,10 @@
                     dhxTabbar.setTabActive('ismTab');
                 }else if(activeTab.indexOf('ctmTab')>-1){
                     dhxTabbar.setTabActive('ctmTab');
+                }else if(activeTab.indexOf('fsmTab')>-1){
+                    dhxTabbar.setTabActive('fsmTab');
+                }else if(activeTab.indexOf('somTab')>-1){
+                    dhxTabbar.setTabActive('somTab');
                 }
             }else{
                 dhxTabbar.setTabActive('adminTab');

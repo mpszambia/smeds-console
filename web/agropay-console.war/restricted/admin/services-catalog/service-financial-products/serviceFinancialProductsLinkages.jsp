@@ -1,16 +1,33 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Service" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
     Long serviceId = Long.valueOf(request.getParameter("serviceId"));
     Service service = ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
+    List<Long> clients = new ArrayList<Long>();
+    if(service.getServicesType()== ServicesType.AGENCY){
+          //then this organizations may have contracts running on this service
+     List<Contract> serviceContracts =   ConsoleApplicationCore.getInstance().getContractResource().getAllServiceContracts(service.getAgroServiceId()).getPayload().getValues();
+        for (Contract serviceContract : serviceContracts) {
+            clients.add(serviceContract.getClient().getOrganizationId());
+        }
+        pageContext.setAttribute("clients", clients.toString());
+    }else{
+
+    }
     Organization organization = service.getServiceProvider();
     pageContext.setAttribute("service", service);
+    pageContext.setAttribute("agency", ServicesType.AGENCY);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("organization", organization);
+
 
 %>
 
@@ -88,8 +105,17 @@
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupGridToolbar();
+
+            <c:if test="${service.servicesType==agency}">
+            setupAgentServicesGrid();
+            setupFinancialProductLinkagesDendogram();
+            </c:if>
+            <c:if test="${service.servicesType!=agency}">
             setupFinancialProductsGrid();
             setupFinancialProductLinkagesDendogram();
+            </c:if>
+
+
         }
 
         function setupFinancialProductLinkagesDendogram(){
@@ -103,7 +129,7 @@
 
         function setupFinancialProductsGrid(){
 
-            var qString = "<c:url value="financialProductCatalogGridData.jsp"/>?serviceProvider=${organization.organizationId}";
+            var qString = "<c:url value="financialProductCatalogGridData.jsp"/>?servicesType=${param.servicesType}&clients=${clients}&serviceProvider=${organization.organizationId}";
 
             if(dhxOrganizationsDataGridView){
                 //do nothing
@@ -115,7 +141,38 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("&nbsp;,Loan Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency,Linked");
+                dhxOrganizationsDataGridView.setHeader("&nbsp;,Product Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency,Linked");
+                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+                dhxOrganizationsDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*,*");
+                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left,center,left,center,left,center");
+                dhxOrganizationsDataGridView.setColSorting("str");
+                dhxOrganizationsDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+                dhxOrganizationsDataGridView.setPagingSkin("bricks");
+
+
+                dhxOrganizationsDataGridView.init();
+                dhxOrganizationsDataGridView.attachEvent("onCheck", updateFinancialProductLink);
+                dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            }
+            dhxOrganizationsDataGridView.loadXML(qString);
+        }
+
+        function setupAgentServicesGrid(){
+
+            var qString = "<c:url value="financialProductCatalogGridData.jsp"/>?servicesType=${param.servicesType}&serviceProvider=${organization.organizationId}";
+
+            if(dhxOrganizationsDataGridView){
+                //do nothing
+                dhxOrganizationsDataGridView.clearAll();
+            }else{
+                applicationLayout.cells("a").hideHeader();
+                applicationLayout.cells("a").setHeight(200);
+                //attach a grid to the layout
+                dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
+                dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
+                dhxOrganizationsDataGridView.setHeader("&nbsp;,Product Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency,Linked");
                 dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ch");
                 dhxOrganizationsDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*,*");
                 dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left,center,left,center,left,center");

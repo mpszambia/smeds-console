@@ -148,14 +148,14 @@
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="bank-confirmations/sub_confirmations.jsp?moduleImage=people_recipient.png"/>");
+        purchasingCell.attachURL("<c:url value="bank-confirmations/sub_confirmations.jsp?moduleIcon=people_recipient.png"/>");
     }
 
     function setUpBeneficiariesTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleImage=delivery_fast-certificate.png"/>");
+        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleIcon=delivery_fast-certificate.png"/>");
     }
 
     function setLastViewedTab(tabbar){

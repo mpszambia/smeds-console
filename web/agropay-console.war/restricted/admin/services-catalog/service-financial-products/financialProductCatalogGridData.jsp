@@ -1,15 +1,21 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroFinResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
+<%@ page import="com.ads.agropay.persistence.views.FinancialProductAgency" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.FinancialProductType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.mps.fis.core.dto.products.LoanProduct" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -23,7 +29,13 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
     AgroFinResource agroFinResource = ConsoleApplicationCore.getInstance().getAgroFinResource();
-    String serviceProviderId = request.getParameter("serviceProvider");
+    FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
+    ServicesType servicesType = ServicesType.resolve(request.getParameter("servicesType"));
+    Long serviceProviderId = Long.valueOf(request.getParameter("serviceProvider"));
+    System.out.println("servicesType ==> " + servicesType.getType());
+    System.out.println("serviceProviderId ==> " + serviceProviderId);
+
+    //now we have the agent clients, now get their products
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
@@ -46,12 +58,26 @@
     }
 
     try {
+        List<FinancialProduct> financialProducts = new ArrayList<FinancialProduct>();
+        Map<Long,FinancialProductAgency> crossReferenceTable = new HashMap<Long,FinancialProductAgency>();
+        if(servicesType==ServicesType.AGENCY){
+            List<FinancialProductAgency> financialProductAgencies = financialProductResource.getAllAgentProducts(serviceProviderId).getPayload().getValues();
+            for (FinancialProductAgency financialProductAgency : financialProductAgencies) {
+                financialProducts.add(financialProductAgency.getFinancialProduct());
+                if(financialProductAgency.isActive()) {
+                    crossReferenceTable.put(financialProductAgency.getFinancialProduct().getProductId(), financialProductAgency);
+                }
+            }
 
-
+        } else{
+             //not an agency, so the provider is the owner of the products
+            financialProducts = financialProductResource.getAllProductsForOrganization(serviceProviderId).getPayload().getValues();
+        }
 
         Integer totalCount = 0;
+        //now these products may require agent linking, if not already linked
 
-        List<FinancialProduct> financialProducts = ConsoleApplicationCore.getInstance().getFinancialProductResource().getAllProductsForOrganization(Long.valueOf(serviceProviderId)).getPayload().getValues();
+
         totalCount = financialProducts.size();
         // if this is the first query - get total number of records in the query result
         // Execute the query
@@ -69,7 +95,15 @@
         int checked = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (FinancialProduct financialProduct : financialProducts) {
-            checked = financialProduct.inCatalog()?1:0;
+            checked = 0;
+            if(servicesType==ServicesType.AGENCY) {
+                if(crossReferenceTable.containsKey(financialProduct.getProductId())){
+                    checked = 1;
+                }
+            }else{
+                //we are checking if the product is linked to service in the catalog
+                checked = financialProduct.inCatalog() ? 1 : 0;
+            }
             agroFinProductId = financialProduct.getAgroFinProductId();
             LoanProduct loanProduct = agroFinResource.getLoanProductById(agroFinProductId.toString()).getPayload();
             productName = loanProduct.getName();

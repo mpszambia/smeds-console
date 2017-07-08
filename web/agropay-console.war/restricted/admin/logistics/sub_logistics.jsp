@@ -152,7 +152,7 @@
        dhxTransportersTab = tabbar.cells(name).attachLayout("1C");
         transportersCell = dhxTransportersTab.cells('a');
        transportersCell.hideHeader();
-       transportersCell.attachURL("<c:url value="transporters/sub_transporters.jsp?moduleImage=agropay_vehicle.png"/>");
+       transportersCell.attachURL("<c:url value="transporters/sub_transporters.jsp?moduleIcon=agropay_vehicle.png"/>");
 
     }
 
@@ -160,7 +160,7 @@
         dhxLoadingOrdersTab = tabbar.cells(name).attachLayout("1C");
         loadingOrdersCell = dhxLoadingOrdersTab.cells('a');
         loadingOrdersCell.hideHeader();
-        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_logistics_loading_orders.jsp?moduleImage=trolley.png"/>");
+        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_logistics_loading_orders.jsp?moduleIcon=trolley.png"/>");
     }
 
     function setActiveTab(){

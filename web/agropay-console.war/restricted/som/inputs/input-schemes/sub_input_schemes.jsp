@@ -84,7 +84,7 @@
     }
 
     function loadNoContext() {
-        dhxModuleLayout.cells("a").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxModuleLayout.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setupInputsSchemesGrid(initialize) {
@@ -124,7 +124,7 @@
         dhxModuleLayout.cells("a").detachObject(true);
         dhxProductsDataGridView = null;
         dhxModuleLayout.cells("a").setText("Register Input on ${param.schemeName}");
-        dhxModuleLayout.cells("a").attachURL("<c:url value="viewInputDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleImage=${param.moduleImage}");
+        dhxModuleLayout.cells("a").attachURL("<c:url value="viewInputDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleIcon=${param.moduleIcon}");
     }
 
 
@@ -194,7 +194,7 @@
 
             case 'btnClose' :
             {
-                dhxModuleLayout.cells("a").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                dhxModuleLayout.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
             default:

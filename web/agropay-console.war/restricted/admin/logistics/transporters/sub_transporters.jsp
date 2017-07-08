@@ -75,7 +75,7 @@
 
     function loadNoContext() {
 
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function loadSubTransporterGrid() {
@@ -84,8 +84,8 @@
         dhxLayoutCenter.cells("a").setText("Vehicles");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
-        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 
@@ -178,7 +178,7 @@
                 break;
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
             default:
@@ -194,7 +194,7 @@
 
     function displayTransporterVehicles(transporterId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="sub_transporter_vehicles_grid.jsp"/>?transporterId=" + transporterId);
-        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function displayVehicleTrips(vehicleId) {
@@ -208,7 +208,7 @@
 
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
         dhxLayoutCenter.cells("b").progressOn();
     }
 

@@ -74,14 +74,14 @@
         layout.cells("a").setWidth(width);
         var height = screen.height*0.125;
         layout.cells("b").setHeight(height);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
         layout.cells("c").attachURL("<c:url value="supplier_product_distribution_dashboard.jsp"/>");
 
     }
 
     function loadNoContext() {
 
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function loadSubOrderGrid() {
@@ -172,7 +172,7 @@
 
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
             default:
@@ -200,7 +200,7 @@
 
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
         dhxLayoutCenter.cells("b").progressOn();
     }
 

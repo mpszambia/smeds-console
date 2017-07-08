@@ -74,8 +74,8 @@
 
     function loadNoContext() {
 
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
 

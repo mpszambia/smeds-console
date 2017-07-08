@@ -152,14 +152,14 @@
 
         var moduleName = dhxDataView.get(itemId).ModuleName;
         var moduleUrl = moduleURLArray[moduleName];
-        var moduleImage = moduleImageArray[moduleName];
+        var moduleIcon = moduleImageArray[moduleName];
         var dynamic;
         if(itemId.indexOf("true")>0){//true will be at the end of itemId
             dynamic = true;
         }else{
             dynamic = false;
         }
-        moduleUrl = moduleUrl +"?moduleIcon="+moduleImage;
+        moduleUrl = moduleUrl +"?moduleIcon="+moduleIcon;
         parent.displayApplication('${applicationName}',itemId, moduleUrl,dynamic);
     }
 

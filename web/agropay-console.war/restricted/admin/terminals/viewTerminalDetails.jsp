@@ -138,7 +138,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" colspan="1" width="40"><img src="<c:url value="/images/modIcons/${param.moduleImage}"/>"
+                    <td valign="top" colspan="1" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                                  width="24" height="24"></td>
                     <td> <b>Terminal #: </b></td>
                     <td colspan="2">${terminal.imeiNumber}</td>

@@ -102,7 +102,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/icons/${param.moduleImage}"/>" width="24"
+                    <td valign="top" width="24"><img src="<c:url value="/images/icons/${param.moduleIcon}"/>" width="24"
                                                      height="24"></td>
                     <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Account.</b></td>
                 </tr>

@@ -66,7 +66,7 @@
         }
 
         function loadNoContext() {
-            var contextUrl = '<c:url value="noContext.jsp?moduleImage=${param.moduleIcon}"/> ';
+            var contextUrl = '<c:url value="noContext.jsp?moduleIcon=${param.moduleIcon}"/> ';
             dhxLayoutCenter.cells("b").attachURL(contextUrl);
         }
 

@@ -136,21 +136,21 @@
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleImage=people_recipient.png"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleIcon=people_recipient.png"/>");
     }
 
     function setUpPaymentsTab(name,tabbar) {
         dhxPaymentProcessingTab = tabbar.cells(name).attachLayout("1C");
         paymentProcessingCell = dhxPaymentProcessingTab.cells('a');
         paymentProcessingCell.hideHeader();
-        paymentProcessingCell.attachURL("<c:url value="payments/sub_payments.jsp?moduleImage=money2.gif"/>");
+        paymentProcessingCell.attachURL("<c:url value="payments/sub_payments.jsp?moduleIcon=money2.gif"/>");
 
     }
     function setUpBeneficiariesTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleImage=people_recipient.png"/>");
+        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleIcon=people_recipient.png"/>");
 
     }
 
@@ -158,14 +158,14 @@
         dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
         purchasesCell = dhxPurchasesTab.cells('a');
         purchasesCell.hideHeader();
-        purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleImage=cashier.png"/>");
+        purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=cashier.png"/>");
     }
 
     function setUpFundsManagementTab(name,tabbar) {
         dhxFundsManagementTab = tabbar.cells(name).attachLayout("1C");
         fundsManagementCell = dhxFundsManagementTab.cells('a');
         fundsManagementCell.hideHeader();
-        fundsManagementCell.attachURL("<c:url value="funds-management/sub_funds_management.jsp?moduleImage=cashier.png"/>");
+        fundsManagementCell.attachURL("<c:url value="funds-management/sub_funds_management.jsp?moduleIcon=cashier.png"/>");
     }
 
     function setActiveTab(tabbar){

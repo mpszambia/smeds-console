@@ -73,6 +73,7 @@
         pageContext.setAttribute("commodity", ProductType.COMMODITY);
         pageContext.setAttribute("input", ProductType.INPUT);
         pageContext.setAttribute("service", ProductType.SERVICE);
+        pageContext.setAttribute("financialProduct", ProductType.FINANCIAL_PRODUCT);
         pageContext.setAttribute("purchasingService", ServicesType.COMMODITY_PURCHASING.getType());
 
     %>

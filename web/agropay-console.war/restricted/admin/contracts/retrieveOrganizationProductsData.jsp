@@ -50,7 +50,7 @@
         map.put("name",input.getInputName());
         jsonData.add(map);
       }
-     }else if(productType==ProductType.SERVICE){
+     }else if(productType==ProductType.SERVICE || productType==ProductType.FINANCIAL_PRODUCT){
        //check service catalog
         AgroServicesResource agroServicesResource = ConsoleApplicationCore.getInstance().getAgroServicesResource();
        List<Service> agroServices = agroServicesResource.getAllAgroServicesByProvider(organizationId).getPayload().getValues();

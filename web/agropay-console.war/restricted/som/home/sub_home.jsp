@@ -136,7 +136,7 @@
         dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
         supplyCell = dhxStockSupplyTab.cells('a');
         supplyCell.hideHeader();
-        supplyCell.attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleImage=${param.moduleImage}"/>");
+        supplyCell.attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setActiveTab(){

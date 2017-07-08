@@ -66,7 +66,7 @@
     }
 
     function loadNoContext() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function loadAgroPayFarmersGrid() {
@@ -183,7 +183,7 @@
     }
 
     function displayBeneficiaryDetails(beneficiaryId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleImage=${param.moduleImage}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleIcon=${param.moduleIcon}");
     }
 
     function setFilterMode(filterMode) {

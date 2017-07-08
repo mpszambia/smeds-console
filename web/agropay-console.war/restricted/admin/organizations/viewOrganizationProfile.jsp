@@ -438,7 +438,7 @@
             dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
             detailsCell = dhxDetailsTab.cells('a');
             detailsCell.hideHeader();
-            detailsCell.attachURL("<c:url value="locations/sub_organization_locations.jsp?moduleImage=location-info.png&organizationName=${organization.organizationName}&organizationId=${param.organizationId}"/>");
+            detailsCell.attachURL("<c:url value="locations/sub_organization_locations.jsp?moduleIcon=location-info.png&organizationName=${organization.organizationName}&organizationId=${param.organizationId}"/>");
         }
 
         function setUpDashboardTab(name,tabbar) {
@@ -467,14 +467,14 @@
             dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
             purchasingCell = dhxPurchasingTab.cells('a');
             purchasingCell.hideHeader();
-            purchasingCell.attachURL("<c:url value="sales/sub_sales.jsp?organizationId=${param.organizationId}&organizationName=${organization.organizationName}&moduleImage=people_recipient.png"/>");
+            purchasingCell.attachURL("<c:url value="sales/sub_sales.jsp?organizationId=${param.organizationId}&organizationName=${organization.organizationName}&moduleIcon=people_recipient.png"/>");
         }
 
         function setUpFarmersTab(name,tabbar) {
             dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
             beneficiariesCell = dhxBeneficiariesTab.cells('a');
             beneficiariesCell.hideHeader();
-            beneficiariesCell.attachURL("<c:url value="farmers/sub_farmers.jsp?organizationId=${param.organizationId}&moduleImage=delivery_fast-certificate.png"/>");
+            beneficiariesCell.attachURL("<c:url value="farmers/sub_farmers.jsp?organizationId=${param.organizationId}&moduleIcon=delivery_fast-certificate.png"/>");
         }
 
         function displayOrganizationFarmers(organizationId){

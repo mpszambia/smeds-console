@@ -85,7 +85,7 @@
         layout.cells("b").hideHeader();
         var width = screen.availWidth/
         layout.cells("a").setWidth(1000);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
         layout.cells("a").showHeader();
         layout.cells("a").setText("Contract Shipments");
     }
@@ -222,7 +222,7 @@
     }
 
     function loadNoContext(){
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
     }
 
     function displayTransferDetails(stockMovementId) {
@@ -235,7 +235,7 @@
 
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
         dhxLayoutCenter.cells("b").progressOn();
     }
 

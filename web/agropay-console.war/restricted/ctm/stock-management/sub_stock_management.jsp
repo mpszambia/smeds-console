@@ -157,28 +157,28 @@
         dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
         transfersCell = dhxStockTransferTab.cells('a');
         transfersCell.hideHeader();
-        transfersCell.attachURL("<c:url value="transfers/sub_transfers.jsp?moduleImage=${param.moduleImage}"/>");
+        transfersCell.attachURL("<c:url value="transfers/sub_transfers.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpContractFulfillmentTab(name,tabbar) {
         dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
         supplyCell = dhxStockSupplyTab.cells('a');
         supplyCell.hideHeader();
-        supplyCell.attachURL("<c:url value="contract-shipments/sub_contract_stock_movements.jsp?moduleImage=delivery_fast-certificate.png"/>");
+        supplyCell.attachURL("<c:url value="contract-shipments/sub_contract_stock_movements.jsp?moduleIcon=delivery_fast-certificate.png"/>");
     }
 
     function setUpContractDeliveryTab(name,tabbar) {
         dhxStockDeliveryTab = tabbar.cells(name).attachLayout("1C");
         deliveryCell = dhxStockDeliveryTab.cells('a');
         deliveryCell.hideHeader();
-        deliveryCell.attachURL("<c:url value="delivery-notes/sub_delivery_notes.jsp?moduleImage=delivery_fast-certificate.png"/>");
+        deliveryCell.attachURL("<c:url value="delivery-notes/sub_delivery_notes.jsp?moduleIcon=delivery_fast-certificate.png"/>");
     }
 
     function setUpLoadingOrdersTab(name,tabbar) {
         dhxLoadingOrdersTab = tabbar.cells(name).attachLayout("1C");
         loadingOrdersCell = dhxLoadingOrdersTab.cells('a');
         loadingOrdersCell.hideHeader();
-        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_loading_orders.jsp?moduleImage=trolley.png"/>");
+        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_loading_orders.jsp?moduleIcon=trolley.png"/>");
     }
 
     function setActiveTab(){

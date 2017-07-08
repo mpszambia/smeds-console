@@ -24,6 +24,7 @@
     Connection connection = null;
     Statement statement = null;
     PreparedStatement contractEngagementStatement = null;
+    PreparedStatement serviceEngagementStatement = null;
     ResultSet resultSet = null;
     ResultSet engagementSet = null;
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
@@ -46,8 +47,11 @@
                 "  WHERE o.organizationId = inp.serviceProviderId ";
         String userConstraint = "";
         productsQuery += userConstraint;
+        String contractEngagementQuery = null;
+        String serviceEngagementQuery = null;
 
-        String stockTotalQuery = "SELECT count(c.contractId) AS engagements FROM contracts c WHERE c.serviceId = ?";
+        contractEngagementQuery = "SELECT COUNT(*) AS engagements FROM contracts c WHERE c.serviceId = ?";
+        serviceEngagementQuery = "SELECT COUNT(*) AS engagements FROM financial_products_subscriptions c WHERE c.serviceId = ?";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -72,7 +76,8 @@
         //and limit statements
         productsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        contractEngagementStatement = connection.prepareStatement(stockTotalQuery);
+        contractEngagementStatement = connection.prepareStatement(contractEngagementQuery);
+        serviceEngagementStatement = connection.prepareStatement(serviceEngagementQuery);
         resultSet = statement.executeQuery(productsQuery);
         String productName = null;
         ServicesType productType;
@@ -92,8 +97,14 @@
             productOwner = resultSet.getString("o.organizationName");
             unitPrice = resultSet.getDouble("unitPrice");
             creationTime = resultSet.getTimestamp("creationTime");
-            contractEngagementStatement.setLong(1, serviceId);
-            engagementSet = contractEngagementStatement.executeQuery();
+
+            if(productType==ServicesType.BANKING ||productType==ServicesType.FINANCIAL  ) {
+                serviceEngagementStatement.setLong(1, serviceId);
+                engagementSet = serviceEngagementStatement.executeQuery();
+            }else{
+                contractEngagementStatement.setLong(1, serviceId);
+                engagementSet = contractEngagementStatement.executeQuery();
+            }
             while(engagementSet.next()){
                 engagements = engagementSet.getInt("engagements");
             }
@@ -135,8 +146,15 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if(engagementSet!=null)
+                engagementSet.close();
+
             if (statement != null)
                 statement.close();
+            if(contractEngagementStatement!=null)
+                contractEngagementStatement.close();
+            if(serviceEngagementStatement!=null)
+                serviceEngagementStatement.close();
             if (connection != null)
                 connection.close();
 

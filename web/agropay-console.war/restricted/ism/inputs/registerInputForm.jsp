@@ -11,6 +11,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <html>
 <head>
     <title></title>
@@ -156,6 +157,19 @@
                                            onkeyup="ensureNumeric(this);"
                                            onfocus="highlight(event);"
                                             />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="inputName">Add to Catalog:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <checkbox tabindex="4"
+                                           class="textfield_effect"
+                                           name="addToCatalog"
+                                           id="addToCatalog"
+                                            ></checkbox>
                                 </td>
                             </tr>
 

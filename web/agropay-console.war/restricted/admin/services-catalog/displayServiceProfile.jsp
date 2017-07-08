@@ -18,6 +18,7 @@
 
         ServicesType banking = ServicesType.BANKING;
         ServicesType financial = ServicesType.FINANCIAL;
+        ServicesType agency = ServicesType.AGENCY;
         ServicesType commodityPurchasing = ServicesType.COMMODITY_PURCHASING;
         ServicesType commoditySupply = ServicesType.COMMODITY_SUPPLY;
         ServicesType inputSupply = ServicesType.INPUT_SUPPLY;
@@ -29,6 +30,7 @@
 
         pageContext.setAttribute("financial", financial);
         pageContext.setAttribute("banking", banking);
+        pageContext.setAttribute("agency", agency);
 
         pageContext.setAttribute("commodityPurchasing", commodityPurchasing);
         pageContext.setAttribute("commoditySupply", commoditySupply);
@@ -39,6 +41,7 @@
         pageContext.setAttribute("mechanizationSupport", mechanizationSupport);
         pageContext.setAttribute("schemeParticipant", schemeParticipant);
         pageContext.setAttribute("technical", technical);
+        pageContext.setAttribute("servicesType", service.getServicesType().getType());
 
     %>
 
@@ -209,15 +212,17 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpAssociatedCommoditiesTab('associatedGoodsTab', dhxTabbar);
         </c:if>
 
-        <c:if test="${service.servicesType eq financial || service.servicesType eq banking  }">
+        <c:if test="${service.servicesType eq financial || service.servicesType eq banking || service.servicesType eq agency }">
         dhxTabbar.addTab("associatedServicesTab", "Associated Services", "200px");
-        setUpAssociatedServicesTab('associatedServicesTab', dhxTabbar);
+        setUpAssociatedFinancialServicesTab('associatedServicesTab', dhxTabbar);
+        dhxTabbar.setTabActive('associatedServicesTab');
         </c:if>
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('serviceTab');
         dhxTabbar.setTabActive('associatedGoodsTab');
+        dhxTabbar.setTabActive('associatedServicesTab');
         dhxTabbar.setTabActive('farmersTab');
 
         setLastViewedTab(dhxTabbar);
@@ -285,11 +290,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.attachURL("<c:url value="service-commodities/serviceCommodityLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
-  function setUpAssociatedServicesTab(name, tabbar) {
+  function setUpAssociatedFinancialServicesTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="service-financial-products/serviceFinancialProductsLinkages.jsp?serviceId=${param.serviceId}"/>");
+        dashboardCell.attachURL("<c:url value="service-financial-products/serviceFinancialProductsLinkages.jsp?servicesType=${servicesType}&serviceId=${param.serviceId}"/>");
     }
 
     function setUpAssociatedInputsTab(name, tabbar) {
@@ -306,12 +311,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.attachURL("<c:url value="service-commodities/serviceCommodityLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
-    /*  function setUpRegisteredCommoditiesTab(name,tabbar) {
-     dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
-     dashboardCell = dhxDashboardTab.cells('a');
-     dashboardCell.hideHeader();
-     dashboardCell.attachURL("<c:url value="service-links/serviceLinkages.jsp?serviceId=${param.serviceId}"/>");
-     }*/
 
     function setUpPurchasingTab(name, tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
@@ -340,7 +339,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="farmers/sub_service_farmers.jsp?inputName=${service.serviceName}&serviceId=${param.serviceId}&moduleImage=${param.moduleImage}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_service_farmers.jsp?inputName=${service.serviceName}&serviceId=${param.serviceId}&moduleIcon=${param.moduleIcon}"/>");
     }
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {
@@ -382,7 +381,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function createNewLocation(serviceId) {
         if (serviceId > 0) {
             //save this field
-            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp/actionCreateRetailOutlet.jsp"/>?serviceId=${param.serviceId}";
+            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?serviceId=${param.serviceId}";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -425,7 +424,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             if (ifFieldValueChanged(field, "tempField")) {
                 //moduleProgressOn();
                 //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
+                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {

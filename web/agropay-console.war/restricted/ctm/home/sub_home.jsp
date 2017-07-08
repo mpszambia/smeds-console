@@ -141,21 +141,21 @@
         dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
         transfersCell = dhxStockTransferTab.cells('a');
         transfersCell.hideHeader();
-        transfersCell.attachURL("<c:url value="transfers/sub_transfers.jsp?moduleImage=${param.moduleImage}"/>");
+        transfersCell.attachURL("<c:url value="transfers/sub_transfers.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpSchemeTab(name,tabbar) {
         dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
         supplyCell = dhxStockSupplyTab.cells('a');
         supplyCell.hideHeader();
-        supplyCell.attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleImage=${param.moduleImage}"/>");
+        supplyCell.attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpLoadingOrdersTab(name,tabbar) {
         dhxLoadingOrdersTab = tabbar.cells(name).attachLayout("1C");
         loadingOrdersCell = dhxLoadingOrdersTab.cells('a');
         loadingOrdersCell.hideHeader();
-        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_loading_orders.jsp?moduleImage=trolley.png"/>");
+        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_loading_orders.jsp?moduleIcon=trolley.png"/>");
     }
 
     function setActiveTab(){

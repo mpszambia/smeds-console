@@ -72,14 +72,14 @@
         layout.cells("b").hideHeader();
         var width = screen.availWidth/2;
         layout.cells("a").setWidth(width);
-        var url = '<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>';
+        var url = '<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>';
         layout.cells("b").attachURL(url);
 
     }
 
     function loadNoContext() {
 
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function loadSubOrderGrid() {
@@ -171,7 +171,7 @@
 
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=${param.moduleImage}"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
             default:

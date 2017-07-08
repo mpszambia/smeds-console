@@ -104,7 +104,7 @@
                                     </select>
                                 </td>
                             </tr>
-                            <tr>
+                            <%--<tr>
                                 <td width="40%" align="right">
                                     <label for="inputDescription">Input Description:<em><font
                                             color="red">*</font></em></label>
@@ -134,7 +134,7 @@
                                            onfocus="highlight(event);"
                                             />
                                 </td>
-                            </tr>
+                            </tr>--%>
 
                         </table>
                     </FIELDSET>
@@ -160,7 +160,7 @@
         //save this field
         var productIdField = document.getElementById("productId");
         removeOptions(productIdField);
-        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputsData.jsp"/>?&organizationId="+organizationId;
+        var organizationProductsUrl = "<c:url value="data/retrieveSupplierInputsData.jsp"/>?organizationId="+organizationId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -214,7 +214,7 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
-        toolbar.setItemToolTip('btnSave', 'Save new input');
+        toolbar.setItemToolTip('btnSave', 'Add input to catalog');
         toolbar.addSeparator("sep", 1);
 
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
@@ -231,18 +231,11 @@
     }
 
     function registerInputInCatalog(){
-        var inputName, inputType, inputOwner,inputDescription,unitPrice;
-        inputName = document.getElementById("inputName").value;
-        inputDescription = document.getElementById("inputDescription").value;
-        unitPrice = document.getElementById("unitPrice").value;
-        inputType = document.getElementById("inputType");
-        inputType = inputType.options[inputType.selectedIndex].value;
-        inputOwner = document.getElementById("inputOwner");
-        inputOwner = inputOwner.options[inputOwner.selectedIndex].value;
+        var productId;
+        productId = document.getElementById("productId").value;
 
-
-        var urlParams = "?unitPrice="+unitPrice+"&inputDescription="+inputDescription+"&inputName="+inputName+"&inputType="+inputType+"&inputOwner="+inputOwner;
-        var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp/"/>'+urlParams;
+        var urlParams = "?productId="+productId;
+        var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -259,14 +252,13 @@
                     }else{
                         alert(resultList[1]);
                     }
-                    parent.loadRegisteredInputsGrid();
+                    parent.loadInputCatalogGrid();
                     parent.loadNoContext();
 
                 }
             }
         };
         parent.moduleProgressOn();
-        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

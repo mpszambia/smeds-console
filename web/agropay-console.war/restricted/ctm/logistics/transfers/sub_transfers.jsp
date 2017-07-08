@@ -71,13 +71,13 @@
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
         layout.cells("a").setWidth(1000);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=delivery_fast-package.png"/>");
+        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=delivery_fast-package.png"/>");
 
     }
 
     function loadNoContext() {
 
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=delivery_fast-package.png"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=delivery_fast-package.png"/>");
     }
 
     function loadSubOrderGrid() {
@@ -185,7 +185,7 @@
 
             case 'btnClose' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=delivery_fast-package.png"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=delivery_fast-package.png"/> ");
             }
                 break;
             default:
@@ -209,7 +209,7 @@
 
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleImage=delivery_fast-package.png"/> ");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=delivery_fast-package.png"/> ");
         dhxLayoutCenter.cells("b").progressOn();
     }
 

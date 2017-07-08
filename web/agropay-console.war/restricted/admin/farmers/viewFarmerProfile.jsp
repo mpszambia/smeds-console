@@ -170,21 +170,21 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        detailsCell.attachURL("<c:url value="details/displayFarmerDetails.jsp?farmerId=${param.farmerId}&moduleImage=${param.moduleImage}"/>");
+        detailsCell.attachURL("<c:url value="details/displayFarmerDetails.jsp?farmerId=${param.farmerId}&moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpDashboardTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_farmer_dashboard.jsp?farmerId=${param.farmerId}&moduleImage=${param.moduleImage}"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/sub_farmer_dashboard.jsp?farmerId=${param.farmerId}&moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpSchemesTab(name,tabbar) {
         dhxSchemeTab = tabbar.cells(name).attachLayout("1C");
         schemeCell = dhxSchemeTab.cells('a');
         schemeCell.hideHeader();
-        schemeCell.attachURL("<c:url value="schemes/sub_farmer_schemes.jsp?farmerId=${param.farmerId}&moduleImage=${param.moduleImage}"/>");
+        schemeCell.attachURL("<c:url value="schemes/sub_farmer_schemes.jsp?farmerId=${param.farmerId}&moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {

@@ -44,7 +44,7 @@
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
                     <td valign="top" width="40">
-                        <img src="<c:url value="/images/modIcons/${param.moduleImage}"/>" width="32"
+                        <img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" width="32"
                                                      height="32"></td>
                     <td width="100%"><b>Manages registered contracts between two parties.</b></td>
                 </tr>

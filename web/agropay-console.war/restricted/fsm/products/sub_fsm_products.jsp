@@ -134,7 +134,7 @@
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleImage=people_recipient.png"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleIcon=people_recipient.png"/>");
     }
 
     function setUpProductsTab(name,tabbar) {
@@ -149,7 +149,7 @@
         dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
         purchasesCell = dhxPurchasesTab.cells('a');
         purchasesCell.hideHeader();
-        purchasesCell.attachURL("<c:url value="applications/sub_purchases.jsp?moduleImage=cashier.png"/>");
+        purchasesCell.attachURL("<c:url value="applications/sub_product_applications.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setActiveTab(tabbar){

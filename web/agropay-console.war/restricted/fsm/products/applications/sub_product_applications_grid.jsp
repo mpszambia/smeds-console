@@ -53,9 +53,9 @@
     var filterText;
     var mode = true;
     var displayRows = 100;
-    var brickCount = 20;
+    var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_list_beneficiaries_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_list_product_applications_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupLoadGrid() {
         searchField = "${searchField}";
@@ -63,19 +63,19 @@
         var qString;
 
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
-
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town, Added On");
+        dhxDataGridView.setHeader("&nbsp;,Service,Product,Subscriber,Status,Created By, Date");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("30,130,100,120,110,110,*");
-        dhxDataGridView.setColAlign("center,left,left");
-        dhxDataGridView.enableMultiline(false);
+        dhxDataGridView.setColSorting("na,str,str,int,str,str,str,date");
+        dhxDataGridView.setInitWidths("20,200,200,200,160,80,*");
+        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
+
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -94,14 +94,14 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showBeneficiaryDetails(rowID);
+        showPrcnDetails(rowID);
     }
 
-    function showBeneficiaryDetails(rowId) {
+    function showPrcnDetails(rowId) {
         /**
          * parent is sub_orders.jsp
          */
-        parent.displayBeneficiaryDetails(rowId);
+        parent.displayPrcnDetails(rowId);
     }
 
 </script>

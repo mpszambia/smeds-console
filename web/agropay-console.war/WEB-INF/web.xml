@@ -132,6 +132,5 @@
         <servlet-name>SecurityManagementServlet</servlet-name>
         <url-pattern>/security/*</url-pattern>
     </servlet-mapping>
-
 </web-app>
 

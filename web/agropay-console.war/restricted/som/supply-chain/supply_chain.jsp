@@ -140,7 +140,7 @@
         dhxStockOrdersTab = tabbar.cells(name).attachLayout("1C");
         ordersCell = dhxStockOrdersTab.cells('a');
         ordersCell.hideHeader();
-        ordersCell.attachURL("<c:url value="orders/sub_supply_chain_orders.jsp?moduleImage=${param.moduleImage}"/>");
+        ordersCell.attachURL("<c:url value="orders/sub_supply_chain_orders.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
     function setUpStockMovementTab(name,tabbar) {
@@ -163,7 +163,7 @@
         dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
         transfersCell = dhxStockTransferTab.cells('a');
         transfersCell.hideHeader();
-        transfersCell.attachURL("<c:url value="movements/sub_supply_chain_management.jsp?moduleImage=${param.moduleImage}"/>");
+        transfersCell.attachURL("<c:url value="movements/sub_supply_chain_management.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 

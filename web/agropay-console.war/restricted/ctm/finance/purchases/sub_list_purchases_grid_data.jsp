@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>

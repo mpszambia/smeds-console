@@ -8,7 +8,7 @@
 
 
 
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>

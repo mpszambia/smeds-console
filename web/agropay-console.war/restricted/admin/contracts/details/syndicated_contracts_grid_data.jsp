@@ -7,7 +7,7 @@
 --%>
 
 
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>

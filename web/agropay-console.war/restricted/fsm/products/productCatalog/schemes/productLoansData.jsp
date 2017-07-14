@@ -1,7 +1,7 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroFinResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>

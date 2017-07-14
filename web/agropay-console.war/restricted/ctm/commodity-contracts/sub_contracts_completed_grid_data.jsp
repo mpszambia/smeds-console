@@ -8,7 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>

@@ -61,10 +61,6 @@ public class AuthorizationManagerDefaultImpl {
             if (role.getRoleId() == roleId) {
                 if (role.isAdmin())
                     return true;
-                if (role.isManager())
-                    return true;
-                if (role.isGeneralUser())
-                    return true;
             }
         }
 

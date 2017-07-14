@@ -6,8 +6,8 @@
   To change this template use File | Settings | File Templates.
 --%>
 
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 

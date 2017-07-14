@@ -5,7 +5,7 @@
   Time: 1:01:41 PM
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page import="com.ads.agropay.persistence.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Bank" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.sql.*" %>

@@ -1,10 +1,8 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.AgroFinResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.FinancialProductType" %>
-<%@ page import="com.mps.fis.core.dto.products.LoanProduct" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
@@ -21,8 +19,6 @@
 <%
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
-    AgroFinResource agroFinResource = ConsoleApplicationCore.getInstance().getAgroFinResource();
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
@@ -53,7 +49,8 @@
         // if this is the first query - get total number of records in the query result
              // Execute the query
         boolean state;
-        Long agroFinProductId,repayments,repaymentFrequency;
+        Long agroFinProductId;
+        Integer repayments;
         String accountNumber, productName,bankName,shortName,amortization,frequency;
         Float annualInterestRate = null;
         FinancialProductType productType;
@@ -65,18 +62,13 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (FinancialProduct financialProduct : financialProducts) {
-
-            agroFinProductId = financialProduct.getAgroFinProductId();
-            LoanProduct loanProduct = agroFinResource.getLoanProductById(agroFinProductId.toString()).getPayload();
-            productName = loanProduct.getName();
+            productName = financialProduct.getProductName();
             productType = financialProduct.getFinancialProductType();
-            shortName = loanProduct.getShortName();
+            shortName = financialProduct.getProductShortName();
             bankName = financialProduct.getProvider().getOrganizationName();
-            annualInterestRate = loanProduct.getAnnualInterestRate();
-            amortization = loanProduct.getAmortizationType().getValue();
-            repayments = loanProduct.getNumberOfRepayments();
-            frequency = loanProduct.getRepaymentFrequencyType().getValue();
-            repaymentFrequency = loanProduct.getRepaymentEvery();
+            annualInterestRate = financialProduct.getInterestRate().floatValue();
+            repayments = financialProduct.getNumberOfPayments();
+
             state = financialProduct.isActive();
             if (state) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -112,20 +104,8 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(amortization);
-            out.println("</cell>");
-
-
-            out.println("<cell>");
             out.println(repayments+" repayments");
             out.println("</cell>");
-
-
-            out.println("<cell>");
-            out.println("Every "+repaymentFrequency+" "+frequency);
-            out.println("</cell>");
-
-
 
 
             out.println("</row>");

@@ -32,7 +32,7 @@
     <!--DATA SOURCE SETTINGS BEGIN HERE-->
     <!--JNDI datasource configuration-->
     <jee:jndi-lookup id="jndiDataSource"
-                     jndi-name="java:jdbc/c3p0/agro-pay-xa-datasource"
+                     jndi-name="java:jboss/datasources/agropay-xa-datasource"
                      resource-ref="false"/>
     <!-- Hibernate SessionFactory-->
     <bean id="agroPaySessionFactory"
@@ -56,12 +56,12 @@
 
     <!--datasource url-->
     <jee:jndi-lookup id="agro-payPersistenceURL"
-                     jndi-name="ads-urls/agro-pay-persistence-url"
+                     jndi-name="java:global/ads-urls/agro-pay-persistence-url"
                      resource-ref="true"
                      expected-type="java.net.URL" />
 
     <jee:jndi-lookup id="externalIPAddress"
-                     jndi-name="ads-urls/agropay-external-ip"
+                     jndi-name="java:global/ads-urls/agropay-external-ip"
                      resource-ref="true"
                      expected-type="java.net.URL" />
 

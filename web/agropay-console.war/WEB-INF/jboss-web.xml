@@ -3,6 +3,6 @@
     <context-root>/agropay-console</context-root>
     <resource-ref>
         <res-ref-name>jdbc/ads</res-ref-name>
-        <jndi-name>java:jdbc/c3p0/agro-pay-xa-datasource</jndi-name>
+        <jndi-name>java:jboss/datasources/agropay-xa-datasource</jndi-name>
     </resource-ref>
 </jboss-web>

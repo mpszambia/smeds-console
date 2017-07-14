@@ -96,7 +96,7 @@ public class ConsoleApplicationCore {
         Context ctx = null;
         try {
             ctx = new InitialContext();
-            agroPayPersistenceURL = (URL) ctx.lookup("ads-urls/agro-pay-persistence-url");
+            agroPayPersistenceURL = (URL) ctx.lookup("java:global/ads-urls/agro-pay-persistence-url");
         } catch (NamingException e) {
             e.printStackTrace();
         }

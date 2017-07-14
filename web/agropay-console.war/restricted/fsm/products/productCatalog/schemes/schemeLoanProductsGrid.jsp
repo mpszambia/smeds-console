@@ -54,12 +54,12 @@
             }
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Loan Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency");
+            dhxDataGridView.setHeader("&nbsp;,Loan Name,Short Name,Provider,Type,Interest,Repayments");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*");
-            dhxDataGridView.setColAlign("left,left,left,left,left,center,left,center,left");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+            dhxDataGridView.setInitWidths("20,230,75,150,90,60,*");
+            dhxDataGridView.setColAlign("left,left,left,left,left,center,center");
             dhxDataGridView.setColSorting("str");
             dhxDataGridView.enableMultiline(true);
             dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");

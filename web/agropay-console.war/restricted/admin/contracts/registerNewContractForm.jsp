@@ -41,6 +41,7 @@
 
         Boolean global = Boolean.valueOf(request.getParameter("global"));
 
+
         List<OrganizationType> organizationTypes =  new ArrayList<OrganizationType>();
         Collections.addAll(organizationTypes,OrganizationType.values());
         organizationTypes.remove(OrganizationType.UNKNOWN);
@@ -75,6 +76,10 @@
         pageContext.setAttribute("service", ProductType.SERVICE);
         pageContext.setAttribute("financialProduct", ProductType.FINANCIAL_PRODUCT);
         pageContext.setAttribute("purchasingService", ServicesType.COMMODITY_PURCHASING.getType());
+        pageContext.setAttribute("inputSupplyServices", ServicesType.INPUT_SUPPLY.getType());
+        pageContext.setAttribute("inputDistributionServices", ServicesType.INPUT_DISTRIBUTION.getType());
+        pageContext.setAttribute("commodityPurchasingServices", ServicesType.COMMODITY_PURCHASING.getType());
+        pageContext.setAttribute("commoditySupplyServices", ServicesType.COMMODITY_SUPPLY.getType());
 
     %>
 
@@ -93,7 +98,7 @@
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
         <div id="toolBarObj"></div>
-        <table width="60%">
+        <table width="80%">
             <tr>
                 <td colspan="2">&nbsp;</td>
             </tr>
@@ -104,7 +109,7 @@
                 </td>
             </tr>
             <tr>
-                <td width="33%" valign="top">
+                <td width="75%" valign="top">
                     <div id="orderSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                             <legend>Contract Details</legend>
@@ -188,7 +193,7 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select onchange="loadServiceTypeOrganizations(this.value);"
+                                        <select onchange="loadContractTypeOrganizations(this.value);"
                                                 id="contractType"
                                                 name="contractType"
                                                 size="1"
@@ -204,7 +209,7 @@
                                     </td>
 
                                     <td width="40%">
-                                        <select onchange="loadOrganizationProducts(this.value);"
+                                        <select onchange="loadOrganizationServices(this.value);"
                                                 id="contractorId"
                                                 name="contractorId"
                                                 size="1"
@@ -230,7 +235,7 @@
 
                                 <tr>
                                     <td width="40%" align="right" valign="top">
-                                        <label for="contractDescription"> Contract Description:<em><font
+                                        <label for="contractDescription">Contract Description:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -267,6 +272,7 @@
                                     </td>
                                     <td align="left">
                                         <select id="uom"
+                                                disabled
                                                 name="uom"
                                                 size="1"
                                                 tabindex="2">
@@ -284,6 +290,7 @@
                                     </td>
                                     <td align="left">
                                         <input tabindex="3"
+                                               disabled
                                                id="contractVolume"
                                                name="contractVolume"
                                                maxlength="10"
@@ -299,6 +306,7 @@
                                     </td>
                                     <td align="left">
                                         <input tabindex="3"
+                                               disabled
                                                id="unitPrice"
                                                name="unitPrice"
                                                maxlength="10"
@@ -393,6 +401,28 @@
     function enableField(fieldName){
         var field = document.getElementById(fieldName);
         field.disabled = false;
+    }
+    function disableField(fieldName){
+        var field = document.getElementById(fieldName);
+        field.disabled = true;
+    }
+
+    function setContractFormFields(){
+        var contractTypeField = document.getElementById("contractType");
+        var contractType = contractTypeField.options[contractTypeField.selectedIndex].value;
+        if(contractType=='${inputSupplyServices}'||
+                contractType=='${inputDistributionServices}'||
+                contractType=='${commodityPurchasingServices}'||
+                contractType=='${commoditySupplyServices}'){
+            //we need to now enable some fields
+            enableField('uom');
+            enableField('contractVolume');
+            enableField('unitPrice');
+        }else{
+            disableField('uom');
+            disableField('contractVolume');
+            disableField('unitPrice');
+        }
     }
 
     function loadOrganizationsOfType(organizationType){
@@ -501,11 +531,10 @@
 
     }
 
-    function loadServiceTypeOrganizations(serviceType){
+    function loadContractTypeOrganizations(serviceType){
 
         var contractorIdField = document.getElementById("contractorId");
         removeOptions(contractorIdField);
-        //display the commodities iff it is a PURCHASING type
         document.getElementById("productId").disabled = false;
         var submitUrl = "<c:url value="retrieveServiceTypeOrganizationsData.jsp"/>?serviceType="+serviceType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -537,6 +566,9 @@
                             opt.innerHTML = arr[i].name;
                             contractorIdField.appendChild(opt);
                         }
+                      //now set the form fields based on the contract type
+                        setContractFormFields();
+
                     }else{
                         //not successful with update, notify user
                     }
@@ -549,11 +581,66 @@
 
     }
 
+    function loadOrganizationServices(organizationId){
+        //save this field
+        var productIdField = document.getElementById("productId");
+        var productIdLabel = document.getElementById("productIdLabel");
+        var productType = document.getElementById("productType").value;
+        var contractTypeField = document.getElementById("contractType");
+        var contractType = contractTypeField.value;
+        var contractTypeName = contractTypeField.options[contractTypeField.selectedIndex].text;
+        removeOptions(productIdField);
+        var organizationProductsUrl = "<c:url value="data/retrieveOrganizationServicesData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        var arrayLength = arr.length;
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select-";
+                        productIdField.appendChild(opt);
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            productIdField.appendChild(opt);
+                        }
+                        productIdLabel.innerHTML = "Select "+contractTypeName;
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+
+            }
+        };
+        ajaxRequest.open("GET", organizationProductsUrl, true);
+        ajaxRequest.send(null);
+
+    }
+
     function loadOrganizationProducts(organizationId){
         //save this field
         var productIdField = document.getElementById("productId");
+        var productIdLabel = document.getElementById("productIdLabel");
         var productType = document.getElementById("productType").value;
-        var contractType = document.getElementById("contractType").value;
+        var contractTypeField = document.getElementById("contractType");
+        var contractType = contractTypeField.value;
+        var contractTypeName = contractTypeField.options[contractTypeField.selectedIndex].text;
         removeOptions(productIdField);
         var organizationProductsUrl = "<c:url value="retrieveOrganizationProductsData.jsp"/>?contractType="+contractType+"&productType="+productType+"&organizationId="+organizationId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -585,6 +672,7 @@
                             opt.innerHTML = arr[i].name;
                             productIdField.appendChild(opt);
                         }
+                        productIdLabel.innerHTML = "Select "+contractTypeName;
                     }else{
                         //not successful with update, notify user
                     }
@@ -704,7 +792,7 @@
         frmValidator.EnableMsgsTogether();
     }
 
-    function setupDriverValidation(validator) {
+    function setupContractValidation(validator) {
         validator.addValidation("licenseNumber", "req", "Please enter the driver's License Number");
         validator.addValidation("country", "req", "Please enter the license issuing country");
         validator.addValidation("firstName", "req", "Please enter the driver's first name");

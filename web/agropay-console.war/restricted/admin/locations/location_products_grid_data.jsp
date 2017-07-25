@@ -7,10 +7,7 @@
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -41,20 +38,18 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String serviceProviderQuery =
-                "SELECT sl.businessLinkId, l.locationName,b.organizationCode, bb.locationName as lname, sl.ServicesType,bb.active " +
-                " FROM locations l, locations bb, organizations b, business_links sl " +
-                " WHERE sl.recipientId = " +locationId+
-                " AND bb.locationId = sl.providerId " +
-                " AND l.locationId = sl.recipientId " +
-                " AND b.organizationId = bb.parentOrganizationId " +
-                " AND sl.ServicesType = '"+businessLinkType.getType()+"'";
+        String locationProductQuery = "SELECT li.active, inp.inputId, inp.inputName,inty.typeName,o.organizationName, li.creationTime " +
+                " FROM location_inputs li, inputs inp, organizations o, input_types inty " +
+                " WHERE li.locationId = " +locationId+
+                " AND inp.inputId = li.inputId " +
+                " AND inty.typeId = inp.inputType " +
+                " AND o.organizationId = inp.productOwner ";
         String userConstraint = "";
-        serviceProviderQuery += userConstraint;
+        locationProductQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM ("+serviceProviderQuery+") as tbl ";
+                " FROM ("+locationProductQuery+") as tbl ";
         sqlCount += userConstraint;
 
 
@@ -62,8 +57,8 @@
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
-            String fieldConstraint = " AND organizationName like '%" + searchValue + "%' ";
-            serviceProviderQuery += fieldConstraint;
+            String fieldConstraint = " AND inputName like '%" + searchValue + "%' ";
+            locationProductQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -77,22 +72,24 @@
             resultSet.close();
         }
         //add order by
-        serviceProviderQuery += " ORDER BY organizationName ASC  ";
+        locationProductQuery += " ORDER BY inty.typeName ";
         //and limit statements
-        serviceProviderQuery += " LIMIT " + posStart + "," + count;
+        locationProductQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(serviceProviderQuery);
-        String img = null,branchName = null, locationName = null,bankName = null,type=null;
-        boolean active = false;
+        resultSet = statement.executeQuery(locationProductQuery);
+        String img = null,inputName = null, locationName = null,typeName = null,organizationName=null;
+        Timestamp creationTime = null;
         int number = 1;
-        long businessLinkId = 0;
+        long inputId = 0;
+        boolean active = false;
         // Execute the query
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            businessLinkId = resultSet.getLong("businessLinkId");
-            branchName = resultSet.getString("lname");
-            bankName = resultSet.getString("organizationCode");
-            type = resultSet.getString("businessLinkType");
+            inputId = resultSet.getLong("inputId");
+            inputName = resultSet.getString("inputName");
+            typeName = resultSet.getString("typeName");
+            organizationName = resultSet.getString("organizationName");
+            creationTime = resultSet.getTimestamp("creationTime");
             active = resultSet.getBoolean("active");
 
             if (active) {
@@ -100,7 +97,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + businessLinkId + "'>");
+            out.println("<row id='" + inputId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");
@@ -108,13 +105,16 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(bankName);
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(branchName);
+            out.println(typeName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(ServicesType.resolve(type).toString());
+            out.println(organizationName);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(dateFormat.format(creationTime));
             out.println("</cell>");
             out.println("</row>");
             number++;

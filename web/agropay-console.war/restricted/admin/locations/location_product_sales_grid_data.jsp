@@ -8,7 +8,6 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
@@ -24,7 +23,7 @@
     PreparedStatement prcnCountPreparedStatement = null;
     PreparedStatement serviceLinkPreparedStatement = null;
     ResultSet resultSet = null, countsResultSet = null;
-    Long locationId = Long.valueOf(request.getParameter("locationId"));
+    Long productId = Long.valueOf(request.getParameter("productId"));
     String posStart = request.getParameter("posStart");
 
     if (posStart == null) {
@@ -36,35 +35,18 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String districtQuery = "SELECT l.*,d.districtName  FROM locations l , towns t, districts d  " +
-                " WHERE l.townId = t.townId  " +
-                " AND t.districtId = d.districtId  " +
-                " AND d.districtId = (SELECT d.districtId FROM locations l, towns t, districts d " +
-                " WHERE l.townId = t.townId " +
-                " AND t.districtId = d.districtId " +
-                " AND l.locationId = "+ locationId +") " +
-                " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
+        String productSalesQuery = "SELECT * FROM retail_transaction_items rti " +
+                " WHERE rti.productId = "+productId;
         String userConstraint = "";
-        districtQuery += userConstraint;
+        productSalesQuery += userConstraint;
 
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(l.locationId) as cnt  FROM locations l , towns t, districts d  " +
-                " WHERE l.townId = t.townId  " +
-                " AND t.districtId = d.districtId  " +
-                " AND d.districtId = (SELECT d.districtId FROM locations l, towns t, districts d " +
-                " WHERE l.townId = t.townId " +
-                " AND t.districtId = d.districtId " +
-                " AND l.locationId = "+ locationId +") " +
-                " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
+        String sqlCount = "SELECT COUNT(*) as cnt " +
+                " FROM ("+productSalesQuery+") as tbl ";
+        sqlCount += userConstraint;
         // if this is the first query - get total number of records in the query result
 
-        String prcnCountQuery = "SELECT COUNT(*) as prcnCount, sum(pr.cropValue) as prcnValue " +
-                " FROM produce_receipts pr " +
-                " WHERE pr.bclId < 0 " +
-                " AND pr.deliveredTo = ? ";
-
-        prcnCountPreparedStatement = connection.prepareStatement(prcnCountQuery);
 
         /*query for a service link with the bank for this satellite*/
         String serviceLinkQuery = "SELECT COUNT(*) AS serviceLinkCnt FROM business_links sl " +
@@ -83,11 +65,11 @@
             resultSet.close();
         }
         //add order by
-        districtQuery += " ORDER BY locationName ASC  ";
+        productSalesQuery += " ORDER BY locationName ASC  ";
         //and limit statements
-        districtQuery += " LIMIT " + posStart + "," + count;
+        productSalesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(districtQuery);
+        resultSet = statement.executeQuery(productSalesQuery);
         int number = Integer.parseInt(posStart)+1;
         int prcnCount = 0;
         int prcnValue = 0;
@@ -100,7 +82,7 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            satelliteId = resultSet.getLong("locationId");
+            satelliteId = resultSet.getLong("productId");
             satelliteName = resultSet.getString("locationName");
             /*get the prcn details*/
             prcnCountPreparedStatement.setLong(1,satelliteId);
@@ -110,7 +92,7 @@
                 prcnValue = countsResultSet.getInt("prcnValue");
             }
             /*get the service link details*/
-            serviceLinkPreparedStatement.setLong(1, locationId);
+            serviceLinkPreparedStatement.setLong(1, productId);
             serviceLinkPreparedStatement.setLong(2, satelliteId);
             serviceLinkPreparedStatement.setString(3, ServicesType.FINANCIAL.getType());
             countsResultSet = serviceLinkPreparedStatement.executeQuery();

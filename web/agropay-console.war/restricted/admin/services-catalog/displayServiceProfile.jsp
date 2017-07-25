@@ -24,9 +24,9 @@
         ServicesType inputSupply = ServicesType.INPUT_SUPPLY;
         ServicesType inputDistribution = ServicesType.INPUT_DISTRIBUTION;
         ServicesType advisory = ServicesType.ADVISORY;
-        ServicesType technical = ServicesType.TECHNICAL;
+        ServicesType technical = ServicesType.TECHNICAL_SUPPORT;
         ServicesType mechanizationSupport = ServicesType.MECHANIZATION_SUPPORT;
-        ServicesType schemeParticipant = ServicesType.SCHEME_PARTICIPANT;
+        ServicesType schemeParticipant = ServicesType.SCHEME_MANAGEMENT;
 
         pageContext.setAttribute("financial", financial);
         pageContext.setAttribute("banking", banking);

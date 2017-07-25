@@ -64,7 +64,7 @@
                 updateValue = String.valueOf(agroDealer.getStorageCapacity());
                 updated = true;
             }else if(Objects.equals(fieldName, "turnOver")) {
-                agroDealer.setTurnOver(Integer.parseInt(fieldValue));
+                agroDealer.setTurnOver(Double.parseDouble(fieldValue));
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = String.valueOf(agroDealer.getTurnOver());

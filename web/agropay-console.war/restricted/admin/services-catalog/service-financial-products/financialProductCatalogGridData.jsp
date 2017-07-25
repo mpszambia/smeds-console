@@ -3,8 +3,9 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroFinResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
-<%@ page import="com.ads.agropay.persistence.views.FinancialProductAgency" %>
+<%@ page import="com.ads.agropay.persistence.views.Service" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.FinancialProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.mps.fis.core.dto.products.LoanProduct" %>
@@ -13,9 +14,7 @@
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.List" %>
-<%@ page import="java.util.Map" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -27,6 +26,9 @@
 <%
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Service selectService = (Service) session.getAttribute(Service.class.getName());
+
+
 
     AgroFinResource agroFinResource = ConsoleApplicationCore.getInstance().getAgroFinResource();
     FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
@@ -34,9 +36,7 @@
     Long serviceProviderId = Long.valueOf(request.getParameter("serviceProvider"));
     System.out.println("servicesType ==> " + servicesType.getType());
     System.out.println("serviceProviderId ==> " + serviceProviderId);
-
     //now we have the agent clients, now get their products
-
     // set content type and xml tag
     response.addHeader("Expires", "-1");
     response.addHeader("Pragma","no-cache");
@@ -59,8 +59,15 @@
 
     try {
         List<FinancialProduct> financialProducts = new ArrayList<FinancialProduct>();
-        Map<Long,FinancialProductAgency> crossReferenceTable = new HashMap<Long,FinancialProductAgency>();
-        if(servicesType==ServicesType.AGENCY){
+        List<Contract> serviceContracts =   ConsoleApplicationCore.getInstance().getContractResource().getAllServiceContracts(selectService.getAgroServiceId()).getPayload().getValues();
+        for (Contract serviceContract : serviceContracts) {
+            System.out.println("serviceContract.toXML() ===>" + serviceContract.toXML());
+            //get the contract products
+            if(serviceContract.getContractType()==ServicesType.AGENCY){
+                financialProducts.addAll(serviceContract.getFinancialProducts());
+            }
+        }
+        /*if(servicesType==ServicesType.AGENCY){
             List<FinancialProductAgency> financialProductAgencies = financialProductResource.getAllAgentProducts(serviceProviderId).getPayload().getValues();
             for (FinancialProductAgency financialProductAgency : financialProductAgencies) {
                 financialProducts.add(financialProductAgency.getFinancialProduct());
@@ -70,10 +77,9 @@
             }
 
         } else{
-             //not an agency, so the provider is the owner of the products
             financialProducts = financialProductResource.getAllProductsForOrganization(serviceProviderId).getPayload().getValues();
         }
-
+*/
         Integer totalCount = 0;
         //now these products may require agent linking, if not already linked
 
@@ -92,18 +98,8 @@
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
         String contextPath = application.getContextPath();
         String img = null;
-        int checked = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (FinancialProduct financialProduct : financialProducts) {
-            checked = 0;
-            if(servicesType==ServicesType.AGENCY) {
-                if(crossReferenceTable.containsKey(financialProduct.getProductId())){
-                    checked = 1;
-                }
-            }else{
-                //we are checking if the product is linked to service in the catalog
-                checked = financialProduct.inCatalog() ? 1 : 0;
-            }
             agroFinProductId = financialProduct.getAgroFinProductId();
             LoanProduct loanProduct = agroFinResource.getLoanProductById(agroFinProductId.toString()).getPayload();
             productName = loanProduct.getName();
@@ -162,9 +158,6 @@
             out.println("<cell>");
             out.println("Every "+repaymentFrequency+" "+frequency);
             out.println("</cell>");
-
-            out.println("<cell>"+checked+"</cell>");
-
             out.println("</row>");
         }
 

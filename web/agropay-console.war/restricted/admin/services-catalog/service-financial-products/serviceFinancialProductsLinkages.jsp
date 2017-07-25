@@ -13,9 +13,10 @@
     Service service = ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
     List<Long> clients = new ArrayList<Long>();
     if(service.getServicesType()== ServicesType.AGENCY){
-          //then this organizations may have contracts running on this service
-     List<Contract> serviceContracts =   ConsoleApplicationCore.getInstance().getContractResource().getAllServiceContracts(service.getAgroServiceId()).getPayload().getValues();
+        //then this organizations may have contracts running on this service
+        List<Contract> serviceContracts =   ConsoleApplicationCore.getInstance().getContractResource().getAllServiceContracts(service.getAgroServiceId()).getPayload().getValues();
         for (Contract serviceContract : serviceContracts) {
+            System.out.println("serviceContract.toXML() ===>" + serviceContract.toXML());
             clients.add(serviceContract.getClient().getOrganizationId());
         }
         pageContext.setAttribute("clients", clients.toString());
@@ -24,9 +25,11 @@
     }
     Organization organization = service.getServiceProvider();
     pageContext.setAttribute("service", service);
+    session.setAttribute(Service.class.getName(),service);
     pageContext.setAttribute("agency", ServicesType.AGENCY);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("organization", organization);
+
 
 
 %>
@@ -141,10 +144,10 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("&nbsp;,Product Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency,Linked");
-                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-                dhxOrganizationsDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*,*");
-                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left,center,left,center,left,center");
+                dhxOrganizationsDataGridView.setHeader("&nbsp;,Product Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency");
+                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
+                dhxOrganizationsDataGridView.setInitWidths("20,210,75,150,90,60,120,100,100");
+                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left,center,left,center,left");
                 dhxOrganizationsDataGridView.setColSorting("str");
                 dhxOrganizationsDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
                 dhxOrganizationsDataGridView.setPagingSkin("bricks");
@@ -172,10 +175,10 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("&nbsp;,Product Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency,Linked");
-                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-                dhxOrganizationsDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*,*");
-                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left,center,left,center,left,center");
+                dhxOrganizationsDataGridView.setHeader("&nbsp;,Product Name,Short Name,Provider,Type,Interest,Amortization,Repayments,Frequency");
+                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
+                dhxOrganizationsDataGridView.setInitWidths("20,230,75,150,90,60,120,100,*");
+                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left,center,left,center,left");
                 dhxOrganizationsDataGridView.setColSorting("str");
                 dhxOrganizationsDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
                 dhxOrganizationsDataGridView.setPagingSkin("bricks");

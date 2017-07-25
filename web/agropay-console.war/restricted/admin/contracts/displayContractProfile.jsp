@@ -4,8 +4,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <head>
-
-    <%--@TODO - Make this page allow a user to select between crops, using a drop down list or a tab--%>
     <title>No Context</title>
     <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
@@ -13,6 +11,7 @@
     <%
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Contract contract  = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+        session.setAttribute(Contract.class.getName(),contract);
         pageContext.setAttribute("contract",contract);
     %>
 
@@ -88,10 +87,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
             dhxSatelliteDataGridView,dhxBranchesDataGridView,
             dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxContractTransactionsTab,dhxLoadingOrdersTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxContractTransactionsTab,dhxLoadingOrdersTab,dhxProductsTab;
     var   registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell,contractTransactionsCell,
+            detailsCell, dashboardCell,contractTransactionsCell,productsCell,
             purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
             titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
@@ -154,16 +153,19 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "${contract.contractNumber} Details", "200px");
         dhxTabbar.addTab("performanceTab", "Dashboard", "120px");
-        dhxTabbar.addTab("transactionsTab", "Contract Transactions", "170px");
+        dhxTabbar.addTab("productsTab", "Products", "120px");
+        dhxTabbar.addTab("transactionsTab", "Transactions", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpPerformanceDashboardTab('performanceTab',dhxTabbar);
+        setUpProductsTab('productsTab',dhxTabbar);
         setUpTransactionsTab('transactionsTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('performanceTab');
+        dhxTabbar.setTabActive('productsTab');
         dhxTabbar.setTabActive('transactionsTab');
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -181,6 +183,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('performanceTab');
             }else if(activeTab.indexOf('transactionsTab')>-1){
                 tabbar.setTabActive('transactionsTab');
+            }else if(activeTab.indexOf('productsTab')>-1){
+                tabbar.setTabActive('productsTab');
             }else{
                 tabbar.setTabActive('detailsTab');
             }
@@ -231,6 +235,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         contractTransactionsCell = dhxContractTransactionsTab.cells('a');
         contractTransactionsCell.hideHeader();
         contractTransactionsCell.attachURL("<c:url value="contract-transactions/sub_contract_transactions.jsp?contractId=${param.contractId}"/>");
+
+    }
+
+    function setUpProductsTab(name,tabbar) {
+        dhxProductsTab = tabbar.cells(name).attachLayout("1C");
+        productsCell = dhxProductsTab.cells('a');
+        productsCell.hideHeader();
+        productsCell.attachURL("<c:url value="contract-products/sub_contract_products.jsp?contractId=${param.contractId}"/>");
 
     }
 

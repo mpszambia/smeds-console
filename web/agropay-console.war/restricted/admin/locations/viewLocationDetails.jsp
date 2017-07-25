@@ -56,14 +56,16 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
     <script language="javascript">
 
-        var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView;
-        var satelliteRecordsPerPage = 200;
-        var satellitePagesToDisplay = 10;
+        var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxProductsDataGridView;
+        var satelliteRecordsPerPage = 20;
+        var satellitePagesToDisplay = 15;
+        var productType = 3;
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
@@ -83,35 +85,37 @@
         }
 
         function refreshParentGrid() {
-            displayLocationFSPGrid(${param.locationId})
+            displayLocationProductsGrid(${param.locationId})
         }
 
-        function displayLocationFSPGrid(locationId){
+        function displayLocationProductsGrid(locationId){
 
-            var qString = "<c:url value="location_service_providers_grid_data.jsp"/>?locationId="+locationId;
-            if(dhxBranchesDataGridView){
+            var qString = "<c:url value="location_products_grid_data.jsp"/>?locationId="+locationId;
+
+            if(dhxProductsDataGridView){
                 //do nothing
-                dhxBranchesDataGridView.clearAll();
+                dhxProductsDataGridView.clearAll();
             }else{
-                dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
-                dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxBranchesDataGridView.setSkin("dhx_skyblue");
-                dhxBranchesDataGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
-                dhxBranchesDataGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
-                dhxBranchesDataGridView.setInitWidths("45,20,100,110,120");
-                dhxBranchesDataGridView.setColTypes("ro,img,ro,ro,ro");
-                dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
-                dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
-                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
-                dhxBranchesDataGridView.setPagingSkin("bricks");
-                dhxBranchesDataGridView.init();
-                dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-                dhxBranchesDataGridView.attachEvent("onRowSelect", displayLocationSatellites);
-                dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+
+                dhxProductsDataGridView = new dhtmlXGridObject('productsGrid');
+                dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxProductsDataGridView.setSkin("dhx_skyblue");
+                dhxProductsDataGridView.setHeader("<b>Location Products</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
+                dhxProductsDataGridView.attachHeader("#,&nbsp;,Product,Type,Provider,Registration Date");
+                dhxProductsDataGridView.setInitWidths("45,20,250,150,*");
+                dhxProductsDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
+                dhxProductsDataGridView.setColSorting("int,na,str,str,str,date");
+                dhxProductsDataGridView.setColAlign("right,left,left,left,left");
+
+                dhxProductsDataGridView.init();
+                dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                dhxProductsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
+
             if(locationId!=0) {
-                dhxBranchesDataGridView.loadXML(qString);
+
+
+                dhxProductsDataGridView.loadXML(qString);
             }
         }
 
@@ -127,36 +131,10 @@
 
         }
 
-        function displayLocationSatellites(locationId){
-
-            var qString = "<c:url value="location_satellite_grid_data.jsp"/>?locationId="+locationId;
-            if(dhxSatelliteDataGridView){
-                //do nothing
-                dhxSatelliteDataGridView.clearAll();
-            }else{
-                dhxSatelliteDataGridView = new dhtmlXGridObject('satelliteGrid');
-                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-                dhxSatelliteDataGridView.setHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
-                dhxSatelliteDataGridView.init();
-                dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-                dhxSatelliteDataGridView.attachEvent("onCheck", updateLocationServiceLink);
-                dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            }
-            if(locationId!=0) {
-                dhxSatelliteDataGridView.loadXML(qString);
-            }
-        }
 
         function displaySatelliteSummary(rowId,columnId){
 
         }
-
 
         function updateLocationServiceLink(providerId, columnId,state){
             moduleProgressOn();
@@ -173,7 +151,7 @@
                         var code = resultList[0];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                            displayLocationSatellites(locationId);
+                            displayProductSalesGrid(locationId);
                             moduleProgressOff();
                         }else{
                             //not successful with update, notify user
@@ -256,6 +234,8 @@
             //clearSatelliteCheckBoxes(0);
             //parent is sub_confirmations.jsp
             moduleProgressOff();
+            dhxProductsDataGridView.groupBy(productType);
+            dhxProductsDataGridView.collapseAllGroups();
         }
 
 
@@ -284,7 +264,7 @@
         pageContext.setAttribute("location", location);
         pageContext.setAttribute("towns", towns);
         pageContext.setAttribute("organizations", organizationList);
-        pageContext.setAttribute("widgetWidth", 47);
+        pageContext.setAttribute("widgetWidth", 100);
         pageContext.setAttribute("active", location.isActive()?"Yes":"No");
         List<LocationType> types = new ArrayList<LocationType>();
         Collections.addAll(types, LocationType.values());
@@ -539,14 +519,12 @@
 
 <BR>
 
-<div id="fspGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-<div id="satelliteGrid" style="width:${widgetWidth+5}%;height:60%;background-color:white;position: relative;float: left;"></div>
+<div id="productsGrid" style="width:${widgetWidth}%;height:50%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
 <div id="fspRecInfoArea"></div>
 
 </body>
 <script type="text/javascript">
-    displayLocationFSPGrid(${param.locationId});
-    displayLocationSatellites(0);
+    displayLocationProductsGrid(${param.locationId});
 </script>
 </html>

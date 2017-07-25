@@ -37,8 +37,6 @@
     DateTime cookieExpiryTime = new DateTime();
     cookieExpiryTime = cookieExpiryTime.plusMinutes(30);
     pageContext.setAttribute("cookieExpiry", cookieExpiryTime.toString());
-
-
 %>
 
 
@@ -101,8 +99,8 @@
 
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
-        var width = screen.availWidth;
-        layout.cells("a").setWidth(width/1.65);
+        var width = screen.availWidth*0.625;
+        layout.cells("a").setWidth(width);
         layout.cells("b").hideHeader();
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 

@@ -1,3 +1,5 @@
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
+<%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
@@ -33,9 +35,16 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+        Role role = currentUser.getCurrentRole();
+        Boolean global = false;
+        if(role.getRoleType()== RoleType.ADMIN){
+            global = true;
+        }
         pageContext.setAttribute("movementType", StockMovementType.ADDITION.getType());
         pageContext.setAttribute("currentUser", currentUser);
+        pageContext.setAttribute("global", global);
         pageContext.setAttribute("time", (new Date()).getTime());
+
 
     %>
 
@@ -73,22 +82,37 @@
                                         <label for="productId">Product:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <sql:query var="productResultSet">
-                                        SELECT typeName, inputId, inputName
-                                        FROM inputs inp, input_types it
-                                        WHERE inp.productOwner = ?
-                                        AND it.typeId = inp.inputType
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                    </sql:query>
+                                    <c:choose>
+                                        <c:when test="${global}">
+                                            <sql:query var="productResultSet">
+                                                SELECT typeName, inputId, inputName, uom
+                                                FROM inputs inp, input_types it
+                                                WHERE it.typeId = inp.inputType
+                                                order by typeName ASC
+                                            </sql:query>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <sql:query var="productResultSet">
+                                                SELECT typeName, inputId, inputName, uom
+                                                FROM inputs inp, input_types it
+                                                WHERE inp.productOwner = ?
+                                                AND it.typeId = inp.inputType
+                                                order by typeName ASC
+                                                <sql:param value="${currentUser.organizationId}"/>
+                                            </sql:query>
+                                        </c:otherwise>
+                                    </c:choose>
+
                                     <td width="60%">
                                         <select id="productId"
                                                 name="productId"
+                                                onchange="setUOM();"
                                                 size="1"
                                                 tabindex="2">
                                             <option value="" selected></option>
                                             <c:forEach items="${productResultSet.rows}" var="inputsData">
                                                 <option
-                                                        value="${inputsData.inputId}">${inputsData.inputName} | ${inputsData.typeName}</option>
+                                                        value="${inputsData.inputId}">${inputsData.typeName} | ${inputsData.inputName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -138,7 +162,7 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="qty">Qty Received:<em><font
+                                        <label for="qty"><span id="uom">Qty Received:</span><em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -164,9 +188,42 @@
 </body>
 <script>
 
-    function setTransferFromName(field){
-        var transferFromfield = document.getElementById("organizationId");
-        transferFromfield.value = field.options[field.selectedIndex].text;
+    function setUOM(){
+
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        var productId;
+        productId = document.getElementById("productId").value;
+        var url = "<c:url value="actions/retrieve_product_details_data.jsp"/>?&productId="+productId;
+
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code == 0) {
+                        //update successful, refresh satellite grid
+                        var uoms = JSON.parse(json);
+                        var arr = [];
+                        for(var x in uoms){
+                            arr.push(uoms[x]);
+                        }
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            var uomText = document.getElementById("uom");
+                            uomText.innerHTML = arr[i].uom+" Received:";
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
     }
 
     function setTransferToName(field){
@@ -315,15 +372,16 @@
     function submitFormAjax(){
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
-        var a,b, c, d, e, f;
+        var a,b, productId, d, e, f;
         a = document.getElementById("createdBy").value;
         b = document.getElementById("organizationId").value;
-        c = document.getElementById("productId").value;
+        productId = document.getElementById("productId").value;
         d = document.getElementById("qty").value;
         e = document.getElementById("stockMovementType").value;
         f = document.getElementById("destinationId").value;
+        //productId also contains the uom
 
-        var url = "<c:url value="actions/actionSaveStockAddition.jsp"/>?a="+a+"&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f;
+        var url = "<c:url value="actions/actionSaveStockAddition.jsp"/>?a="+a+"&b=" + b+"&c="+productId+"&d="+d+"&e="+e+"&f="+f;
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -399,15 +457,6 @@
         frmValidator.EnableMsgsTogether();
     }
 
-    function setupVehicleValidation(validator) {
-        validator.addValidation("vehicleRegistration", "req", "Please enter the vehicle's registration");
-        validator.addValidation("ownerCountry", "req", "Please enter the vehicle country of registration");
-        validator.addValidation("vehicleMake", "req", "Please enter the vehicle's make");
-        validator.addValidation("vehicleColor", "req", "Please enter a vehicle's color");
-        validator.addValidation("ownerName", "req", "Please enter the owner's name");
-        validator.addValidation("ownerAddress", "req", "Please enter the owner's address");
-        validator.addValidation("ownerTown", "req", "Please enter the owner's town of residence");
-    }
 
 
     var frmValidator;

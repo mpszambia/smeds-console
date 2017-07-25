@@ -28,11 +28,7 @@
     Connection connection = null;
     Statement statement = null;
     PreparedStatement deliveredPreparedStatement = null;
-    PreparedStatement commodityPreparedStatement = null;
-    PreparedStatement inputPreparedStatement = null;
     ResultSet resultSet = null;
-    ResultSet commodityNameResultSet = null;
-    ResultSet inputNameResultSet = null;
     ResultSet deliveredResultSet = null;
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -64,18 +60,6 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
-
-        String commodityNameQuery = " SELECT ct.commodityName " +
-                " FROM commodities_catalog cct, commodities ct, contract_commodities cc " +
-                " WHERE cct.commodityId = ct.commodityId " +
-                " AND cct.commodityId = cc.commodityId " +
-                " AND cc.contractId = ?";
-
-        String inputNameQuery = " SELECT inp.inputName " +
-                " FROM inputs inp, contract_inputs ci " +
-                " WHERE ci.inputId = inp.inputId " +
-                " AND ci.contractId = ?";
-
         String activeContractQuery = null;
 
         if(globalContracts) {
@@ -85,6 +69,7 @@
                     " WHERE c.contractorId = contractors.organizationId " +
                     " AND c.clientId = clients.organizationId "+
                     " AND s.serviceId = c.serviceId "+
+                    " AND c.internal = false "+
                     " AND c.contractStatus <> '"+ ContractStatus.COMPLETE+"'";
 
         }else {
@@ -96,6 +81,7 @@
                     " AND clients.organizationId = c.clientId " +
                     " AND contractors.organizationId = c.contractorId "+
                     " AND s.serviceId = c.serviceId "+
+                    " AND c.internal = false "+
                     " AND c.contractStatus <> '"+ ContractStatus.COMPLETE+"'";
         }
 
@@ -111,10 +97,6 @@
 
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
 
-
-        commodityPreparedStatement = connection.prepareStatement(commodityNameQuery);
-        inputPreparedStatement = connection.prepareStatement(inputNameQuery);
-
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
             String fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
@@ -126,7 +108,6 @@
         String totalCount = "";
         if (posStart.equals("0")) {
             statement = connection.createStatement();
-            System.out.println("sqlCount ==> " + sqlCount);
             resultSet = statement.executeQuery(sqlCount);
             resultSet.next();
             totalCount = resultSet.getString("cnt");
@@ -137,7 +118,6 @@
         //and limit statements
         activeContractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("contractQuery ==> " + activeContractQuery);
         resultSet = statement.executeQuery(activeContractQuery);
         String contextPath = application.getContextPath();
         ServicesType contractType = null;
@@ -147,30 +127,14 @@
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
             contractType = ServicesType.resolve(resultSet.getString("contractType"));
-            System.out.println("contractType = " + contractType);
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
 
-            if(contractType == ServicesType.COMMODITY_PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
-                commodityPreparedStatement.setLong(1, contractId);
-                commodityNameResultSet = commodityPreparedStatement.executeQuery();
-                if (commodityNameResultSet.next()) {
-                    productName = commodityNameResultSet.getString("commodityName");
-                }
-            }else if(contractType == ServicesType.INPUT_DISTRIBUTION || contractType == ServicesType.INPUT_SUPPLY) {
-                inputPreparedStatement.setLong(1, contractId);
-                inputNameResultSet = inputPreparedStatement.executeQuery();
-                if (inputNameResultSet.next()) {
-                    productName = inputNameResultSet.getString("inputName");
-                }
-            }else{
-                productName = resultSet.getString("serviceName");
-            }
-
-
+            //@TODO - all contracts are service agreements, and are therefore driven by services registered in the Services Catalog
+            productName = resultSet.getString("serviceName");
             deliveredPreparedStatement.setString(1, StockMovementStatus.DELIVERED.getValue());
             deliveredPreparedStatement.setLong(2, contractId);
             deliveredResultSet = deliveredPreparedStatement.executeQuery();
@@ -179,7 +143,7 @@
             }
             contractStatus = ContractStatus.resolve(resultSet.getString("contractStatus"));
 
-            if (contractStatus==ContractStatus.COMPLETE) {
+            if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -227,19 +191,7 @@
             if (resultSet != null)
                 resultSet.close();
 
-            if(commodityNameResultSet!=null){
-                commodityNameResultSet.close();
-            }
-            if(inputNameResultSet!=null){
-                inputNameResultSet.close();
-            }
 
-            if(commodityPreparedStatement!=null){
-                commodityPreparedStatement.close();
-            }
-            if(inputPreparedStatement!=null){
-                inputPreparedStatement.close();
-            }
             if (statement != null)
                 statement.close();
             if (connection != null)

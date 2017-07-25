@@ -9,13 +9,6 @@ import com.ads.agropay.persistence.security.views.UserRole;
 import com.ads.agropay.persistence.views.DataTransferList;
 import com.ads.agropay.persistence.views.RestResponse;
 import com.ads.agropay.persistence.views.Vehicle;
-import org.apache.http.client.HttpClient;
-import org.apache.http.conn.ClientConnectionManager;
-import org.apache.http.impl.client.DefaultHttpClient;
-import org.apache.http.impl.conn.tsccm.ThreadSafeClientConnManager;
-import org.jboss.resteasy.client.ClientExecutor;
-import org.jboss.resteasy.client.ProxyFactory;
-import org.jboss.resteasy.client.core.executors.ApacheHttpClient4Executor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -75,7 +68,6 @@ public class ConsoleApplicationCore {
     private AgroServicesResource agroServicesResource;
     private RetailTransactionsResource retailTransactionsResource;
     private SchemeBusinessResource schemeBusinessResource;
-    private ProductResource productResource;
     private InputOrderResource inputOrderResource;
     private TerminalResource terminalResource;
     private TransporterResource transporterResource;
@@ -116,49 +108,44 @@ public class ConsoleApplicationCore {
     private void initializeResources() {
         System.out.println("ConsoleApplicationCore.initializeResources");
         System.out.println("-->agroPayPersistenceURL = " + agroPayPersistenceURL);
-        ClientConnectionManager cm = new ThreadSafeClientConnManager();
-        HttpClient httpClient = new DefaultHttpClient(cm);
-        ClientExecutor executor = new ApacheHttpClient4Executor(httpClient);
         String url = agroPayPersistenceURL.toString();
-
-        serviceModulesResource = ProxyFactory.create(ServiceModulesResource.class, url,executor);
-        bankConfirmationListResource = ProxyFactory.create(BankConfirmationListResource.class, url,executor);
-        userResource = ProxyFactory.create(UserResource.class, url,executor);
-        roleResource = ProxyFactory.create(RoleResource.class, url,executor);
-        locationResource = ProxyFactory.create(LocationResource.class, url,executor);
-        counterResource = ProxyFactory.create(CounterResource.class, url,executor);
-        vehicleResource = ProxyFactory.create(VehicleResource.class, url,executor);
-        userRoleResource = ProxyFactory.create(UserRoleResource.class, url,executor);
-        businessResource = ProxyFactory.create(BusinessResource.class, url, executor);
-        produceReceiptResource = ProxyFactory.create(ProduceReceiptResource.class, url, executor);
-        beneficiaryResource = ProxyFactory.create(BeneficiaryResource.class, url, executor);
-        loadingOrderResource = ProxyFactory.create(LoadingOrderResource.class, url, executor);
-        reportResource = ProxyFactory.create(ReportResource.class, url,executor);
-        agroDealerResource = ProxyFactory.create(AgroDealerResource.class, url, executor);
-        provinceResource = ProxyFactory.create(ProvinceResource.class, url, executor);
-        townResource = ProxyFactory.create(TownResource.class, url, executor);
-        districtResource = ProxyFactory.create(DistrictResource.class, url, executor);
-        bankResource = ProxyFactory.create(BankResource.class, url, executor);
-        bankBranchResource = ProxyFactory.create(BankBranchResource.class, url, executor);
-        organizationResource = ProxyFactory.create(OrganizationResource.class, url, executor);
-        stockMovementResource = ProxyFactory.create(StockMovementResource.class, url, executor);
-        contractResource = ProxyFactory.create(ContractResource.class, url, executor);
-        bankPaymentScheduleResource = ProxyFactory.create(BankPaymentScheduleResource.class, url, executor);
-        produceReceiptPaymentResource = ProxyFactory.create(ProduceReceiptPaymentResource.class, url, executor);
-        schemeResource = ProxyFactory.create(SchemeResource.class, url, executor);
-        inputsResource = ProxyFactory.create(InputsResource.class, url, executor);
-        schemeBusinessResource = ProxyFactory.create(SchemeBusinessResource.class, url, executor);
-        productResource = ProxyFactory.create(ProductResource.class, url, executor);
-        retailTransactionsResource = ProxyFactory.create(RetailTransactionsResource.class, url, executor);
-        inputOrderResource = ProxyFactory.create(InputOrderResource.class, url, executor);
-        terminalResource = ProxyFactory.create(TerminalResource.class, url, executor);
-        commoditiesResource = ProxyFactory.create(CommoditiesResource.class, url, executor);
-        agroServicesResource = ProxyFactory.create(AgroServicesResource.class, url, executor);
-        transporterResource = ProxyFactory.create(TransporterResource.class, url, executor);
-        deliveryNoteResource = ProxyFactory.create(DeliveryNoteResource.class, url, executor);
-        commodityPurchaseResource = ProxyFactory.create(CommodityPurchaseResource.class, url, executor);
-        financialProductResource = ProxyFactory.create(FinancialProductResource.class, url, executor);
-        agroFinResource = ProxyFactory.create(AgroFinResource.class, url, executor);
+        serviceModulesResource = RootProxyFactory.getInstance().create(ServiceModulesResource.class, url);
+        bankConfirmationListResource = RootProxyFactory.getInstance().create(BankConfirmationListResource.class, url);
+        userResource = RootProxyFactory.getInstance().create(UserResource.class, url);
+        roleResource = RootProxyFactory.getInstance().create(RoleResource.class, url);
+        locationResource = RootProxyFactory.getInstance().create(LocationResource.class, url);
+        counterResource = RootProxyFactory.getInstance().create(CounterResource.class, url);
+        vehicleResource = RootProxyFactory.getInstance().create(VehicleResource.class, url);
+        userRoleResource = RootProxyFactory.getInstance().create(UserRoleResource.class, url);
+        businessResource = RootProxyFactory.getInstance().create(BusinessResource.class, url);
+        produceReceiptResource = RootProxyFactory.getInstance().create(ProduceReceiptResource.class, url);
+        beneficiaryResource = RootProxyFactory.getInstance().create(BeneficiaryResource.class, url);
+        loadingOrderResource = RootProxyFactory.getInstance().create(LoadingOrderResource.class, url);
+        reportResource = RootProxyFactory.getInstance().create(ReportResource.class, url);
+        agroDealerResource = RootProxyFactory.getInstance().create(AgroDealerResource.class, url);
+        provinceResource = RootProxyFactory.getInstance().create(ProvinceResource.class, url);
+        townResource = RootProxyFactory.getInstance().create(TownResource.class, url);
+        districtResource = RootProxyFactory.getInstance().create(DistrictResource.class, url);
+        bankResource = RootProxyFactory.getInstance().create(BankResource.class, url);
+        bankBranchResource = RootProxyFactory.getInstance().create(BankBranchResource.class, url);
+        organizationResource = RootProxyFactory.getInstance().create(OrganizationResource.class, url);
+        stockMovementResource = RootProxyFactory.getInstance().create(StockMovementResource.class, url);
+        contractResource = RootProxyFactory.getInstance().create(ContractResource.class, url);
+        bankPaymentScheduleResource = RootProxyFactory.getInstance().create(BankPaymentScheduleResource.class, url);
+        produceReceiptPaymentResource = RootProxyFactory.getInstance().create(ProduceReceiptPaymentResource.class, url);
+        schemeResource = RootProxyFactory.getInstance().create(SchemeResource.class, url);
+        inputsResource = RootProxyFactory.getInstance().create(InputsResource.class, url);
+        schemeBusinessResource = RootProxyFactory.getInstance().create(SchemeBusinessResource.class, url);
+        retailTransactionsResource = RootProxyFactory.getInstance().create(RetailTransactionsResource.class, url);
+        inputOrderResource = RootProxyFactory.getInstance().create(InputOrderResource.class, url);
+        terminalResource = RootProxyFactory.getInstance().create(TerminalResource.class, url);
+        commoditiesResource = RootProxyFactory.getInstance().create(CommoditiesResource.class, url);
+        agroServicesResource = RootProxyFactory.getInstance().create(AgroServicesResource.class, url);
+        transporterResource = RootProxyFactory.getInstance().create(TransporterResource.class, url);
+        deliveryNoteResource = RootProxyFactory.getInstance().create(DeliveryNoteResource.class, url);
+        commodityPurchaseResource = RootProxyFactory.getInstance().create(CommodityPurchaseResource.class, url);
+        financialProductResource = RootProxyFactory.getInstance().create(FinancialProductResource.class, url);
+        agroFinResource = RootProxyFactory.getInstance().create(AgroFinResource.class, url);
 
     }
 
@@ -206,9 +193,6 @@ public class ConsoleApplicationCore {
         return schemeBusinessResource;
     }
 
-    public ProductResource getProductResource() {
-        return productResource;
-    }
 
     public InputsResource getInputsResource() {
         return inputsResource;

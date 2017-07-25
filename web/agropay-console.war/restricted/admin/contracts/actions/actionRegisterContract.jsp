@@ -1,14 +1,14 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BusinessResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page contentType="text/html" %>
 <%
 
     String html = "0|";
     String message = "";
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
         String productType = request.getParameter("productType");
@@ -25,14 +25,13 @@
         String transactionType = request.getParameter("transactionType");
         String effectiveDate = request.getParameter("effectiveDate");
         Integer duration = Integer.valueOf(request.getParameter("duration"));
-        Long createdBy = Long.valueOf(request.getParameter("createdBy"));
+        Long createdBy = currentUser.getUserId();
         Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
 
         RestResponse<Contract> restResponse = businessResource.registerContract(contractorId, clientId, productType, serviceId, contractDescription, contractType, contractVolume, unitPrice, transactionType, effectiveDate, duration, isSyndicated, uom, createdBy);
         if(restResponse.isSuccess()){
-            Contract contract = restResponse.getPayload();
             message = restResponse.getMessage();
-            RestResponse<Long> longResponse = null;
+           /* RestResponse<Long> longResponse = null;
             if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.COMMODITY_PURCHASING) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
                 longResponse = contractResource.registerContractCommodity(commodityCatalogId, contract.getContractId());
@@ -47,7 +46,7 @@
                 if(!longResponse.isSuccess()){
                     message = longResponse.getMessage();
                 }
-            }
+            }*/
         }
         html = html+message;
     } catch (Exception ex) {

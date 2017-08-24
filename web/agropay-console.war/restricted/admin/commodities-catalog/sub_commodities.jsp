@@ -130,7 +130,6 @@
 
         return true;
     }
-
     /**
      *
      * @param itemId
@@ -141,7 +140,6 @@
             searchSchemes(searchValue);
         }
     }
-
     /**
      *
      * @param searchValue
@@ -153,7 +151,6 @@
 
         dhxLayoutCenter.cells("a").attachURL(url);
     }
-
 
     function onButtonClick(buttonId) {
 

@@ -47,9 +47,8 @@
         pageContext.setAttribute("organizationTypes", organizationTypes);
 
 
-        Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
-        List<Organization> organizations = new ArrayList<Organization>();
-        organizations.add(organization);
+        //Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
+        List<Organization> organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.COMMODITY_TRADER.getType()).getPayload().getValues();
         List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getUncommittedCommoditiesForTrader(currentUser.getOrganizationId()).getPayload().getValues();
         pageContext.setAttribute("organizations", organizations);
         pageContext.setAttribute("commodities", commodities);
@@ -189,7 +188,7 @@
 
     function loadOrganizationsOfType(organizationType){
 
-        var clientIdField = document.getElementById("clientId");
+        var clientIdField = document.getElementById("commodityTrader");
         removeSelectionOptions(clientIdField);
         var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -232,7 +231,6 @@
         ajaxRequest.send(null);
 
     }
-
 
 
     function createCatalogEntry(){

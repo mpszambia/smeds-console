@@ -5,23 +5,17 @@
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Set" %>
 <%@ page contentType="text/html" %>
-
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
 <%
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    RestResponse<Scheme> restResponse = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId);
-    Scheme scheme = new Scheme();
-    if(restResponse.isSuccess()){
-        scheme = restResponse.getPayload();
-    }
-
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+    System.out.println("scheme.toXML() = " + scheme.toXML());
     Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwnerId()).getPayload();
     pageContext.setAttribute("scheme", scheme);
     pageContext.setAttribute("businessLinkCount", scheme.getSchemeParticipants().size());
     List<Bank> banks = new ArrayList<Bank>();
     List<AgroInputSupplier> suppliers = new ArrayList<AgroInputSupplier>();
     List<AgroDealer> agroDealers = new ArrayList<AgroDealer>();
+    List<CommodityTrader> traders = new ArrayList<CommodityTrader>();
     Set<Organization> all = scheme.getSchemeParticipants();
     for (Organization organization : all) {
         if(organization!=null) {
@@ -29,6 +23,8 @@
                 banks.add((Bank) organization);
             } else if (organization.getOrganizationType() == OrganizationType.AIS) {
                 suppliers.add((AgroInputSupplier) organization);
+            }  else if (organization.getOrganizationType() == OrganizationType.COMMODITY_TRADER) {
+                traders.add((CommodityTrader) organization);
             } else if (organization.getOrganizationType() == OrganizationType.AGRO_DEALER) {
                 agroDealers.add((AgroDealer) organization);
             }
@@ -37,6 +33,7 @@
 
     pageContext.setAttribute("banks", banks);
     pageContext.setAttribute("suppliers", suppliers);
+    pageContext.setAttribute("traders", traders);
     pageContext.setAttribute("agroDealers", agroDealers);
     pageContext.setAttribute("schemeOwner", schemeOwner);
     pageContext.setAttribute("farmers", scheme.getSchemeFarmers().size());
@@ -229,11 +226,11 @@
                             <tr>
                                 <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                                  height="22"></td>
-                                <td colspan="4" width="100%"><b>${scheme.schemeName} details.</b></td>
+                                <td colspan="5" width="100%"><b>${scheme.schemeName} details.</b></td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
+                                <td valign="top" colspan="5" >
                                     <ul>
                                         <li><b>Scheme Owner:</b> ${schemeOwner.organizationName}</li>
                                         <li>Scheme Code: ${scheme.schemeCode}</li>
@@ -260,6 +257,15 @@
                                     <ul>
                                         <c:forEach items="${suppliers}" var="supplier">
                                             <li>${supplier.organizationName}</li>
+                                        </c:forEach>
+                                    </ul>
+                                </td>
+                                <td valign="top" >
+                                    <BR>
+                                    <b>Traders:</b>
+                                    <ul>
+                                        <c:forEach items="${traders}" var="trader">
+                                            <li>${trader.organizationName}</li>
                                         </c:forEach>
                                     </ul>
                                 </td>

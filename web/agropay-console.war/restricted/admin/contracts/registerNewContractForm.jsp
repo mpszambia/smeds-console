@@ -41,7 +41,6 @@
 
         Boolean global = Boolean.valueOf(request.getParameter("global"));
 
-
         List<OrganizationType> organizationTypes =  new ArrayList<OrganizationType>();
         Collections.addAll(organizationTypes,OrganizationType.values());
         organizationTypes.remove(OrganizationType.UNKNOWN);

@@ -1,4 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
+<%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="java.util.List" %>
@@ -6,15 +9,27 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     Long schemeOwnerId = scheme.getSchemeOwnerId();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
+
+    Boolean global = false;
+
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    Role role = currentUser.getCurrentRole();
+    String addAction = "Add Participant";
+    if(role.getRoleType()== RoleType.ADMIN){
+        global = true;
+        addAction = "Add Contract";
+    }
 
     pageContext.setAttribute("scheme", scheme);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("schemeOwnerId", schemeOwnerId);
+    pageContext.setAttribute("global", global);
+    pageContext.setAttribute("addAction", addAction);
 
 %>
 
@@ -117,9 +132,9 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Service,Contract#,Registered On");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Service Provider,Client,Service,Contract#,Contract Date");
                 dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,date");
-                dhxOrganizationsDataGridView.setInitWidths("45,20,200,150,200,150,120");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,225,225,200,150,120");
                 dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,left");
                 dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
                 dhxOrganizationsDataGridView.init();
@@ -148,7 +163,7 @@
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
             dhxToolbar.setSkin('dhx_skyblue');
 
-            dhxToolbar.addButton('btnAddContract', 1, "Add Participant", "add_button.png", "add_button_off.png");
+            dhxToolbar.addButton('btnAddContract', 1, "${addAction}", "add_button.png", "add_button_off.png");
             dhxToolbar.setItemToolTip('btnAddContract', 'Add a new partner to this scheme');
             dhxToolbar.addSeparator("sep",2);
 
@@ -180,7 +195,7 @@
             }else if(buttonId == 'btnAddContract'){
                 var targetURL;
                 var windowTitle;
-                targetURL = '<c:url value="registerParticipantContract.jsp?schemeId=${param.schemeId}&organizationId=${param.organizationId}"/>';
+                targetURL = '<c:url value="registerParticipantContract.jsp?global=${global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}"/>';
                 windowTitle = 'Partner Contract Registration';
                 launchDHXWindow(500, 250, targetURL, 0, windowTitle);
             }

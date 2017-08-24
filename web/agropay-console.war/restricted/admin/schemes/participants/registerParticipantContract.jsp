@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeParticipationType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.List" %>
@@ -12,7 +13,6 @@
 <head>
     <title>${applicationScope.applicationName} - Register Partner<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-    <%--<link rel=stylesheet href="<c:url value="/css/style.css"/>" type="text/css">--%>
     <style>
         BODY {
             border: 0;
@@ -32,6 +32,7 @@
     <script language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
     <script language="javascript">
+
 
 
         function registerContractOnScheme(contractId){
@@ -87,8 +88,10 @@
         function loadOrganizationsTypesWithContracts(organizationType){
             //save this field
             var organizationIdField = document.getElementById("organizationId");
+            var roleTypeField = document.getElementById("roleType");
+            var roleType = roleTypeField.options[roleTypeField.selectedIndex].value;
             removeOptions(organizationIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationsWithContracts.jsp"/>?schemeId=${param.schemeId}&recipientId=${param.organizationId}&organizationType="+organizationType;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationsWithContracts.jsp"/>?global=${param.global}&roleType="+roleType+"&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}&organizationType="+organizationType;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -134,7 +137,7 @@
             //save this field
             var contractIdField = document.getElementById("contractId");
             removeOptions(contractIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationContractsData.jsp"/>?schemeId=${param.schemeId}&recipientId=${param.organizationId}&providerId="+providerId;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationContractsData.jsp"/>?global=${param.global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}&providerId="+providerId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -171,7 +174,6 @@
 
                 }
             };
-
             ajaxRequest.open("GET", submitUrl, true);
             ajaxRequest.send(null);
 
@@ -193,8 +195,12 @@
     </script>
     <%
         List<OrganizationType> organizationTypes = new ArrayList<OrganizationType>();
+        List<SchemeParticipationType> schemeRoles = new ArrayList<>();
+        schemeRoles.add(SchemeParticipationType.SUPPLIER);
+        schemeRoles.add(SchemeParticipationType.BUYER);
         Collections.addAll(organizationTypes, OrganizationType.values());
         pageContext.setAttribute("organizationTypes", organizationTypes);
+        pageContext.setAttribute("schemeRoles", schemeRoles);
     %>
 </head>
 <body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>"
@@ -203,7 +209,7 @@
       marginwidth="0" marginheight="0">
 <form action="#" method="post" name="form1">
     <sql:setDataSource dataSource="jdbc/ads"/>
-    <input type="hidden" name="organizationId" value="${param.organizationId}">
+    <input type="hidden" name="organizationId" value="${param.schemeOwnerId}">
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
     <%-- End toolbar container--%>
@@ -215,12 +221,28 @@
                     <table class="fieldbox" width="100%" cellspacing="4">
                         <tr>
                             <td width="32%" align="right">
+                                <label for="roleType"><font size="1" face="Tahoma"><b>Scheme Role:&nbsp;&nbsp;</b><em><font
+                                        color="red">*</font></em></font></label>
+                            </td>
+                            <td width="68%">
+                                <select tabindex="1"
+                                        id="roleType"
+                                        name="roleType">
+                                    <option value="">-Select Participant Role-</option>
+                                    <c:forEach items="${schemeRoles}" var="type">
+                                        <option value="${type.type}">Scheme ${type.readableValue}</option>
+                                    </c:forEach>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="32%" align="right">
                                 <label for="organizationType"><font size="1" face="Tahoma"><b>Organization Type:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
                                 <select onchange="loadOrganizationsTypesWithContracts(this.value);"
-                                        tabindex="1"
+                                        tabindex="2"
                                         id="organizationType"
                                         name="organizationType">
                                     <option value="">-Select Type-</option>
@@ -237,7 +259,7 @@
                             </td>
                             <td width="68%">
                                 <select onchange="loadOrganizationContracts(this.value);"
-                                        tabindex="2"
+                                        tabindex="3"
                                         name="organizationId"
                                         id="organizationId">
                                     <option value="">-Select Organization-</option>
@@ -250,7 +272,7 @@
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <select tabindex="3"
+                                <select tabindex="4"
                                         name="contractId"
                                         id="contractId">
                                     <option onchange="validateSelections();"

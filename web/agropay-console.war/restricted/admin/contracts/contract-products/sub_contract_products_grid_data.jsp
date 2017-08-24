@@ -36,7 +36,7 @@
     List<FinancialProduct> financialProducts = new ArrayList<>();
     List<Commodity> commodities = new ArrayList<>();
     List<Input> inputs = new ArrayList<>();
-
+    InputType inputType = null;
     // define variables from incoming columnValuesArray
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     String contractEngagementsQuery = null;

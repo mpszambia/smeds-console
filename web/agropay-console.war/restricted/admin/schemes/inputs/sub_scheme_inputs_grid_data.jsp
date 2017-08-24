@@ -44,14 +44,14 @@
         String catalogQuery = "";
 
         if (schemeRegisteredInputs) {
-            catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.typeName as typeOfInput " +
+            catalogQuery = "SELECT  o.organizationCode,o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.typeName as typeOfInput " +
                     " FROM inputs ip, organizations o,input_types pt, scheme_inputs sp  " +
                     " WHERE o.organizationId = ip.productOwner  "+
                     " AND sp.inputId = ip.inputId  "+
                     " AND pt.typeId = ip.inputType " +
                     " AND sp.schemeId =  "+schemeId;
         } else {
-            catalogQuery = " SELECT ip.*,o.organizationName, pt.typeName AS typeOfInput " +
+            catalogQuery = " SELECT ip.*,o.organizationCode,o.organizationName, pt.typeName AS typeOfInput " +
                     " FROM scheme_contracts sc, schemes s, contracts c, organizations o,input_types pt, inputs ip " +
                     " WHERE sc.schemeId = s.schemeId " +
                     " AND pt.typeId = ip.inputType " +
@@ -92,7 +92,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
         long inputId;
-        String inputName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
+        String inputName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationCode,organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -100,6 +100,7 @@
             inputId = resultSet.getLong("inputId");
             inputName = resultSet.getString("inputName");
             productType = resultSet.getString("typeOfInput");
+            organizationCode = resultSet.getString("organizationCode");
             organizationName = resultSet.getString("organizationName");
             unitPrice = resultSet.getString("unitPrice");
             if(schemeRegisteredInputs) {
@@ -121,15 +122,21 @@
             out.println("<cell>");
             out.println(productType);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(organizationName));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(unitPrice);
-            out.println("</cell>");
+            if(schemeRegisteredInputs) {
+                out.println("<cell>");
+                out.println(StringEscaper.escapeXMLForMozilla(organizationName));
+                out.println("</cell>");
+            }else{
+                out.println("<cell>");
+                out.println(StringEscaper.escapeXMLForMozilla(organizationCode));
+                out.println("</cell>");
+            }
             if(schemeRegisteredInputs){
                 out.println("<cell>");
-                out.println(schemeCost);
+                out.println("K"+unitPrice);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println("K"+schemeCost);
                 out.println("</cell>");
                 out.println("<cell>");
                 out.println(allocationQty);

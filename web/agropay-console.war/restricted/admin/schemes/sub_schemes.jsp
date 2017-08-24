@@ -62,9 +62,10 @@
     }
 
     function setupModuleContentPane(layout) {
+        var width = screen.availWidth*0.3;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(850);
+        layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
@@ -188,7 +189,8 @@
     }
 
     function displaySchemeDetails(schemeId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSchemeDetails.jsp"/>?schemeId=" + schemeId);
+        var query = "<c:url value="viewSchemeDetails.jsp"/>?schemeId=" + schemeId;
+        dhxLayoutCenter.cells("b").attachURL(query);
     }
 
     function loadAddSchemeForm() {

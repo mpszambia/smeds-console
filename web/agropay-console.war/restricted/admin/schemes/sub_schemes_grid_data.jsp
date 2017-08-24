@@ -11,7 +11,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -50,19 +49,20 @@
     String schemeOwner = null;
     connection = DatabaseConnector.getConnection();
     String schemeQuery = null;
+    Long schemeOwnerId = currentUser.getOrganizationId();
     try {
         if(globalQuery) {
-            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
+            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode " +
                     " FROM schemes sc, organizations o, commodities c " +
                     " where sc.schemeCommodityId = c.commodityId " +
                     " and sc.schemeOwnerId = o.organizationId " +
                     " and sc.active = true ";
         }else{
-            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationName " +
+            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode " +
                     " FROM schemes sc, organizations o, commodities c " +
                     " where sc.schemeCommodityId = c.commodityId " +
                     " and sc.schemeOwnerId = o.organizationId " +
-                    " and o.organizationId = " + currentUser.getOrganizationId() +
+                    " and o.organizationId = " + schemeOwnerId +
                     " and sc.active = true ";
 
         }
@@ -111,7 +111,7 @@
             schemeName = resultSet.getString("schemeName");
             commodityName = resultSet.getString("commodityName");
             schemeCode = resultSet.getString("schemeCode");
-            schemeOwner = resultSet.getString("o.organizationName");
+            schemeOwner = resultSet.getString("o.organizationCode");
             schemeCapital = resultSet.getDouble("schemeCapital");
             creationTime = resultSet.getTimestamp("sc.creationTime");
             schemeFarmerCntStatement.setLong(1, schemeId);
@@ -134,16 +134,11 @@
             out.println("<cell>");
             out.println(schemeName);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(commodityName);
-            out.println("</cell>");
 
             out.println("<cell>");
             out.println(schemeOwner);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(schemeCapital,false));
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(farmerCnt);
             out.println("</cell>");

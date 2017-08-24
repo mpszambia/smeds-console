@@ -28,8 +28,8 @@
             agroDealerId = contract.getContractorId();
         }
 
-        String productName = contract.getInput().getInputName();
-        Long productId = contract.getInput().getInputId();
+        String productName = "Many";
+        Long productId = Long.valueOf(-1);
 
         Organization agroDealer = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(agroDealerId).getPayload();
 

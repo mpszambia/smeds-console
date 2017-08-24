@@ -3,10 +3,8 @@
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType"%>
-<%@ page import="com.google.gson.Gson"%><%@ page import="java.util.ArrayList"%>
-<%@ page import="java.util.HashMap" %>
-<%@ page import="java.util.List" %>
-<%@ page import="java.util.Map" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeParticipationType"%><%@ page import="com.google.gson.Gson"%>
+<%@ page import="java.util.*" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus
@@ -23,26 +21,52 @@
 
     ContractResource contractResource  = ConsoleApplicationCore.getInstance().getContractResource();
     OrganizationType organizationType = OrganizationType.resolve(request.getParameter("organizationType"));
-    Long recipientId = Long.valueOf(request.getParameter("recipientId"));
+    Long schemeOwnerId = Long.valueOf(request.getParameter("schemeOwnerId"));
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    List<Contract> contractList = contractResource.getClientContractsNotOnScheme(recipientId, schemeId).getPayload().getValues();
-    List<Organization> organizations = new ArrayList<Organization>();
+    Boolean global = Boolean.valueOf(request.getParameter("global"));
+    SchemeParticipationType roleType = SchemeParticipationType.resolve(request.getParameter("roleType"));
+    Map<Long,Organization> organizations = new HashMap<Long,Organization>();
     Organization contractor = null;
-    for(Contract contract: contractList){
-      contractor = contract.getContractor();
-      if(contractor.getOrganizationType()==organizationType){
-        if(!organizations.contains(contractor)) {
-          organizations.add(contractor);
+    Organization client = null;
+    List<Contract> contractList = null;
+
+    if (roleType == SchemeParticipationType.SUPPLIER) {
+      if(global){
+        contractList = contractResource.getClientContractsNotOnScheme((long)0, schemeId).getPayload().getValues();
+      }else {
+        //here, the organization running the scheme is a client on this contract, like an input supplier
+        contractList = contractResource.getClientContractsNotOnScheme(schemeOwnerId, schemeId).getPayload().getValues();
+      }
+      for (Contract contract : contractList) {
+        contractor = contract.getContractor();
+        if (contractor.getOrganizationType() == organizationType) {
+            organizations.put(contractor.getOrganizationId(),contractor);
+        }
+      }
+    } else if (roleType == SchemeParticipationType.BUYER) {
+      if(global) {
+        //here, the organization running the scheme is a service provider on this contract, like a parmalat
+        contractList = contractResource.getProviderContractsNotOnScheme((long)0, schemeId).getPayload().getValues();
+      }else{
+        contractList = contractResource.getProviderContractsNotOnScheme(schemeOwnerId, schemeId).getPayload().getValues();
+      }
+      for (Contract contract : contractList) {
+        client = contract.getClient();
+        if (client.getOrganizationType() == organizationType) {
+            organizations.put(client.getOrganizationId(), client);
         }
       }
     }
+
     //Collections.sort(organizations);
     Map<String,String> map = null;
     List<Map> jsonData = new ArrayList<Map>();
-
-    for(Organization organization: organizations){
+    Long id = null;
+    Collection<Organization> values = organizations.values();
+    for(Organization organization: values){
       map = new HashMap<String,String>();
-      map.put("id",organization.getOrganizationId().toString());
+      id = organization.getOrganizationId();
+      map.put("id",id.toString());
       map.put("name",organization.getOrganizationName());
       jsonData.add(map);
     }

@@ -92,20 +92,18 @@
         }
     </style>
 
-
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+    <script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxcommon.js"/>"></script>
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+
+    <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/WindowTracking.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
@@ -114,11 +112,237 @@
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/submission.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/gen_Validatorv31.js" />"></script>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/css/style.css"/>"/>
     <script type="text/javascript" language="JavaScript">
 
         var receiveLimitNotExceeded = false;
         var launchWinDhxWins, launchWinDhtmlxWin;
         var myparent;
+
+
+        var dhxDataGridView;
+        var checkBoxColumn = 5;
+
+
+
+        function setupToolBar(toolbar) {
+
+            toolbar.setIconsPath("<c:url value="/images/icons/" />");
+            toolbar.setSkin('dhx_skyblue');
+
+            toolbar.addButton('btnDelete', 1, "Delete", "button_delete.gif", null);
+            toolbar.setItemToolTip('btnDelete', 'Delete contract');
+            toolbar.addSeparator("sep", 2);
+            toolbar.attachEvent("onClick", onButtonClick);
+
+            return true;
+        }
+
+        function onButtonClick(buttonId) {
+            if (buttonId == 'btnDelete') {
+                deleteContract('${param.contractId}');
+            }
+            else if (buttonId == 'btnCancel') {
+                parent.closeWindow();
+            }
+        }
+
+        function deleteContract(contractId){
+
+        }
+
+        function setupSyndicateContractsGrid() {
+
+            <c:if test="${contract.syndicated}"> //only display if the contract is syndicated
+
+            var qString;
+            qString = '<c:url value="syndicated_contracts_grid_data.jsp?parentContractId=${contract.contractId}"/>';
+            dhxDataGridView = new dhtmlXGridObject('gridbox');
+            dhxDataGridView.preventIECaching(true);
+            dhxDataGridView.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Syndicated");
+            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDataGridView.setSkin("dhx_skyblue");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ch");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str");
+            dhxDataGridView.setInitWidths("20,100,150,200,150,*");
+            dhxDataGridView.setColAlign("left,left,left,left,left,center");
+            dhxDataGridView.attachEvent("onCheck", updateContractLinks);
+            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxDataGridView.init();
+            dhxDataGridView.loadXML(qString);
+
+            </c:if>
+
+        }
+
+        function dataLoadingStarted(){
+
+        }
+
+        function dataLoadingEnded(){
+            <c:forEach items="${syndicates}" var="syndicatedContract">
+            updateContractSyndicateTable('${syndicatedContract.contractNumber}',
+                    '${syndicatedContract.contractType.readableValue}',
+                    '${syndicatedContract.contractor.organizationCode}',
+                    '<fmt:formatDate value="${syndicatedContract.effectiveDate}" />');
+            </c:forEach>
+        }
+
+        /**
+         * Clears the disbursing banks table if it has any values in it
+         */
+        function clearContractSyndicateTable(){
+            var contractSyndicateTable = document.getElementById("contractSyndicateTable");
+            var rowCount = contractSyndicateTable.rows.length;
+            while(--rowCount){
+                contractSyndicateTable.deleteRow(rowCount);
+            }
+
+
+        }
+
+        function updateContractSyndicateTable(contractNumber,contractType,contractor,effectiveDate){
+            var contractSyndicateTable = document.getElementById("contractSyndicateTable");
+            var tableReference = contractSyndicateTable.getElementsByTagName('tbody')[0];
+            // Insert a row in the table in the 1st row
+            var newRow = tableReference.insertRow(1);
+            // Insert the cells in the row
+            var contractNumberCell  = newRow.insertCell(0);
+            var contractTypeCell  = newRow.insertCell(1);
+            var contractorNameCell  = newRow.insertCell(2);
+            var productCell  = newRow.insertCell(3);
+
+            contractNumberCell.setAttribute("class", "tg-yw4l");
+            contractTypeCell.setAttribute("class", "tg-yw4l");
+            contractorNameCell.setAttribute("class", "tg-yw4l");
+            productCell.setAttribute("class", "tg-yw4l");
+
+            //set values
+            contractNumberCell.innerHTML = contractNumber;
+            contractTypeCell.innerHTML = contractType;
+            contractorNameCell.innerHTML = contractor;
+            productCell.innerHTML = effectiveDate;
+
+            /*now adjust the UI*/
+            //reduce the height of dhxIncludedPRCNLayout
+            var gridboxDiv = document.getElementById("gridbox");
+            var currentHeight = parseInt(gridboxDiv.style.height);
+            var newHeight = (currentHeight/100)*10;//I too should lose 3% of my height because my grid has reduced
+            newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
+            newHeight = Math.round(newHeight);
+            gridboxDiv.style.height  = newHeight+"px";
+            //refresh the layout to suit the div adjustment
+            dhxDataGridView.setSizes();
+        }
+
+        function clearSatelliteCheckBoxes(state){
+            dhxDataGridView.forEachRow(function(id){
+                var cell = dhxDataGridView.cells(id,checkBoxColumn);
+                if (cell.isCheckbox()){
+                    cell.setValue(state);
+                }
+            });
+        }
+
+
+        function updateContractLinks(contractId, columnId,state){
+
+            var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId="+contractId+"&state="+state;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            moduleProgressOn();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function() {
+                if (ajaxRequest.readyState == 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trimAll();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code == 0) {
+                            //update successful, refresh satellite grid
+                            moduleProgressOff();
+                            reloadMe();
+                        }else{
+                            //not successful with update, notify user
+                        }
+                    }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
+
+        function reloadMe(){
+            parent.displayCurrentContractForm(${param.contractId});
+        }
+
+        function loadNoContext() {
+            //parent is sub_confirmations.jsp
+            parent.loadNoContext();
+        }
+
+        function moduleProgressOn() {
+            //parent is sub_confirmations.jsp
+            parent.moduleProgressOn();
+        }
+
+        function moduleProgressOff() {
+            //parent is sub_confirmations.jsp
+            parent.moduleProgressOff();
+        }
+
+
+        function displayTicket(ticket) {
+
+            var ticketTable = document.getElementById("ticketTable");
+            var tktNumber = document.getElementById("tktNumber");
+            tktNumber.innerHTML = ticket;
+            //retrieveTicketDetails(ticket);
+            ticketTable.style.visibility = "visible";
+            parent.hideControlsGrid(200);
+
+        }
+
+        /**
+         * Converts number into currency format
+         * @param {number} number   Number that should be converted.
+         * @param {string} [decimalSeparator]    Decimal separator, defaults to '.'.
+         * @param {string} [thousandsSeparator]    Thousands separator, defaults to ','.
+         * @param {int} [nDecimalDigits]    Number of decimal digits, defaults to `2`.
+         * @return {string} Formatted string (e.g. numberToCurrency(12345.67) returns '12,345.67')
+         */
+        function numberToCurrency(number, decimalSeparator, thousandsSeparator, nDecimalDigits) {
+            //default values
+            decimalSeparator = decimalSeparator || '.';
+            thousandsSeparator = thousandsSeparator || ',';
+            nDecimalDigits = nDecimalDigits == null ? 2 : nDecimalDigits;
+
+            var fixed = number.toFixed(nDecimalDigits), //limit/add decimal digits
+                    parts = new RegExp('^(-?\\d{1,3})((?:\\d{3})+)(\\.(\\d{' + nDecimalDigits + '}))?$').exec(fixed); //separate begin [$1], middle [$2] and decimal digits [$4]
+
+            if (parts) { //number >= 1000 || number <= -1000
+                return parts[1] + parts[2].replace(/\d{3}/g, thousandsSeparator + '$&') + (parts[4] ? decimalSeparator + parts[4] : '');
+            } else {
+                return fixed.replace('.', decimalSeparator);
+            }
+        }
+
+        function isBlank(str) {
+            return (!str || /^\s*$/.test(str));
+        }
+
+        function containsData(data) {
+            if (typeof data !== 'object') {
+                if (!!data) {
+                    return false;
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
 
 
         function loadDisbursementTransferGrid(tranxNumber) {
@@ -182,105 +406,6 @@
         }
 
 
-        /**
-         * Initiates the sending of a transfer from the source branch
-         * to the destination branch
-         */
-        function dispatchTransfer() {
-
-            var btn = document.getElementById("btnDispatch");
-            toolbar.disableItem('btnDispatch');
-
-            if (document.viewOFRForm.onsubmit()) {
-                document.viewOFRForm.submit();
-
-                dispatchTransfer = blockIt();
-                return false;
-            } else {
-                toolbar.enableItem('btnDispatch');
-                return false;
-            }
-        }
-
-        /**
-         * Initiates the submission of a transfer from the consultant
-         * to the branch manager
-         */
-        function submitTransferForApproval() {
-            toolbar.disableItem('btnSubmit');
-            if (document.viewOFRForm.onsubmit()) {
-                document.viewOFRForm.submit();
-
-                submitTransferForApproval = blockIt();
-                return false;
-
-            } else {
-                toolbar.enableItem('btnSubmit');
-                return false;
-            }
-        }
-
-        /**
-         * We make the form editable at this point, using the new transfer form as the platform
-         */
-        function editOFR() {
-            var transferId = document.getElementById("transferId").value;
-            var url = "";
-            <%--var url = '<c:url value="/restricted/modules/transfers/new/newTransfer.jsp"/>?state=';--%>
-            window.location.replace(url);
-            editOFR = blockIt();
-            return false;
-        }
-
-
-    </script>
-    <link rel="stylesheet" type="text/css" href="<c:url value="/css/style.css"/>"/>
-    <script type="text/javascript">
-
-
-        function setupToolBar(toolbar) {
-
-            toolbar.setIconsPath("<c:url value="/images/icons/" />");
-
-
-            toolbar.addButton('btnPrint', 4, "Print", "printer.png", "printer.png");
-            toolbar.setItemToolTip('btnPrint', 'Print Transfer');
-            toolbar.addSeparator("sep5", 5);
-
-            toolbar.addButton('btnClose', 6, "Close", "button_close.gif", "button_cancel.gif");
-            toolbar.setItemToolTip('btnClose', 'Close');
-            toolbar.attachEvent("onClick", onButtonClick);
-        }
-
-
-        function onButtonClick(buttonId) {
-            switch (buttonId) {
-                case "btnSubmit":
-                {
-                    submitTransferForApproval();
-                }
-                    break;
-                case "btnEdit":
-                {
-                    editOFR();
-                }
-                    break;
-                case "btnDispatch":
-                {
-                    dispatchTransfer();
-                }
-                    break;
-
-                case "btnClose":
-                {
-                    parent.loadModuleContext();
-                }
-                    break;
-            }
-        }
-
-
-
     </script>
     <%
         Long contractId = Long.valueOf(request.getParameter("contractId"));
@@ -299,7 +424,7 @@
     %>
 
 </head>
-<body onload="setupSyndicateContractsGrid();">
+<body>
 <div id="divControlForm" style="position:absolute; width:100%; height:100%; overflow:auto; visibility:visible;">
     <form action="#" name="viewOFRForm" id="viewOFRForm" class="mpsform">
         <c:set var="dateFormat" value="dd MMM yyyy HH:mm"/>
@@ -491,208 +616,12 @@
         </fieldset>
     </form>
 </div>
-<div id="gridbox" style="position:fixed; top: 50%; width:100%; height:40%; visibility:visible;"></div>
-<div id="recinfoArea"></div>
-<div id="pagingArea"></div>
+
 </body>
 <script type="text/javascript">
 
-    var dhxDataGridView;
-    var checkBoxColumn = 5;
-
-    function setupSyndicateContractsGrid() {
-
-        <c:if test="${contract.syndicated}"> //only display if the contract is syndicated
-
-        var qString;
-        qString = '<c:url value="syndicated_contracts_grid_data.jsp?parentContractId=${contract.contractId}"/>';
-        dhxDataGridView = new dhtmlXGridObject('gridbox');
-        dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Syndicated");
-        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ch");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,100,150,200,150,*");
-        dhxDataGridView.setColAlign("left,left,left,left,left,center");
-        dhxDataGridView.attachEvent("onCheck", updateContractLinks);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxDataGridView.init();
-        dhxDataGridView.loadXML(qString);
-
-        </c:if>
-
-    }
-
-    function dataLoadingStarted(){
-
-    }
-
-    function dataLoadingEnded(){
-        <c:forEach items="${syndicates}" var="syndicatedContract">
-        updateContractSyndicateTable('${syndicatedContract.contractNumber}',
-                '${syndicatedContract.contractType.readableValue}',
-                '${syndicatedContract.contractor.organizationCode}',
-                '<fmt:formatDate value="${syndicatedContract.effectiveDate}" />');
-        </c:forEach>
-    }
-
-
-    /**
-     * Clears the disbursing banks table if it has any values in it
-     */
-    function clearContractSyndicateTable(){
-        var contractSyndicateTable = document.getElementById("contractSyndicateTable");
-        var rowCount = contractSyndicateTable.rows.length;
-        while(--rowCount){
-            contractSyndicateTable.deleteRow(rowCount);
-        }
-
-
-    }
-
-    function updateContractSyndicateTable(contractNumber,contractType,contractor,effectiveDate){
-        var contractSyndicateTable = document.getElementById("contractSyndicateTable");
-        var tableReference = contractSyndicateTable.getElementsByTagName('tbody')[0];
-        // Insert a row in the table in the 1st row
-        var newRow = tableReference.insertRow(1);
-        // Insert the cells in the row
-        var contractNumberCell  = newRow.insertCell(0);
-        var contractTypeCell  = newRow.insertCell(1);
-        var contractorNameCell  = newRow.insertCell(2);
-        var productCell  = newRow.insertCell(3);
-
-        contractNumberCell.setAttribute("class", "tg-yw4l");
-        contractTypeCell.setAttribute("class", "tg-yw4l");
-        contractorNameCell.setAttribute("class", "tg-yw4l");
-        productCell.setAttribute("class", "tg-yw4l");
-
-        //set values
-        contractNumberCell.innerHTML = contractNumber;
-        contractTypeCell.innerHTML = contractType;
-        contractorNameCell.innerHTML = contractor;
-        productCell.innerHTML = effectiveDate;
-
-        /*now adjust the UI*/
-        //reduce the height of dhxIncludedPRCNLayout
-        var gridboxDiv = document.getElementById("gridbox");
-        var currentHeight = parseInt(gridboxDiv.style.height);
-        var newHeight = (currentHeight/100)*10;//I too should lose 3% of my height because my grid has reduced
-        newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
-        newHeight = Math.round(newHeight);
-        gridboxDiv.style.height  = newHeight+"px";
-        //refresh the layout to suit the div adjustment
-        dhxDataGridView.setSizes();
-    }
-
-    function clearSatelliteCheckBoxes(state){
-        dhxDataGridView.forEachRow(function(id){
-            var cell = dhxDataGridView.cells(id,checkBoxColumn);
-            if (cell.isCheckbox()){
-                cell.setValue(state);
-            }
-        });
-    }
-
-
-    function updateContractLinks(contractId, columnId,state){
-
-        var url = "<c:url value="actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId="+contractId+"&state="+state;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        moduleProgressOn();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
-            if (ajaxRequest.readyState == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code == 0) {
-                        //update successful, refresh satellite grid
-                        moduleProgressOff();
-                        reloadMe();
-                    }else{
-                        //not successful with update, notify user
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
-
-    function reloadMe(){
-        parent.displayCurrentContractForm(${param.contractId});
-    }
-
-    function loadNoContext() {
-        //parent is sub_confirmations.jsp
-        parent.loadNoContext();
-    }
-
-    function moduleProgressOn() {
-        //parent is sub_confirmations.jsp
-        parent.moduleProgressOn();
-    }
-
-    function moduleProgressOff() {
-        //parent is sub_confirmations.jsp
-        parent.moduleProgressOff();
-    }
-
-
-    function displayTicket(ticket) {
-
-        var ticketTable = document.getElementById("ticketTable");
-        var tktNumber = document.getElementById("tktNumber");
-        tktNumber.innerHTML = ticket;
-        //retrieveTicketDetails(ticket);
-        ticketTable.style.visibility = "visible";
-        parent.hideControlsGrid(200);
-
-    }
-
-    /**
-     * Converts number into currency format
-     * @param {number} number   Number that should be converted.
-     * @param {string} [decimalSeparator]    Decimal separator, defaults to '.'.
-     * @param {string} [thousandsSeparator]    Thousands separator, defaults to ','.
-     * @param {int} [nDecimalDigits]    Number of decimal digits, defaults to `2`.
-     * @return {string} Formatted string (e.g. numberToCurrency(12345.67) returns '12,345.67')
-     */
-    function numberToCurrency(number, decimalSeparator, thousandsSeparator, nDecimalDigits) {
-        //default values
-        decimalSeparator = decimalSeparator || '.';
-        thousandsSeparator = thousandsSeparator || ',';
-        nDecimalDigits = nDecimalDigits == null ? 2 : nDecimalDigits;
-
-        var fixed = number.toFixed(nDecimalDigits), //limit/add decimal digits
-                parts = new RegExp('^(-?\\d{1,3})((?:\\d{3})+)(\\.(\\d{' + nDecimalDigits + '}))?$').exec(fixed); //separate begin [$1], middle [$2] and decimal digits [$4]
-
-        if (parts) { //number >= 1000 || number <= -1000
-            return parts[1] + parts[2].replace(/\d{3}/g, thousandsSeparator + '$&') + (parts[4] ? decimalSeparator + parts[4] : '');
-        } else {
-            return fixed.replace('.', decimalSeparator);
-        }
-    }
-
-    function isBlank(str) {
-        return (!str || /^\s*$/.test(str));
-    }
-
-    function containsData(data) {
-        if (typeof data !== 'object') {
-            if (!!data) {
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            return true;
-        }
-    }
+    var toolbar = new dhtmlXToolbarObject("toolBarObj");
+    setupToolBar(toolbar);
 
 </script>
 </html>

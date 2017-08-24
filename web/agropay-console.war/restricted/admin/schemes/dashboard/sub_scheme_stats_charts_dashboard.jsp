@@ -1,4 +1,5 @@
 
+<%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.Map" %>
 <%--
   Mobile Payment Solutions.
@@ -13,7 +14,7 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <%
     String category = request.getParameter("category");
-    Map<String,String>
+    Map<String,String>  stringMap = new HashMap<String,String>();
 %>
 ${param.category}
 <html>

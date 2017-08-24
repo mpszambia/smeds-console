@@ -46,8 +46,8 @@
         String commodityQuery = " SELECT cc.*, c.commodityName, o.organizationName, o.organizationId " +
                 " FROM commodities_catalog cc, commodities c, organizations o " +
                 " WHERE c.commodityId = cc.commodityId " +
-                " AND o.organizationId = cc.commodityTraderId "+
-                " AND o.organizationId = "+currentUser.getOrganizationId();
+                " AND o.organizationId = cc.commodityTraderId ";
+                /*" AND o.organizationId = "+currentUser.getOrganizationId();*/
         String userConstraint = "";
         commodityQuery += userConstraint;
 
@@ -81,6 +81,9 @@
         commodityQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
+
+        System.out.println("commodityQuery ==> " + commodityQuery);
+
         resultSet = statement.executeQuery(commodityQuery);
         String productName;
         long commodityCatalogId,commodityId,organizationId;

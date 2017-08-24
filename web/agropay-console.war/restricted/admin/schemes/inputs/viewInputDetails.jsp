@@ -1,11 +1,18 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeType" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jstl/fmt_rt" %>
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+    SchemeType outGrowerScheme = SchemeType.OUT_GROWER;
+    pageContext.setAttribute("scheme", scheme);
     pageContext.setAttribute("input", input);
+    pageContext.setAttribute("outGrowerScheme", outGrowerScheme);
 
 %>
 <html>
@@ -63,7 +70,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td colspan="2"><b>${productCatalog.productName} Details.</b></td>
+                    <td colspan="2"><b>${input.inputName} Details.</b></td>
                 </tr>
                 <tr>
                     <td align="left" id="MessageBoard" valign="top" colspan="2"></td>
@@ -74,46 +81,48 @@
                         <ul>
                             <b>Details: </b>
                             <hr/>
-                            <li>&nbsp;&nbsp;Product Type: ${productCatalog.productType}</li>
-                            <li>&nbsp;&nbsp;Description: ${productCatalog.productDescription}</li>
-                            <li>&nbsp;&nbsp;Vendor/Supplier: ${productCatalog.productOwner}</li>
+                            <li>&nbsp;&nbsp;Product Type: ${input.inputType.typeName}</li>
+                            <li>&nbsp;&nbsp;Description: ${input.inputName}</li>
+                            <li>&nbsp;&nbsp;Vendor/Supplier: ${input.agroInputSupplier.organizationName}</li>
                         </ul>
                     </td>
                 </tr>
-                <tr>
-                    <td>
-                        Select Allocation:
-                    </td>
-                    <td>
-                        <select name="allocation" id="allocation">
-                            <option selected value="1">1 unit per farmer</option>
-                            <option value="2">2 units per farmer</option>
-                            <option value="3">3 units per farmer</option>
-                            <option value="4">4 units per farmer</option>
-                            <option value="5">5 units per farmer</option>
-                            <option value="6">6 units per farmer</option>
-                            <option value="7">7 units per farmer</option>
-                            <option value="8">8 units per farmer</option>
-                            <option value="9">9 units per farmer</option>
-                            <option value="9">10 units per farmer</option>
-                        </select>
+                <c:if test="${scheme.schemeType == outGrowerScheme}">
+                    <tr>
+                        <td>
+                            Select Allocation:
+                        </td>
+                        <td>
+                            <select name="allocation" id="allocation">
+                                <option selected value="1">1 unit per farmer</option>
+                                <option value="2">2 units per farmer</option>
+                                <option value="3">3 units per farmer</option>
+                                <option value="4">4 units per farmer</option>
+                                <option value="5">5 units per farmer</option>
+                                <option value="6">6 units per farmer</option>
+                                <option value="7">7 units per farmer</option>
+                                <option value="8">8 units per farmer</option>
+                                <option value="9">9 units per farmer</option>
+                                <option value="9">10 units per farmer</option>
+                            </select>
 
-                    </td>
-                </tr>
+                        </td>
+                    </tr>
+                </c:if>
                 <tr>
-                    <td>
+                    <td width="25%">
                         Unit Cost:
                     </td>
-                    <td>
-                        ${productCatalog.unitPrice}
+                    <td align="left">
+                        <fmt:formatNumber type="currency" currencySymbol="K" groupingUsed="#,##.##" value="${input.unitPrice}"/>
                     </td>
                 </tr>
                 <tr>
-                    <td>
+                    <td width="25%">
                         Enter Scheme Cost:
                     </td>
-                    <td>
-                        <input class="textfield_effect" type="text" name="schemeCost" id="schemeCost">
+                    <td align="left">
+                        K&nbsp;<input class="textfield_effect" type="text" name="schemeCost" id="schemeCost">
                     </td>
                 </tr>
             </table>
@@ -150,9 +159,12 @@
     }
 
     function registerInputOnScheme(){
-        var allocationField = document.getElementById("allocation");
+        var allocation = 0;
+        <c:if test="${scheme.schemeType == outGrowerScheme}">
+            var allocationField = document.getElementById("allocation");
+            allocation = allocationField.options[allocationField.selectedIndex].value;
+        </c:if>
         var schemeCost = document.getElementById("schemeCost").value;
-        var allocation = allocationField.options[allocationField.selectedIndex].value;
         var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>'+allocation+'&schemeCost='+schemeCost;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -162,8 +174,8 @@
                 response = response.trimAll();
                 var resultList = response.split('|');
                 parent.moduleProgressOff();
-                parent.refreshGrids();
-                parent.setupSchemeInputsGrid(true);
+               /* parent.refreshGrids();
+                parent.setupSchemeInputsGrid(true);*/
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if(code==0) {
@@ -172,6 +184,8 @@
                         alert(resultList[1]);
                     }
                 }
+
+                parent.reloadSchemeView();
 
             }
         };

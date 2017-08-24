@@ -12,8 +12,10 @@
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+        System.out.println("viewSchemeDetails==>schemeId = " + schemeId);
         Scheme scheme  = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
         pageContext.setAttribute("scheme",scheme);
+        session.setAttribute(Scheme.class.getName(),scheme);
 
     %>
 
@@ -155,13 +157,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Scheme Details", "120px");
-        dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
+        dhxTabbar.addTab("detailsTab", "Details", "60px");
+        dhxTabbar.addTab("dashboardTab", "Dashboard", "70px");
         /*dhxTabbar.addTab("monitoringTab", "Performance", "120px");*/
-        dhxTabbar.addTab("linkagesTab", "Scheme Participants", "180px");
-        dhxTabbar.addTab("beneficiariesTab", "Scheme Farmers", "130px");
-        dhxTabbar.addTab("inputsTab", "Scheme Inputs", "100px");
-        dhxTabbar.addTab("inputAllocationsTab", "Input Disbursements", "170px");
+        dhxTabbar.addTab("linkagesTab", "Participants", "90px");
+        dhxTabbar.addTab("beneficiariesTab", "Farmers", "60px");
+        dhxTabbar.addTab("inputsTab", "Inputs", "60px");
+        dhxTabbar.addTab("inputAllocationsTab", "Disbursements", "80px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
@@ -226,7 +228,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        detailsCell.attachURL("<c:url value="details/displaySchemeDetails.jsp?schemeId=${param.schemeId}"/>");
+        var query = "<c:url value="details/displaySchemeDetails.jsp?schemeId=${param.schemeId}"/>";
+        detailsCell.attachURL(query);
     }
 
     function setUpDashboardTab(name,tabbar) {
@@ -242,7 +245,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeId=${param.schemeId}&organizationId=${scheme.schemeOwnerId}"/>");
+        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeId=${param.schemeId}&schemeOwnerId=${scheme.schemeOwnerId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
@@ -272,7 +275,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="farmers/sub_scheme_farmers.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleIcon=${param.moduleIcon}"/>");
+        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?schemeId=${param.schemeId}&schemeName=${scheme.schemeName}&moduleIcon=${param.moduleIcon}"/>";
+        beneficiariesCell.attachURL(query);
     }
 
     function displayAgentFarmers(schemeId){

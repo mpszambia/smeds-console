@@ -57,6 +57,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
+    var groupColumn = 2;
 
 
     function setupLayout() {
@@ -90,20 +91,21 @@
 
     function setupAgroPayInputsGrid(initialize) {
         var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=false&count=' + displayRows + '&searching=${param.agentSearch}';
-
+        var width = screen.availWidth*0.25;
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
+            dhxLayoutCenter.cells("a").setWidth(width);
             dhxLayoutCenter.cells("a").setText("${param.schemeName} Registered Input Supplier Products");
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);
-            dhxSuppliersDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Price");
+            dhxSuppliersDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier");
             dhxSuppliersDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSuppliersDataGridView.setSkin("dhx_skyblue");
-            dhxSuppliersDataGridView.setColTypes("img,ro,ro,ro,ro");
-            dhxSuppliersDataGridView.setColSorting("na,str,str,str,str");
-            dhxSuppliersDataGridView.setInitWidths("30,130,100,200,80");
-            dhxSuppliersDataGridView.setColAlign("center,left,left");
+            dhxSuppliersDataGridView.setColTypes("img,ro,ro,ro");
+            dhxSuppliersDataGridView.setColSorting("na,str,str,str");
+            dhxSuppliersDataGridView.setInitWidths("20,200,160,225");
+            dhxSuppliersDataGridView.setColAlign("center,left,left,left");
             dhxSuppliersDataGridView.init();
             dhxSuppliersDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxSuppliersDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -118,6 +120,10 @@
     function refreshGrids(){
         setupAgroPayInputsGrid(false);
         setupSchemeInputsGrid(false);
+    }
+
+    function reloadSchemeView(){
+        parent.displaySchemeDetails('${param.schemeId}');
     }
 
     function displayInputDetails(productId) {
@@ -136,13 +142,13 @@
             dhxLayoutCenter.cells("b").setText("${param.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
-            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost,Scheme Price,Allocation");
+            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost,Scheme Price,Alloc.");
             dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsDataGridView.setSkin("dhx_skyblue");
             dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxProductsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxProductsDataGridView.setInitWidths("15,130,100,120,80,80,*");
-            dhxProductsDataGridView.setColAlign("center,left,left");
+            dhxProductsDataGridView.setInitWidths("20,150,150,225,80,80,50");
+            dhxProductsDataGridView.setColAlign("center,left,left,left,right,right,center");
             dhxProductsDataGridView.init();
             dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -151,7 +157,7 @@
 
         dhxProductsDataGridView.clearAll();
         dhxProductsDataGridView.loadXML(dataUrl);
-        dhxProductsDataGridView.groupBy(3);
+        dhxProductsDataGridView.groupBy(groupColumn);
 
     }
 
@@ -253,7 +259,7 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxSuppliersDataGridView.groupBy(3);
+        dhxSuppliersDataGridView.groupBy(groupColumn);
         dhxSuppliersDataGridView.collapseAllGroups();
     }
 

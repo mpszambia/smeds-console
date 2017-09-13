@@ -126,11 +126,21 @@
         parent.displaySchemeDetails('${param.schemeId}');
     }
 
-    function displayInputDetails(productId) {
+    function displayInputDetails(compositeId) {
+        var fields = compositeId.split("@");
+        var productId = -1;
+        var contractId = -1;
+        if(fields.length>0) {
+            productId = fields[0];
+        }
+        if(fields.length>1) {
+             contractId = fields[1];
+        }
+
         dhxLayoutCenter.cells("b").detachObject(true);
         dhxProductsDataGridView = null;
         dhxLayoutCenter.cells("b").setText("Register Input on ${param.schemeName}");
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleIcon=${param.moduleIcon}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputDetails.jsp"/>?contractId="+contractId+"&schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleIcon=${param.moduleIcon}");
     }
 
     function setupSchemeInputsGrid(initialize) {

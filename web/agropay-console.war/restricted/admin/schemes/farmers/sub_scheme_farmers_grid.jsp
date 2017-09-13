@@ -33,6 +33,10 @@
 
     searchField = request.getParameter("searchField");
     searchField = (searchField != null) ? searchField : "";
+    boolean searching = false;
+    if(searchField.length()>0){
+        searching = true;
+    }
 
     filter = request.getParameter("filterOn");
     filter = (filter != null) ? filter : "false";
@@ -42,6 +46,7 @@
     filterText = (filterText != null) ? filterText : "";
 
     pageContext.setAttribute("searchField", searchField);
+    pageContext.setAttribute("searching", searching);
     pageContext.setAttribute("filterOn", filterOn);
     pageContext.setAttribute("filterText", filterText);
 
@@ -57,7 +62,7 @@
     var displayRows = 100;
     var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=${param.registered}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?searchField=${param.searchField}&schemeId=${param.schemeId}&registered=${param.registered}&count=' + displayRows;
 
     function setupFarmersGrid() {
         searchField = "${searchField}";

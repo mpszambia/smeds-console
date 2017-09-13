@@ -39,6 +39,7 @@
     var unregisteredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?schemeId=${param.schemeId}&registered=false"/>';
     var registeredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?schemeId=${param.schemeId}&registered=true"/>';
 
+    var nrcTitle = 'National Reg. Card';
 
     function setupLayout() {
         setupInnerLayout();
@@ -89,16 +90,10 @@
 
         stateMap = new Array();
 
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
+        stateMap["NRC"] = nrcTitle;
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+                new Array('NRC', 'obj', nrcTitle)
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -144,9 +139,7 @@
      */
     function searchFarmers(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
         var url = unregisteredGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 

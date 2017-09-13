@@ -15,9 +15,10 @@
         SchemeResource schemeResource = ConsoleApplicationCore.getInstance().getSchemeResource();
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Long productId = Long.valueOf(request.getParameter("productId"));
+        Long contractId = Long.valueOf(request.getParameter("contractId"));
         Double schemeCost = Double.valueOf(request.getParameter("schemeCost"));
         Integer allocation = Integer.valueOf(request.getParameter("allocation"));
-        RestResponse<Long> restResponse = schemeResource.registerInput(productId, schemeId,allocation,schemeCost, currentUser.getUserId());
+        RestResponse<Long> restResponse = schemeResource.registerInput(productId, contractId,schemeId,allocation,schemeCost, currentUser.getUserId());
         if (restResponse.isSuccess()) {
             output = "0|"+restResponse.getMessage();
         }else{

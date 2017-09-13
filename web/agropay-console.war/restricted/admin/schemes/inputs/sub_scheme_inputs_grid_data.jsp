@@ -44,14 +44,14 @@
         String catalogQuery = "";
 
         if (schemeRegisteredInputs) {
-            catalogQuery = "SELECT  o.organizationCode,o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.typeName as typeOfInput " +
+            catalogQuery = "SELECT  o.organizationCode,o.organizationName, ip.*,sp.contractId, sp.schemeCost,sp.allocationQty, pt.typeName as typeOfInput " +
                     " FROM inputs ip, organizations o,input_types pt, scheme_inputs sp  " +
                     " WHERE o.organizationId = ip.productOwner  "+
                     " AND sp.inputId = ip.inputId  "+
                     " AND pt.typeId = ip.inputType " +
                     " AND sp.schemeId =  "+schemeId;
         } else {
-            catalogQuery = " SELECT ip.*,o.organizationCode,o.organizationName, pt.typeName AS typeOfInput " +
+            catalogQuery = " SELECT ip.*,o.organizationCode,c.contractId,o.organizationName, pt.typeName AS typeOfInput " +
                     " FROM scheme_contracts sc, schemes s, contracts c, organizations o,input_types pt, inputs ip " +
                     " WHERE sc.schemeId = s.schemeId " +
                     " AND pt.typeId = ip.inputType " +
@@ -91,13 +91,16 @@
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
-        long inputId;
+        long inputId = -1,contractId = -1;
         String inputName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationCode,organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             inputId = resultSet.getLong("inputId");
+            if(!schemeRegisteredInputs) {
+                contractId = resultSet.getLong("contractId");
+            }
             inputName = resultSet.getString("inputName");
             productType = resultSet.getString("typeOfInput");
             organizationCode = resultSet.getString("organizationCode");
@@ -109,10 +112,12 @@
             }
             if (schemeRegisteredInputs) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                out.println("<row id='" + inputId + "'>");
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+
+                out.println("<row id='" + inputId + "@" + contractId + "'>");
             }
-            out.println("<row id='" + inputId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

@@ -49,7 +49,7 @@
         String transactionsQuery =
                 "SELECT rti.*, inp.inputName FROM retail_transaction_items rti, inputs inp  " +
                         " WHERE inp.inputId = rti.productId  " +
-                        " AND rti.parentSaleId =  "+transactionId;
+                        " AND rti.transactionId =  "+transactionId;
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
@@ -67,7 +67,7 @@
             resultSet.close();
         }
         //add order by
-        transactionsQuery += " ORDER BY lineItemId DESC  ";
+        transactionsQuery += " ORDER BY listIndex ASC  ";
         //and limit statements
         transactionsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

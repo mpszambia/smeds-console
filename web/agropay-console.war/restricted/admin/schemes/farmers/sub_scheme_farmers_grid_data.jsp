@@ -45,33 +45,33 @@
         String farmersQuery = "";
 
         if (returnRegistered) {
-            farmersQuery = "select b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,sf.creationTime " +
-                    " from scheme_farmers sf,beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
-                    " where b.town = t.townId " +
-                    " AND bmn.beneficiaryId = sf.farmerId"+
-                    " AND b.beneficiaryId = bmn.beneficiaryId"+
-                    " AND sf.schemeId = "+schemeId;
-        } else {
-            farmersQuery = "select b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
-                    " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
-                    " where b.town = t.townId " +
-                    " AND bmn.beneficiaryId = b.beneficiaryId"+
-                    " AND b.beneficiaryId NOT IN (select sf.farmerId from scheme_farmers sf WHERE sf.schemeId = "+schemeId+")";
-        }
-        String userConstraint = "";
-        farmersQuery += userConstraint;
 
-        //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
-        // sqlCount += userConstraint;
+            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,sf.creationTime "+
+            " FROM beneficiaries b "+
+            " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId "+
+            " LEFT JOIN towns t ON t.townId = b.town "+
+            " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
+            " WHERE sf.schemeId = "+schemeId;
+
+        } else {
+
+            farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime  " +
+                    " FROM beneficiaries b " +
+                    " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
+                    " LEFT JOIN towns t ON t.townId = b.town " +
+                    " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
+                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") ";
+        }
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
             String fieldConstraint = " AND NRC like '%" + fieldValue + "%' ";
             farmersQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
         }
+
+        //the count query should match the where clause above for discrimination only
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -83,7 +83,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY bankAccountReferenceId DESC  ";
+        farmersQuery += " ORDER BY NRC ASC  ";
         //and limit statements
         statement = connection.createStatement();
         System.out.println("farmersQuery = " + farmersQuery);
@@ -103,8 +103,6 @@
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
-            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
-
             if (phoneNumber == null || phoneNumber.length()<1){
                 phoneNumber = "-";
             }

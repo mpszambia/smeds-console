@@ -165,7 +165,7 @@
             allocation = allocationField.options[allocationField.selectedIndex].value;
         </c:if>
         var schemeCost = document.getElementById("schemeCost").value;
-        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>'+allocation+'&schemeCost='+schemeCost;
+        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?contractId=${param.contractId}&schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>'+allocation+'&schemeCost='+schemeCost;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

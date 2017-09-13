@@ -52,13 +52,13 @@
     Long schemeOwnerId = currentUser.getOrganizationId();
     try {
         if(globalQuery) {
-            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode " +
+            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode, o.organizationName " +
                     " FROM schemes sc, organizations o, commodities c " +
                     " where sc.schemeCommodityId = c.commodityId " +
                     " and sc.schemeOwnerId = o.organizationId " +
                     " and sc.active = true ";
         }else{
-            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode " +
+            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode, o.organizationName " +
                     " FROM schemes sc, organizations o, commodities c " +
                     " where sc.schemeCommodityId = c.commodityId " +
                     " and sc.schemeOwnerId = o.organizationId " +
@@ -111,7 +111,7 @@
             schemeName = resultSet.getString("schemeName");
             commodityName = resultSet.getString("commodityName");
             schemeCode = resultSet.getString("schemeCode");
-            schemeOwner = resultSet.getString("o.organizationCode");
+            schemeOwner = resultSet.getString("o.organizationName");
             schemeCapital = resultSet.getDouble("schemeCapital");
             creationTime = resultSet.getTimestamp("sc.creationTime");
             schemeFarmerCntStatement.setLong(1, schemeId);

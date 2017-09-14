@@ -193,7 +193,7 @@
     }
 
     function displayTerminalDetails(terminalId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTerminalDetails.jsp"/>?moduleIcon=${param.moduleIcon}&terminalId=" + terminalId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTerminal.jsp"/>?moduleIcon=${param.moduleIcon}&terminalId=" + terminalId);
     }
 
     function setFilterMode(filterMode) {

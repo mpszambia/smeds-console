@@ -154,8 +154,10 @@
             }
             if (statement != null)
                 statement.close();
+
             if (mySchemeLinkagePreparedStatement != null)
                 mySchemeLinkagePreparedStatement.close();
+
             if (connection != null)
                 connection.close();
 

@@ -12,7 +12,6 @@
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-        System.out.println("viewSchemeDetails==>schemeId = " + schemeId);
         Scheme scheme  = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
         pageContext.setAttribute("scheme",scheme);
         session.setAttribute(Scheme.class.getName(),scheme);

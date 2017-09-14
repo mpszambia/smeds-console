@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Terminal" %>
 <%@ page import="java.util.List" %>
@@ -7,10 +8,13 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
-    Long terminalId = Long.valueOf(request.getParameter("terminalId"));
-    Terminal terminal = ConsoleApplicationCore.getInstance().getTerminalResource().getTerminal(terminalId).getPayload();
+    Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
+    Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(terminal.getLocationId()).getPayload();
+    Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(terminal.getOrganizationId()).getPayload();
     List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
     pageContext.setAttribute("terminal", terminal);
+    pageContext.setAttribute("location", location);
+    pageContext.setAttribute("organization", organization);
     pageContext.setAttribute("longitude", terminal.getLongitude());
     pageContext.setAttribute("latitude", terminal.getLatitude());
     pageContext.setAttribute("displayMap", terminal.objectValid());
@@ -50,10 +54,12 @@
 
         var terminalLocation = new google.maps.LatLng(${latitude},${longitude});
 
+
         function doOnLoad() {
-            if(${displayMap}) {
-                initializeTerminalLocationMap();
-            }
+
+             if(${displayMap}) {
+             initializeTerminalLocationMap();
+             }
         }
 
         function initializeTerminalLocationMap(){
@@ -69,11 +75,12 @@
             });
             terminalMarker.setMap(terminalMap);
             var terminalName = new google.maps.InfoWindow({
-                content:"${terminal.imeiNumber}"
+                content:"${terminal.imei}"
             });
             terminalName.open(terminalMap,terminalMarker);
 
         }
+
 
         function saveFieldValue(field){
             var fieldValue = field.value;
@@ -82,7 +89,7 @@
                 disableFieldEditing(field);
                 if(ifFieldValueChanged(field,"tempField")){
                     //save this field
-                    var submitUrl = "<c:url value="ActionUpdateTerminalAttribute.jsp"/>?terminalId=${param.terminalId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../ActionUpdateTerminalAttribute.jsp"/>?terminalId=${param.terminalId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -141,20 +148,20 @@
                     <td valign="top" colspan="1" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                                  width="24" height="24"></td>
                     <td> <b>Terminal #: </b></td>
-                    <td colspan="2">${terminal.imeiNumber}</td>
+                    <td colspan="2">${terminal.imei}</td>
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>
                     <td valign="top">
-                       <b>Terminal Location:</b>
+                        <b>Terminal Location:</b>
                     </td>
-                    <td colspan="2">${terminal.location.locationName}</td>
+                    <td colspan="2">${location.locationName}</td>
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>
                     <td><a style="cursor:hand;" onclick="enableFieldEditing('terminalCustodian')"
-                                               title="Click here to edit the terminal custodian">Terminal Custodian:</a></td>
-                    <td align="left" id="terminalCustodianHtml">${terminal.organization.organizationName}</td>
+                           title="Click here to edit the terminal custodian">Terminal Custodian:</a></td>
+                    <td align="left" id="terminalCustodianHtml">${organization.organizationName}</td>
                     <td>
                         <select style="display: none;"
                                 onblur="saveFieldValue(this);"
@@ -174,7 +181,7 @@
                 <tr>
                     <td style="width: 20px;"></td>
                     <td><a style="cursor:hand;" onclick="enableFieldEditing('terminalStatus')"
-                                               title="Click here to edit the location status capacity">Active:</a></td>
+                           title="Click here to edit the location status capacity">Active:</a></td>
                     <td id="terminalStatusHtml">${active}</td>
                     <td>
                         <select style="display: none;"

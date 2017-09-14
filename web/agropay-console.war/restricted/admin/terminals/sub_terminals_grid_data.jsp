@@ -49,7 +49,7 @@
                 " AND t.terminalOwnerId = o.organizationId";
         String userConstraint = "";
         terminalQuery += userConstraint;
-        String carrierName = null;
+        String carrier = null;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+terminalQuery+") as tbl ";
@@ -58,7 +58,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE t.imeiNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " WHERE t.imei like '%" + fieldValue + "%' ";
             terminalQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -74,7 +74,7 @@
             resultSet.close();
         }
         //add order by
-        terminalQuery += " ORDER BY t.imeiNumber DESC  ";
+        terminalQuery += " ORDER BY t.imei DESC  ";
         //and limit statements
         terminalQuery += " LIMIT " + posStart + "," + count;
 
@@ -96,8 +96,8 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             terminalId = resultSet.getLong("t.terminalId");
-            imeiNumber = resultSet.getString("t.imeiNumber");
-            carrierName = resultSet.getString("t.carrierName");
+            imeiNumber = resultSet.getString("t.imei");
+            carrier = resultSet.getString("t.carrier");
             simNumber = resultSet.getString("t.simNumber");
             organizationName = resultSet.getString("organizationName");
             creationTime = resultSet.getTimestamp("t.creationTime");
@@ -117,7 +117,7 @@
             out.println((imeiNumber));
             out.println("</cell>");
             out.println("<cell>");
-            out.println((carrierName));
+            out.println((carrier));
             out.println("</cell>");
             out.println("<cell>");
             out.println((simNumber));

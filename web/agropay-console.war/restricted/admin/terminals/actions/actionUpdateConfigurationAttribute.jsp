@@ -26,7 +26,7 @@
         if(state) {
             TerminalConfigurationXRef terminalConfigurationXRef = new TerminalConfigurationXRef();
             terminalConfigurationXRef.setTerminalId(terminalId);
-            terminalConfigurationXRef.setConfigId(settingId);
+            terminalConfigurationXRef.setSettingId(settingId);
             terminalConfigurationXRef.setCreatedBy(user.getUserId());
             RestResponse<Long> restResponse = terminalResource.setTerminalConfiguration(terminalConfigurationXRef);
             success = restResponse.isSuccess();

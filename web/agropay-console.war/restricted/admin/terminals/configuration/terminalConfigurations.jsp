@@ -158,7 +158,7 @@
 
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
-                refreshPartners();
+                refreshGrids();
             }else if(buttonId == 'btnAddContract'){
                 var targetURL;
                 var windowTitle;
@@ -189,6 +189,7 @@
                             alert(resultList[1]);
                         }
                     }
+                    setupConfigurationsGrid();
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -218,14 +219,12 @@
 
         }
 
-        function refreshPartners(){
-            setupConfigurationsGrid(${param.schemeId});
+        function refreshGrids(){
+            setupConfigurationsGrid();
             setupConfigurationsDendogram();
         }
 
-        function reloadMe(schemeId){
-            parent.displaySchemeDetails(schemeId);
-        }
+
 
         function saveFieldValue(field){
             var fieldValue = field.value;

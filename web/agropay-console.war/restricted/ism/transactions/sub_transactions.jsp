@@ -260,13 +260,13 @@
 
         function setupSchemeTransactionLineItemsGrid() {
             dhxSchemeTransactionLineItemsDataGridView.preventIECaching(true);
-            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Quantity,Unit Price,Total");
+            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
             dhxSchemeTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
-            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro");
-            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,int,int");
-            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,120,80,120,120");
-            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left");
+            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
+            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
+            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
             dhxSchemeTransactionLineItemsDataGridView.init();
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);

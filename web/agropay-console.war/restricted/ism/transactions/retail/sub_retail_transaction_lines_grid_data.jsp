@@ -47,8 +47,9 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT rti.*, inp.inputName FROM retail_transaction_items rti, inputs inp  " +
+                "SELECT rti.*, inp.inputName, productOwner.organizationName FROM retail_transaction_items rti, inputs inp, organizations productOwner  " +
                         " WHERE inp.inputId = rti.productId  " +
+                        " AND inp.productOwner = productOwner.organizationId "+
                         " AND rti.transactionId =  "+transactionId;
         String userConstraint = "";
         transactionsQuery += userConstraint;
@@ -74,7 +75,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
 
         long lineItemId = 0;
-        String ulast,ufirst,first, last, saleType,productId;
+        String ulast,ufirst,first, last, organizationName,productId;
         DateTime receiptDate;
         int quantity = 0;
         double unitPriceAtSale = 0;
@@ -86,6 +87,7 @@
         while (resultSet.next()) {
             lineItemId = resultSet.getLong("lineItemId");
             productId = resultSet.getString("inputName");
+            organizationName = resultSet.getString("organizationName");
             status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             quantity = resultSet.getInt("quantity");
             unitPriceAtSale = resultSet.getDouble("unitPriceAtSale");
@@ -101,6 +103,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(productId);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(quantity);

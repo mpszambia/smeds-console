@@ -1,5 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.TerminalResource" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Terminal" %>
 <%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html" %>
@@ -20,6 +22,7 @@
         System.out.println("fieldName = " + fieldName);
         Long terminalId = Long.valueOf(request.getParameter("terminalId"));
         TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
+        OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
         Terminal terminal = terminalResource.getTerminal(terminalId).getPayload();
         String updateValue = "";
         boolean updated = false;
@@ -29,13 +32,15 @@
                 terminal.setActive(Boolean.parseBoolean(fieldValue));
                 terminalResource.update(terminal);
                 terminal = terminalResource.getTerminal(terminalId).getPayload();
-                updateValue = String.valueOf(terminal.isActive());
+                updateValue = terminal.isActive()?"Yes":"No";
                 updated = true;
             }else if(Objects.equals(fieldName, "terminalCustodian")) {
-                terminal.setOrganizationId(Long.valueOf(fieldValue));
+                Long organizationId = Long.valueOf(fieldValue);
+                terminal.setOrganizationId(organizationId);
+                Organization organization = organizationResource.getOrganizationById(organizationId).getPayload();
                 terminalResource.update(terminal);
                 terminal = terminalResource.getTerminal(terminalId).getPayload();
-                updateValue = String.valueOf(terminal.getOrganization().getOrganizationName());
+                updateValue = String.valueOf(organization.getOrganizationName());
                 updated = true;
             }
             if(updated) {

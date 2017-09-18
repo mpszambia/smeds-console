@@ -110,7 +110,7 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled,Added By,Date");
+                dhxOrganizationsDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled,Enabled By,Date");
                 dhxOrganizationsDataGridView.setColSorting("na,str,str,str,date,str");
                 dhxOrganizationsDataGridView.setInitWidths("20,225,225,90,225,*");
                 dhxOrganizationsDataGridView.setColAlign("left,left,left,center,left,left");

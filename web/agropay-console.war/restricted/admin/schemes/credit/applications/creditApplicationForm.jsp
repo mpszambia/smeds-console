@@ -120,8 +120,11 @@
                                                             <td><fmt:formatNumber value="${schemeLoanContribution.amount}" type="CURRENCY"  currencySymbol="K" /> </td>
                                                             <td>Palabana </td>
                                                             <td>${schemeLoanContribution.collectedBy.fullName}</td>
-                                                            <td><c:if >
-
+                                                            <td>
+                                                                <c:choose>
+                                                                    <c:when test="${schemeLoanContribution.remitted}">Yes</c:when>
+                                                                    <c:otherwise>No</c:otherwise>
+                                                                </c:choose>
                                                             </td>
                                                         </tr>
                                                     </c:forEach>
@@ -141,7 +144,7 @@
                                             <td width="left">
                                                 <table class="tg">
                                                     <tr>
-                                                        <th class="tg-yw4l">Total Collection</th>
+                                                        <th class="tg-yw4l">Total Collected</th>
                                                     </tr>
                                                     <tr style="height: 20px;">
                                                         <td><fmt:formatNumber value="${totalCollected}" type="CURRENCY" currencySymbol="K" /></td>

@@ -8,7 +8,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
-    System.out.println("scheme.toXML() = " + scheme.toXML());
     Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwnerId()).getPayload();
     pageContext.setAttribute("scheme", scheme);
     pageContext.setAttribute("businessLinkCount", scheme.getSchemeParticipants().size());
@@ -199,7 +198,6 @@
             //parent is sub_confirmations.jsp
             moduleProgressOff();
         }
-
 
         function moduleProgressOn() {
             //parent is sub_confirmations.jsp

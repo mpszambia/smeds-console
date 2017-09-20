@@ -71,30 +71,27 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-        /**
-         * Filter toolbar
-         */
         loadSubOrderGrid();
         return true;
     }
 
     function setupModuleContentPane(layout) {
+        var width = screen.availWidth * 0.5;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        layout.cells("a").setWidth(width);
+        loadNoContext();
 
     }
 
     function loadNoContext() {
-
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function loadSubOrderGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Receipts");
+        dhxLayoutCenter.cells("a").setText("Credit Applications");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -170,7 +167,6 @@
 
         dhxLayoutCenter.cells("a").attachURL(url);
     }
-
 
     function onButtonClick(buttonId) {
 

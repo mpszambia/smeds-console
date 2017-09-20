@@ -324,8 +324,6 @@
             dhxSchemeTransactionLineItemsDataGridView.loadXML(url);
         }
 
-
-
         function refreshTransactionGrids(){
             /*clear all grids*/
             dhxCashTransactionDataGridView.clearAll();

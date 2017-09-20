@@ -57,7 +57,7 @@
 
     var dataUrl = '<c:url value="sub_list_purchasing_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupApplicationsGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupApplicationsGrid();
 </script>
 </body>
 </html>

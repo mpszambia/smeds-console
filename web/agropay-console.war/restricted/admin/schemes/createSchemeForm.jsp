@@ -1,7 +1,9 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Commodity" %>
+<%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.SchemeType" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
@@ -42,7 +44,9 @@
 
         String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String schemeCreationUrl = contextPath + SchemeResource.URI + "/create/form";
+        FinancialProductResource financialProductResource  = ConsoleApplicationCore.getInstance().getFinancialProductResource();
 
+        List<FinancialProduct> financialProducts = financialProductResource.getAllProducts().getPayload().getValues();
         List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getAllCommoditiesByTrader(currentUser.getOrganizationId()).getPayload().getValues();
 
         String location = "";
@@ -51,6 +55,7 @@
         pageContext.setAttribute("schemeTypes", SchemeType.values());
         pageContext.setAttribute("schemeOwner", schemeOwner);
         pageContext.setAttribute("commodities", commodities);
+        pageContext.setAttribute("financialProducts", financialProducts);
         pageContext.setAttribute("url", schemeCreationUrl);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
@@ -133,6 +138,23 @@
                                             <option value="">-Scheme Type-</option>
                                             <c:forEach items="${schemeTypes}" var="schemeType">
                                                 <option value="${schemeType.type}">${schemeType.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="schemeCreditProduct">Scheme Credit Product:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <select tabindex="2"
+                                                id="schemeCreditProduct"
+                                                name="schemeCreditProduct"
+                                                class="textfield_effect">
+                                            <option value="">-Scheme Credit Product-</option>
+                                            <c:forEach items="${financialProducts}" var="financialProduct">
+                                                <option value="${financialProduct.productId}">${financialProduct.productName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>

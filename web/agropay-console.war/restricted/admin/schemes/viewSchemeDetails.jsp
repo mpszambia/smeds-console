@@ -90,11 +90,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
             dhxSatelliteDataGridView,dhxBranchesDataGridView,
             dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+            registrationTabbar,
             detailsCell, dashboardCell,disbursementsCell,
-            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
+            purchasingCell, creditCell,beneficiariesCell,configurationsCell,
             titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
@@ -158,29 +158,32 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "Details", "60px");
         dhxTabbar.addTab("dashboardTab", "Dashboard", "70px");
-        /*dhxTabbar.addTab("monitoringTab", "Performance", "120px");*/
         dhxTabbar.addTab("linkagesTab", "Participants", "90px");
         dhxTabbar.addTab("beneficiariesTab", "Farmers", "60px");
         dhxTabbar.addTab("inputsTab", "Inputs", "60px");
+        dhxTabbar.addTab("creditTab", "Credit", "60px");
         dhxTabbar.addTab("inputAllocationsTab", "Disbursements", "120px");
+        dhxTabbar.addTab("configurationTab", "Configurations", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpPartnersTab('linkagesTab',dhxTabbar);
-        /*setUpScoreCardTab('monitoringTab',dhxTabbar);*/
         setUpInputsTab('inputsTab',dhxTabbar);
+        setUpCreditTab('creditTab',dhxTabbar);
         setUpInputAllocationsTab('inputAllocationsTab',dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
+        setUpConfigurationsTab('configurationTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
-        /*dhxTabbar.setTabActive('monitoringTab');*/
         dhxTabbar.setTabActive('inputsTab');
+        dhxTabbar.setTabActive('creditTab');
         dhxTabbar.setTabActive('inputAllocationsTab');
         dhxTabbar.setTabActive('beneficiariesTab');
+        dhxTabbar.setTabActive('configurationTab');
 
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -202,12 +205,16 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('monitoringTab');
             }else if(activeTab.indexOf('inputsTab')>-1){
                 tabbar.setTabActive('inputsTab');
+            }else if(activeTab.indexOf('creditTab')>-1){
+                tabbar.setTabActive('creditTab');
             }else if(activeTab.indexOf('inputAllocationsTab')>-1){
                 tabbar.setTabActive('inputAllocationsTab');
             }else if(activeTab.indexOf('beneficiariesTab')>-1){
                 tabbar.setTabActive('beneficiariesTab');
             }else if(activeTab.indexOf('purchasingTab')>-1){
                 tabbar.setTabActive('purchasingTab');
+            }else if(activeTab.indexOf('configurationTab')>-1){
+                tabbar.setTabActive('configurationTab');
             }else{
                 tabbar.setTabActive('detailsTab');
             }
@@ -227,7 +234,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        var query = "<c:url value="details/displaySchemeDetails.jsp?schemeId=${param.schemeId}"/>";
+        var query = "<c:url value="details/displaySchemeDetails.jsp?schemeId=${scheme.schemeId}"/>";
         detailsCell.attachURL(query);
     }
 
@@ -235,23 +242,23 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_liquid_gauges_dashboard.jsp?schemeId=${param.schemeId}"/>");
-        //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_charts_dashboard.jsp?schemeId=${param.schemeId}"/>");
-        dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?schemeId=${param.schemeId}"/>");
+        //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_liquid_gauges_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
+        //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_charts_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
     }
 
     function setUpPartnersTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeId=${param.schemeId}&schemeOwnerId=${scheme.schemeOwnerId}"/>");
+        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeId=${scheme.schemeId}&schemeOwnerId=${scheme.schemeOwnerId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?schemeId=${param.schemeId}"/>");
+        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?schemeId=${scheme.schemeId}"/>");
 
     }
 
@@ -259,7 +266,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDisbursementsTab = tabbar.cells(name).attachLayout("1C");
         disbursementsCell = dhxDisbursementsTab.cells('a');
         disbursementsCell.hideHeader();
-        disbursementsCell.attachURL("<c:url value="input-allocations/sub_allocations.jsp?schemeId=${param.schemeId}"/>");
+        disbursementsCell.attachURL("<c:url value="input-allocations/sub_allocations.jsp?schemeId=${scheme.schemeId}"/>");
 
     }
 
@@ -267,15 +274,29 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?schemeName=${scheme.schemeName}&schemeId=${param.schemeId}"/>");
+        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?schemeName=${scheme.schemeName}&schemeId=${scheme.schemeId}"/>");
+    }
+
+    function setUpCreditTab(name,tabbar) {
+        dhxCreditTab = tabbar.cells(name).attachLayout("1C");
+        creditCell = dhxCreditTab.cells('a');
+        creditCell.hideHeader();
+        creditCell.attachURL("<c:url value="credit/sub_scheme_credit_products.jsp?schemeName=${scheme.schemeName}&schemeId=${scheme.schemeId}"/>");
     }
 
     function setUpBeneficiariesTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?schemeId=${param.schemeId}&schemeName=${scheme.schemeName}&moduleIcon=${param.moduleIcon}"/>";
+        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleIcon=${param.moduleIcon}"/>";
         beneficiariesCell.attachURL(query);
+    }
+    function setUpConfigurationsTab(name,tabbar) {
+        dhxConfigurationsTab = tabbar.cells(name).attachLayout("1C");
+        configurationsCell = dhxConfigurationsTab.cells('a');
+        configurationsCell.hideHeader();
+        var query = "<c:url value="configuration/schemeConfigurations.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleIcon=${param.moduleIcon}"/>";
+        configurationsCell.attachURL(query);
     }
 
     function displayAgentFarmers(schemeId){
@@ -346,7 +367,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function createNewLocation(schemeId){
         if(schemeId>0){
             //save this field
-            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?schemeId=${param.schemeId}";
+            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?schemeId=${scheme.schemeId}";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -389,7 +410,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             if(ifFieldValueChanged(field,"tempField")){
                 //moduleProgressOn();
                 //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?schemeId=${param.schemeId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?schemeId=${scheme.schemeId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {

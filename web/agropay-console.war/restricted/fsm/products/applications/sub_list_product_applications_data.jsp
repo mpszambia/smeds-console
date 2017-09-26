@@ -109,7 +109,7 @@
             out.println(financialProduct.getProductName());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(amount);
+            out.println("K"+amount);
             out.println("</cell>");
             out.println("<cell>");
             out.println(subscriberName);

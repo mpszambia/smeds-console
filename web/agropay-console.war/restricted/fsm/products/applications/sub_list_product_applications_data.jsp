@@ -6,6 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.clients.LegalForm" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
@@ -17,7 +18,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.*" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.SubscriptionStatus" %>
-<%@ page import="com.mps.fis.core.dto.clients.LegalForm" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.List" %>

@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -16,6 +17,8 @@
 
 <%
     // set content type and xml tag
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
@@ -23,7 +26,7 @@
     Statement statement = null;
     PreparedStatement myConfigurationPreparedStatement = null;
     ResultSet configurationResultSet = null, myConfigurationResult = null;
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+    Long schemeId = scheme.getSchemeId();
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
 

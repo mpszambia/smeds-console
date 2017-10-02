@@ -1,4 +1,3 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
@@ -23,8 +22,7 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/json");
     try {
-        Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-        Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+        Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
         final Set<Organization> organizations = scheme.getSchemeParticipants();
         Set<OrganizationType> registeredTypes = new HashSet<OrganizationType>();
         for (Organization organization : organizations) {

@@ -7,8 +7,8 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.mps.util.enumerations.Gender" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -23,11 +23,14 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
+
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
     Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+    Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -46,7 +49,7 @@
 
         if (returnRegistered) {
 
-            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,sf.creationTime "+
+            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,sf.creationTime "+
             " FROM beneficiaries b "+
             " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId "+
             " LEFT JOIN towns t ON t.townId = b.town "+
@@ -55,7 +58,7 @@
 
         } else {
 
-            farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime  " +
+            farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime  " +
                     " FROM beneficiaries b " +
                     " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
                     " LEFT JOIN towns t ON t.townId = b.town " +
@@ -86,10 +89,9 @@
         farmersQuery += " ORDER BY NRC ASC  ";
         //and limit statements
         statement = connection.createStatement();
-        System.out.println("farmersQuery = " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
-        String lastName, firstName, nrc, phoneNumber, town, gender;
+        String lastName, firstName, nrc, phoneNumber, town, gender,creationTime;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
         String img = null;
@@ -103,6 +105,7 @@
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
             if (phoneNumber == null || phoneNumber.length()<1){
                 phoneNumber = "-";
             }
@@ -116,7 +119,6 @@
                 gender = Gender.resolve(gender).toString();
             }
 
-
             if (bankAccountReferenceId>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
@@ -128,19 +130,22 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(fullName));
+            out.println(fullName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(nrc));
+            out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(phoneNumber));
+            out.println(phoneNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(gender));
+            out.println(gender);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(town));
+            out.println(town);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(creationTime);
             out.println("</cell>");
             out.println("</row>");
         }

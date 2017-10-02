@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.Summary" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.BankPaymentSchedule" %>
@@ -5,7 +6,6 @@
 <%@ page import="com.ads.agropay.persistence.views.OrganizationVault" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
-<%@ page import="com.mps.fis.core.dto.transactions.savings.Summary" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%--
  Created by IntelliJ IDEA.

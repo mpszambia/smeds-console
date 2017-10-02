@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
@@ -7,6 +8,11 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<%
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+    pageContext.setAttribute("scheme",scheme);
+%>
 
 
 <html>
@@ -90,12 +96,12 @@
     }
 
     function setupAgroPayInputsGrid(initialize) {
-        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=false&count=' + displayRows + '&searching=${param.agentSearch}';
+        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?registered=false&count=' + displayRows + '&searching=${param.agentSearch}';
         var width = screen.availWidth*0.25;
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
             dhxLayoutCenter.cells("a").setWidth(width);
-            dhxLayoutCenter.cells("a").setText("${param.schemeName} Registered Input Supplier Products");
+            dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Input Supplier Products");
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);
@@ -123,7 +129,7 @@
     }
 
     function reloadSchemeView(){
-        parent.displaySchemeDetails('${param.schemeId}');
+        parent.displaySchemeDetails('${scheme.schemeId}');
     }
 
     function displayInputDetails(compositeId) {
@@ -139,17 +145,17 @@
 
         dhxLayoutCenter.cells("b").detachObject(true);
         dhxProductsDataGridView = null;
-        dhxLayoutCenter.cells("b").setText("Register Input on ${param.schemeName}");
+        dhxLayoutCenter.cells("b").setText("Register Input on ${scheme.schemeName}");
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputDetails.jsp"/>?contractId="+contractId+"&schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleIcon=${param.moduleIcon}");
     }
 
     function setupSchemeInputsGrid(initialize) {
 
-        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${param.schemeId}&registered=true&count=' + displayRows + '&searching=${param.agentSearch}';
+        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${scheme.schemeId}&registered=true&count=' + displayRows + '&searching=${param.agentSearch}';
 
         if(initialize){
 
-            dhxLayoutCenter.cells("b").setText("${param.schemeName} Registered Inputs");
+            dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
             dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost,Scheme Price,Alloc.");

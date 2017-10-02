@@ -12,7 +12,7 @@
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-        Scheme scheme  = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+        Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
         pageContext.setAttribute("scheme",scheme);
         session.setAttribute(Scheme.class.getName(),scheme);
 
@@ -234,7 +234,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        var query = "<c:url value="details/displaySchemeDetails.jsp?schemeId=${scheme.schemeId}"/>";
+        var query = "<c:url value="details/displaySchemeDetails.jsp"/>";
         detailsCell.attachURL(query);
     }
 
@@ -251,14 +251,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeId=${scheme.schemeId}&schemeOwnerId=${scheme.schemeOwnerId}"/>");
+        dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeOwnerId=${scheme.schemeOwnerId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?schemeId=${scheme.schemeId}"/>");
+        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp"/>");
 
     }
 
@@ -274,21 +274,21 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?schemeName=${scheme.schemeName}&schemeId=${scheme.schemeId}"/>");
+        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp"/>");
     }
 
     function setUpCreditTab(name,tabbar) {
         dhxCreditTab = tabbar.cells(name).attachLayout("1C");
         creditCell = dhxCreditTab.cells('a');
         creditCell.hideHeader();
-        creditCell.attachURL("<c:url value="credit/sub_scheme_credit_products.jsp?schemeName=${scheme.schemeName}&schemeId=${scheme.schemeId}"/>");
+        creditCell.attachURL("<c:url value="credit/sub_scheme_credit.jsp"/>");
     }
 
     function setUpBeneficiariesTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?schemeId=${scheme.schemeId}&schemeName=${scheme.schemeName}&moduleIcon=${param.moduleIcon}"/>";
+        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?moduleIcon=${param.moduleIcon}"/>";
         beneficiariesCell.attachURL(query);
     }
     function setUpConfigurationsTab(name,tabbar) {

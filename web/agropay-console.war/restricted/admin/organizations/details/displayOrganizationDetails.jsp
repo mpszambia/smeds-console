@@ -1,3 +1,5 @@
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.SavingsAccountTransactions" %>
+<%@ page import="com.ads.agropay.agrofin.connector.util.io.DateHelper" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
@@ -6,8 +8,6 @@
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
-<%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
-<%@ page import="com.mps.fis.core.util.io.DateHelper" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
@@ -20,9 +20,8 @@
 <%
     SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
     Town town = new Town();
-    final Long organizationId = Long.valueOf((request.getParameter("organizationId")));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
-    Organization organization  = organizationResource.getOrganizationById(organizationId).getPayload();
+    Organization organization  = (Organization) session.getAttribute(Organization.class.getName());
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
@@ -43,7 +42,7 @@
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     try{
         if(isRegisteredWithBank) {
-            RestResponse<Boolean> registeredResponse = organizationResource.isRegisteredWithBank(organizationId);
+            RestResponse<Boolean> registeredResponse = organizationResource.isRegisteredWithBank(organization.getOrganizationId());
             if (registeredResponse.isSuccess()) {
                 Long bankClientId = organization.getBankAccount().getBankClientId().longValue();
                 RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(bankClientId.intValue());
@@ -68,8 +67,6 @@
     pageContext.setAttribute("currentTown", town);
     pageContext.setAttribute("organization", organization);
     pageContext.setAttribute("availableLocations", availableLocations);
-    pageContext.setAttribute("towns", towns);
-    pageContext.setAttribute("widgetWidth", 48);
     pageContext.setAttribute("active", organization.getActive()?"Yes":"No");
     List<OrganizationType> types = new ArrayList<OrganizationType>();
     Collections.addAll(types, OrganizationType.values());

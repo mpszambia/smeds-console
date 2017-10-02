@@ -33,9 +33,7 @@
 
 <%
     String persistenceUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-
     persistenceUrl = persistenceUrl + "/resources/report/prcn/id/";
-
     pageContext.setAttribute("persistenceUrl", persistenceUrl);
 %>
 <script type="text/javascript">

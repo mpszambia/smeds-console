@@ -5,8 +5,8 @@
   Time: 9:08 AM
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
-<%@ page import="com.mps.fis.core.dto.transactions.savings.Transaction" %>
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.SavingsAccountTransactions" %>
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.Transaction" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.util.*" %>
 <%

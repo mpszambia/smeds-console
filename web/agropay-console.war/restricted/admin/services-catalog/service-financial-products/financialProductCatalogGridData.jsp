@@ -1,4 +1,5 @@
 <%@ taglib prefix="util" uri="mps-util" %>
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.products.LoanProduct" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroFinResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
@@ -8,7 +9,6 @@
 <%@ page import="com.ads.agropay.persistence.views.Service" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.FinancialProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
-<%@ page import="com.mps.fis.core.dto.products.LoanProduct" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>

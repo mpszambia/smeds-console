@@ -1,9 +1,9 @@
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
 <%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%

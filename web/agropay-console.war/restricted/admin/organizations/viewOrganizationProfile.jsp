@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
@@ -6,7 +7,6 @@
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
-<%@ page import="com.mps.fis.core.dto.transactions.savings.SavingsAccountTransactions" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
 <%@ page import="java.util.List" %>
@@ -21,6 +21,7 @@
     final Long organizationId = Long.valueOf((request.getParameter("organizationId")));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
     Organization organization  = organizationResource.getOrganizationById(organizationId).getPayload();
+    session.setAttribute(Organization.class.getName(),organization);
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();

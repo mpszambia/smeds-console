@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -21,12 +22,17 @@
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
+
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
+
     Connection connection = null;
     Statement statement = null;
     PreparedStatement mySchemeLinkagePreparedStatement = null;
     ResultSet organizationsResultSet = null, mySchemeLinkageResult = null;
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    Long schemeOwnerId = Long.valueOf(request.getParameter("schemeOwnerId"));
+
+    Long schemeId = scheme.getSchemeId();
+    Long schemeOwnerId = scheme.getSchemeOwnerId();
     String posStart = request.getParameter("posStart");
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
 

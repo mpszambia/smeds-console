@@ -112,7 +112,7 @@
                 dhxSchemePropertiesDataGridView.setSkin("dhx_skyblue");
                 dhxSchemePropertiesDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled,Enabled By,Date");
                 dhxSchemePropertiesDataGridView.setColSorting("na,str,str,str,date,str");
-                dhxSchemePropertiesDataGridView.setInitWidths("20,225,225,90,225,*");
+                dhxSchemePropertiesDataGridView.setInitWidths("20,300,300,90,180,*");
                 dhxSchemePropertiesDataGridView.setColAlign("left,left,left,center,left,left");
                 dhxSchemePropertiesDataGridView.setColTypes("img,ro,ro,ch,ro,ro");
                 dhxSchemePropertiesDataGridView.init();
@@ -216,7 +216,7 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?schemeId=${param.schemeId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {

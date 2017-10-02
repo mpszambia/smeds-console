@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -22,11 +23,13 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
     Boolean schemeRegisteredInputs = Boolean.valueOf(request.getParameter("registered"));
-    Long schemeId = Long.valueOf(request.getParameter("schemeId"));
+    Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");

@@ -52,16 +52,14 @@
     Long schemeOwnerId = currentUser.getOrganizationId();
     try {
         if(globalQuery) {
-            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode, o.organizationName " +
-                    " FROM schemes sc, organizations o, commodities c " +
-                    " where sc.schemeCommodityId = c.commodityId " +
-                    " and sc.schemeOwnerId = o.organizationId " +
+            schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
+                    " FROM schemes sc, organizations o " +
+                    " where sc.schemeOwnerId = o.organizationId " +
                     " and sc.active = true ";
         }else{
-            schemeQuery = "SELECT sc.*,c.commodityName , o.organizationCode, o.organizationName " +
-                    " FROM schemes sc, organizations o, commodities c " +
-                    " where sc.schemeCommodityId = c.commodityId " +
-                    " and sc.schemeOwnerId = o.organizationId " +
+            schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
+                    " FROM schemes sc, organizations  " +
+                    " where sc.schemeOwnerId = o.organizationId " +
                     " and o.organizationId = " + schemeOwnerId +
                     " and sc.active = true ";
 
@@ -96,7 +94,7 @@
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
         resultSet = statement.executeQuery(schemeQuery);
-        String schemeName,schemeCode, commodityName;
+        String schemeName,schemeCode;
         long schemeId;
         boolean active = false;
         double schemeCapital = 0;
@@ -109,7 +107,6 @@
 
             schemeId = resultSet.getLong("schemeId");
             schemeName = resultSet.getString("schemeName");
-            commodityName = resultSet.getString("commodityName");
             schemeCode = resultSet.getString("schemeCode");
             schemeOwner = resultSet.getString("o.organizationName");
             schemeCapital = resultSet.getDouble("schemeCapital");

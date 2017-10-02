@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
@@ -7,6 +8,12 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<%
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+    pageContext.setAttribute("scheme",scheme);
+
+%>
 
 
 <html>
@@ -36,8 +43,8 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var unregisteredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?schemeId=${param.schemeId}&registered=false"/>';
-    var registeredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?schemeId=${param.schemeId}&registered=true"/>';
+    var unregisteredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=false"/>';
+    var registeredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=true"/>';
 
     var nrcTitle = 'National Reg. Card';
 

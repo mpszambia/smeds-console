@@ -9,6 +9,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <meta charset="utf-8">
+
 <style>
 
     .node circle {
@@ -43,7 +44,7 @@
             .append("g")
             .attr("transform", "translate(250,0)");
 
-    d3.json("generateDendogramFlareData.jsp?schemeId=${param.schemeId}", function(error, root) {
+    d3.json("generateDendogramFlareData.jsp", function(error, root) {
         if (error) throw error;
 
         var nodes = cluster.nodes(root), links = cluster.links(nodes);

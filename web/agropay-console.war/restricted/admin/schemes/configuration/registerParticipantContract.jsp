@@ -37,7 +37,7 @@
 
         function registerContractOnScheme(contractId){
 
-            var url = "<c:url value="../actions/actionRegisterContractOnScheme.jsp"/>?schemeId=${param.schemeId}&contractId="+contractId+"&state=true";
+            var url = "<c:url value="../actions/actionRegisterContractOnScheme.jsp"/>?contractId="+contractId+"&state=true";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {

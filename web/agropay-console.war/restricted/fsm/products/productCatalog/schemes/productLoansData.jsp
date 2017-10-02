@@ -1,12 +1,12 @@
 <%@ taglib prefix="util" uri="mps-util" %>
+<%@ page import="com.ads.agropay.agrofin.connector.core.dto.loans.LoanAccount" %>
+<%@ page import="com.ads.agropay.agrofin.connector.core.util.io.DateHelper" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.AgroFinResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.mps.fis.core.dto.loans.LoanAccount" %>
-<%@ page import="com.mps.fis.core.util.io.DateHelper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>

@@ -158,12 +158,12 @@
             dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
-            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost,Scheme Price,Alloc.");
+            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Service Provider,Interest Rate,Scheme Interest Rate,Tenure.");
             dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsDataGridView.setSkin("dhx_skyblue");
             dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxProductsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxProductsDataGridView.setInitWidths("20,150,150,225,80,80,50");
+            dhxProductsDataGridView.setInitWidths("20,150,150,150,100,150,100");
             dhxProductsDataGridView.setColAlign("center,left,left,left,right,right,center");
             dhxProductsDataGridView.init();
             dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);

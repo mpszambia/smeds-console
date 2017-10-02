@@ -110,7 +110,7 @@
                 dhxSchemePropertiesDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxSchemePropertiesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSchemePropertiesDataGridView.setSkin("dhx_skyblue");
-                dhxSchemePropertiesDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled,Enabled By,Date");
+                dhxSchemePropertiesDataGridView.setHeader("&nbsp;,Configuration,Description,Enabled,Enabled By,Date");
                 dhxSchemePropertiesDataGridView.setColSorting("na,str,str,str,date,str");
                 dhxSchemePropertiesDataGridView.setInitWidths("20,300,300,90,180,*");
                 dhxSchemePropertiesDataGridView.setColAlign("left,left,left,center,left,left");
@@ -192,6 +192,10 @@
             };
             ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
+        }
+
+        function displayConfigValueEntryBox(configId, columnId,state){
+            alert('displayConfigValueEntryBox');
         }
 
 

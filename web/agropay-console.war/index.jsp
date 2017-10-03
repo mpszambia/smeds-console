@@ -126,7 +126,7 @@
                         <td width="100%" valign="middle" style="padding-right:20px">
                            <%-- <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
                                  alt="First National Bank" title="First National Bank">--%>
-                            <img src="<c:url value="/images/logo.png"/>" align="right"
+                            <img src="<c:url value="/images/agropay-logo.png"/>" align="right"
                                  alt="AgroPay~Agrobusiness Digital Intelligence" title="AgroPay~Agrobusiness Digital Intelligence">
                            <%-- <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
                                  alt="Cargill" title="Cargill">

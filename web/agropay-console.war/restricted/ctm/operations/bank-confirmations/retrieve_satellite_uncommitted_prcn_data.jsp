@@ -9,7 +9,6 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="org.joda.time.Duration" %>
 <%@ page import="java.sql.*" %>
@@ -119,7 +118,7 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(StringCaseTag.title(locationName))+" Satellite");
+            out.println(StringCaseTag.title(locationName)+" Satellite");
             out.println("</cell>");
             out.println("<cell>");
             out.println(prcnNumber);
@@ -134,7 +133,7 @@
             out.println("K"+CurrencyFormatter.format(cropValue));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(beneficiaryName));
+            out.println(beneficiaryName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(nrc);

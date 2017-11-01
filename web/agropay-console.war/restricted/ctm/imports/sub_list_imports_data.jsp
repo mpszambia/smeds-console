@@ -8,7 +8,6 @@
 
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.LoadStatus" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>

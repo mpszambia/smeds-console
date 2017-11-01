@@ -6,6 +6,7 @@
 
 <%
     Long terminalId = Long.valueOf(request.getParameter("terminalId"));
+    System.out.println("terminalId = " + terminalId);
     Terminal terminal = ConsoleApplicationCore.getInstance().getTerminalResource().getTerminal(terminalId).getPayload();
     session.setAttribute(Terminal.class.getName(),terminal);
 
@@ -116,7 +117,7 @@
             dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
             detailsCell = dhxDetailsTab.cells('a');
             detailsCell.hideHeader();
-            var query = "<c:url value="details/displayTerminalDetails.jsp?moduleIcon=${param.moduleIcon}&terminalId=${param.terminalId}"/>";
+            var query = "<c:url value="details/displayTerminalDetails.jsp?moduleIcon=${param.moduleIcon}"/>";
             detailsCell.attachURL(query);
         }
 

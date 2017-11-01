@@ -12,7 +12,6 @@
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -112,10 +111,10 @@
             out.println(contractNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(clientName));
+            out.println(clientName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(contractorName));
+            out.println(contractorName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(effectiveDate));

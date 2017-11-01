@@ -73,29 +73,30 @@
         if(!dhxDataGridView){
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town, Registration Date");
+            dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Town, Registration Date");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxDataGridView.setInitWidths("20,120,90,110,70,90,120");
-            dhxDataGridView.setColAlign("center,left,left,left,left,left,left");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str");
+            dhxDataGridView.setInitWidths("20,200,90,110,90,120");
+            dhxDataGridView.setColAlign("center,left,left,left,left,left");
+            dhxDataGridView.enablePaging(true, 5000, 20, "pagingArea", true, "infoArea");
+            dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
-        dhxDataGridView.groupBy(5);
 
     }
 
     function dataLoadingStarted(grid_obj) {
-        parent.moduleProgressOn();
+        parent.childProgressOn();
     }
 
     function dataLoadingEnded(grid_obj) {
-        parent.moduleProgressOff();
+        parent.childProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {

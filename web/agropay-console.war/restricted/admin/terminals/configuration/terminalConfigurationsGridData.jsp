@@ -63,7 +63,7 @@
             configurationResultSet.close();
         }
         //add order by
-        configQuery += " ORDER BY settingId ASC  ";
+        configQuery += " ORDER BY configName ASC  ";
         //and limit statements
         configQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

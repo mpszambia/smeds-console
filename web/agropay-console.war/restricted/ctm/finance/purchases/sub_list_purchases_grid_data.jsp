@@ -9,7 +9,6 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
@@ -132,10 +131,10 @@
             out.println(qty);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(satellite));
+            out.println(satellite);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(beneficiaryName));
+            out.println(beneficiaryName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(nrc);

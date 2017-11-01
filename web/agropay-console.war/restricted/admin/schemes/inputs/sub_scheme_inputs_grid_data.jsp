@@ -8,7 +8,6 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -132,11 +131,11 @@
             out.println("</cell>");
             if(schemeRegisteredInputs) {
                 out.println("<cell>");
-                out.println(StringEscaper.escapeXMLForMozilla(organizationName));
+                out.println(organizationName);
                 out.println("</cell>");
             }else{
                 out.println("<cell>");
-                out.println(StringEscaper.escapeXMLForMozilla(organizationCode));
+                out.println(organizationCode);
                 out.println("</cell>");
             }
             if(schemeRegisteredInputs){

@@ -69,13 +69,15 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Card#,Phone#,Gender,Town");
+        dhxDataGridView.setHeader("#,&nbsp;,Name,NRC,Card#,Phone#,Town");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("30,130,100,120,120,70,*");
+        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("str,na,str,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("40,30,130,100,120,120,*");
         dhxDataGridView.setColAlign("center,left,left");
+        dhxDataGridView.enablePaging(true, 5000, 20, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -90,8 +92,8 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(townColumn);
-        dhxDataGridView.collapseAllGroups();
+        //dhxDataGridView.groupBy(townColumn);
+        //dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {
@@ -109,6 +111,8 @@
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
+<div id="recinfoArea"></div>
+<div id="pagingArea"></div>
 <script type="text/javascript">
     setupFarmersGrid();
 </script>

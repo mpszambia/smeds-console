@@ -9,6 +9,8 @@
 
 <%
     Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
+  Long locationId = terminal.getLocationId();
+    System.out.println("locationId = " + locationId);
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(terminal.getLocationId()).getPayload();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(terminal.getOrganizationId()).getPayload();
     List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();

@@ -134,6 +134,7 @@
         }
 
         function loadOrganizationContracts(providerId){
+
             //save this field
             var contractIdField = document.getElementById("contractId");
             removeOptions(contractIdField);

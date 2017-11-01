@@ -111,9 +111,9 @@
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        dhxTabbar.addTab("dashboardTab", "Product Dashboard", "200px");
-        dhxTabbar.addTab("productsTab", "Current Products", "150px");
-        dhxTabbar.addTab("applicationsTab", "Product Applications", "200px");
+        dhxTabbar.addTab("dashboardTab", "Credit Dashboard", "200px");
+        dhxTabbar.addTab("productsTab", "Current Credit Products", "200px");
+        dhxTabbar.addTab("applicationsTab", "Credit Applications", "160px");
 
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpProductsTab('productsTab',dhxTabbar);
@@ -143,7 +143,6 @@
         productsCell.hideHeader();
         productsCell.attachURL("<c:url value="productCatalog/sub_fsm_product_catalog.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
-
 
     function setUpProductApplicationsTab(name,tabbar) {
         dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");

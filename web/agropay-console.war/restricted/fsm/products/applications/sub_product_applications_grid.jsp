@@ -57,7 +57,7 @@
 
     var dataUrl = '<c:url value="sub_list_product_applications_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupLoadGrid() {
+    function setupCreditApplicationGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
@@ -65,7 +65,7 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Product,Amount,Subscriber,Location,Agent,Date,Status");
+        dhxDataGridView.setHeader("&nbsp;,Credit Product,Amount,Subscriber,Location,Agent,Date,Status");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
@@ -111,7 +111,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupLoadGrid();
+    setupCreditApplicationGrid();
 </script>
 </body>
 </html>

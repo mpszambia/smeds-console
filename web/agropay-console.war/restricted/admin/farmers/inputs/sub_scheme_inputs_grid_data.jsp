@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -120,7 +119,7 @@
             out.println(productType);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(organizationName));
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(unitPrice);

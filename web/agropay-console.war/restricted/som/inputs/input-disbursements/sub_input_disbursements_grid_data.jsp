@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -136,10 +135,10 @@
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(satellite));
+            out.println(satellite);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(districtName));
+            out.println(districtName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(inputName);

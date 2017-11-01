@@ -51,7 +51,7 @@
         String serviceEngagementQuery = null;
 
         contractEngagementQuery = "SELECT COUNT(*) AS engagements FROM contracts c WHERE c.serviceId = ?";
-        serviceEngagementQuery = "SELECT COUNT(*) AS engagements FROM financial_products_subscriptions c WHERE c.serviceId = ?";
+        serviceEngagementQuery = "SELECT COUNT(*) AS engagements FROM financial_products_subscriptions c WHERE c.productId = ?";
 
 
         String fieldValue = request.getParameter("searchField");

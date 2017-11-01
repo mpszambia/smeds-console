@@ -12,7 +12,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.InputOrderStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -126,19 +125,19 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(inputName));
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(typeName));
+            out.println(typeName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(locationName));
+            out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(organizationName));
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

@@ -196,6 +196,7 @@
     }
 
     function childProgressOn() {
+        dhxLayoutCenter.cells("a").progressOn();
         dhxLayoutCenter.cells("b").progressOn();
     }
 
@@ -206,6 +207,7 @@
     }
 
     function childProgressOff() {
+        dhxLayoutCenter.cells("a").progressOff();
         dhxLayoutCenter.cells("b").progressOff();
 
     }

@@ -86,9 +86,10 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY NRC ASC  ";
+        farmersQuery += " ORDER BY town,NRC ASC  ";
         //and limit statements
         statement = connection.createStatement();
+        System.out.println("farmersQuery ==>> " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender,creationTime;
@@ -138,9 +139,9 @@
             out.println("<cell>");
             out.println(phoneNumber);
             out.println("</cell>");
-            out.println("<cell>");
+       /*     out.println("<cell>");
             out.println(gender);
-            out.println("</cell>");
+            out.println("</cell>");*/
             out.println("<cell>");
             out.println(town);
             out.println("</cell>");

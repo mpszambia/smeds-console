@@ -195,8 +195,8 @@
             }else if(buttonId == 'btnAddContract'){
                 var targetURL;
                 var windowTitle;
-                targetURL = '<c:url value="registerParticipantContract.jsp?global=${global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}"/>';
-                windowTitle = 'Partner Contract Registration';
+                targetURL = '<c:url value="registerParticipantContractOnScheme.jsp?global=${global}&schemeId=${scheme.schemeId}&schemeOwnerId=${schemeOwnerId}"/>';
+                windowTitle = 'Participant Contract Registration';
                 launchDHXWindow(500, 250, targetURL, 0, windowTitle);
             }
         }

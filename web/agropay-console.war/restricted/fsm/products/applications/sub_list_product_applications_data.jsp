@@ -77,7 +77,7 @@
             subscriberId =  financialProductSubscription.getSubscriberId();
             registrationLocation = financialProductSubscription.getSubscriptionLocation();
             legalForm = financialProductSubscription.getLegalForm();
-            createdBy = financialProductSubscription.getAgent();
+            createdBy = userResource.getUserById(financialProductSubscription.getCreatedBy());
             status = financialProductSubscription.getStatus();
             amount = CurrencyFormatter.format(financialProductSubscription.getAmount(),true);
             if (legalForm == LegalForm.ENTITY) {
@@ -94,7 +94,7 @@
                 }
             }
 
-            if (status == SubscriptionStatus.PENDING_APPROVAL) {
+            if (status == SubscriptionStatus.REGISTERED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             } else if(status == SubscriptionStatus.PENDING_DISBURSEMENT){
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";

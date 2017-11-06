@@ -92,14 +92,10 @@
 
         stateMap["*"] = "ALL";
         stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
                 new Array('*', 'obj', 'ALL'),
                 new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");

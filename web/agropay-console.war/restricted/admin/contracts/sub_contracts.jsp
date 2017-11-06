@@ -174,14 +174,15 @@
         toolbar.setItemToolTip('btnSearch', 'Search for a contract');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
 
-
         toolbar.addSeparator("sep", 5);
-        toolbar.addButton('btnRegister', 6, "Register Contract", "add_button.png", "add_button_off.png");
-        toolbar.setItemToolTip('btnRegister', 'Register a new contract on AgroPay');
+        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
 
         toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
+        toolbar.addButton('btnRegister', 8, "Register Contract", "add_button.png", "add_button_off.png");
+        toolbar.setItemToolTip('btnRegister', 'Register a new contract on AgroPay');
+
+
 
         toolbar.attachEvent("onClick", onButtonClick);
         toolbar.attachEvent("onEnter", handleEnter);

@@ -54,7 +54,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND NRC like '%" + fieldValue + "%' ";
+            String fieldConstraint = " WHERE NRC like '%" + fieldValue + "%' ";
             farmersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -69,7 +69,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY lastName,firstName ASC  ";
+        farmersQuery += " ORDER BY townName ASC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

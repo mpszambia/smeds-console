@@ -101,9 +101,9 @@
 
         var opts = new Array(
                 new Array('*', 'obj', 'ALL')
-               /* ,new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')*/
+                /* ,new Array('PENDING', 'obj', 'Pending'),
+                 new Array('COMMITTED', 'obj', 'Committed'),
+                 new Array('FULFILLED', 'obj', 'Fulfilled')*/
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -127,8 +127,11 @@
         toolbar.setItemToolTip('btnRegisterTerminal', 'Register new terminal');
         toolbar.addSeparator("sep", 8);
 
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addButton('btnUploadApk', 9, "Software update", "button_upload.gif", "button_upload.gif");
+        toolbar.setItemToolTip('btnUploadApk', 'Upload new terminal software');
+
+        toolbar.addSeparator("sep", 10);
+        toolbar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -173,7 +176,12 @@
 
             case 'btnRegisterTerminal' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="vehicleRegistrationForm.jsp"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="terminalRegistrationForm.jsp"/> ");
+            }
+                break;
+            case 'btnUploadApk' :
+            {
+                initializeFileUpload();
             }
                 break;
             case 'btnClose' :
@@ -191,6 +199,19 @@
                 break;
         }
     }
+
+    function initializeFileUpload() {
+        var dhxWindow = new dhtmlXWindows();
+        var targetUrl = '<c:url value="apk/uploadTerminalApk.jsp"/>';
+        var title = 'Upload latest terminal software';
+        dhtmlxWin = dhxWindow.createWindow("newWindow", 100, 20, 470, 335);
+        dhtmlxWin.setText(title);
+        dhtmlxWin.button("close").show();
+        dhtmlxWin.button("park").hide();
+        dhtmlxWin.denyResize();
+        dhtmlxWin.attachURL(targetUrl);
+    }
+
 
     function displayTerminalDetails(terminalId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewTerminal.jsp"/>?moduleIcon=${param.moduleIcon}&terminalId=" + terminalId);

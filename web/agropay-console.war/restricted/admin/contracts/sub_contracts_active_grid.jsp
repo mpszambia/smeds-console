@@ -43,7 +43,7 @@
         if (searchValue == null || searchValue == "") {
             qString = qString + "?all=true&searching=false";
         } else {
-            qString = qString + "?searching=true&filterText=" + filterText + "&searchValue=" + searchValue;
+            qString = qString + "?all=true&searching=true&filterText=" + filterText + "&searchValue=" + searchValue;
         }
         currentContractsGrid = new dhtmlXGridObject('gridbox');
         currentContractsGrid.preventIECaching(true);

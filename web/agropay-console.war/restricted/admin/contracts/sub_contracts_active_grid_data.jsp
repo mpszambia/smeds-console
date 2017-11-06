@@ -35,8 +35,7 @@
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
     final Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
-    System.out.println("globalContracts ==> " + globalContracts);
-
+    System.out.println("globalContracts = " + globalContracts);
     if (posStart == null) {
         posStart = "0";
     }
@@ -86,7 +85,7 @@
         }
 
 
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+activeContractQuery+") as tbl";
+
 
         String deliveredCountQuery = "select IFNULL(sum(lo.volumeLoaded),0) as TOTAL" +
                 " FROM LOADING_ORDERS lo, CONTRACT_LOADING_ORDERS clo, CONTRACTS c " +
@@ -96,13 +95,15 @@
                 " AND c.contractId = ?";
 
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
-
+        String fieldConstraint = "";
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
-            String fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
+            fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
             activeContractQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
         }
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+activeContractQuery+") as tbl ";
+
+        System.out.println("sqlCount ==> " + sqlCount);
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -118,6 +119,8 @@
         //and limit statements
         activeContractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("activeContractQuery ==> " + activeContractQuery);
+
         resultSet = statement.executeQuery(activeContractQuery);
         String contextPath = application.getContextPath();
         ServicesType contractType = null;

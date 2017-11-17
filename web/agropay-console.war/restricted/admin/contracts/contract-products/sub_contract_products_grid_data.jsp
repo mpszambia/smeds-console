@@ -41,7 +41,7 @@
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     String contractEngagementsQuery = null;
     if(contract!=null) {
-        List<ProductInterface> availableContractProducts = new ArrayList<>();
+        List<ProductBase> availableContractProducts = new ArrayList<>();
         //we need to pick up the products that this contract may be associated with
         //the contractor or client may be the one providing the products. How do we deduce which products to bring up?
         ServicesType servicesType = contract.getContractType();
@@ -141,7 +141,7 @@
             }
             int records = 0;
             out.println("<rows total_count='" + availableContractProducts.size() + "' pos='" + posStart + "'>");
-            for (ProductInterface product : availableContractProducts) {
+            for (ProductBase product : availableContractProducts) {
                 productId = product.getProductId();
                 checked = 0;
                 if(preparedStatement !=null) {

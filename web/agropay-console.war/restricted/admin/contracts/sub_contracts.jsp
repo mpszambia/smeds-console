@@ -225,8 +225,7 @@
                 break;
             case 'btnRefresh' :
             {
-                refreshContractsGrid();
-                setActiveTab();
+                refresh();
             }
                 break;
 
@@ -244,6 +243,11 @@
             }
                 break;
         }
+    }
+
+    function refresh(){
+        refreshContractsGrid();
+        setActiveTab();
     }
 
     function displayContractAddForm(){

@@ -79,8 +79,7 @@ public class SecurityManagementServlet extends HttpServlet {
         }
     }
 
-
-
+    
     protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         log.info("SecurityManagementServlet.service");

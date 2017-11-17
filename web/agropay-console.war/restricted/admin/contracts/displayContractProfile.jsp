@@ -148,6 +148,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         moduleProgressOff();
     }
 
+    /**
+     * Called by child
+     */
+    function reload(){
+       parent.refresh();
+    }
+
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();

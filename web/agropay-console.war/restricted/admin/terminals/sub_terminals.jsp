@@ -123,9 +123,9 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addButton('btnRegisterTerminal', 7, "New terminal", "phone.png", "phone.png");
+       /* toolbar.addButton('btnRegisterTerminal', 7, "New terminal", "phone.png", "phone.png");
         toolbar.setItemToolTip('btnRegisterTerminal', 'Register new terminal');
-        toolbar.addSeparator("sep", 8);
+        toolbar.addSeparator("sep", 8);*/
 
         toolbar.addButton('btnUploadApk', 9, "Software update", "button_upload.gif", "button_upload.gif");
         toolbar.setItemToolTip('btnUploadApk', 'Upload new terminal software');

@@ -37,19 +37,19 @@
 
         String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
 
-        String vehicleCreationUrl = contextPath + BusinessResource.URI + "/vehicle/save/form";
+        String terminalCreationUrl = contextPath + BusinessResource.URI + "/terminal/save/form";
 
         String location = "";
         String locationCode = "";
         String cargoTypes = "";
-        String vehicleTypes = "";
+        String terminalTypes = "";
 
 
         pageContext.setAttribute("location", location);
         pageContext.setAttribute("locationCode", locationCode);
         pageContext.setAttribute("cargoTypes", cargoTypes);
-        pageContext.setAttribute("vehicleTypes", vehicleTypes);
-        pageContext.setAttribute("url", vehicleCreationUrl);
+        pageContext.setAttribute("terminalTypes", terminalTypes);
+        pageContext.setAttribute("url", terminalCreationUrl);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
 
@@ -59,10 +59,10 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="${url}" name="registerOFRForm" id="registerOFRForm" class="mpsform">
+    <form method="POST" action="actions/actionRegisterTerminal.jsp" name="registerOFRForm" id="registerOFRForm" class="mpsform">
         <input type="hidden" name="locationName" value="${location}"/>
         <input type="hidden" name="carrierName" value=""/>
-        <input type="hidden" name="vehicleIsRegistered" id="vehicleIsRegistered" value="false"/>
+        <input type="hidden" name="terminalIsRegistered" id="terminalIsRegistered" value="false"/>
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -74,22 +74,22 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Vehicle</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Terminal</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
             <tr>
-                <%--Vehicle details here--%>
+                <%--Terminal details here--%>
                 <td width="33%" valign="top">
-                    <div id="vehicleSearchForm" style="display:block">
+                    <div id="terminalSearchForm" style="display:block">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Vehicle Search</legend>
+                            <legend>Terminal Search</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td align="right">
-                                        <label id="vehicleRegistrationLabel"
-                                               for="vehicleRegistration">1. Registration:<em><font
+                                        <label id="terminalRegistrationLabel"
+                                               for="terminalRegistration">1. Registration:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -99,32 +99,32 @@
                                                onclick="highlight(event);"
                                                onblur="retrieveVehicleDetails(this);"
                                                class="textfield_effect_uppercase"
-                                               name="vehicleRegistration"
-                                               id="vehicleRegistration" value=""/>
+                                               name="terminalRegistration"
+                                               id="terminalRegistration" value=""/>
                                     </td>
                                     <td align="right">
-                                        <button type="button" title="Search for vehicle" name="vehicleSearchButton"
-                                                id="vehicleSearchButton">Search
+                                        <button type="button" title="Search for terminal" name="terminalSearchButton"
+                                                id="terminalSearchButton">Search
                                         </button>
                                     </td>
                                     <td align="left">
-                                        <div id="vehicleSearchMessageBoard" style="display:none; color:red;"></div>
+                                        <div id="terminalSearchMessageBoard" style="display:none; color:red;"></div>
                                     </td>
                                 </tr>
 
                             </table>
                         </FIELDSET>
                     </div>
-                    <%--this section is displayed if the vehicle already exists within the system--%>
-                    <div id="vehicleDataPage" style="display:none">
+                    <%--this section is displayed if the terminal already exists within the system--%>
+                    <div id="terminalDataPage" style="display:none">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Vehicle Data Entry Form</legend>
+                            <legend>Terminal Data Entry Form</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td colspan="2" align="right">
                                         <p align="left" style="display:block; color:red;">
-                                            Vehicle [<span id="vehiclePlate"></span>] is not in the QMaster. Please create a new record for it.
+                                            Terminal [<span id="terminalPlate"></span>] is not in the QMaster. Please create a new record for it.
                                         </p>
                                     </td>
                                 </tr>
@@ -145,31 +145,31 @@
                                     </td>
 
                                 </tr>
-
                                 <tr>
-
                                     <td width="40%" align="right">
-                                        <label for="carrierId">2. Carrier:<em><font
+                                        <label for="locationId">2. Location:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:setDataSource dataSource="jdbc/ads"/>
-                                    <sql:query var="transferToResultSet">
-                                        SELECT carrierName, carrierId FROM carriers order by id
+                                    <sql:query var="locationResultSet">
+                                        SELECT locationName, locationId FROM locations where active = true order by locationName
                                     </sql:query>
                                     <td width="60%">
-                                        <select id="carrierId" name="carrierId" size="1" tabindex="2"
+                                        <select id="locationId" name="locationId" size="1" tabindex="2"
                                                 onchange="setCarrierName(this);">
                                             <option value="" selected></option>
-                                            <c:forEach items="${transferToResultSet.rows}" var="locationsData">
-                                                <option value="${locationsData.carrierId}">${locationsData.carrierName}</option>
+                                            <c:forEach items="${locationResultSet.rows}" var="locationsData">
+                                                <option value="${locationsData.locationId}">${locationsData.locationName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
 
                                 </tr>
+
+
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="newTruckId">3. Truck Id:<em><font
+                                        <label for="newTruckId">3. IMEI #:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
@@ -222,17 +222,17 @@
                     <%--this section is displayed if the control already exists within the system--%>
                     <div id="existingVehicleDataPage" style="display:none">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Vehicle Details</legend>
+                            <legend>Terminal Details</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
                                     <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Vehicle Registration</b>:&nbsp;
+                                        <label><font size="1" face="Tahoma"><b>Terminal Registration</b>:&nbsp;
                                         </font></label>
                                     </td>
                                     <td align="left">
                                         <label><font size="1" face="Tahoma"><b><span
-                                                id="r_vehicleRegistrationText"></span></b></font></label>
+                                                id="r_terminalRegistrationText"></span></b></font></label>
                                     </td>
                                 </tr>
                                 <tr>
@@ -250,7 +250,7 @@
                                     </td>
                                     <td align="left">
                                         <label><font size="1" face="Tahoma"><span
-                                                id="r_vehicleOwner"></span></font></label>
+                                                id="r_terminalOwner"></span></font></label>
                                     </td>
                                 </tr>
 
@@ -300,17 +300,17 @@
     }
 
     function retrieveVehicleDetails(field) {
-        var vehicleRegistration = field.value;
-        if (!isBlank(vehicleRegistration)) {
-            //alert('retrieveVehicleDetails[' + vehicleRegistration + ']');
-            var url = '<c:url value="retrieveVehicleData.jsp"/>?registration=' + vehicleRegistration + '&time=' +${time};
+        var terminalRegistration = field.value;
+        if (!isBlank(terminalRegistration)) {
+            //alert('retrieveVehicleDetails[' + terminalRegistration + ']');
+            var url = '<c:url value="retrieveVehicleData.jsp"/>?registration=' + terminalRegistration + '&time=' +${time};
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
-                    processVehicleSearchOutcome(xml,vehicleRegistration)
+                    processVehicleSearchOutcome(xml,terminalRegistration)
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -319,26 +319,26 @@
 
     }
 
-    function processVehicleSearchOutcome(vehicleData, licensePlate) {
-        var vehicleSearchForm = document.getElementById("vehicleSearchForm");
+    function processVehicleSearchOutcome(terminalData, licensePlate) {
+        var terminalSearchForm = document.getElementById("terminalSearchForm");
 
-        var tokens = vehicleData.split(',');
-        var vehicleDataPage = null;
-        var vehiclePlate = null;
+        var tokens = terminalData.split(',');
+        var terminalDataPage = null;
+        var terminalPlate = null;
         var newVehiclePlate = document.getElementById("newVehiclePlate");
-        var vehicleSearchMessageBoard = null;
+        var terminalSearchMessageBoard = null;
         var exists = tokens[0];
         var committed = tokens[1];
-        var vehicleIsRegisteredField = document.getElementById("vehicleIsRegistered");
-        vehicleIsRegisteredField.value = exists;
+        var terminalIsRegisteredField = document.getElementById("terminalIsRegistered");
+        terminalIsRegisteredField.value = exists;
         if (exists == 'true') {
             showToolBarItem('btnSave');
             var existingVehicleDataPage = document.getElementById("existingVehicleDataPage");
             //and now change the control we are looking at
-            vehicleSearchForm.style.display = "none";
+            terminalSearchForm.style.display = "none";
             existingVehicleDataPage.style.display = "block";
-            setFormSpanFieldValue('r_vehicleRegistrationText', tokens[3]);
-            setFormSpanFieldValue('r_vehicleOwner', tokens[4]);
+            setFormSpanFieldValue('r_terminalRegistrationText', tokens[3]);
+            setFormSpanFieldValue('r_terminalOwner', tokens[4]);
             setFormSpanFieldValue('r_truckId', tokens[10]);
             setFormSpanFieldValue('r_tareWeight', tokens[8]);
             setFormSpanFieldValue('r_grossWeight', tokens[9]);
@@ -346,23 +346,23 @@
 
         }else if(committed == 'true'){
             //provide feedback to user
-            vehicleDataPage = document.getElementById("vehicleDataPage");
-            vehicleSearchMessageBoard = document.getElementById("vehicleSearchMessageBoard");
-            vehicleSearchMessageBoard.innerHTML = "This vehicle is currently committed to an LFR. Please check the license number and try again.";
-            vehicleSearchMessageBoard.style.display = "block";
-            vehicleDataPage.style.display = "block";
+            terminalDataPage = document.getElementById("terminalDataPage");
+            terminalSearchMessageBoard = document.getElementById("terminalSearchMessageBoard");
+            terminalSearchMessageBoard.innerHTML = "This terminal is currently committed to an LFR. Please check the license number and try again.";
+            terminalSearchMessageBoard.style.display = "block";
+            terminalDataPage.style.display = "block";
 
         }else {
             //provide feedback to user
-            vehicleSearchForm = document.getElementById("vehicleSearchForm");
+            terminalSearchForm = document.getElementById("terminalSearchForm");
             var newTruckIdField = document.getElementById("newTruckId");
             newTruckIdField.focus();
-            vehiclePlate = document.getElementById("vehiclePlate");
-            vehiclePlate.innerHTML = licensePlate;
+            terminalPlate = document.getElementById("terminalPlate");
+            terminalPlate.innerHTML = licensePlate;
             newVehiclePlate.value = licensePlate;
-            vehicleDataPage = document.getElementById("vehicleDataPage");
-            vehicleSearchForm.style.display = "none";
-            vehicleDataPage.style.display = "block";
+            terminalDataPage = document.getElementById("terminalDataPage");
+            terminalSearchForm.style.display = "none";
+            terminalDataPage.style.display = "block";
             //add a new save button to the toolbar
             showToolBarItem('btnSave');
         }
@@ -530,17 +530,17 @@
 
 
     function refreshForm() {
-        document.registerOFRForm.vehicleRegistration.focus();
+        document.registerOFRForm.terminalRegistration.focus();
         clearFormFields();
         parent.moduleProgressOff();
     }
 
 
     function clearFormFields() {
-        document.registerOFRForm.vehicleRegistration.value = "";
-        document.registerOFRForm.vehicleColor.value = "";
-        document.registerOFRForm.vehicleType.value = "";
-        document.registerOFRForm.vehicleMake.value = "";
+        document.registerOFRForm.terminalRegistration.value = "";
+        document.registerOFRForm.terminalColor.value = "";
+        document.registerOFRForm.terminalType.value = "";
+        document.registerOFRForm.terminalMake.value = "";
         document.registerOFRForm.controlNumber.value = "";
         document.registerOFRForm.lastName.value = "";
         document.registerOFRForm.firstName.value = "";
@@ -554,14 +554,14 @@
         document.registerOFRForm.originationPlace.value = "";
         document.registerOFRForm.cargoType.value = "";
         document.registerOFRForm.driverIsRegistered.value = false;
-        document.registerOFRForm.vehicleIsRegistered.value = false;
+        document.registerOFRForm.terminalIsRegistered.value = false;
     }
 
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
-        toolbar.setItemToolTip('btnSave', 'Save new vehicle');
+        toolbar.setItemToolTip('btnSave', 'Save new terminal');
         toolbar.addSeparator("sep", 1);
 
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
@@ -586,10 +586,10 @@
     }
 
     function setupVehicleValidation(validator) {
-        validator.addValidation("vehicleRegistration", "req", "Please enter the vehicle's registration");
-        validator.addValidation("ownerCountry", "req", "Please enter the vehicle country of registration");
-        validator.addValidation("vehicleMake", "req", "Please enter the vehicle's make");
-        validator.addValidation("vehicleColor", "req", "Please enter a vehicle's color");
+        validator.addValidation("terminalRegistration", "req", "Please enter the terminal's registration");
+        validator.addValidation("ownerCountry", "req", "Please enter the terminal country of registration");
+        validator.addValidation("terminalMake", "req", "Please enter the terminal's make");
+        validator.addValidation("terminalColor", "req", "Please enter a terminal's color");
         validator.addValidation("ownerName", "req", "Please enter the owner's name");
         validator.addValidation("ownerAddress", "req", "Please enter the owner's address");
         validator.addValidation("ownerTown", "req", "Please enter the owner's town of residence");
@@ -599,7 +599,7 @@
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
-    document.registerOFRForm.vehicleRegistration.focus();
+    document.registerOFRForm.terminalRegistration.focus();
 
 
 </script>

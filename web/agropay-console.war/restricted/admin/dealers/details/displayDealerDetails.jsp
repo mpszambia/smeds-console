@@ -8,12 +8,16 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
+    String longitude = "0";
+    String latitude = "0";
     Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
     AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
-     Location location = agroDealer.getHeadOffice();
-    String longitude = location.getLongitude();
-    String latitude = location.getLatitude();
+    Location location = agroDealer.getHeadOffice();
+    if(location!=null) {
+        longitude = location.getLongitude();
+        latitude = location.getLatitude();
+    }
     pageContext.setAttribute("agroDealer", agroDealer);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
@@ -64,6 +68,9 @@
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
@@ -72,7 +79,8 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-
+    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA"></script>
 
     <script type="text/javascript">
@@ -83,11 +91,14 @@
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
+        var myToolbar;
 
         var agroDealerLocation = new google.maps.LatLng(${latitude},${longitude});
 
         function doOnLoad() {
+            setupToolBar();
             initializeDealerMap(${param.agroDealerId});
+
         }
 
         function initializeDealerMap(dealerId){
@@ -114,7 +125,37 @@
             displayLocationFSPGrid(${param.locationId})
         }
 
-       
+        function setupToolBar() {
+
+            myToolbar = new dhtmlXToolbarObject({
+                parent: "toolbarObj"
+            });
+
+            myToolbar.setIconsPath("<c:url value="/images/icons/" />");
+            myToolbar.setSkin('dhx_skyblue');
+            myToolbar.addButton("btnDelete", 0, "&nbsp;Delete", "delete.gif", "delete.gif");
+            myToolbar.setItemToolTip('btnDelete', 'Delete this agro-dealer');
+            myToolbar.addSeparator("sep1", 1);
+            myToolbar.attachEvent("onClick", onButtonClick);
+
+            return true;
+        }
+
+        function onButtonClick(buttonId) {
+
+            switch (buttonId) {
+                case 'btnDelete' : {
+                    deleteAgroDealer();
+                }
+                    break;
+            }
+        }
+
+        function deleteAgroDealer(){
+            alert("Attempt deletion of agro-dealer #"+${agroDealer.organizationId});
+        }
+
+
         function createNewLocation(agroDealerId){
             if(agroDealerId>0){
                 //save this field
@@ -218,6 +259,7 @@
 </head>
 <c:url var="iconBase" value="/images"/>
 <body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
+<div id="toolbarObj"></div>
 <input type="hidden" id="tempField" name="tempField" value="0"/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>

@@ -147,7 +147,6 @@
         dhxVendorProductsGridView.loadXML(gridData);
     }
 
-
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }

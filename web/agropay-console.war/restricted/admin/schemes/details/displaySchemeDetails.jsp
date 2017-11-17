@@ -278,7 +278,7 @@
                                 </td>
                                 <td valign="top" >
                                     <BR>
-                                    <b>Farmers:</b>
+                                    <b>Target Farmer Count:</b>
                                     <ul>
                                         <li>${farmers} registered farmers</li>
                                     </ul>

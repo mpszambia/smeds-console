@@ -45,18 +45,18 @@
 
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
         List<Organization> inputSuppliers = new ArrayList<Organization>();
-        List<Organization> agrodealers = new ArrayList<Organization>();
+        List<Organization> agroDealers = new ArrayList<Organization>();
         if(currentRole.getRoleType()== RoleType.ADMIN){
             //we should allow the user to see all input suppliers
             inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
-            agrodealers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AGRO_DEALER.getType()).getPayload().getValues();
+            agroDealers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AGRO_DEALER.getType()).getPayload().getValues();
         }else{
             //user should only see their organization
             Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
             inputSuppliers.add(organization);
         }
 
-        inputSuppliers.addAll(agrodealers);
+        inputSuppliers.addAll(agroDealers);
         pageContext.setAttribute("inputSuppliers", inputSuppliers);
         pageContext.setAttribute("inputTypes", inputTypes);
         pageContext.setAttribute("currentUser", currentUser);

@@ -105,12 +105,12 @@
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);
-            dhxSuppliersDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier");
+            dhxSuppliersDataGridView.setHeader("&nbsp;,Product,Type,Supplier");
             dhxSuppliersDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSuppliersDataGridView.setSkin("dhx_skyblue");
             dhxSuppliersDataGridView.setColTypes("img,ro,ro,ro");
             dhxSuppliersDataGridView.setColSorting("na,str,str,str");
-            dhxSuppliersDataGridView.setInitWidths("20,200,160,225");
+            dhxSuppliersDataGridView.setInitWidths("20,100,100,*");
             dhxSuppliersDataGridView.setColAlign("center,left,left,left");
             dhxSuppliersDataGridView.init();
             dhxSuppliersDataGridView.attachEvent("onRowSelect", doOnRowSelected);

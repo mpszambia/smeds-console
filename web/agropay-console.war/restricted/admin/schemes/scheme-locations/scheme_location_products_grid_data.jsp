@@ -10,6 +10,7 @@
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.SchemeInput" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.List" %>
@@ -61,7 +62,7 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String locationProductQuery = "SELECT inp.inputId,inp.active, inp.inputName, inp.inputType, inty.typeName, o.organizationName, si.creationTime  " +
+        String locationProductQuery = "SELECT inp.inputId,si.schemeCost, inp.active, inp.inputName, inp.inputType, inty.typeName, o.organizationName, si.creationTime  " +
                 " FROM contracts c,scheme_inputs si, inputs inp, input_types inty, organizations o " +
                 " WHERE c.contractId IN ("+myContracts.toString()+") " +
                 " AND c.contractId = si.contractId " +
@@ -108,6 +109,7 @@
         int number = 1;
         long inputId = 0;
         boolean active = false;
+        double schemeCost = 0;
 
         for (SchemeInput schemeInput : schemeInputList) {
             inputId = schemeInput.getInputId();
@@ -120,6 +122,7 @@
             inputId = resultSet.getLong("inputId");
             inputName = resultSet.getString("inputName");
             typeName = resultSet.getString("typeName");
+            schemeCost = resultSet.getDouble("schemeCost");
             organizationName = resultSet.getString("organizationName");
             creationTime = resultSet.getTimestamp("creationTime");
             active = resultSet.getBoolean("active");
@@ -140,7 +143,7 @@
             out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(typeName);
+            out.println(CurrencyFormatter.format(schemeCost));
             out.println("</cell>");
             out.println("<cell>");
             out.println(organizationName);

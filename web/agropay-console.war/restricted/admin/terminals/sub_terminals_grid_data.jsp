@@ -46,23 +46,18 @@
         String terminalQuery = " SELECT t.*, o.organizationName, l.locationName " +
                 " FROM terminals t, organizations o, locations l " +
                 " WHERE t.locationId = l.locationId " +
-                " AND t.terminalOwnerId = o.organizationId";
-        String userConstraint = "";
-        terminalQuery += userConstraint;
-        String carrier = null;
+                " AND t.terminalOwnerId = o.organizationId ";
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+terminalQuery+") as tbl ";
-        sqlCount += userConstraint;
 
+        String fieldConstraint = "";
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE t.imei like '%" + fieldValue + "%' ";
+            fieldConstraint = " AND imei like '%" + fieldValue + "%' ";
             terminalQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
         }
-
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+terminalQuery+") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -74,17 +69,19 @@
             resultSet.close();
         }
         //add order by
-        terminalQuery += " ORDER BY t.imei DESC  ";
+        terminalQuery += " ORDER BY imei DESC  ";
         //and limit statements
         terminalQuery += " LIMIT " + posStart + "," + count;
 
         statement = connection.createStatement();
+        System.out.println("terminalQuery ==> " + terminalQuery);
         resultSet = statement.executeQuery(terminalQuery);
 
         String locationName;
         long terminalId;
         String imeiNumber;
         String simNumber;
+        String carrier;
         String organizationName;
         Timestamp creationTime;
         String contextPath = application.getContextPath();

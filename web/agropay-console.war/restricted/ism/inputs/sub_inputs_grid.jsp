@@ -57,7 +57,7 @@
     var mode = true;
     var displayRows = 20;
     var brickCount = 30;
-    var typeColumn = 2;
+    var supplierColumn = 3;
 
     var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
@@ -91,8 +91,8 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxDataGridView.groupBy(typeColumn); //district
-        //dhxDataGridView.collapseAllGroups();
+        dhxDataGridView.groupBy(supplierColumn); //district
+        dhxDataGridView.collapseAllGroups();
         parent.moduleProgressOff();
     }
 

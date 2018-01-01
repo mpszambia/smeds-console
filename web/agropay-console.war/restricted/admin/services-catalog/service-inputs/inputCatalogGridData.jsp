@@ -42,8 +42,8 @@
         String serviceInputsQuery = " SELECT o.organizationName,ic.inputCatalogId, inp.inputId,inp.inputName,inp.creationTime, inp.unitPrice  " +
                 " FROM inputs inp, inputs_catalog ic, organizations o " +
                 " WHERE inp.inputId = ic.inputId "+
-                " AND o.organizationId = ic.supplierId "+
-                " AND ic.supplierId = "+serviceProvider;
+                " AND o.organizationId = ic.distributorId "+
+                " AND ic.distributorId = "+serviceProvider;
         String userConstraint = "";
         serviceInputsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only

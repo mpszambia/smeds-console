@@ -88,14 +88,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     var locationVolumeChart;
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
-            dhxSatelliteDataGridView,dhxBranchesDataGridView,
-            dhxDetailsTab,dhxLayout;
+        dhxSatelliteDataGridView,dhxBranchesDataGridView,
+        dhxDetailsTab,dhxLayout;
     var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var   registeredOwnersGrid, registeredDriversGrid,
-            registrationTabbar,
-            detailsCell, dashboardCell,disbursementsCell,
-            purchasingCell, creditCell,beneficiariesCell,configurationsCell,
-            titleCell,loadedStockSubModules;
+        registrationTabbar,
+        detailsCell, dashboardCell,disbursementsCell,
+        purchasingCell, creditCell,beneficiariesCell,configurationsCell,
+        titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
 
@@ -159,6 +159,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("detailsTab", "Details", "60px");
         dhxTabbar.addTab("dashboardTab", "Dashboard", "70px");
         dhxTabbar.addTab("linkagesTab", "Participants", "90px");
+        dhxTabbar.addTab("locationsTab", "Locations", "90px");
         dhxTabbar.addTab("beneficiariesTab", "Farmers", "60px");
         dhxTabbar.addTab("inputsTab", "Inputs", "60px");
         dhxTabbar.addTab("creditTab", "Credit", "60px");
@@ -169,6 +170,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDetailsTab('detailsTab',dhxTabbar);
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpPartnersTab('linkagesTab',dhxTabbar);
+        setUpLocationsTab('locationsTab',dhxTabbar);
         setUpInputsTab('inputsTab',dhxTabbar);
         setUpCreditTab('creditTab',dhxTabbar);
         setUpInputAllocationsTab('inputAllocationsTab',dhxTabbar);
@@ -179,6 +181,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
+        dhxTabbar.setTabActive('locationsTab');
         dhxTabbar.setTabActive('inputsTab');
         dhxTabbar.setTabActive('creditTab');
         dhxTabbar.setTabActive('inputAllocationsTab');
@@ -209,6 +212,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('creditTab');
             }else if(activeTab.indexOf('inputAllocationsTab')>-1){
                 tabbar.setTabActive('inputAllocationsTab');
+            }else if(activeTab.indexOf('locationsTab')>-1){
+                tabbar.setTabActive('locationsTab');
             }else if(activeTab.indexOf('beneficiariesTab')>-1){
                 tabbar.setTabActive('beneficiariesTab');
             }else if(activeTab.indexOf('purchasingTab')>-1){
@@ -252,6 +257,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="participants/schemeParticipants.jsp?schemeOwnerId=${scheme.schemeOwnerId}"/>");
+    }
+
+    function setUpLocationsTab(name,tabbar) {
+        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+        dashboardCell = dhxDashboardTab.cells('a');
+        dashboardCell.hideHeader();
+        dashboardCell.attachURL("<c:url value="scheme-locations/sub_locations.jsp"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {

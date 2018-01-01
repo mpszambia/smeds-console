@@ -184,7 +184,7 @@
                                                            type="text"
                                                            name="username"
                                                            title="enter your username"
-                                                           value="machiume"
+                                                           value=""
                                                            onkeypress="return submitViaEnter(event);">
                                                 </td>
                                             </tr>
@@ -199,7 +199,7 @@
                                                            type="password"
                                                            name="password"
                                                            id="password"
-                                                           value="123456"
+                                                           value=""
                                                            title="enter your password"
                                                            onkeypress="return submitViaEnter(event);"></td>
                                             </tr>

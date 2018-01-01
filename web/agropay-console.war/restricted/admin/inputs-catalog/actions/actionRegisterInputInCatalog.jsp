@@ -16,11 +16,12 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
         String productId = request.getParameter("productId");
+        String inputDistributor = request.getParameter("inputDistributor");
         Input input = inputsResource.getById(Long.valueOf(productId)).getPayload();
 
         InputCatalog inputCatalog = new InputCatalog();
         inputCatalog.setInputId(input.getInputId());
-        inputCatalog.setSupplierId(input.getInputSupplierId());
+        inputCatalog.setSupplierId(Long.valueOf(inputDistributor));
         inputCatalog.setCreatedBy(currentUser.getUserId());
         inputCatalog.setActive(true);
 

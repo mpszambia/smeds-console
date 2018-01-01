@@ -24,21 +24,9 @@
    <style>BODY { border: 0; margin: 0; cursor: default; }</style>
    <script language="javascript" src="<c:url value="/javascript/BitmapButtons.js"/>"></script>
    <script language="javascript">
-      function document.onkeydown()
-      {
-         var ev=window.event;
-         var key=ev.keyCode;
-         var tag=ev.srcElement.tagName.toLowerCase();
+   
 
-         if ((key==13))
-         {
-            ev.returnValue=false;
-            next();
-         }
-      }
-
-      function next()
-      {
+      function next() {
          document.location.replace('Step2.jsp')
       }
 
@@ -83,14 +71,14 @@
       <tr>
          <td style="padding-right: 6px; padding-top: 9px">
             <table border="0" cellspacing="0" cellpadding="0" align="right" >
-               <tr onclick="closeWindow();" ONMOUSEDOWN="switchpress(event.toElement)" ONMOUSEOVER="switchon(event.toElement)" ONMOUSEOUT="switchoff(event.toElement)">
+               <tr onclick="closeWindow();" >
                   <td><img src="<c:url value="/images/buttons/button_left.gif"/>"></td>
                   <td class="cursortext" background="<c:url value="/images/buttons/button_middle.gif"/>"><span>&nbsp;&nbsp;Cancel&nbsp;&nbsp;</span></td>
                   <td><img src="<c:url value="/images/buttons/button_right.gif"/>"></td>
                </tr>
             </table>
             <table border="0" cellspacing="0" cellpadding="0" align="right">
-               <tr onclick="javascript:next();" ONMOUSEDOWN="switchpress(event.toElement)" ONMOUSEOVER="switchon(event.toElement)" ONMOUSEOUT="switchoff(event.toElement)">
+               <tr onclick="next();">
                   <td><img src="<c:url value="/images/buttons/button_left.gif"/>"></td>
                   <td class="cursortext" background="<c:url value="/images/buttons/button_middle.gif"/>"><span>&nbsp;&nbsp;Next >&nbsp;&nbsp;</span></td>
                   <td><img src="<c:url value="/images/buttons/button_right.gif"/>"></td>
@@ -101,3 +89,4 @@
    </table>
 </body>
 </html>
+

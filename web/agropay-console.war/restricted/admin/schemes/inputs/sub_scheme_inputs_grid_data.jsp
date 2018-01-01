@@ -54,12 +54,13 @@
                     " AND sp.schemeId =  "+schemeId;
         } else {
             catalogQuery = " SELECT ip.*,o.organizationCode,c.contractId,o.organizationName, pt.typeName AS typeOfInput " +
-                    " FROM scheme_contracts sc, schemes s, contracts c, organizations o,input_types pt, inputs ip " +
+                    " FROM scheme_contracts sc, schemes s, contracts c, organizations o,input_types pt, inputs ip, inputs_catalog ic  " +
                     " WHERE sc.schemeId = s.schemeId " +
                     " AND pt.typeId = ip.inputType " +
                     " AND ip.inputId NOT IN (SELECT sp.inputId FROM scheme_inputs sp) " +
                     " AND c.contractId = sc.contractId " +
-                    " AND ip.productOwner = c.contractorId " +
+                    " AND ip.inputId = ic.inputId "+
+                    " AND ic.distributorId = c.contractorId "+
                     " AND c.contractorId = o.organizationId " +
                     " AND s.schemeId = "+schemeId;
         }
@@ -92,6 +93,11 @@
         //and limit statements
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        if(schemeRegisteredInputs) {
+            System.out.println("Registered inputs ===> " + catalogQuery);
+        } else{
+            System.out.println("Not registered inputs ===> " + catalogQuery);
+        }
         resultSet = statement.executeQuery(catalogQuery);
         long inputId = -1,contractId = -1;
         String inputName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationCode,organizationName;

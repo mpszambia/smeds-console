@@ -78,7 +78,7 @@
 
     function doOnRowSelected(rowID, celInd) {
         //parent is
-        parent.displayCurrentContractForm(rowID);
+        parent.displayContractProfile(rowID);
     }
 
 

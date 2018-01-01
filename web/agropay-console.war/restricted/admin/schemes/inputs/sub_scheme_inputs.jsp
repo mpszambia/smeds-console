@@ -101,7 +101,7 @@
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
             dhxLayoutCenter.cells("a").setWidth(width);
-            dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Input Supplier Products");
+            dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Input Supplier & Agro-Dealer Products");
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);

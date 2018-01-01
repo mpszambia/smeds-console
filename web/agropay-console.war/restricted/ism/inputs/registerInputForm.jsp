@@ -45,15 +45,18 @@
 
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
         List<Organization> inputSuppliers = new ArrayList<Organization>();
+        List<Organization> agrodealers = new ArrayList<Organization>();
         if(currentRole.getRoleType()== RoleType.ADMIN){
             //we should allow the user to see all input suppliers
             inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
+            agrodealers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AGRO_DEALER.getType()).getPayload().getValues();
         }else{
             //user should only see their organization
             Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
             inputSuppliers.add(organization);
         }
 
+        inputSuppliers.addAll(agrodealers);
         pageContext.setAttribute("inputSuppliers", inputSuppliers);
         pageContext.setAttribute("inputTypes", inputTypes);
         pageContext.setAttribute("currentUser", currentUser);
@@ -157,19 +160,6 @@
                                            onkeyup="ensureNumeric(this);"
                                            onfocus="highlight(event);"
                                             />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td width="40%" align="right">
-                                    <label for="inputName">Add to Catalog:<em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td align="left">
-                                    <checkbox tabindex="4"
-                                           class="textfield_effect"
-                                           name="addToCatalog"
-                                           id="addToCatalog"
-                                            ></checkbox>
                                 </td>
                             </tr>
 

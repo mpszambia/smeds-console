@@ -96,12 +96,12 @@
 
         dhxVendorProductsGridView = dhxModuleLayout.cells("a").attachGrid();
         dhxVendorProductsGridView.preventIECaching(true);
-        dhxVendorProductsGridView.setHeader("&nbsp;,Full Name,Product Type,Registered On,Add");
+        dhxVendorProductsGridView.setHeader("&nbsp;,Product Name,Product Type,Registered On,Add to contract");
         dhxVendorProductsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxVendorProductsGridView.setSkin("dhx_skyblue");
         dhxVendorProductsGridView.setColTypes("img,ro,ro,ro,ch");
         dhxVendorProductsGridView.setColSorting("na,str,str,str,date,str");
-        dhxVendorProductsGridView.setInitWidths("20,240,130,105,80");
+        dhxVendorProductsGridView.setInitWidths("20,240,130,105,*");
         dhxVendorProductsGridView.setColAlign("left,left,left,right,center");
         dhxVendorProductsGridView.attachEvent("onCheck", updateContractProductLink);
         dhxVendorProductsGridView.attachEvent("onXLS", dataLoadingStarted);

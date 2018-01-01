@@ -4,6 +4,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -27,9 +28,9 @@
         input.setInputSupplierId(inputOwner);
         input.setCreatedBy(currentUser.getUserId());
         input.setActive(true);
+        input.setUom(ServicesTypeUOM.UNIT);
         input.setInputDescription(inputDescription);
         input.setUnitPrice(unitPrice);
-        input.setInCatalog(false);//this is will make the InputManager ignore this product and not place it in the catalog
         String message  = "";
         RestResponse<Long> restResponse = inputsResource.create(input);
         if (restResponse.isSuccess()) {

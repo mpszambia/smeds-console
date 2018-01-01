@@ -59,7 +59,7 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="actions/actionRegisterTerminal.jsp" name="registerOFRForm" id="registerOFRForm" class="mpsform">
+    <form method="POST" action="actions/actionRegisterTerminal.jsp" name="registerTerminalForm" id="registerTerminalForm" class="mpsform">
         <input type="hidden" name="locationName" value="${location}"/>
         <input type="hidden" name="carrierName" value=""/>
         <input type="hidden" name="terminalIsRegistered" id="terminalIsRegistered" value="false"/>
@@ -81,64 +81,24 @@
             <tr>
                 <%--Terminal details here--%>
                 <td width="33%" valign="top">
-                    <div id="terminalSearchForm" style="display:block">
-                        <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Terminal Search</legend>
-                            <hr width="100%" size="1" style="color:green;" align="center">
-                            <table>
-                                <tr>
-                                    <td align="right">
-                                        <label id="terminalRegistrationLabel"
-                                               for="terminalRegistration">1. Registration:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <input tabindex="1"
-                                               onfocus="highlight(event);"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                               onclick="highlight(event);"
-                                               onblur="retrieveVehicleDetails(this);"
-                                               class="textfield_effect_uppercase"
-                                               name="terminalRegistration"
-                                               id="terminalRegistration" value=""/>
-                                    </td>
-                                    <td align="right">
-                                        <button type="button" title="Search for terminal" name="terminalSearchButton"
-                                                id="terminalSearchButton">Search
-                                        </button>
-                                    </td>
-                                    <td align="left">
-                                        <div id="terminalSearchMessageBoard" style="display:none; color:red;"></div>
-                                    </td>
-                                </tr>
-
-                            </table>
-                        </FIELDSET>
-                    </div>
+                   
                     <%--this section is displayed if the terminal already exists within the system--%>
-                    <div id="terminalDataPage" style="display:none">
+                    <div id="terminalDataPage">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                             <legend>Terminal Data Entry Form</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
                                 <tr>
-                                    <td colspan="2" align="right">
-                                        <p align="left" style="display:block; color:red;">
-                                            Terminal [<span id="terminalPlate"></span>] is not in the QMaster. Please create a new record for it.
-                                        </p>
-                                    </td>
-                                </tr>
-                                <tr>
                                     <td width="40%" align="right">
-                                        <label for="newVehiclePlate">1. License #:<em><font
+                                        <label for="imei">1. IMEI #:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td align="left">
                                         <input tabindex="2"
-                                               size="30"
+                                               size="15"
                                                class="textfield_effect"
-                                               name="newVehiclePlate"
-                                               id="newVehiclePlate"
+                                               name="imei"
+                                               id="imei"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
                                                 />
@@ -147,144 +107,27 @@
                                 </tr>
                                 <tr>
                                     <td width="40%" align="right">
-                                        <label for="locationId">2. Location:<em><font
+                                        <label for="districtId">2. District:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:setDataSource dataSource="jdbc/ads"/>
-                                    <sql:query var="locationResultSet">
-                                        SELECT locationName, locationId FROM locations where active = true order by locationName
+                                    <sql:query var="districtResultSet">
+                                        SELECT districtId, districtName FROM districts ORDER BY districtName
                                     </sql:query>
                                     <td width="60%">
-                                        <select id="locationId" name="locationId" size="1" tabindex="2"
+                                        <select id="districtId" name="districtId" size="1" tabindex="2"
                                                 onchange="setCarrierName(this);">
                                             <option value="" selected></option>
-                                            <c:forEach items="${locationResultSet.rows}" var="locationsData">
-                                                <option value="${locationsData.locationId}">${locationsData.locationName}</option>
+                                            <c:forEach items="${districtResultSet.rows}" var="districtData">
+                                                <option value="${districtData.districtId}">${districtData.districtName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
-
-                                </tr>
-
-
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="newTruckId">3. IMEI #:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <input tabindex="4"
-                                               size="30"
-                                               class="textfield_effect"
-                                               name="newTruckId"
-                                               id="newTruckId"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                               onfocus="highlight(event);"
-                                                />
-                                    </td>
-
-                                </tr>
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="tareWeight">4. Tare Weight:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <input tabindex="4"
-                                               class="textfield_effect"
-                                               name="tareWeight"
-                                               id="tareWeight"
-                                               maxlength="5"
-                                               onfocus="highlight(event);"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                                />
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="grossWeight">5. Gross Weight:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <input tabindex="5"
-                                               class="textfield_effect"
-                                               name="grossWeight"
-                                               maxlength="5"
-                                               id="grossWeight"
-                                               onfocus="highlight(event);"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                                />
-                                    </td>
                                 </tr>
                             </table>
                         </FIELDSET>
                     </div>
-                    <%--this section is displayed if the control already exists within the system--%>
-                    <div id="existingVehicleDataPage" style="display:none">
-                        <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Terminal Details</legend>
-                            <hr width="100%" size="1" style="color:green;" align="center">
-                            <table>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Terminal Registration</b>:&nbsp;
-                                        </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><b><span
-                                                id="r_terminalRegistrationText"></span></b></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Truck Id</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_truckId"></span></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Carrier Name</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_terminalOwner"></span></font></label>
-                                    </td>
-                                </tr>
 
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Tare Weight</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_tareWeight"></span></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Gross Weight</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_grossWeight"></span></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Created On</b>:&nbsp;</font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_createdOn"></span></font></label>
-                                    </td>
-                                </tr>
-                            </table>
-                        </FIELDSET>
-                    </div>
-                </td>
                 <%--Driver details here--%>
             </tr>
         </table>
@@ -325,7 +168,7 @@
         var tokens = terminalData.split(',');
         var terminalDataPage = null;
         var terminalPlate = null;
-        var newVehiclePlate = document.getElementById("newVehiclePlate");
+        var imei = document.getElementById("imei");
         var terminalSearchMessageBoard = null;
         var exists = tokens[0];
         var committed = tokens[1];
@@ -359,7 +202,7 @@
             newTruckIdField.focus();
             terminalPlate = document.getElementById("terminalPlate");
             terminalPlate.innerHTML = licensePlate;
-            newVehiclePlate.value = licensePlate;
+            imei.value = licensePlate;
             terminalDataPage = document.getElementById("terminalDataPage");
             terminalSearchForm.style.display = "none";
             terminalDataPage.style.display = "block";
@@ -525,36 +368,36 @@
 
     function submitForm() {
         //parent.moduleProgressOn();//sub_registration.jsp
-        document.registerOFRForm.submit();
+        document.registerTerminalForm.submit();
     }
 
 
     function refreshForm() {
-        document.registerOFRForm.terminalRegistration.focus();
+        document.registerTerminalForm.terminalRegistration.focus();
         clearFormFields();
         parent.moduleProgressOff();
     }
 
 
     function clearFormFields() {
-        document.registerOFRForm.terminalRegistration.value = "";
-        document.registerOFRForm.terminalColor.value = "";
-        document.registerOFRForm.terminalType.value = "";
-        document.registerOFRForm.terminalMake.value = "";
-        document.registerOFRForm.controlNumber.value = "";
-        document.registerOFRForm.lastName.value = "";
-        document.registerOFRForm.firstName.value = "";
-        document.registerOFRForm.country.value = "";
-        document.registerOFRForm.licenseNumber.value = "";
-        document.registerOFRForm.ownerTown.value = "";
-        document.registerOFRForm.ownerAddress.value = "";
-        document.registerOFRForm.ownerName.value = "";
-        document.registerOFRForm.ownerCountry.value = "";
-        document.registerOFRForm.destinationPlace.value = "";
-        document.registerOFRForm.originationPlace.value = "";
-        document.registerOFRForm.cargoType.value = "";
-        document.registerOFRForm.driverIsRegistered.value = false;
-        document.registerOFRForm.terminalIsRegistered.value = false;
+        document.registerTerminalForm.terminalRegistration.value = "";
+        document.registerTerminalForm.terminalColor.value = "";
+        document.registerTerminalForm.terminalType.value = "";
+        document.registerTerminalForm.terminalMake.value = "";
+        document.registerTerminalForm.controlNumber.value = "";
+        document.registerTerminalForm.lastName.value = "";
+        document.registerTerminalForm.firstName.value = "";
+        document.registerTerminalForm.country.value = "";
+        document.registerTerminalForm.licenseNumber.value = "";
+        document.registerTerminalForm.ownerTown.value = "";
+        document.registerTerminalForm.ownerAddress.value = "";
+        document.registerTerminalForm.ownerName.value = "";
+        document.registerTerminalForm.ownerCountry.value = "";
+        document.registerTerminalForm.destinationPlace.value = "";
+        document.registerTerminalForm.originationPlace.value = "";
+        document.registerTerminalForm.cargoType.value = "";
+        document.registerTerminalForm.driverIsRegistered.value = false;
+        document.registerTerminalForm.terminalIsRegistered.value = false;
     }
 
     function setupToolBar(toolbar) {
@@ -581,7 +424,7 @@
     }
 
     function initiateValidator() {
-        frmValidator = new Validator("registerOFRForm");
+        frmValidator = new Validator("registerTerminalForm");
         frmValidator.EnableMsgsTogether();
     }
 
@@ -599,7 +442,7 @@
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
-    document.registerOFRForm.terminalRegistration.focus();
+    document.registerTerminalForm.terminalRegistration.focus();
 
 
 </script>

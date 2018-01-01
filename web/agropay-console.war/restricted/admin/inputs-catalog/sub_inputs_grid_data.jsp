@@ -43,7 +43,7 @@
         String catalogQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
                 "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o " +
                 "  WHERE inp.inputType = it.typeId " +
-                "  AND o.organizationId = inp.productOwner "+
+                "  AND o.organizationId = ic.distributorId "+
                 "  AND ic.inputId = inp.inputId ";
         String userConstraint = "";
         catalogQuery += userConstraint;

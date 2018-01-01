@@ -37,9 +37,11 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+        List<Organization> distributors =  ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AGRO_DEALER.getType()).getPayload().getValues();
         List<Organization> inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
 
+        pageContext.setAttribute("distributors", distributors);
         pageContext.setAttribute("inputSuppliers", inputSuppliers);
         pageContext.setAttribute("inputTypes", inputTypes);
         pageContext.setAttribute("currentUser", currentUser);
@@ -67,7 +69,7 @@
                         <legend>Input Catalog Data Entry Form</legend>
                         <ul>
                             <li>Add an input to the Input Catalog that an agent or distributor may carry and sell to other organizations on AgroPay.</li>
-                            <li>The organization may carry and sell this input to other organizations on AgroPay.</li>
+                            <li>The organization may carry and sell this input to other organizations on Agropay.</li>
                             <li>Select the manufacturer from the list.</li>
                             <li>Select the input from the list.</li>
                             <li>This will place the input in the Catalog for sale.</li>
@@ -77,11 +79,27 @@
                         <table>
                             <tr>
                                 <td width="40%" align="right">
+                                    <label for="inputDistributor">Select Input Distributor:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <select  id="inputDistributor" name="inputDistributor" >
+                                        <c:forEach items="${distributors}" var="distributor">
+                                            <option value="${distributor.organizationId}">${distributor.organizationName}</option>
+                                        </c:forEach>
+                                        <option value="" selected>-Select Distributor-</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="40%" align="right">
                                     <label for="inputOwner">Select Input Manufacturer:<em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
                                     <select onchange="loadManufacturerInputs(this.value);" id="inputOwner" name="inputOwner" >
+                                        <option value="" selected>-Select Manufacturer-</option>
                                         <c:forEach items="${inputSuppliers}" var="supplier">
                                             <option value="${supplier.organizationId}">${supplier.organizationName}</option>
                                         </c:forEach>
@@ -104,6 +122,8 @@
                                     </select>
                                 </td>
                             </tr>
+
+
                             <%--<tr>
                                 <td width="40%" align="right">
                                     <label for="inputDescription">Input Description:<em><font
@@ -231,10 +251,11 @@
     }
 
     function registerInputInCatalog(){
-        var productId;
+        var productId,inputDistributor;
         productId = document.getElementById("productId").value;
+        inputDistributor = document.getElementById("inputDistributor").value;
 
-        var urlParams = "?productId="+productId;
+        var urlParams = "?productId="+productId+"&inputDistributor="+inputDistributor;
         var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();

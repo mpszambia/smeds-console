@@ -15,28 +15,25 @@
 --%>
 <%
     String output = "-4|Unknown error.";
-
+    Long organizationId = Long.valueOf(-1);
     try {
         Map<String,String> map = null;
         List<Map> jsonData = new ArrayList<Map>();
 
-        Long organizationId = Long.valueOf(request.getParameter("organizationId"));
-
+        organizationId = Long.valueOf(request.getParameter("organizationId"));
         //check input catalog
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
         List<Input> inputs = inputsResource.getAllInputsBySupplier(organizationId).getPayload().getValues();
         for(Input input: inputs){
-            if(!input.isInCatalog()) {
-                map = new HashMap<String, String>();
-                map.put("id", input.getInputId().toString());
-                map.put("name", input.getInputName());
-                jsonData.add(map);
-            }
+            map = new HashMap<String, String>();
+            map.put("id", input.getInputId().toString());
+            map.put("name", input.getInputName());
+            jsonData.add(map);
         }
         output = new Gson().toJson(jsonData);
         output= "0|"+output;
 
-    }catch (Exception ex) {
+    }catch (Throwable ex) {
         output = "-4|Internal server error. "+ex.getMessage()+".";
         ex.printStackTrace();
     }

@@ -64,12 +64,7 @@
         String agencyQuery = null;
 
         if(globalQuery){
-       /*     agencyQuery = "SELECT o.organizationId, inp.inputName,c.contractId, o.organizationName, c.contractNumber,c.contractType, c.active" +
-                    " FROM contracts c, organizations o, inputs inp, contract_inputs ci   " +
-                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') " +
-                    " AND (o.organizationId = c.clientId OR o.organizationId = c.contractorId) " +
-                    " AND ci.contractId = c.contractId " +
-                    " AND inp.inputId = ci.inputId";*/
+     
 
             agencyQuery = "SELECT  inp.inputName,c.contractId, o1.organizationName AS distributor, o2.organizationName AS supplier," +
                     " c.contractNumber,c.contractType, c.active " +

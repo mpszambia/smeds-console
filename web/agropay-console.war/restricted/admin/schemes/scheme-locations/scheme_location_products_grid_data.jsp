@@ -62,7 +62,7 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String locationProductQuery = "SELECT inp.inputId,si.schemeCost, inp.active, inp.inputName, inp.inputType, inty.typeName, o.organizationName, si.creationTime  " +
+        String locationProductQuery = "SELECT inp.inputId,si.schemeCost,c.contractNumber, inp.active, inp.inputName, inp.inputType, inty.typeName, o.organizationName, si.creationTime  " +
                 " FROM contracts c,scheme_inputs si, inputs inp, input_types inty, organizations o " +
                 " WHERE c.contractId IN ("+myContracts.toString()+") " +
                 " AND c.contractId = si.contractId " +
@@ -104,7 +104,7 @@
         System.out.println("locationProductQuery ==> " + locationProductQuery);
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationProductQuery);
-        String img = null,inputName = null, locationName = null,typeName = null,organizationName=null;
+        String img = null,inputName = null, contractNumber = null,typeName = null,organizationName=null;
         Timestamp creationTime = null;
         int number = 1;
         long inputId = 0;
@@ -123,6 +123,7 @@
             inputName = resultSet.getString("inputName");
             typeName = resultSet.getString("typeName");
             schemeCost = resultSet.getDouble("schemeCost");
+            contractNumber = resultSet.getString("contractNumber");
             organizationName = resultSet.getString("organizationName");
             creationTime = resultSet.getTimestamp("creationTime");
             active = resultSet.getBoolean("active");
@@ -146,8 +147,11 @@
             out.println(CurrencyFormatter.format(schemeCost));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(organizationName);
+            out.println(contractNumber);
             out.println("</cell>");
+      /*      out.println("<cell>");
+            out.println(organizationName);
+            out.println("</cell>");*/
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));
             out.println("</cell>");

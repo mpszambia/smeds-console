@@ -63,7 +63,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
-    var groupColumn = 2;
+    var groupColumn = 3;
 
 
     function setupLayout() {
@@ -105,7 +105,7 @@
             dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSuppliersDataGridView.preventIECaching(true);
-            dhxSuppliersDataGridView.setHeader("&nbsp;,Product,Type,Supplier");
+            dhxSuppliersDataGridView.setHeader("&nbsp;,Product,Type,Distributor");
             dhxSuppliersDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSuppliersDataGridView.setSkin("dhx_skyblue");
             dhxSuppliersDataGridView.setColTypes("img,ro,ro,ro");
@@ -158,13 +158,13 @@
             dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
-            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Supplier,Unit Cost,Scheme Price,Alloc.");
+            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Distributor,Unit Price,Scheme Price,Contract");
             dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsDataGridView.setSkin("dhx_skyblue");
-            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
             dhxProductsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxProductsDataGridView.setInitWidths("20,150,150,225,80,80,50");
-            dhxProductsDataGridView.setColAlign("center,left,left,left,right,right,center");
+            dhxProductsDataGridView.setInitWidths("20,150,150,225,80,80, *");
+            dhxProductsDataGridView.setColAlign("center,left,left,left,right,right,left");
             dhxProductsDataGridView.init();
             dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);

@@ -9,6 +9,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.CommoditiesResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.InputsResource" %>
 <%@ page import="com.ads.agropay.persistence.views.*" %>
@@ -39,6 +40,7 @@
     InputType inputType = null;
     // define variables from incoming columnValuesArray
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
+    System.out.println("contract.getClass().getName() ==> " + contract.getClass().getName());
     String contractEngagementsQuery = null;
     if(contract!=null) {
         List<ProductBase> availableContractProducts = new ArrayList<>();
@@ -49,12 +51,17 @@
         FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
         CommoditiesResource commoditiesResource = ConsoleApplicationCore.getInstance().getCommoditiesResource();
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
+        ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
 
         if (contract instanceof FinancialServiceAbstractContract) {
             //if this is a finance contract, we can go to the financial products table
             contractEngagementsQuery = "SELECT count(*) AS records FROM contract_financial_products cfp " +
                     " WHERE cfp.contractId = ? " +
                     " AND cfp.productId = ? ";
+
+       
+
+
             //this could either be a banking or financial services product
             //financialProductResource.getAllProductsForOrganization()
 
@@ -102,19 +109,32 @@
                     " WHERE cfp.contractId = ? " +
                     " AND cfp.inputId = ? ";
             Organization productOwner = null;
-            if(contract instanceof InputDistributionContract){
-                //With an InputDistributionContract, the product owner is a company who receives distribution services from other companies. He is the client.
-                productOwner = contract.getClient();
-            }else if(contract instanceof InputSupplyContract){
-                //With an InputSupplyContract, the product owner is supplying products to other companies.
-                productOwner = contract.getContractor();
+            Long contractId = contract.getContractId();
+            Long providerId = contract.getContractorId();
+            RestResponse<DataTransferList<Input>> restResponse = contractResource.getContractInputs(contractId,providerId);
+            if(restResponse!=null && restResponse.isSuccess()) {
+                List<Input> inputList = restResponse.getPayload().getValues();
+              /*  for (Input input : inputList) {
+                    ProductBase productBase = new ProductBase();
+                    productBase.setProductId(input.getProductId());
+                    productBase.setProductName(input.getProductName());
+                    availableContractProducts.add(productBase);
+                }*/
+                if (contract instanceof InputDistributionContract) {
+                    //With an InputDistributionContract, the product owner is a company who receives distribution services from other companies. He is the client.
+                    productOwner = contract.getClient();
+                } else if (contract instanceof InputSupplyContract) {
+                    //With an InputSupplyContract, the product owner is supplying products to other companies.
+                    productOwner = contract.getContractor();
+                }
+                availableContractProducts.addAll(inputList);
             }
-            if(productOwner!=null){
+            /*if(productOwner!=null){
                 inputs = inputsResource.getAllInputsBySupplier(productOwner.getOrganizationId()).getPayload().getValues();
                 for (Input input : inputs) {
                     availableContractProducts.add(input);
                 }
-            }
+            }*/
         }
         String posStart = request.getParameter("posStart");
         if (posStart == null) {

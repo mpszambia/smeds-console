@@ -92,7 +92,7 @@
 
     function dataLoadingEnded(grid_obj) {
         dhxDataGridView.groupBy(supplierColumn); //district
-        dhxDataGridView.collapseAllGroups();
+        //dhxDataGridView.collapseAllGroups();
         parent.moduleProgressOff();
     }
 

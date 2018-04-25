@@ -115,7 +115,6 @@
             out.println("</row>");
             numbers++;
         }
-
         out.write("</rows>");
     } catch (Throwable ex) {
         ex.printStackTrace();

@@ -125,15 +125,15 @@
             resultSet.close();
         }
         //add order by
-        catalogQuery += " ORDER BY organizationName ASC  ";
+        catalogQuery += " ORDER BY organizationName,inputName ASC  ";
         //and limit statements
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        if(schemeRegisteredInputs) {
+       /* if(schemeRegisteredInputs) {
             System.out.println("Registered inputs ===> " + catalogQuery);
         } else{
             System.out.println("Not registered inputs ===> " + catalogQuery);
-        }
+        }*/
         resultSet = statement.executeQuery(catalogQuery);
         long inputId = -1,contractId = -1;
         String inputName, productType, contractNumber = "",unitPrice="0",schemeCost = "0",allocationQty="0", organizationCode,organizationName;
@@ -165,6 +165,11 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+            if(schemeRegisteredInputs) {
+                out.println("<cell>");
+                out.println(contractNumber);
+                out.println("</cell>");
+            }
             out.println("<cell>");
             out.println(inputName);
             out.println("</cell>");
@@ -182,9 +187,7 @@
                 out.println("<cell>");
                 out.println("K"+schemeCost);
                 out.println("</cell>");
-                out.println("<cell>");
-                out.println(contractNumber);
-                out.println("</cell>");
+
 
             }
             out.println("</row>");

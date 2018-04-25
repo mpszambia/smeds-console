@@ -35,7 +35,6 @@
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
     final Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
-    System.out.println("globalContracts = " + globalContracts);
     if (posStart == null) {
         posStart = "0";
     }
@@ -103,8 +102,6 @@
         }
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+activeContractQuery+") as tbl ";
 
-        System.out.println("sqlCount ==> " + sqlCount);
-
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -115,11 +112,10 @@
             resultSet.close();
         }
         //add contract by
-        activeContractQuery += " ORDER BY c.contractId DESC  ";
+        activeContractQuery += " ORDER BY contractorName ASC  ";
         //and limit statements
         activeContractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("activeContractQuery ==> " + activeContractQuery);
 
         resultSet = statement.executeQuery(activeContractQuery);
         String contextPath = application.getContextPath();

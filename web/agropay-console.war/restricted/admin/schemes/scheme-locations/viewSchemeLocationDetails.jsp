@@ -12,7 +12,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <c:set var="dateFormat" value="dd MMM yyyy"/>
-
 <%
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     pageContext.setAttribute("scheme", scheme);
@@ -130,8 +129,8 @@
                 dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxProductsDataGridView.setSkin("dhx_skyblue");
                 dhxProductsDataGridView.setHeader("<b>${location.locationName} Inputs</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxProductsDataGridView.attachHeader("#,&nbsp;,Input,Price,Contract,Registered On");
-                dhxProductsDataGridView.setInitWidths("45,20,120,60,120,*");
+                dhxProductsDataGridView.attachHeader("#,&nbsp;,Contract,Input,Price,Registered On");
+                dhxProductsDataGridView.setInitWidths("45,20,120,200,60,*");
                 dhxProductsDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
                 dhxProductsDataGridView.setColSorting("int,na,str,str,str,date");
                 dhxProductsDataGridView.setColAlign("right,left,left,left,left,left");
@@ -263,7 +262,7 @@
             //clearSatelliteCheckBoxes(0);
             //parent is sub_confirmations.jsp
             moduleProgressOff();
-            dhxProductsDataGridView.groupBy(productType);
+            //dhxProductsDataGridView.groupBy(productType);
             //dhxProductsDataGridView.collapseAllGroups();
         }
 

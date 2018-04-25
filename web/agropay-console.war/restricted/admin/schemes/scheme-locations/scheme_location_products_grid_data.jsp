@@ -25,6 +25,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    Long locationId = Long.valueOf(request.getParameter("locationId"));
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     Location location = (Location) session.getAttribute(Location.class.getName());
     long locationParentOrganizationId = location.getParentOrganizationId();
@@ -62,13 +63,21 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String locationProductQuery = "SELECT inp.inputId,si.schemeCost,c.contractNumber, inp.active, inp.inputName, inp.inputType, inty.typeName, o.organizationName, si.creationTime  " +
+       /* String locationProductQuery = "SELECT inp.inputId,si.schemeCost,c.contractNumber, inp.active, inp.inputName, inp.inputType, inty.typeName, o.organizationName, si.creationTime  " +
                 " FROM contracts c,scheme_inputs si, inputs inp, input_types inty, organizations o " +
                 " WHERE c.contractId IN ("+myContracts.toString()+") " +
                 " AND c.contractId = si.contractId " +
                 " AND o.organizationId = inp.productOwner "+
                 " AND inty.typeId = inp.inputType " +
-                " AND inp.inputId = si.inputId ";
+                " AND inp.inputId = si.inputId ";  */
+
+        String locationProductQuery = "SELECT li.locationInputId, inp.inputName, c.contractNumber, si.schemeCost, li.creationTime, li.active " +
+                " FROM location_inputs li, contracts c, inputs inp, scheme_inputs si " +
+                " WHERE li.locationId = " +locationId+
+                " AND li.contractId = c.contractId " +
+                " AND c.contractId = si.contractId " +
+                " AND si.inputId = inp.inputId " +
+                " AND inp.inputId = li.inputId ";
         String userConstraint = "";
         locationProductQuery += userConstraint;
 
@@ -97,7 +106,7 @@
             resultSet.close();
         }
         //add order by
-        locationProductQuery += " ORDER BY inty.typeName ";
+        locationProductQuery += " ORDER BY contractNumber ";
         //and limit statements
         locationProductQuery += " LIMIT " + posStart + "," + count;
 
@@ -107,24 +116,22 @@
         String img = null,inputName = null, contractNumber = null,typeName = null,organizationName=null;
         Timestamp creationTime = null;
         int number = 1;
-        long inputId = 0;
+        long locationInputId = 0;
         boolean active = false;
         double schemeCost = 0;
 
         for (SchemeInput schemeInput : schemeInputList) {
-            inputId = schemeInput.getInputId();
+            locationInputId = schemeInput.getInputId();
             
         }
 
         // Execute the query
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            inputId = resultSet.getLong("inputId");
+            locationInputId = resultSet.getLong("locationInputId");
             inputName = resultSet.getString("inputName");
-            typeName = resultSet.getString("typeName");
             schemeCost = resultSet.getDouble("schemeCost");
             contractNumber = resultSet.getString("contractNumber");
-            organizationName = resultSet.getString("organizationName");
             creationTime = resultSet.getTimestamp("creationTime");
             active = resultSet.getBoolean("active");
 
@@ -133,7 +140,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + inputId + "'>");
+            out.println("<row id='" + locationInputId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");
@@ -141,17 +148,14 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(contractNumber);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(schemeCost));
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(contractNumber);
-            out.println("</cell>");
-      /*      out.println("<cell>");
-            out.println(organizationName);
-            out.println("</cell>");*/
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));
             out.println("</cell>");

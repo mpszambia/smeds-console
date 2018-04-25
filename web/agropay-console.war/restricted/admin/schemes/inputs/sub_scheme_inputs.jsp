@@ -63,7 +63,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
-    var groupColumn = 3;
+    var supplierColumn = 4;
 
 
     function setupLayout() {
@@ -158,13 +158,13 @@
             dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
-            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Product Type,Distributor,Unit Price,Scheme Price,Contract");
+            dhxProductsDataGridView.setHeader("&nbsp;,Contract,Product Name,Product Type,Distributor,Unit Price,Scheme Price");
             dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsDataGridView.setSkin("dhx_skyblue");
-            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxProductsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxProductsDataGridView.setInitWidths("20,150,150,225,80,80, *");
-            dhxProductsDataGridView.setColAlign("center,left,left,left,right,right,left");
+            dhxProductsDataGridView.setInitWidths("20,150,150,80,225,80,*");
+            dhxProductsDataGridView.setColAlign("center,left,left,left,left,left,left");
             dhxProductsDataGridView.init();
             dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -173,7 +173,7 @@
 
         dhxProductsDataGridView.clearAll();
         dhxProductsDataGridView.loadXML(dataUrl);
-        dhxProductsDataGridView.groupBy(groupColumn);
+        dhxProductsDataGridView.groupBy(supplierColumn);
 
     }
 
@@ -275,7 +275,7 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxSuppliersDataGridView.groupBy(groupColumn);
+        dhxSuppliersDataGridView.groupBy(supplierColumn);
         dhxSuppliersDataGridView.collapseAllGroups();
     }
 

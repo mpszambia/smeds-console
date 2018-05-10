@@ -48,7 +48,7 @@
                 "SELECT tt.*,rti.quantity,rti.status AS lineStatus, l.locationName,u.firstName as ufirst, u.lastName as ulast, contractNumber , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
                         " FROM retail_transactions tt " +
                         " JOIN retail_transaction_items rti " +
-                        " ON tt.transactionId = rti.parentSaleId  " +
+                        " ON tt.transactionId = rti.transactionId  " +
                         " LEFT JOIN  beneficiaries b " +
                         " ON b.beneficiaryId = tt.payeeId " +
                         " LEFT JOIN  users u " +
@@ -58,7 +58,7 @@
                         " LEFT JOIN  locations l " +
                         " ON l.locationId = tt.locationId "+
                         " WHERE rti.contractId = '"+ contractId+"'"+
-                        " AND rti.parentSaleId = tt.transactionId ";
+                        " AND rti.transactionId = tt.transactionId ";
         String userConstraint = "";
         transactionsQuery += userConstraint;
 

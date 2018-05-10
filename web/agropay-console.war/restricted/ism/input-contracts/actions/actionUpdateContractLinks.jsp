@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.ContractSyndication" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%--
@@ -16,42 +17,36 @@
 <util:noCache/>
 <%
     String output = "-4|Unknown error.";
-
+    Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
     try {
-        Long parentContractId = Long.valueOf(request.getParameter("parentContractId"));
-        Long syndicatedContractId = Long.valueOf(request.getParameter("syndicatedContractId"));
+        Long inputId = Long.valueOf(request.getParameter("inputId"));
+        Boolean syndicatedContractId = Boolean.valueOf(request.getParameter("state"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         ContractSyndication contractSyndication = null;
-        RestResponse<Long> restResponse = null;
+        RestResponse<Long> registerResponse = null;
+        RestResponse<String> deRegisterResponse = null;
         if(state) {
             //create a new entry
-            contractSyndication = new ContractSyndication();
-            contractSyndication.setParentContractId(parentContractId);
-            contractSyndication.setSyndicatedContractId(syndicatedContractId);
-            contractSyndication.setCreatedBy(currentUser.getUserId());
-            contractSyndication.setActive(true);
-            restResponse = contractResource.registerContractSyndication(contractSyndication);
-            if(restResponse.isSuccess()) {
+            registerResponse = contractResource.registerContractInput(inputId,contract.getContractId(),currentUser.getUserId());
+            if(registerResponse.isSuccess()) {
                 output = "0|Success";
             }else{
                 //some disaster at the db end
-                output = "4|"+restResponse.getMessage();
+                output = "4|"+registerResponse.getMessage();
             }
-
         }else{
-            //a delete because user unchecked the box
-            RestResponse<ContractSyndication> dataResponse = contractResource.findContractSyndication(parentContractId, syndicatedContractId);
-            if(dataResponse.isSuccess()) {
-                contractSyndication = dataResponse.getPayload();
-                contractSyndication.setActive(false);
-                contractResource.updateContractSyndication(contractSyndication);
+            deRegisterResponse = contractResource.deRegisterContractInput(inputId,contract.getContractId());
+            if(deRegisterResponse.isSuccess()) {
                 output = "0|Success";
             }else{
-                output = "4|"+dataResponse.getMessage();
+                //some disaster at the db end
+                output = "4|"+deRegisterResponse.getMessage();
             }
         }
+
+
     }catch (Throwable ex) {
         output = "-4|Internal server error. "+ex.getMessage()+".";
     }finally {

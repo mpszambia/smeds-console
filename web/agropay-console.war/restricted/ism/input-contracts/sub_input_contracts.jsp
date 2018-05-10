@@ -251,8 +251,12 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewInputContractForm.jsp"/>");
     }
 
+    /**
+     * Called by child pages
+     * @param contractId
+     */
     function displayContractProfile(contractId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayContractProfile.jsp"/>?contractId=" + contractId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayInputContractProfile.jsp"/>?contractId=" + contractId);
     }
 
     function setFilterMode(filterMode) {

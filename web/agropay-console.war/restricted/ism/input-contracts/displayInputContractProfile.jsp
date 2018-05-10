@@ -1,8 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -16,27 +13,7 @@
     <%
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Contract contract  = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
-
-        Long agroDealerId = new Long(-1);
-        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        Long organizationId = currentUser.getOrganizationId();
-        if(Objects.equals(organizationId, contract.getContractorId())){
-            //then the dealer is the client
-            agroDealerId = contract.getClientId();
-        }else if(Objects.equals(organizationId, contract.getClientId())){
-            //then the dealer is the contractor
-            agroDealerId = contract.getContractorId();
-        }
-
-        String productName = "Many";
-        Long productId = Long.valueOf(-1);
-
-        Organization agroDealer = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(agroDealerId).getPayload();
-
-        pageContext.setAttribute("agroDealerId", agroDealerId);
-        pageContext.setAttribute("agroDealer", agroDealer);
-        pageContext.setAttribute("productName", productName);
-        pageContext.setAttribute("productId", productId);
+        session.setAttribute(Contract.class.getName(),contract);
         pageContext.setAttribute("contractId", contractId);
         pageContext.setAttribute("contract",contract);
     %>
@@ -164,7 +141,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="performance-dashboard/data/location_stock_levels_data.jsp/location_stock_levels_data.jsp?productId=${contract.contractId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="performance-dashboard/data/location_stock_levels_data.jsp?productId=${contract.contractId}&productId=1"/>","xml");
     }
 
     function doOnLoad() {
@@ -185,7 +162,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         //setUpDetailsTab('detailsTab',dhxTabbar);
         setUpPerformanceDashboardTab('performanceTab',dhxTabbar);
-        setUpDistributionLinkagesTab('inputsTab',dhxTabbar);
+        setUpContractInputsTab('inputsTab',dhxTabbar);
         setUpTransactionsTab('transactionsTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
@@ -203,17 +180,17 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         //now let's see what the user was looking at last before we set the active
         var activeTab =  '${cookie.LastViewedAdminInputProfileTab.value}';
         if(activeTab){
-            if(activeTab.indexOf('detailsTab')>-1){
-                tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('performanceTab')>-1){
+            if(activeTab.indexOf('performanceTab')>-1){
                 tabbar.setTabActive('performanceTab');
+            }else if(activeTab.indexOf('inputsTab')>-1){
+                tabbar.setTabActive('inputsTab');
             }else if(activeTab.indexOf('transactionsTab')>-1){
                 tabbar.setTabActive('transactionsTab');
             }else{
-                tabbar.setTabActive('detailsTab');
+                tabbar.setTabActive('performanceTab');
             }
         }else{
-            tabbar.setTabActive('detailsTab');
+            tabbar.setTabActive('performanceTab');
         }
         return true;
     }
@@ -223,6 +200,15 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         document.cookie = cookieEntry;
         return true;
     }
+
+    function setUpContractInputsTab(name,tabbar) {
+        dhxProductsTab = tabbar.cells(name).attachLayout("1C");
+        productsCell = dhxProductsTab.cells('a');
+        productsCell.hideHeader();
+        productsCell.attachURL("<c:url value="contract-inputs/sub_contract_inputs.jsp"/>");
+
+    }
+
 
     function setUpDetailsTab(name,tabbar) {
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");

@@ -1,9 +1,7 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%
-	Long contractId = Long.valueOf(request.getParameter("contractId"));
-	Contract contract =	ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+	Contract contract = (Contract) session.getAttribute(Contract.class.getName());
 
 	// set content type and xml tag
 	response.addHeader("Expires","-1");

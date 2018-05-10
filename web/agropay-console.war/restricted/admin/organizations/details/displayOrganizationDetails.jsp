@@ -25,11 +25,12 @@
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
+    
     String longitude = "0";
     String latitude = "0";
     String mapTextColor = "";
     Date dateOpened = new Date();
-    if(headOffice.objectValid()) {
+    if(headOffice!=null && headOffice.objectValid()){
         long townId = headOffice.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
         longitude = headOffice.getLongitude();
@@ -37,6 +38,7 @@
         mapTextColor = "black";
     }else{
         mapTextColor = "red";
+        headOffice = new Location();
     }
     final Boolean isRegisteredWithBank = organization.hasBankAccount();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
@@ -50,7 +52,6 @@
                     if (completeAccountTransactions.getPayload() != null) {
                         savingsAccountTransactions = completeAccountTransactions.getPayload();
                         dateOpened = DateHelper.toDate(savingsAccountTransactions.getTimeline().getActivatedOnDate());
-
                     }
                 } else {
                     System.err.println("restResponse = " + completeAccountTransactions.getMessage());
@@ -76,7 +77,6 @@
     pageContext.setAttribute("dateOpened", sdf.format(dateOpened));
     pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
-
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("longitude", longitude);
@@ -239,14 +239,14 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trimAll();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");
@@ -451,7 +451,7 @@
                     </td>
                     <td style="width: 20px;"></td>
                 </tr>
-                <tr style="vertical-align: top;">
+               <%-- <tr style="vertical-align: top;">
                     <td style="width: 40%; vertical-align: top;">
                         <a style="cursor:hand;"
                            onclick="enableFieldEditing('organizationHeadOffice')"
@@ -474,8 +474,7 @@
                         </select>
                     </td>
                     <td style="width: 20px;"></td>
-
-                </tr>
+                </tr>--%>
                 <tr style="vertical-align: top;">
                     <td style="width: 40%;vertical-align: top;"><a style="cursor:hand;" onclick="enableFieldEditing('organizationStatus')"
                                                                    title="Click here to edit the organization status capacity">Active:</a></td>

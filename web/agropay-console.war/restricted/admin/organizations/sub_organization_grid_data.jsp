@@ -8,7 +8,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.BaseView" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.util.List" %>
@@ -49,13 +48,13 @@
     Boolean searching = Boolean.parseBoolean(request.getParameter("searching"));
     String searchValue = request.getParameter("searchValue");
     searchValue = (searchValue == null) ? "" : searchValue;
-    String organizationType = request.getParameter("organizationType");
+    String organizationName = request.getParameter("organizationName");
     List<Organization> organizations = null;
     if (searching) {
-        if(organizationType.equalsIgnoreCase("0")){
+        if(searchValue.equalsIgnoreCase("0")){
             organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
         }else{
-            organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(organizationType).getPayload().getValues();
+            organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationsWithNameLike(searchValue).getPayload().getValues();
         }
     }else{
         organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
@@ -71,17 +70,11 @@
         int numbers = 1;
         String contextPath = application.getContextPath();
         Location headOffice = null;
-        String townName = null;
+        String code = null;
         out.write("<rows>");
         for (Organization organization : organizations) {
             locationId = organization.getOrganizationId();
-            headOffice = organization.getHeadOffice();
-            if(headOffice!=null){
-                townName = headOffice.getTownName();
-                if(townName==null){
-                    townName = BaseView.UNASSIGNED_VALUE;
-                }
-            }
+            code = organization.getOrganizationCode();
             locationName = organization.getOrganizationName();
             type = organization.getOrganizationType();
             if (organization.hasBankAccount()) {
@@ -102,10 +95,10 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(type==null ? OrganizationType.UNKNOWN.getName():type.getName());
+            out.println(code);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(townName);
+            out.println(type==null ? OrganizationType.UNKNOWN.getName():type.getName());
             out.println("</cell>");
             out.println("</row>");
             numbers++;

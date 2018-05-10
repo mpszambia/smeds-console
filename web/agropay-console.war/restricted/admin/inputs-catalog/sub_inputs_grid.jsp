@@ -59,14 +59,14 @@
     var brickCount = 30;
     var supplierColumn = 3;
 
-    var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&filterText=${param.filterText}';
 
     function setupProductsGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
 
-        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
+        qString = dataUrl + "&searchField=${searchField}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
         dhxDataGridView.setHeader("&nbsp;,Product Name,Type,Supplier,Unit Price,Global Stock,Date Registered");
@@ -81,6 +81,7 @@
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+
         dhxDataGridView.loadXML(qString);
 
 

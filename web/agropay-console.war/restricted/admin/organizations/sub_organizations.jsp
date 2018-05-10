@@ -102,11 +102,11 @@
         loadNoContext();
     }
 
-    function loadOrganizationsGrid(orgType) {
+    function loadOrganizationsGrid(organizationName) {
         searchValue = (searchValue != null) ? searchValue : "";
         dhxLayoutCenter.cells("a").setText("Registered Organizations");
         dhxLayoutCenter.cells("a").showHeader();
-        var gridUrl = "<c:url value="sub_organization_grid.jsp"/>?searchValue=" + searchValue + "&organizationType=" + orgType;
+        var gridUrl = "<c:url value="sub_organization_grid.jsp"/>?searchValue=" + searchValue + "&organizationName=" + organizationName;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }
 
@@ -207,7 +207,7 @@
     }
 
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             searchValue = dhxToolbar.getValue(itemId);
             loadOrganizationsGrid(mode);
         }

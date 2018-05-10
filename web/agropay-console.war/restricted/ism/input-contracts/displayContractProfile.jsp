@@ -179,16 +179,19 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         //dhxTabbar.addTab("detailsTab", "${contract.contractNumber} Details", "200px");
         dhxTabbar.addTab("performanceTab", "Contract Dashboard", "170px");
+        dhxTabbar.addTab("inputsTab", "Contract Inputs", "170px");
         dhxTabbar.addTab("transactionsTab", "Contract Transactions", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         //setUpDetailsTab('detailsTab',dhxTabbar);
         setUpPerformanceDashboardTab('performanceTab',dhxTabbar);
+        setUpDistributionLinkagesTab('inputsTab',dhxTabbar);
         setUpTransactionsTab('transactionsTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         //dhxTabbar.setTabActive('detailsTab');
         dhxTabbar.setTabActive('performanceTab');
+        dhxTabbar.setTabActive('inputsTab');
         dhxTabbar.setTabActive('transactionsTab');
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);

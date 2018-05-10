@@ -85,10 +85,13 @@
                                     <c:choose>
                                         <c:when test="${global}">
                                             <sql:query var="productResultSet">
-                                                SELECT typeName, inputId, inputName, uom
-                                                FROM inputs inp, input_types it
+                                                SELECT typeName, ic.inputId, inputName, uom
+                                                FROM inputs inp, input_types it, inputs_catalog ic
                                                 WHERE it.typeId = inp.inputType
-                                                order by typeName ASC
+                                                AND ic.inputId = inp.inputId
+                                                AND ic.distributorId = ?
+                                                ORDER BY typeName ASC
+                                                <sql:param value="${currentUser.organizationId}"/>
                                             </sql:query>
                                         </c:when>
                                         <c:otherwise>

@@ -139,9 +139,9 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchSchemes(searchValue);
+            searchInputCatalog(searchValue);
         }
     }
 
@@ -149,14 +149,12 @@
      *
      * @param searchValue
      */
-    function searchSchemes(searchValue) {
+    function searchInputCatalog(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
 
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
+        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + searchValue;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
-
 
     function onButtonClick(buttonId) {
 
@@ -184,7 +182,7 @@
             {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchSchemes(searchValue);
+                searchInputCatalog(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;

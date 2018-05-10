@@ -32,6 +32,13 @@
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = agroDealer.getOrganizationName();
                 updated = true;
+            }else if(Objects.equals(fieldName, "organizationHeadOffice")) {
+                Location headOffice = locationResource.getLocation(Long.parseLong(fieldValue)).getPayload();
+                agroDealer.setHeadOffice(headOffice);
+                agroDealerResource.update(agroDealer);
+                updateValue = headOffice.getLocationName();
+                updated = true;
+
             }else if(Objects.equals(fieldName, "organizationCode")) {
                 agroDealer.setOrganizationCode(fieldValue);
                 agroDealerResource.update(agroDealer);
@@ -64,7 +71,7 @@
                 updateValue = String.valueOf(agroDealer.getStorageCapacity());
                 updated = true;
             }else if(Objects.equals(fieldName, "turnOver")) {
-                agroDealer.setTurnOver(Integer.parseInt(fieldValue));
+                agroDealer.setTurnOver(Double.parseDouble(fieldValue));
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = String.valueOf(agroDealer.getTurnOver());

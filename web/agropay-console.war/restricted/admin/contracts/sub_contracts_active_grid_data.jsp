@@ -112,7 +112,7 @@
             resultSet.close();
         }
         //add contract by
-        activeContractQuery += " ORDER BY contractorName ASC  ";
+        activeContractQuery += " ORDER BY contractId DESC  ";
         //and limit statements
         activeContractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

@@ -55,7 +55,6 @@
     ContractStatus contractStatus = null;
     Boolean syndicated,active;
     String contractNumber = null;
-    String inputName = null;
     String clientName = "";
     String contractorName = "";
     long contractId = 0;
@@ -79,24 +78,21 @@
 
         String contractQuery = null;
 
+
         if(globalContracts) {
-            contractQuery = " SELECT c.*,inp.inputName, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
+            contractQuery = " SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
-                    " JOIN contract_inputs ci ON ci.contractId = c.contractId "+
-                    " JOIN inputs inp ON inp.inputId = ci.inputId "+
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
                     " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"')";
 
         }else {
 
-            contractQuery = " SELECT c.*,inp.inputName, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
+            contractQuery = " SELECT c.*,clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId  " +
-                    " JOIN contract_inputs ci ON ci.contractId = c.contractId "+
-                    " JOIN inputs inp ON inp.inputId = ci.inputId "+
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
                     " WHERE (c.clientId =   "+organizationId+" OR c.contractorId =  "+organizationId+") " +
                     " AND c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"')";
@@ -158,7 +154,6 @@
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
-            inputName = resultSet.getString("inputName");
            /* if(contractType == ServicesType.COMMODITY_PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
                 commodityPreparedStatement.setLong(1, contractId);
                 commodityNameResultSet = commodityPreparedStatement.executeQuery();
@@ -208,9 +203,6 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(clientName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(effectiveDate));

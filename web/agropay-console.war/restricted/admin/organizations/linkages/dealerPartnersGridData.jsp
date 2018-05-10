@@ -142,7 +142,6 @@
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
             number++;
         }

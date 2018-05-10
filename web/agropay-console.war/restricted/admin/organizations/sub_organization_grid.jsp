@@ -28,24 +28,24 @@
 <script type="text/javascript">
 
     var dhxDataGridView;
-    var organizationType, searchValue;
-    var typeColumn = 3;
+    var organizationName, searchValue;
+    var typeColumn = 4;
 
     function setupOrganizationsGrid() {
         var qString;
-        organizationType = "${param.organizationType}";
+        organizationName = "${param.organizationName}";
         searchValue = "${param.searchValue}";
 
-        if (organizationType == null || organizationType == "") {
+        if (searchValue == null || searchValue == "") {
             qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=false";
         }else {
-            qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationType=" + organizationType;
+            qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationName=" + organizationName;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.setHeader("");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setHeader("#,&nbsp;,Organization Name,Type,Town");
+        dhxDataGridView.setHeader("#,&nbsp;,Organization Name,Code,Type");
         dhxDataGridView.setColTypes("ro,img,ro,ro,ro");
         dhxDataGridView.setInitWidths("30,20,270,130,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");

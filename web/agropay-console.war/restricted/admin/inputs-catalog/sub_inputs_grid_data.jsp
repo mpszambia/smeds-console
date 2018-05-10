@@ -45,17 +45,16 @@
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId "+
                 "  AND ic.inputId = inp.inputId ";
-        String userConstraint = "";
-        catalogQuery += userConstraint;
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
 
 
-        String fieldValue = request.getParameter("searchField");
-        fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-            if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.typeName like '%"+fieldValue+"%' ";
-            catalogQuery += fieldConstraint;
+        String filterText = request.getParameter("filterText");
+        //String filterText = request.getParameter("searchField");
+        filterText = (filterText != null) ? filterText.trim() : "";
+        if (!filterText.equals("*")) {
+            String fieldConstraint = " AND inp.inputName like '%" + filterText + "%' OR it.typeName like '%"+filterText+"%' ";
+            catalogQuery  += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+catalogQuery+") as tbl ";
@@ -75,6 +74,7 @@
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
         resultSet = statement.executeQuery(catalogQuery);
+        System.out.println("catalogQuery ==> " + catalogQuery);
         String productName,productType, schemeAccountId;
         long productId;
         boolean active = false;

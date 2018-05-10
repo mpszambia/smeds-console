@@ -13,7 +13,6 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -108,6 +107,7 @@
             destinationLocation = resultSet.getString("destinationLocation");
             qty = resultSet.getInt("qty");
             approval = resultSet.getString("dualControlStatus");
+            System.out.println("approval = " + approval);
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
 
@@ -127,25 +127,25 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(stockMovementNumber));
+            out.println(stockMovementNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(productName));
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(originLocation));
+            out.println(originLocation);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(destinationLocation));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(DualControlStatus.resolve(approval).getReadableValue());
+            out.println(destinationLocation);
             out.println("</cell>");
             out.println("<cell>");
             out.println(StockMovementStatus.resolve(status).getReadableValue());
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(DualControlStatus.resolve(approval).getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

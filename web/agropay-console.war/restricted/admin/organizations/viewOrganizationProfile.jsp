@@ -25,7 +25,7 @@
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
-    if(headOffice.objectValid()){
+    if(headOffice!=null && headOffice.objectValid()){
         long townId = headOffice.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
     }
@@ -571,45 +571,7 @@
         function displayDealerDetails(organizationId){
             parent.displayDealerDetails(organizationId);
         }
-
-        function saveFieldValue(field){
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if(fieldValue.length>0){
-                disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
-                    //moduleProgressOn();
-                    //save this field
-                    var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?organizationId=${param.organizationId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trimAll();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code == 0) {
-                                    //update successful, refresh satellite grid
-                                    field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
-                                    //moduleProgressOff();
-                                }else{
-                                    //not successful with update, notify user
-                                }
-                            }
-                        }
-                    };
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                }else{
-                    alert("Enter a value for this field.");
-                }
-            }
-        }
-
+        
 
     </script>
 </head>

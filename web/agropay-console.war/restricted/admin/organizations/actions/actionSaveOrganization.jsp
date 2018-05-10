@@ -23,7 +23,6 @@
     String pocEmail = request.getParameter("pocEmail");
     String pointOfContact = request.getParameter("pointOfContact");
     String organizationType = request.getParameter("type");
-    System.out.println("organizationType = " + organizationType);
     String street = request.getParameter("street");
     Long townId = Long.valueOf(request.getParameter("townId"));
 
@@ -52,6 +51,11 @@
         restResponse = locationResource.create(location);
         if(!restResponse.isSuccess()) {
             output = "4|"+restResponse.getMessage();
+        }else{
+            location.setLocationId(restResponse.getPayload());
+            organization.setOrganizationId(organizationId);
+            organization.setHeadOffice(location);
+            organizationResource.update(organization);
         }
         output = output+organizationId;
     }else{

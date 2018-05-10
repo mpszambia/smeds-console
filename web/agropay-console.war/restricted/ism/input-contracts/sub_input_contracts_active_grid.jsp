@@ -40,20 +40,20 @@
         searchMode = "";
         var qString;
         qString = '<c:url value="sub_input_contracts_active_grid_data.jsp"/>';
-        if (searchValue == null || searchValue == "") {
-            qString = qString + "?all=false&searching=false";
+        if (searchValue == null || searchValue === "") {
+            qString = qString + "?all=true&searching=false";
         } else {
             qString = qString + "?searching=true&filterText=" + filterText + "&searchValue=" + searchValue;
         }
         currentContractsGrid = new dhtmlXGridObject('gridbox');
         currentContractsGrid.preventIECaching(true);
-        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Input,Effective Date");
+        currentContractsGrid.setHeader("&nbsp;,Contract#,Type,Contractor,Client,Effective Date");
         currentContractsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         currentContractsGrid.setSkin("dhx_skyblue");
-        currentContractsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        currentContractsGrid.setColSorting("na,str,str,str,str,str,str"); // define sorting state for columns 0-3
-        currentContractsGrid.setInitWidths("20,110,150,200,220,120,*");
-        currentContractsGrid.setColAlign("left,left,left,left,left,left,left");
+        currentContractsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro");
+        currentContractsGrid.setColSorting("na,str,str,str,str,str"); // define sorting state for columns 0-3
+        currentContractsGrid.setInitWidths("20,110,150,200,220,*");
+        currentContractsGrid.setColAlign("left,left,left,left,left,left");
 
         currentContractsGrid.attachEvent("onRowSelect", doOnRowSelected);
         currentContractsGrid.attachEvent("onXLS", dataLoadingStarted);

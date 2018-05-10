@@ -37,7 +37,7 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        List<Organization> distributors =  ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AGRO_DEALER.getType()).getPayload().getValues();
+        List<Organization> distributors =  ConsoleApplicationCore.getInstance().getOrganizationResource().getAllInputDistributors().getPayload().getValues();
         List<Organization> inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
 
@@ -254,10 +254,8 @@
         var productId,inputDistributor;
         productId = document.getElementById("productId").value;
         inputDistributor = document.getElementById("inputDistributor").value;
-
         var urlParams = "?productId="+productId+"&inputDistributor="+inputDistributor;
         var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp"/>'+urlParams;
-
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

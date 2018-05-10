@@ -114,11 +114,11 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Linkages, Contracts, Registered On,Link Now");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Organization,Type,Linkages, Contracts, Registered On");
                 dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,str,date,str");
                 dhxOrganizationsDataGridView.setInitWidths("45,20,200,100,70,70,120,*");
-                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,center,center,left,center");
-                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ch");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,center,center,left");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
                 dhxOrganizationsDataGridView.init();
                 dhxOrganizationsDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);

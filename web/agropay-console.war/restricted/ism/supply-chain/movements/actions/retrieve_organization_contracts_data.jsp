@@ -28,38 +28,30 @@
     ResultSet resultSet = null;
     String output = "-4|Unknown error.";
     Long locationId  = Long.valueOf(request.getParameter("locationId"));
-    Long selectedProductId  = Long.valueOf(request.getParameter("selectedProductId"));
-    System.out.println("selectedProductId = " + selectedProductId);
+    //return all contract that this product is connected to for this organization
     Long organizationId  = Long.valueOf(request.getParameter("organizationId"));
-    System.out.println("organizationId = " + organizationId);
-
     connection = DatabaseConnector.getConnection();
 
-    String productQuery = "  SELECT cnt.contractId, cnt.contractNumber, inp.inputName, cnt.transactionType, cnt.contractType " +
-            " FROM contracts cnt, inputs inp " +
-            " WHERE cnt.serviceId = inp.inputId " +
+    String productQuery = "SELECT o2.organizationId, cnt.contractId, cnt.contractNumber, cnt.clientId, cnt.contractorId, o1.organizationName AS serviceClient, o2.organizationName AS serviceProvider " +
+            " FROM contracts cnt, organizations o1, organizations o2  " +
+            " WHERE cnt.contractType IN ('"+ServicesType.INPUT_SUPPLY.getType()+"','"+ServicesType.INPUT_DISTRIBUTION.getType()+"') " +
+            " AND cnt.internal = FALSE " +
             " AND (cnt.contractorId = ? OR cnt.clientId = ?) " +
-            " AND cnt.contractType IN ('"+ServicesType.INPUT_SUPPLY.getType()+"','"+ServicesType.INPUT_DISTRIBUTION.getType()+"') " +
-            " AND cnt.serviceId = ? ";
-
-    productQuery = "SELECT cnt.contractNumber,cnt.contractId" +
-            " FROM contract_inputs ci, contracts cnt " +
-            " WHERE ci.inputId = ? " +
-            " AND ci.contractId = cnt.contractId ";
-
-    System.out.println("productQuery ==> " + productQuery);
+            " AND o1.organizationId = cnt.clientId " +
+            " AND o2.organizationId = cnt.contractorId";
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         stockPreparedStatement = connection.prepareStatement(productQuery);
-        stockPreparedStatement.setLong(1, selectedProductId);
+        stockPreparedStatement.setLong(1, organizationId);
+        stockPreparedStatement.setLong(2, organizationId);
         resultSet = stockPreparedStatement.executeQuery();
         while (resultSet.next()) {
             map = new HashMap<String,String>();
             map.put("id",resultSet.getString("contractId"));
-            map.put("name",resultSet.getString("contractNumber"));
+            map.put("name",resultSet.getString("serviceProvider"));
             jsonData.add(map);
         }
         output = new Gson().toJson(jsonData);

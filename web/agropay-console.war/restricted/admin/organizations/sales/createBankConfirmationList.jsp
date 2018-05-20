@@ -142,7 +142,7 @@
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trimAll();
                         var resultList = response.split('|');
@@ -180,13 +180,13 @@
 
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === 0) {
                             var data = resultList[1];
                             //so the data is a string split by commas, so we split it
                             var provinces = data.split(',');

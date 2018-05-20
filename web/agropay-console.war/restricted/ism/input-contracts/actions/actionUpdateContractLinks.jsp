@@ -22,7 +22,6 @@
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
     try {
         Long inputId = Long.valueOf(request.getParameter("inputId"));
-        Boolean syndicatedContractId = Boolean.valueOf(request.getParameter("state"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         ContractSyndication contractSyndication = null;
         RestResponse<Long> registerResponse = null;
@@ -45,8 +44,6 @@
                 output = "4|"+deRegisterResponse.getMessage();
             }
         }
-
-
     }catch (Throwable ex) {
         output = "-4|Internal server error. "+ex.getMessage()+".";
     }finally {

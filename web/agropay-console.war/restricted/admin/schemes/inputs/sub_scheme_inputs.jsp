@@ -86,7 +86,7 @@
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupAgroPayInputsGrid(true);
+        setupSchemeInputsGrid(true);
         setupSchemeInputsGrid(true);
         return true;
     }
@@ -94,37 +94,10 @@
     function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
-
-    function setupAgroPayInputsGrid(initialize) {
-        var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?registered=false&count=' + displayRows + '&searching=${param.agentSearch}';
-        var width = screen.availWidth*0.25;
-        if(initialize) {
-            dhxLayoutCenter.cells("a").showHeader();
-            dhxLayoutCenter.cells("a").setWidth(width);
-            dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Input Supplier & Agro-Dealer Products");
-            dhxSuppliersDataGridView = dhxLayoutCenter.cells("a").attachGrid();
-
-            dhxSuppliersDataGridView.preventIECaching(true);
-            dhxSuppliersDataGridView.setHeader("&nbsp;,Product,Type,Distributor");
-            dhxSuppliersDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxSuppliersDataGridView.setSkin("dhx_skyblue");
-            dhxSuppliersDataGridView.setColTypes("img,ro,ro,ro");
-            dhxSuppliersDataGridView.setColSorting("na,str,str,str");
-            dhxSuppliersDataGridView.setInitWidths("20,100,100,*");
-            dhxSuppliersDataGridView.setColAlign("center,left,left,left");
-            dhxSuppliersDataGridView.init();
-            dhxSuppliersDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxSuppliersDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxSuppliersDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        }
-        dhxSuppliersDataGridView.clearAll();
-        dhxSuppliersDataGridView.loadXML(dataUrl);
-
-
-    }
+    
 
     function refreshGrids(){
-        setupAgroPayInputsGrid(false);
+        setupSchemeInputsGrid(false);
         setupSchemeInputsGrid(false);
     }
 

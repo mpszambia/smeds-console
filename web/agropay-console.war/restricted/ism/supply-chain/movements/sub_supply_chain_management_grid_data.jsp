@@ -107,7 +107,6 @@
             destinationLocation = resultSet.getString("destinationLocation");
             qty = resultSet.getInt("qty");
             approval = resultSet.getString("dualControlStatus");
-            System.out.println("approval = " + approval);
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
 

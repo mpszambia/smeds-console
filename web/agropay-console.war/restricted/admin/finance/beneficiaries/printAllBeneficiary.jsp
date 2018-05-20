@@ -439,7 +439,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
                     processVehicleSearchOutcome(xml,vehicleRegistration)

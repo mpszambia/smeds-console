@@ -38,7 +38,6 @@
         }
         List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(organizationId).getPayload().getValues();
         for (Location location : locations) {
-
             map = new HashMap<String,String>();
             map.put("id",location.getLocationId());
             map.put("name",location.getLocationName());

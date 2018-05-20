@@ -168,7 +168,7 @@
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");

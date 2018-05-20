@@ -200,14 +200,14 @@
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === '4') {
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var uoms = JSON.parse(json);
                         var arr = [];

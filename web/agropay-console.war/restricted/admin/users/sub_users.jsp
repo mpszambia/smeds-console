@@ -188,9 +188,11 @@
 			} break;
 
 			case "btnNewUser":{
-				var targetURL = "<c:url value="NewUserWizard/Step1.jsp"/>";
+			    var width = screen.availWidth*0.5;
+			    var height = screen.availHeight*0.5;
+				var targetURL = "<c:url value="add_user_form.jsp"/>";
 				var title = 'New user creation';
-				launchDHXWindow(550, 440, targetURL, 0, title);
+				launchDHXWindow(width, height, targetURL, 0, title);
 			} break;
 
 			case controlPanelButton :{

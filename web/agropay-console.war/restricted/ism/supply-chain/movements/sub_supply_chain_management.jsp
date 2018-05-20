@@ -177,7 +177,7 @@
 
             case 'btnCreateTransfer' :
             {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="stockTransferForm.jsp"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="stockTransferFormExternal.jsp"/> ");
             }
                 break;
             case 'btnAddStock' :

@@ -321,7 +321,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     moduleProgressOff();
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -329,7 +329,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var newValue = resultList[1];
-                        if (code == 0) {
+                        if (code === 0) {
                             //update successful, refresh satellite grid
                             displayDealerDetails(productId);
                         }else{
@@ -364,14 +364,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trimAll();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === 0) {
                                 //update successful, refresh satellite grid
                                 field.style.display = "none";
                                 updateHtmlField(field,newValue,"Html");

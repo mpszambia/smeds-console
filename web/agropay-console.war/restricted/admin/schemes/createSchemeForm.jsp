@@ -4,6 +4,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.SchemeType" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
@@ -48,6 +49,7 @@
 
         List<FinancialProduct> financialProducts = financialProductResource.getAllProducts().getPayload().getValues();
         List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getAllCommoditiesByTrader(currentUser.getOrganizationId()).getPayload().getValues();
+        List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
 
         String location = "";
 
@@ -55,6 +57,7 @@
         pageContext.setAttribute("schemeTypes", SchemeType.values());
         pageContext.setAttribute("schemeOwner", schemeOwner);
         pageContext.setAttribute("commodities", commodities);
+        pageContext.setAttribute("organizations", organizationList);
         pageContext.setAttribute("financialProducts", financialProducts);
         pageContext.setAttribute("url", schemeCreationUrl);
         pageContext.setAttribute("currentUser", currentUser);
@@ -68,6 +71,8 @@
     <form method="POST" action="${url}" name="createSchemeForm" id="createSchemeForm" class="mpsform">
         <input type="hidden" name="ownerId" id="ownerId" value="${schemeOwner}"/>
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
+        <input type="hidden" name="commodityId" id="commodityId" value="-1"/>
+        <input type="hidden" name="schemeCapital" id="schemeCapital" value="0"/>
         <c:set var="iFrameSrc" value="/html/blank.html"/>
         <iframe name="codeframe" src="<c:url value="${iFrameSrc}" />"
                 style="position: absolute; top: 0; left: 0; width: 0; height: 0; display:none"></iframe>
@@ -92,7 +97,7 @@
                             <legend>Scheme Creation Form</legend>
                             <hr width="100%" size="1" style="color:green;" align="center">
                             <table>
-                                <tr>
+                                <%--<tr>
                                     <td width="40%" align="right">
                                         <label for="commodityId">Scheme Commodity:<em><font
                                                 color="red">*</font></em></label>
@@ -108,7 +113,24 @@
                                             </c:forEach>
                                         </select>
                                     </td>
-                                </tr>
+                                </tr>--%>
+                                    <tr>
+                                      <td width="40%" align="right">
+                                          <label for="schemeOwnerId">Scheme Owner:<em><font
+                                                  color="red">*</font></em></label>
+                                      </td>
+                                      <td align="left">
+                                          <select tabindex="2"
+                                                  id="schemeOwnerId"
+                                                  name="schemeOwnerId"
+                                                  class="textfield_effect">
+                                              <option value="">-Select Scheme Owner-</option>
+                                              <c:forEach items="${organizations}" var="organization">
+                                                  <option value="${organization.organizationId}">${organization.organizationName}</option>
+                                              </c:forEach>
+                                          </select>
+                                      </td>
+                                  </tr>
                                 <tr>
                                     <td width="40%" align="right">
                                         <label for="schemeName">Scheme Name:<em><font
@@ -142,7 +164,7 @@
                                         </select>
                                     </td>
                                 </tr>
-                                <tr>
+                                <%--<tr>
                                     <td width="40%" align="right">
                                         <label for="schemeCreditProduct">Scheme Credit Product:<em><font
                                                 color="red">*</font></em></label>
@@ -158,8 +180,8 @@
                                             </c:forEach>
                                         </select>
                                     </td>
-                                </tr>
-                                <tr>
+                                </tr>--%>
+                                <%--<tr>
                                     <td width="40%" align="right">
                                         <label for="schemeCapital">Scheme Capital: K<em><font
                                                 color="red">*</font></em></label>
@@ -170,11 +192,10 @@
                                                class="textfield_effect"
                                                name="schemeCapital"
                                                id="schemeCapital"
-                                               <%--onkeyup="restrictToAlphaNumericUpper(this);"--%>
                                                onfocus="highlight(event);"
                                                 />
                                     </td>
-                                </tr>
+                                </tr>--%>
 
                             </table>
                         </FIELDSET>
@@ -199,12 +220,14 @@
 
 
     function createScheme(){
-        var schemeName, schemeCapital, commodityIdField,commodityId;
+        var schemeName, schemeCapital, commodityIdField,commodityId,schemeOwnerId;
         schemeName = document.getElementById("schemeName").value;
         schemeCapital = document.getElementById("schemeCapital").value;
-        commodityIdField = document.getElementById("commodityId");
-        commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;
-        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeName="+schemeName+"&schemeCapital="+schemeCapital+"&commodityId="+commodityId;
+        commodityId = document.getElementById("commodityId").value;
+        schemeOwnerId = document.getElementById("schemeOwnerId").value;
+        /*commodityIdField = document.getElementById("commodityId");
+        commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;*/
+        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId="+schemeOwnerId+"&schemeName="+schemeName+"&schemeCapital="+schemeCapital+"&commodityId="+commodityId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function() {

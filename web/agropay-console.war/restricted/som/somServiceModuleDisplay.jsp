@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Module" %>
+<%@ page import="com.ads.agropay.persistence.security.views.ModuleApplication" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.List" %>
@@ -61,7 +62,6 @@
          try {
               Role role = null;
               String accessModules = "";
-              String module = "";
               if(currentUser!=null){
                   role = currentUser.getCurrentRole();
                    if(role!=null){
@@ -69,32 +69,33 @@
                    }
                   }
                if(accessModules!=null && accessModules.length()>0 ){
-               List<Module> serviceModules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getApplicationModules("som").getPayload().getValues();
+               Module module = ConsoleApplicationCore.getInstance().getServiceModulesResource().getModuleWithApplications("som").getPayload();
+               List<ModuleApplication>  moduleApplications = module.getModuleApplications();
                 int counter = 0;
                 String homeModule = "0";
                 boolean homeModuleDynamic = false;
                 String homeModuleUrl = "";
                 pageContext.setAttribute("contextPath",request.getContextPath());
-                for(Module serviceModule:serviceModules){
-                if(serviceModule.isActive()){
-                     if(serviceModule.getDisplayOrder()==0){//thi is the first module we display
-                        homeModule = ""+serviceModule.getModuleCode();
-                        homeModuleUrl = serviceModule.getModuleUrl();
-                        homeModuleDynamic = serviceModule.isDynamic();
+                for(ModuleApplication moduleApplication:moduleApplications){
+                if(moduleApplication.isActive()){
+                     if(moduleApplication.getDisplayOrder()==0){//thi is the first module we display
+                        homeModule = ""+moduleApplication.getCode();
+                        homeModuleUrl = moduleApplication.getUrl();
+                        homeModuleDynamic = moduleApplication.isDynamic();
                     }
 
                     //now we see if this user's role is authorized to view this module
-                    if(accessModules.contains(serviceModule.getModuleCode())){
+                    if(accessModules.contains(moduleApplication.getCode())){
 
-                    pageContext.setAttribute("icon",serviceModule.getModuleIcon());
-                    pageContext.setAttribute("description",serviceModule.getModuleDescription());
-                    pageContext.setAttribute("name",serviceModule.getModuleName());
-                    pageContext.setAttribute("code",serviceModule.getModuleCode());
-                    pageContext.setAttribute("id",serviceModule.getModuleCode());
-                    pageContext.setAttribute("url",serviceModule.getModuleUrl());
-                    pageContext.setAttribute("dynamic",serviceModule.isDynamic());
+                    pageContext.setAttribute("icon",moduleApplication.getIcon());
+                    pageContext.setAttribute("description",moduleApplication.getDescription());
+                    pageContext.setAttribute("name",moduleApplication.getName());
+                    pageContext.setAttribute("code",moduleApplication.getCode());
+                    pageContext.setAttribute("id",moduleApplication.getCode());
+                    pageContext.setAttribute("url",moduleApplication.getUrl());
+                    pageContext.setAttribute("dynamic",moduleApplication.isDynamic());
                     pageContext.setAttribute("counter",counter);
-                    pageContext.setAttribute("applicationName",serviceModule.getApplication());
+                    pageContext.setAttribute("moduleCode",module.getCode());
                     pageContext.setAttribute("homeModule",homeModule);
                     pageContext.setAttribute("homeModuleDynamic",homeModuleDynamic);
                     pageContext.setAttribute("homeModuleUrl",homeModuleUrl);
@@ -118,7 +119,7 @@
         if('${counter}'>0){
             dhxDataView.select('${homeModule}_${homeModuleDynamic}');
         }
-        parent.displayApplication('${applicationName}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
+        parent.displayApplication('${moduleCode}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
 
     }
 
@@ -126,17 +127,17 @@
      *
      * @param moduleId
      * @param image
-     * @param moduleName
+     * @param moduleCode
      * @param description
      * @param targetUrl
      */
-    function addServiceModule(moduleId, image, moduleName, description, targetUrl) {
-        moduleURLArray[moduleName] = targetUrl;
-        moduleImageArray[moduleName] = image;
+    function addServiceModule(moduleId, image, moduleCode, description, targetUrl) {
+        moduleURLArray[moduleCode] = targetUrl;
+        moduleImageArray[moduleCode] = image;
         dhxDataView.add({
             id: moduleId,
             Image: imagePath + image,
-            ModuleName: moduleName,
+            ModuleName: moduleCode,
             Description: description
         });
     }
@@ -149,9 +150,9 @@
      */
     function onItemClick(itemId, ev, html) {
 
-        var moduleName = dhxDataView.get(itemId).ModuleName;
-        var moduleUrl = moduleURLArray[moduleName];
-        var moduleIcon = moduleImageArray[moduleName];
+        var moduleCode = dhxDataView.get(itemId).ModuleName;
+        var moduleUrl = moduleURLArray[moduleCode];
+        var moduleIcon = moduleImageArray[moduleCode];
         var dynamic;
         if(itemId.indexOf("true")>0){//true will be at the end of itemId
             dynamic = true;
@@ -159,7 +160,7 @@
             dynamic = false;
         }
         moduleUrl = moduleUrl +"?moduleIcon="+moduleIcon;
-        parent.displayApplication('${applicationName}',itemId, moduleUrl,dynamic);
+        parent.displayApplication('${moduleCode}',itemId, moduleUrl,dynamic);
     }
 
     /**
@@ -170,9 +171,9 @@
      */
     function onMouseOver(itemId, ev, html) {
         newColor = "#f5f5dc";
-        var moduleName = dhxDataView.get(itemId).ModuleName;
+        var moduleCode = dhxDataView.get(itemId).ModuleName;
 
-        var moduleContainer = document.getElementById(moduleName);
+        var moduleContainer = document.getElementById(moduleCode);
         if (moduleContainer) {
             currentColor = moduleContainer.currentStyle.background;
             moduleContainer.style.background = newColor;
@@ -187,8 +188,8 @@
      * @param html
      */
     function onMouseOut(itemId, ev, html) {
-        var moduleName = dhxDataView.get(itemId).ModuleName;
-        var moduleContainer = document.getElementById(moduleName);
+        var moduleCode = dhxDataView.get(itemId).ModuleName;
+        var moduleContainer = document.getElementById(moduleCode);
         if (moduleContainer) {
             moduleContainer.style.background = "transparent";
         }

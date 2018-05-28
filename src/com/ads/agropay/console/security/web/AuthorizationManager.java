@@ -1,6 +1,7 @@
 package com.ads.agropay.console.security.web;
 
 
+import com.ads.agropay.persistence.security.views.Module;
 import com.ads.agropay.persistence.security.views.Role;
 import com.ads.agropay.persistence.security.views.User;
 
@@ -21,5 +22,7 @@ public interface AuthorizationManager {
     public boolean isUserAuthorized(User user, String uri);
 
     public Hashtable<String, Role> getSystemRoles();
+
+    public Hashtable<String,Module> getSystemModules();
 
 }

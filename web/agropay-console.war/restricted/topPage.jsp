@@ -205,10 +205,6 @@
         <td width="50%" >&nbsp;&nbsp;
             <nobr>You are logged on as '<span id="identity"
                                               align="left">${currentUser.firstName} ${currentUser.lastName}</span>' | ${currentRole.roleName} | ${stationName} - ${parentOrganizationName}
-               <%-- <ul>
-                    <li>${currentUser.firstName} ${currentUser.lastName}</li>
-                    <li>${stationName}</li>
-                </ul>--%>
             </nobr>
         </td>
         <td width="50%" nowrap>&nbsp;</td>

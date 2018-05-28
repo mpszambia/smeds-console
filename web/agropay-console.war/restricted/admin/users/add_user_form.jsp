@@ -34,8 +34,6 @@
 
         }
 
-
-
         function doOnUnload() {
             contactForm.unload();
             contactForm = null;

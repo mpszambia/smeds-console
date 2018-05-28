@@ -81,8 +81,9 @@
             topCell.fixSize(true, true);
         }
 
-        function displayApplication(applicationName,moduleId, moduleUrl,dynamic) {
-            if(applicationName=='admin') {
+        function displayApplication(applicationCode,moduleId, moduleUrl,dynamic) {
+            
+            if(applicationCode==='admin') {
                 if (loadedAdminApplications[moduleId] == null) { //if not loaded yet
                     //load it
                     loadedAdminApplications[moduleId] = moduleUrl;
@@ -98,7 +99,7 @@
                 //adminCell.showView(moduleId);
 
 
-            }else if(applicationName=='ctm') {
+            }else if(applicationCode==='ctm') {
 
                 if (loadedCTMApplications[moduleId] == null) { //if not loaded yet
                     //load it
@@ -111,7 +112,7 @@
                 }
                 ctmCell.view(moduleId).setActive();
 
-            }else if(applicationName=='ism'){
+            }else if(applicationCode==='ism'){
 
                 if (loadedISMApplications[moduleId] == null) {
                     loadedISMApplications[moduleId] = moduleUrl;
@@ -123,7 +124,7 @@
                 }
                 ismCell.view(moduleId).setActive();
 
-            }else if(applicationName=='fsm'){
+            }else if(applicationCode==='fsm'){
 
                 if (loadedFSMApplications[moduleId] == null) {
                     loadedFSMApplications[moduleId] = moduleUrl;
@@ -134,7 +135,7 @@
                     fsmCell.view(moduleId).attachURL(moduleUrl);
                 }
                 fsmCell.view(moduleId).setActive();
-            }else if(applicationName=='som'){
+            }else if(applicationCode==='som'){
 
                 if (loadedSOMApplications[moduleId] == null) {
                     loadedSOMApplications[moduleId] = moduleUrl;
@@ -168,7 +169,7 @@
                 dhxTabbar.addTab("adminTab", "Administration", "120px");
                 dhxTabbar.addTab("ismTab", "Input Supply Management", "160px");
                 dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
-                dhxTabbar.addTab("fsmTab", "Credit Services Management", "200px");
+                dhxTabbar.addTab("fsmTab", "Financial Services Management", "200px");
                 dhxTabbar.addTab("somTab", "Scheme Management", "160px");
                 dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -222,35 +223,35 @@
         function setUpADMINApplicationsCell(name,tabbedPane) {
             adminCell = tabbedPane.cells('b');
             adminCell.showHeader();
-            adminCell.setText(name+' Application Version ${version}');
+            adminCell.setText(name+' Module Version ${version}');
 
         }
 
         function setUpCTMApplicationsCell(name,tabbedPane) {
             ctmCell = tabbedPane.cells('b');
             ctmCell.showHeader();
-            ctmCell.setText(name+' Application Version ${version}');
+            ctmCell.setText(name+' Module Version ${version}');
 
         }
 
         function setUpSOMApplicationsCell(name,tabbedPane) {
             schemeOperatorCell = tabbedPane.cells('b');
             schemeOperatorCell.showHeader();
-            schemeOperatorCell.setText(name+' Application Version ${version}');
+            schemeOperatorCell.setText(name+' Module Version ${version}');
 
         }
 
         function setUpFSMApplicationsCell(name,tabbedPane) {
             fsmCell = tabbedPane.cells('b');
             fsmCell.showHeader();
-            fsmCell.setText(name+' Application Version ${version}');
+            fsmCell.setText(name+' Module Version ${version}');
 
         }
 
         function setUpISMApplicationsCell(name,tabbedPane) {
             ismCell = tabbedPane.cells('b');
             ismCell.showHeader();
-            ismCell.setText(name+' Application Version ${version}');
+            ismCell.setText(name+' Module   Version ${version}');
 
         }
 

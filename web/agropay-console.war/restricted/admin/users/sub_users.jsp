@@ -188,7 +188,7 @@
 			} break;
 
 			case "btnNewUser":{
-			    var width = screen.availWidth*0.5;
+			    var width = screen.availWidth*0.75;
 			    var height = screen.availHeight*0.5;
 				var targetURL = "<c:url value="add_user_form.jsp"/>";
 				var title = 'New user creation';

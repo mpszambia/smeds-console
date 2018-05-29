@@ -1,6 +1,6 @@
-<%@ page import="com.mps.security.web.Location" %>
-<%@ page import="com.mps.security.web.LocationUtil" %>
-<%@ page import="com.mps.security.web.User" %>
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -11,7 +11,7 @@
 	User currentUser = (User)session.getAttribute(User.SessionAttributeName);
 	//we are going to change this user's current location.
 	String locationId = request.getParameter("locationId");
-	Location newLocation   = LocationUtil.getLocation(Long.valueOf(locationId));
+	Location newLocation = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(Long.parseLong(locationId)).getPayload();
 	currentUser.setLocation(newLocation);
 	currentUser.setLocationId(newLocation.getLocationId());
 	pageContext.setAttribute("currentUser",currentUser);

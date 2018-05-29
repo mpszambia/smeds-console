@@ -40,7 +40,7 @@
 			}
 		}
 
-		function deleteuser() {
+		function deleteUser() {
 			if (alertDlg(alertpath, 'dvuQuestion', "<b>Are you sure you want to delete this User?</b><br><br>Deleting a user is permanent and cannot be undone.", 0, 0, 'dvuYesNo', "", true) == "yes") {
 				var codeframe = parent.document.getElementById("codeframe");
 				codeframe.src = "ActionDeleteUser.jsp?id=<c:url value="${param.id}"/>";
@@ -61,6 +61,7 @@
 	 Role role = user.getAssignedRole();
 	pageContext.setAttribute("user", user);
 	pageContext.setAttribute("role", role);
+	session.setAttribute(User.class.getName(),user);
 %>
 <script>
 
@@ -115,16 +116,11 @@
 			<table class="findercontexttable" width="100%" border="0" cellspacing="0" cellpadding="2">
 				<tr>
 					<td>
-						<b><c:out value="${user.lastName}, ${user.firstName}"/></b>
+						<b><c:out value=" ${user.firstName} ${user.lastName}"/></b>
 					</td>
 					<td rowspan="3" width="70" align="center" valign="top">
 						<img src="<c:url value="/images/modIcons/user1_information.png"/>" width="48" height="48"
 						     border="0"><br>
-					</td>
-				</tr>
-				<tr>
-					<td>
-						&nbsp;
 					</td>
 				</tr>
 				<tr>
@@ -190,6 +186,43 @@
 									                                                                                     value="${user.creationDate}"/></td>
 								</c:forEach>
 							</tr>
+                            <tr>
+                                <td style="border-right: 1px #9CBEE7 solid;" width=20><img
+                                        src="<c:url value="/images/icons/masks.gif"/>" width="16" height="16"></td>
+                                <td>&nbsp;<a onclick="launchDHXWindow(420, 400, 'ChangeUserRole.jsp?id=<c:out value="${param.id}"/>', 0, 'Edit User\'s Role');" title="Edit this user's User Role">Edit
+                                    User Role</a></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right: 1px #9CBEE7 solid;" width=20><img
+                                        src="<c:url value="/images/icons/user1_information.gif"/>" width="16" height="16">
+                                </td>
+                                <td>&nbsp;<a onclick="launchDHXWindow(420, 290, 'EditUser.jsp?id=<c:out value="${param.id}"/>', 0, 'Edit User');" title="Edit/view the personal information for this user.">Edit
+                                    User Information</a></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right: 1px #9CBEE7 solid;" width=20><img
+                                        src="<c:url value="/images/icons/user1_monitor.gif"/>" width="16" height="16"></td>
+                                <td>&nbsp;<a onclick="launchDHXWindow(400, 245, 'ChangePassword.jsp?id=<c:out value="${param.id}"/>', 0, 'Change Password');" title="Change the password for this User">Change
+                                    Password</a></td>
+                            </tr>
+                            <c:if test="${user.active}">
+                                <tr>
+                                    <td style="border-right: 1px #9CBEE7 solid;" width=20><img
+                                            src="<c:url value="/images/icons/user1_lock.gif"/>" width="16" height="16">
+                                    </td>
+                                    <td>&nbsp;<a  href="ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=0" title="Remove this user's system access">De-active
+                                        account</a></td>
+                                </tr>
+                            </c:if>
+                            <c:if test="${! user.active}">
+                                <tr>
+                                    <td style="border-right: 1px #9CBEE7 solid;" width=20><img
+                                            src="<c:url value="/images/icons/user1_back.gif"/>" width="16" height="16">
+                                    </td>
+                                    <td>&nbsp;<a href="ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=1" title="Allow this user to access the system">Activate
+                                        account</a></td>
+                                </tr>
+                            </c:if>
 						</table>
 					</td>
 				</tr>
@@ -199,68 +232,6 @@
 </table>
 <%--</div>--%>
 <BR>
-
-<%--<div id="adminTasks">--%>
-<form action="" id="adminTasksForm">
-	<table style="cursor: hand;" onClick="toggle('ViewUserBox1');" width="100%" border="0" cellspacing="0"
-	       cellpadding="0">
-		<tr>
-			<td width="100%">
-				<div id="oFilterDIV" style="position:relative; top:0; left:0; width:100%; padding:2px; font:bold 8pt arial; color:black;
-                            filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=1, StartColorStr='#FFFFFF', EndColorStr='#9CBEE7')">
-					Administrative Tasks
-				</div>
-			</td>
-			<td bgcolor="#9CBEE7"><img style="position: relative; top: 2;"
-			                           src="<c:url value="/images/icons/toggle.gif"/>"
-			                           width="17" height="18"></td>
-		</tr>
-	</table>
-	<table id=ViewUserBox1 class="findercontexttableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
-		<tr>
-			<td>
-				<table class="findercontexttable" width="100%" border="0" cellspacing="0" cellpadding="2">
-					<tr>
-						<td style="border-right: 1px #9CBEE7 solid;" width=20><img
-								src="<c:url value="/images/icons/masks.gif"/>" width="16" height="16"></td>
-						<td>&nbsp;<a onclick="launchDHXWindow(420, 400, 'ChangeUserRole.jsp?id=<c:out value="${param.id}"/>', 0, 'Edit User\'s Role');" title="Edit this user's User Role">Edit
-						                                                                                                                                                                   User Role</a></td>
-					</tr>
-					<tr>
-						<td style="border-right: 1px #9CBEE7 solid;" width=20><img
-								src="<c:url value="/images/icons/user1_information.gif"/>" width="16" height="16">
-						</td>
-						<td>&nbsp;<a onclick="launchDHXWindow(420, 290, 'EditUser.jsp?id=<c:out value="${param.id}"/>', 0, 'Edit User');" title="Edit/view the personal information for this user.">Edit
-						                                                                                                                                                                            User Information</a></td>
-					</tr>
-					<tr>
-						<td style="border-right: 1px #9CBEE7 solid;" width=20><img
-								src="<c:url value="/images/icons/user1_monitor.gif"/>" width="16" height="16"></td>
-						<td>&nbsp;<a onclick="launchDHXWindow(400, 245, 'ChangePassword.jsp?id=<c:out value="${param.id}"/>', 0, 'Change Password');" title="Change the password for this User">Change
-						                                                                                                                                                                        Password</a></td>
-					</tr>
-					<c:if test="${user.active}">
-						<tr>
-							<td style="border-right: 1px #9CBEE7 solid;" width=20><img
-									src="<c:url value="/images/icons/user1_lock.gif"/>" width="16" height="16">
-							</td>
-							<td>&nbsp;<a  href="ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=0" title="Remove this user's system access">De-active
-							                                                                                                                             account</a></td>
-						</tr>
-					</c:if>
-					<c:if test="${! user.active}">
-						<tr>
-							<td style="border-right: 1px #9CBEE7 solid;" width=20><img
-									src="<c:url value="/images/icons/user1_back.gif"/>" width="16" height="16">
-							</td>
-							<td>&nbsp;<a href="ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=1" title="Allow this user to access the system">Activate
-							                                                                                                                                account</a></td>
-						</tr>
-					</c:if>
-				</table>
-			</td>
-		</tr>
-	</table>
 </form>
 <%--</div>--%>
 </body>

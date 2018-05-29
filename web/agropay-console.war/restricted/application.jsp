@@ -12,6 +12,7 @@
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Role currentRole = currentUser.getCurrentRole();
+
     pageContext.setAttribute("currentUser", currentUser);
     pageContext.setAttribute("currentRole", currentRole);
     String version = application.getInitParameter("Version");
@@ -169,7 +170,7 @@
                 dhxTabbar.addTab("adminTab", "Administration", "120px");
                 dhxTabbar.addTab("ismTab", "Input Supply Management", "160px");
                 dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
-                dhxTabbar.addTab("fsmTab", "Financial Services Management", "200px");
+                dhxTabbar.addTab("fsmTab", "Credit Services Management", "200px");
                 dhxTabbar.addTab("somTab", "Scheme Management", "160px");
                 dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 

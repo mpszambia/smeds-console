@@ -169,13 +169,13 @@
 							</tr>
 							<tr>
 								<sql:query var="userData">
-									select locationName, city, province from locations where locationId = ?
+									select locationName, townName from locations l, towns t where l.townId = t.townId and locationId = ?
 									<sql:param value="${user.locationId}"/>
 								</sql:query>
 								<c:forEach items="${userData.rows}" var="location">
 									<td valign="top">Location:</td>
 									<td><c:out
-											value="${location.locationName}, ${location.city}, ${location.province}"/></td>
+											value="${location.locationName}, ${location.townName}"/></td>
 								</c:forEach>
 							</tr>
 							<tr>

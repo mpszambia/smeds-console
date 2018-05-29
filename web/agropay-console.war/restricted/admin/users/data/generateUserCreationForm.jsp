@@ -7,10 +7,12 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Module" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
+<%@ page import="java.util.List" %>
 <%@ taglib prefix="util" uri="mps-util" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -23,6 +25,7 @@
     response.addHeader("Pragma", "no-cache");
     Connection connection = DatabaseConnector.getConnection();
     // define variables from incoming values
+    List<Module> modules = (List<Module>) session.getAttribute("modules");
 
     Statement statement = null;
     ResultSet resultSet = null;
@@ -32,6 +35,7 @@
         // Execute the query
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationsQuery);
+
 
         String organizationName = "";
         String organizationId = "";
@@ -58,43 +62,6 @@
         out.println("<item type=\"combo\" label=\"Location\" name=\"locations\"  offsetLeft=\"15\" inputWidth=\"360\" >");
         out.write("</item>");
         /*End location setup*/
-        /*New column*/
-        out.println("<item type=\"newcolumn\" />");
-        /*Start the modules here*/
-        out.println("<item type=\"fieldset\" name=\"admin\" inputWidth=\"250\" label=\"Administration\">");
-        out.println("<item type=\"checkbox\" name=\"type\" labelWidth=\"auto\" position=\"label-right\" checked=\"true\" label=\"Administration Module\" >");
-        out.println("<item type=\"checkbox\" checked=\"true\" position=\"label-right\" labelWidth=\"auto\" label=\"Home\"/>");
-        out.println("</item>");
-        out.println("</item>");
-
-        out.println("<item type=\"newcolumn\" />");
-        out.println("<item type=\"fieldset\" name=\"ism\" inputWidth=\"250\" label=\"Input Management\">");
-        out.println("<item type=\"checkbox\" name=\"type\" labelWidth=\"auto\" position=\"label-right\" checked=\"true\" label=\"Input Management Module\" >");
-        out.println("<item type=\"checkbox\" checked=\"true\" position=\"label-right\" labelWidth=\"auto\" label=\"Home\"/>");
-        out.println("</item>");
-        out.println("</item>");
-
-        out.println("<item type=\"newcolumn\" />");
-        out.println("<item type=\"fieldset\" name=\"ctm\" inputWidth=\"250\" label=\"Commodity Management\">");
-        out.println("<item type=\"checkbox\" name=\"type\" labelWidth=\"auto\" position=\"label-right\" checked=\"true\" label=\"Commodity Management Module\" >");
-        out.println("<item type=\"checkbox\" checked=\"true\" position=\"label-right\" labelWidth=\"auto\" label=\"Home\"/>");
-        out.println("</item>");
-        out.println("</item>");
-
-        out.println("<item type=\"newcolumn\" />");
-        out.println("<item type=\"fieldset\" name=\"csm\" inputWidth=\"250\" label=\"Credit Management\">");
-        out.println("<item type=\"checkbox\" name=\"type\" labelWidth=\"auto\" position=\"label-right\" checked=\"true\" label=\"Credit Management Module\" >");
-        out.println("<item type=\"checkbox\" checked=\"true\" position=\"label-right\" labelWidth=\"auto\" label=\"Home\"/>");
-        out.println("</item>");
-        out.println("</item>");
-
-        out.println("<item type=\"newcolumn\" />");
-        out.println("<item type=\"fieldset\" name=\"smm\" inputWidth=\"250\" label=\"Scheme Management\">");
-        out.println("<item type=\"checkbox\" name=\"type\" labelWidth=\"auto\" position=\"label-right\" checked=\"true\" label=\"Scheme Management Module\" >");
-        out.println("<item type=\"checkbox\" checked=\"true\" position=\"label-right\" labelWidth=\"auto\" label=\"Home\"/>");
-        out.println("</item>");
-        out.println("</item>");
-       
         out.write("</items>");
     }catch(Exception ex){
         ex.printStackTrace();

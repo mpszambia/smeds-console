@@ -59,22 +59,20 @@
 	}
 
 	function refreshWindow(contextUrl) {
-
 		searchField = "";
 		loadUsers();
-		loadNoContext(contextUrl);
-
+		loadNoContext();
 		closeWindow();
 	}
 
 	function reloadUser(userId) {
 		searchField = "";
 		loadUsers();
-
 		displayUserDetails(userId);
 	}
 
-	function loadNoContext(contextUrl) {
+	function loadNoContext() {
+        var contextUrl = "<c:url value="NoContext.jsp"/>";
 		dhxLayoutCenter.cells("b").attachURL(contextUrl);
 	}
 
@@ -96,9 +94,9 @@
 	function setupModuleContentPane(layout) {
 		layout.cells("a").hideHeader();
 		layout.cells("b").hideHeader();
-		layout.cells("a").setWidth(260);
-		var contextUrl = "<c:url value="NoContext.jsp"/>";
-		loadNoContext(contextUrl);
+		var width = screen.availWidth*0.25;
+		layout.cells("a").setWidth(width);
+		loadNoContext();
 	}
 
 	function loadUsers() {
@@ -110,7 +108,16 @@
 	}
 
 	function displayUserDetails(userID) {
-		dhxLayoutCenter.cells("b").attachURL('ViewUser.jsp?id=' + userID);
+        var userDetailsLayout =  dhxLayoutCenter.cells("b").attachLayout("2E");
+        userDetailsLayout.cells("a").attachURL('<c:url value="ViewUser.jsp"/>?id=' + userID);
+        userDetailsLayout.cells("b").attachURL('<c:url value="set_user_permissions_form.jsp"/>');
+        userDetailsLayout.cells("a").setText("User Details");
+        userDetailsLayout.cells("b").setText("User Permissions");
+	}
+
+	function displayNewUserForm(){
+        var newUserUrl = "<c:url value="add_user_form.jsp"/>";
+        dhxLayoutCenter.cells("b").attachURL(newUserUrl);
 	}
 
 	function setupToolBar(toolbar) {
@@ -139,7 +146,6 @@
 
 		return true;
 	}
-
 
 	/**
 	 *
@@ -188,11 +194,7 @@
 			} break;
 
 			case "btnNewUser":{
-			    var width = screen.availWidth*0.75;
-			    var height = screen.availHeight*0.5;
-				var targetURL = "<c:url value="add_user_form.jsp"/>";
-				var title = 'New user creation';
-				launchDHXWindow(width, height, targetURL, 0, title);
+                displayNewUserForm();
 			} break;
 
 			case controlPanelButton :{
@@ -213,6 +215,10 @@
 			dhtmlxWin.allowResize();
 		else
 			dhtmlxWin.denyResize();
+	}
+
+	function closeUserCreationWindow(){
+        loadNoContext();
 	}
 
 </script>

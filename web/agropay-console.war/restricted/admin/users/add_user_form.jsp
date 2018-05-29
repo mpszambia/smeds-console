@@ -1,5 +1,12 @@
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Module" %>
+<%@ page import="java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
+<%
+    List<Module> modules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getAllModules().getPayload().getValues();
+    session.setAttribute("modules",modules);
+%>
 <head>
     <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>" type="text/css">
     <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/material/dhtmlx.css"/>" type="text/css">
@@ -29,7 +36,7 @@
             setupToolBar(toolbar);
 
             contactForm = myLayout.cells("a").attachForm();
-            contactForm.loadStruct("data/generateUserForm.jsp",userFormGenerated);
+            contactForm.loadStruct('<c:url value="data/generateUserCreationForm.jsp"/>',doOnUserFormGenerated);
             contactForm.setSkin("dhx_skyblue");
 
         }
@@ -37,11 +44,14 @@
         function doOnUnload() {
             contactForm.unload();
             contactForm = null;
+            parent.closeUserCreationWindow();
         }
 
-        function userFormGenerated(){
+        function doOnUserFormGenerated(){
             organizationsCombo = contactForm.getCombo("organizations");
             organizationsCombo.attachEvent("onChange", organizationSelected);
+            contactForm.attachEvent("onChange", addModuleAccess);
+
         }
 
         function organizationSelected(){
@@ -58,7 +68,13 @@
             }
         }
 
+        function addModuleAccess(value,state){
+            alert(value);
+        }
 
+        function addApplicationAccess(value,state){
+
+        }
 
         function setupToolBar(toolbar) {
 
@@ -79,7 +95,6 @@
 
             }else if (buttonId === 'btnCancel') {
                 doOnUnload();
-                parent.close();
             }
         }
 

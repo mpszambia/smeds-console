@@ -21,8 +21,9 @@
 
         InputCatalog inputCatalog = new InputCatalog();
         inputCatalog.setInputId(input.getInputId());
-        inputCatalog.setSupplierId(Long.valueOf(inputDistributor));
+        inputCatalog.setDistributorId(Long.valueOf(inputDistributor));
         inputCatalog.setCreatedBy(currentUser.getUserId());
+        inputCatalog.setCatalogPrice(0.00);
         inputCatalog.setActive(true);
 
         RestResponse<Long> restResponse = inputsResource.createInputCatalog(inputCatalog);

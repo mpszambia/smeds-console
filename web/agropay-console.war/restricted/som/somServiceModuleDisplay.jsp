@@ -1,7 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Module" %>
 <%@ page import="com.ads.agropay.persistence.security.views.ModuleApplication" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.List" %>
 <%--
@@ -60,16 +59,10 @@
 
         <%
          try {
-              Role role = null;
-              String accessModules = "";
-              if(currentUser!=null){
-                  role = currentUser.getCurrentRole();
-                   if(role!=null){
-                   accessModules = role.getAccessModules();
-                   }
-                  }
+             String accessModules = "";
+               accessModules = currentUser.getModuleApplicationCodes(Module.SCHEME_CODE);
                if(accessModules!=null && accessModules.length()>0 ){
-               Module module = ConsoleApplicationCore.getInstance().getServiceModulesResource().getModuleWithApplications("som").getPayload();
+               Module module = ConsoleApplicationCore.getInstance().getServiceModulesResource().getModuleWithApplications(Module.SCHEME_CODE).getPayload();
                List<ModuleApplication>  moduleApplications = module.getModuleApplications();
                 int counter = 0;
                 String homeModule = "0";

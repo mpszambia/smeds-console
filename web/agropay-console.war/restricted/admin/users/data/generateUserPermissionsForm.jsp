@@ -43,17 +43,24 @@
                 out.println("<item type=\"block\" inputWidth=\"250\" >");
                 out.println("<item type=\"checkbox\" name=\""+module.getCode()+"\" labelWidth=\"auto\" position=\"label-right\" checked=\""+checked+"\" label=\""+module.getName()+"\" >");
                 applications = module.getModuleApplications();
+                int rows = 0;
                 for (ModuleApplication moduleApplication : applications) {
                     if(moduleApplication.isActive()) {
                         checked = false;
                         for (UserPermission permission : permissions) {
-                            //is this module in the permissions already
+                            //is this module is in the permissions already
                             if (permission.getApplicationId() == moduleApplication.getApplicationId()) {
                                 checked = true;
                                 break;
                             }
                         }
-                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\"" + module.getModuleId() + "_" + moduleApplication.getApplicationId() + "\" position=\"label-right\" labelWidth=\"auto\" label=\"" + moduleApplication.getName() + "\"/>");
+                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\"" +module.getCode()+"_"+module.getModuleId() +"_"+moduleApplication.getCode()+"_" + moduleApplication.getApplicationId() + "\" position=\"label-right\" labelWidth=\"auto\" label=\"" + moduleApplication.getName() + "\"/>");
+                        rows++;
+                        if(rows>8){
+                            /*New column*/
+                            out.println("<item type=\"newcolumn\" />");
+                            rows = 0;
+                        }
                     }
                 }
             }

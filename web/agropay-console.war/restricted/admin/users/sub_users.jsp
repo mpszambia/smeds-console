@@ -113,6 +113,8 @@
         userDetailsLayout.cells("b").attachURL('<c:url value="set_user_permissions_form.jsp"/>');
         userDetailsLayout.cells("a").setText("User Details");
         userDetailsLayout.cells("b").setText("User Permissions");
+        var height = screen.availHeight * 0.4;
+        userDetailsLayout.cells("b").setHeight(height);
 	}
 
 	function displayNewUserForm(){

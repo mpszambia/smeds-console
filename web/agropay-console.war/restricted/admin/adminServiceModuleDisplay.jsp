@@ -1,7 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Module" %>
 <%@ page import="com.ads.agropay.persistence.security.views.ModuleApplication" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.List" %>
 <%--
@@ -54,17 +53,10 @@
 
         <%
          try {
-              Role role = null;
               String accessModules = "";
-
-              if(currentUser!=null){
-                  role = currentUser.getCurrentRole();
-                   if(role!=null){
-                   accessModules = role.getAccessModules();
-                   }
-                  }
+              accessModules = currentUser.getModuleApplicationCodes(Module.ADMIN_CODE);
                if(accessModules!=null && accessModules.length()>0 ){
-               Module module =  ConsoleApplicationCore.getInstance().getServiceModulesResource().getModuleWithApplications("admin").getPayload();
+               Module module =  ConsoleApplicationCore.getInstance().getServiceModulesResource().getModuleWithApplications(Module.ADMIN_CODE).getPayload();
                 List<ModuleApplication>  moduleApplications = module.getModuleApplications();
                 int counter = 0;
                 String homeModule = "0";
@@ -81,9 +73,7 @@
                     }
                     //now we see if this user's role is authorized to view this module
                     final String moduleCode = moduleApplication.getCode();
-
                     if(accessModules.contains(moduleCode)){
-
                     pageContext.setAttribute("icon",moduleApplication.getIcon());
                     pageContext.setAttribute("description",moduleApplication.getDescription());
                     pageContext.setAttribute("name",moduleApplication.getName());

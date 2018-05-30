@@ -170,7 +170,7 @@
                                                 name="productId"
                                                 size="1"
                                                 tabindex="2"
-                                                onchange="enableField('transferFrom');">
+                                                onchange="enableField('transferFrom');clearDynamicFields();">
                                             <option value="-1" selected>-Select Input-</option>
                                         </select>
                                     </td>
@@ -247,12 +247,18 @@
 <script>
 
     var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView;
-    var satelliteRecordsPerPage = 200;
-    var satellitePagesToDisplay = 10;
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
     var selectedProductId = 0;
     var contractMovement = true;
+
+    function clearDynamicFields(){
+        document.getElementById("stockStatus").innerHTML = "";
+        document.getElementById("stockStatus").innerText = "";
+        var transferFormField = document.getElementById("transferFrom");
+        transferFormField.value = -1;
+        
+    }
 
     function adjustRequiredFields(field){
         var contractSelectionField = document.getElementById("contractSelection");

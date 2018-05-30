@@ -84,7 +84,7 @@
     function loadSubOrderGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Vehicles");
+        dhxLayoutCenter.cells("a").setText("Terminals");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);

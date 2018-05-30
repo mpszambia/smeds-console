@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.persistence.security.views.Module" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%--
@@ -11,10 +12,18 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
     Role currentRole = currentUser.getCurrentRole();
+    String moduleCodes = currentUser.getModuleCodes();
 
     pageContext.setAttribute("currentUser", currentUser);
     pageContext.setAttribute("currentRole", currentRole);
+    pageContext.setAttribute("moduleCodes", moduleCodes);
+    pageContext.setAttribute("ADMIN_CODE", Module.ADMIN_CODE);
+    pageContext.setAttribute("ISM_CODE", Module.ISM_CODE);
+    pageContext.setAttribute("CTM_CODE", Module.CTM_CODE);
+    pageContext.setAttribute("SCHEME_CODE", Module.SCHEME_CODE);
+    pageContext.setAttribute("FSM_CODE", Module.FSM_CODE);
     String version = application.getInitParameter("Version");
     String applicationName = application.getInitParameter("applicationName");
     pageContext.setAttribute("version", version);
@@ -167,40 +176,73 @@
                 loadedSOMApplications = new Array();
 
                 dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
-                dhxTabbar.addTab("adminTab", "Administration", "120px");
-                dhxTabbar.addTab("ismTab", "Input Supply Management", "160px");
-                dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
-                dhxTabbar.addTab("fsmTab", "Credit Services Management", "200px");
-                dhxTabbar.addTab("somTab", "Scheme Management", "160px");
                 dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-                dhxAdminApplicationTab = dhxTabbar.cells('adminTab').attachLayout("2E");
-                setUpModuleRibbonCell("<c:url value="/restricted/admin/adminServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxAdminApplicationTab);
-                setUpADMINApplicationsCell('ADMIN', dhxAdminApplicationTab);
+                if(${moduleCodes.contains(ADMIN_CODE)}) {
+                    dhxTabbar.addTab("adminTab", "Administration", "120px");
+                }
+                if(${moduleCodes.contains(ISM_CODE)}) {
+                    dhxTabbar.addTab("ismTab", "Input Supply Management", "160px");
+                }
+                if(${moduleCodes.contains(CTM_CODE)}) {
+                    dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
+                }
+                if(${moduleCodes.contains(FSM_CODE)}) {
+                    dhxTabbar.addTab("fsmTab", "Credit Services Management", "200px");
+                }
+                if(${moduleCodes.contains(SCHEME_CODE)}) {
+                    dhxTabbar.addTab("somTab", "Scheme Management", "160px");
+                }
 
+                if(${moduleCodes.contains(ADMIN_CODE)}) {
+                    dhxAdminApplicationTab = dhxTabbar.cells('adminTab').attachLayout("2E");
+                    setUpModuleRibbonCell("<c:url value="/restricted/admin/adminServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxAdminApplicationTab);
+                    setUpADMINApplicationsCell('ADMIN', dhxAdminApplicationTab);
+                }
 
-                dhxCTMApplicationTab = dhxTabbar.cells('ctmTab').attachLayout("2E");
-                setUpModuleRibbonCell("<c:url value="/restricted/ctm/ctmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxCTMApplicationTab);
-                setUpCTMApplicationsCell('CTM', dhxCTMApplicationTab);
+                if(${moduleCodes.contains(ISM_CODE)}) {
+                    dhxISMApplicationTab = dhxTabbar.cells('ismTab').attachLayout("2E");
+                    setUpModuleRibbonCell("<c:url value="/restricted/ism/ismServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxISMApplicationTab);
+                    setUpISMApplicationsCell('ISM', dhxISMApplicationTab);
+                }
 
-                dhxISMApplicationTab = dhxTabbar.cells('ismTab').attachLayout("2E");
-                setUpModuleRibbonCell("<c:url value="/restricted/ism/ismServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxISMApplicationTab);
-                setUpISMApplicationsCell('ISM', dhxISMApplicationTab);
+                if(${moduleCodes.contains(CTM_CODE)}) {
+                    dhxCTMApplicationTab = dhxTabbar.cells('ctmTab').attachLayout("2E");
+                    setUpModuleRibbonCell("<c:url value="/restricted/ctm/ctmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxCTMApplicationTab);
+                    setUpCTMApplicationsCell('CTM', dhxCTMApplicationTab);
+                }
 
-                dhxFSMApplicationTab = dhxTabbar.cells('fsmTab').attachLayout("2E");
-                setUpModuleRibbonCell("<c:url value="/restricted/fsm/fsmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxFSMApplicationTab);
-                setUpFSMApplicationsCell('FSM', dhxFSMApplicationTab);
+                if(${moduleCodes.contains(FSM_CODE)}) {
+                    dhxFSMApplicationTab = dhxTabbar.cells('fsmTab').attachLayout("2E");
+                    setUpModuleRibbonCell("<c:url value="/restricted/fsm/fsmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxFSMApplicationTab);
+                    setUpFSMApplicationsCell('FSM', dhxFSMApplicationTab);
+                }
 
-                dhxSOMApplicationTab = dhxTabbar.cells('somTab').attachLayout("2E");
-                setUpModuleRibbonCell("<c:url value="/restricted/som/somServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxSOMApplicationTab);
-                setUpSOMApplicationsCell('SM', dhxSOMApplicationTab);
+                if(${moduleCodes.contains(SCHEME_CODE)}) {
+                    dhxSOMApplicationTab = dhxTabbar.cells('somTab').attachLayout("2E");
+                    setUpModuleRibbonCell("<c:url value="/restricted/som/somServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxSOMApplicationTab);
+                    setUpSOMApplicationsCell('SM', dhxSOMApplicationTab);
+                }
 
                 /*run the following code to make both tabs look good*/
-                dhxTabbar.setTabActive('adminTab');
-                dhxTabbar.setTabActive('ctmTab');
-                dhxTabbar.setTabActive('ismTab');
-                dhxTabbar.setTabActive('fsmTab');
-                dhxTabbar.setTabActive('somTab');
+                if(${moduleCodes.contains(ADMIN_CODE)}) {
+                    dhxTabbar.setTabActive('adminTab');
+                }
+
+                if(${moduleCodes.contains(ISM_CODE)}) {
+                    dhxTabbar.setTabActive('ismTab');
+                }
+
+                if(${moduleCodes.contains(CTM_CODE)}) {
+                    dhxTabbar.setTabActive('ctmTab');
+                }
+
+                if(${moduleCodes.contains(FSM_CODE)}) {
+                    dhxTabbar.setTabActive('fsmTab');
+                }
+                if(${moduleCodes.contains(SCHEME_CODE)}) {
+                    dhxTabbar.setTabActive('somTab');
+                }
 
                 setActiveTab(dhxTabbar);
                 dhxTabbar.attachEvent("onSelect", setActiveTabCookie);

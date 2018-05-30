@@ -20,15 +20,17 @@
     User targetUser = (User) session.getAttribute(User.class.getName());
     try {
         UserResource userResource = ConsoleApplicationCore.getInstance().getUserResource();
-        String moduleCode = request.getParameter("moduleCode");
-        if(moduleCode!=null && moduleCode.contains("_")) {
-            String[] values = moduleCode.split("_");
-            Long moduleId = Long.valueOf(values[0]);
-            Long applicationId = Long.valueOf(values[1]);
+        String compositeIdentifier = request.getParameter("moduleCode");
+        if(compositeIdentifier!=null && compositeIdentifier.contains("_")) {
+            String[] values = compositeIdentifier.split("_");
+            String moduleCode = values[0];
+            Long moduleId = Long.valueOf(values[1]);
+            String applicationCode = values[2];
+            Long applicationId = Long.valueOf(values[3]);
             Boolean register = Boolean.valueOf(request.getParameter("state"));
             RestResponse<Long> creationResponse = null;
             //register this provider on the scheme
-            boolean completed = userResource.updateUserPermission(moduleId, applicationId,targetUser.getUserId(),register, currentUser.getUserId());
+            boolean completed = userResource.updateUserPermission(moduleCode,moduleId, applicationCode,applicationId,targetUser.getUserId(),register, currentUser.getUserId());
             if(completed) {
                 output = "0|Success";
             } else {

@@ -86,7 +86,7 @@
         function setUpPageTopCell(mainLayout) {
             topCell = mainLayout.cells('a');
             topCell.attachURL("<c:url value="/restricted/topPage.jsp"/>");
-            topCell.setText("AIMS::AgroPay Information Management System");
+            topCell.setText("AIMS::Agropay Information Management System");
             topCell.setHeight(topCellHeight);
             topCell.fixSize(true, true);
         }

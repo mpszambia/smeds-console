@@ -126,7 +126,7 @@
                                 <tr>
                                     <td colspan="2" align="right">
                                         <p align="left" style="display:block; color:red;">
-                                            [<span id="vehiclePlate"></span>] is not in AgroPay. Please create the
+                                            [<span id="vehiclePlate"></span>] is not in Agropay. Please create the
                                             beneficiary.
                                         </p>
                                     </td>

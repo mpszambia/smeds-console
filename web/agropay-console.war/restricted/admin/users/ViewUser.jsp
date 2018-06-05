@@ -147,18 +147,12 @@
 								<td colspan="2">
 									<ul>
 										<sql:query var="systemModuleData">
-											select r.roleName,defaultRole from roles r, user_roles u
-											where r.roleId = u.roleId and u.userId = ? and u.latest = true
-											order by defaultRole desc
+											select r.roleName from roles r, user_roles u
+											where r.roleId = u.roleId and u.userId = ? and u.active = true
 											<sql:param value="${user.userId}"/>
 										</sql:query>
 										<c:forEach items="${systemModuleData.rows}" var="userRole">
-										<c:set var="isDefault" value=""/>
-										<c:if test="${userRole.defaultRole}">
-											<c:set var="isDefault" value="*"/>
-										</c:if>
-										<li><c:out value="${userRole.roleName} "/><b><font color="red"><c:out
-												value="${isDefault}"/></font></b>
+										<li><c:out value="${userRole.roleName} "/><b><font color="red"></font></b>
 											</c:forEach>
 									</ul>
 								</td>

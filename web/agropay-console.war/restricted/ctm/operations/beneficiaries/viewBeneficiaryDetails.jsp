@@ -169,7 +169,7 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.addButton('btnRegister', 0, "Open E-Money Account", "credit_card-add.png", "credit_card-add-disabled.png");
-        toolbar.setItemToolTip('btnRegister', 'Open an AgroPay E-Money account');
+        toolbar.setItemToolTip('btnRegister', 'Open an Agropay E-Money account');
         toolbar.addSeparator("sep", 1);
         toolbar.disableItem("btnRegister");
         toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", "button_close.gif");

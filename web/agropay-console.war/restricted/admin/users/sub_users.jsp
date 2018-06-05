@@ -41,6 +41,7 @@
 <script>
 	var dhxModuleLayout;
 	var dhxLayoutCenter;
+	var dhxUserPermissionsTabBar;
 	var dhxToolbar;
 	var dhtmlxWin;
 	var dhxWins;
@@ -110,12 +111,22 @@
 	function displayUserDetails(userID) {
         var userDetailsLayout =  dhxLayoutCenter.cells("b").attachLayout("2E");
         userDetailsLayout.cells("a").attachURL('<c:url value="ViewUser.jsp"/>?id=' + userID);
-        userDetailsLayout.cells("b").attachURL('<c:url value="set_user_permissions_form.jsp"/>');
+        dhxUserPermissionsTabBar =  userDetailsLayout.cells("b").attachTabbar();
+        setupPermissionsTabbar();
         userDetailsLayout.cells("a").setText("User Details");
-        userDetailsLayout.cells("b").setText("User Permissions");
         var height = screen.availHeight * 0.4;
         userDetailsLayout.cells("b").setHeight(height);
 	}
+
+	function setupPermissionsTabbar(){
+        dhxUserPermissionsTabBar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+        dhxUserPermissionsTabBar.addTab("applicationsTab", "Application Permissions", "240px");
+        dhxUserPermissionsTabBar.addTab("roleAssignmentTab", "Role Assignment", "240px");
+        dhxUserPermissionsTabBar.cells("applicationsTab").attachURL('<c:url value="set_user_permissions_form.jsp"/>');
+        dhxUserPermissionsTabBar.cells("roleAssignmentTab").attachURL('<c:url value="set_user_roles_form.jsp"/>');
+        dhxUserPermissionsTabBar.setTabActive('roleAssignmentTab');
+        dhxUserPermissionsTabBar.setTabActive('applicationsTab');
+    }
 
 	function displayNewUserForm(){
         var newUserUrl = "<c:url value="add_user_form.jsp"/>";

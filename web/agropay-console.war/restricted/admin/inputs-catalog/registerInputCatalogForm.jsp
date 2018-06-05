@@ -68,7 +68,7 @@
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                         <legend>Input Catalog Data Entry Form</legend>
                         <ul>
-                            <li>Add an input to the Input Catalog that an agent or distributor may carry and sell to other organizations on AgroPay.</li>
+                            <li>Add an input to the Input Catalog that an agent or distributor may carry and sell to other organizations on Agropay.</li>
                             <li>The organization may carry and sell this input to other organizations on Agropay.</li>
                             <li>Select the manufacturer from the list.</li>
                             <li>Select the input from the list.</li>

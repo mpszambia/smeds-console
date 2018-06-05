@@ -53,7 +53,7 @@
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows Agro-Dealers registered on AgroPay.</li>
+                            <li> The grid shows Agro-Dealers registered on Agropay.</li>
                             <li> You can sort the Agro-Dealers using the column header.</li>
                             <li> A green icon shows the Agro-Dealer is active.</li>
                             <li> Select an Agro-Dealer you would like to view in detail.</li>

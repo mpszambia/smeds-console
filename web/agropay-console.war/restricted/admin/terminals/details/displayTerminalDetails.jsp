@@ -216,8 +216,8 @@
     </p>
     <ul>
         <li>This organization's Head Office is not configured.</li>
-        <li>Please set the Head Office location within AgroPay.</li>
-        <li>Assign it location GPS coordinates using the AgroPay Terminal assigned to this location.</li>
+        <li>Please set the Head Office location within Agropay.</li>
+        <li>Assign it location GPS coordinates using the Agropay Terminal assigned to this location.</li>
     </ul>
 </div>
 <br>

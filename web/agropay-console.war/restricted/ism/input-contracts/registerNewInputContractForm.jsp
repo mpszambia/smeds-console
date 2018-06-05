@@ -483,7 +483,7 @@
 
 
     /**
-     *  This method returns the inputs that a given supplier has registered on AgroPay.
+     *  This method returns the inputs that a given supplier has registered on Agropay.
      *  The inputs are sitting in the Inputs Catalog table, implying the supplier offers them for sale,
      *  hence this contract of type DISTRIBUTION,
      *

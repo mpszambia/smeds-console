@@ -80,7 +80,7 @@
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                         <legend>Input Data Entry Form</legend>
                         <ul>
-                            <li>Add an input that an organization may use internally, and not sell to others on AgroPay.</li>
+                            <li>Add an input that an organization may use internally, and not sell to others on Agropay.</li>
                         </ul>
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>

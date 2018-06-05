@@ -77,7 +77,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;New AgroPay Input</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Agropay Input</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
@@ -127,7 +127,7 @@
                                 <tr>
                                     <td colspan="2" align="right">
                                         <p align="left" style="display:block; color:red;">
-                                            [<span id="beneficiaryNrc"></span>] is not in AgroPay. Please create the
+                                            [<span id="beneficiaryNrc"></span>] is not in Agropay. Please create the
                                             beneficiary.
                                         </p>
                                     </td>

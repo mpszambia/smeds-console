@@ -72,7 +72,7 @@
     function loadAgroPayFarmersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("AgroPay Registered Farmers");
+        dhxLayoutCenter.cells("a").setText("Agropay Registered Farmers");
         var url = unregisteredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }

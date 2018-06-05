@@ -180,7 +180,7 @@
 
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRegister', 8, "Register Contract", "add_button.png", "add_button_off.png");
-        toolbar.setItemToolTip('btnRegister', 'Register a new contract on AgroPay');
+        toolbar.setItemToolTip('btnRegister', 'Register a new contract on Agropay');
 
 
 

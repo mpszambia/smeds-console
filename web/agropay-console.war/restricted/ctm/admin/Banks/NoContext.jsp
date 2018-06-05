@@ -48,7 +48,7 @@
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li>Use the Bank Administration Module to manage banks within AgroPay.</li>
+                            <li>Use the Bank Administration Module to manage banks within Agropay.</li>
                         </ul>
                     </td>
                 </tr>

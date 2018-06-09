@@ -35,7 +35,7 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        Role role = currentUser.getCurrentRole();
+        Role role = currentUser.getRole();
         Boolean global = false;
         if(role.getRoleType()== RoleType.ADMIN){
             global = true;

@@ -8,7 +8,7 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-    Role role = currentUser.getCurrentRole();
+    Role role = currentUser.getRole();
     pageContext.setAttribute("currentUser", currentUser);
     pageContext.setAttribute("currentRole", role);
     Location userLocation = currentUser.getLocation();

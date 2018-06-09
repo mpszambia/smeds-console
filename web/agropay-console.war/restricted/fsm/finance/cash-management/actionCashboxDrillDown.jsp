@@ -31,7 +31,7 @@
     Boolean isCentralUser = false;
     //Central users can perform cash management on the branch vault
     //Non central users perform cash management on their cash box
-    if (currentUser.isAdminUser() || currentUser.isManager() || currentUser.getCurrentRole().isCentralRole()) {
+    if (currentUser.isAdminUser() || currentUser.isManager() || currentUser.getRole().isCentralRole()) {
         isCentralUser = true;
     }
 

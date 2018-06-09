@@ -30,7 +30,7 @@
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-    Role role = currentUser.getCurrentRole();
+    Role role = currentUser.getRole();
 
 
     // define variables from incoming columnValuesArray

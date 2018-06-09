@@ -41,7 +41,7 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        Role currentRole = currentUser.getCurrentRole();
+        Role currentRole = currentUser.getRole();
 
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
         List<Organization> inputSuppliers = new ArrayList<Organization>();

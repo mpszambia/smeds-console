@@ -31,7 +31,7 @@
 
 
         OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
-        Role currentRole = currentUser.getCurrentRole();
+        Role currentRole = currentUser.getRole();
         if (currentRole != null && currentRole.getRoleId() > 0) {
             hasCashBox = currentRole.isCashBoxRequired();
             managesVault = currentRole.isManagesVault();

@@ -82,7 +82,7 @@
     User createdBy = ConsoleApplicationCore.getInstance().getUser(user.getCreatedBy());
     Role role = null;
     try {
-        role = user.getAssignedRole();
+        role = user.getRole()();
         pageContext.setAttribute("user", user);
         pageContext.setAttribute("role", role);
         pageContext.setAttribute("currentUser", currentUser);

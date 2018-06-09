@@ -56,7 +56,7 @@
 
         connection = DatabaseConnector.getConnection();
 
-        Role currentRole = currentUser.getCurrentRole();
+        Role currentRole = currentUser.getRole();
         if (currentRole != null && currentRole.getRoleId() > 0) {
             isConsultant = currentRole.isCashBoxRequired();
             managesVault = currentRole.isManagesVault();

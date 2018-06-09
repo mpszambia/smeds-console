@@ -17,7 +17,7 @@
     Boolean global = false;
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-    Role role = currentUser.getCurrentRole();
+    Role role = currentUser.getRole();
     String addAction = "Add Participant";
     if(role.getRoleType()== RoleType.ADMIN){
         global = true;

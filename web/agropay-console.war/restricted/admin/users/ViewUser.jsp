@@ -58,7 +58,7 @@
 <%
 	Long id = new Long(request.getParameter("id"));
 	 User user = ConsoleApplicationCore.getInstance().getUserResource().getUserById(id);
-	 Role role = user.getAssignedRole();
+	 Role role = user.getRole();
 	pageContext.setAttribute("user", user);
 	pageContext.setAttribute("role", role);
 	session.setAttribute(User.class.getName(),user);

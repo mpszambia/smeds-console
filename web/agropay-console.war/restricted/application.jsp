@@ -13,7 +13,7 @@
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
-    Role currentRole = currentUser.getCurrentRole();
+    Role currentRole = currentUser.getRole();
     String moduleCodes = currentUser.getModuleCodes();
 
     pageContext.setAttribute("currentUser", currentUser);

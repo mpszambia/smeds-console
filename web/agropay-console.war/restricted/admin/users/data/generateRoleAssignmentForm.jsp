@@ -25,8 +25,7 @@
     RoleResource resource = ConsoleApplicationCore.getInstance().getRoleResource();
     List<Role> activeRoles = resource.getActiveRoles().getPayload().getValues();
     User targetUser = (User) session.getAttribute(User.class.getName());
-    Role assignedRole = targetUser.getAssignedRole();
-
+    Role role = targetUser.getRole();
     boolean checked = false;
     try{
         out.println("<items>");
@@ -36,7 +35,7 @@
         for (Role activeRole : activeRoles) {
             checked = false;
             //is this role already assigned to this user?
-            if(activeRole.getRoleId()==assignedRole.getRoleId()){
+            if(activeRole.getRoleId()== role.getRoleId()){
                 checked = true;
             }
             out.println("<item type=\"radio\" name=\"role\" value=\""+activeRole.getRoleId()+"\" labelWidth=\"auto\" position=\"label-right\" checked=\""+checked+"\" label=\""+activeRole.getRoleName()+"\" >");

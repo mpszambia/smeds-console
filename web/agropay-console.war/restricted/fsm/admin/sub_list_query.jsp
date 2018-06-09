@@ -25,7 +25,7 @@
 //    out.println("<rows total_count='" + count + "' pos='" + posStart + "'>");
     out.write("<rows>");
 
-    if (currentUser.isAdminUser() || currentUser.getCurrentRole().isCentralRole()) {
+    if (currentUser.isAdminUser() || currentUser.getRole().isCentralRole()) {
         out.println("<row id='manageusers'>");
         out.println("<cell>");
         out.println("Manage users");

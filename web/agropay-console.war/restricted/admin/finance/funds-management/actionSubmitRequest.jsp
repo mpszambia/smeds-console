@@ -27,7 +27,7 @@
         cashBoxType = request.getParameter("cashBoxType");
         boolean mobileCashbox = CashBoxType.resolve(cashBoxType).equals(CashBoxType.MOBILE);
 
-        Role currentRole = currentUser.getCurrentRole();
+        Role currentRole = currentUser.getRole();
         if (currentRole != null && currentRole.getRoleId() > 0) {
             hasCashBox = currentRole.isCashBoxRequired();
             managesVault = currentRole.isManagesVault();

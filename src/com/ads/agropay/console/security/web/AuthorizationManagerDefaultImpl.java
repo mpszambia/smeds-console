@@ -55,7 +55,7 @@ public class AuthorizationManagerDefaultImpl {
      * @return
      */
     public boolean isUserAuthorized(User user, String uri) {
-        long roleId = user.getCurrentRole().getRoleId();
+        long roleId = user.getRole().getRoleId();
         //if user is one of the roles in the role table, then okay
         for (Role role : this.systemRoles.values()) {
             if (role.getRoleId() == roleId) {

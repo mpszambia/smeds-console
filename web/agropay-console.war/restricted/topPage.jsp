@@ -61,57 +61,7 @@
             closeWins();
         }
 
-        function switchLocation() {
-            if (setBy == null) {
-                isLoad = !isLoad;
-                parent.setSearchBar(isLoad);
-            }
-            else if (setBy == "locationSwitch") {
-                isLoad = !isLoad;
-                parent.setSearchBar(isLoad);
-            }
-            else if ((setBy == "roleSwitch" || setBy == "passwordSwitch") && !isLoad) {
-                isLoad = !isLoad;
-                parent.setSearchBar(isLoad);
-            }
 
-            if (isLoad) {
-                document.getElementById('divLocationSwitch').style.display = "block";
-                document.getElementById('divRoleSwitch').style.display = "none";
-                document.getElementById('divPasswordSwitch').style.display = "none";
-                setBy = "locationSwitch";
-            }
-            else {
-                document.getElementById('divLocationSwitch').style.display = "none";
-            }
-        }
-
-        function switchRole() {
-
-            if (setBy == null) {
-                isLoad = !isLoad;
-                parent.setSearchBar(isLoad);
-            }
-            else if (setBy == "roleSwitch") {
-                isLoad = !isLoad;
-                parent.setSearchBar(isLoad);
-            }
-            else if ((setBy == "locationSwitch" || setBy == "passwordSwitch") && !isLoad) {
-                isLoad = !isLoad;
-                parent.setSearchBar(isLoad);
-            }
-
-
-            if (isLoad) {
-                document.getElementById('divRoleSwitch').style.display = "block";
-                document.getElementById('divLocationSwitch').style.display = "none";
-                document.getElementById('divPasswordSwitch').style.display = "none";
-                setBy = "roleSwitch";
-            }
-            else {
-                document.getElementById('divRoleSwitch').style.display = "none";
-            }
-        }
 
         function switchPasswordChange() {
 

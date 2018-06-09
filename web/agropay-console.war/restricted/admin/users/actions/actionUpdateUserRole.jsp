@@ -1,8 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.RoleResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.UserRoleResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.UserResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.security.views.UserRole" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -20,27 +18,16 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     User targetUser = (User) session.getAttribute(User.class.getName());
     try {
-        RoleResource roleResource = ConsoleApplicationCore.getInstance().getRoleResource();
-        UserRoleResource userRoleResource = ConsoleApplicationCore.getInstance().getUserRoleResource();
+        UserResource userResource = ConsoleApplicationCore.getInstance().getUserResource();
         String roleId = request.getParameter("roleId");
         if(roleId!=null) {
-            UserRole userRole = new UserRole();
-            userRole.setActive(true);
-            userRole.setCreatedBy(currentUser.getUserId());
-            userRole.setRoleId(Long.parseLong(roleId));
-            userRole.setUserId(targetUser.getUserId());
-            Boolean register = Boolean.valueOf(request.getParameter("state"));
-            if(register){
-                userRoleResource.clearUserRoles(targetUser.getUserId());
-            }
-            String completed = roleResource.createUserRole(userRole);
-            System.out.println("completed = " + completed);
-           /* if(completed) {
+            int result = userResource.updateUserRole(targetUser.getUserId(), Long.parseLong(roleId),currentUser.getUserId());
+            if(result>0) {
                 output = "0|Success";
             } else {
                 //some disaster at the db end
-                output = "4|Failed to update permission" ;
-            }*/
+                output = "4|Failed to update role" ;
+            }
         }
 
     }catch (Exception ex) {

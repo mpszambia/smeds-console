@@ -170,7 +170,7 @@
 							</tr>
 							<tr>
 								<sql:query var="createdData">
-									select firstName,lastName from users where userId = ? and latest = true
+									select firstName,lastName from users where userId = ?
 									<sql:param value="${user.createdBy}"/>
 								</sql:query>
 								<c:forEach items="${createdData.rows}" var="creator">

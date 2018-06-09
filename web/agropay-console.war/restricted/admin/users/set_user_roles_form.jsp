@@ -51,7 +51,6 @@
         }
 
         function updateUserRole(fieldName, value, state){
-            alert(state);
             if(fieldName.indexOf('role') !== -1 && state) {
                 var url = "<c:url value="./actions/actionUpdateUserRole.jsp"/>?roleId=" + value + "&state=" + state;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -67,6 +66,7 @@
                                 //update successful, refresh grid
                             } else {
                                 //not successful with update, notify user
+                                alert('Role change not successful');
                             }
                         }
                     }

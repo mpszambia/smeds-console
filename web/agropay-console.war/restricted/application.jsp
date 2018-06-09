@@ -15,6 +15,7 @@
 
     Role currentRole = currentUser.getRole();
     String moduleCodes = currentUser.getModuleCodes();
+    System.out.println("moduleCodes = " + moduleCodes);
 
     pageContext.setAttribute("currentUser", currentUser);
     pageContext.setAttribute("currentRole", currentRole);

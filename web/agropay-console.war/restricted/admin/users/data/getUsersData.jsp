@@ -55,7 +55,7 @@
 	String userQuery = "select u.userId, r.roleName, u.firstName, u.lastName,u.username, u.accountEnabled  " +
 			"from (users u left join user_roles ur on u.userId = ur.userId) " +
 			"left join roles r on r.roleId = ur.roleId " +
-			"where u.userId != 0 and u.firstName <> 'SYSTEM' and u.latest = true ";
+			"where u.userId != 0 and u.firstName <> 'SYSTEM'  ";
 
 
 	if(filterData){

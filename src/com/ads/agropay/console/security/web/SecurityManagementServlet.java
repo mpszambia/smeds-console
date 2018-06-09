@@ -64,7 +64,6 @@ public class SecurityManagementServlet extends HttpServlet {
 
     @Override
     public void init(ServletConfig servletConfig) throws ServletException {
-
         log.info("SecurityManagementServlet.init");
         super.init(servletConfig);
         if (servletConfig != null) {
@@ -79,9 +78,8 @@ public class SecurityManagementServlet extends HttpServlet {
         }
     }
 
-    
-    protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+    protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         log.info("SecurityManagementServlet.service");
         boolean activeSession = false;
         String methodCall = request.getRequestURI();
@@ -93,9 +91,7 @@ public class SecurityManagementServlet extends HttpServlet {
             } catch (ActiveSessionException ase) {
                 activeSession = true;
                 log.error(ase.getMessage());
-            } catch (SessionCreationException e) {
-                e.printStackTrace();
-            } catch (AuthenticationException e) {
+            } catch (SessionCreationException | AuthenticationException e) {
                 e.printStackTrace();
             }
         } else if (methodCall.contains(logOutCall)) {
@@ -111,114 +107,82 @@ public class SecurityManagementServlet extends HttpServlet {
      */
     private void loginUser(HttpServletRequest request) throws AuthenticationException, ActiveSessionException, SessionCreationException, AuthenticationException {
         long start = System.currentTimeMillis();
-
         String userName, pwd = null;
         pwd = request.getParameter("password");
         userName = request.getParameter("username");
-
         log.info("SecurityManagementServlet.loginUser [" + userName + "]");
-
         User validUser = this.authenticateUser(request);
         if (validUser != null) {
             if (validUser.isAccountLocked()) {
                 //User account is locked
                 //create the session for the user
                 sessionManager.createSession(request, validUser);
-
             } else if (validUser.isValidUser()) {
-                  ArrayList<LoginAttempt> failedAttempts = userLoginService.getUnsuccessfulLoginAttempts(validUser.getUserName());
-
+                ArrayList<LoginAttempt> failedAttempts = userLoginService.getUnsuccessfulLoginAttempts(validUser.getUserName());
                 if (failedAttempts != null && failedAttempts.size() > 0) {
                     userLoginService.deActivateLoginAttempts(validUser.getUserName());
                 }
-
                 //create the session for the user
                 sessionManager.createSession(request, validUser);
-
             } else {
-
                 String lockUserAccounts = getServletContext().getInitParameter("LockUserAccounts");
                 lockUserAccounts = (lockUserAccounts != null) ? lockUserAccounts : "1";
                 /**
                  * Lock user account
                  */
-
                 pwd = sessionManager.encryptPassword(pwd);
-
                 lockUserAccount(request, pwd, userName, validUser, lockUserAccounts);
             }
         }
         long end = System.currentTimeMillis();
         long processingTime = end - start;
         log.info("loginUser() processing time for [" + userName + "] = " + processingTime + " ms.");
-
     }
 
     private void lockUserAccount(HttpServletRequest request, String pwd, String userName, User validUser, String lockUserAccounts) {
-
-        log.info("SecurityManagementServlet.lockUserAccount");
-
+        log.info("SecurityManagementServlet.lockUserAccount["+pwd+","+userName+","+lockUserAccounts+"]");
         try {
-
             /*BeanFactory ourFactory = BeanFactory.getInstance();
             UserInterface userBean = (UserInterface) ourFactory.getBean(UserBean.class);
             LoginAttemptInterface loginAttemptBean = (LoginAttemptInterface) ourFactory.getBean(LoginAttemptBean.class);*/
-
             if (lockUserAccounts.equals(SecurityConstants.LOCK_USER_ACCOUNTS_TRUE)) {
-
-
                 LoginAttempt loginAttempt = new LoginAttempt();
-
                 User user = userLoginService.getUserByUserName(userName);
-
                 long loginAttemptId = -1;
-
                 loginAttempt.setAttemptId(loginAttemptId);
                 loginAttempt.setUsername(userName);
                 loginAttempt.setPwd(pwd);
                 loginAttempt.setActive(true);
-
                 if (user != null && user.getUserId() > 1) {
-
                     loginAttempt.setAttemptError(SecurityConstants.BAD_PASSWORD);
                     log.info(" ***** BAD PASSWORD **** ");
-
                 } else {
                     loginAttempt.setAttemptError(SecurityConstants.BAD_USERNAME);
                     log.info(" ***** BAD USERNAME **** ");
                 }
-
                 unsuccessfulAttempts = userLoginService.getUnsuccessfulLoginAttemptsCount(userName);
-
                 unsuccessfulAttempts++;
-
                 String loginAttemptLimit = getServletContext().getInitParameter("LoginAttemptLimit");
                 loginAttemptLimit = (loginAttemptLimit != null && !loginAttemptLimit.trim().equals("")) ? loginAttemptLimit : "0";
                 maxAttempt = Integer.parseInt(loginAttemptLimit.trim());
-
                 if (unsuccessfulAttempts <= maxAttempt) {
                     loginAttempt.setAttemptCount(unsuccessfulAttempts);
                     loginAttempt.setAttemptTime(new Timestamp(System.currentTimeMillis()));
                     userLoginService.createLoginAttempt(loginAttempt);
                 }
-
-
                 if (loginAttempt.getAttemptError().trim().equalsIgnoreCase(SecurityConstants.BAD_PASSWORD) && unsuccessfulAttempts >= maxAttempt) {
                     userLoginService.lockUserAccount(user);
-
                     /**
                      * Notify user and administrator about that the account has been locked
                      *
                      */
                     sendAccountLockedNotification(request, user, loginAttempt);
                 }
-
             }
 
         } catch (Exception ex) {
             ex.printStackTrace();
         }
-
     }
 
     /**
@@ -227,7 +191,6 @@ public class SecurityManagementServlet extends HttpServlet {
      * @param loginAttempt
      */
     private void sendAccountLockedNotification(HttpServletRequest request, User validUser, LoginAttempt loginAttempt) {
-
         log.info("SecurityManagementServlet.sendAccountLockedNotification");
 /*
 
@@ -351,9 +314,7 @@ public class SecurityManagementServlet extends HttpServlet {
      * @param request
      */
     private void logOutUser(HttpServletRequest request) {
-
         log.info("SecurityManagementServlet.logOutUser");
-
         sessionManager.invalidateSession(request);
     }
 
@@ -363,29 +324,22 @@ public class SecurityManagementServlet extends HttpServlet {
      */
     private User authenticateUser(HttpServletRequest request) throws AuthenticationException, ActiveSessionException {
         log.info("SecurityManagementServlet.authenticateUser");
-
         User user = null;
-
         String pwd = request.getParameter("password");
         String username = request.getParameter("username");
-
         if (pwd != null && username != null) {
             if (userLoginService.isUserLoggedIn(username)) {
                 sessionManager.deRegisterSession(username);
             }
             user = userLoginService.authenticateUser(username, pwd);
-
         } else {
             user = null;
         }
-
         return user;
     }
 
     private User getSessionUser(HttpServletRequest request) {
-
         log.info("SecurityManagementServlet.getSessionUser");
-
         User user = null;
         HttpSession session = request.getSession(false);
         if (session != null) {
@@ -393,7 +347,6 @@ public class SecurityManagementServlet extends HttpServlet {
         }
         return user;
     }
-
     /**
      * Determines where to send the user to given the user's request
      *
@@ -404,9 +357,7 @@ public class SecurityManagementServlet extends HttpServlet {
      */
     private void forwardToTargetPage(String methodCall, HttpServletRequest request, HttpServletResponse response, boolean activeSession) {
         log.info("SecurityManagementServlet.forwardToTargetPage");
-
         String targetPage = "";
-
         if (methodCall.contains(loginCall)) {
             User user = getSessionUser(request);
             if (user != null && user.isValidUser() && !user.isAccountLocked() && !activeSession) {
@@ -417,16 +368,12 @@ public class SecurityManagementServlet extends HttpServlet {
             } else {
                 targetPage = this.loginPage + "?error=Invalid+username+or+password.";
             }
-
-
         } else if (methodCall.contains(logOutCall)) {
             targetPage = this.logOutPage;
         }
-
         try {
             String contextPath = request.getContextPath();
             response.sendRedirect(contextPath + targetPage);
-
         } catch (Exception e) {
             e.printStackTrace();
         }

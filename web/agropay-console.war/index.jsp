@@ -127,7 +127,7 @@
                            <%-- <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
                                  alt="First National Bank" title="First National Bank">--%>
                             <img src="<c:url value="/images/agropay-logo.png"/>" align="right"
-                                 alt="AgroPay~Agrobusiness Digital Intelligence" title="AgroPay~Agrobusiness Digital Intelligence">
+                                 alt="Agropay~Agro-business Digital Intelligence" title="Agropay~Agro-business Digital Intelligence">
                            <%-- <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
                                  alt="Cargill" title="Cargill">
                             <img src="<c:url value="/images/clients/nwk-logo.png"/>" align="right"

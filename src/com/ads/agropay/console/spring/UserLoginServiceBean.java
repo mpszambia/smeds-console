@@ -85,7 +85,9 @@ public class UserLoginServiceBean implements UserLoginServiceInterface {
 
     @Override
     public User getUserByUserName(String userName) {
-        return null;
+        User user = new User();
+        user = userResource.getUser(userName);
+        return user;
     }
 
     @Override

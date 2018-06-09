@@ -14,7 +14,7 @@
             Display name to be used in the Application
         </description>
         <param-name>applicationName</param-name>
-        <param-value>AgroPay Information System</param-value>
+        <param-value>Agropay Information System</param-value>
     </context-param>
     <context-param>
         <description>
@@ -27,7 +27,7 @@
         <param-name>contextConfigLocation</param-name>
         <param-value>/WEB-INF/applicationContext.xml</param-value>
     </context-param>
-              <!--email settings-->
+    <!--email settings-->
     <context-param>
         <description>
             The SMTP Host
@@ -54,7 +54,7 @@
             Display name for the email account used to send mail
         </description>
         <param-name>DisplayName</param-name>
-        <param-value>AgroPay</param-value>
+        <param-value>Agropay</param-value>
     </context-param>
     <context-param>
         <description>
@@ -116,7 +116,7 @@
         <servlet-class>com.ads.agropay.console.security.web.SecurityManagementServlet</servlet-class>
         <init-param>
             <param-name>applicationName</param-name>
-            <param-value>Mobile Payment Solutions | AgroPay</param-value>
+            <param-value>Mobile Payment Solutions | Agropay</param-value>
         </init-param>
         <init-param>
             <param-name>applicationHome</param-name>

@@ -325,14 +325,9 @@ public class ConsoleApplicationCore {
                 ur.setUserId(userId);
                 ur.setRoleId(roleId);
                 ur.setRole(role);
-                if (temp.equalsIgnoreCase(defaultRole))
-                    ur.setDefaultRole(true);
-                else
-                    ur.setDefaultRole(false);
-                ur.setLatest(true);
                 ur.setActive(true);
                 ur.setCreatedBy(creator.getUserId());
-                ur.setCreationDate(new Timestamp(System.currentTimeMillis()));
+                ur.setCreationTime(new Timestamp(System.currentTimeMillis()));
 
                 roleResource.createUserRole(ur);
             }

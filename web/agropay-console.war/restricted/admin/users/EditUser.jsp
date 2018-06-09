@@ -1,5 +1,4 @@
-<%@ page import="com.mps.security.web.User" %>
-<%@ page import="com.mps.security.web.UserUtil" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -28,28 +27,28 @@
     <script language="javascript">
 
         function echeck(str) {
-            var at = "@"
-            var dot = "."
-            var lat = str.indexOf(at)
-            var lstr = str.length
-            var ldot = str.indexOf(dot)
+            var at = "@";
+            var dot = ".";
+            var lat = str.indexOf(at);
+            var lstr = str.length;
+            var ldot = str.indexOf(dot);
 
-            if (str.indexOf(at) == -1 || str.indexOf(at) == 0 || str.indexOf(at) == lstr) {
+            if (str.indexOf(at) === -1 || str.indexOf(at) === 0 || str.indexOf(at) === lstr) {
                 return false
             }
-            if (str.indexOf(dot) == -1 || str.indexOf(dot) == 0 || str.indexOf(dot) == lstr) {
+            if (str.indexOf(dot) === -1 || str.indexOf(dot) === 0 || str.indexOf(dot) === lstr) {
                 return false
             }
-            if (str.indexOf(at, (lat + 1)) != -1) {
+            if (str.indexOf(at, (lat + 1)) !== -1) {
                 return false
             }
-            if (str.substring(lat - 1, lat) == dot || str.substring(lat + 1, lat + 2) == dot) {
+            if (str.substring(lat - 1, lat) === dot || str.substring(lat + 1, lat + 2) === dot) {
                 return false
             }
-            if (str.indexOf(dot, (lat + 2)) == -1) {
+            if (str.indexOf(dot, (lat + 2)) === -1) {
                 return false
             }
-            if (str.indexOf(" ") != -1) {
+            if (str.indexOf(" ") !== -1) {
                 return false
             }
             return true;
@@ -111,7 +110,7 @@
     <%-- End toolbar container--%>
     <%
         Long id = new Long(request.getParameter("id"));
-        User user = UserUtil.getUser(id.longValue());
+        User user = (User) session.getAttribute(User.class.getName());
         pageContext.setAttribute("user", user);
     %>
     <table class="controlbox" width="100%">

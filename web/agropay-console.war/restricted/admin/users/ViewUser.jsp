@@ -141,23 +141,6 @@
 								</td>
 							</tr>
 							<tr>
-								<td valign="top" colspan="2">Assigned Roles:&nbsp;</td>
-							</tr>
-							<tr>
-								<td colspan="2">
-									<ul>
-										<sql:query var="systemModuleData">
-											select r.roleName from roles r, user_roles u
-											where r.roleId = u.roleId and u.userId = ? and u.active = true
-											<sql:param value="${user.userId}"/>
-										</sql:query>
-										<c:forEach items="${systemModuleData.rows}" var="userRole">
-										<li><c:out value="${userRole.roleName} "/><b><font color="red"></font></b>
-											</c:forEach>
-									</ul>
-								</td>
-							</tr>
-							<tr>
 								<sql:query var="userData">
 									select locationName, townName from locations l, towns t where l.townId = t.townId and locationId = ?
 									<sql:param value="${user.locationId}"/>
@@ -180,12 +163,7 @@
 									                                                                                     value="${user.creationDate}"/></td>
 								</c:forEach>
 							</tr>
-                            <tr>
-                                <td style="border-right: 1px #9CBEE7 solid;" width=20><img
-                                        src="<c:url value="/images/icons/masks.gif"/>" width="16" height="16"></td>
-                                <td>&nbsp;<a onclick="launchDHXWindow(420, 400, 'ChangeUserRole.jsp?id=<c:out value="${param.id}"/>', 0, 'Edit User\'s Role');" title="Edit this user's User Role">Edit
-                                    User Role</a></td>
-                            </tr>
+
                             <tr>
                                 <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                         src="<c:url value="/images/icons/user1_information.gif"/>" width="16" height="16">
@@ -208,7 +186,7 @@
                                         account</a></td>
                                 </tr>
                             </c:if>
-                            <c:if test="${! user.active}">
+                            <c:if test="${user.accountLocked || ! user.accountEnabled}">
                                 <tr>
                                     <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                             src="<c:url value="/images/icons/user1_back.gif"/>" width="16" height="16">

@@ -120,12 +120,13 @@
 
 	function setupPermissionsTabbar(){
         dhxUserPermissionsTabBar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-        dhxUserPermissionsTabBar.addTab("applicationsTab", "Application Permissions", "240px");
         dhxUserPermissionsTabBar.addTab("roleAssignmentTab", "Role Assignment", "240px");
+        dhxUserPermissionsTabBar.addTab("applicationsTab", "Application Assignment", "240px");
         dhxUserPermissionsTabBar.cells("applicationsTab").attachURL('<c:url value="set_user_permissions_form.jsp"/>');
         dhxUserPermissionsTabBar.cells("roleAssignmentTab").attachURL('<c:url value="set_user_roles_form.jsp"/>');
-        dhxUserPermissionsTabBar.setTabActive('roleAssignmentTab');
         dhxUserPermissionsTabBar.setTabActive('applicationsTab');
+        dhxUserPermissionsTabBar.setTabActive('roleAssignmentTab');
+
     }
 
 	function displayNewUserForm(){

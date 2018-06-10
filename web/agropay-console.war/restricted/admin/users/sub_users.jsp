@@ -75,6 +75,7 @@
 	function loadNoContext() {
         var contextUrl = "<c:url value="NoContext.jsp"/>";
 		dhxLayoutCenter.cells("b").attachURL(contextUrl);
+        refreshUserList();
 	}
 
 	function closeWindow() {

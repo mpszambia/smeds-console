@@ -155,6 +155,7 @@
                         var code = resultList[0];
                         if (code === '0') {
                             //update successful, refresh grid
+                            refreshGrid();
                         } else {
                             //not successful with update, notify user
                             alert(resultList[1]);
@@ -166,6 +167,9 @@
             ajaxRequest.send(null);
         }
 
+        function refreshGrid(){
+           parent.loadNoContext();
+        }
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnSave') {

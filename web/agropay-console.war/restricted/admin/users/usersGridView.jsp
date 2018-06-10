@@ -31,17 +31,13 @@
 	var dataURL = "<c:url value="/restricted/admin/users/data/getUsersData.jsp"/>";
 
 	function setupUsersGrid() {
-
-
 		dhxDataGridView = new dhtmlXGridObject('gridbox');
-
-		dhxDataGridView.setHeader("Agropay Users");
+		dhxDataGridView.setHeader("&nbsp;,Organization,Name,Username,Role");
 		dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
 		dhxDataGridView.setSkin("dhx_skyblue");
-		dhxDataGridView.setColTypes("ro");
-		dhxDataGridView.setInitWidths("*");
+		dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+		dhxDataGridView.setInitWidths("20,220,150,100,150,*");
 		dhxDataGridView.setColAlign("left");
-		dhxDataGridView.setColSorting("str");
 		dhxDataGridView.setColSorting("str");
 		dhxDataGridView.enableMultiline(true);
 		dhxDataGridView.enablePaging(true, 30, 4, "pagingArea", true, "infoArea");

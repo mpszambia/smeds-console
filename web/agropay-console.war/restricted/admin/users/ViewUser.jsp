@@ -182,7 +182,7 @@
                                     <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                             src="<c:url value="/images/icons/user1_lock.gif"/>" width="16" height="16">
                                     </td>
-                                    <td>&nbsp;<a  href="ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=0" title="Remove this user's system access">De-active
+                                    <td>&nbsp;<a  href="actions/ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=0" title="Remove this user's system access">De-active
                                         account</a></td>
                                 </tr>
                             </c:if>
@@ -191,7 +191,7 @@
                                     <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                             src="<c:url value="/images/icons/user1_back.gif"/>" width="16" height="16">
                                     </td>
-                                    <td>&nbsp;<a href="ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=1" title="Allow this user to access the system">Activate
+                                    <td>&nbsp;<a href="actions/ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=1" title="Allow this user to access the system">Activate
                                         account</a></td>
                                 </tr>
                             </c:if>

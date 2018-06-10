@@ -102,7 +102,7 @@
 </head>
 <body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
-<form action="ActionSavePersonalInfo.jsp" method="post" name="form1">
+<form action="actions/ActionSavePersonalInfo.jsp" method="post" name="form1">
     <input type="hidden" name="id" value="<c:out value="${param.id}"/>">
     
     <%--Setup toolbar container--%>

@@ -41,7 +41,7 @@
 			while (resultSet.next()) {
 				locationName =  resultSet.getString("locationName");
 				locationId =  resultSet.getString("locationId");
-				out.println("<option  id='"+locationId+"'>");
+				out.println("<option  value='"+locationId+"' >");
 				out.println(locationName);
 				out.println("</option >");
 			}

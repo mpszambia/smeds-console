@@ -49,7 +49,7 @@
         out.println("<item type=\"input\"  label=\"Email\"   name=\"email\"    offsetLeft=\"15\" />");
         /*Organizations next*/
         out.println("<item type=\"label\"  label=\"Organization\"/>");
-        out.println("<item type=\"combo\" label=\"Organization\" name=\"organizations\"  offsetLeft=\"15\" inputWidth=\"360\" >");
+        out.println("<item type=\"combo\" label=\"Organization\" name=\"organizations\"  offsetLeft=\"15\" inputWidth=\"280\" >");
         out.println("<option text=\"---Select Organization---\" value=\"-1\" selected=\"true\" />");
         while (resultSet.next()) {
             organizationName = resultSet.getString("organizationName");
@@ -59,7 +59,7 @@
         out.write("</item>");
         /*End organization setup*/
         /*Now start location setup*/
-        out.println("<item type=\"combo\" label=\"Location\" name=\"locations\"  offsetLeft=\"15\" inputWidth=\"360\" >");
+        out.println("<item type=\"combo\" label=\"Location\" name=\"locations\"  offsetLeft=\"15\" inputWidth=\"280\" >");
         out.write("</item>");
         /*End location setup*/
         out.write("</items>");

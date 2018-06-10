@@ -95,8 +95,9 @@
                }
             }
          }
-         if(!failed)
-            document.frames["codeframe"].location.replace("VerifyLoginName.jsp?login="+c);
+         if(!failed) {
+             document.frames["codeframe"].location.replace("VerifyLoginName.jsp?login=" + c);
+         }
       }
 
       function LoginNameOk()

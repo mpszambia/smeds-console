@@ -95,15 +95,14 @@
 	function setupModuleContentPane(layout) {
 		layout.cells("a").hideHeader();
 		layout.cells("b").hideHeader();
-		var width = screen.availWidth*0.25;
+		var width = screen.availWidth*0.35;
 		layout.cells("a").setWidth(width);
 		loadNoContext();
 	}
 
 	function loadUsers() {
-		
 		dhxLayoutCenter.cells("a").showHeader();
-		dhxLayoutCenter.cells("a").setText("System Users");
+		dhxLayoutCenter.cells("a").setText("Agropay Users");
 		var gridUrl = "<c:url value="usersGridView.jsp"/>";
 		dhxLayoutCenter.cells("a").attachURL(gridUrl);
 	}
@@ -166,7 +165,7 @@
 	 * @param itemId
 	 */
 	function handleEnter(itemId){
-		if(itemId=='searchText'){
+		if(itemId==='searchText'){
 			var searchValue = dhxToolbar.getValue(itemId);
 			searchUsers(searchValue);
 		}
@@ -187,13 +186,8 @@
 	}
 
 	function refreshUserList(){
-		// calling function from rolesGridView.jsp
-		if(dhxLayoutCenter){
-			var frame = dhxLayoutCenter.cells("a").getFrame();
-			if(frame){
-				frame.contentWindow.refreshGridData();
-			}
-		}
+        var gridUrl = "<c:url value="usersGridView.jsp"/>";
+        dhxLayoutCenter.cells("a").attachURL(gridUrl);
 	}
 
 	/**

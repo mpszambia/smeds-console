@@ -47,7 +47,7 @@
 		}
 
 		function ProcessForm(){
-			dhxForm.send("<c:url value="ActionSavePassword.jsp"/>","post",confirmSaved);		
+			dhxForm.send("<c:url value="actions/ActionSavePassword.jsp"/>","post",confirmSaved);
 		}
 
 		function confirmSaved(xmlDoc){
@@ -143,7 +143,7 @@
 <body onload="setUpDialog();" bgcolor="#FFFFFF" text="#000000" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolBarObj"></div>
-<form action="<c:url value="ActionSavePassword.jsp"/>" method="post" id="form1" name="form1">
+<form action="<c:url value="actions/ActionSavePassword.jsp"/>" method="post" id="form1" name="form1">
 	<input type="hidden" name="id" value="<c:out value="${param.id}"/>">
 	<%--Setup toolbar container--%>
 	<%-- End toolbar container--%>

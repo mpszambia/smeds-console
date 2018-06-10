@@ -52,17 +52,16 @@
 	ResultSet resultSet = null;
 	Session hbSession = null;
 
-	String userQuery = "select u.userId, r.roleName, u.firstName, u.lastName,u.username, u.accountEnabled  " +
-			"from (users u left join user_roles ur on u.userId = ur.userId) " +
-			"left join roles r on r.roleId = ur.roleId " +
-			"where u.userId != 0 and u.firstName <> 'SYSTEM'  ";
+	String userQuery = "select o.organizationName, u.userId,u.roleId, r.roleName, u.firstName, u.lastName,u.username, u.accountEnabled  " +
+			" from users u  " +
+			" left join roles r on r.roleId = u.roleId " +
+			" left join organizations o on o.organizationId = u.organizationId " +
+			" where u.userId != 0 and u.firstName <> 'SYSTEM'  ";
 
 
 	if(filterData){
 		userQuery = userQuery + filterQuery;
 	}
-
-	System.out.println("userQuery ==> " + userQuery);
 
 	ResultSet rs = null;
 	PreparedStatement count_statement = null;
@@ -77,12 +76,7 @@
 			rs.close();
 		}
 
-		userQuery = userQuery +" order by lastname,firstname;";
-
-		String logonQuery = "select userId,max(loginTime) as lastLog from user_access " +
-				"order by userid having userId=";
-
-
+		userQuery = userQuery +" order by organizationName,lastName,firstname";
 		// Execute the query
 		statement = connection.createStatement();
 
@@ -90,32 +84,56 @@
 
 		long userId=0;
 		String status="";
+		String organization="";
 		String firstName="";
 		String lastName="";
 		String userName="";
 		String roleName="";
 		boolean isActive=false;
-
+		String contextPath = application.getContextPath();
+		String img = null;
+		Long roleId = Long.valueOf(-1);
 		out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
 		if(totalCount>0){
 			while (resultSet.next()) {
 
+
 				userId =  resultSet.getLong("u.userId");
-				firstName = resultSet.getString("u.FirstName");
+				organization = resultSet.getString("o.organizationName");
+				firstName = resultSet.getString("u.firstName");
 				lastName =  resultSet.getString("u.lastName");
 				userName =  resultSet.getString("u.username");
 				roleName =  resultSet.getString("r.roleName");
 				isActive =  resultSet.getBoolean("u.accountEnabled");
+				roleId =  resultSet.getLong("u.roleId");
+
+				if (isActive) {
+					img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+				} else {
+					img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+				}
 
 				firstName = (firstName == null)?"":firstName;
 				lastName = (lastName == null)?"":lastName;
 				String name = firstName+" "+lastName;
-				userName = (userName == null)?"":userName;
-				roleName = (roleName == null)?"":roleName;
+				userName = (userName == null||userName.length()<1)?"-":userName;
+				roleName = (roleName == null||roleName.length()<1)?"-":roleName;
 				status = isActive?"Active":"Inactive";
 				out.println("<row id='" + userId + "'>");
 				out.println("<cell>");
+				out.println(img);
+				out.println("</cell>");
+				out.println("<cell>");
+				out.println(organization);
+				out.println("</cell>");
+				out.println("<cell>");
 				out.println(name);
+				out.println("</cell>");
+				out.println("<cell>");
+				out.println(userName);
+				out.println("</cell>");
+				out.println("<cell>");
+				out.println(roleName);
 				out.println("</cell>");
 				out.println("</row>");
 			}

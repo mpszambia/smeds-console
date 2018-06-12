@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jboss-web>
-    <context-root>/agropay-console</context-root>
+    <context-root>/</context-root>
     <resource-ref>
         <res-ref-name>jdbc/ads</res-ref-name>
         <jndi-name>java:jboss/datasources/agropay-xa-datasource</jndi-name>

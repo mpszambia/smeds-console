@@ -13,6 +13,7 @@
 <%@ page import="com.ads.agropay.persistence.views.*" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
@@ -48,7 +49,7 @@
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
         ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
         //if this is a input contract, we can go to the input products table
-        currentInputsQuery = "SELECT count(*) AS records FROM contract_inputs cfp " +
+        currentInputsQuery = "SELECT count(*) AS records, cfp.contractPrice FROM contract_inputs cfp " +
                 " WHERE cfp.contractId = ? " +
                 " AND cfp.inputId = ? ";
         Organization productOwner = null;
@@ -96,22 +97,24 @@
                 preparedStatement.setLong(1, contract.getContractId());
             }
             int records = 0;
+            double contractPrice = 0;
             out.println("<rows total_count='" + availableContractInputs.size() + "' pos='" + posStart + "'>");
-            for (Input product : availableContractInputs) {
-                productId = product.getProductId();
+            for (Input input : availableContractInputs) {
+                productId = input.getProductId();
                 checked = 0;
                 if(preparedStatement !=null) {
                     preparedStatement.setLong(2, productId);
                     resultSet = preparedStatement.executeQuery();
                     while (resultSet.next()) {
                         records = resultSet.getInt("records");
+                        contractPrice = resultSet.getDouble("contractPrice");
                         checked = records > 0 ? 1 : 0;
                     }
                     resultSet.close();
                     resultSet = null;
                 }
-                productName = product.getProductName();
-                registrationDate = new DateTime(product.getCreationTime());
+                productName = input.getProductName();
+                registrationDate = new DateTime(input.getCreationTime());
                 if (checked>0) {
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 } else {
@@ -126,12 +129,15 @@
                 out.println(productName);
                 out.println("</cell>");
                 out.println("<cell>");
-                out.println(product.getInputType().getTypeName());
+                out.println(input.getInputType().getTypeName());
                 out.println("</cell>");
                 out.println("<cell>");
                 out.println(dateFormat.format(registrationDate.toDate()));
                 out.println("</cell>");
                 out.println("<cell>" + checked + "</cell>");
+                out.println("<cell>");
+                out.println("K"+CurrencyFormatter.format(contractPrice,true));
+                out.println("</cell>");
                 out.println("</row>");
             }
 

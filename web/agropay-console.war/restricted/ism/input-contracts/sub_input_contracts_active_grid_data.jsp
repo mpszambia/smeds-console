@@ -85,7 +85,8 @@
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
-                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"')";
+                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') "+
+                    " AND c.internal = FALSE ";
 
         }else {
 
@@ -95,7 +96,8 @@
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId  " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
                     " WHERE (c.clientId =   "+organizationId+" OR c.contractorId =  "+organizationId+") " +
-                    " AND c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"')";
+                    " AND c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"')"+
+                    " AND c.internal = FALSE ";
         }
 
 
@@ -135,7 +137,7 @@
             resultSet.close();
         }
         //add contract by
-        contractQuery += " ORDER BY c.contractId DESC  ";
+        contractQuery += " ORDER BY c.contractorId, c.contractId DESC  ";
         //and limit statements
         contractQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

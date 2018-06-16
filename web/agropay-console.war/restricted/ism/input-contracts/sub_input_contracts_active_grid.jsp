@@ -52,7 +52,7 @@
         currentContractsGrid.setSkin("dhx_skyblue");
         currentContractsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro");
         currentContractsGrid.setColSorting("na,str,str,str,str,str"); // define sorting state for columns 0-3
-        currentContractsGrid.setInitWidths("20,110,150,200,220,*");
+        currentContractsGrid.setInitWidths("20,110,150,280,280,*");
         currentContractsGrid.setColAlign("left,left,left,left,left,left");
 
         currentContractsGrid.attachEvent("onRowSelect", doOnRowSelected);

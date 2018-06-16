@@ -69,6 +69,7 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxcommon.js"/>"></script>
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+<script src="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.js"/>"></script>
 <script type="text/javascript">
 
     var dhxDataGridView;
@@ -79,6 +80,7 @@
 
 
     var dhxModuleLayout, dhxLayoutCenter;
+    var dhxWins;
     var dhxVendorProductsGridView;
     var dhxToolbar, dhxFilterToolbar;
     var dhtmlxWin;
@@ -96,36 +98,56 @@
 
         dhxVendorProductsGridView = dhxModuleLayout.cells("a").attachGrid();
         dhxVendorProductsGridView.preventIECaching(true);
-        dhxVendorProductsGridView.setHeader("&nbsp;,Product Name,Product Type,Registered On,Add to contract");
+        dhxVendorProductsGridView.setHeader("&nbsp;,Product Name,Product Type,Registered On,On Contract,Contract Price");
         dhxVendorProductsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxVendorProductsGridView.setSkin("dhx_skyblue");
-        dhxVendorProductsGridView.setColTypes("img,ro,ro,ro,ch");
-        dhxVendorProductsGridView.setColSorting("na,str,str,str,date,str");
-        dhxVendorProductsGridView.setInitWidths("20,240,130,105,*");
-        dhxVendorProductsGridView.setColAlign("left,left,left,right,center");
-        dhxVendorProductsGridView.attachEvent("onCheck", updateContractInputLink);
+        dhxVendorProductsGridView.setColTypes("img,ro,ro,ro,ch,ro");
+        dhxVendorProductsGridView.setColSorting("na,str,str,str,date,str,str");
+        dhxVendorProductsGridView.setInitWidths("20,240,130,105,100,*");
+        dhxVendorProductsGridView.setColAlign("left,left,left,right,center,left");
+        dhxVendorProductsGridView.attachEvent("onCheck", captureContractPrice);
         dhxVendorProductsGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxVendorProductsGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxVendorProductsGridView.init();
         dhxVendorProductsGridView.loadXML(gridData);
 
-
     }
 
-    function updateContractInputLink(inputId, columnId, state){
+    function captureContractPrice(inputId, columnId, state){
+        if(state) {
 
-        var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?inputId="+inputId+"&state="+state;
+            dhxWins = new dhtmlXWindows();
+            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 325, 225);
+            dhtmlxWin.attachURL("<c:url value="./formPriceDialog.jsp"/>?inputId=" + inputId + "&state=" + state);
+            dhtmlxWin.setText("Enter Input Price");
+            dhtmlxWin.button("park").hide();
+            dhtmlxWin.centerOnScreen();
+            dhtmlxWin.denyResize();
+        }else{
+            removeContractInputLink(inputId,columnId,state);
+        }
+    }
+
+    function closePriceInputWindow(){
+        if(dhtmlxWin) {
+            dhtmlxWin.close();
+        }
+    }
+
+    function removeContractInputLink(inputId, columnId, state){
+        var inputPrice = '0';
+        var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?inputPrice="+inputPrice+"&inputId="+inputId+"&state="+state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         moduleProgressOn();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function() {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code == 0) {
+                    if (code === 0) {
                         //update successful, refresh grid
                         moduleProgressOff();
                         refreshProducts();
@@ -233,7 +255,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }

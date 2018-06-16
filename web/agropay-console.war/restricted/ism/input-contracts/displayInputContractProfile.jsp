@@ -221,8 +221,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        var params = "agroDealerId=${agroDealerId}&contractId=${contractId}&productName=${productName}&productId=${productId}";
-        dashboardCell.attachURL("<c:url value="performance-dashboard/sub_contract_dashboard.jsp?"/>"+params);
+        /*var params = "agroDealerId=${agroDealerId}&contractId=${contractId}&productName=${productName}&productId=${productId}";
+        dashboardCell.attachURL("<c:url value="performance-dashboard/sub_contract_dashboard.jsp?"/>"+params);*/
     }
 
 

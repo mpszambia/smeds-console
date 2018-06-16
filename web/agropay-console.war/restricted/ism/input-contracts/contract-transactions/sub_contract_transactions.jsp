@@ -115,7 +115,6 @@
 
     function remoteLoad(field) {
         searchField = field;
-
         setupLayout();
     }
 

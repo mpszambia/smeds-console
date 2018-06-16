@@ -22,13 +22,14 @@
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
     try {
         Long inputId = Long.valueOf(request.getParameter("inputId"));
+        Double inputPrice = Double.valueOf(request.getParameter("inputPrice"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         ContractSyndication contractSyndication = null;
         RestResponse<Long> registerResponse = null;
         RestResponse<String> deRegisterResponse = null;
         if(state) {
             //create a new entry
-            registerResponse = contractResource.registerContractInput(inputId,contract.getContractId(),currentUser.getUserId());
+            registerResponse = contractResource.registerContractInput(inputId,inputPrice,contract.getContractId(),currentUser.getUserId());
             if(registerResponse.isSuccess()) {
                 output = "0|Success";
             }else{

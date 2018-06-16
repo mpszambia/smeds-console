@@ -17,13 +17,14 @@
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
         String productId = request.getParameter("productId");
         String inputDistributor = request.getParameter("inputDistributor");
+        Double catalogPrice = Double.valueOf(request.getParameter("catalogPrice"));
         Input input = inputsResource.getById(Long.valueOf(productId)).getPayload();
 
         InputCatalog inputCatalog = new InputCatalog();
         inputCatalog.setInputId(input.getInputId());
         inputCatalog.setDistributorId(Long.valueOf(inputDistributor));
         inputCatalog.setCreatedBy(currentUser.getUserId());
-        inputCatalog.setCatalogPrice(0.00);
+        inputCatalog.setCatalogPrice(catalogPrice);
         inputCatalog.setActive(true);
 
         RestResponse<Long> restResponse = inputsResource.createInputCatalog(inputCatalog);

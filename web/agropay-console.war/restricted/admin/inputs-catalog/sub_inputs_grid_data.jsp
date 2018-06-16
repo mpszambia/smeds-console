@@ -40,7 +40,7 @@
     String productOwner = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = "SELECT inp.*, it.typeName as productTypeName, o.organizationName" +
+        String catalogQuery = "SELECT inp.*,ic.catalogPrice, it.typeName as productTypeName, o.organizationName" +
                 "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o " +
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId "+
@@ -90,7 +90,7 @@
             productName = resultSet.getString("inputName");
             productType = resultSet.getString("productTypeName");
             productOwner = resultSet.getString("o.organizationName");
-            unitPrice = resultSet.getDouble("unitPrice");
+            unitPrice = resultSet.getDouble("catalogPrice");
             creationTime = resultSet.getTimestamp("creationTime");
             schemeFarmerCntStatement.setLong(1, productId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();

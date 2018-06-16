@@ -123,7 +123,22 @@
                                 </td>
                             </tr>
 
-
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="catalogPrice">Catalog Price:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <input tabindex="3"
+                                           size="30"
+                                           class="textfield_effect"
+                                           name="catalogPrice"
+                                           id="catalogPrice"
+                                           onkeyup="ensureNumeric(this);"
+                                           onfocus="highlight(event);"
+                                    />
+                                </td>
+                            </tr>
                             <%--<tr>
                                 <td width="40%" align="right">
                                     <label for="inputDescription">Input Description:<em><font
@@ -139,22 +154,7 @@
                                             onfocus="highlight(event);"></textarea>
                                 </td>
                             </tr>
-                            <tr>
-                                <td width="40%" align="right">
-                                    <label for="unitPrice">Unit Price:<em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td align="left">
-                                    <input tabindex="3"
-                                           size="30"
-                                           class="textfield_effect"
-                                           name="unitPrice"
-                                           id="unitPrice"
-                                           onkeyup="ensureNumeric(this);"
-                                           onfocus="highlight(event);"
-                                            />
-                                </td>
-                            </tr>--%>
+                                                        --%>
 
                         </table>
                     </FIELDSET>
@@ -251,22 +251,23 @@
     }
 
     function registerInputInCatalog(){
-        var productId,inputDistributor;
+        var productId,inputDistributor,catalogPrice;
         productId = document.getElementById("productId").value;
         inputDistributor = document.getElementById("inputDistributor").value;
-        var urlParams = "?productId="+productId+"&inputDistributor="+inputDistributor;
+        catalogPrice = document.getElementById("catalogPrice").value;
+        var urlParams = "?catalogPrice="+catalogPrice+"&productId="+productId+"&inputDistributor="+inputDistributor;
         var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp"/>'+urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 parent.moduleProgressOff();
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code==0) {
+                    if(code==='0') {
 
                     }else{
                         alert(resultList[1]);

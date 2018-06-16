@@ -98,13 +98,13 @@
 
         dhxVendorProductsGridView = dhxModuleLayout.cells("a").attachGrid();
         dhxVendorProductsGridView.preventIECaching(true);
-        dhxVendorProductsGridView.setHeader("&nbsp;,Product Name,Product Type,Registered On,On Contract,Contract Price");
+        dhxVendorProductsGridView.setHeader("&nbsp;,Product Name,Product Type,Registered On,On Contract,Unit Price,Catalog Price,Contract Price");
         dhxVendorProductsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxVendorProductsGridView.setSkin("dhx_skyblue");
-        dhxVendorProductsGridView.setColTypes("img,ro,ro,ro,ch,ro");
-        dhxVendorProductsGridView.setColSorting("na,str,str,str,date,str,str");
-        dhxVendorProductsGridView.setInitWidths("20,240,130,105,100,*");
-        dhxVendorProductsGridView.setColAlign("left,left,left,right,center,left");
+        dhxVendorProductsGridView.setColTypes("img,ro,ro,ro,ch,ro,ro,ro");
+        dhxVendorProductsGridView.setColSorting("na,str,str,str,date,str,str,str,str");
+        dhxVendorProductsGridView.setInitWidths("20,240,130,105,100,100,100,*");
+        dhxVendorProductsGridView.setColAlign("left,left,left,right,center,left,left,left");
         dhxVendorProductsGridView.attachEvent("onCheck", captureContractPrice);
         dhxVendorProductsGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxVendorProductsGridView.attachEvent("onXLE", dataLoadingEnded);
@@ -147,7 +147,7 @@
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code === 0) {
+                    if (code === '0') {
                         //update successful, refresh grid
                         moduleProgressOff();
                         refreshProducts();
@@ -189,7 +189,6 @@
 
     function remoteLoad(field) {
         searchField = field;
-
         setupLayout();
     }
 
@@ -301,18 +300,10 @@
         dhxModuleLayout.cells("a").progressOn();
     }
 
-    function childProgressOn() {
-        dhxModuleLayout.cells("a").progressOn();
-    }
-
     function moduleProgressOff() {
         dhxModuleLayout.cells("a").progressOff();
     }
 
-    function childProgressOff() {
-        dhxModuleLayout.cells("a").progressOff();
-
-    }
 
 </script>
 

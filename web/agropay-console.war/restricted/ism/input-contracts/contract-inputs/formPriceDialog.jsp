@@ -75,10 +75,10 @@
         }
 
         function doOnPriceFormGenerated(){
-           /* organizationsCombo = inputPriceForm.getCombo("organizations");
-            if(organizationsCombo) {
-                organizationsCombo.attachEvent("onChange", organizationSelected);
-            }*/
+            var inputPriceField = inputPriceForm.getItem("locationPrice");
+            if(inputPriceField) {
+                inputPriceField.focus();
+            }
         }
 
 

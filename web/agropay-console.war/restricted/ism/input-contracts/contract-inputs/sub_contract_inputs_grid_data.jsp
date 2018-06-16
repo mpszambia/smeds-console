@@ -40,6 +40,8 @@
     // define variables from incoming columnValuesArray
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     String currentInputsQuery = null;
+    String distributorQuery = null;
+    long distributorId = 0;
     if(contract!=null) {
         List<Input> availableContractInputs = new ArrayList<>();
         //we need to pick up the products that this contract may be associated with
@@ -49,9 +51,16 @@
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
         ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
         //if this is a input contract, we can go to the input products table
-        currentInputsQuery = "SELECT count(*) AS records, cfp.contractPrice FROM contract_inputs cfp " +
+        currentInputsQuery = "SELECT count(*) AS records, cfp.contractPrice,ic.catalogPrice FROM contract_inputs cfp, inputs_catalog ic " +
                 " WHERE cfp.contractId = ? " +
-                " AND cfp.inputId = ? ";
+                " AND cfp.inputId = ? "+
+                " AND cfp.inputId = ic.inputId ";
+        if(contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
+            distributorId = contract.getClientId();
+        }else if(contract.getContractType()==ServicesType.INPUT_SUPPLY){
+            distributorId = contract.getContractorId();
+        }
+        currentInputsQuery =  currentInputsQuery + " AND ic.distributorId = "+distributorId;
         Organization productOwner = null;
         Long contractId = contract.getContractId();
         Long providerId = contract.getContractorId();
@@ -98,9 +107,12 @@
             }
             int records = 0;
             double contractPrice = 0;
+            double catalogPrice = 0;
+            double unitPrice = 0;
             out.println("<rows total_count='" + availableContractInputs.size() + "' pos='" + posStart + "'>");
             for (Input input : availableContractInputs) {
                 productId = input.getProductId();
+                unitPrice = input.getUnitPrice();
                 checked = 0;
                 if(preparedStatement !=null) {
                     preparedStatement.setLong(2, productId);
@@ -108,6 +120,7 @@
                     while (resultSet.next()) {
                         records = resultSet.getInt("records");
                         contractPrice = resultSet.getDouble("contractPrice");
+                        catalogPrice = resultSet.getDouble("catalogPrice");
                         checked = records > 0 ? 1 : 0;
                     }
                     resultSet.close();
@@ -136,7 +149,17 @@
                 out.println("</cell>");
                 out.println("<cell>" + checked + "</cell>");
                 out.println("<cell>");
-                out.println("K"+CurrencyFormatter.format(contractPrice,true));
+                out.println("K" + CurrencyFormatter.format(unitPrice, true));
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println("K" + CurrencyFormatter.format(catalogPrice, true));
+                out.println("</cell>");
+                out.println("<cell>");
+                if(checked>0) {
+                    out.println("K" + CurrencyFormatter.format(contractPrice, true));
+                }else{
+                    out.println("-");
+                }
                 out.println("</cell>");
                 out.println("</row>");
             }

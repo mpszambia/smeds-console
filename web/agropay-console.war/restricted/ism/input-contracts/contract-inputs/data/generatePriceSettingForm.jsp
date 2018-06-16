@@ -7,6 +7,8 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -24,10 +26,17 @@
     Connection connection = DatabaseConnector.getConnection();
     // define variables from incoming values
     long inputId = Long.parseLong(request.getParameter("inputId"));
+    Contract contract = (Contract) session.getAttribute(Contract.class.getName());
+    long distributorId = 0;
+    if(contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
+        distributorId = contract.getClientId();
+    }else if(contract.getContractType()==ServicesType.INPUT_SUPPLY){
+        distributorId = contract.getContractorId();
+    }
 
     Statement statement = null;
     ResultSet resultSet = null;
-    String inputsQuery = "select inp.inputName,ic.catalogPrice  from inputs_catalog ic, inputs inp where inp.inputId = ic.inputId and inp.inputId =  "+inputId;
+    String inputsQuery = "select inp.inputName,ic.catalogPrice  from inputs_catalog ic, inputs inp where inp.inputId = ic.inputId and ic.distributorId = "+distributorId+" and inp.inputId =  "+inputId;
     try{
         // Execute the query
         statement = connection.createStatement();
@@ -41,7 +50,7 @@
             out.println("<item type=\"label\"  label=\"Input\"/>");
             out.println("<item type=\"label\"  label=\""+inputName+"\"  name=\"name\"    offsetLeft=\"15\" />");
             out.println("<item type=\"label\"  label=\"Catalog Price K"+catalogPrice+"\"   name=\"catalogPrice\"    offsetLeft=\"15\" />");
-            out.println("<item type=\"input\"  label=\"Location Price\"   name=\"locationPrice\"  offsetLeft=\"15\" />");
+            out.println("<item type=\"input\"  label=\"Contract Price\"   name=\"locationPrice\"  offsetLeft=\"15\" />");
             /*End location setup*/
             out.write("</items>");
         }

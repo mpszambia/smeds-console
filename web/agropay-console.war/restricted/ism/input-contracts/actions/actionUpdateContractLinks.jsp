@@ -21,6 +21,8 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
     try {
+        Double commissionValue = Double.valueOf(request.getParameter("commissionValue"));
+        String commissionType = request.getParameter("commissionType");
         Long inputId = Long.valueOf(request.getParameter("inputId"));
         Double inputPrice = Double.valueOf(request.getParameter("inputPrice"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
@@ -29,7 +31,7 @@
         RestResponse<String> deRegisterResponse = null;
         if(state) {
             //create a new entry
-            registerResponse = contractResource.registerContractInput(inputId,inputPrice,contract.getContractId(),currentUser.getUserId());
+            registerResponse = contractResource.registerContractInput(inputId,inputPrice,commissionValue,commissionType,contract.getContractId(),currentUser.getUserId());
             if(registerResponse.isSuccess()) {
                 output = "0|Success";
             }else{

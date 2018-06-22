@@ -72,11 +72,6 @@
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
-                        <b>Scheme Commodity: ${scheme.schemeCommodity.commodityName}</b>
-                    </td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="2">
                         <b>Scheme Allocation</b>
                     </td>
                 </tr>

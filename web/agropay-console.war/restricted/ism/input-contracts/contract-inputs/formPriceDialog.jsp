@@ -1,11 +1,14 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Module" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommissionType" %>
 <%@ page import="java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <%
     List<Module> modules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getAllModules().getPayload().getValues();
     session.setAttribute("modules",modules);
+    pageContext.setAttribute("PERCENTAGE",CommissionType.PERCENTAGE);
+    pageContext.setAttribute("FIXED",CommissionType.FIXED);
 %>
 <head>
     <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>" type="text/css">
@@ -98,9 +101,21 @@
         function saveLocationInput(){
 
             var inputPrice = inputPriceForm.getItemValue("locationPrice");
+            var commissionType = inputPriceForm.getItemValue("commissionType");
+            var commissionPercentage = inputPriceForm.getItemValue("commissionPercentage");
+            var commissionFixed = inputPriceForm.getItemValue("commissionFixed");
+            var commissionValue = '';
+            if(commissionType==='${PERCENTAGE}'){
+                commissionValue = commissionPercentage;
+            }else if(commissionType==='${FIXED}'){
+                commissionValue = commissionFixed;
+            }
+
+
+
             var inputId = '${param.inputId}';
             var state = '${param.state}';
-            var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?inputPrice="+inputPrice+"&inputId="+inputId+"&state="+state;
+            var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?commissionValue="+commissionValue+"&commissionType="+commissionType+"&inputPrice="+inputPrice+"&inputId="+inputId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {

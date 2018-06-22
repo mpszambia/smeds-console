@@ -117,9 +117,9 @@
         if(state) {
 
             dhxWins = new dhtmlXWindows();
-            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 325, 225);
+            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 425, 400);
             dhtmlxWin.attachURL("<c:url value="./formPriceDialog.jsp"/>?inputId=" + inputId + "&state=" + state);
-            dhtmlxWin.setText("Enter Input Price");
+            dhtmlxWin.setText("Location Price Configuration");
             dhtmlxWin.button("park").hide();
             dhtmlxWin.centerOnScreen();
             dhtmlxWin.denyResize();

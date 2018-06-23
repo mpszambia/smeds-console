@@ -1,12 +1,7 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Module" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommissionType" %>
-<%@ page import="java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <%
-    List<Module> modules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getAllModules().getPayload().getValues();
-    session.setAttribute("modules",modules);
     pageContext.setAttribute("PERCENTAGE",CommissionType.PERCENTAGE);
     pageContext.setAttribute("FIXED",CommissionType.FIXED);
 %>
@@ -74,6 +69,7 @@
         function doOnUnload() {
             inputPriceForm.unload();
             inputPriceForm = null;
+            parent.refreshProducts();
             parent.closePriceInputWindow();
         }
 
@@ -89,7 +85,7 @@
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
             toolbar.addButton('btnSave', 0, "Save", "save.png", null);
-            toolbar.setItemToolTip('btnSave', 'Save user');
+            toolbar.setItemToolTip('btnSave', 'Save price');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnCancel', 2, "Close", "button_cancel.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Close');
@@ -100,6 +96,7 @@
 
         function saveLocationInput(){
 
+            parent.moduleProgressOn();
             var inputPrice = inputPriceForm.getItemValue("locationPrice");
             var commissionType = inputPriceForm.getItemValue("commissionType");
             var commissionPercentage = inputPriceForm.getItemValue("commissionPercentage");
@@ -110,9 +107,6 @@
             }else if(commissionType==='${FIXED}'){
                 commissionValue = commissionFixed;
             }
-
-
-
             var inputId = '${param.inputId}';
             var state = '${param.state}';
             var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?commissionValue="+commissionValue+"&commissionType="+commissionType+"&inputPrice="+inputPrice+"&inputId="+inputId+"&state="+state;
@@ -127,10 +121,13 @@
                         var code = resultList[0];
                         if (code === '0') {
                             //update successful, refresh grid
-                            doOnUnload();
+
                         }else{
                             //not successful with update, notify user
+                            alert(resultList[1]);
                         }
+                        parent.moduleProgressOff();
+                        doOnUnload();
                     }
                 }
             };

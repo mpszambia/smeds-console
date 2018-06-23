@@ -68,7 +68,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth/2.15;
+        var width = screen.availWidth*0.55;
         layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -189,8 +189,8 @@
         }
     }
 
-    function displayInputDetails(productId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayInputProfile.jsp"/>?productId=" + productId);
+    function displayInputCatalogDetails(inputCatalogId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayInputCatalogProfile.jsp"/>?inputCatalogId=" + inputCatalogId);
     }
 
     function loadAddInputForm() {

@@ -25,7 +25,7 @@
 				"SELECT tt.receiptNumber,inp.inputName,tti.unitPriceAtSale,tti.quantity,l.locationName,o.organizationName " +
 						" FROM retail_transactions tt, retail_transaction_items tti, locations l, organizations o, inputs inp " +
 						" WHERE tt.locationId = l.locationId " +
-						" AND tt.transactionId = tti.parentSaleId " +
+						" AND tt.transactionId = tti.transactionId " +
 						" AND tti.productId = inp.inputId " +
 						" AND o.organizationId = l.parentOrganizationId " +
 						" AND inp.inputId = "+inputId;

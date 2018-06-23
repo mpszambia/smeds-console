@@ -57,7 +57,7 @@
     var mode = true;
     var displayRows = 20;
     var brickCount = 30;
-    var supplierColumn = 3;
+    var supplierColumn = 5;
 
     var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&filterText=${param.filterText}';
 
@@ -69,13 +69,13 @@
         qString = dataUrl + "&searchField=${searchField}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Product Name,Type,Supplier,Catalog Price,Global Stock,Date Registered");
+        dhxDataGridView.setHeader("&nbsp;,Product Name,Type,Supplier, Supplier Price,Distributor,Distributor Price,Global Stock");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,150,150,220,80,120,*");
-        dhxDataGridView.setColAlign("left,left,left,left,right,center,left");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,150,150,220,80,220,100,*");
+        dhxDataGridView.setColAlign("left,left,left,left,right,left,right,center");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -98,14 +98,14 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showInputDetails(rowID);
+        showInputCatalogDetails(rowID);
     }
 
-    function showInputDetails(rowId) {
+    function showInputCatalogDetails(rowId) {
         /**
          * parent is sub_locations.jsp
          */
-        parent.displayInputDetails(rowId);
+        parent.displayInputCatalogDetails(rowId);
     }
 
 </script>

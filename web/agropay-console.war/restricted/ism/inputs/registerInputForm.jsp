@@ -217,7 +217,7 @@
         inputOwner = inputOwner.options[inputOwner.selectedIndex].value;
 
 
-        var urlParams = "?unitPrice="+unitPrice+"&inputDescription="+inputDescription+"&inputName="+inputName+"&inputType="+inputType+"&inputOwner="+inputOwner;
+        var urlParams = "?create=true&unitPrice="+unitPrice+"&inputDescription="+inputDescription+"&inputName="+inputName+"&inputType="+inputType+"&inputOwner="+inputOwner;
         var url = '<c:url value="actions/actionRegisterInputOnAgroPay.jsp"/>'+urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();

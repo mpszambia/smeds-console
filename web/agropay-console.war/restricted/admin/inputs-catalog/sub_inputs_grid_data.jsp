@@ -37,13 +37,14 @@
         count = "100";
     }
 
-    String productOwner = null;
+
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = "SELECT inp.*,ic.catalogPrice, it.typeName as productTypeName, o.organizationName" +
-                "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o " +
+        String catalogQuery = "SELECT inp.*,ic.catalogPrice,ic.inputCatalogId, it.typeName as productTypeName, o.organizationName, o2.organizationName as supplier" +
+                "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o, organizations o2 " +
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId "+
+                "  AND o2.organizationId = inp.productOwner "+
                 "  AND ic.inputId = inp.inputId ";
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
@@ -74,11 +75,10 @@
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
         resultSet = statement.executeQuery(catalogQuery);
-        System.out.println("catalogQuery ==> " + catalogQuery);
-        String productName,productType, schemeAccountId;
-        long productId;
+        String productName,productType, schemeAccountId, distributor, supplier;
+        long productId,inputCatalogId;
         boolean active = false;
-        double unitPrice = 0;
+        double catalogPrice,unitPrice = 0;
         int stockTotal=0,capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
@@ -87,10 +87,13 @@
         while (resultSet.next()) {
 
             productId = resultSet.getLong("inputId");
+            inputCatalogId = resultSet.getLong("inputCatalogId");
             productName = resultSet.getString("inputName");
             productType = resultSet.getString("productTypeName");
-            productOwner = resultSet.getString("o.organizationName");
-            unitPrice = resultSet.getDouble("catalogPrice");
+            distributor = resultSet.getString("o.organizationName");
+            supplier = resultSet.getString("supplier");
+            unitPrice = resultSet.getDouble("unitPrice");
+            catalogPrice = resultSet.getDouble("catalogPrice");
             creationTime = resultSet.getTimestamp("creationTime");
             schemeFarmerCntStatement.setLong(1, productId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
@@ -102,7 +105,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + productId + "'>");
+            out.println("<row id='" + inputCatalogId +"'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
@@ -113,16 +116,19 @@
             out.println(productType);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productOwner);
+            out.println(supplier);
             out.println("</cell>");
             out.println("<cell>");
             out.println("K"+CurrencyFormatter.format(unitPrice,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(stockTotal,false));
+            out.println(distributor);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dateFormat.format(creationTime));
+            out.println("K"+CurrencyFormatter.format(catalogPrice,true));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(stockTotal,false));
             out.println("</cell>");
             out.println("</row>");
         }

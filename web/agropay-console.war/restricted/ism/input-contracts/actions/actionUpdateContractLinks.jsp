@@ -20,16 +20,16 @@
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
+    RestResponse<String> deRegisterResponse = null;
     try {
-        Double commissionValue = Double.valueOf(request.getParameter("commissionValue"));
-        String commissionType = request.getParameter("commissionType");
-        Long inputId = Long.valueOf(request.getParameter("inputId"));
-        Double inputPrice = Double.valueOf(request.getParameter("inputPrice"));
         Boolean state = Boolean.valueOf(request.getParameter("state"));
-        ContractSyndication contractSyndication = null;
-        RestResponse<Long> registerResponse = null;
-        RestResponse<String> deRegisterResponse = null;
+        Long inputId = Long.valueOf(request.getParameter("inputId"));
         if(state) {
+            Double commissionValue = Double.valueOf(request.getParameter("commissionValue"));
+            String commissionType = request.getParameter("commissionType");
+            Double inputPrice = Double.valueOf(request.getParameter("inputPrice"));
+            ContractSyndication contractSyndication = null;
+            RestResponse<Long> registerResponse = null;
             //create a new entry
             registerResponse = contractResource.registerContractInput(inputId,inputPrice,commissionValue,commissionType,contract.getContractId(),currentUser.getUserId());
             if(registerResponse.isSuccess()) {

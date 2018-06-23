@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
+<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -11,9 +12,12 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        Long productId = Long.valueOf(request.getParameter("productId"));
-        Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+        Long inputCatalogId = Long.valueOf(request.getParameter("inputCatalogId"));
+        InputCatalog inputCatalog  = ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputCatalogId).getPayload();
+        Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(inputCatalog.getInputId()).getPayload();
         pageContext.setAttribute("input",input);
+        session.setAttribute(Input.class.getName(),input);
+        session.setAttribute(InputCatalog.class.getName(),inputCatalog);
     %>
 
     <style>
@@ -86,19 +90,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     var locationVolumeChart;
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
-            dhxSatelliteDataGridView,dhxBranchesDataGridView,
-            dhxDetailsTab,dhxLayout;
+            dhxSatelliteDataGridView,
+            dhxDetailsTab;
     var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell,disbursementsCell,
-            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
-            titleCell,loadedStockSubModules;
-    var satelliteRecordsPerPage = 200;
-    var satellitePagesToDisplay = 10;
-
-    var branchRecordsPerPage = 200;
-    var branchPagesToDisplay = 10;
+    var    detailsCell, dashboardCell,disbursementsCell,
+            purchasingCell, beneficiariesCell;
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -139,7 +135,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${input.inputId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${input.inputId}"/>","xml");
     }
 
     function doOnLoad() {
@@ -152,13 +148,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "120px");
-        dhxTabbar.addTab("stockTab", "Stock Dashboard", "120px");
-        dhxTabbar.addTab("salesTab", "Sales Dashboard", "120px");
-        dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
-        dhxTabbar.addTab("farmersTab", "Purchasing Farmers", "150");
-        dhxTabbar.addTab("schemesTab", "Input Schemes", "100px");
-        dhxTabbar.addTab("inputDisbursementsTab", "Scheme Disbursements", "170px");
+        dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "250px");
+        dhxTabbar.addTab("stockTab", "Stocks", "80px");
+        dhxTabbar.addTab("salesTab", "Sales", "80px");
+        dhxTabbar.addTab("distributionTab", "Distribution", "120px");
+        dhxTabbar.addTab("farmersTab", "Purchases", "100");
+        dhxTabbar.addTab("schemesTab", "Schemes", "80px");
+        /*dhxTabbar.addTab("inputDisbursementsTab", "Disbursements", "100px");*/
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);
@@ -167,7 +163,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDistributionLinkagesTab('distributionTab',dhxTabbar);
         setUpFarmersTab('farmersTab',dhxTabbar);
         setUpInputSchemesTab('schemesTab',dhxTabbar);
-        setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
+        /*setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);*/
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
@@ -175,7 +171,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('salesTab');
         dhxTabbar.setTabActive('distributionTab');
         dhxTabbar.setTabActive('schemesTab');
-        dhxTabbar.setTabActive('inputDisbursementsTab');
+        /*dhxTabbar.setTabActive('inputDisbursementsTab');*/
         dhxTabbar.setTabActive('farmersTab');
 
         setLastViewedTab(dhxTabbar);
@@ -200,9 +196,9 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('monitoringTab');
             }else if(activeTab.indexOf('schemesTab')>-1){
                 tabbar.setTabActive('schemesTab');
-            }else if(activeTab.indexOf('inputDisbursementsTab')>-1){
+            }/*else if(activeTab.indexOf('inputDisbursementsTab')>-1){
                 tabbar.setTabActive('inputDisbursementsTab');
-            }else if(activeTab.indexOf('farmersTab')>-1){
+            }*/else if(activeTab.indexOf('farmersTab')>-1){
                 tabbar.setTabActive('farmersTab');
             }else if(activeTab.indexOf('purchasingTab')>-1){
                 tabbar.setTabActive('purchasingTab');
@@ -225,34 +221,34 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        detailsCell.attachURL("<c:url value="details/displayInputDetails.jsp?productId=${param.productId}"/>");
+        detailsCell.attachURL("<c:url value="details/displayInputCatalogDetails.jsp?productId=${input.inputId}"/>");
     }
 
     function setUpStockDashboardTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="stock-dashboard/sub_input_dashboard.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="stock-dashboard/sub_input_dashboard.jsp?productId=${input.inputId}"/>");
     }
     function setUpSalesDashboardTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="sales-dashboard/sub_input_sales_dashboard.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="sales-dashboard/sub_input_sales_dashboard.jsp?productId=${input.inputId}"/>");
     }
 
     function setUpDistributionLinkagesTab(name,tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="distribution-linkages/distributionLinkages.jsp?productId=${param.productId}"/>");
+        dashboardCell.attachURL("<c:url value="distribution-linkages/distributionLinkages.jsp?productId=${input.inputId}"/>");
     }
 
     function setUpPurchasingTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?productId=${param.productId}"/>");
+        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?productId=${input.inputId}"/>");
 
     }
 
@@ -260,7 +256,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDisbursementsTab = tabbar.cells(name).attachLayout("1C");
         disbursementsCell = dhxDisbursementsTab.cells('a');
         disbursementsCell.hideHeader();
-        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_input_disbursements.jsp?productId=${param.productId}"/>");
+        disbursementsCell.attachURL("<c:url value="input-disbursements/sub_input_disbursements.jsp?productId=${input.inputId}"/>");
 
     }
 
@@ -268,14 +264,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="input-schemes/sub_input_schemes.jsp?productId=${param.productId}"/>");
+        purchasingCell.attachURL("<c:url value="input-schemes/sub_input_schemes.jsp?productId=${input.inputId}"/>");
     }
 
     function setUpFarmersTab(name,tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="farmers/sub_input_farmers.jsp?inputName=${input.inputName}&productId=${param.productId}&moduleIcon=${param.moduleIcon}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_input_farmers.jsp?inputName=${input.inputName}&productId=${input.inputId}&moduleIcon=${param.moduleIcon}"/>");
     }
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {
@@ -314,81 +310,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhtmlxWin.close();
     }
 
-    function createNewLocation(productId){
-        if(productId>0){
-            //save this field
-            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp/actionCreateRetailOutlet.jsp"/>?productId=${param.productId}";
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
-                    moduleProgressOff();
-                    var response = ajaxRequest.responseText;
-                    response = response.trimAll();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        var newValue = resultList[1];
-                        if (code == 0) {
-                            //update successful, refresh satellite grid
-                            displayDealerDetails(productId);
-                        }else{
-                            //not successful with update, notify user
-                        }
-                    }
 
-                }
-            };
-            ajaxRequest.open("GET", submitUrl, true);
-            ajaxRequest.send(null);
-            moduleProgressOn();
-
-        }else{
-            alert("Enter a value for this field.");
-        }
-    }
 
     function displaySchemeDetails(productId){
         parent.displaySchemeDetails(productId);
     }
 
-    function saveFieldValue(field){
-        var fieldValue = field.value;
-        var fieldName = field.id;
-        if(fieldValue.length>0){
-            disableFieldEditing(field);
-            if(ifFieldValueChanged(field,"tempField")){
-                //moduleProgressOn();
-                //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp/actionUpdateAgroDealerAttribute.jsp"/>?productId=${param.productId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
-                        var response = ajaxRequest.responseText;
-                        response = response.trimAll();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            var newValue = resultList[1];
-                            if (code == 0) {
-                                //update successful, refresh satellite grid
-                                field.style.display = "none";
-                                updateHtmlField(field,newValue,"Html");
-                                //moduleProgressOff();
-                            }else{
-                                //not successful with update, notify user
-                            }
-                        }
-                    }
-                };
-                ajaxRequest.open("GET", submitUrl, true);
-                ajaxRequest.send(null);
-            }else{
-                alert("Enter a value for this field.");
-            }
-        }
-    }
 
     function dataLoadingStarted(grid_obj) {
         //parent is sub_confirmations.jsp

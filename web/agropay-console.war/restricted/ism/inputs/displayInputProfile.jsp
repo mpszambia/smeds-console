@@ -13,6 +13,7 @@
     <%
         Long productId = Long.valueOf(request.getParameter("productId"));
         Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+        session.setAttribute(Input.class.getName(),input);
         pageContext.setAttribute("input",input);
     %>
 
@@ -152,13 +153,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "120px");
-        dhxTabbar.addTab("stockTab", "Stock Dashboard", "120px");
-        dhxTabbar.addTab("salesTab", "Sales Dashboard", "120px");
-        dhxTabbar.addTab("distributionTab", "Distribution Graph", "120px");
-        dhxTabbar.addTab("farmersTab", "Purchasing Farmers", "150");
-        dhxTabbar.addTab("schemesTab", "Input Schemes", "100px");
-        dhxTabbar.addTab("inputDisbursementsTab", "Scheme Disbursements", "170px");
+        dhxTabbar.addTab("detailsTab", "${input.inputName} Details", "220px");
+        dhxTabbar.addTab("stockTab", "Stocks", "120px");
+        dhxTabbar.addTab("salesTab", "Sales", "120px");
+        dhxTabbar.addTab("distributionTab", "Distribution", "120px");
+        dhxTabbar.addTab("farmersTab", "Purchases", "150");
+        dhxTabbar.addTab("schemesTab", "Schemes", "100px");
+        dhxTabbar.addTab("inputDisbursementsTab", "Disbursements", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab('detailsTab',dhxTabbar);

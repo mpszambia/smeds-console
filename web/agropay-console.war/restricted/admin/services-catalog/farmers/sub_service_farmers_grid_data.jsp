@@ -46,7 +46,7 @@
         if (purchased) {
             farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
                     " FROM  beneficiaries b, inputs ip,towns t, beneficiary_mobile_numbers bmn " +
-                    " WHERE tt.transactionId = tti.parentSaleId " +
+                    " WHERE tt.transactionId = tti.transactionId " +
                     " AND b.beneficiaryId = tt.payeeId " +
                     " AND tti.productId = ip.inputId " +
                     " AND b.town = t.townId " +

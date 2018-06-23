@@ -115,7 +115,6 @@
 
     function captureContractPrice(inputId, columnId, state){
         if(state) {
-
             dhxWins = new dhtmlXWindows();
             dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 425, 400);
             dhtmlxWin.attachURL("<c:url value="./formPriceDialog.jsp"/>?inputId=" + inputId + "&state=" + state);
@@ -135,8 +134,7 @@
     }
 
     function removeContractInputLink(inputId, columnId, state){
-        var inputPrice = '0';
-        var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?inputPrice="+inputPrice+"&inputId="+inputId+"&state="+state;
+        var url = "<c:url value="../actions/actionUpdateContractLinks.jsp"/>?inputId="+inputId+"&state="+state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         moduleProgressOn();
         // Create a function that will receive data sent from the server
@@ -149,11 +147,13 @@
                     var code = resultList[0];
                     if (code === '0') {
                         //update successful, refresh grid
-                        moduleProgressOff();
-                        refreshProducts();
+
                     }else{
                         //not successful with update, notify user
+                        alert(resultList[1]);
                     }
+                    moduleProgressOff();
+                    refreshProducts();
                 }
             }
         };

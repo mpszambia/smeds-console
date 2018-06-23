@@ -1,16 +1,23 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
+<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <%
-    Long productId = Long.valueOf(request.getParameter("productId"));
-    Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
-    Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplierId()).getPayload();
+    Input input = (Input) session.getAttribute(Input.class.getName());
+    InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
+    Organization inputSupplier =  input.getAgroInputSupplier();
+    Organization distributor = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(inputCatalog.getDistributorId()).getPayload();
+
     pageContext.setAttribute("input", input);
+    pageContext.setAttribute("inputCatalog", inputCatalog);
     pageContext.setAttribute("inputSupplier", inputSupplier);
+    pageContext.setAttribute("distributor", distributor);
+    session.setAttribute("distributor", distributor);
 
 
 %>
@@ -70,108 +77,9 @@
 
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
-        var satelliteRecordsPerPage = 200;
-        var satellitePagesToDisplay = 10;
-
-        var branchRecordsPerPage = 200;
-        var branchPagesToDisplay = 10;
+        var dhtmlxWin, dhxWins;
 
         function doOnLoad() {
-        }
-
-
-        function refreshParentGrid() {
-            displayLocationFSPGrid(${param.locationId})
-        }
-
-
-        function createNewLocation(agroDealerId){
-            if(agroDealerId>0){
-                //save this field
-                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp/actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
-                        moduleProgressOff();
-                        var response = ajaxRequest.responseText;
-                        response = response.trimAll();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            var newValue = resultList[1];
-                            if (code == 0) {
-                                //update successful, refresh satellite grid
-                                reloadMe(agroDealerId);
-                            }else{
-                                //not successful with update, notify user
-                            }
-                        }
-
-                    }
-                };
-                ajaxRequest.open("GET", submitUrl, true);
-                ajaxRequest.send(null);
-                moduleProgressOn();
-
-            }else{
-                alert("Enter a value for this field.");
-            }
-        }
-
-        function reloadMe(agroDealerId){
-            parent.displayDealerDetails(agroDealerId);
-        }
-
-        function saveFieldValue(field){
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if(fieldValue.length>0){
-                disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
-                    //moduleProgressOn();
-                    //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp/actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trimAll();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code == 0) {
-                                    //update successful, refresh satellite grid
-                                    field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
-                                    //moduleProgressOff();
-                                }else{
-                                    //not successful with update, notify user
-                                }
-                            }
-                        }
-                    };
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                }else{
-                    alert("Enter a value for this field.");
-                }
-            }
-        }
-
-        function dataLoadingStarted(grid_obj) {
-            //parent is sub_confirmations.jsp
-            moduleProgressOn();
-        }
-
-        function dataLoadingEnded(grid_obj) {
-            //parent is sub_confirmations.jsp
-            //clearSatelliteCheckBoxes(0);
-            //parent is sub_confirmations.jsp
-            moduleProgressOff();
         }
 
 
@@ -183,6 +91,30 @@
         function moduleProgressOff() {
             //parent is sub_confirmations.jsp
             parent.moduleProgressOff();
+        }
+
+        function launchDHXWindow(w, h, srcURL, resizable, title) {
+
+            dhxWins = new dhtmlXWindows();
+            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+            dhtmlxWin.attachURL(srcURL);
+            dhtmlxWin.setText(title);
+            dhtmlxWin.button("park").hide();
+            dhtmlxWin.centerOnScreen();
+            if (resizable)
+                dhtmlxWin.allowResize();
+            else
+                dhtmlxWin.denyResize();
+        }
+
+
+        function closeEditWindow(reload){
+            if(dhtmlxWin) {
+                dhtmlxWin.close();
+            }
+            if(reload) {
+                location.reload();
+            }
         }
     </script>
 
@@ -205,15 +137,43 @@
                             <tr>
                                 <td>&nbsp;</td>
                                 <td valign="top" colspan="4" >
-                                   <b>Input Supplier:</b> ${inputSupplier.organizationName}
+                                    <b>Description:</b>&nbsp; ${input.inputDescription}
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
                                 <td valign="top" colspan="4" >
-                                    <b>Description:</b> ${input.inputDescription}
+                                   <b>Manufacturer:</b>&nbsp; ${inputSupplier.organizationName}
                                 </td>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td valign="top" colspan="4" >
+                                    <b>MSRP:</b>&nbsp;K<fmt:formatNumber value="${input.unitPrice}" minFractionDigits="2"/>
+                                </td>
+                                <td>&nbsp;</td>
+                            </tr>
+
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td valign="top" colspan="4" >
+                                    <b>Catalog Distributor:</b>&nbsp; ${distributor.organizationName}
+                                </td>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td valign="top" colspan="4" >
+                                    <b>Distributor Price:</b>&nbsp;K<fmt:formatNumber value="${inputCatalog.catalogPrice}" minFractionDigits="2"/>
+                                </td>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td><a onclick="launchDHXWindow(450, 250, '<c:url value="editInputCatalogDialog.jsp"/>', 0, 'Edit ${input.inputName}');" title="Edit ${input.inputName} details">
+                                    Edit ${input.inputName} Information</a></td>
                                 <td>&nbsp;</td>
                             </tr>
                         </table>

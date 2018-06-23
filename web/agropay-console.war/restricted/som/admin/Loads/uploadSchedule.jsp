@@ -191,7 +191,7 @@
 
     function initializeFileUpload(fileName) {
 
-        if (fileName != null && fileName != "") {
+        if (fileName != null && fileName !== "") {
             //moduleProgressOn();
             closeWindow();
             var url = "<c:url value="actionLoadScheduleFile.jsp"/>?fileName=" + fileName;
@@ -199,7 +199,7 @@
 
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
 
                     response = response.trimAll();

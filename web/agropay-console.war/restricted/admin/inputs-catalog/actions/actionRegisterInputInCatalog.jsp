@@ -15,23 +15,33 @@
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
-        String productId = request.getParameter("productId");
-        String inputDistributor = request.getParameter("inputDistributor");
+        Boolean create = Boolean.valueOf(request.getParameter("create"));
         Double catalogPrice = Double.valueOf(request.getParameter("catalogPrice"));
-        Input input = inputsResource.getById(Long.valueOf(productId)).getPayload();
+        Input input = (Input) session.getAttribute(Input.class.getName());
+        if(create) {
+            String inputDistributor = request.getParameter("inputDistributor");
 
-        InputCatalog inputCatalog = new InputCatalog();
-        inputCatalog.setInputId(input.getInputId());
-        inputCatalog.setDistributorId(Long.valueOf(inputDistributor));
-        inputCatalog.setCreatedBy(currentUser.getUserId());
-        inputCatalog.setCatalogPrice(catalogPrice);
-        inputCatalog.setActive(true);
+            InputCatalog inputCatalog = new InputCatalog();
+            inputCatalog.setInputId(input.getInputId());
+            inputCatalog.setDistributorId(Long.valueOf(inputDistributor));
+            inputCatalog.setCreatedBy(currentUser.getUserId());
+            inputCatalog.setCatalogPrice(catalogPrice);
+            inputCatalog.setActive(true);
 
-        RestResponse<Long> restResponse = inputsResource.createInputCatalog(inputCatalog);
-        if (restResponse.isSuccess()) {
-            output = "0|" + restResponse.getMessage();
+            RestResponse<Long> restResponse = inputsResource.createInputCatalog(inputCatalog);
+            if (restResponse.isSuccess()) {
+                output = "0|" + restResponse.getMessage();
+            } else {
+                output = "1|" + restResponse.getMessage();
+            }
         }else{
-            output = "1|"+restResponse.getMessage();
+            InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
+            RestResponse<Boolean> updateResponse = inputsResource.updateInputCatalogPrice(inputCatalog.getInputCatalogId(),catalogPrice);
+            if (updateResponse.isSuccess()) {
+                output = "0|" + updateResponse.getMessage();
+            } else {
+                output = "1|" + updateResponse.getMessage();
+            }
         }
     } catch (Exception ex) {
         ex.printStackTrace();

@@ -77,8 +77,6 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
 
-    var dhxModuleLayout, dhxLayoutCenter;
-    var dhtmlxWin;
     var currentInputId = 0;
     var currentInputName = "";
     var stateMap;

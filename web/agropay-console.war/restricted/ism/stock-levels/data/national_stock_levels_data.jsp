@@ -22,12 +22,13 @@
 
 		String sql =
 				"select p.name as province, sum(sl.qty) as totalVolume, p.provinceId as provinceId " +
-						"from stock_levels sl, locations l, provinces p, towns t, districts d " +
-						"where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
-						"and l.townId = t.townId " +
-						"and t.districtId = d.districtId and sl.productId = 1 " +
-						"group by p.name";
+						" from stock_levels sl, locations l, provinces p, towns t, districts d " +
+						" where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
+						" and l.townId = t.townId " +
+						" and t.districtId = d.districtId and sl.productId = 1 " +
+						" group by p.name";
 		// Execute the query
+		System.out.println("sql = " + sql);
 		statement = connection.prepareStatement(sql);
 		rs = statement.executeQuery();
 		String province;

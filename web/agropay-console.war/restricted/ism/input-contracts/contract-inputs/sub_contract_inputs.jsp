@@ -150,7 +150,7 @@
 
                     }else{
                         //not successful with update, notify user
-                        alert(resultList[1]);
+                        alert("Error experienced: "+resultList[1]);
                     }
                     moduleProgressOff();
                     refreshProducts();

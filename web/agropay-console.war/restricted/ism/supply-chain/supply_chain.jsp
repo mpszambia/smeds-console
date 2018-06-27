@@ -160,6 +160,7 @@
     }
 
     function setUpStockTransferTab(name,tabbar) {
+
         dhxStockTransferTab = tabbar.cells(name).attachLayout("1C");
         transfersCell = dhxStockTransferTab.cells('a');
         transfersCell.hideHeader();

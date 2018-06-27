@@ -8,6 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ContractStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
@@ -22,9 +23,11 @@
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    boolean globalQuery = false;
+    RoleType roleType = currentUser.getRole().getRoleType();
+    globalQuery = RoleType.ADMIN == roleType;
+
     Long organizationId = currentUser.getOrganizationId();
-
-
     Connection connection = null;
     Statement statement = null;
     PreparedStatement transferPreparedStatement = null;
@@ -40,7 +43,6 @@
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
-    Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
 
     if (posStart == null) {
         posStart = "0";
@@ -58,7 +60,7 @@
     String clientName = "";
     String contractorName = "";
     long contractId = 0;
-    boolean globalQuery = false;
+
     String img = null;
     java.util.Date effectiveDate;
     connection = DatabaseConnector.getConnection();
@@ -79,7 +81,7 @@
         String contractQuery = null;
 
 
-        if(globalContracts) {
+        if(globalQuery) {
             contractQuery = " SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +

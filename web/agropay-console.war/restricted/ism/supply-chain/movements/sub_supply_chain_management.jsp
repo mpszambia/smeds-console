@@ -29,13 +29,12 @@
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
-    var dhxToolbar, dhxFilterToolbar;
-    var dhtmlxWin;
+    var dhxToolbar, dhxTabbar;
+    var dhxWin;
     var searchField;
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_supply_chain_management_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_supply_chain_management_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -44,12 +43,11 @@
 
     function remoteLoad(field) {
         searchField = field;
-
         setupLayout();
     }
 
     function closeWindow() {
-        dhtmlxWin.close();
+        dhxWin.close();
     }
 
     function setupInnerLayout() {
@@ -98,10 +96,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -123,12 +121,12 @@
 
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnAddStock', 8, "&nbsp;Add Stock", "symbol_delivery_arrival.png",
-                "symbol_delivery_arrival.png");
+            "symbol_delivery_arrival.png");
         toolbar.setItemToolTip('btnAddStock', 'Add stock to location inventory');
 
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnCreateTransfer', 10, "&nbsp;Transfer Stock", "symbol_delivery_departure.png",
-                "symbol_delivery_departure.png");
+            "symbol_delivery_departure.png");
         toolbar.setItemToolTip('btnCreateTransfer', 'Create a new stock transfer');
 
 
@@ -148,7 +146,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }
@@ -166,74 +164,118 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function onButtonClick(buttonId) {
+    function setupTabbar() {
+        dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
+        dhxTabbar.addTab("internalTransferTab", "Internal Transfer", "130px");
+        dhxTabbar.addTab("externalTransferTab", "External Transfer", "130px");
+        dhxTabbar.addTab("consignmentTransferTab", "Consignment Transfer", "130px");
+        dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+        dhxTabbar.cells("internalTransferTab").attachURL("<c:url value="transfers/stockTransferFormInternal.jsp"/> ");
+        dhxTabbar.cells("externalTransferTab").attachURL("<c:url value="transfers/stockTransferFormExternal.jsp"/> ");
+        dhxTabbar.cells("consignmentTransferTab").attachURL("<c:url value="transfers/stockTransferFormConsignment.jsp"/> ");
+        dhxTabbar.setTabActive('internalTransferTab');
+        dhxTabbar.setTabActive('externalTransferTab');
+        dhxTabbar.setTabActive('consignmentTransferTab');
+        setActiveTab();
+        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
 
-        switch (buttonId) {
-            case 'btnRefresh' :
-            {
-                loadStockMovementsGrid();
-            }
-                break;
+    }
 
-            case 'btnCreateTransfer' :
-            {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="stockTransferFormExternal.jsp"/> ");
-            }
-                break;
-            case 'btnAddStock' :
-            {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="stockAdditionForm.jsp"/> ");
-            }
-                break;
+    function setActiveTabCookie(tabId,lastId){
+        document.cookie = 'LastViewedTransferTypeTab=' + tabId +'; expires=${cookieExpiry}; path=/';
+        return true;
+    }
 
-            case 'btnClose' :
-            {
-                loadNoContext();
+    function setActiveTab(){
+        //now let's see what the user was looking at last before we set the active
+        var activeTab =  '${cookie.LastViewedTransferTypeTab.value}';
+        switch(activeTab){
+            case 'internalTransferTab' :{
+                dhxTabbar.setTabActive('internalTransferTab');
+            } break;
+            case 'externalTransferTab' :{
+                dhxTabbar.setTabActive('externalTransferTab');
+            } break;
+            case 'consignmentTransferTab' :{
+                dhxTabbar.setTabActive('consignmentTransferTab');
+            } break;
+            default:{
+                dhxTabbar.setTabActive('internalTransferTab');
             }
-                break;
-            default:
-            {
-                filterText = buttonId;
-                var searchValue = dhxToolbar.getValue("searchText");
-                searchOrders(searchValue);
-                setFilterMode(stateMap[buttonId]);
-            }
-                break;
+                return true;
         }
     }
 
-    function displayStockMovementDetails(stockMovementId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewStockMovementDetails.jsp"/>?stockMovementId=" + stockMovementId);
-    }
 
-    function setFilterMode(filterMode) {
-        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
-    }
+        function onButtonClick(buttonId) {
 
-    function moduleProgressOn() {
-        dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
-        dhxLayoutCenter.cells("b").progressOn();
-    }
+            switch (buttonId) {
+                case 'btnRefresh' :
+                {
+                    loadStockMovementsGrid();
+                }
+                    break;
 
-    function childProgressOn() {
-        dhxLayoutCenter.cells("b").progressOn();
-    }
+                case 'btnCreateTransfer' :
+                {
+                    //dhxLayoutCenter.cells("b").attachURL("<c:url value="transfers/stockTransferFormExternal.jsp"/> ");
+                    setupTabbar();
+                }
+                    break;
+                case 'btnAddStock' :
+                {
+                    dhxLayoutCenter.cells("b").attachURL("<c:url value="stockAdditionForm.jsp"/> ");
+                }
+                    break;
 
-    function moduleProgressOff() {
-        dhxLayoutCenter.cells("a").progressOff();
-        dhxLayoutCenter.cells("b").progressOff();
+                case 'btnClose' :
+                {
+                    loadNoContext();
+                }
+                    break;
+                default:
+                {
+                    filterText = buttonId;
+                    var searchValue = dhxToolbar.getValue("searchText");
+                    searchOrders(searchValue);
+                    setFilterMode(stateMap[buttonId]);
+                }
+                    break;
+            }
+        }
 
-    }
+        function displayStockMovementDetails(stockMovementId) {
+            dhxLayoutCenter.cells("b").attachURL("<c:url value="viewStockMovementDetails.jsp"/>?stockMovementId=" + stockMovementId);
+        }
 
-    function childProgressOff() {
-        dhxLayoutCenter.cells("b").progressOff();
-    }
+        function setFilterMode(filterMode) {
+            dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+        }
 
-    function reloadOrderGrid(params) {
+        function moduleProgressOn() {
+            dhxLayoutCenter.cells("a").progressOn();
+            //dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+            //dhxLayoutCenter.cells("b").progressOn();
+        }
+
+        function childProgressOn() {
+            dhxLayoutCenter.cells("b").progressOn();
+        }
+
+        function moduleProgressOff() {
+            dhxLayoutCenter.cells("a").progressOff();
+            //dhxLayoutCenter.cells("b").progressOff();
+
+        }
+
+        function childProgressOff() {
+            dhxLayoutCenter.cells("b").progressOff();
+        }
+
+        function reloadOrderGrid(params) {
 
 
-    }
+        }
 </script>
 <body onload="setupLayout();"></body>
 </html>

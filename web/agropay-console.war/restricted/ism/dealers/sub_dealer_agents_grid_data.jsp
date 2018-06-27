@@ -6,7 +6,6 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
@@ -43,11 +42,10 @@
     }
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-    Role currentRole = currentUser.getRole();
     boolean globalQuery = false;
-    if(currentRole.getRoleType()== RoleType.ADMIN){
-        globalQuery = true;
-    }
+    RoleType roleType = currentUser.getRole().getRoleType();
+    globalQuery = RoleType.ADMIN == roleType;
+
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
@@ -64,22 +62,20 @@
         String agencyQuery = null;
 
         if(globalQuery){
-     
-
             agencyQuery = "SELECT  inp.inputName,c.contractId, o1.organizationName AS distributor, o2.organizationName AS supplier," +
                     " c.contractNumber,c.contractType, c.active " +
-                    "FROM contracts c, organizations o1, organizations o2, inputs inp, contract_inputs ci    " +
-                    "WHERE c.contractType = '"+ServicesType.INPUT_DISTRIBUTION.getType()+"' " +
-                    "AND o2.organizationId = c.clientId " +
-                    "AND o1.organizationId = c.contractorId " +
-                    "AND ci.contractId = c.contractId  AND inp.inputId = ci.inputId";
-        }else{
-            agencyQuery = "SELECT o.organizationId, inp.inputName,c.contractId, o.organizationName, c.contractNumber,c.contractType, c.active" +
-                    " FROM contracts c, organizations o, inputs inp, contract_inputs ci   " +
+                    " FROM contracts c, organizations o1, organizations o2, inputs inp, contract_inputs ci    " +
                     " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') " +
-                    " AND (c.clientId = "+organizationId+" OR c.contractorId = "+organizationId+") " +
-                    " AND o.organizationId <>  " +organizationId+
-                    " AND (o.organizationId = c.clientId OR o.organizationId = c.contractorId) " +
+                    " AND o2.organizationId = c.clientId " +
+                    " AND o1.organizationId = c.contractorId " +
+                    " AND ci.contractId = c.contractId  AND inp.inputId = ci.inputId";
+        }else{
+            agencyQuery = "SELECT o1.organizationId, inp.inputName,c.contractId, o1.organizationName  AS distributor, o2.organizationName AS supplier,c.contractNumber,c.contractType, c.active" +
+                    " FROM contracts c, organizations o1, organizations o2, inputs inp, contract_inputs ci   " +
+                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') " +
+                    " AND (o1.organizationId =  " +organizationId+" OR o2.organizationId = "+organizationId+") "+
+                    " AND o2.organizationId = c.clientId " +
+                    " AND o1.organizationId = c.contractorId " +
                     " AND ci.contractId = c.contractId " +
                     " AND inp.inputId = ci.inputId";
         }

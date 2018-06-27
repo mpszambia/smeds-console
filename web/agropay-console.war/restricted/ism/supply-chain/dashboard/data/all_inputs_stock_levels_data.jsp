@@ -21,13 +21,15 @@
 		Long organizationId = Long.valueOf(request.getParameter("organizationId"));
 
 		String sql = " SELECT inp.inputName, SUM(sl.qty) AS totalVolume, inp.inputId " +
-				" FROM stock_levels sl, inputs inp, organizations o " +
+				" FROM stock_levels sl, inputs inp,inputs_catalog ic, organizations o " +
 				" WHERE sl.productId = inp.inputId " +
-				" AND inp.productOwner = o.organizationId " +
+				" AND ic.distributorId = o.organizationId " +
 				" AND o.organizationId = ? " +
+				" AND sl.qty > 0 " +
 				" GROUP BY inp.inputName ";
 		// Execute the query
 		statement = connection.prepareStatement(sql);
+		System.out.println("sql = " + sql);
 		statement.setLong(1,organizationId);
 		rs = statement.executeQuery();
 		String inputName;

@@ -440,7 +440,7 @@
         var supplyContractField = document.getElementById("supplyContract");
         removeSelectBoxOptions(supplyContractField);
         var params = 'locationId=${currentUser.locationId}&organizationId='+organizationId;
-        var url = '<c:url value="actions/retrieve_organization_contracts_data.jsp?"/>'+params;
+        var url = '<c:url value="actions/retrieve_organization_contracts_data.jsp?exclude-location=false&"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -663,7 +663,7 @@
     }
 
     function displayLocationStockDetails(locationId,selectedProductId,htmlDiv,fieldRequiresEnabling, fieldToEnable) {
-        var url = "<c:url value="retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
+        var url = "<c:url value="actions/retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var qty, stock, entryList, organizationName, locationName, productName, inTransit;
         // Create a function that will receive data sent from the server

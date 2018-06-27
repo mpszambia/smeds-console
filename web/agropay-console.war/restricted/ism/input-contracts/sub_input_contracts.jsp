@@ -80,7 +80,7 @@
         /**
          * Filter toolbar
          */
-        setupTabbar();
+        setupTabbar(dhxLayoutCenter);
         return true;
     }
 
@@ -102,7 +102,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         var width = screen.availWidth;
-        layout.cells("a").setWidth(width/2);
+        layout.cells("a").setWidth(width*0.5);
         layout.cells("b").hideHeader();
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -113,8 +113,7 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function setupTabbar() {
-        searchField = (searchField != null) ? searchField : "";
+    function setupTabbar(dhxLayoutCenter) {
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("currentTab", "Active Contracts", "130px");
         dhxTabbar.addTab("completedTab", "Completed Contracts", "130px");
@@ -131,14 +130,13 @@
     }
 
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedLoadingTab='+tabId+'; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
+        document.cookie = 'LastViewedInputContractTab=' + tabId +'; expires=${cookieExpiry}; path=/';
         return true;
     }
 
     function setActiveTab(){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedLoadingTab.value}';
+        var activeTab =  '${cookie.LastViewedInputContractTab.value}';
         if(activeTab){
             if(activeTab.indexOf('completedTab')>-1){
                 dhxTabbar.setTabActive('completedTab');
@@ -177,10 +175,10 @@
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
 
 
-        toolbar.addSeparator("sep", 5);
+     /*   toolbar.addSeparator("sep", 5);
         toolbar.addButton('btnRegister', 6, "Register Contract", "add_button.png", "add_button_off.png");
         toolbar.setItemToolTip('btnRegister', 'Register a new contract on Agropay');
-
+*/
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
@@ -197,7 +195,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchValue = searchValue.toUpperCase();
             controlSearch = true;

@@ -68,9 +68,6 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
 
-    var dhxModuleLayout, dhxLayoutCenter;
-    var dhtmlxWin;
-
     var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
     var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
 
@@ -200,6 +197,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         nationalVolumeChart.attachEvent("onItemClick", loadProvinceVolumeChart);
         nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp" />","xml");
+        alert("loaded");
     }
 
     function loadProvinceVolumeChart(compoundIds){

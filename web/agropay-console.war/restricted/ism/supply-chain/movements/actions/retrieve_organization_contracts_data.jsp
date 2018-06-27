@@ -28,13 +28,14 @@
     ResultSet resultSet = null;
     String output = "-4|Unknown error.";
     Long locationId  = Long.valueOf(request.getParameter("locationId"));
+    Boolean exclude  = Boolean.valueOf(request.getParameter("exclude-location"));
     //return all contract that this product is connected to for this organization
     Long organizationId  = Long.valueOf(request.getParameter("organizationId"));
     connection = DatabaseConnector.getConnection();
-
-    String productQuery = "SELECT o2.organizationId, cnt.contractId, cnt.contractNumber, cnt.clientId, cnt.contractorId, o1.organizationName AS serviceClient, o2.organizationName AS serviceProvider " +
+    String contractQuery = null;
+    contractQuery = "SELECT o2.organizationId, cnt.contractId, cnt.contractNumber, cnt.clientId, cnt.contractorId, o1.organizationName AS serviceClient, o2.organizationName AS serviceProvider " +
             " FROM contracts cnt, organizations o1, organizations o2  " +
-            " WHERE cnt.contractType IN ('"+ServicesType.INPUT_SUPPLY.getType()+"','"+ServicesType.INPUT_DISTRIBUTION.getType()+"') " +
+            " WHERE cnt.contractType IN ('" + ServicesType.INPUT_SUPPLY.getType() + "','" + ServicesType.INPUT_DISTRIBUTION.getType() + "') " +
             " AND cnt.internal = FALSE " +
             " AND (cnt.contractorId = ? OR cnt.clientId = ?) " +
             " AND o1.organizationId = cnt.clientId " +
@@ -44,7 +45,8 @@
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
-        stockPreparedStatement = connection.prepareStatement(productQuery);
+        System.out.println("contractQuery ==> " + contractQuery);
+        stockPreparedStatement = connection.prepareStatement(contractQuery);
         stockPreparedStatement.setLong(1, organizationId);
         stockPreparedStatement.setLong(2, organizationId);
         resultSet = stockPreparedStatement.executeQuery();

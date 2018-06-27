@@ -27,8 +27,6 @@
     Connection connection = null;
     ResultSet resultSet = null;
     String output = "-4|Unknown error.";
-    Long locationId  = Long.valueOf(request.getParameter("locationId"));
-    Boolean exclude  = Boolean.valueOf(request.getParameter("exclude-location"));
     //return all contract that this product is connected to for this organization
     Long organizationId  = Long.valueOf(request.getParameter("organizationId"));
     connection = DatabaseConnector.getConnection();
@@ -45,7 +43,6 @@
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
-        System.out.println("contractQuery ==> " + contractQuery);
         stockPreparedStatement = connection.prepareStatement(contractQuery);
         stockPreparedStatement.setLong(1, organizationId);
         stockPreparedStatement.setLong(2, organizationId);

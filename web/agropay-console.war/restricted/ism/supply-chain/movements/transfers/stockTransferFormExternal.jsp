@@ -461,7 +461,6 @@
     }
 
     function refreshForm() {
-        document.transferStockForm.newTransferFrom.focus();
         clearFormFields();
         parent.moduleProgressOff();
     }

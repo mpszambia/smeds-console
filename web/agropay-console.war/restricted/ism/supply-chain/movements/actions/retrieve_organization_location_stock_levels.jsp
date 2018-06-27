@@ -38,9 +38,6 @@
             " AND sl.locationId = l.locationId " +
             " order by l.locationName ";
 
-    System.out.println("organizationId = " + organizationId);
-    System.out.println("inputId = " + inputId);
-    System.out.println("stockLevelQuery = " + stockLevelQuery);
 
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;
@@ -86,7 +83,6 @@
         }
 
     }
-    System.out.println("output = " + output);
     out.print(output);
 
 %>

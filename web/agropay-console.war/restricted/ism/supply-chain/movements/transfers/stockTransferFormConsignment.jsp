@@ -296,10 +296,10 @@
 
     }
 
-    function removeSelectBoxOptions(selectbox) {
+    function removeSelectBoxOptions(selectBox) {
         var i;
-        for(i = selectbox.options.length - 1 ; i >= 0 ; i--){
-            selectbox.remove(i);
+        for(i = selectBox.options.length - 1 ; i >= 0 ; i--){
+            selectBox.remove(i);
         }
     }
 
@@ -307,6 +307,7 @@
      * Populates the source consignment location from which the stock will be pulled
      */
     function populateSourceLocations(){
+
         var sourceLocationId = document.getElementById("supplyContract").value;
         var transferFromField = document.getElementById("transferFrom");
         var opt;
@@ -318,30 +319,36 @@
             if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
+
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
                     if (code === '0') {
-                        //update successful, refresh satellite grid
+                        //update successful, refresh field
+                        removeSelectBoxOptions(transferFromField);
                         var contracts = JSON.parse(json);
                         var arr = [];
                         for(var x in contracts){
                             arr.push(contracts[x]);
                         }
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Outlet-";
+                        transferFromField.appendChild(opt);
                         //now begin to populate the list
                         var arrayLength = arr.length;
-                        for (var i = 0; i < arrayLength; i++) {
-                            if(arr[i].id !== sourceLocationId) {
-                                transferFromField.disabled = false;
-                                opt = document.createElement('option');
-                                opt.value = arr[i].id;
-                                opt.innerHTML = arr[i].name;
-                                transferFromField.appendChild(opt);
+                        if(arrayLength>0) {
+                            for (var i = 0; i < arrayLength; i++) {
+                                if (arr[i].id !== sourceLocationId) {
+                                    transferFromField.disabled = false;
+                                    opt = document.createElement('option');
+                                    opt.value = arr[i].id;
+                                    opt.innerHTML = arr[i].name;
+                                    transferFromField.appendChild(opt);
+                                }
                             }
                         }
-                    }else{
-                        //not successful with update, notify user
                     }
                 }
             }
@@ -533,9 +540,7 @@
         c = document.getElementById("transferFrom").value;
         e = document.getElementById("qty").value;
         i = document.getElementById("requiresLoadingOrder").value;
-
         var url = "<c:url value="../actions/actionSaveStockTransfer.jsp"/>?a=${currentUser.userId}&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f+"&g=${agropayModule}&h="+h+"&i="+i;
-
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState === 4) {
@@ -554,7 +559,6 @@
                 }
             }
         };
-        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }
@@ -628,7 +632,7 @@
     function displayLocationStockDetails(locationId,selectedProductId,htmlDiv,fieldRequiresEnabling, fieldToEnable) {
         var url = "<c:url value="../actions/retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
-        var qty, stock, entryList, organizationName, locationName, productName, inTransit;
+        var qty;
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState === 4) {

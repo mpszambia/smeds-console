@@ -168,7 +168,7 @@
         dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
         dhxTabbar.addTab("internalTransferTab", "Internal Transfer", "130px");
         dhxTabbar.addTab("externalTransferTab", "External Transfer", "130px");
-        dhxTabbar.addTab("consignmentTransferTab", "Consignment Transfer", "130px");
+        dhxTabbar.addTab("consignmentTransferTab", "Consignment Transfer", "150px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         dhxTabbar.cells("internalTransferTab").attachURL("<c:url value="transfers/stockTransferFormInternal.jsp"/> ");
         dhxTabbar.cells("externalTransferTab").attachURL("<c:url value="transfers/stockTransferFormExternal.jsp"/> ");

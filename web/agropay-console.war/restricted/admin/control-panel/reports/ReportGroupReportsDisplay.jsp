@@ -6,7 +6,7 @@
 
 <html>
 <head>
-	<title>Bayport UtiliPay Payment Gateway - Edit Report Group Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+	<title>MPS - Agropay Information System - Edit Report Group Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
 	<link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
 	<script type="text/javascript">
 		function runReport(reportId){

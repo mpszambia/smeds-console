@@ -5,8 +5,12 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 
 <html>
+<%
+    User user = (User) session.getAttribute(User.class.getName());
+    pageContext.setAttribute("user", user);
+%>
 <head>
-    <title>Bayport UtiliPay Payment Gateway - Edit User Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>MPS - Agropay Information System - Edit User Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -15,15 +19,12 @@
             cursor: default;
         }
     </style>
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-
-
-    <script src="<c:url value="/dhtmlx/common/dhtmlxcontainer.js"/>"></script>
-    <script src="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-
-
-    <script language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
+    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>" type="text/css">
+    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/material/dhtmlx.css"/>" type="text/css">
+    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/skyblue/dhtmlx.css"/>" type="text/css">
+    <script language="javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript">
 
         function echeck(str) {
@@ -55,46 +56,90 @@
         }
 
         function ProcessForm() {
-            var a = document.getElementById("firstname").value;
-            var c = document.getElementById("surname").value;
+            var a = document.getElementById("fname").value;
+            var c = document.getElementById("lname").value;
             var d = document.getElementById("email").value;
-            var e = document.getElementById("cell_phone").value;
-            var selectedBranch = document.getElementById("selectedBranch").value;
+            var e = document.getElementById("cellphone").value;
+            var locationId = document.getElementById("locationId").value;
 
 
-            if (a == "" || d == "" || c == "" || e == "" || selectedBranch == "") {
-                alertDlg(alertpath, 'dvuExclamation', 'Please complete the required fields!', 0, 0, 'dvuOKOnly');
+            if (a === "" || d === "" || c === "" || e === "" || locationId === "") {
+                alert("Please complete the required fields!");
             }
             else {
-                if (echeck(d) == false) {
-                    alertDlg(alertpath, 'dvuExclamation', 'Please enter a valid e-mail address!', 0, 0, 'dvuOKOnly');
+                if (echeck(d) === false) {
+                    alert("Please enter a valid e-mail address!");
                 }
                 else {
-                    form1.submit();
-
-                    parent.reloadUser(${param.id});
+                    saveUser();
                 }
             }
         }
+
+        function saveUser(){
+
+            /*
+           var fname = contactForm.getItemValue("fname");
+            var lname = contactForm.getItemValue("lname");
+            var uname = contactForm.getItemValue("uname");
+            var cellphone = contactForm.getItemValue("cellphone");
+            var email = contactForm.getItemValue("email");
+            var organizationId = organizationsCombo.getSelectedValue();
+            var locationId = locationsCombo.getSelectedValue();
+            */
+
+            var fname = document.getElementById("fname").value;
+            var lname = document.getElementById("lname").value;
+            var email = document.getElementById("email").value;
+            var cellphone = document.getElementById("cellphone").value;
+            var organizationId = document.getElementById("organizationId").value;
+            var e = document.getElementById("locationId");
+            var locationId = e.options[e.selectedIndex].value;
+
+
+            var url = "<c:url value="./actions/ActionSavePersonalInfo.jsp"/>?fname=" + fname + "&lname=" + lname + "&uname=none&cellphone=" + cellphone + "&email=" + email + "&organizationId=" + organizationId + "&locationId=" + locationId + "&update=true";
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trimAll();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            //update successful, refresh grid
+                            parent.reloadUser(${param.id});
+                        } else {
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                        }
+                    }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
+
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-            toolbar.addButton('btnSave', 0, "Save and Close", "button_save.gif", null);
-            toolbar.setItemToolTip('btnSave', 'Search for a transfer');
+            toolbar.addButton('btnSave', 0, "Save and Close", "data_disk.gif", null);
+            toolbar.setItemToolTip('btnSave', 'Search for a user');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel search');
-
             toolbar.attachEvent("onClick", onButtonClick);
 
             return true;
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnSave') {
+            if (buttonId === 'btnSave') {
                 ProcessForm();
             }
-            else if (buttonId == 'btnCancel') {
+            else if (buttonId === 'btnCancel') {
                 parent.closeWindow();
             }
         }
@@ -103,16 +148,13 @@
 <body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <form action="actions/ActionSavePersonalInfo.jsp" method="post" name="form1">
-    <input type="hidden" name="id" value="<c:out value="${param.id}"/>">
-    
+    <input type="hidden" name="id" value="${param.id}">
+    <input type="hidden" name="organizationId" id="organizationId" value="${user.organizationId}">
+    <input type="hidden" name="update" value="true">
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
     <%-- End toolbar container--%>
-    <%
-        Long id = new Long(request.getParameter("id"));
-        User user = (User) session.getAttribute(User.class.getName());
-        pageContext.setAttribute("user", user);
-    %>
+
     <table class="controlbox" width="100%">
         <tr>
             <td>
@@ -121,35 +163,31 @@
                     <table class="fieldbox" width="100%" cellspacing="4">
                         <tr>
                             <td width="32%" align="right">
-                                <label for="firstname"><font size="1" face="Tahoma">First:<em><font
+                                <label for="fname"><font size="1" face="Tahoma">First:<em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <input class="textfield_effect" type="text" id="firstname" name="firstname" size="30"
-                                       value="<c:out value="${user.firstName}"/>" maxlength="50">
+                                <input class="textfield_effect" type="text" id="fname" name="fname" size="30"
+                                       value="${user.firstName}" maxlength="50">
                             </td>
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="surname"><font size="1" face="Tahoma">Last:<em><font
+                                <label for="lname"><font size="1" face="Tahoma">Last:<em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <input class="textfield_effect" type="text" id="surname" name="surname" size="30"
-                                       value="<c:out value="${user.lastName}"/>" maxlength="50">
-                        </tr>
-                        <tr>
-                            <td width="32%" align="right">&nbsp;</td>
-                            <td width="68%">&nbsp;</td>
+                                <input class="textfield_effect" type="text" id="lname" name="lname" size="30"
+                                       value="${user.lastName}" maxlength="50">
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="cell_phone"><font size="1" face="Tahoma">Phone:<em><font
+                                <label for="cellphone"><font size="1" face="Tahoma">Phone:<em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <input class="textfield_effect" type="text" id="cell_phone" name="cell_phone" size="18"
-                                       value="<c:out value="${user.phoneNumber}"/>" maxlength="50">
+                                <input class="textfield_effect" type="text" id="cellphone" name="cellphone" size="18"
+                                       value="${user.phoneNumber}" maxlength="50">
                             </td>
                         </tr>
                         <tr>
@@ -159,16 +197,16 @@
                             </td>
                             <td width="68%">
                                 <input class="textfield_effect" type="text" id="email" name="email" size="30"
-                                       value="<c:out value="${user.email}"/>" maxlength="50">
+                                       value="${user.email}" maxlength="50">
                                 <font color="#FF0000" size="3"></font>
                             </td>
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="selectedBranch"><font size="1" face="Tahoma">Location<em><font color="red">*</font></em></font></label>
+                                <label for="locationId"><font size="1" face="Tahoma">Location<em><font color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
-                                <select class="textfield_effect" id="selectedBranch" name="selectedBranch">
+                                <select class="textfield_effect" id="locationId" name="locationId">
                                     <sql:setDataSource dataSource="jdbc/ads"/>
                                     <sql:query var="locationData">
                                         select * from locations where active = true order by locationName
@@ -179,8 +217,7 @@
                                         <c:if test="${location.locationId == user.locationId}">
                                             <c:set var="selected" value="SELECTED"/>
                                         </c:if>
-                                        <option value="<c:out value="${location.locationId}"/>" <c:out
-                                                value="${selected}"/>><c:out value="${location.locationName}"/></option>
+                                        <option value="${location.locationId}" ${selected}>${location.locationName}</option>
                                     </c:forEach>
                                 </select>
                             </td>
@@ -193,8 +230,7 @@
 </form>
 </body>
 <script>
-    var toolbar = new dhtmlXToolbarObject("toolbarObj");
-
+    var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
 </script>
 </html>

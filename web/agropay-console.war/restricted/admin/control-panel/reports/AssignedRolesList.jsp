@@ -7,7 +7,7 @@
 
 
 <head>
-	<title>Bayport UtiliPay Payment Gateway - Modules List</title>
+	<title>MPS - Agropay Information System - Modules List</title>
 	<script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
 	<script language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
 	<link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">

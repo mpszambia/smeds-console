@@ -10,12 +10,8 @@
 	String output = "-4|Unknown error.";
 	User user = null;
 	try{
+		user = new User();
 		Boolean update = Boolean.valueOf(request.getParameter("update"));
-		if(update){
-			user = (User) session.getAttribute(User.class.getName());
-		}else{
-			user = new User();
-		}
 
 		String fname = request.getParameter("fname");
 		String lname = request.getParameter("lname");
@@ -24,6 +20,13 @@
 		String email = request.getParameter("email");
 		Long organizationId = new Long(request.getParameter("organizationId"));
 		Long locationId = new Long(request.getParameter("locationId"));
+
+		if(update){
+			user = (User) session.getAttribute(User.class.getName());
+			organizationId = user.getOrganizationId();
+			uname = user.getUserName();
+		}
+
 		user.setFirstName(fname);
 		user.setLastName(lname);
 		user.setPhoneNumber(cellphone);

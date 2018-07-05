@@ -30,7 +30,7 @@
 		function toggle(src) {
 			var codeframe = parent.document.getElementById("codeframe");
 			var el = document.getElementById(src);
-			if (el.style.display == "none") {
+			if (el.style.display === "none") {
 				el.style.display = "block";
 				codeframe.src = "SetToggles.jsp?box=" + el.id + "&val=0";
 			}
@@ -168,13 +168,13 @@
                                 <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                         src="<c:url value="/images/icons/user1_information.gif"/>" width="16" height="16">
                                 </td>
-                                <td>&nbsp;<a onclick="launchDHXWindow(420, 290, 'EditUser.jsp?id=<c:out value="${param.id}"/>', 0, 'Edit User');" title="Edit/view the personal information for this user.">Edit
+                                <td>&nbsp;<a onclick="launchDHXWindow(420, 290, '<c:url value="EditUser.jsp?id=${param.id}"/>', 0, 'Edit User');" title="Edit/view the personal information for this user.">Edit
                                     User Information</a></td>
                             </tr>
                             <tr>
                                 <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                         src="<c:url value="/images/icons/user1_monitor.gif"/>" width="16" height="16"></td>
-                                <td>&nbsp;<a onclick="launchDHXWindow(400, 245, 'ChangePassword.jsp?id=<c:out value="${param.id}"/>', 0, 'Change Password');" title="Change the password for this User">Change
+                                <td>&nbsp;<a onclick="launchDHXWindow(400, 245, 'ChangePassword.jsp?id=${param.id}', 0, 'Change Password');" title="Change the password for this User">Change
                                     Password</a></td>
                             </tr>
                             <c:if test="${user.active}">
@@ -182,7 +182,7 @@
                                     <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                             src="<c:url value="/images/icons/user1_lock.gif"/>" width="16" height="16">
                                     </td>
-                                    <td>&nbsp;<a  href="actions/ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=0" title="Remove this user's system access">De-active
+                                    <td>&nbsp;<a  href="actions/ActionSetUserState.jsp?id=${param.id}&state=0" title="Remove this user's system access">De-active
                                         account</a></td>
                                 </tr>
                             </c:if>
@@ -191,7 +191,7 @@
                                     <td style="border-right: 1px #9CBEE7 solid;" width=20><img
                                             src="<c:url value="/images/icons/user1_back.gif"/>" width="16" height="16">
                                     </td>
-                                    <td>&nbsp;<a href="actions/ActionSetUserState.jsp?id=<c:out value="${param.id}"/>&state=1" title="Allow this user to access the system">Activate
+                                    <td>&nbsp;<a href="actions/ActionSetUserState.jsp?id=${param.id}&state=1" title="Allow this user to access the system">Activate
                                         account</a></td>
                                 </tr>
                             </c:if>
@@ -204,7 +204,6 @@
 </table>
 <%--</div>--%>
 <BR>
-</form>
 <%--</div>--%>
 </body>
 </html>

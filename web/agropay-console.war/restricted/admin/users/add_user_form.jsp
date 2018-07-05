@@ -14,7 +14,6 @@
     <script language="javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
     <style>
         /* it's important to set width/height to 100% for full-screen init */
         html, body {
@@ -26,7 +25,6 @@
     </style>
     <script>
 
-        var alertpath='<c:url value="/Dialogs/SystemDialog.jsp"/>';
         var checkOK = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         var myLayout,contactForm,toolbar, organizationsCombo,locationsCombo;
 

@@ -4,7 +4,7 @@
 <sql:setDataSource dataSource="jdbc/ads"/>
 
 <sql:update>
-    update users set active = ? where userId = ?
+    update users set accountEnabled = ? where userId = ?
     <sql:param value="${param.state}"/>
     <sql:param value="${param.id}"/>
 </sql:update>

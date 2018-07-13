@@ -281,7 +281,7 @@
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-            toolbar.addButton('btnRegister', 0, "Open E-Money Account", "credit_card-add.png", "credit_card-add-disabled.png");
+            toolbar.addButton('btnRegister', 0, "Open Agrofin Account", "credit_card-add.png", "credit_card-add-disabled.png");
             toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
             toolbar.addSeparator("sep", 1);
             toolbar.disableItem("btnRegister");

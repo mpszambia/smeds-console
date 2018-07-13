@@ -54,7 +54,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE NRC like '%" + fieldValue + "%' ";
+            String fieldConstraint = " WHERE NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%'";
             farmersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }

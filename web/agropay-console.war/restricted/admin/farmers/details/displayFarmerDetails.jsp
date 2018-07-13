@@ -62,6 +62,7 @@
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
+    pageContext.setAttribute("registrationDate", sdf.format(beneficiary.getCreationTime()));
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
@@ -143,6 +144,7 @@
                             <li>&nbsp;&nbsp;Gender: <%=((Beneficiary)pageContext.getAttribute("beneficiary")).getGender()%></li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                             <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>
+                            <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
 
                         </ul>
                     </td>
@@ -206,7 +208,7 @@
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-        toolbar.addButton('btnRegister', 0, "Open E-Money Account", "credit_card-add.png", "credit_card-add-disabled.png");
+        toolbar.addButton('btnRegister', 0, "Open Agrofin Account", "credit_card-add.png", "credit_card-add-disabled.png");
         toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
         toolbar.addSeparator("sep", 1);
         toolbar.disableItem("btnRegister");

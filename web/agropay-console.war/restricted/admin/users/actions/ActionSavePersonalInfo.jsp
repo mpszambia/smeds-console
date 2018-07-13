@@ -46,6 +46,7 @@
 		System.out.println("result = " + result);
 		if(result>0) {
 			output = "0|Success";
+
 		} else {
 			//some disaster at the db end
 			output = "4|Failed to execute operation" ;

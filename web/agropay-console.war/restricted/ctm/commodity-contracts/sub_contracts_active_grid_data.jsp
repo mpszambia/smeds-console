@@ -81,7 +81,8 @@
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
-                    " WHERE c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')";
+                    " WHERE c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')" +
+                    " AND c.internal = FALSE  ";
 
         }else {
 
@@ -91,7 +92,8 @@
                     " JOIN organizations contractors ON contractors.organizationId = c.contractorId " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
                     " WHERE (c.clientId =   "+organizationId+" OR c.contractorId =  "+organizationId+") " +
-                    " AND c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')";
+                    " AND c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')" +
+                    " AND c.internal = FALSE  ";
         }
 
 
@@ -141,7 +143,6 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             contractId = resultSet.getLong("contractId");
-            System.out.println("contractId ==> " + contractId);
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
             contractType = ServicesType.resolve(resultSet.getString("contractType"));

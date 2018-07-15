@@ -1,4 +1,4 @@
-<%--
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Aug 24, 2010
@@ -24,14 +24,19 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
 <%
     String searchField;
     Boolean filterOn;
+    Boolean registered;
     String filterText;
     String filter;
 
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
     searchField = request.getParameter("searchField");
+    registered = Boolean.valueOf(request.getParameter("registered"));
     searchField = (searchField != null) ? searchField : "";
     boolean searching = false;
     if(searchField.length()>0){
@@ -45,10 +50,12 @@
     filterText = request.getParameter("filterText");
     filterText = (filterText != null) ? filterText : "";
 
+    pageContext.setAttribute("registered", registered);
     pageContext.setAttribute("searchField", searchField);
     pageContext.setAttribute("searching", searching);
     pageContext.setAttribute("filterOn", filterOn);
     pageContext.setAttribute("filterText", filterText);
+    pageContext.setAttribute("scheme", scheme);
 
 %>
 
@@ -67,28 +74,62 @@
     function setupFarmersGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
+        var registered = ${registered};
         var qString;
 
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         if(!dhxDataGridView){
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Town, Registration Date");
+            if(registered) {
+                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,De-Register");
+            }else{
+                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Register");
+            }
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
-            dhxDataGridView.setColSorting("na,str,str,str,str,str");
-            dhxDataGridView.setInitWidths("20,200,90,110,90,120");
-            dhxDataGridView.setColAlign("center,left,left,left,left,left");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ch");
+            dhxDataGridView.setColSorting("na,str,str,str,str");
+            dhxDataGridView.setInitWidths("20,200,90,110,120");
+            dhxDataGridView.setColAlign("center,left,left,left,center");
             dhxDataGridView.enablePaging(true, 5000, 20, "pagingArea", true, "infoArea");
             dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
-            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            //dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxDataGridView.attachEvent("onCheck", processSchemeSubscription);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
 
+    }
+
+    function processSchemeSubscription(beneficiaryId, columnId, state){
+
+        var url = '<c:url value="../actions/actionRegisterFarmerOnScheme.jsp?schemeId=${scheme.schemeId}&beneficiaryId="/>'+beneficiaryId+'&state='+state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        ajaxRequest.onreadystatechange = function () {
+            var state = ajaxRequest.readyState;
+            if (state == 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
+                alert(response);
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    alert(code);
+                    if(code==0) {
+                        parent.loadAgroPayFarmersGrid();
+                        parent.loadSchemeFarmersGrid();
+                    }else{
+                        alert(resultList[1]);
+                    }
+
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
     }
 
     function dataLoadingStarted(grid_obj) {

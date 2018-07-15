@@ -88,7 +88,7 @@
     function loadSchemeFarmersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("${param.schemeName} Farmers");
+        dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Farmers");
         var url = registeredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("b").attachURL(url);
     }
@@ -134,7 +134,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchFarmers(searchValue);
         }
@@ -157,6 +157,7 @@
             case 'btnRefresh' :
             {
                 loadAgroPayFarmersGrid();
+                loadSchemeFarmersGrid();
             }
                 break;
 

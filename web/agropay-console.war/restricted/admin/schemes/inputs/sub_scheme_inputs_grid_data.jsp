@@ -101,11 +101,7 @@
         //and limit statements
         schemeContractsInputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        if(schemeRegisteredInputs) {
-            System.out.println("Registered inputs ===> " + schemeContractsInputsQuery);
-        } else{
-            System.out.println("Not registered inputs ===> " + schemeContractsInputsQuery);
-        }
+
         resultSet = statement.executeQuery(schemeContractsInputsQuery);
         long inputId = -1,contractId = -1;
         String inputName, productType, contractNumber = "",unitPrice="0",schemeCost = "0",allocationQty="0", organizationCode,organizationName;

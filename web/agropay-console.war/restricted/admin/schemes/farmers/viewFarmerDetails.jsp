@@ -174,11 +174,11 @@
     }
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnSearch') {
+        if (buttonId === 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
+        }else if (buttonId === 'btnRegister') {
             registerOnScheme()
-        } else if (buttonId == 'btnCancel') {
+        } else if (buttonId === 'btnCancel') {
             parent.loadNoContext();
         }
     }

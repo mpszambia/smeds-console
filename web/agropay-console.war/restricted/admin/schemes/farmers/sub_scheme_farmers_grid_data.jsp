@@ -46,9 +46,9 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery = "";
-
+        int checked = 0;
         if (returnRegistered) {
-
+            checked = 1;
             farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,sf.creationTime "+
             " FROM beneficiaries b "+
             " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId "+
@@ -57,7 +57,7 @@
             " WHERE sf.schemeId = "+schemeId;
 
         } else {
-
+            checked = 0;
             farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime  " +
                     " FROM beneficiaries b " +
                     " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
@@ -69,7 +69,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%'";
+            String fieldConstraint = " AND (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
             farmersQuery += fieldConstraint;
         }
 
@@ -86,7 +86,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY town,NRC ASC  ";
+        farmersQuery += " ORDER BY lastName,NRC ASC  ";
         //and limit statements
         statement = connection.createStatement();
         System.out.println("farmersQuery ==>> " + farmersQuery);
@@ -107,10 +107,6 @@
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
             creationTime = dateFormat.format(resultSet.getDate("creationTime"));
-            if (phoneNumber == null || phoneNumber.length()<1){
-                phoneNumber = "-";
-            }
-
             if(nrc==null||nrc.length()<1){
                 nrc = "-";
             }
@@ -137,17 +133,9 @@
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(phoneNumber);
-            out.println("</cell>");
-       /*     out.println("<cell>");
-            out.println(gender);
-            out.println("</cell>");*/
-            out.println("<cell>");
             out.println(town);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(creationTime);
-            out.println("</cell>");
+            out.println("<cell>" + checked + "</cell>");
             out.println("</row>");
         }
 

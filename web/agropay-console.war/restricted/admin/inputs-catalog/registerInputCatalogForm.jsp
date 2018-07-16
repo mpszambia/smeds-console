@@ -255,7 +255,7 @@
         productId = document.getElementById("productId").value;
         inputDistributor = document.getElementById("inputDistributor").value;
         catalogPrice = document.getElementById("catalogPrice").value;
-        var urlParams = "?catalogPrice="+catalogPrice+"&productId="+productId+"&inputDistributor="+inputDistributor;
+        var urlParams = "?create=true&catalogPrice="+catalogPrice+"&productId="+productId+"&inputDistributor="+inputDistributor;
         var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp"/>'+urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

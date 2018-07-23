@@ -85,7 +85,7 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(groupColumn,["","","","","#title","#stat_total","","","","",""]);
+        dhxDataGridView.groupBy(groupColumn, ["", "", "", "", "#title", "#stat_total", "", "", "", "", ""]);
     }
 
 
@@ -116,7 +116,6 @@
         dhxDataGridView.loadXML(qString);
 
     }
-
 
 
     function doOnRowSelected(rowID, cellInd) {

@@ -7,7 +7,7 @@
         lfrId = ConsoleApplicationCore.getInstance().getBusinessOperationsResource().rollBackLFRLifecycle(lfrId).getPayload().getLfrId();
     } catch (Exception ex) {
         ex.printStackTrace();
-    } finally{
+    } finally {
         out.write(lfrId.toString());
     }
 

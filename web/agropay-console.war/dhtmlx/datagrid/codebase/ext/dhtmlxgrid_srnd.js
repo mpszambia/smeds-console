@@ -7,7 +7,7 @@
 
 dhtmlXGridObject.prototype.enableSmartRendering = function (mode, buffer, reserved) {
     if (arguments.length > 2) {
-        if (buffer && !this.rowsBuffer[buffer - 1])this.rowsBuffer[buffer - 1] = 0;
+        if (buffer && !this.rowsBuffer[buffer - 1]) this.rowsBuffer[buffer - 1] = 0;
         buffer = reserved;
     }
     ;
@@ -20,7 +20,7 @@ dhtmlXGridObject.prototype.enablePreRendering = function (buffer) {
 };
 dhtmlXGridObject.prototype.forceFullLoading = function (buffer) {
     buffer = buffer || 50;
-    for (var i = 0; i < this.rowsBuffer.length; i++)if (!this.rowsBuffer[i]) {
+    for (var i = 0; i < this.rowsBuffer.length; i++) if (!this.rowsBuffer[i]) {
         if (this.callEvent("onDynXLS", [i, buffer])) {
             var self = this;
             this.load(this.xmlFileUrl + getUrlSymbol(this.xmlFileUrl) + "posStart=" + i + "&count=" + buffer, function () {
@@ -40,14 +40,14 @@ dhtmlXGridObject.prototype._get_view_size = function () {
     return Math.floor(parseInt(this.entBox.offsetHeight) / this._srdh) + 2;
 };
 dhtmlXGridObject.prototype._add_filler = function (pos, len, fil) {
-    if (!len)return null;
+    if (!len) return null;
     var id = "__filler__";
     var row = this._prepareRow(id);
     row.firstChild.style.width = "1px";
-    for (var i = 1; i < row.childNodes.length; i++)row.childNodes[i].style.display = 'none';
+    for (var i = 1; i < row.childNodes.length; i++) row.childNodes[i].style.display = 'none';
     row.firstChild.style.height = len * this._srdh + "px";
     fil = fil || this.rowsCol[pos];
-    if (fil && fil.nextSibling)fil.parentNode.insertBefore(row, fil.nextSibling); else if (_isKHTML)this.obj.appendChild(row); else
+    if (fil && fil.nextSibling) fil.parentNode.insertBefore(row, fil.nextSibling); else if (_isKHTML) this.obj.appendChild(row); else
         this.obj.rows[0].parentNode.appendChild(row);
     return [pos, len, row];
 };
@@ -63,11 +63,11 @@ dhtmlXGridObject.prototype._update_srnd_view = function () {
         }
         ;
         max = min + this._get_view_size();
-        if (min > 0)min--;
+        if (min > 0) min--;
     }
     ;
     max += (this._srnd_pr || 0);
-    if (max > this.rowsBuffer.length)max = this.rowsBuffer.length;
+    if (max > this.rowsBuffer.length) max = this.rowsBuffer.length;
     for (var j = min; j < max; j++) {
         if (!this.rowsCol[j]) {
             var res = this._add_from_buffer(j);
@@ -92,18 +92,18 @@ dhtmlXGridObject.prototype._update_srnd_view = function () {
         }
     }
     ;
-    if (this._fake && !this._realfake && this.multiLine)this._fake.objBox.scrollTop = this.objBox.scrollTop;
+    if (this._fake && !this._realfake && this.multiLine) this._fake.objBox.scrollTop = this.objBox.scrollTop;
 };
 dhtmlXGridObject.prototype._add_from_buffer = function (ind) {
     var row = this.render_row(ind);
-    if (row == -1)return -1;
+    if (row == -1) return -1;
     if (row._attrs["selected"] || row._attrs["select"]) {
         this.selectRow(row, false, true);
         row._attrs["selected"] = row._attrs["select"] = null;
     }
     ;
     if (!this._cssSP) {
-        if (this._cssEven && ind % 2 == 0)row.className = this._cssEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || ""); else if (this._cssUnEven && ind % 2 == 1)row.className = this._cssUnEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || "");
+        if (this._cssEven && ind % 2 == 0) row.className = this._cssEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || ""); else if (this._cssUnEven && ind % 2 == 1) row.className = this._cssUnEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || "");
     } else if (this._h2) {
         var x = this._h2.get[row.idd];
         row.className += " " + ((x.level % 2) ? (this._cssUnEven + " " + this._cssUnEven) : (this._cssEven + " " + this._cssEven)) + "_" + x.level + (this.rowsAr[x.id]._css || "");
@@ -144,7 +144,7 @@ dhtmlXGridObject.prototype._insert_before = function (ind, row, fil) {
     this.rowsCol[ind] = row;
 };
 dhtmlXGridObject.prototype._insert_after = function (ind, row, fil) {
-    if (fil.nextSibling)fil.parentNode.insertBefore(row, fil.nextSibling); else
+    if (fil.nextSibling) fil.parentNode.insertBefore(row, fil.nextSibling); else
         fil.parentNode.appendChild(row);
     this.rowsCol[ind] = row;
 };

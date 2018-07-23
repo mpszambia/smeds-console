@@ -18,8 +18,8 @@
 <%
     //testing git upload
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
@@ -47,7 +47,7 @@
                 " FROM commodities_catalog cc, commodities c, organizations o " +
                 " WHERE c.commodityId = cc.commodityId " +
                 " AND o.organizationId = cc.commodityTraderId ";
-                /*" AND o.organizationId = "+currentUser.getOrganizationId();*/
+        /*" AND o.organizationId = "+currentUser.getOrganizationId();*/
         String userConstraint = "";
         commodityQuery += userConstraint;
 
@@ -60,12 +60,12 @@
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-            if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.typeName like '%"+fieldValue+"%' ";
+        if (!fieldValue.equals("")) {
+            String fieldConstraint = " AND inp.inputName like '%" + fieldValue + "%' OR it.typeName like '%" + fieldValue + "%' ";
             commodityQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+commodityQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + commodityQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -86,11 +86,11 @@
 
         resultSet = statement.executeQuery(commodityQuery);
         String productName;
-        long commodityCatalogId,commodityId,organizationId;
+        long commodityCatalogId, commodityId, organizationId;
         int purchaseVolume;
         boolean active = false;
         double catalogPrice = 0;
-        int stockTotal=0,capacity, minimum, maximum;
+        int stockTotal = 0, capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -109,10 +109,10 @@
             schemeFarmerCntStatement.setString(2, ProductType.COMMODITY.getType());
             schemeFarmerCntStatement.setLong(3, organizationId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
-            while(schemeFarmerSet.next()){
+            while (schemeFarmerSet.next()) {
                 stockTotal = schemeFarmerSet.getInt("stockTotal");
             }
-            if (stockTotal>0) {
+            if (stockTotal > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -128,10 +128,10 @@
             out.println(productOwner);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(catalogPrice,true));
+            out.println("K" + CurrencyFormatter.format(catalogPrice, true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(stockTotal,false));
+            out.println(CurrencyFormatter.format(stockTotal, false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));

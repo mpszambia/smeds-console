@@ -83,25 +83,23 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth/
-        layout.cells("a").setWidth(1000);
+        var width = screen.availWidth /
+            layout.cells("a").setWidth(1000);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
         layout.cells("a").showHeader();
         layout.cells("a").setText("Contract Shipments");
     }
 
 
-
-
-    function refreshGrid(){
+    function refreshGrid() {
         try {
-           /* if (dhxDataGridView) {
-                dhxDataGridView.clearAll();
-                dhxDataGridView.loadXML(dataUrl);
-            }*/
+            /* if (dhxDataGridView) {
+                 dhxDataGridView.clearAll();
+                 dhxDataGridView.loadXML(dataUrl);
+             }*/
             setupFulfillmentGrid();
             loadNoContext();
-        }catch(exception){
+        } catch (exception) {
             alert(exception);
         }
 
@@ -117,10 +115,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -142,19 +140,18 @@
 
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnCreateShipment', 8, "&nbsp;New Shipment", "delivery_fast-certificate.png",
-                "delivery_fast-certificate.png");
+            "delivery_fast-certificate.png");
         toolbar.setItemToolTip('btnCreateShipment', 'Create a shipment for a contract');
 
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnToExcel', 10, "&nbsp;Excel", "excel.png",
-                "excel.png");
+            "excel.png");
         toolbar.setItemToolTip('btnToExcel', 'Export to Excel');
 
         toolbar.addSeparator("sep", 11);
         toolbar.addButton('btnToPDF', 12, "&nbsp;PDF", "pdf.png",
-                "pdf.png");
+            "pdf.png");
         toolbar.setItemToolTip('btnToPDF', 'Export to PDF');
-
 
 
         toolbar.addSeparator("sep3", 13);
@@ -182,37 +179,31 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refreshGrid();
             }
                 break;
 
-            case 'btnCreateShipment' :
-            {
+            case 'btnCreateShipment' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="newContractShipmentForm.jsp"/> ");
             }
                 break;
 
-            case 'btnToExcel' :
-            {
+            case 'btnToExcel' : {
                 dhxDataGridView.toExcel('/XML2Excel/generate', 'color');
             }
                 break;
 
-            case 'btnToPDF' :
-            {
+            case 'btnToPDF' : {
                 dhxDataGridView.toPDF('/XML2PDF/generate', 'color');
             }
                 break;
 
-            case 'btnClose' :
-            {
-                 loadNoContext();
+            case 'btnClose' : {
+                loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 setFilterMode(stateMap[buttonId]);
@@ -221,7 +212,7 @@
         }
     }
 
-    function loadNoContext(){
+    function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
     }
 
@@ -301,13 +292,12 @@
 
     function dataLoadingEnded(grid_obj) {
         dhxDataGridView.groupBy(groupByContractColumn);
-       // moduleProgressOff();
+        // moduleProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {
         displayTransferDetails(rowID);
     }
-
 
 
 </script>

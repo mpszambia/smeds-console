@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="java.util.Calendar" %>
 <%--
@@ -14,9 +13,9 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
 <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
@@ -30,18 +29,18 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
+    pageContext.setAttribute("pageColor", pageColor);
     Long serviceId = Long.valueOf(request.getParameter("serviceId"));
-    com.ads.agropay.persistence.views.Service service  = ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
-    pageContext.setAttribute("service",service);
+    com.ads.agropay.persistence.views.Service service = ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
+    pageContext.setAttribute("service", service);
 
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -57,7 +56,7 @@
          src="<c:url value="/images/icons/refresh.png"/>"
          alt="refresh the charts"
          width="24"
-         height="24" >
+         height="24">
 </div>
 
 <%--first row of charts here--%>
@@ -76,15 +75,15 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
+    var volumeChart, completedPercentageChart, fulfilledChart, overSpillChart, regDisChart, cicoChart, wiwoChart;
     var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
-    function changeBackColor(element,state){
-        if(state){
+    function changeBackColor(element, state) {
+        if (state) {
             element.style.backgroundColor = '#fff2a6';
-        }else{
+        } else {
             element.style.backgroundColor = '${pageColor}';
 
         }
@@ -93,58 +92,58 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     /**
      *
      */
-    function loadCharts(){
+    function loadCharts() {
         loadNationalVolumeChart();
     }
 
-    function refreshCharts(){
+    function refreshCharts() {
         loadNationalVolumeChart();
 
     }
 
-    function loadNationalVolumeChart(){
-        if(nationalVolumeChart){
+    function loadNationalVolumeChart() {
+        if (nationalVolumeChart) {
             nationalVolumeChart.destructor();
         }
-        nationalVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"service_chart_container",
-            value:"#volume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#volume#",
+        nationalVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "service_chart_container",
+            value: "#volume#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#volume#",
             tooltip: "Click to view further details.",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
+            xAxis: {
                 title: "${service.serviceName}",
                 template: "#province#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:10000,
-                step:1000,
-                title:"&nbsp;&nbsp;Units",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 10000,
+                step: 1000,
+                title: "&nbsp;&nbsp;Units",
+                lines: true
             }
 
 
         });
 
-        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp?productId=${param.productId}" />","xml");
+        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp?productId=${param.productId}" />", "xml");
     }
 
 

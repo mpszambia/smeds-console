@@ -21,7 +21,7 @@
 
     // set content type and xml tag
     response.setContentType("text/xml");
-    response.addHeader("Expires","-1");
+    response.addHeader("Expires", "-1");
     response.addHeader("Pragma", "no-cache");
     Connection connection = DatabaseConnector.getConnection();
     // define variables from incoming values
@@ -30,8 +30,8 @@
     Statement statement = null;
     ResultSet resultSet = null;
     String organizationsQuery = "select o.organizationId, o.organizationName from organizations o where o.active = true ";
-    try{
-        organizationsQuery = organizationsQuery +" order by organizationName";
+    try {
+        organizationsQuery = organizationsQuery + " order by organizationName";
         // Execute the query
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationsQuery);
@@ -53,8 +53,8 @@
         out.println("<option text=\"---Select Organization---\" value=\"-1\" selected=\"true\" />");
         while (resultSet.next()) {
             organizationName = resultSet.getString("organizationName");
-            organizationId =  resultSet.getString("organizationId");
-            out.println("<option text=\""+organizationName+"\" value=\""+organizationId+"\" />");
+            organizationId = resultSet.getString("organizationId");
+            out.println("<option text=\"" + organizationName + "\" value=\"" + organizationId + "\" />");
         }
         out.write("</item>");
         /*End organization setup*/
@@ -63,17 +63,17 @@
         out.write("</item>");
         /*End location setup*/
         out.write("</items>");
-    }catch(Exception ex){
+    } catch (Exception ex) {
         ex.printStackTrace();
 
-    }finally{
+    } finally {
 
         try {
-            if(resultSet!=null)
+            if (resultSet != null)
                 resultSet.close();
-            if(statement!=null)
+            if (statement != null)
                 statement.close();
-            if(connection!=null)
+            if (connection != null)
                 connection.close();
 
         } catch (SQLException e) {

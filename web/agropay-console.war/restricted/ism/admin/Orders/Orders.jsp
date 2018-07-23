@@ -73,7 +73,7 @@
     }
 
     function displayOrder(orderId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/Orders/DisplayOrder.jsp"/>?orderId=" + orderId+"");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/Orders/DisplayOrder.jsp"/>?orderId=" + orderId + "");
         showLoadCreationButton();
         displayedOrderId = orderId;
     }
@@ -97,8 +97,8 @@
         stateMap["NoLoadNumber"] = "Missing Order Numbers";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('NoLoadNumber', 'obj', 'Missing Order Numbers')
+            new Array('*', 'obj', 'ALL'),
+            new Array('NoLoadNumber', 'obj', 'Missing Order Numbers')
         );
 
 
@@ -141,11 +141,11 @@
         dhxToolbar.hideItem(itemId);
     }
 
-    function showLoadCreationButton(){
+    function showLoadCreationButton() {
         showToolBarItem('btnCreateLoad');
     }
 
-    function hideLoadCreationButton(){
+    function hideLoadCreationButton() {
         hideToolBarItem('btnCreateLoad');
     }
 
@@ -161,7 +161,7 @@
         }
     }
 
-    function reloadOrder(orderId){
+    function reloadOrder(orderId) {
         displayOrder(orderId);
     }
 
@@ -172,8 +172,8 @@
 
     function launchLoadCreationWindow(orderId) {
         dhxWins = new dhtmlXWindows();
-        var url = 'AddLoad.jsp?orderId='+orderId;
-        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 500,400);
+        var url = 'AddLoad.jsp?orderId=' + orderId;
+        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 500, 400);
         dhtmlxWin.attachURL(url);
         dhtmlxWin.setText('Add Load');
         dhtmlxWin.button("park").hide();

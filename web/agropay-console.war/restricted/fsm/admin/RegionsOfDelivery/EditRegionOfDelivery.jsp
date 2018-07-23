@@ -9,7 +9,7 @@
 <html>
 <head>
     <title>Agility Dataflow Systems - QueueMaster - Edit ROD Information<c:forEach begin="1"
-                                                                                 end="200">&nbsp;</c:forEach></title>
+                                                                                   end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -107,6 +107,7 @@
                 parent.closeWindow();
             }
         }
+
         /**
          * Parent is ViewRole.jsp
          */
@@ -151,7 +152,8 @@
                             <td width="25%" align="right">
                                 <label id="regionNameLabel"
                                        for="regionName">
-                                    Region Name: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Region Name: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td width="75%" align="left">
                                 <input type="text"
                                        name="regionName"
@@ -164,20 +166,21 @@
                         <tr>
                             <td width="25%" align="right">
                                 <label id="priorityLabel"
-                                       for="priority">Region Priority: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                       for="priority">Region Priority: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td>
                                 <select style="width:100px" id="priority" name="priority" size="1">
-                                    <option value="0" >Select Priority</option>
-                                    <option value="1" >Priority 1</option>
-                                    <option value="2" >Priority 2</option>
-                                    <option value="3" >Priority 3</option>
-                                    <option value="4" >Priority 4</option>
-                                    <option value="5" >Priority 5</option>
-                                    <option value="6" >Priority 6</option>
-                                    <option value="7" >Priority 7</option>
-                                    <option value="8" >Priority 8</option>
-                                    <option value="9" >Priority 9</option>
-                                    <option value="10" >Priority 10</option>
+                                    <option value="0">Select Priority</option>
+                                    <option value="1">Priority 1</option>
+                                    <option value="2">Priority 2</option>
+                                    <option value="3">Priority 3</option>
+                                    <option value="4">Priority 4</option>
+                                    <option value="5">Priority 5</option>
+                                    <option value="6">Priority 6</option>
+                                    <option value="7">Priority 7</option>
+                                    <option value="8">Priority 8</option>
+                                    <option value="9">Priority 9</option>
+                                    <option value="10">Priority 10</option>
                                 </select>
                             </td>
                         </tr>

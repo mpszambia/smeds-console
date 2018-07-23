@@ -18,8 +18,8 @@
 <%
     // set content type and xml tag
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
@@ -46,7 +46,7 @@
         String schemeContractsInputsQuery = "";
 
         if (schemeRegisteredInputs) {
-            
+
             schemeContractsInputsQuery = " SELECT inp.*, o.organizationCode,c.contractId,o.organizationName, it.typeName AS typeOfInput " +
                     " FROM contract_inputs ci, scheme_contracts sc, inputs inp, input_types it, organizations o, contracts c " +
                     " WHERE ci.contractId = sc.contractId " +
@@ -55,7 +55,7 @@
                     " AND o.organizationId = c.contractorId " +
                     " AND it.typeId = inp.inputType  " +
                     " AND c.contractId = sc.contractId " +
-                    " AND sc.schemeId =  "+schemeId;
+                    " AND sc.schemeId =  " + schemeId;
         } else {
 
             schemeContractsInputsQuery = " SELECT ip.*, o.organizationCode,c.contractId,o.organizationName, pt.typeName AS typeOfInput " +
@@ -64,19 +64,19 @@
                     " AND pt.typeId = ip.inputType " +
                     " AND ip.inputId NOT IN (SELECT ci.inputId FROM contract_inputs ci, scheme_contracts sc " +
                     " WHERE ci.contractId = sc.contractId " +
-                    " AND sc.schemeId = "+schemeId+")    " +
+                    " AND sc.schemeId = " + schemeId + ")    " +
                     " AND c.contractId = sc.contractId " +
-                    " AND ip.inputId = ic.inputId "+
-                    " AND ic.distributorId = c.contractorId "+
+                    " AND ip.inputId = ic.inputId " +
+                    " AND ic.distributorId = c.contractorId " +
                     " AND c.contractorId = o.organizationId " +
-                    " AND s.schemeId = "+schemeId;
+                    " AND s.schemeId = " + schemeId;
 
         }
         String userConstraint = "";
         schemeContractsInputsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+schemeContractsInputsQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + schemeContractsInputsQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -103,21 +103,21 @@
         statement = connection.createStatement();
 
         resultSet = statement.executeQuery(schemeContractsInputsQuery);
-        long inputId = -1,contractId = -1;
-        String inputName, productType, contractNumber = "",unitPrice="0",schemeCost = "0",allocationQty="0", organizationCode,organizationName;
+        long inputId = -1, contractId = -1;
+        String inputName, productType, contractNumber = "", unitPrice = "0", schemeCost = "0", allocationQty = "0", organizationCode, organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             inputId = resultSet.getLong("inputId");
-            if(!schemeRegisteredInputs) {
+            if (!schemeRegisteredInputs) {
                 contractId = resultSet.getLong("contractId");
             }
             inputName = resultSet.getString("inputName");
             productType = resultSet.getString("typeOfInput");
             organizationName = resultSet.getString("organizationName");
-           
-            if(schemeRegisteredInputs) {
+
+            if (schemeRegisteredInputs) {
                 unitPrice = resultSet.getString("unitPrice");
                 schemeCost = resultSet.getString("schemeCost");
                 contractNumber = resultSet.getString("contractNumber");
@@ -133,7 +133,7 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
-            if(schemeRegisteredInputs) {
+            if (schemeRegisteredInputs) {
                 out.println("<cell>");
                 out.println(contractNumber);
                 out.println("</cell>");
@@ -148,12 +148,12 @@
             out.println(organizationName);
             out.println("</cell>");
 
-            if(schemeRegisteredInputs){
+            if (schemeRegisteredInputs) {
                 out.println("<cell>");
-                out.println("K"+unitPrice);
+                out.println("K" + unitPrice);
                 out.println("</cell>");
                 out.println("<cell>");
-                out.println("K"+schemeCost);
+                out.println("K" + schemeCost);
                 out.println("</cell>");
 
 

@@ -15,13 +15,13 @@
         cursor: default;
 
     }
-    .visible
-    {
+
+    .visible {
         display: block;
     }
 
     .hidden {
-        display:none;
+        display: none;
     }
 
     </style>
@@ -83,7 +83,8 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;Input Stock Transfer Form (Consignment)</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;Input Stock Transfer Form
+                        (Consignment)</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
@@ -93,7 +94,7 @@
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                             <legend>Transfer Details</legend>
                             <table>
-                                <tr id="contractSelection" >
+                                <tr id="contractSelection">
                                     <td width="40%" align="right">
                                         <label for="supplyContract">Select Recipient:<em><font
                                                 color="red">*</font></em></label>
@@ -107,7 +108,7 @@
                                             <option value="-1" selected>Select Recipient</option>
                                         </select>
                                     </td>
-                                    <td width="20%" ></td>
+                                    <td width="20%"></td>
                                 </tr>
 
                                 <tr>
@@ -205,7 +206,7 @@
 
     var selectedProductId = 0;
 
-    function clearDynamicFields(){
+    function clearDynamicFields() {
         document.getElementById("stockStatus").innerHTML = "";
         document.getElementById("stockStatus").innerText = "";
         var transferFormField = document.getElementById("transferFrom");
@@ -214,9 +215,9 @@
     }
 
 
-    function prepareFormForSubmission(){
+    function prepareFormForSubmission() {
         //check that all values are available before enabling the save button
-        if(document.getElementById('productId').value>0) {
+        if (document.getElementById('productId').value > 0) {
             if (document.getElementById('transferFrom').value > 0) {
                 if (document.getElementById('transferTo').value > 0) {
                     if (document.getElementById('qty').value > 0) {
@@ -227,35 +228,35 @@
         }
     }
 
-    function enableIfStockAvailable(qty,field){
-        if (qty> 0) {
+    function enableIfStockAvailable(qty, field) {
+        if (qty > 0) {
             enableField(field);
         }
     }
 
 
-    function setTransferFromName(field){
+    function setTransferFromName(field) {
         /*var transferFromfield = document.getElementById("transferFrom");
          transferFromfield.value = field.options[field.selectedIndex].text;*/
         return true;
     }
 
-    function setTransferToName(field){
+    function setTransferToName(field) {
         var transferToField = document.getElementById("transferTo");
         transferToField.value = field.options[field.selectedIndex].text;
     }
 
-    function loadContractLocations(field){
+    function loadContractLocations(field) {
 
         var params;
         var supplyContractIdField = document.getElementById("supplyContractId");
         supplyContractIdField.value = field.options[field.selectedIndex].value;
-        params = 'supplyContractId='+supplyContractIdField.value;
+        params = 'supplyContractId=' + supplyContractIdField.value;
 
         //now get the data we need
         var transferToField = document.getElementById("transferTo");
         removeSelectBoxOptions(transferToField);
-        var url = '<c:url value="../actions/retrieve_destination_locations_data.jsp?"/>'+params;
+        var url = '<c:url value="../actions/retrieve_destination_locations_data.jsp?"/>' + params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -270,7 +271,7 @@
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
-                        for(var x in organizations){
+                        for (var x in organizations) {
                             arr.push(organizations[x]);
                         }
                         //now begin to populate the list
@@ -285,7 +286,7 @@
                             opt.innerHTML = arr[i].name;
                             transferToField.appendChild(opt);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -298,7 +299,7 @@
 
     function removeSelectBoxOptions(selectBox) {
         var i;
-        for(i = selectBox.options.length - 1 ; i >= 0 ; i--){
+        for (i = selectBox.options.length - 1; i >= 0; i--) {
             selectBox.remove(i);
         }
     }
@@ -306,13 +307,13 @@
     /**
      * Populates the source consignment location from which the stock will be pulled
      */
-    function populateSourceLocations(){
+    function populateSourceLocations() {
 
         var sourceLocationId = document.getElementById("supplyContract").value;
         var transferFromField = document.getElementById("transferFrom");
         var opt;
         var params = 'locationId=${currentUser.locationId}&organizationId=${currentUser.organizationId}';
-        var url = '<c:url value="../actions/retrieve_organization_contracts_data.jsp?exclude-location=true&"/>'+params;
+        var url = '<c:url value="../actions/retrieve_organization_contracts_data.jsp?exclude-location=true&"/>' + params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -329,7 +330,7 @@
                         removeSelectBoxOptions(transferFromField);
                         var contracts = JSON.parse(json);
                         var arr = [];
-                        for(var x in contracts){
+                        for (var x in contracts) {
                             arr.push(contracts[x]);
                         }
                         var opt = document.createElement('option');
@@ -338,7 +339,7 @@
                         transferFromField.appendChild(opt);
                         //now begin to populate the list
                         var arrayLength = arr.length;
-                        if(arrayLength>0) {
+                        if (arrayLength > 0) {
                             for (var i = 0; i < arrayLength; i++) {
                                 if (arr[i].id !== sourceLocationId) {
                                     transferFromField.disabled = false;
@@ -358,12 +359,12 @@
     }
 
 
-    function loadOrganizationOutlets(organizationId){
+    function loadOrganizationOutlets(organizationId) {
         //parent.moduleProgressOn();
         var supplyContractField = document.getElementById("supplyContract");
         removeSelectBoxOptions(supplyContractField);
-        var params = 'locationId=${currentUser.locationId}&organizationId='+organizationId;
-        var url = '<c:url value="../actions/retrieve_organization_contracts_data.jsp?exclude-location=false&"/>'+params;
+        var params = 'locationId=${currentUser.locationId}&organizationId=' + organizationId;
+        var url = '<c:url value="../actions/retrieve_organization_contracts_data.jsp?exclude-location=false&"/>' + params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -378,7 +379,7 @@
                         //update successful, refresh satellite grid
                         var contracts = JSON.parse(json);
                         var arr = [];
-                        for(var x in contracts){
+                        for (var x in contracts) {
                             arr.push(contracts[x]);
                         }
                         //now begin to populate the list
@@ -393,7 +394,7 @@
                             opt.innerHTML = arr[i].name;
                             supplyContractField.appendChild(opt);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -525,22 +526,22 @@
     }
 
 
-    function submitFormAjax(){
+    function submitFormAjax() {
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
-        var b, c, d, e, f, h,i;
+        var b, c, d, e, f, h, i;
         f = document.getElementById("stockMovementType").value;
         h = document.getElementById("productId").value;
 
         b = document.getElementById("supplyContract").value;
-        if(!b){//not a contract transfer
-            b="-1";
+        if (!b) {//not a contract transfer
+            b = "-1";
         }
         d = document.getElementById("transferTo").value;
         c = document.getElementById("transferFrom").value;
         e = document.getElementById("qty").value;
         i = document.getElementById("requiresLoadingOrder").value;
-        var url = "<c:url value="../actions/actionSaveStockTransfer.jsp"/>?a=${currentUser.userId}&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f+"&g=${agropayModule}&h="+h+"&i="+i;
+        var url = "<c:url value="../actions/actionSaveStockTransfer.jsp"/>?a=${currentUser.userId}&b=" + b + "&c=" + c + "&d=" + d + "&e=" + e + "&f=" + f + "&g=${agropayModule}&h=" + h + "&i=" + i;
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState === 4) {
@@ -568,9 +569,9 @@
         var params;
         var supplyContractId;
         var supplyContractIdField = document.getElementById("supplyContractId");
-        supplyContractId =  supplyContractIdField.value;
-        params = 'supplyContractId='+supplyContractId;
-        var url = '<c:url value="../actions/retrieve_contract_inputs_data.jsp?"/>'+params;
+        supplyContractId = supplyContractIdField.value;
+        params = 'supplyContractId=' + supplyContractId;
+        var url = '<c:url value="../actions/retrieve_contract_inputs_data.jsp?"/>' + params;
         //now get the data we need
         var productIdField = document.getElementById("productId");
         removeSelectBoxOptions(productIdField);
@@ -588,7 +589,7 @@
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
-                        for(var x in organizations){
+                        for (var x in organizations) {
                             arr.push(organizations[x]);
                         }
                         //now begin to populate the list
@@ -603,7 +604,7 @@
                             opt.innerHTML = arr[i].name;
                             productIdField.appendChild(opt);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -622,14 +623,14 @@
         parent.moduleProgressOff();
     }
 
-    function retrieveInputStockLevels(field, fieldRequiresEnabling, fieldToEnable){
+    function retrieveInputStockLevels(field, fieldRequiresEnabling, fieldToEnable) {
         selectedProductId = document.getElementById("productId").value;
         var locationId = field.value;
-        var name = field.name+"Qty";
-        displayLocationStockDetails(locationId,selectedProductId,name,fieldRequiresEnabling,fieldToEnable);
+        var name = field.name + "Qty";
+        displayLocationStockDetails(locationId, selectedProductId, name, fieldRequiresEnabling, fieldToEnable);
     }
 
-    function displayLocationStockDetails(locationId,selectedProductId,htmlDiv,fieldRequiresEnabling, fieldToEnable) {
+    function displayLocationStockDetails(locationId, selectedProductId, htmlDiv, fieldRequiresEnabling, fieldToEnable) {
         var url = "<c:url value="../actions/retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var qty;
@@ -644,27 +645,27 @@
                     if (code === '0') {
                         //update successful, update table
                         qty = resultList[1];
-                        htmlDiv = htmlDiv+"Value";
+                        htmlDiv = htmlDiv + "Value";
                         var htmlField = document.getElementById(htmlDiv);
                         var stockStatusField = document.getElementById('stockStatus');
                         var fieldValue = document.getElementById(htmlDiv);
                         var product = document.getElementById("productId");
                         var productName = product[product.selectedIndex].text;
 
-                        if(qty > 0){
+                        if (qty > 0) {
                             //make the text green
                             htmlField.style.color = 'green';
                             stockStatusField.style.color = 'green';
-                            stockStatusField.innerHTML = qty+' Units Available.';
-                            if(fieldRequiresEnabling) {
-                                enableIfStockAvailable(qty,fieldToEnable)
+                            stockStatusField.innerHTML = qty + ' Units Available.';
+                            if (fieldRequiresEnabling) {
+                                enableIfStockAvailable(qty, fieldToEnable)
                             }
-                        }else{
+                        } else {
                             htmlField.style.color = 'red';
                             stockStatusField.style.color = 'red';
                             var transferFromField = document.getElementById("transferFrom");
                             var locationName = transferFromField[transferFromField.selectedIndex].text;
-                            stockStatusField.innerHTML = productName+' not available at '+locationName+'.';
+                            stockStatusField.innerHTML = productName + ' not available at ' + locationName + '.';
                         }
                         htmlField.innerHTML = qty;
                         fieldValue.value = qty;
@@ -678,9 +679,9 @@
         ajaxRequest.send(null);
     }
 
-    function enableField(fieldName){
+    function enableField(fieldName) {
         var field = document.getElementById(fieldName);
-        if(field) {
+        if (field) {
             field.disabled = false;
             field.focus();
         }

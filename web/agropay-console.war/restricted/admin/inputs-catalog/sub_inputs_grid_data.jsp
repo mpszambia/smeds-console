@@ -16,8 +16,8 @@
 <%
     //testing git upload
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -43,8 +43,8 @@
         String catalogQuery = "SELECT inp.*,ic.catalogPrice,ic.inputCatalogId, it.typeName as productTypeName, o.organizationName, o2.organizationName as supplier" +
                 "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o, organizations o2 " +
                 "  WHERE inp.inputType = it.typeId " +
-                "  AND o.organizationId = ic.distributorId "+
-                "  AND o2.organizationId = inp.productOwner "+
+                "  AND o.organizationId = ic.distributorId " +
+                "  AND o2.organizationId = inp.productOwner " +
                 "  AND ic.inputId = inp.inputId ";
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
@@ -54,11 +54,11 @@
         //String filterText = request.getParameter("searchField");
         filterText = (filterText != null) ? filterText.trim() : "";
         if (!filterText.equals("*")) {
-            String fieldConstraint = " AND inp.inputName like '%" + filterText + "%' OR it.typeName like '%"+filterText+"%' ";
-            catalogQuery  += fieldConstraint;
+            String fieldConstraint = " AND inp.inputName like '%" + filterText + "%' OR it.typeName like '%" + filterText + "%' ";
+            catalogQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+catalogQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + catalogQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -75,11 +75,11 @@
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
         resultSet = statement.executeQuery(catalogQuery);
-        String productName,productType, schemeAccountId, distributor, supplier;
-        long productId,inputCatalogId;
+        String productName, productType, schemeAccountId, distributor, supplier;
+        long productId, inputCatalogId;
         boolean active = false;
-        double catalogPrice,unitPrice = 0;
-        int stockTotal=0,capacity, minimum, maximum;
+        double catalogPrice, unitPrice = 0;
+        int stockTotal = 0, capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -97,15 +97,15 @@
             creationTime = resultSet.getTimestamp("creationTime");
             schemeFarmerCntStatement.setLong(1, productId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
-            while(schemeFarmerSet.next()){
+            while (schemeFarmerSet.next()) {
                 stockTotal = schemeFarmerSet.getInt("stockTotal");
             }
-            if (stockTotal>0) {
+            if (stockTotal > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + inputCatalogId +"'>");
+            out.println("<row id='" + inputCatalogId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
@@ -119,16 +119,16 @@
             out.println(supplier);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(unitPrice,true));
+            out.println("K" + CurrencyFormatter.format(unitPrice, true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(distributor);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(catalogPrice,true));
+            out.println("K" + CurrencyFormatter.format(catalogPrice, true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(stockTotal,false));
+            out.println(CurrencyFormatter.format(stockTotal, false));
             out.println("</cell>");
             out.println("</row>");
         }

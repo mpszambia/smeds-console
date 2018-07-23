@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Calendar" %>
 <%@ page import="java.util.Date" %>
@@ -49,7 +48,7 @@
             var params = '&selectedDate=' + selectedDate + '&selectedField=' + selectedField;
             var url = '<c:url value="/restricted/reports/data/orderFulfillmentReportData.jsp?reportType=${param.reportType}&reportName=${param.reportName}&reportId=${param.reportId}"/>' + params;
             if (selectedDate.length > 0) {
-                parent.setupReportGrid('${param.reportName}', '${param.reportId}',selectedDate,selectedDate);
+                parent.setupReportGrid('${param.reportName}', '${param.reportId}', selectedDate, selectedDate);
                 closeWindow();
             }
         }

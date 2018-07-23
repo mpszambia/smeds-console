@@ -10,36 +10,35 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 
 
-
 <%
 
-	User creator = (User) request.getSession().getAttribute(User.SessionAttributeName);
+    User creator = (User) request.getSession().getAttribute(User.SessionAttributeName);
 
-	try {
+    try {
 
-		String channelName = request.getParameter("channelname");
-		String channelCode = request.getParameter("channelcode");
-		String description = request.getParameter("description");
-		String transactionType = request.getParameter("transactiontype");
-		String terminalId = request.getParameter("terminalid");
+        String channelName = request.getParameter("channelname");
+        String channelCode = request.getParameter("channelcode");
+        String description = request.getParameter("description");
+        String transactionType = request.getParameter("transactiontype");
+        String terminalId = request.getParameter("terminalid");
 
-		LWSCPaymentChannel newPaymentChannel = new LWSCPaymentChannel();
-		newPaymentChannel.setChannelName(channelName);
-		newPaymentChannel.setChannelDescription(description);
-		newPaymentChannel.setChannelShortName(channelCode);
-		newPaymentChannel.setEDAMSTransType(Long.valueOf(transactionType));
-		newPaymentChannel.setMerchantAccountNumber(terminalId);
-		newPaymentChannel.setActive(true);
-		newPaymentChannel.setCreatedBy(creator.getUserId());
+        LWSCPaymentChannel newPaymentChannel = new LWSCPaymentChannel();
+        newPaymentChannel.setChannelName(channelName);
+        newPaymentChannel.setChannelDescription(description);
+        newPaymentChannel.setChannelShortName(channelCode);
+        newPaymentChannel.setEDAMSTransType(Long.valueOf(transactionType));
+        newPaymentChannel.setMerchantAccountNumber(terminalId);
+        newPaymentChannel.setActive(true);
+        newPaymentChannel.setCreatedBy(creator.getUserId());
 
-		LWSCPaymentChannel lwscPaymentChannel = ConsoleApplicationCore.getInstance().getPaymentChannelResource().create(newPaymentChannel);
-		System.out.println("New Channel ID: " + lwscPaymentChannel.getChannelId());
+        LWSCPaymentChannel lwscPaymentChannel = ConsoleApplicationCore.getInstance().getPaymentChannelResource().create(newPaymentChannel);
+        System.out.println("New Channel ID: " + lwscPaymentChannel.getChannelId());
 
-	} catch (Exception ex) {
-		ex.printStackTrace();
-	}
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
 %>
 
 <script language="javascript">
-	parent.next();
+    parent.next();
 </script>

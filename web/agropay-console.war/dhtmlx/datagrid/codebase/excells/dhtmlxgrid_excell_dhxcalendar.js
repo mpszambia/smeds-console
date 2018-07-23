@@ -18,7 +18,7 @@ function eXcell_dhxCalendar(cell) {
             document.body.insertBefore(z, document.body.firstChild);
             var cal = this.grid._grid_calendarA = new dhtmlxCalendarObject(z, false, {isYearEditable: true});
             cal.loadUserLanguage('en-us');
-            if (cal.setYearsRange)cal.setYearsRange(1900, 2100);
+            if (cal.setYearsRange) cal.setYearsRange(1900, 2100);
             cal.draw();
             cal.hide();
             cal.setSkin("yahoolike");
@@ -58,17 +58,17 @@ eXcell_dhxCalendar.prototype.edit = function () {
     this.grid._grid_calendarA.draw();
 };
 eXcell_dhxCalendar.prototype.getDate = function () {
-    if (this.cell.val)return this.cell.val;
+    if (this.cell.val) return this.cell.val;
     return null;
 };
 eXcell_dhxCalendar.prototype.getValue = function () {
-    if (this.cell._clearCell)return "";
+    if (this.cell._clearCell) return "";
     return this.cell.innerHTML.toString()._dhx_trim()
 };
 eXcell_dhxCalendar.prototype.detach = function () {
-    if (!this.grid._grid_calendarA)return;
+    if (!this.grid._grid_calendarA) return;
     this.grid._grid_calendarA.hide();
-    if (this.cell._cediton)this.cell._cediton = false; else return;
+    if (this.cell._cediton) this.cell._cediton = false; else return;
     if (this.grid._grid_calendarA._last_operation_calendar) {
         var z1 = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"));
         var z2 = this.grid._grid_calendarA.getDate();
@@ -97,7 +97,7 @@ eXcell_dhxCalendar.prototype.setValue = function (val) {
     } else {
         this.cell._clearCell = false;
         this.cell.val = new Date(this.grid._grid_calendarA.setFormatedDate((this.grid._dtmask_inc || this.grid._dtmask || "%d/%m/%Y"), val.toString(), null, true));
-        if (this.grid._dtmask_inc)val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val);
+        if (this.grid._dtmask_inc) val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val);
     }
     ;
     if ((this.cell.val == "NaN") || (this.cell.val == "Invalid Date")) {
@@ -107,6 +107,7 @@ eXcell_dhxCalendar.prototype.setValue = function (val) {
     } else
         this.setCValue((val || "").toString(), this.cell.val);
 };
+
 function eXcell_dhxCalendarA(cell) {
     if (cell) {
         this.cell = cell;
@@ -177,7 +178,7 @@ eXcell_dhxCalendarA.prototype.edit = function () {
     }
     ;
     this.obj.onselectstart = function (e) {
-        if (!e)e = event;
+        if (!e) e = event;
         e.cancelBubble = true;
         return true;
     };
@@ -186,17 +187,17 @@ eXcell_dhxCalendarA.prototype.edit = function () {
 
 };
 eXcell_dhxCalendarA.prototype.getDate = function () {
-    if (this.cell.val)return this.cell.val;
+    if (this.cell.val) return this.cell.val;
     return null;
 };
 eXcell_dhxCalendarA.prototype.getValue = function () {
-    if (this.cell._clearCell)return "";
+    if (this.cell._clearCell) return "";
     return this.cell.innerHTML.toString()._dhx_trim()
 };
 eXcell_dhxCalendarA.prototype.detach = function () {
-    if (!this.grid._grid_calendarA)return;
+    if (!this.grid._grid_calendarA) return;
     this.grid._grid_calendarA.hide();
-    if (this.cell._cediton)this.cell._cediton = false; else return;
+    if (this.cell._cediton) this.cell._cediton = false; else return;
     if (this.grid._grid_calendarA._last_operation_calendar) {
         this.grid._grid_calendarA._last_operation_calendar = false;
         var z1 = this.grid._grid_calendarA.getFormatedDate(this.grid._dtmask || "%d/%m/%Y");
@@ -229,7 +230,7 @@ eXcell_dhxCalendarA.prototype.setValue = function (val) {
     } else {
         this.cell._clearCell = false;
         this.cell.val = new Date(this.grid._grid_calendarA.setFormatedDate((this.grid._dtmask_inc || this.grid._dtmask || "%d/%m/%Y"), val.toString(), null, true));
-        if (this.grid._dtmask_inc)val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val);
+        if (this.grid._dtmask_inc) val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val);
     }
     ;
     if ((this.cell.val == "NaN") || (this.cell.val == "Invalid Date")) {

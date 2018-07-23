@@ -25,20 +25,45 @@
 <head>
     <title></title>
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
-        .tg th{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc; font-weight:bold;
-            color:#333;background-color:#f0f0f0;}
-        .tg td{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc;
-            color:#333;background-color:#fff;}
-        .tg .tg-yw4l{vertical-align:top}
-
-        .even{
-            background-color:#E6E6FA;
+        .tg {
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-color: #ccc;
         }
-        .uneven{
-            background-color:#F0F8FF;
+
+        .tg th {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            font-weight: bold;
+            color: #333;
+            background-color: #f0f0f0;
+        }
+
+        .tg td {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .tg .tg-yw4l {
+            vertical-align: top
+        }
+
+        .even {
+            background-color: #E6E6FA;
+        }
+
+        .uneven {
+            background-color: #F0F8FF;
         }
     </style>
     <link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>">
@@ -95,7 +120,7 @@
         var bgOkayColor = '';
         var bgSuccessColor = 'green';
         var bgErrorColor = 'red';
-        var dhxPRCNDataGridView,dhxProvinceDataGridView,dhxDistrictDataGridView,dhxSatelliteDataGridView;
+        var dhxPRCNDataGridView, dhxProvinceDataGridView, dhxDistrictDataGridView, dhxSatelliteDataGridView;
         var searchValue;
         var prcnRecordsPerPage = 10;
         var prcnPagesToDisplay = 10;
@@ -121,24 +146,24 @@
         function onButtonClick(buttonId) {
             if (buttonId == 'btnSave') {
                 saveBCL();
-            }else if (buttonId == 'btnClose') {
+            } else if (buttonId == 'btnClose') {
                 loadNoContext();
             }
         }
 
         function saveBCL() {
-            var produceReceiptsField =  document.getElementById("produceReceipts");
-            var disbursementBranchId =  document.getElementById("disbursementBranchId");
-            if(disbursementBranchId<1){
+            var produceReceiptsField = document.getElementById("produceReceipts");
+            var disbursementBranchId = document.getElementById("disbursementBranchId");
+            if (disbursementBranchId < 1) {
                 alert("Please select a disbursing branch from the Satellite's banks.");
                 return false;
             }
-            if(produceReceiptsField.value.length>0) {
+            if (produceReceiptsField.value.length > 0) {
                 moduleProgressOn();
                 var regionalOfficeId = document.getElementById('regionalOfficeId').value;
                 var branchBankId = document.getElementById('disbursementBranchId').value;
                 var produceReceipts = produceReceiptsField.value;
-                var url = "<c:url value="actionSaveBankConfirmationList.jsp"/>?produceReceipts="+produceReceipts+"&disbursementBranchId=" + branchBankId + '&regionalOfficeId=' + regionalOfficeId;
+                var url = "<c:url value="actionSaveBankConfirmationList.jsp"/>?produceReceipts=" + produceReceipts + "&disbursementBranchId=" + branchBankId + '&regionalOfficeId=' + regionalOfficeId;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -166,20 +191,20 @@
                 };
                 ajaxRequest.open("GET", url, true);
                 ajaxRequest.send(null);
-            }else{
+            } else {
                 alert("Please select at least one PRCN to include in this BCL.")
             }
         }
 
-        function populateSatelliteList(field){
+        function populateSatelliteList(field) {
             moduleProgressOn();
             var districtId = field.value;
-            var url = "<c:url value="actionRetrieveLocationData.jsp"/>?type=satellites&id="+districtId;
+            var url = "<c:url value="actionRetrieveLocationData.jsp"/>?type=satellites&id=" + districtId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             var satelliteSelectElement = document.getElementById("satellites");
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -191,7 +216,7 @@
                             //so the data is a string split by commas, so we split it
                             var provinces = data.split(',');
                             var provinceName, provinceId;
-                            var entry,entryList;
+                            var entry, entryList;
                             for (var i = 0; i < provinces.length; i++) {
                                 entry = provinces[i];
                                 //each entry is a name@id combination, so that needs splitting
@@ -216,15 +241,15 @@
             ajaxRequest.send(null);
         }
 
-        function populateDistrictList(field){
+        function populateDistrictList(field) {
             moduleProgressOn();
             var provinceId = field.value;
-            var url = "<c:url value="actionRetrieveLocationData.jsp"/>?type=districts&id="+provinceId;
+            var url = "<c:url value="actionRetrieveLocationData.jsp"/>?type=districts&id=" + provinceId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             var districtSelectElement = document.getElementById("districts");
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -236,7 +261,7 @@
                             //so the data is a string split by commas, so we split it
                             var provinces = data.split(',');
                             var provinceName, provinceId;
-                            var entry,entryList;
+                            var entry, entryList;
                             for (var i = 0; i < provinces.length; i++) {
                                 entry = provinces[i];
                                 //each entry is a name@id combination, so that needs splitting
@@ -262,14 +287,14 @@
 
         }
 
-        function populateProvinceList(){
+        function populateProvinceList() {
             moduleProgressOn();
             var url = "<c:url value="actionRetrieveLocationData.jsp"/>?type=provinces&id=all";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             var provinceSelectElement = document.getElementById("provinces");
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -281,7 +306,7 @@
                             //so the data is a string split by commas, so we split it
                             var provinces = data.split(',');
                             var provinceName, provinceId;
-                            var entry,entryList;
+                            var entry, entryList;
                             for (var i = 0; i < provinces.length; i++) {
                                 entry = provinces[i];
                                 //each entry is a name@id combination, so that needs splitting
@@ -307,18 +332,18 @@
 
         }
 
-        function loadSatelliteBanks(satelliteId){
+        function loadSatelliteBanks(satelliteId) {
 
         }
 
-        function setDisbursementBranchId(checkBox){
+        function setDisbursementBranchId(checkBox) {
 
             var bankCheckBoxGroup = document.form1.bankCheckBoxGroup;
             var clickedValue = checkBox.value;
             for (var i = 0; i < bankCheckBoxGroup.length; i++) {
                 //what is its value?
                 var value = bankCheckBoxGroup[i].value;
-                if(clickedValue!=value){
+                if (clickedValue != value) {
                     //if this is not equal to the checked box, then clear it
                     bankCheckBoxGroup[i].checked = false;
                 }
@@ -326,7 +351,7 @@
             //now set te disbursement branch
             var bankBranchElement = document.getElementById("bankBranch");
             bankBranchElement.innerHTML = checkBox.text;
-            bankBranchElement.style.color =  bgSuccessColor;
+            bankBranchElement.style.color = bgSuccessColor;
             var disbursementBranchIdElement = document.getElementById("disbursementBranchId");
             disbursementBranchIdElement.value = clickedValue;
         }
@@ -334,26 +359,26 @@
         /**
          * Clears the disbursing banks table if it has any values in it
          */
-        function clearDisbursingBanksTable(){
+        function clearDisbursingBanksTable() {
             var disbursingBanksTable = document.getElementById("disbursingBanksTable");
             var rowCount = disbursingBanksTable.rows.length;
-            while(--rowCount){
+            while (--rowCount) {
                 disbursingBanksTable.deleteRow(rowCount);
             }
 
 
         }
 
-        function updateDisbursingBanksTable(bankName,branchName,branchId,availableFunds){
+        function updateDisbursingBanksTable(bankName, branchName, branchId, availableFunds) {
             var disbursingBanksTable = document.getElementById("disbursingBanksTable");
             var tableReference = disbursingBanksTable.getElementsByTagName('tbody')[0];
             // Insert a row in the table in the 1st row
             var newRow = tableReference.insertRow(1);
             // Insert the cells in the row
-            var bankCell  = newRow.insertCell(0);
-            var bankBranchCell  = newRow.insertCell(1);
-            var availableFundsCell  = newRow.insertCell(2);
-            var checkBoxCell  = newRow.insertCell(3);
+            var bankCell = newRow.insertCell(0);
+            var bankBranchCell = newRow.insertCell(1);
+            var availableFundsCell = newRow.insertCell(2);
+            var checkBoxCell = newRow.insertCell(3);
 
             bankCell.setAttribute("class", "tg-yw4l");
             bankBranchCell.setAttribute("class", "tg-yw4l");
@@ -371,22 +396,22 @@
             checkBoxInput.value = branchId;
             checkBoxInput.text = branchName;
             checkBoxCell.appendChild(checkBoxInput);
-            checkBoxInput.onclick =  function(){
+            checkBoxInput.onclick = function () {
                 setDisbursementBranchId(checkBoxInput);
             };
             /*now adjust the UI*/
             //reduce the height of dhxIncludedPRCNLayout
             var prcnGridDiv = document.getElementById("prcnGrid");
             var currentHeight = parseInt(prcnGridDiv.style.height);
-            var newHeight = (currentHeight/100)*10;//I too should lose 3% of my height because my grid has reduced
+            var newHeight = (currentHeight / 100) * 10;//I too should lose 3% of my height because my grid has reduced
             newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
             newHeight = Math.round(newHeight);
-            prcnGridDiv.style.height  = newHeight+"px";
+            prcnGridDiv.style.height = newHeight + "px";
             //refresh the layout to suit the div adjustment
             dhxPRCNDataGridView.setSizes();
         }
 
-        function refreshBCLGrid(){
+        function refreshBCLGrid() {
             parent.refreshBCLGrid();
         }
 
@@ -408,7 +433,7 @@
         function setupPendingPRCNGrid(satelliteId) {
 
 
-            var qString = "<c:url value="retrieve_satellite_uncommitted_prcn_data.jsp"/>?satelliteId="+satelliteId;
+            var qString = "<c:url value="retrieve_satellite_uncommitted_prcn_data.jsp"/>?satelliteId=" + satelliteId;
             dhxPRCNDataGridView = new dhtmlXGridObject('prcnGrid');
             dhxPRCNDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxPRCNDataGridView.setHeader("#,&nbsp;,Satellite,PRCN#,Product,Qty,Value,Name, NRC,Account#, Date,Age (days),<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'> Select All");
@@ -420,7 +445,7 @@
             dhxPRCNDataGridView.enablePaging(true, prcnRecordsPerPage, prcnPagesToDisplay, "prcnGridPagingArea", true, "prcnGridRecInfoArea");
             dhxPRCNDataGridView.setPagingSkin("bricks");
             dhxPRCNDataGridView.init();
-            dhxPRCNDataGridView.enableAlterCss("even","uneven");
+            dhxPRCNDataGridView.enableAlterCss("even", "uneven");
             dhxPRCNDataGridView.attachEvent("onHeaderClick", selectAllSatellitePRCNs);
             dhxPRCNDataGridView.attachEvent("onRowSelect", doOnPRCNRowSelected);
             dhxPRCNDataGridView.attachEvent("onCheck", doOnPRCNCheck);
@@ -431,92 +456,92 @@
 
         }
 
-        function selectAllSatellitePRCNs(ind,obj){
-            if(ind==checkBoxColumn){//checkBoxColumn
-                if(prcnMasterCheckBoxState){
+        function selectAllSatellitePRCNs(ind, obj) {
+            if (ind == checkBoxColumn) {//checkBoxColumn
+                if (prcnMasterCheckBoxState) {
                     prcnMasterCheckBoxState = false;
-                    dhxPRCNDataGridView.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+                    dhxPRCNDataGridView.setColLabel(checkBoxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
                     updateSatellitePRCNCheckBoxes(0);
-                }else{
+                } else {
                     prcnMasterCheckBoxState = true;
-                    dhxPRCNDataGridView.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk1.gif" />'> Clear All");
+                    dhxPRCNDataGridView.setColLabel(checkBoxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk1.gif" />'> Clear All");
                     updateSatellitePRCNCheckBoxes(1);
                 }
             }
         }
 
-        function doOnPRCNCheck(rId,cInd,state){
-            updateBCLSummaryValues(rId,state);
+        function doOnPRCNCheck(rId, cInd, state) {
+            updateBCLSummaryValues(rId, state);
         }
 
-        function updateSatellitePRCNCheckBoxes(state){
-            dhxPRCNDataGridView.forEachRow(function(id){
-                var cell = dhxPRCNDataGridView.cells(id,checkBoxColumn);
-                if (cell.isCheckbox()){
+        function updateSatellitePRCNCheckBoxes(state) {
+            dhxPRCNDataGridView.forEachRow(function (id) {
+                var cell = dhxPRCNDataGridView.cells(id, checkBoxColumn);
+                if (cell.isCheckbox()) {
                     cell.setValue(state);
-                    updateBCLSummaryValues(id,state);
+                    updateBCLSummaryValues(id, state);
                 }
             });
         }
 
-        function updateBCLSummaryValues(prcnId, state){
+        function updateBCLSummaryValues(prcnId, state) {
 
-            var produceReceiptsField =  document.getElementById("produceReceipts");
+            var produceReceiptsField = document.getElementById("produceReceipts");
             var produceReceiptsValue = produceReceiptsField.value;
-            var currentValue = prcnId+";";
+            var currentValue = prcnId + ";";
 
             //now calculate and display the bcl total value
-            var bclTotalValueField =  document.getElementById("bclTotalValue");
-            var prcnTotalCountValueField =  document.getElementById("prcnTotalCountValue");
-            var bclValueHtmlField =  document.getElementById("bclValue");
-            var prcnCountHtmlField =  document.getElementById("prcnCount");
+            var bclTotalValueField = document.getElementById("bclTotalValue");
+            var prcnTotalCountValueField = document.getElementById("prcnTotalCountValue");
+            var bclValueHtmlField = document.getElementById("bclValue");
+            var prcnCountHtmlField = document.getElementById("prcnCount");
             var bclTotalValue = bclTotalValueField.value;
             var prcnTotalCountValue = prcnTotalCountValueField.value;
             var amountColumn = 6;
             var prcnAmountCell = dhxPRCNDataGridView.cellById(prcnId, amountColumn);
             var prcnAmount = prcnAmountCell.getValue();
-            prcnAmount = prcnAmount.replace(",","");
-            prcnAmount = prcnAmount.replace("K","");
+            prcnAmount = prcnAmount.replace(",", "");
+            prcnAmount = prcnAmount.replace("K", "");
             var totalSum;
-            if(state) {
+            if (state) {
                 //add to the existing
                 produceReceiptsValue = produceReceiptsValue.concat(currentValue);
                 totalSum = parseInt(prcnAmount, 10) + parseInt(bclTotalValue, 10);
-                selectedPRCNs = selectedPRCNs+1;
+                selectedPRCNs = selectedPRCNs + 1;
 
-            }else{
+            } else {
                 //remove from existing
-                if(produceReceiptsValue.indexOf(currentValue) > -1){
-                    produceReceiptsValue = produceReceiptsValue.replace(currentValue,'');
-                    totalSum =  parseInt(bclTotalValue, 10)  - parseInt(prcnAmount, 10);
-                    selectedPRCNs = selectedPRCNs-1;
+                if (produceReceiptsValue.indexOf(currentValue) > -1) {
+                    produceReceiptsValue = produceReceiptsValue.replace(currentValue, '');
+                    totalSum = parseInt(bclTotalValue, 10) - parseInt(prcnAmount, 10);
+                    selectedPRCNs = selectedPRCNs - 1;
                 }
             }
             produceReceiptsField.value = produceReceiptsValue;
-            var stringAmt = ""+totalSum;
-            bclValueHtmlField.innerHTML = stringAmt.currencyFormat("K",",",".");
-            prcnCountHtmlField.innerHTML = ""+selectedPRCNs;
+            var stringAmt = "" + totalSum;
+            bclValueHtmlField.innerHTML = stringAmt.currencyFormat("K", ",", ".");
+            prcnCountHtmlField.innerHTML = "" + selectedPRCNs;
             bclTotalValueField.value = totalSum;
 
         }
 
-        function clearBCLSummaryValues(){
-            var produceReceiptsField =  document.getElementById("produceReceipts");
+        function clearBCLSummaryValues() {
+            var produceReceiptsField = document.getElementById("produceReceipts");
             produceReceiptsField.value = "";
-            var bclTotalValueField =  document.getElementById("bclTotalValue");
-            var prcnTotalCountValueField =  document.getElementById("prcnTotalCountValue");
+            var bclTotalValueField = document.getElementById("bclTotalValue");
+            var prcnTotalCountValueField = document.getElementById("prcnTotalCountValue");
             bclTotalValueField.value = 0;
             prcnTotalCountValueField.value = 0;
-            var bclValueHtmlField =  document.getElementById("bclValue");
-            var prcnCountHtmlField =  document.getElementById("prcnCount");
+            var bclValueHtmlField = document.getElementById("bclValue");
+            var prcnCountHtmlField = document.getElementById("prcnCount");
             bclValueHtmlField.innerHTML = "K0.00";
             prcnCountHtmlField.innerHTML = "0";
             selectedPRCNs = 0;
             toolbar.disableItem('btnSave');
         }
 
-        function pendingPRCNLoadingEnded(grid_obj){
-            if(dhxPRCNDataGridView.getRowsNum()>0) {
+        function pendingPRCNLoadingEnded(grid_obj) {
+            if (dhxPRCNDataGridView.getRowsNum() > 0) {
                 dhxPRCNDataGridView.setColLabel(checkBoxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
                 toolbar.enableItem('btnSave');
             }
@@ -537,8 +562,8 @@
             dhxProvinceDataGridView.setColAlign("right,left,left,center");
             dhxProvinceDataGridView.enableMultiline(true);
             dhxProvinceDataGridView.init();
-            dhxProvinceDataGridView.enableAlterCss("even","uneven");
-            dhxProvinceDataGridView.enableAlterCss("even","uneven");
+            dhxProvinceDataGridView.enableAlterCss("even", "uneven");
+            dhxProvinceDataGridView.enableAlterCss("even", "uneven");
             dhxProvinceDataGridView.attachEvent("onRowSelect", setupDistrictGrid);
             dhxProvinceDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxProvinceDataGridView.attachEvent("onXLE", dataLoadingEnded);
@@ -548,7 +573,7 @@
 
         function setupDistrictGrid(provinceId) {
 
-            var qString = "<c:url value="retrieve_district_data.jsp"/>?provinceId="+provinceId;
+            var qString = "<c:url value="retrieve_district_data.jsp"/>?provinceId=" + provinceId;
             dhxDistrictDataGridView = new dhtmlXGridObject('districtGrid');
             dhxDistrictDataGridView.setHeader("#,&nbsp;,Select District, PRCN Count");
             dhxDistrictDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -558,12 +583,12 @@
             dhxDistrictDataGridView.setInitWidths("45,20,150,90");
             dhxDistrictDataGridView.setColAlign("right,left,left,center");
             dhxDistrictDataGridView.init();
-            dhxDistrictDataGridView.enableAlterCss("even","uneven");
+            dhxDistrictDataGridView.enableAlterCss("even", "uneven");
             dhxDistrictDataGridView.attachEvent("onRowSelect", setupSatelliteGrid);
             dhxDistrictDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDistrictDataGridView.attachEvent("onXLE", dataLoadingEnded);
             dhxDistrictDataGridView.loadXML(qString);
-            if(provinceId!=0) {
+            if (provinceId != 0) {
                 clearSatelliteGrid();
                 clearUncommittedPRCNGrid();
                 setProvinceRegionalOffice(provinceId);
@@ -572,11 +597,11 @@
 
         function setProvinceRegionalOffice(provinceId) {
             //now make a call to the province-name jsp
-            var url = "<c:url value="actionRetrieveRegionalData.jsp"/>?provinceId="+provinceId;
+            var url = "<c:url value="actionRetrieveRegionalData.jsp"/>?provinceId=" + provinceId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
-            var locationName, entry,locationValues,locationId;
+            var locationName, entry, locationValues, locationId;
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -586,7 +611,7 @@
                         if (code == 0) {
                             entry = resultList[1];
                             locationValues = entry.split('@');
-                            if(locationValues.length>1){
+                            if (locationValues.length > 1) {
                                 locationName = locationValues[0];
                                 locationId = locationValues[1];
                             }
@@ -594,7 +619,7 @@
                             regionalOfficeIdField.value = locationId;
                             document.getElementById("regionOffice").innerHTML = locationName;
                             document.getElementById("regionOffice").style.color = bgSuccessColor;
-                        }else{
+                        } else {
                             //not successful with update, notify user
                             document.getElementById("regionOffice").style.color = bgErrorColor;
                             document.getElementById("regionOffice").innerHTML = resultList[1];
@@ -607,7 +632,7 @@
         }
 
         function setupSatelliteGrid(districtId) {
-            var qString = "<c:url value="retrieve_satellite_data.jsp"/>?districtId="+districtId;
+            var qString = "<c:url value="retrieve_satellite_data.jsp"/>?districtId=" + districtId;
             dhxSatelliteDataGridView = new dhtmlXGridObject('satelliteGrid');
             dhxSatelliteDataGridView.setHeader("#,&nbsp;,Select Satellite,PRCN Count,Processed");
             dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -619,7 +644,7 @@
             dhxSatelliteDataGridView.enablePaging(true, satelliteRecordsPerPage, satellitePagesToDisplay, "satellitePagingArea", true, "satelliteRecInfoArea");
             dhxSatelliteDataGridView.setPagingSkin("bricks");
             dhxSatelliteDataGridView.init();
-            dhxSatelliteDataGridView.enableAlterCss("even","uneven");
+            dhxSatelliteDataGridView.enableAlterCss("even", "uneven");
             dhxSatelliteDataGridView.attachEvent("onRowSelect", doOnSatelliteSelection);
             dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxSatelliteDataGridView.attachEvent("onXLE", satelliteDataLoadingEnded);
@@ -627,9 +652,9 @@
             clearUncommittedPRCNGrid();
         }
 
-        function satelliteRowDoubleClicked(rowID, celInd){
-            var cell = dhxSatelliteDataGridView.cells(rowID,3);
-            if (cell.isCheckbox()){
+        function satelliteRowDoubleClicked(rowID, celInd) {
+            var cell = dhxSatelliteDataGridView.cells(rowID, 3);
+            if (cell.isCheckbox()) {
                 cell.setValue(1);
             }
         }
@@ -639,27 +664,27 @@
             parent.moduleProgressOff();
         }
 
-        function clearSatelliteCheckBoxes(state){
-            dhxSatelliteDataGridView.forEachRow(function(id){
-                var cell = dhxSatelliteDataGridView.cells(id,4);
-                if (cell.isCheckbox()){
+        function clearSatelliteCheckBoxes(state) {
+            dhxSatelliteDataGridView.forEachRow(function (id) {
+                var cell = dhxSatelliteDataGridView.cells(id, 4);
+                if (cell.isCheckbox()) {
                     cell.setValue(state);
                 }
             });
         }
 
-        function clearSatelliteGrid(){
+        function clearSatelliteGrid() {
             dhxSatelliteDataGridView.clearAll();
         }
 
-        function clearDistrictGrid(){
-            if(dhxDistrictDataGridView) {
+        function clearDistrictGrid() {
+            if (dhxDistrictDataGridView) {
                 dhxDistrictDataGridView.clearAll();
             }
         }
 
-        function clearUncommittedPRCNGrid(){
-            if(dhxPRCNDataGridView) {
+        function clearUncommittedPRCNGrid() {
+            if (dhxPRCNDataGridView) {
                 dhxPRCNDataGridView.clearAll();
             }
         }
@@ -684,7 +709,7 @@
          * @param cInd
          * @param state
          */
-        function doOnSatelliteCheck(rowID,cInd,state){
+        function doOnSatelliteCheck(rowID, cInd, state) {
             updateSatellitePRCNCheckBoxes(state);
         }
 
@@ -699,11 +724,11 @@
             clearBCLSummaryValues();
             //now make a call to the service-links jsp
             moduleProgressOn();
-            var url = "<c:url value="retrieve_satellite_service_links_data.jsp"/>?satelliteId="+satelliteId;
+            var url = "<c:url value="retrieve_satellite_service_links_data.jsp"/>?satelliteId=" + satelliteId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
-            var banks, bank,entryList, bankName,branchName,branchId,balance;
+            var banks, bank, entryList, bankName, branchName, branchId, balance;
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -717,16 +742,16 @@
                                 bank = banks[i];
                                 //each entry is a name@id combination, so that needs splitting
                                 entryList = bank.split('@');
-                                if(entryList.length>1) {
+                                if (entryList.length > 1) {
                                     bankName = entryList[0];
                                     branchName = entryList[1];
                                     branchId = entryList[2];
                                     balance = entryList[3];
-                                    updateDisbursingBanksTable(bankName,branchName,branchId, balance);
+                                    updateDisbursingBanksTable(bankName, branchName, branchId, balance);
                                 }
                             }
                             moduleProgressOff();
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -757,8 +782,8 @@
             <td width="50%">
                 <fieldset>
                     <legend>New Bank Confirmation List Details :</legend>
-                    <table  class="fieldbox" width="100%" cellspacing="4" id="editableForm">
-                        <tr valign="top" >
+                    <table class="fieldbox" width="100%" cellspacing="4" id="editableForm">
+                        <tr valign="top">
                             <td style="color:#d40000; border-right: 1px #9CBEE7 solid;">
                                 <table>
                                     <tr>
@@ -785,7 +810,7 @@
                                         <td align="right">
                                             Disbursement Amount:
                                         </td>
-                                        <td  id="bclValue" width="left">
+                                        <td id="bclValue" width="left">
                                             K0.00
                                         </td>
                                     </tr>
@@ -816,7 +841,7 @@
                             <td>
                                 <table>
                                     <tr>
-                                        <td valign="top" align="right" >
+                                        <td valign="top" align="right">
                                             <label for="disbursingBanksTable">Satellite Banks:</label>
                                         </td>
                                         <td width="left">

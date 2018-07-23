@@ -18,30 +18,30 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     String output = "-4|Unknown error.";
-    try{
+    try {
 
         VirtualStockLevel virtualStockLevel = null;
         Long locationId = Long.valueOf(request.getParameter("locationId"));
         Long commodityId = Long.valueOf(request.getParameter("commodityId"));
-        virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId,commodityId, ProductType.COMMODITY.getType()).getPayload();
+        virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, commodityId, ProductType.COMMODITY.getType()).getPayload();
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
-        map = new HashMap<String,String>();
-        if(virtualStockLevel.objectValid())
-        map.put("productName",virtualStockLevel.getProductName());
-        map.put("actualQty",virtualStockLevel.getActualQty());
-        map.put("incomingQty",virtualStockLevel.getIncomingQty());
-        map.put("outgoingQty",virtualStockLevel.getOutgoingQty());
+        map = new HashMap<String, String>();
+        if (virtualStockLevel.objectValid())
+            map.put("productName", virtualStockLevel.getProductName());
+        map.put("actualQty", virtualStockLevel.getActualQty());
+        map.put("incomingQty", virtualStockLevel.getIncomingQty());
+        map.put("outgoingQty", virtualStockLevel.getOutgoingQty());
         jsonData.add(map);
 
         output = new Gson().toJson(jsonData);
-        output= "0|"+output;
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+        output = "0|" + output;
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     System.out.println("output = " + output);

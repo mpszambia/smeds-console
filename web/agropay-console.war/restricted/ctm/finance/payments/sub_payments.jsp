@@ -52,7 +52,7 @@
 
     <script type="text/javascript">
         var dhxTabbar;
-        var dhxModuleLayout,dhxLayoutCenter,dhxPendingTabLayout,dhxProcessedTabLayout,dhxHistoryTabLayout;
+        var dhxModuleLayout, dhxLayoutCenter, dhxPendingTabLayout, dhxProcessedTabLayout, dhxHistoryTabLayout;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -90,8 +90,7 @@
             dhxTabbar.setTabActive('tab1');
 
             setActiveTab(dhxTabbar);
-            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
-
+            dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
 
         }
@@ -112,25 +111,25 @@
         }
 
 
-        function setActiveTab(tabbar){
+        function setActiveTab(tabbar) {
             //now let's see what the user was looking at last before we set the active
-            var activeTab =  '${cookie.LastViewedFinancePaymentsTab.value}';
-            if(activeTab){
-                if(activeTab.indexOf('tab1')>-1){
+            var activeTab = '${cookie.LastViewedFinancePaymentsTab.value}';
+            if (activeTab) {
+                if (activeTab.indexOf('tab1') > -1) {
                     tabbar.setTabActive('tab1');
-                }else if(activeTab.indexOf('tab2')>-1){
+                } else if (activeTab.indexOf('tab2') > -1) {
                     tabbar.setTabActive('tab2');
-                }else if(activeTab.indexOf('tab3')>-1){
+                } else if (activeTab.indexOf('tab3') > -1) {
                     tabbar.setTabActive('tab3');
                 }
-            }else{
+            } else {
                 tabbar.setTabActive('tab1');
             }
             return true;
         }
 
-        function setActiveTabCookie(tabId,lastId){
-            var cookieEntry = 'LastViewedFinancePaymentsTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        function setActiveTabCookie(tabId, lastId) {
+            var cookieEntry = 'LastViewedFinancePaymentsTab=' + tabId + '; expires=${cookieExpiry}; path=/';
             document.cookie = cookieEntry;
             return true;
         }

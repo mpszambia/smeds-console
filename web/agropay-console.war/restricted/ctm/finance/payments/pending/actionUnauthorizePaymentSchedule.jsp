@@ -24,12 +24,10 @@
 
         ServerResponse serverResponse = worksheetController.unauthorizeWorkPackage(packageId, currentUser);
 
-        if(serverResponse.isRequestSuccessful())
-        {
+        if (serverResponse.isRequestSuccessful()) {
             output = "0|Work Package Unauthorized.";
-        }
-        else{
-            output = "4|"+serverResponse.getMessage();
+        } else {
+            output = "4|" + serverResponse.getMessage();
         }
 
     } catch (Exception ex) {

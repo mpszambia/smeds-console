@@ -22,7 +22,7 @@
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -47,11 +47,11 @@
         List<FinancialProduct> financialProducts = ConsoleApplicationCore.getInstance().getFinancialProductResource().getAllProducts().getPayload().getValues();
         totalCount = financialProducts.size();
         // if this is the first query - get total number of records in the query result
-             // Execute the query
+        // Execute the query
         boolean state;
         Long agroFinProductId;
         Integer repayments;
-        String accountNumber, productName,bankName,shortName,amortization,frequency;
+        String accountNumber, productName, bankName, shortName, amortization, frequency;
         Float annualInterestRate = null;
         FinancialProductType productType;
         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy HH:mm");
@@ -104,7 +104,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(repayments+" repayments");
+            out.println(repayments + " repayments");
             out.println("</cell>");
 
 
@@ -112,8 +112,7 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
     }
 

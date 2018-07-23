@@ -23,19 +23,19 @@
     try {
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
         RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
-        if(registeredResponse.isSuccess()) {
+        if (registeredResponse.isSuccess()) {
             isRegisteredWithBank = registeredResponse.getPayload();
-            if(isRegisteredWithBank) {
+            if (isRegisteredWithBank) {
                 RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(beneficiary.getBankAccount().getBankClientId());
                 if (completeAccountTransactions.isSuccess()) {
                     if (completeAccountTransactions.getPayload() != null) {
                         savingsAccountTransactions = completeAccountTransactions.getPayload();
                     }
                     Timeline timeLine = savingsAccountTransactions.getTimeline();
-                    if(timeLine!=null) {
+                    if (timeLine != null) {
                         activationDate = DateHelper.toDate(timeLine.getActivatedOnDate());
                         pageContext.setAttribute("activationDate", sdf.format(activationDate));
-                        session.setAttribute("farmerTransactions",savingsAccountTransactions);
+                        session.setAttribute("farmerTransactions", savingsAccountTransactions);
                         pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
                         pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
                         pageContext.setAttribute("account", savingsAccountTransactions);
@@ -44,7 +44,7 @@
                     System.err.println("restResponse ==> " + completeAccountTransactions.getMessage());
                 }
             }
-        }else{
+        } else {
             System.err.println("registeredResponse.getMessage() ==> " + registeredResponse.getMessage());
         }
 
@@ -56,8 +56,8 @@
     //change the format for transactions now
     sdf = new SimpleDateFormat("dd/MM/yyyy");
     String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-    String nrcImageUrl = serverUrl+"/resources/files/download/image/"+farmerId+"/NRC";
-    String farmerImageUrl = serverUrl+"/resources/files/download/image/"+farmerId+"/FARMER";
+    String nrcImageUrl = serverUrl + "/resources/files/download/image/" + farmerId + "/NRC";
+    String farmerImageUrl = serverUrl + "/resources/files/download/image/" + farmerId + "/FARMER";
 
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
@@ -66,7 +66,6 @@
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
-
 
 
 %>
@@ -125,7 +124,8 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" width="24"
+                    <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
+                                                     width="24"
                                                      height="24"></td>
                     <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Profile</b></td>
                 </tr>
@@ -141,18 +141,21 @@
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
-                            <li>&nbsp;&nbsp;Gender: <%=((Beneficiary)pageContext.getAttribute("beneficiary")).getGender()%></li>
+                            <li>
+                                &nbsp;&nbsp;Gender: <%=((Beneficiary) pageContext.getAttribute("beneficiary")).getGender()%>
+                            </li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                             <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>
                             <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
 
                         </ul>
                     </td>
-                    <td >
+                    <td>
                         <ul>
                             <b>Personal Photo:</b>
                             <hr/>
-                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}"></ol>
+                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}">
+                            </ol>
                         </ul>
 
                     </td>
@@ -160,7 +163,8 @@
                         <ul>
                             <b>National Registration Card:</b>
                             <hr/>
-                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}"></ol>
+                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}">
+                            </ol>
                         </ul>
                     </td>
                     <td>&nbsp;</td>
@@ -175,10 +179,14 @@
                                 <hr/>
                                 <li>&nbsp;&nbsp;Account Number: <b>${account.accountNo}</b></li>
                                 <li>&nbsp;&nbsp;Date Activated: <b>${activationDate}</b></li>
-                                <li>&nbsp;&nbsp;Account Balance: <b>K<fmt:formatNumber value="${account.summary.accountBalance}"/></b></li>
-                                <li>&nbsp;&nbsp;Total Deposits: <font color="green"> <b>K<fmt:formatNumber value="${account.summary.totalDeposits}"/></b></font></li>
-                                <li>&nbsp;&nbsp;Total Withdrawals:<font color="red"> <b>K<fmt:formatNumber value="${account.summary.totalWithdrawals}"/></b></font></li>
-                                <li>&nbsp;&nbsp;Transaction Count: <b><fmt:formatNumber value="${transactionTotal}"/></b> </li>
+                                <li>&nbsp;&nbsp;Account Balance: <b>K<fmt:formatNumber
+                                        value="${account.summary.accountBalance}"/></b></li>
+                                <li>&nbsp;&nbsp;Total Deposits: <font color="green"> <b>K<fmt:formatNumber
+                                        value="${account.summary.totalDeposits}"/></b></font></li>
+                                <li>&nbsp;&nbsp;Total Withdrawals:<font color="red"> <b>K<fmt:formatNumber
+                                        value="${account.summary.totalWithdrawals}"/></b></font></li>
+                                <li>&nbsp;&nbsp;Transaction Count: <b><fmt:formatNumber
+                                        value="${transactionTotal}"/></b></li>
 
                             </ul>
                         </td>
@@ -188,8 +196,10 @@
                             <ul>
                                 <b>Transaction History:</b>
                                 <hr/>
-                                <c:forEach  items="${transactions}" var="transaction" varStatus="outer">
-                                    <ol>${outer.index+1}.&nbsp;<%=sdf.format(DateHelper.toDate(((Transaction)pageContext.getAttribute("transaction")).getDate()))%> - ${transaction.transactionType.value} - ${transaction.transfer.transferDescription} - ${transaction.amount}</ol>
+                                <c:forEach items="${transactions}" var="transaction" varStatus="outer">
+                                    <ol>${outer.index+1}.&nbsp;<%=sdf.format(DateHelper.toDate(((Transaction) pageContext.getAttribute("transaction")).getDate()))%>
+                                        - ${transaction.transactionType.value}
+                                        - ${transaction.transfer.transferDescription} - ${transaction.amount}</ol>
                                 </c:forEach>
 
                             </ul>
@@ -229,14 +239,14 @@
     function onButtonClick(buttonId) {
         if (buttonId == 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
+        } else if (buttonId == 'btnRegister') {
             registerBankAccount()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerBankAccount(){
+    function registerBankAccount() {
         var url = '<c:url value="../empower-account/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -249,9 +259,9 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var messageBoard = document.getElementById("MessageBoard");
-                    if(code==0) {
+                    if (code == 0) {
                         messageBoard.style.color = "green";
-                    }else{
+                    } else {
                         messageBoard.style.color = "red";
                     }
                     messageBoard.innerHTML = resultList[1];

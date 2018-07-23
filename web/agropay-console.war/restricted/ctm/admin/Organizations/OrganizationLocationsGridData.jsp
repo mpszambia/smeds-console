@@ -16,8 +16,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -42,8 +42,8 @@
                 " AND d.districtId = (SELECT d.districtId FROM locations l, towns t, districts d " +
                 " WHERE l.townId = t.townId " +
                 " AND t.districtId = d.districtId " +
-                " AND l.locationId = "+branchId+") " +
-                " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
+                " AND l.locationId = " + branchId + ") " +
+                " AND l.locationType = '" + LocationType.SATELLITE_DEPOT + "'";
         String userConstraint = "";
         districtQuery += userConstraint;
 
@@ -55,8 +55,8 @@
                 " AND d.districtId = (SELECT d.districtId FROM locations l, towns t, districts d " +
                 " WHERE l.townId = t.townId " +
                 " AND t.districtId = d.districtId " +
-                " AND l.locationId = "+branchId+") " +
-                " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
+                " AND l.locationId = " + branchId + ") " +
+                " AND l.locationType = '" + LocationType.SATELLITE_DEPOT + "'";
         // if this is the first query - get total number of records in the query result
 
         String prcnCountQuery = "SELECT COUNT(*) as prcnCount, sum(pr.cropValue) as prcnValue " +
@@ -89,7 +89,7 @@
         statement = connection.createStatement();
         System.out.println("districtQuery = " + districtQuery);
         resultSet = statement.executeQuery(districtQuery);
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         int prcnCount = 0;
         int prcnValue = 0;
         int serviceLinkCount = 0;
@@ -104,18 +104,18 @@
             satelliteId = resultSet.getLong("locationId");
             satelliteName = resultSet.getString("locationName");
             /*get the prcn details*/
-            prcnCountPreparedStatement.setLong(1,satelliteId);
+            prcnCountPreparedStatement.setLong(1, satelliteId);
             countsResultSet = prcnCountPreparedStatement.executeQuery();
-            while(countsResultSet.next()){
+            while (countsResultSet.next()) {
                 prcnCount = countsResultSet.getInt("prcnCount");
                 prcnValue = countsResultSet.getInt("prcnValue");
             }
             /*get the service link details*/
-            serviceLinkPreparedStatement.setLong(1,branchId);
+            serviceLinkPreparedStatement.setLong(1, branchId);
             serviceLinkPreparedStatement.setLong(2, satelliteId);
             serviceLinkPreparedStatement.setString(3, ServicesType.FINANCIAL.getType());
             countsResultSet = serviceLinkPreparedStatement.executeQuery();
-            while(countsResultSet.next()){
+            while (countsResultSet.next()) {
                 serviceLinkCount = countsResultSet.getInt("serviceLinkCnt");
             }
 
@@ -135,15 +135,15 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringCaseTag.title(satelliteName) +" Satellite");
+            out.println(StringCaseTag.title(satelliteName) + " Satellite");
             out.println("</cell>");
             out.println("<cell>");
             out.println(prcnCount);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("K"+ CurrencyFormatter.format(prcnValue));
+            out.println("K" + CurrencyFormatter.format(prcnValue));
             out.println("</cell>");
-            out.println("<cell>"+checkBoxValue+"</cell>");
+            out.println("<cell>" + checkBoxValue + "</cell>");
             out.println("</row>");
             number++;
         }

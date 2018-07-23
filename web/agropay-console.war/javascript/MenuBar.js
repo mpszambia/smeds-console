@@ -60,7 +60,7 @@ function processClick() {
         }
         else {
             if (el._childItem == null) el._childItem = getChildren(el)
-            if (el._childItem != null)  return;
+            if (el._childItem != null) return;
             if ((el.id != "break") && (el.className != "disabled") && (el.className != "clear")) {
                 cleanupMenu(menuActive);
                 clearHighlight(menuActive);
@@ -165,7 +165,7 @@ function removeHighlight(el) {
         if (el.className == "disabled") {
             el.className = "disabled";
         }
-        else  el.className = "";
+        else el.className = "";
     }
 }
 

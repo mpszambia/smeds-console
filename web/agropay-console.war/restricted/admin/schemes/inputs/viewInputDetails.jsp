@@ -114,7 +114,8 @@
                         Unit Cost:
                     </td>
                     <td align="left">
-                        <fmt:formatNumber type="currency" currencySymbol="K" groupingUsed="#,##.##" value="${input.unitPrice}"/>
+                        <fmt:formatNumber type="currency" currencySymbol="K" groupingUsed="#,##.##"
+                                          value="${input.unitPrice}"/>
                     </td>
                 </tr>
                 <tr>
@@ -151,21 +152,21 @@
     function onButtonClick(buttonId) {
         if (buttonId == 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
+        } else if (buttonId == 'btnRegister') {
             registerInputOnScheme()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerInputOnScheme(){
+    function registerInputOnScheme() {
         var allocation = 0;
         <c:if test="${scheme.schemeType == outGrowerScheme}">
-            var allocationField = document.getElementById("allocation");
-            allocation = allocationField.options[allocationField.selectedIndex].value;
+        var allocationField = document.getElementById("allocation");
+        allocation = allocationField.options[allocationField.selectedIndex].value;
         </c:if>
         var schemeCost = document.getElementById("schemeCost").value;
-        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?contractId=${param.contractId}&productId=${param.productId}&allocation="/>'+allocation+'&schemeCost='+schemeCost;
+        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?contractId=${param.contractId}&productId=${param.productId}&allocation="/>' + allocation + '&schemeCost=' + schemeCost;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -174,13 +175,13 @@
                 response = response.trimAll();
                 var resultList = response.split('|');
                 parent.moduleProgressOff();
-               /* parent.refreshGrids();
-                parent.setupSchemeInputsGrid(true);*/
+                /* parent.refreshGrids();
+                 parent.setupSchemeInputsGrid(true);*/
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code==0) {
+                    if (code == 0) {
 
-                    }else{
+                    } else {
                         alert(resultList[1]);
                     }
                 }

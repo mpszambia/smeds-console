@@ -26,12 +26,11 @@
         String produceReceipts = request.getParameter("produceReceipts");
         RestResponse<BankConfirmationList> restResponse = null;
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
-        restResponse = businessResource.createBankConfirmationList(currentUser.getUserId(),regionalOfficeId,disbursementBranchId,produceReceipts);
-        if(restResponse.isSuccess()){
-            output ="0|"+restResponse.getMessage();
+        restResponse = businessResource.createBankConfirmationList(currentUser.getUserId(), regionalOfficeId, disbursementBranchId, produceReceipts);
+        if (restResponse.isSuccess()) {
+            output = "0|" + restResponse.getMessage();
         }
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

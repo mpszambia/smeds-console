@@ -38,7 +38,7 @@
 
         if (searchValue == null || searchValue == "") {
             qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=false";
-        }else {
+        } else {
             qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationName=" + organizationName;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');

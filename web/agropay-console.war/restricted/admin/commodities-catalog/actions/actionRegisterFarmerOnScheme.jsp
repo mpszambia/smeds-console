@@ -17,13 +17,13 @@
         Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
         RestResponse<Long> restResponse = schemeResource.registerFarmer(beneficiaryId, schemeId, currentUser.getUserId());
         if (restResponse.isSuccess()) {
-            output = "0|"+restResponse.getMessage();
-        }else{
-            output = "1|"+restResponse.getMessage();
+            output = "0|" + restResponse.getMessage();
+        } else {
+            output = "1|" + restResponse.getMessage();
         }
     } catch (Exception ex) {
         ex.printStackTrace();
-        output = "-1|"+ex.getMessage();
+        output = "-1|" + ex.getMessage();
     }
     out.print(output);
 %>

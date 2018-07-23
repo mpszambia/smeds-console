@@ -26,7 +26,7 @@
 
 <%
     String searchValue = request.getParameter("searchValue");
-    pageContext.setAttribute("searchValue",searchValue);
+    pageContext.setAttribute("searchValue", searchValue);
 %>
 <script type="text/javascript">
 
@@ -35,7 +35,7 @@
     var brickCount = 10;
 
     function setupOFRGrid(searchValue) {
-        var qString = "<c:url value="lfrData.jsp?searchValue="/>"+searchValue;
+        var qString = "<c:url value="lfrData.jsp?searchValue="/>" + searchValue;
         dhxDataGridView = new dhtmlXGridObject('gridbox');
 
         dhxDataGridView.setHeader("");
@@ -58,6 +58,7 @@
 
 
     }
+
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }
@@ -68,7 +69,7 @@
 
     function doOnRowSelected(rowID, celInd) {
         displayOFR(rowID, dhxDataGridView.cells(rowID, 0).getValue());
-        parent.showToolBarItem('btnDelete',rowID);
+        parent.showToolBarItem('btnDelete', rowID);
     }
 
     function displayOFR(locationId, locationName) {

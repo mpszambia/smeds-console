@@ -75,7 +75,7 @@
         dhxLayoutCenter.cells("a").attachURL('<c:url value="ManageLoad.jsp"/>?loadId=${param.loadId}');
     }
 
-    function reloadLoad(loadId){
+    function reloadLoad(loadId) {
         reloadWindow();
     }
 

@@ -82,13 +82,9 @@
 <body onload="doOnLoad();" style="background-color:${pageColor};">
 <script type="text/javascript">
 
-    var dhxTabbar;
-    var dhxDashboardTab, dhxStockMovementTab,dhxStockSupplyTab,dhxStockTransferTab,dhxLoadingOrdersTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            registeredVehicleLayout, applicationLayout, dashboardCell,
-            stockMovementCell, foldersCell, transfersCell,supplyCell,loadingOrdersCell,
-            titleCell,loadedStockSubModules;
+    var dhxTabbar, dhxGrid;
+    var dhxDashboardTab,dhxStockSupplyTab;
+    var   applicationLayout, dashboardCell,supplyCell;
 
     var topCellHeight = 50;
     var ribbonCellHeight = 70;
@@ -104,24 +100,31 @@
     function doOnLoad() {
         applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
         moduleProgressOn();
-        setupTabBar(applicationLayout);
+        setupSchemesGrid(applicationLayout);
         moduleProgressOff();
     }
 
-    function setupTabBar(dhxLayoutCenter) {
+    function setupSchemesGrid(dhxLayoutCenter) {
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleIcon="/>${param.moduleIcon}");
+        dhxLayoutCenter.cells("a").hideHeader();
 
-        dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("dashboardTab", "Supply Management Dashboard", "200px");
-        /*dhxTabbar.addTab("schemeTab", "Scheme Dashboard", "140px");*/
+    }
+
+    function displaySchemeDetails(schemeId){
+        dhxTabbar = applicationLayout.cells("b").attachTabbar();
+        dhxTabbar.addTab("dashboardTab", "Schemes", "200px");
+        dhxTabbar.addTab("participantsTab", "Participants", "200px");
+
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setUpDashboardTab('dashboardTab',dhxTabbar);
+        setUpDashboardTab('participantsTab',dhxTabbar);
         /*setUpSchemeTab('schemeTab',dhxTabbar);*/
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
+        dhxTabbar.setTabActive('participantsTab');
         /*dhxTabbar.setTabActive('schemeTab');*/
         setActiveTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
-
 
     }
 

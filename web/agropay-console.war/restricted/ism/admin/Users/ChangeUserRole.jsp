@@ -24,6 +24,7 @@
     <script language="javascript">
         var alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
         var assignedRoles = new Array();
+
         function ProcessForm() {
             parent.progressOn();
             var roleId = null;
@@ -66,6 +67,7 @@
                 parent.closeTaskModule();
             }
         }
+
         function refreshReload(contextUrl) {
             parent.refreshWindow(contextUrl);
         }

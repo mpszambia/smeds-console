@@ -173,9 +173,11 @@ dataProcessor.prototype = {
         return this._invalid[id];
     },
     set_invalid: function (id, mode, details) {
-        if (details) mode = {value: mode, details: details, toString: function () {
-            return this.value.toString();
-        }}
+        if (details) mode = {
+            value: mode, details: details, toString: function () {
+                return this.value.toString();
+            }
+        }
         this._invalid[id] = mode;
     },
     /**
@@ -543,7 +545,7 @@ dataProcessor.prototype = {
                     self.setUpdated(rowId, false);
                     return true;
                 }
-                if (z == "deleted")  return false;
+                if (z == "deleted") return false;
                 if (z == "true_deleted") {
                     self.setUpdated(rowId, false);
                     return true;

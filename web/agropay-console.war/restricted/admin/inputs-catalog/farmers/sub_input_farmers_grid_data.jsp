@@ -18,8 +18,8 @@
 <%
     // set content type and xml tag
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -49,20 +49,20 @@
                     " AND b.beneficiaryId = tt.payeeId " +
                     " AND tti.productId = ip.inputId " +
                     " AND b.town = t.townId " +
-                    " AND bmn.beneficiaryId = b.beneficiaryId"+
-                    " AND tti.productId = "+ productId;
+                    " AND bmn.beneficiaryId = b.beneficiaryId" +
+                    " AND tti.productId = " + productId;
         } else {
             farmersQuery = "select b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
                     " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn " +
                     " where b.town = t.townId " +
-                    " AND bmn.beneficiaryId = b.beneficiaryId"+
+                    " AND bmn.beneficiaryId = b.beneficiaryId" +
                     " AND b.beneficiaryId NOT IN (SELECT tt.payeeId FROM retail_transactions tt)";
         }
         String userConstraint = "";
         farmersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + farmersQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -88,7 +88,7 @@
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
-        long beneficiaryId,bankAccountReferenceId;
+        long beneficiaryId, bankAccountReferenceId;
         String lastName, firstName, qty, phoneNumber, town, gender;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;

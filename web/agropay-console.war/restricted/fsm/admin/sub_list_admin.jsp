@@ -101,6 +101,7 @@
             htmlUrl = "Clients/Clients.jsp";
             parent.frames["iframe2"].document.location = htmlUrl;
         }
+
         function ManageUsers() {
             var htmlUrl;
             htmlUrl = "Users/Users.jsp";

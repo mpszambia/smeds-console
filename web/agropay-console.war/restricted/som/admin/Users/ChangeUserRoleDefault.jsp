@@ -50,6 +50,7 @@
                 closeModule();
             }
         }
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");

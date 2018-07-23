@@ -8,7 +8,6 @@
  */
 
 
-
 /* DHX DEPEND FROM FILE 'assert.js'*/
 
 
@@ -17,7 +16,7 @@ if (!window.dhtmlx)
 
 //check some rule, show message as error if rule is not correct
 dhtmlx.assert = function (test, message) {
-    if (!test)    dhtmlx.error(message);
+    if (!test) dhtmlx.error(message);
 };
 dhtmlx.assert_enabled = function () {
     return true;
@@ -208,7 +207,7 @@ if (dhtmlx.assert_enabled()) {
             var opts = [];
             for (var key in obj)
                 opts.push(key);
-            return  "{String} can take one of next values: " + opts.join(", ");
+            return "{String} can take one of next values: " + opts.join(", ");
         };
         return t;
     };
@@ -500,7 +499,7 @@ dhtmlx.EventSystem = {
         //save new event handler
         event_stack.push(functor);
         this._events[type] = event_stack;
-        this._handlers[id] = { f: functor, t: type };
+        this._handlers[id] = {f: functor, t: type};
 
         return id;
     },
@@ -570,7 +569,7 @@ else {
 
 
 //store maximum used z-index
-dhtmlx.zIndex = { drag: 10000 };
+dhtmlx.zIndex = {drag: 10000};
 
 //html helpers
 dhtmlx.html = {
@@ -636,7 +635,7 @@ dhtmlx.html = {
             var clientLeft = docElem.clientLeft || body.clientLeft || 0;
             var top = box.top + scrollTop - clientTop;
             var left = box.left + scrollLeft - clientLeft;
-            return { y: Math.round(top), x: Math.round(left) };
+            return {y: Math.round(top), x: Math.round(left)};
         } else { //fallback to naive approach
             var top = 0, left = 0;
             while (elem) {
@@ -747,8 +746,7 @@ if (dhtmlx.assert_enabled()) {
 /*DHX:Depend dhtmlx.js*/
 
 dhtmlx.Template = {
-    _cache: {
-    },
+    _cache: {},
     empty: function () {
         return "";
     },
@@ -1002,12 +1000,12 @@ if (dhtmlx.assert_enabled()) {
     dhtmlx.Settings._assert = function () {
         dhtmlx.assert_property(this, {
             type: [
-                [ "Name of object's type", dhtmlx.assert_rule_string ],
-                [ "Configuration of object type", dhtmlx.assert_rule_object ]
+                ["Name of object's type", dhtmlx.assert_rule_string],
+                ["Configuration of object type", dhtmlx.assert_rule_object]
             ],
-            template: ["Default template", dhtmlx.assert_rule_template ],
-            css: ["Css-class for top level container", dhtmlx.assert_rule_string ],
-            container: ["Container for the component", dhtmlx.assert_rule_htmlpt ]
+            template: ["Default template", dhtmlx.assert_rule_template],
+            css: ["Css-class for top level container", dhtmlx.assert_rule_string],
+            container: ["Container for the component", dhtmlx.assert_rule_htmlpt]
         });
 
         dhtmlx.assert_method(this, {
@@ -1198,19 +1196,19 @@ dhtmlx.ui.pager.prototype = {
             },
             //go-to-first page button
             first: function () {
-                return this.button({ id: "first", index: " &lt;&lt; ", selected: ""});
+                return this.button({id: "first", index: " &lt;&lt; ", selected: ""});
             },
             //go-to-last page button
             last: function () {
-                return this.button({ id: "last", index: " &gt;&gt; ", selected: ""});
+                return this.button({id: "last", index: " &gt;&gt; ", selected: ""});
             },
             //go-to-prev page button
             prev: function () {
-                return this.button({ id: "prev", index: "&lt;", selected: ""});
+                return this.button({id: "prev", index: "&lt;", selected: ""});
             },
             //go-to-next page button
             next: function () {
-                return this.button({ id: "next", index: "&gt;", selected: ""});
+                return this.button({id: "next", index: "&gt;", selected: ""});
             },
             button: dhtmlx.Template.fromHTML("<div dhx_p_id='{obj.id}' class='dhx_pager_item{obj.selected}'>{obj.index}</div>")
 
@@ -1242,10 +1240,10 @@ if (dhtmlx.assert_enabled()) {
     dhtmlx.ui.pager.prototype._assert = function () {
 
         dhtmlx.assert_property(this, {
-            size: ["expected count of items per page", dhtmlx.assert_rule_dimension ],
-            count: ["expected count of items", dhtmlx.assert_rule_dimension ],
-            page: ["current page", dhtmlx.assert_rule_number ],
-            group: ["count of pages in group", dhtmlx.assert_rule_dimension ]
+            size: ["expected count of items per page", dhtmlx.assert_rule_dimension],
+            count: ["expected count of items", dhtmlx.assert_rule_dimension],
+            page: ["current page", dhtmlx.assert_rule_number],
+            group: ["count of pages in group", dhtmlx.assert_rule_dimension]
         });
         dhtmlx.assert_event(this, {
             //before page changed, will not be triggered for direct config.page updates
@@ -1338,7 +1336,7 @@ dhtmlx.ui.Tooltip = function (container) {
     if (dhtmlx.assert_enabled()) this._assert();
 
     if (typeof container == "string") {
-        container = { template: container };
+        container = {template: container};
     }
 
     dhtmlx.extend(this, dhtmlx.Settings);
@@ -1383,8 +1381,8 @@ dhtmlx.ui.Tooltip.prototype = {
 if (dhtmlx.assert_enabled()) {
     dhtmlx.ui.Tooltip.prototype._assert = function () {
         dhtmlx.assert_property(this, {
-            dx: ["x correction for tooltip position", dhtmlx.assert_rule_number ],
-            dy: ["y correction for tooltip position", dhtmlx.assert_rule_number ]
+            dx: ["x correction for tooltip position", dhtmlx.assert_rule_number],
+            dy: ["y correction for tooltip position", dhtmlx.assert_rule_number]
         });
     };
 }
@@ -1418,8 +1416,8 @@ if (dhtmlx.assert_enabled()) {
     dhtmlx.AutoTooltip._assert = function () {
         dhtmlx.assert_property(this, {
             tooltip: [
-                [ "Template for tooltip", dhtmlx.assert_rule_template ],
-                [ "Tooltip's configuration", dhtmlx.assert_rule_object ]
+                ["Template for tooltip", dhtmlx.assert_rule_template],
+                ["Tooltip's configuration", dhtmlx.assert_rule_object]
             ]
         });
     };
@@ -1449,7 +1447,7 @@ dhtmlx.compat = function (name, obj) {
         //create fake error tracker for connectors
         var dummy = function () {
         };
-        window.dhtmlxError = { catchError: dummy, throwError: dummy };
+        window.dhtmlxError = {catchError: dummy, throwError: dummy};
         //helpers instead of ones from dhtmlxcommon
         window.convertStringToBoolean = function (value) {
             return !!value;
@@ -1546,8 +1544,8 @@ dhtmlx.DataProcessor = {
                 dp.setUpdated(id, false);
                 return true;
             }
-            if (z == "deleted")  return false;
-            if (z == "true_deleted")  return true;
+            if (z == "deleted") return false;
+            if (z == "true_deleted") return true;
 
             dp.setUpdated(id, true, "deleted");
             return false;
@@ -2125,7 +2123,9 @@ dhtmlx.DragControl = {
  start - id from which DND was started
  */
 
-/*DHX:Depend dnd.js*/        /*DHX:Depend move.js*/        /*DHX:Depend compatibility_drag.js*/
+/*DHX:Depend dnd.js*/
+/*DHX:Depend move.js*/
+/*DHX:Depend compatibility_drag.js*/
 /*DHX:Depend dhtmlx.js*/
 
 
@@ -2230,7 +2230,7 @@ dhtmlx.DragItem = {
                     list = selection;
             }
             //save initial dnd params
-            var context = dhtmlx.DragControl._drag_context = { source: list, start: id };
+            var context = dhtmlx.DragControl._drag_context = {source: list, start: id};
             context.from = this;
 
             if (this.callEvent("onBeforeDrag", [context, e]))
@@ -2274,7 +2274,7 @@ if (dhtmlx.assert_enabled()) {
             }
         });
         dhtmlx.assert_property(this, {
-            drag: ["Enables or disables dnd", dhtmlx.assert_rule_boolean ]
+            drag: ["Enables or disables dnd", dhtmlx.assert_rule_boolean]
         });
 
     };
@@ -2420,13 +2420,13 @@ if (dhtmlx.assert_enabled()) {
             }
         });
         dhtmlx.assert_property(this, {
-            edit: [ "allow or deny edit operations", dhtmlx.assert_rule_boolean ]
+            edit: ["allow or deny edit operations", dhtmlx.assert_rule_boolean]
         });
         dhtmlx.assert_method(this, {
             edit: {
                 descr: "switch item to the edit state",
                 args: [
-                    ["id", "id of item in question", dhtmlx.assert_rule_any ]
+                    ["id", "id of item in question", dhtmlx.assert_rule_any]
                 ]
             },
             stopEdit: {
@@ -2785,7 +2785,7 @@ if (dhtmlx.assert_enabled()) {
 
         dhtmlx.assert_property(this, {
             select: [
-                ["Enable|Disable selection", dhtmlx.assert_rule_boolean ],
+                ["Enable|Disable selection", dhtmlx.assert_rule_boolean],
                 ["Enables multiselect mode", dhtmlx.assert_rule_key({"multiselect": true})]
             ]
         });
@@ -2794,7 +2794,7 @@ if (dhtmlx.assert_enabled()) {
                 descr: "unselect item",
                 min: "0",
                 args: [
-                    ["id", "id of item in question", dhtmlx.assert_rule_any, true ]
+                    ["id", "id of item in question", dhtmlx.assert_rule_any, true]
                 ]
             },
             unselectAll: {
@@ -2805,7 +2805,7 @@ if (dhtmlx.assert_enabled()) {
                 descr: "select item",
                 min: "0",
                 args: [
-                    ["id", "id of item in question", dhtmlx.assert_rule_any, true ]
+                    ["id", "id of item in question", dhtmlx.assert_rule_any, true]
                 ]
             },
             selectAll: {
@@ -2819,7 +2819,7 @@ if (dhtmlx.assert_enabled()) {
             isSelected: {
                 descr: "check is item selected or not",
                 args: [
-                    ["id", "id of item in question", dhtmlx.assert_rule_any ]
+                    ["id", "id of item in question", dhtmlx.assert_rule_any]
                 ]
             },
             getSelected: {
@@ -3014,7 +3014,7 @@ dhtmlx.RenderStack = {
         var t = this.type;
         var d = (t.border || 0) + (t.padding || 0) * 2 + (t.margin || 0) * 2;
         //obj.x  - widht, obj.y - height
-        return {x: t.width + d, y: t.height + d };
+        return {x: t.width + d, y: t.height + d};
     },
     //x_count propery sets width of container, so N items can be placed on single line
     x_count_setter: function (mode, value) {
@@ -3046,25 +3046,25 @@ if (dhtmlx.assert_enabled()) {
             }
         });
         dhtmlx.assert_property(this, {
-            x_count: ["Width of view in item-widths", dhtmlx.assert_rule_dimension ],
-            y_count: ["Height of view in item-heights", dhtmlx.assert_rule_dimension ],
+            x_count: ["Width of view in item-widths", dhtmlx.assert_rule_dimension],
+            y_count: ["Height of view in item-heights", dhtmlx.assert_rule_dimension],
             pager: [
-                ["Pager configuration", dhtmlx.assert_rule_object ],
-                ["Pager container", dhtmlx.assert_rule_htmlpt ]
+                ["Pager configuration", dhtmlx.assert_rule_object],
+                ["Pager container", dhtmlx.assert_rule_htmlpt]
             ],
-            height: ["Enables auto-height mode", dhtmlx.assert_rule_key({"auto": true}) ]
+            height: ["Enables auto-height mode", dhtmlx.assert_rule_key({"auto": true})]
         });
         dhtmlx.assert_method(this, {
             show: {
                 descr: "adjust scroll state to show item in question",
                 args: [
-                    ["id", "id of item in question", dhtmlx.assert_rule_any ]
+                    ["id", "id of item in question", dhtmlx.assert_rule_any]
                 ]
             },
             locate: {
                 descr: "return ID of item which is affected by HTML event",
                 args: [
-                    ["native_event", "html event object", dhtmlx.assert_rule_object ]
+                    ["native_event", "html event object", dhtmlx.assert_rule_object]
                 ]
             },
             render: {
@@ -3304,7 +3304,7 @@ dhtmlx.VirtualRenderStack = {
         var count = this.data.max ? (this.data.max - this.data.min) : this.data.dataCount();
         var max = Math.ceil(count / dx) * dim.y;			//size of view in rows
 
-        return { _from: min, _height: dy, _top: top, _max: max, _y: dim.y, _dx: dx};
+        return {_from: min, _height: dy, _top: top, _max: max, _y: dim.y, _dx: dx};
     }
 };
 if (dhtmlx.assert_enabled()) {
@@ -3323,7 +3323,7 @@ if (dhtmlx.assert_enabled()) {
             show: {
                 descr: "adjust scroll state to show item in question",
                 args: [
-                    ["id", "id of item in question", dhtmlx.assert_rule_any ]
+                    ["id", "id of item in question", dhtmlx.assert_rule_any]
                 ]
             }
         });
@@ -3796,17 +3796,21 @@ if (dhtmlx.assert_enabled()) {
                 descr: "sort data",
                 min: 1,
                 args: [
-                    ["sortBy", "sorting key", dhtmlx.assert_rule_any ],
+                    ["sortBy", "sorting key", dhtmlx.assert_rule_any],
                     ["direction", "sorting direction", dhtmlx.assert_rule_key({asc: true, desc: true}), true],
                     ["sortAs", "type of data sorting", dhtmlx.assert_rule_mix(
-                        dhtmlx.assert_rule_key({"string": true, "string_strict": true, "int": true}), dhtmlx.assert_rule_function), true ]
+                        dhtmlx.assert_rule_key({
+                            "string": true,
+                            "string_strict": true,
+                            "int": true
+                        }), dhtmlx.assert_rule_function), true]
                 ]
             },
             add: {
                 descr: "add new item",
                 min: 1,
                 args: [
-                    ["obj", "data object", dhtmlx.assert_rule_object ],
+                    ["obj", "data object", dhtmlx.assert_rule_object],
                     ["index", "position, at which item need to be added", dhtmlx.assert_rule_dimension, true]
                 ]
             },
@@ -3886,7 +3890,7 @@ if (dhtmlx.assert_enabled()) {
                 descr: "sort data",
                 min: 1,
                 args: [
-                    ["filter", "filter by  key", dhtmlx.assert_rule_mix(dhtmlx.assert_rule_template, dhtmlx.assert_rule_object) ],
+                    ["filter", "filter by  key", dhtmlx.assert_rule_mix(dhtmlx.assert_rule_template, dhtmlx.assert_rule_object)],
                     ["value", "filter by value", dhtmlx.assert_rule_any, true]
                 ]
             }
@@ -4288,7 +4292,7 @@ dhtmlx.DataDriver.xml = {
     },
     //check is XML correct and try to reparse it if its invalid
     checkResponse: function (text, xml) {
-        if (xml && ( xml.firstChild && xml.firstChild.tagName != "parsererror"))
+        if (xml && (xml.firstChild && xml.firstChild.tagName != "parsererror"))
             return xml;
         //parsing as string resolves incorrect content type
         //regexp removes whitespaces before xml declaration, which is vital for FF
@@ -4395,13 +4399,19 @@ dhtmlx.compat.layout = function () {
 /*DHX:Depend compatibility_layout.js*/
 /*DHX:Depend compatibility_drag.js*/
 
-/*DHX:Depend load.js*/        /*DHX:Depend virtual_render.js*/        /*DHX:Depend selection.js*/
-/*DHX:Depend mouse.js*/    /*DHX:Depend key.js*/                    /*DHX:Depend edit.js*/
-/*DHX:Depend drag.js*/        /*DHX:Depend dataprocessor_hook.js*/    /*DHX:Depend autotooltip.js*/
-/*DHX:Depend pager.js*/        /*DHX:Depend destructor.js*/            /*DHX:Depend dhtmlx.js*/
+/*DHX:Depend load.js*/
+/*DHX:Depend virtual_render.js*/
+/*DHX:Depend selection.js*/
+/*DHX:Depend mouse.js*/
+/*DHX:Depend key.js*/
+/*DHX:Depend edit.js*/
+/*DHX:Depend drag.js*/
+/*DHX:Depend dataprocessor_hook.js*/
+/*DHX:Depend autotooltip.js*/
+/*DHX:Depend pager.js*/
+/*DHX:Depend destructor.js*/
+/*DHX:Depend dhtmlx.js*/
 /*DHX:Depend config.js*/
-
-
 
 
 //container - can be a HTML container or it's ID
@@ -4522,8 +4532,7 @@ dhtmlXDataView.prototype = {
         }
     },
     //css class to action map, for mousemove event
-    on_mouse_move: {
-    },
+    on_mouse_move: {},
     types: {
         "default": {
             css: "default",
@@ -4548,7 +4557,7 @@ dhtmlx.compat("layout");
 if (dhtmlx.assert_enabled()) {
     dhtmlXDataView.prototype._assert = function () {
         dhtmlx.assert_property(this, {
-            auto_scroll: [ "Auto scroll view dureing drag-n-drop" , dhtmlx.assert_rule_boolean ]
+            auto_scroll: ["Auto scroll view dureing drag-n-drop", dhtmlx.assert_rule_boolean]
         });
     };
 }

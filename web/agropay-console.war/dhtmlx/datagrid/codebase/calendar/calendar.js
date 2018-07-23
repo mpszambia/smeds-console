@@ -134,7 +134,29 @@ YAHOO.widget.Calendar_Core.RANGE = "R";
 YAHOO.widget.Calendar_Core.MONTH = "M";
 YAHOO.widget.Calendar_Core.DISPLAY_DAYS = 42;
 YAHOO.widget.Calendar_Core.STOP_RENDER = "S";
-YAHOO.widget.Calendar_Core.prototype = {Config: null, parent: null, index: -1, cells: null, weekHeaderCells: null, weekFooterCells: null, cellDates: null, id: null, oDomContainer: null, today: null, renderStack: null, _renderStack: null, pageDate: null, _pageDate: null, minDate: null, maxDate: null, selectedDates: null, _selectedDates: null, shellRendered: false, table: null, headerCell: null};
+YAHOO.widget.Calendar_Core.prototype = {
+    Config: null,
+    parent: null,
+    index: -1,
+    cells: null,
+    weekHeaderCells: null,
+    weekFooterCells: null,
+    cellDates: null,
+    id: null,
+    oDomContainer: null,
+    today: null,
+    renderStack: null,
+    _renderStack: null,
+    pageDate: null,
+    _pageDate: null,
+    minDate: null,
+    maxDate: null,
+    selectedDates: null,
+    _selectedDates: null,
+    shellRendered: false,
+    table: null,
+    headerCell: null
+};
 YAHOO.widget.Calendar_Core.prototype.init = function (id, containerId, monthyear, selected) {
     this.setupConfig();
     this.id = id;
@@ -204,11 +226,64 @@ YAHOO.widget.Calendar_Core.prototype.wireCustomEvents = function () {
 }
 YAHOO.widget.Calendar_Core.prototype.setupConfig = function () {
     this.Config = new Object();
-    this.Config.Style = {CSS_ROW_HEADER: "calrowhead", CSS_ROW_FOOTER: "calrowfoot", CSS_CELL: "calcell", CSS_CELL_SELECTED: "selected", CSS_CELL_RESTRICTED: "restricted", CSS_CELL_TODAY: "today", CSS_CELL_OOM: "oom", CSS_HEADER: "calheader", CSS_HEADER_TEXT: "calhead", CSS_WEEKDAY_CELL: "calweekdaycell", CSS_WEEKDAY_ROW: "calweekdayrow", CSS_FOOTER: "calfoot", CSS_CALENDAR: "calendar", CSS_BORDER: "calbordered", CSS_CONTAINER: "calcontainer", CSS_NAV_LEFT: "calnavleft", CSS_NAV_RIGHT: "calnavright", CSS_CELL_TOP: "calcelltop", CSS_CELL_LEFT: "calcellleft", CSS_CELL_RIGHT: "calcellright", CSS_CELL_BOTTOM: "calcellbottom", CSS_CELL_HOVER: "calcellhover", CSS_CELL_HIGHLIGHT1: "highlight1", CSS_CELL_HIGHLIGHT2: "highlight2", CSS_CELL_HIGHLIGHT3: "highlight3", CSS_CELL_HIGHLIGHT4: "highlight4"};
+    this.Config.Style = {
+        CSS_ROW_HEADER: "calrowhead",
+        CSS_ROW_FOOTER: "calrowfoot",
+        CSS_CELL: "calcell",
+        CSS_CELL_SELECTED: "selected",
+        CSS_CELL_RESTRICTED: "restricted",
+        CSS_CELL_TODAY: "today",
+        CSS_CELL_OOM: "oom",
+        CSS_HEADER: "calheader",
+        CSS_HEADER_TEXT: "calhead",
+        CSS_WEEKDAY_CELL: "calweekdaycell",
+        CSS_WEEKDAY_ROW: "calweekdayrow",
+        CSS_FOOTER: "calfoot",
+        CSS_CALENDAR: "calendar",
+        CSS_BORDER: "calbordered",
+        CSS_CONTAINER: "calcontainer",
+        CSS_NAV_LEFT: "calnavleft",
+        CSS_NAV_RIGHT: "calnavright",
+        CSS_CELL_TOP: "calcelltop",
+        CSS_CELL_LEFT: "calcellleft",
+        CSS_CELL_RIGHT: "calcellright",
+        CSS_CELL_BOTTOM: "calcellbottom",
+        CSS_CELL_HOVER: "calcellhover",
+        CSS_CELL_HIGHLIGHT1: "highlight1",
+        CSS_CELL_HIGHLIGHT2: "highlight2",
+        CSS_CELL_HIGHLIGHT3: "highlight3",
+        CSS_CELL_HIGHLIGHT4: "highlight4"
+    };
     this.Style = this.Config.Style;
-    this.Config.Locale = {MONTHS_SHORT: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MONTHS_LONG: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], WEEKDAYS_1CHAR: ["S", "M", "T", "W", "T", "F", "S"], WEEKDAYS_SHORT: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], WEEKDAYS_MEDIUM: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], WEEKDAYS_LONG: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], DATE_DELIMITER: ",", DATE_FIELD_DELIMITER: "/", DATE_RANGE_DELIMITER: "-", MY_MONTH_POSITION: 1, MY_YEAR_POSITION: 2, MD_MONTH_POSITION: 1, MD_DAY_POSITION: 2, MDY_MONTH_POSITION: 1, MDY_DAY_POSITION: 2, MDY_YEAR_POSITION: 3};
+    this.Config.Locale = {
+        MONTHS_SHORT: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        MONTHS_LONG: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        WEEKDAYS_1CHAR: ["S", "M", "T", "W", "T", "F", "S"],
+        WEEKDAYS_SHORT: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+        WEEKDAYS_MEDIUM: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        WEEKDAYS_LONG: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        DATE_DELIMITER: ",",
+        DATE_FIELD_DELIMITER: "/",
+        DATE_RANGE_DELIMITER: "-",
+        MY_MONTH_POSITION: 1,
+        MY_YEAR_POSITION: 2,
+        MD_MONTH_POSITION: 1,
+        MD_DAY_POSITION: 2,
+        MDY_MONTH_POSITION: 1,
+        MDY_DAY_POSITION: 2,
+        MDY_YEAR_POSITION: 3
+    };
     this.Locale = this.Config.Locale;
-    this.Config.Options = {MULTI_SELECT: false, SHOW_WEEKDAYS: true, START_WEEKDAY: 0, SHOW_WEEK_HEADER: false, SHOW_WEEK_FOOTER: false, HIDE_BLANK_WEEKS: false, NAV_ARROW_LEFT: (_js_prefix + "calendar/img/callt.gif"), NAV_ARROW_RIGHT: (_js_prefix + "calendar/img/calrt.gif")};
+    this.Config.Options = {
+        MULTI_SELECT: false,
+        SHOW_WEEKDAYS: true,
+        START_WEEKDAY: 0,
+        SHOW_WEEK_HEADER: false,
+        SHOW_WEEK_FOOTER: false,
+        HIDE_BLANK_WEEKS: false,
+        NAV_ARROW_LEFT: (_js_prefix + "calendar/img/callt.gif"),
+        NAV_ARROW_RIGHT: (_js_prefix + "calendar/img/calrt.gif")
+    };
     this.Options = this.Config.Options;
     this.customConfig();
     if (!this.Options.LOCALE_MONTHS) {
@@ -826,7 +901,7 @@ YAHOO.widget.Calendar_Core.prototype.addRenderer = function (sDates, fnRender) {
     for (var i = 0; i < aDates.length; ++i) {
         var aDate = aDates[i];
         if (aDate.length == 2) {
-            if (aDate[0]instanceof Array) {
+            if (aDate[0] instanceof Array) {
                 this._addRenderer(YAHOO.widget.Calendar_Core.RANGE, aDate, fnRender);
             } else {
                 this._addRenderer(YAHOO.widget.Calendar_Core.MONTH_DAY, aDate, fnRender);
@@ -896,10 +971,10 @@ YAHOO.widget.Calendar_Core.prototype.getSelectedDates = function () {
 YAHOO.widget.Calendar_Core._getBrowser = function () {
     var ua = navigator.userAgent.toLowerCase();
     if (ua.indexOf('opera') != -1)
-        return'opera'; else if (ua.indexOf('msie') != -1)
-        return'ie'; else if (ua.indexOf('safari') != -1)
-        return'safari'; else if (ua.indexOf('gecko') != -1)
-        return'gecko'; else
+        return 'opera'; else if (ua.indexOf('msie') != -1)
+        return 'ie'; else if (ua.indexOf('safari') != -1)
+        return 'safari'; else if (ua.indexOf('gecko') != -1)
+        return 'gecko'; else
         return false;
 }
 YAHOO.widget.Cal_Core = YAHOO.widget.Calendar_Core;

@@ -40,6 +40,7 @@
     function setupLayout() {
         setupInnerLayout();
     }
+
     function reloadRole(roleId) {
         loadRolesGrid();
 
@@ -52,12 +53,15 @@
         var contextUrl = "<c:url value="NoContext.jsp"/>";
         loadNoContext(contextUrl);
     }
+
     function loadNoContext(contextUrl) {
         dhxLayoutCenter.cells("b").attachURL(contextUrl);
     }
+
     function closeWindow() {
         dhtmlxWin.close();
     }
+
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").hideHeader();

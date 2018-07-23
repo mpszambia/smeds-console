@@ -18,8 +18,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
@@ -53,9 +53,9 @@
     }
 
     int contractVolume = 0;
-    int delivered = 0,transferCount =0;
+    int delivered = 0, transferCount = 0;
     ContractStatus contractStatus = null;
-    Boolean syndicated,active;
+    Boolean syndicated, active;
     String contractNumber = null;
     String clientName = "";
     String contractorName = "";
@@ -81,29 +81,29 @@
         String contractQuery = null;
 
 
-        if(globalQuery) {
+        if (globalQuery) {
             contractQuery = " SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
-                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') "+
+                    " WHERE c.contractType IN ('" + ServicesType.INPUT_DISTRIBUTION.getType() + "','" + ServicesType.INPUT_SUPPLY.getType() + "') " +
                     " AND c.internal = FALSE ";
 
-        }else {
+        } else {
 
             contractQuery = " SELECT c.*,clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId  " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
-                    " WHERE (c.clientId =   "+organizationId+" OR c.contractorId =  "+organizationId+") " +
-                    " AND c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"')"+
+                    " WHERE (c.clientId =   " + organizationId + " OR c.contractorId =  " + organizationId + ") " +
+                    " AND c.contractType IN ('" + ServicesType.INPUT_DISTRIBUTION.getType() + "','" + ServicesType.INPUT_SUPPLY.getType() + "')" +
                     " AND c.internal = FALSE ";
         }
 
 
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + contractQuery + ") as tbl";
 
         String deliveredCountQuery = "select IFNULL(sum(lo.volumeLoaded),0) as TOTAL" +
                 " FROM loading_orders lo, contract_loading_orders clo, contracts c " +
@@ -174,20 +174,20 @@
                 inputName = resultSet.getString("serviceName");
             }*/
 
-            transferPreparedStatement.setLong(1,contractId);
+            transferPreparedStatement.setLong(1, contractId);
             transferResultSet = transferPreparedStatement.executeQuery();
-            if(transferResultSet.next()){
+            if (transferResultSet.next()) {
                 transferCount = transferResultSet.getInt("total");
             }
             deliveredPreparedStatement.setString(1, StockMovementStatus.DELIVERED.getValue());
             deliveredPreparedStatement.setLong(2, contractId);
             deliveredResultSet = deliveredPreparedStatement.executeQuery();
-            if(deliveredResultSet.next()){
+            if (deliveredResultSet.next()) {
                 delivered = deliveredResultSet.getInt("total");
             }
             contractStatus = ContractStatus.resolve(resultSet.getString("contractStatus"));
 
-            if (contractStatus==ContractStatus.ACTIVE) {
+            if (contractStatus == ContractStatus.ACTIVE) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -222,23 +222,23 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(transferResultSet!=null){
+            if (transferResultSet != null) {
                 transferResultSet.close();
             }
-            if(commodityNameResultSet!=null){
+            if (commodityNameResultSet != null) {
                 commodityNameResultSet.close();
             }
-            if(inputNameResultSet!=null){
+            if (inputNameResultSet != null) {
                 inputNameResultSet.close();
             }
 
-            if(transferPreparedStatement!=null){
+            if (transferPreparedStatement != null) {
                 transferPreparedStatement.close();
             }
-            if(commodityPreparedStatement!=null){
+            if (commodityPreparedStatement != null) {
                 commodityPreparedStatement.close();
             }
-            if(inputPreparedStatement!=null){
+            if (inputPreparedStatement != null) {
                 inputPreparedStatement.close();
             }
             if (statement != null)

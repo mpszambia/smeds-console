@@ -9,8 +9,6 @@
     <title>No Context</title>
 
 
-
-
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
 
     <style>
@@ -34,32 +32,30 @@
         }
     </style>
     <script type="text/javascript">
-        
+
         function displayNewGroupForm() {
             window.location.replace('EditReportGroup.jsp?action=new');
         }
 
         function setupToolBar(toolbar) {
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+            toolbar.setIconsPath("<c:url value="/images/icons/" />");
 
-        toolbar.addButton('btnNew', 0, "New Group", "magic-wand.gif", null);
-        toolbar.setItemToolTip('btnNew', 'Create a new group');
-        toolbar.addSeparator("sep", 1);
+            toolbar.addButton('btnNew', 0, "New Group", "magic-wand.gif", null);
+            toolbar.setItemToolTip('btnNew', 'Create a new group');
+            toolbar.addSeparator("sep", 1);
 
-        toolbar.attachEvent("onClick", onButtonClick);
+            toolbar.attachEvent("onClick", onButtonClick);
 
-        return true;
-    }
+            return true;
+        }
 
-    function onButtonClick(buttonId) {
-         parent.setupNewGroupCreationForm();
-    }
+        function onButtonClick(buttonId) {
+            parent.setupNewGroupCreationForm();
+        }
 
     </script>
 </head>
-
-
 
 
 <c:url var="iconBase" value="/images"/>
@@ -68,8 +64,8 @@
 <body style="cursor:default" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <%--Setup toolbar container--%>
-    <div id="toolBarObj"></div>
-    <%-- End toolbar container--%>
+<div id="toolBarObj"></div>
+<%-- End toolbar container--%>
 <div id="noContext">
     <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
         <tr>

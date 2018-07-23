@@ -15,7 +15,7 @@
         Long serviceProviderId = Long.valueOf(request.getParameter("serviceProviderId"));
         Long serviceId = Long.valueOf(request.getParameter("serviceId"));
         Long clientId = Long.valueOf(request.getParameter("clientId"));
-        String contractDescription =  request.getParameter("contractDescription");
+        String contractDescription = request.getParameter("contractDescription");
         contractDescription = contractDescription.trim();
         String contractType = request.getParameter("contractType");
         Integer contractVolume = Integer.valueOf(request.getParameter("contractVolume"));
@@ -27,13 +27,13 @@
         Boolean isSyndicated = Boolean.valueOf(request.getParameter("isSyndicated"));
         String uom = request.getParameter("uom");
 
-        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(serviceProviderId,clientId,productType,serviceId,contractDescription,contractType,contractVolume,unitPrice,transactionType,effectiveDate,duration,isSyndicated,uom,createdBy);
+        RestResponse<Contract> restResponse = ConsoleApplicationCore.getInstance().getBusinessResource().registerContract(serviceProviderId, clientId, productType, serviceId, contractDescription, contractType, contractVolume, unitPrice, transactionType, effectiveDate, duration, isSyndicated, uom, createdBy);
         System.out.println("restResponse.toXML() = " + restResponse.toXML());
-        if(restResponse.isSuccess()){
+        if (restResponse.isSuccess()) {
             Contract contract = restResponse.getPayload();
             message = restResponse.getMessage();
             RestResponse<Long> longResponse = null;
-            if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
+            if (contract.getContractType() == ServicesType.INPUT_SUPPLY || contract.getContractType() == ServicesType.INPUT_DISTRIBUTION) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
                 longResponse = contractResource.registerContractInput(inputId, contract.getContractId());
                 if (!longResponse.isSuccess()) {
@@ -53,11 +53,11 @@
                 }*/
             }
         }
-        html = html+message;
+        html = html + message;
     } catch (Exception ex) {
         ex.printStackTrace();
-        html = "-1|"+ex.getMessage();
-    } finally{
+        html = "-1|" + ex.getMessage();
+    } finally {
         System.out.println("html = " + html);
         out.write(html);
     }

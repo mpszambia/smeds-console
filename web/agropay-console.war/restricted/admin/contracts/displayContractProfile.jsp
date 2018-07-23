@@ -10,14 +10,14 @@
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
         Long contractId = Long.valueOf(request.getParameter("contractId"));
-        Contract contract  = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
-        session.setAttribute(Contract.class.getName(),contract);
-        pageContext.setAttribute("contract",contract);
+        Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+        session.setAttribute(Contract.class.getName(), contract);
+        pageContext.setAttribute("contract", contract);
     %>
 
     <style>
-        .dhx_chart_title{
-            padding-left:3px
+        .dhx_chart_title {
+            padding-left: 3px
         }
 
         .infotable {
@@ -51,7 +51,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -62,8 +63,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -84,61 +87,62 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 <script type="text/javascript">
 
     var locationVolumeChart;
-    var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
-            dhxSatelliteDataGridView,dhxBranchesDataGridView,
-            dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxContractTransactionsTab,dhxLoadingOrdersTab,dhxProductsTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell,contractTransactionsCell,productsCell,
-            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
-            titleCell,loadedStockSubModules;
+    var dhxTabbar, applicationLayout, dhtmlxWin, dhxWins,
+        dhxSatelliteDataGridView, dhxBranchesDataGridView,
+        dhxDetailsTab, dhxLayout;
+    var dhxDashboardTab, dhxBeneficiariesTab, dhxPurchasingTab, dhxContractTransactionsTab, dhxLoadingOrdersTab,
+        dhxProductsTab;
+    var registeredOwnersGrid, registeredDriversGrid,
+        registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+        detailsCell, dashboardCell, contractTransactionsCell, productsCell,
+        purchasingCell, foldersCell, beneficiariesCell, loadingOrdersCell,
+        titleCell, loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
 
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
 
-    function loadLocationVolumeChart(){
-        if(locationVolumeChart){
+    function loadLocationVolumeChart() {
+        if (locationVolumeChart) {
             locationVolumeChart.destructor();
         }
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stocks_chart_container",
-            value:"#totalVolume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#totalVolume#",
+        locationVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "location_stocks_chart_container",
+            value: "#totalVolume#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#totalVolume#",
             tooltip: "#totalVolume#",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
+            xAxis: {
                 title: " Location Maize Stock Levels",
                 template: "#stockState#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:20000,
-                step:5000,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 20000,
+                step: 5000,
+                title: "&nbsp;&nbsp;Tonnes",
+                lines: true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${contract.contractId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?productId=${contract.contractId}&productId=1"/>", "xml");
     }
 
     function doOnLoad() {
@@ -151,8 +155,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     /**
      * Called by child
      */
-    function reload(){
-       parent.refresh();
+    function reload() {
+        parent.refresh();
     }
 
     function setupTabBar(dhxLayoutCenter) {
@@ -164,10 +168,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("transactionsTab", "Transactions", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpPerformanceDashboardTab('performanceTab',dhxTabbar);
-        setUpProductsTab('productsTab',dhxTabbar);
-        setUpTransactionsTab('transactionsTab',dhxTabbar);
+        setUpDetailsTab('detailsTab', dhxTabbar);
+        setUpPerformanceDashboardTab('performanceTab', dhxTabbar);
+        setUpProductsTab('productsTab', dhxTabbar);
+        setUpTransactionsTab('transactionsTab', dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
@@ -175,60 +179,60 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('productsTab');
         dhxTabbar.setTabActive('transactionsTab');
         setLastViewedTab(dhxTabbar);
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
 
     }
 
-    function setLastViewedTab(tabbar){
+    function setLastViewedTab(tabbar) {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedAdminInputProfileTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('detailsTab')>-1){
+        var activeTab = '${cookie.LastViewedAdminInputProfileTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('detailsTab') > -1) {
                 tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('performanceTab')>-1){
+            } else if (activeTab.indexOf('performanceTab') > -1) {
                 tabbar.setTabActive('performanceTab');
-            }else if(activeTab.indexOf('transactionsTab')>-1){
+            } else if (activeTab.indexOf('transactionsTab') > -1) {
                 tabbar.setTabActive('transactionsTab');
-            }else if(activeTab.indexOf('productsTab')>-1){
+            } else if (activeTab.indexOf('productsTab') > -1) {
                 tabbar.setTabActive('productsTab');
-            }else{
+            } else {
                 tabbar.setTabActive('detailsTab');
             }
-        }else{
+        } else {
             tabbar.setTabActive('detailsTab');
         }
         return true;
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedAdminInputProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedAdminInputProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }
 
-    function setUpDetailsTab(name,tabbar) {
+    function setUpDetailsTab(name, tabbar) {
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
         detailsCell.attachURL("<c:url value="details/displayContractDetails.jsp?contractId=${param.contractId}"/>");
     }
 
-    function setUpPerformanceDashboardTab(name,tabbar) {
+    function setUpPerformanceDashboardTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="performance-dashboard/sub_contract_dashboard.jsp?contractId=${param.contractId}"/>");
     }
 
-    function setUpDistributionLinkagesTab(name,tabbar) {
+    function setUpDistributionLinkagesTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="distribution-linkages/distributionLinkages.jsp?productId=${param.productId}"/>");
     }
 
-    function setUpPurchasingTab(name,tabbar) {
+    function setUpPurchasingTab(name, tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
@@ -236,7 +240,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     }
 
-    function setUpTransactionsTab(name,tabbar) {
+    function setUpTransactionsTab(name, tabbar) {
         dhxContractTransactionsTab = tabbar.cells(name).attachLayout("1C");
         contractTransactionsCell = dhxContractTransactionsTab.cells('a');
         contractTransactionsCell.hideHeader();
@@ -244,7 +248,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     }
 
-    function setUpProductsTab(name,tabbar) {
+    function setUpProductsTab(name, tabbar) {
         dhxProductsTab = tabbar.cells(name).attachLayout("1C");
         productsCell = dhxProductsTab.cells('a');
         productsCell.hideHeader();
@@ -266,21 +270,22 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             dhtmlxWin.denyResize();
     }
 
-    function clearSatelliteCheckBoxes(state){
-        dhxSatelliteDataGridView.forEachRow(function(id){
-            var cell = dhxSatelliteDataGridView.cells(id,5);
-            if (cell.isCheckbox()){
+    function clearSatelliteCheckBoxes(state) {
+        dhxSatelliteDataGridView.forEachRow(function (id) {
+            var cell = dhxSatelliteDataGridView.cells(id, 5);
+            if (cell.isCheckbox()) {
                 cell.setValue(state);
             }
         });
     }
+
     /**
      *
      * @param rowID
      * @param cInd
      * @param state
      */
-    function doOnSatelliteCheck(rowID,cInd,state){
+    function doOnSatelliteCheck(rowID, cInd, state) {
 
     }
 
@@ -288,19 +293,19 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhtmlxWin.close();
     }
 
-    function displaySchemeDetails(productId){
+    function displaySchemeDetails(productId) {
         parent.displaySchemeDetails(productId);
     }
 
-    function saveFieldValue(field){
+    function saveFieldValue(field) {
         var fieldValue = field.value;
         var fieldName = field.id;
-        if(fieldValue.length>0){
+        if (fieldValue.length > 0) {
             disableFieldEditing(field);
-            if(ifFieldValueChanged(field,"tempField")){
+            if (ifFieldValueChanged(field, "tempField")) {
                 //moduleProgressOn();
                 //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?productId=${param.productId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?productId=${param.productId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -314,9 +319,9 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                             if (code == 0) {
                                 //update successful, refresh satellite grid
                                 field.style.display = "none";
-                                updateHtmlField(field,newValue,"Html");
+                                updateHtmlField(field, newValue, "Html");
                                 //moduleProgressOff();
-                            }else{
+                            } else {
                                 //not successful with update, notify user
                             }
                         }
@@ -324,7 +329,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 };
                 ajaxRequest.open("GET", submitUrl, true);
                 ajaxRequest.send(null);
-            }else{
+            } else {
                 alert("Enter a value for this field.");
             }
         }

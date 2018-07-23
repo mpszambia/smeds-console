@@ -47,6 +47,7 @@
 
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
     }
+
     function doOnRowSelected(rowID, celInd) {
         displayTask(rowID);
     }

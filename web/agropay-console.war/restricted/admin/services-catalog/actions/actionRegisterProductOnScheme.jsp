@@ -17,15 +17,15 @@
         Long productId = Long.valueOf(request.getParameter("productId"));
         Double schemeCost = Double.valueOf(request.getParameter("schemeCost"));
         Integer allocation = Integer.valueOf(request.getParameter("allocation"));
-        RestResponse<Long> restResponse = schemeResource.registerProduct(productId, schemeId,allocation,schemeCost, currentUser.getUserId());
+        RestResponse<Long> restResponse = schemeResource.registerProduct(productId, schemeId, allocation, schemeCost, currentUser.getUserId());
         if (restResponse.isSuccess()) {
-            output = "0|"+restResponse.getMessage();
-        }else{
-            output = "1|"+restResponse.getMessage();
+            output = "0|" + restResponse.getMessage();
+        } else {
+            output = "1|" + restResponse.getMessage();
         }
     } catch (Exception ex) {
         ex.printStackTrace();
-        output = "-1|"+ex.getMessage();
+        output = "-1|" + ex.getMessage();
     }
     out.print(output);
 %>

@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
@@ -17,17 +16,20 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
@@ -45,10 +47,10 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
-    pageContext.setAttribute("defaultInputId",1);
+    pageContext.setAttribute("pageColor", pageColor);
+    pageContext.setAttribute("defaultInputId", 1);
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     pageContext.setAttribute("currentUser", currentUser);
     List<Input> inputs = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputsBySupplier(currentUser.getOrganizationId()).getPayload().getValues();
@@ -57,8 +59,8 @@
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -90,15 +92,15 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
+    var volumeChart, completedPercentageChart, fulfilledChart, overSpillChart, regDisChart, cicoChart, wiwoChart;
     var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
-    function changeBackColor(element,state){
-        if(state){
+    function changeBackColor(element, state) {
+        if (state) {
             element.style.backgroundColor = '#fff2a6';
-        }else{
+        } else {
             element.style.backgroundColor = '${pageColor}';
 
         }
@@ -107,11 +109,11 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     /**
      *
      */
-    function loadCharts(){
+    function loadCharts() {
         loadNationalInputsVolumeChart();
     }
 
-    function refreshCharts(){
+    function refreshCharts() {
         loadNationalInputsVolumeChart();
         loadAllLocationsVolumeChart();
         loadLocationLevelChart();
@@ -126,14 +128,22 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         /*
                stateMap = new Array();
-               <c:forEach items="${inputs}" var="input">
-        stateMap["${input.inputId}"] = "${input.inputName} Stock";
+
+        <c:forEach items="${inputs}" var="input">
+        stateMap["
+        ${input.inputId}"] = "
+        ${input.inputName} Stock";
+
         </c:forEach>
         stateMap[""] = "";
         var opts = new Array(
-                <c:forEach items="${inputs}" var="input">
-                new Array('${input.inputId}', 'obj', '${input.inputName} Stock'),
-                </c:forEach>
+
+        <c:forEach items="${inputs}" var="input">
+                new Array('
+        ${input.inputId}', 'obj', '
+        ${input.inputName} Stock'),
+
+        </c:forEach>
                 new Array('', 'obj', '')
         );
 
@@ -157,7 +167,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         return true;
     }
 
-    function displayInputData(){
+    function displayInputData() {
         alert("Hi");
     }
 
@@ -177,14 +187,12 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         switch (buttonId) {
 
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refreshCharts();
             }
                 break;
 
-            default:
-            {
+            default: {
                 currentInputId = buttonId;
                 currentInputName = stateMap[buttonId];
                 setFilterMode();
@@ -199,60 +207,60 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     }
 
 
-    function loadNationalInputsVolumeChart(){
+    function loadNationalInputsVolumeChart() {
 
 
-        if(nationalVolumeChart){
+        if (nationalVolumeChart) {
             nationalVolumeChart.destructor();
         }
-        nationalVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"national_location_stock_level_chart_container",
-            value:"#volume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#volume#",
+        nationalVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "national_location_stock_level_chart_container",
+            value: "#volume#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#volume#",
             tooltip: "Click to view further details.",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
-                title: " National "+currentInputName+" Levels",
+            xAxis: {
+                title: " National " + currentInputName + " Levels",
                 template: "#input#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:200000,
-                step:50000,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 200000,
+                step: 50000,
+                title: "&nbsp;&nbsp;Tonnes",
+                lines: true
             }
         });
 
         var dataUrl = "<c:url value="data/all_inputs_stock_levels_data.jsp?organizationId=${currentUser.organizationId}"/>";
         nationalVolumeChart.attachEvent("onItemClick", loadAllLocationsVolumeChart);
-        nationalVolumeChart.load(dataUrl,"xml");
+        nationalVolumeChart.load(dataUrl, "xml");
 
     }
 
-    function loadAllLocationsVolumeChart(compoundIds){
-        if(provinceVolumeChart){
+    function loadAllLocationsVolumeChart(compoundIds) {
+        if (provinceVolumeChart) {
             provinceVolumeChart.destructor();
         }
 
-        if(locationVolumeChart){
+        if (locationVolumeChart) {
             locationVolumeChart.destructor();
             locationVolumeChart = null;
         }
@@ -261,56 +269,56 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         currentInputId = array[0];
         var inputName = array[1];
 
-        if(nationalVolumeChart){
+        if (nationalVolumeChart) {
 //            alert('What color is '+inputName+'? Color-code my bar graph to the same color for intuitive user-experience');
             //alert(nationalVolumeChart.item[id].color.value);
         }
 
-        provinceVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"province_location_stock_level_chart_container",
-            value:"#volume#",
-            color:"#69C47A",
-            radius:0,
-            label:"#volume#",
+        provinceVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "province_location_stock_level_chart_container",
+            value: "#volume#",
+            color: "#69C47A",
+            radius: 0,
+            label: "#volume#",
             tooltip: "Click to view further details",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
-                title: inputName+" Stock Levels" ,
+            xAxis: {
+                title: inputName + " Stock Levels",
                 template: "#locationCode#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:50000,
-                step:10000,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 50000,
+                step: 10000,
+                title: "&nbsp;&nbsp;Tonnes",
+                lines: true
             }
 
 
         });
 
-        provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
-        provinceVolumeChart.load(provinceDataUrl + "?inputId="+currentInputId,"xml");
+        provinceVolumeChart.attachEvent("onItemClick", loadLocationLevelChart);
+        provinceVolumeChart.load(provinceDataUrl + "?inputId=" + currentInputId, "xml");
         document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
     }
 
-    function loadLocationLevelChart(compoundIds){
-        if(locationVolumeChart){
+    function loadLocationLevelChart(compoundIds) {
+        if (locationVolumeChart) {
             locationVolumeChart.destructor();
         }
 
@@ -319,40 +327,40 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         var locationId = array[0];
         var locationName = array[1];
 
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stock_level_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
-            radius:0,
-            label:"#totalVolume#",
+        locationVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "location_stock_level_chart_container",
+            value: "#totalVolume#",
+            color: "#336E3D",
+            radius: 0,
+            label: "#totalVolume#",
             tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:10
+            line: {
+                color: "#ff9900",
+                width: 10
             },
-            xAxis:{
-                title: locationName+" "+currentInputName+" Snapshot",
+            xAxis: {
+                title: locationName + " " + currentInputName + " Snapshot",
                 template: "#stockState#",
                 lines: true
             },
 
-            yAxis:{
-                start:0,
-                end:250,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 250,
+                step: 100,
+                title: "&nbsp;&nbsp;Tonnes",
+                lines: true
             }
 
         });
 
-        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&inputId=" + currentInputId,"xml");
+        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&inputId=" + currentInputId, "xml");
         document.getElementById("location_input_sales_chart_container").style.display = 'block';
 
 

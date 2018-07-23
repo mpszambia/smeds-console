@@ -48,7 +48,7 @@
     } catch (Exception ex) {
         ex.printStackTrace();
     }
-    output = output+locationId;
+    output = output + locationId;
     out.print(output);
 
 

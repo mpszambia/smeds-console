@@ -12,11 +12,10 @@ import javax.servlet.ServletContext;
  * User: marcus
  * Date: Mar 18, 2011
  * Time: 1:38:57
- *
+ * <p>
  * /**
  * This class provides application-wide access to the Spring ApplicationContext.
  * The ApplicationContext is injected by the class "ApplicationContextProvider".
- *
  */
 public class SpringAppContext {
 
@@ -39,9 +38,9 @@ public class SpringAppContext {
         return ctx;
     }
 
-	public static WebApplicationContext getApplicationContext(ServletContext servletContext){
-		return WebApplicationContextUtils.getRequiredWebApplicationContext(servletContext);
+    public static WebApplicationContext getApplicationContext(ServletContext servletContext) {
+        return WebApplicationContextUtils.getRequiredWebApplicationContext(servletContext);
 
-	}
+    }
 
 }

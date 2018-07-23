@@ -145,7 +145,7 @@
                                                id="newNrc"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
 
                                 </tr>
@@ -160,9 +160,9 @@
                                                class="textfield_effect"
                                                name="firstName"
                                                id="newFirstName"
-                                               <%--onkeyup="restrictToAlphaNumericUpper(this);"--%>
+                                        <%--onkeyup="restrictToAlphaNumericUpper(this);"--%>
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
                                 <tr>
@@ -176,9 +176,9 @@
                                                class="textfield_effect"
                                                name="lastName"
                                                id="newLastName"
-                                               <%--onkeyup="restrictToAlphaNumericUpper(this);"--%>
+                                        <%--onkeyup="restrictToAlphaNumericUpper(this);"--%>
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
                                 <tr>
@@ -194,7 +194,7 @@
                                                id="newAddress"
                                                onkeyup="capitalizeFirstWord(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
 
@@ -231,7 +231,7 @@
                                                id="newPhoneNumber"
                                                onkeyup="capitalizeFirstWord(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
                                 <tr>
@@ -245,9 +245,9 @@
                                                class="textfield_effect"
                                                name="email"
                                                id="newEmail"
-                                               <%--onkeyup="capitalizeFirstWord(this);"--%>
+                                        <%--onkeyup="capitalizeFirstWord(this);"--%>
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
                                 <tr>
@@ -263,7 +263,7 @@
                                                id="newDOB"
                                                onkeyup="capitalizeFirstWord(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
 
@@ -334,12 +334,12 @@
 </body>
 <script>
 
-    function setCarrierName(field){
+    function setCarrierName(field) {
         var carrierNameField = document.getElementById("carrierName");
         carrierNameField.value = field.options[field.selectedIndex].text;
     }
 
-    function setBeneficiaryId(field){
+    function setBeneficiaryId(field) {
         var beneficiaryIdField = document.getElementById("beneficiaryId");
         beneficiaryIdField.value = field.options[field.selectedIndex].text;
     }
@@ -356,7 +356,7 @@
                 if (ajaxRequest.readyState == 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
-                    processBeneficiarySearchOutcome(xml,beneficiaryNrc)
+                    processBeneficiarySearchOutcome(xml, beneficiaryNrc)
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -391,7 +391,7 @@
             setFormSpanFieldValue('r_town', tokens[7]);
 
 
-        }else {
+        } else {
             //provide feedback to user
             beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
             /*var newTruckIdField = document.getElementById("newTruckId");
@@ -445,6 +445,7 @@
     function blurField(field) {
         field.blur();
     }
+
     function setDocumentFieldValue(xmlObject, tag) {
         try {
             var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;

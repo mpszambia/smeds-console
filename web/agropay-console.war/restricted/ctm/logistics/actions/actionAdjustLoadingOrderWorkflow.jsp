@@ -14,18 +14,18 @@
     BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
     String html = "0|";
     try {
-        if(stockMovementStatus== StockMovementStatus.LO_ISSUED) {
+        if (stockMovementStatus == StockMovementStatus.LO_ISSUED) {
             restResponse = businessResource.issueLoadingOrderToTransporter(loadOrderId, currentUser.getUserId());
-            html = html+restResponse.getMessage();
-        }else if(stockMovementStatus==StockMovementStatus.LO_RECEIVED){
+            html = html + restResponse.getMessage();
+        } else if (stockMovementStatus == StockMovementStatus.LO_RECEIVED) {
             restResponse = businessResource.receiveLoadingOrderFromClient(loadOrderId, currentUser.getUserId());
-            html = html+restResponse.getMessage();
+            html = html + restResponse.getMessage();
         }
 
     } catch (Exception ex) {
         ex.printStackTrace();
-        html = "-1|"+ex.getMessage();
-    } finally{
+        html = "-1|" + ex.getMessage();
+    } finally {
         out.write(html);
     }
 

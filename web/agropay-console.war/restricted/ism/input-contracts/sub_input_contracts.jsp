@@ -1,4 +1,3 @@
-
 <%@ page import="org.joda.time.DateTime" %>
 <%--
   Created by IntelliJ IDEA.
@@ -84,7 +83,7 @@
         return true;
     }
 
-    function refreshContractsGrid(){
+    function refreshContractsGrid() {
         setupTabbar();
         loadNoContext();
     }
@@ -102,7 +101,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         var width = screen.availWidth;
-        layout.cells("a").setWidth(width*0.5);
+        layout.cells("a").setWidth(width * 0.5);
         layout.cells("b").hideHeader();
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -125,25 +124,25 @@
         dhxTabbar.setTabActive('completedTab');
         dhxTabbar.setTabActive('currentTab');
         setActiveTab();
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        document.cookie = 'LastViewedInputContractTab=' + tabId +'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        document.cookie = 'LastViewedInputContractTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 
-    function setActiveTab(){
+    function setActiveTab() {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedInputContractTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('completedTab')>-1){
+        var activeTab = '${cookie.LastViewedInputContractTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('completedTab') > -1) {
                 dhxTabbar.setTabActive('completedTab');
-            }else{
+            } else {
                 dhxTabbar.setTabActive('currentTab');
             }
-        }else{
+        } else {
             dhxTabbar.setTabActive('currentTab');
         }
         return true;
@@ -157,7 +156,7 @@
 
 
         var opts = new Array(
-                ['*', 'obj', 'ALL']
+            ['*', 'obj', 'ALL']
         );
 
 
@@ -175,10 +174,10 @@
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
 
 
-     /*   toolbar.addSeparator("sep", 5);
-        toolbar.addButton('btnRegister', 6, "Register Contract", "add_button.png", "add_button_off.png");
-        toolbar.setItemToolTip('btnRegister', 'Register a new contract on Agropay');
-*/
+        /*   toolbar.addSeparator("sep", 5);
+           toolbar.addButton('btnRegister', 6, "Register Contract", "add_button.png", "add_button_off.png");
+           toolbar.setItemToolTip('btnRegister', 'Register a new contract on Agropay');
+   */
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
@@ -217,25 +216,21 @@
 
     function onButtonClick(buttonId) {
         switch (buttonId) {
-            case 'btnRegister' :
-            {
+            case 'btnRegister' : {
                 displayContractAddForm();
             }
                 break;
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refreshContractsGrid();
                 setActiveTab();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
 
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchContracts(searchValue);
@@ -245,7 +240,7 @@
         }
     }
 
-    function displayContractAddForm(){
+    function displayContractAddForm() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewInputContractForm.jsp"/>");
     }
 
@@ -277,8 +272,6 @@
     function moduleProgressOff() {
         parent.applicationProgressOff();
     }
-
-
 
 
 </script>

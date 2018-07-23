@@ -19,8 +19,11 @@
         var alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
 
         var defaultRole = -1;
+
         //      self.resizeTo(550,500);
-        function document.onkeydown()
+        function document
+
+        .onkeydown()
         {
             var ev = window.event;
             var key = ev.keyCode;
@@ -47,6 +50,7 @@
             var email = '<c:out value="${param.email}"/>';
             document.location.replace("Step6.jsp?profile=${param.profile}&defaultRole=" + defaultRole + "&email=" + email);
         }
+
         function closeWindow() {
             parent.closeWindow();
         }

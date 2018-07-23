@@ -11,7 +11,7 @@
 
 <%
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
-    pageContext.setAttribute("scheme",scheme);
+    pageContext.setAttribute("scheme", scheme);
 %>
 
 
@@ -58,7 +58,7 @@
     var filterText = "*";
     var stateMap;
 
-    var dhxSuppliersDataGridView,dhxProductsDataGridView ;
+    var dhxSuppliersDataGridView, dhxProductsDataGridView;
     var filterOn;
     var mode = true;
     var displayRows = 100;
@@ -94,14 +94,14 @@
     function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
-    
 
-    function refreshGrids(){
+
+    function refreshGrids() {
         setupSchemeInputsGrid(false);
         setupSchemeInputsGrid(false);
     }
 
-    function reloadSchemeView(){
+    function reloadSchemeView() {
         parent.displaySchemeDetails('${scheme.schemeId}');
     }
 
@@ -109,24 +109,24 @@
         var fields = compositeId.split("@");
         var productId = -1;
         var contractId = -1;
-        if(fields.length>0) {
+        if (fields.length > 0) {
             productId = fields[0];
         }
-        if(fields.length>1) {
-             contractId = fields[1];
+        if (fields.length > 1) {
+            contractId = fields[1];
         }
 
         dhxLayoutCenter.cells("b").detachObject(true);
         dhxProductsDataGridView = null;
         dhxLayoutCenter.cells("b").setText("Register Input on ${scheme.schemeName}");
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputDetails.jsp"/>?contractId="+contractId+"&schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleIcon=${param.moduleIcon}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputDetails.jsp"/>?contractId=" + contractId + "&schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId + "&moduleIcon=${param.moduleIcon}");
     }
 
     function setupSchemeInputsGrid(initialize) {
 
         var dataUrl = '<c:url value="sub_scheme_inputs_grid_data.jsp"/>?schemeId=${scheme.schemeId}&registered=true&count=' + displayRows + '&searching=${param.agentSearch}';
 
-        if(initialize){
+        if (initialize) {
 
             dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Inputs");
             dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
@@ -160,10 +160,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -208,19 +208,16 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refreshGrids();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchInputs(searchValue);
@@ -241,7 +238,7 @@
 
     function moduleProgressOff() {
         dhxModuleLayout.progressOff();
-     }
+    }
 
     function dataLoadingStarted(grid_obj) {
 
@@ -255,7 +252,6 @@
     function doOnRowSelected(rowID, cellInd) {
         displayInputDetails(rowID);
     }
-
 
 
 </script>

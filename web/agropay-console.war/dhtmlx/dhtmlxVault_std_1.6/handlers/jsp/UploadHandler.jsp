@@ -15,7 +15,7 @@
     boolean isMultipart = FileUpload.isMultipartContent(request);
 
     if (!isMultipart) {
-        out.println ("Use multipart form to upload a file!");
+        out.println("Use multipart form to upload a file!");
     } else {
 
         String fileId = request.getParameter("sessionId").toString().trim();
@@ -38,14 +38,14 @@
                 String fieldName = item.getFieldName();
                 String fileName = item.getName();
                 int i2 = fileName.lastIndexOf("\\");
-                if(i2>-1) fileName = fileName.substring(i2+1);
+                if (i2 > -1) fileName = fileName.substring(i2 + 1);
                 File dirs = new File(uploadFolder);
                 dirs.mkdirs();
 
-                File uploadedFile = new File(dirs,fileName);
+                File uploadedFile = new File(dirs, fileName);
                 item.write(uploadedFile);
 
-                session.setAttribute("FileUpload.Progress."+fileId,"-1");
+                session.setAttribute("FileUpload.Progress." + fileId, "-1");
             }
         }
 

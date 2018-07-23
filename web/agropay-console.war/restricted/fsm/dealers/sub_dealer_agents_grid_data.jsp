@@ -21,8 +21,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -51,16 +51,16 @@
     String orderBy = "";
     boolean isSet = false;
 
-    try{
+    try {
 
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String agencyQuery = "SELECT o.organizationId, inp.inputName,c.contractId, o.organizationName, c.contractNumber,c.contractType, c.active" +
                 " FROM contracts c, organizations o, inputs inp, contract_inputs ci   " +
-                " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') " +
-                " AND (c.clientId = "+organizationId+" OR c.contractorId = "+organizationId+") " +
-                " AND o.organizationId <>  " +organizationId+
+                " WHERE c.contractType IN ('" + ServicesType.INPUT_DISTRIBUTION.getType() + "','" + ServicesType.INPUT_SUPPLY.getType() + "') " +
+                " AND (c.clientId = " + organizationId + " OR c.contractorId = " + organizationId + ") " +
+                " AND o.organizationId <>  " + organizationId +
                 " AND (o.organizationId = c.clientId OR o.organizationId = c.contractorId) " +
                 " AND ci.contractId = c.contractId " +
                 " AND inp.inputId = ci.inputId";
@@ -73,7 +73,6 @@
         String sqlCount = " SELECT COUNT(*) as cnt " +
                 " FROM (" + agencyQuery + ") AS tbl";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -100,7 +99,7 @@
         agencyQuery += " LIMIT " + posStart + "," + count;
         resultSet = statement.executeQuery(agencyQuery);
 
-        String img = null,product = null, organizationName = null,contractNumber = null,contractType=null;
+        String img = null, product = null, organizationName = null, contractNumber = null, contractType = null;
         boolean active = false;
         int number = 1;
         long contractId = 0;
@@ -169,7 +168,6 @@
         }
 
     }
-
 
 
 %>

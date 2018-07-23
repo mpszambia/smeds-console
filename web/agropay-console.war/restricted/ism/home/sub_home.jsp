@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Calendar" %>
 <%--
@@ -14,9 +13,9 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 <link rel="shortcut icon" href="<c:url value="/images/icons/favicon.ico"/>">
 <link rel="icon" type="image/gif" href="<c:url value="/images/icons/favicon.ico"/>">
@@ -62,16 +61,15 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
-
+    pageContext.setAttribute("pageColor", pageColor);
 
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -83,12 +81,12 @@
 <script type="text/javascript">
 
     var dhxTabbar;
-    var dhxDashboardTab, dhxStockMovementTab,dhxStockSupplyTab,dhxStockTransferTab,dhxLoadingOrdersTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            registeredVehicleLayout, applicationLayout, dashboardCell,
-            stockMovementCell, foldersCell, transfersCell,supplyCell,loadingOrdersCell,
-            titleCell,loadedStockSubModules;
+    var dhxDashboardTab, dhxStockMovementTab, dhxStockSupplyTab, dhxStockTransferTab, dhxLoadingOrdersTab;
+    var registeredOwnersGrid, registeredDriversGrid,
+        registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+        registeredVehicleLayout, applicationLayout, dashboardCell,
+        stockMovementCell, foldersCell, transfersCell, supplyCell, loadingOrdersCell,
+        titleCell, loadedStockSubModules;
 
     var topCellHeight = 50;
     var ribbonCellHeight = 70;
@@ -114,47 +112,48 @@
         dhxTabbar.addTab("dashboardTab", "Supply Management Dashboard", "200px");
         /*dhxTabbar.addTab("schemeTab", "Scheme Dashboard", "140px");*/
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-        setUpDashboardTab('dashboardTab',dhxTabbar);
+        setUpDashboardTab('dashboardTab', dhxTabbar);
         /*setUpSchemeTab('schemeTab',dhxTabbar);*/
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
         /*dhxTabbar.setTabActive('schemeTab');*/
         setActiveTab(dhxTabbar);
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
 
     }
 
-    function setUpDashboardTab(name,tabbar) {
+    function setUpDashboardTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="ism_home_dashboard.jsp"/>");
     }
 
-    function setUpSchemeTab(name,tabbar) {
+    function setUpSchemeTab(name, tabbar) {
         dhxStockSupplyTab = tabbar.cells(name).attachLayout("1C");
         supplyCell = dhxStockSupplyTab.cells('a');
         supplyCell.hideHeader();
         supplyCell.attachURL("<c:url value="../schemes/sub_schemes.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function setActiveTab(){
+    function setActiveTab() {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedTabISMHomeTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('schemeTab')>-1){
+        var activeTab = '${cookie.LastViewedTabISMHomeTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('schemeTab') > -1) {
                 dhxTabbar.setTabActive('schemeTab');
-            }else{
+            } else {
                 dhxTabbar.setTabActive('dashboardTab');
             }
-        }else{
+        } else {
             dhxTabbar.setTabActive('dashboardTab');
         }
         return true;
     }
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedTabISMHomeTab='+tabId+'; expires=${cookieExpiry}; path=/';
+
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedTabISMHomeTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }

@@ -24,10 +24,7 @@
         double totalCost = Double.valueOf(request.getParameter("totalCost"));
 
 
-
-
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

@@ -7,7 +7,7 @@
 dhtmlXGridObject.prototype.attachHeaderA = dhtmlXGridObject.prototype.attachHeader;
 dhtmlXGridObject.prototype.attachHeader = function () {
     this.attachHeaderA.apply(this, arguments);
-    if (this._realfake)return true;
+    if (this._realfake) return true;
     this.formAutoSubmit();
     if (typeof(this.FormSubmitOnlyChanged) == "undefined")
         this.submitOnlyChanged(true);
@@ -35,11 +35,11 @@ dhtmlXGridObject.prototype.formAutoSubmit = function () {
         return false;
     }
     ;
-    if (this.formEventAttached)return;
+    if (this.formEventAttached) return;
     this.formInputs = new Array();
     var self = this;
     dhtmlxEvent(this.parentForm, 'submit', function () {
-        if (self.entBox)self.parentFormOnSubmit();
+        if (self.entBox) self.parentFormOnSubmit();
     });
     this.formEventAttached = true;
 };
@@ -51,7 +51,7 @@ dhtmlXGridObject.prototype.submitOnlyChanged = function (mode) {
     this.FormSubmitOnlyChanged = convertStringToBoolean(mode);
 };
 dhtmlXGridObject.prototype.submitColumns = function (names) {
-    if (typeof names == "string")names = names.split(this.delim);
+    if (typeof names == "string") names = names.split(this.delim);
     this._submit_cols = names;
 };
 dhtmlXGridObject.prototype.setFieldName = function (mask) {
@@ -77,7 +77,7 @@ dhtmlXGridObject.prototype.submitOnlyRowID = function (mode) {
 dhtmlXGridObject.prototype.createFormInput = function (name, value) {
     var input = document.createElement('input');
     input.type = 'hidden';
-    if (this._input_mask)input.name = this._input_mask.apply(this, name); else
+    if (this._input_mask) input.name = this._input_mask.apply(this, name); else
         input.name = ((this.globalBox || this.entBox).id || 'dhtmlXGrid') + '_' + name;
     input.value = value;
     this.parentForm.appendChild(input);
@@ -104,12 +104,12 @@ dhtmlXGridObject.prototype.formCreateInputCollection = function () {
     if (this.FormSubmitSerialization) {
         this.createFormInput("serialized", this.serialize());
     } else if (this.FormSubmitOnlySelected) {
-        if (this.FormSubmitOnlyRowID)this.createFormInput("selected", this.getSelectedId()); else
-            for (var i = 0; i < this.selectedRows.length; i++)this.createFormInputRow(this.selectedRows[i]);
+        if (this.FormSubmitOnlyRowID) this.createFormInput("selected", this.getSelectedId()); else
+            for (var i = 0; i < this.selectedRows.length; i++) this.createFormInputRow(this.selectedRows[i]);
     } else {
         if (this._submitAR) {
-            if (this._added_rows.length)this.createFormInput("rowsadded", this._added_rows.join(","));
-            if (this._deleted_rows.length)this.createFormInput("rowsdeleted", this._deleted_rows.join(","));
+            if (this._added_rows.length) this.createFormInput("rowsadded", this._added_rows.join(","));
+            if (this._deleted_rows.length) this.createFormInput("rowsdeleted", this._deleted_rows.join(","));
         }
         ;
         this.forEachRow(function (id) {

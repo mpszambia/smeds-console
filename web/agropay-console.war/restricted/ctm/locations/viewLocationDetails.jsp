@@ -22,14 +22,14 @@
                 "December"};
         Calendar cal = Calendar.getInstance();
         String month = monthName[cal.get(Calendar.MONTH)];
-        pageContext.setAttribute("month",month);
+        pageContext.setAttribute("month", month);
 
 
     %>
 
     <style>
-        .dhx_chart_title{
-            padding-left:3px
+        .dhx_chart_title {
+            padding-left: 3px
         }
 
         .infotable {
@@ -89,46 +89,46 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var locationVolumeChart;
     var month = "${month}";
 
-    function loadLocationVolumeChart(){
-        if(locationVolumeChart){
+    function loadLocationVolumeChart() {
+        if (locationVolumeChart) {
             locationVolumeChart.destructor();
         }
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stocks_chart_container",
-            value:"#totalVolume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#totalVolume#",
+        locationVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "location_stocks_chart_container",
+            value: "#totalVolume#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#totalVolume#",
             tooltip: "#totalVolume#",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
+            xAxis: {
                 title: " Location Maize Stock Levels",
                 template: "#stockState#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:20000,
-                step:5000,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 20000,
+                step: 5000,
+                title: "&nbsp;&nbsp;Tonnes",
+                lines: true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?locationId=${location.locationId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?locationId=${location.locationId}&productId=1"/>", "xml");
     }
 </script>
 

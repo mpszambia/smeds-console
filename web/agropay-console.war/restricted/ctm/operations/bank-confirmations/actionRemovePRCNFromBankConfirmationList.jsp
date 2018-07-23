@@ -23,18 +23,17 @@
         System.out.println("prcnId = " + prcnId);
 
         RestResponse<ProduceReceipt> restResponse = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId);
-        if(restResponse.isSuccess()){
+        if (restResponse.isSuccess()) {
             ProduceReceipt produceReceipt = restResponse.getPayload();
             produceReceipt.setBclId(-1);
             ConsoleApplicationCore.getInstance().getProduceReceiptResource().update(produceReceipt);
-            output = "0|PRCN "+produceReceipt.getPrcnNumber()+" cleared from BLC.";
-        }else{
-            output = "-4|"+restResponse.getMessage();
+            output = "0|PRCN " + produceReceipt.getPrcnNumber() + " cleared from BLC.";
+        } else {
+            output = "-4|" + restResponse.getMessage();
         }
 
 
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

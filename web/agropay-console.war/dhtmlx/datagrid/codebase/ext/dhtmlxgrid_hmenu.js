@@ -23,7 +23,7 @@ dhtmlXGridObject.prototype.enableHeaderMenu = function () {
         this._chm_ooc = this.obj.onclick;
         this._chm_hoc = this.hdr.onclick;
         this.hdr.onclick = function (e) {
-            if (e && ( e.button == 2 || (_isMacOS && e.ctrlKey))) return false;
+            if (e && (e.button == 2 || (_isMacOS && e.ctrlKey))) return false;
             that._showHContext(false);
             return that._chm_hoc.apply(this, arguments)
         };
@@ -33,9 +33,9 @@ dhtmlXGridObject.prototype.enableHeaderMenu = function () {
         }
     });
     dhtmlxEvent(document.body, "click", function () {
-        if (that._hContext)that._showHContext(false);
+        if (that._hContext) that._showHContext(false);
     })
-    if (this.hdr.rows.length)this.callEvent("onInit", []);
+    if (this.hdr.rows.length) this.callEvent("onInit", []);
     this.enableHeaderMenu = function () {
     }
 };
@@ -46,7 +46,8 @@ dhtmlXGridObject.prototype._doHContClick = function (ev) {
         }
         ;
         var d = ((_isIE) && (document.compatMode != "BackCompat")) ? document.documentElement : document.body;
-        return {x: ev.clientX + d.scrollLeft - d.clientLeft,
+        return {
+            x: ev.clientX + d.scrollLeft - d.clientLeft,
             y: ev.clientY + d.scrollTop - d.clientTop
         }
     };
@@ -58,11 +59,11 @@ dhtmlXGridObject.prototype._doHContClick = function (ev) {
         return false;
     };
     ev.cancelBubble = true;
-    if (ev.preventDefault)ev.preventDefault();
+    if (ev.preventDefault) ev.preventDefault();
     return false;
 };
 dhtmlXGridObject.prototype._createHContext = function () {
-    if (this._hContext)return this._hContext;
+    if (this._hContext) return this._hContext;
     var d = document.createElement("DIV");
     d.oncontextmenu = function (e) {
         (e || event).cancelBubble = true;
@@ -77,11 +78,11 @@ dhtmlXGridObject.prototype._createHContext = function () {
     d.style.display = "none";
     var a = [];
     var i = 0;
-    if (this._fake)i = this._fake._cCount;
+    if (this._fake) i = this._fake._cCount;
     var true_ind = i;
     for (var i; i < this.hdr.rows[1].cells.length; i++) {
         var c = this.hdr.rows[1].cells[i];
-        if (c.firstChild && c.firstChild.tagName == "DIV")var val = c.firstChild.innerHTML; else var val = c.innerHTML;
+        if (c.firstChild && c.firstChild.tagName == "DIV") var val = c.firstChild.innerHTML; else var val = c.innerHTML;
         a.push("<div class='dhx_header_cmenu_item'><input type='checkbox' column='" + true_ind + "' len='" + (c.colSpan || 1) + "' checked='true' />" + val + "</div>");
         true_ind += (c.colSpan || 1);
     }
@@ -91,13 +92,13 @@ dhtmlXGridObject.prototype._createHContext = function () {
     var f = function () {
         var c = this.getAttribute("column");
         if (!this.checked && !that._checkLast(c)) return this.checked = true;
-        if (that._realfake)that = that._fake;
+        if (that._realfake) that = that._fake;
         for (var i = 0; i < this.getAttribute("len"); i++)
             that.setColumnHidden((c * 1 + i * 1), !this.checked);
         if (this.checked && that.getColWidth(c) == 0)
             that.adjustColumnSize(c);
     };
-    for (var i = 0; i < d.childNodes.length; i++)d.childNodes[i].firstChild.onclick = f;
+    for (var i = 0; i < d.childNodes.length; i++) d.childNodes[i].firstChild.onclick = f;
     document.body.insertBefore(d, document.body.firstChild);
     this._hContext = d;
     d.style.position = "absolute";
@@ -107,7 +108,7 @@ dhtmlXGridObject.prototype._createHContext = function () {
     d.style.display = 'block';
 };
 dhtmlXGridObject.prototype._checkLast = function (ind) {
-    for (var i = 0; i < this._cCount; i++)if ((!this._hrrar || !this._hrrar[i]) && (i != ind))
+    for (var i = 0; i < this._cCount; i++) if ((!this._hrrar || !this._hrrar[i]) && (i != ind))
         return true;
     return false;
 };

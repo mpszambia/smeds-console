@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="java.util.Calendar" %>
@@ -15,9 +14,9 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
 <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
@@ -31,18 +30,18 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
+    pageContext.setAttribute("pageColor", pageColor);
     Long productId = Long.valueOf(request.getParameter("productId"));
-    Input input  = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
-    pageContext.setAttribute("input",input);
+    Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+    pageContext.setAttribute("input", input);
 
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -58,7 +57,7 @@
          src="<c:url value="/images/icons/refresh.png"/>"
          alt="refresh the charts"
          width="24"
-         height="24" >
+         height="24">
 </div>
 
 <%--first row of charts here--%>
@@ -79,15 +78,15 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
+    var volumeChart, completedPercentageChart, fulfilledChart, overSpillChart, regDisChart, cicoChart, wiwoChart;
     var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
-    function changeBackColor(element,state){
-        if(state){
+    function changeBackColor(element, state) {
+        if (state) {
             element.style.backgroundColor = '#fff2a6';
-        }else{
+        } else {
             element.style.backgroundColor = '${pageColor}';
 
         }
@@ -96,68 +95,68 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     /**
      *
      */
-    function loadCharts(){
+    function loadCharts() {
         loadNationalSalesChart();
     }
 
-    function refreshCharts(){
+    function refreshCharts() {
         loadNationalSalesChart();
         loadProvinceSalesChart();
 
     }
 
-    function loadNationalSalesChart(){
-        if(nationalVolumeChart){
+    function loadNationalSalesChart() {
+        if (nationalVolumeChart) {
             nationalVolumeChart.destructor();
         }
-        nationalVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"national_location_stock_level_chart_container",
-            value:"#volume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#volume#",
+        nationalVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "national_location_stock_level_chart_container",
+            value: "#volume#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#volume#",
             tooltip: "Click to view further details.",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
+            xAxis: {
                 title: " National ${input.inputName} Sales",
                 template: "#province#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:100,
-                step:10,
-                title:"&nbsp;&nbsp;Units",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 100,
+                step: 10,
+                title: "&nbsp;&nbsp;Units",
+                lines: true
             }
 
 
         });
 
         nationalVolumeChart.attachEvent("onItemClick", loadProvinceSalesChart);
-        nationalVolumeChart.load("<c:url value="data/national_input_sales_data.jsp?productId=${param.productId}" />","xml");
+        nationalVolumeChart.load("<c:url value="data/national_input_sales_data.jsp?productId=${param.productId}" />", "xml");
     }
 
-    function loadProvinceSalesChart(compoundIds){
-        if(provinceVolumeChart){
+    function loadProvinceSalesChart(compoundIds) {
+        if (provinceVolumeChart) {
             provinceVolumeChart.destructor();
         }
 
-        if(locationVolumeChart){
+        if (locationVolumeChart) {
             locationVolumeChart.destructor();
             locationVolumeChart = null;
         }
@@ -165,50 +164,50 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
         var array = compoundIds.split('@');
         var id = array[0];
         var provinceName = array[1];
-        if(nationalVolumeChart){
+        if (nationalVolumeChart) {
 //            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
             //alert(nationalVolumeChart.item[id].color.value);
         }
 
-        provinceVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"province_location_input_sales_chart_container",
-            value:"#volume#",
-            color:"#69C47A",
-            radius:0,
-            label:"#volume#",
+        provinceVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "province_location_input_sales_chart_container",
+            value: "#volume#",
+            color: "#69C47A",
+            radius: 0,
+            label: "#volume#",
             tooltip: "Click to view further details",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
-                title: provinceName+" Province ${input.inputName} Sales" ,
+            xAxis: {
+                title: provinceName + " Province ${input.inputName} Sales",
                 template: "#locationCode#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:50,
-                step:10,
-                title:"&nbsp;&nbsp;Units",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 50,
+                step: 10,
+                title: "&nbsp;&nbsp;Units",
+                lines: true
             }
 
 
         });
 
-        provinceVolumeChart.load(provinceSalesDataUrl + "?productId=${param.productId}&provinceId=" + id,"xml");
+        provinceVolumeChart.load(provinceSalesDataUrl + "?productId=${param.productId}&provinceId=" + id, "xml");
         document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
     }
 </script>

@@ -17,8 +17,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     ResultSet resultSet = null;
@@ -33,9 +33,9 @@
             " AND b.organizationId  = bb.parentOrganizationId " +
             " AND sl.ServicesType = ?;";
     PreparedStatement serviceLinkPreparedStatement = null;
-    try{
+    try {
         serviceLinkPreparedStatement = connection.prepareStatement(serviceLinkQuery);
-      /*get the service link details*/
+        /*get the service link details*/
         serviceLinkPreparedStatement.setLong(1, satelliteId);
         serviceLinkPreparedStatement.setString(2, ServicesType.FINANCIAL.getType());
         resultSet = serviceLinkPreparedStatement.executeQuery();
@@ -46,17 +46,17 @@
         String banks = "";
         long branchId = 0;
         output = "0|";
-        while(resultSet.next()){
+        while (resultSet.next()) {
             bankName = resultSet.getString("organizationName");
             branchName = resultSet.getString("locationName");
             branchId = resultSet.getLong("locationId");
             balance = CurrencyFormatter.format(System.currentTimeMillis());
-            entry = bankName+"@"+branchName+"@"+branchId+"@"+balance+";";
-            banks = entry+banks;
+            entry = bankName + "@" + branchName + "@" + branchId + "@" + balance + ";";
+            banks = entry + banks;
         }
-        output = output+banks;
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+        output = output + banks;
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     } finally {
 

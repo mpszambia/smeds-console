@@ -18,7 +18,7 @@ function eXcell_time(cell) {
             var re = new RegExp("[a-zA-Z]", "i")
             var res = val.match(re)
 
-            if (res)val = "00:00"; else {
+            if (res) val = "00:00"; else {
                 var re = new RegExp("[0-9]+[\\.\\/;\\-,_\\]\\[\\?\\: ][0-9]+", "i")
                 var res = val.search(re)
                 if (res != -1) {

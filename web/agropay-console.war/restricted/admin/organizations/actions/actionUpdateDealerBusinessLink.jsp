@@ -27,33 +27,33 @@
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         BusinessLink businessLink = new BusinessLink();
         RestResponse<BusinessLink> restResponse = null;
-        if(state) {
+        if (state) {
             //create a new entry
             businessLink.setCreatedBy(currentUser.getUserId());
             businessLink.setProviderId(organizationId);
             businessLink.setRecipientId(recipientId);
             businessLink.setOrganizationServiceType(ServicesType.AGENCY);
             restResponse = serviceLinkResource.create(businessLink);
-            if(restResponse.isSuccess()) {
+            if (restResponse.isSuccess()) {
                 output = "0|Success";
                 businessLink = restResponse.getPayload();
-            }else{
+            } else {
                 //some disaster at the db end
             }
 
-        }else{
-           //a delete because user unchecked the box
-            restResponse = serviceLinkResource.getByProviderRecipientAndType(organizationId,recipientId,ServicesType.AGENCY);
-            if(restResponse.isSuccess()) {
+        } else {
+            //a delete because user unchecked the box
+            restResponse = serviceLinkResource.getByProviderRecipientAndType(organizationId, recipientId, ServicesType.AGENCY);
+            if (restResponse.isSuccess()) {
                 output = "0|Success";
                 businessLink = restResponse.getPayload();
                 serviceLinkResource.delete(businessLink);
-            }else{
+            } else {
                 //some disaster at the db end
             }
         }
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     System.out.println("output = " + output);

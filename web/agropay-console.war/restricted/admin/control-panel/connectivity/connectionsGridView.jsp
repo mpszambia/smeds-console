@@ -11,8 +11,10 @@
 <head><title>Simple jsp page</title></head>
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/dhtmlxgrid.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
 
 <script src="<c:url value="/dhtmlx/common/dhtmlxcommon.js"/>"></script>
@@ -25,66 +27,65 @@
 
 <script>
 
-	var dhxDataGridView;
-	var searchField;
-	var searchMode;
-	var dataURL = "<c:url value="data/getConnectionsData.jsp"/>";
+    var dhxDataGridView;
+    var searchField;
+    var searchMode;
+    var dataURL = "<c:url value="data/getConnectionsData.jsp"/>";
 
-	function setupConnectionsGrid() {
-
-
-		dhxDataGridView = new dhtmlXGridObject('gridbox');
-
-		dhxDataGridView.setHeader("");
-		dhxDataGridView.setImagePath("<c:url value="/dhtmlx/dhtmlxGrid/codebase/imgs/" />");
-		dhxDataGridView.setSkin("dhx_skyblue");
-		dhxDataGridView.setColTypes("ro");
-		dhxDataGridView.setInitWidths("*");
-		dhxDataGridView.setColAlign("left");
-		dhxDataGridView.setColSorting("str");
-		dhxDataGridView.setColSorting("str");
-		dhxDataGridView.enableMultiline(true);
-		dhxDataGridView.enablePaging(true, 5, 4, "pagingArea", true, "infoArea");
-		dhxDataGridView.setPagingSkin("bricks");
-
-		dhxDataGridView.init();
-		dhxDataGridView.loadXML(dataURL);
-
-		dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+    function setupConnectionsGrid() {
 
 
-	}
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+
+        dhxDataGridView.setHeader("");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/dhtmlxGrid/codebase/imgs/" />");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("ro");
+        dhxDataGridView.setInitWidths("*");
+        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.setColSorting("str");
+        dhxDataGridView.setColSorting("str");
+        dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.enablePaging(true, 5, 4, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
+
+        dhxDataGridView.init();
+        dhxDataGridView.loadXML(dataURL);
+
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
 
 
-	/**
-	 * Called by displayBillingModule.jsp in the search function
-	 * @param filterValue
-	 */
-	function filterGridData(filterValue){
-		var filterString = '?filterValue='+filterValue;
-		if(dhxDataGridView){
-			dhxDataGridView.clearAndLoad(dataURL+filterString);
-			//now change the paging area accordingly
-		}
-	}
+    }
 
 
-	function refreshGridData(){
-		if(dhxDataGridView){
-			dhxDataGridView.clearAndLoad(dataURL);
-		}
-	}
+    /**
+     * Called by displayBillingModule.jsp in the search function
+     * @param filterValue
+     */
+    function filterGridData(filterValue) {
+        var filterString = '?filterValue=' + filterValue;
+        if (dhxDataGridView) {
+            dhxDataGridView.clearAndLoad(dataURL + filterString);
+            //now change the paging area accordingly
+        }
+    }
 
 
+    function refreshGridData() {
+        if (dhxDataGridView) {
+            dhxDataGridView.clearAndLoad(dataURL);
+        }
+    }
 
-	function doOnRowSelected(rowID, celInd) {
-		displayConnectionDetails(rowID);
-	}
 
-	function displayConnectionDetails(serviceId) {
-		//where parent is
-		parent.displayConnectionDetails(serviceId);
-	}
+    function doOnRowSelected(rowID, celInd) {
+        displayConnectionDetails(rowID);
+    }
+
+    function displayConnectionDetails(serviceId) {
+        //where parent is
+        parent.displayConnectionDetails(serviceId);
+    }
 
 </script>
 
@@ -94,7 +95,7 @@
 <div id="pagingArea"></div>
 
 <script>
-	setupConnectionsGrid();
+    setupConnectionsGrid();
 </script>
 
 </body>

@@ -23,7 +23,7 @@
         String message = null;
         String payLoad = null;
         SchemeResource schemeResource = ConsoleApplicationCore.getInstance().getSchemeResource();
-        if(state) {
+        if (state) {
             SchemeConfigurationXRef schemeConfigurationXRef = new SchemeConfigurationXRef();
             schemeConfigurationXRef.setSchemeId(schemeId);
             schemeConfigurationXRef.setConfigId(configId);
@@ -33,22 +33,22 @@
             message = restResponse.getMessage();
             payLoad = restResponse.getPayload().toString();
 
-        }else{
+        } else {
             RestResponse<Boolean> restResponse = schemeResource.clearSchemeConfiguration(schemeId, configId);
             success = restResponse.isSuccess();
             message = restResponse.getMessage();
             payLoad = restResponse.getPayload().toString();
         }
 
-        if(success) {
-            output = "0|"+payLoad;
-        } else{
-            output = "-1|"+message;
+        if (success) {
+            output = "0|" + payLoad;
+        } else {
+            output = "-1|" + message;
         }
 
     } catch (Throwable ex) {
         ex.printStackTrace();
-        output = "-4|Action failed. "+ex.getMessage();
+        output = "-4|Action failed. " + ex.getMessage();
     }
     System.out.println("output ==> " + output);
     out.print(output);

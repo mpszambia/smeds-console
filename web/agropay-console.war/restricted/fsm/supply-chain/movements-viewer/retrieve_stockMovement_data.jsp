@@ -20,8 +20,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Long organizationId = currentUser.getOrganizationId();
@@ -41,10 +41,10 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         Organization owner = null;
         long provinceId;
-        int counter = Integer.parseInt(posStart)+1;
+        int counter = Integer.parseInt(posStart) + 1;
         String productName;
         String contextPath = application.getContextPath();
-        Location origin,destination;
+        Location origin, destination;
         String img = null, fullName = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (StockMovement stockMovement : stockMovements) {
@@ -56,15 +56,15 @@
             origin = stockMovement.getOrigin();
             destination = stockMovement.getDestination();
             long createdById = stockMovement.getCreatedBy();
-            User createdBy =  ConsoleApplicationCore.getInstance().getUser(createdById);
-            if(createdBy!=null){
+            User createdBy = ConsoleApplicationCore.getInstance().getUser(createdById);
+            if (createdBy != null) {
                 fullName = createdBy.getFullName();
-            }else{
+            } else {
                 fullName = "-";
             }
             String creationTime = dateFormat.format(stockMovement.getCreationTime());
             String status = stockMovement.getStockMovementStatus().toString();
-            String identifier = stockMovementId+"|"+origin.getLocationId()+"|"+destination.getLocationId();
+            String identifier = stockMovementId + "|" + origin.getLocationId() + "|" + destination.getLocationId();
 
             if (true) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -114,7 +114,6 @@
     } catch (Exception ex) {
         ex.printStackTrace();
     } finally {
-
 
 
     }

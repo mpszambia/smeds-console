@@ -111,7 +111,6 @@ function vsRemoveCookie(name) {
  */
 
 
-
 /*
  Constructor.
  Split up a material string based upon the separator.
@@ -237,7 +236,7 @@ function tokensReturned() {
 
 
 function trim(strToTrim) {
-    return(strToTrim.replace(/^\s+|\s+$/g, ''));
+    return (strToTrim.replace(/^\s+|\s+$/g, ''));
 }  // end trim function
 
 

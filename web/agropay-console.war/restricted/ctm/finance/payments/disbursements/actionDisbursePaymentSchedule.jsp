@@ -19,7 +19,7 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long scheduleId = Long.valueOf(request.getParameter("scheduleId"));
         BankPaymentScheduleResource bankPaymentScheduleResource = ConsoleApplicationCore.getInstance().getBankPaymentScheduleResource();
-        bankPaymentScheduleResource.scheduleForDisbursement(scheduleId,currentUser.getUserId());
+        bankPaymentScheduleResource.scheduleForDisbursement(scheduleId, currentUser.getUserId());
 
         output = "0|Payments scheduled for disbursement.";
 

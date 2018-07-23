@@ -89,7 +89,7 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function refreshGrid(){
+    function refreshGrid() {
         loadTransfersGrid();
     }
 
@@ -103,10 +103,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -128,9 +128,8 @@
 
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnCreateTransfer', 8, "&nbsp;New Transfer", "delivery_fast-package.png",
-                "delivery_fast-package.png");
+            "delivery_fast-package.png");
         toolbar.setItemToolTip('btnCreateTransfer', 'Create a new Transfer Request');
-
 
 
         toolbar.addSeparator("sep3", 11);
@@ -167,7 +166,7 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function refreshAll(){
+    function refreshAll() {
         loadTransfersGrid();
         loadNoContext();
 
@@ -177,25 +176,21 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadTransfersGrid();
             }
                 break;
 
-            case 'btnCreateTransfer' :
-            {
+            case 'btnCreateTransfer' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="requestCommodityTransferForm.jsp"/> ");
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

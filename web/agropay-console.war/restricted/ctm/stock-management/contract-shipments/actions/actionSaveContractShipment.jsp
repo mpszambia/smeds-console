@@ -28,15 +28,14 @@
 
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
         RestResponse<StockMovement> restResponse = businessResource.createContractShipmentRequest(contractId,
-                productId,transferType,transferTo,transferFrom, volume,createdBy,request);
-        if(restResponse.isSuccess()){
-            output ="0|"+restResponse.getMessage();
-        }else{
-            output ="4|"+restResponse.getMessage();
+                productId, transferType, transferTo, transferFrom, volume, createdBy, request);
+        if (restResponse.isSuccess()) {
+            output = "0|" + restResponse.getMessage();
+        } else {
+            output = "4|" + restResponse.getMessage();
         }
 
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

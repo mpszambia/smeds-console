@@ -7,8 +7,8 @@
 
 dhtmlXGridObject.prototype.insertColumn = function (ind, header, type, width, sort, align, valign, reserved, columnColor) {
     ind = parseInt(ind);
-    if (ind > this._cCount)ind = this._cCount;
-    if (!this._cMod)this._cMod = this._cCount;
+    if (ind > this._cCount) ind = this._cCount;
+    if (!this._cMod) this._cMod = this._cCount;
     this._processAllArrays(this._cCount, ind - 1, [(header || "&nbsp;"), (width || 100), (type || "ed"), (align || "left"), (valign || ""), (sort || "na"), (columnColor || ""), "", this._cMod, (width || 100)]);
     this._processAllRows("_addColInRow", ind);
     if (typeof(header) == "object")
@@ -19,7 +19,7 @@ dhtmlXGridObject.prototype.insertColumn = function (ind, header, type, width, so
                 var pz = null;
                 while (!found) {
                     var pz = this.hdr.rows[pind];
-                    for (var j = 0; j < pz.cells.length; j++)if (pz.cells[j]._cellIndex == ind) {
+                    for (var j = 0; j < pz.cells.length; j++) if (pz.cells[j]._cellIndex == ind) {
                         found = j;
                         break;
                     }
@@ -40,9 +40,9 @@ dhtmlXGridObject.prototype.insertColumn = function (ind, header, type, width, so
 };
 dhtmlXGridObject.prototype.deleteColumn = function (ind) {
     ind = parseInt(ind);
-    if (this._cCount == 0)return;
-    if (!this._cMod)this._cMod = this._cCount;
-    if (ind >= this._cCount)return;
+    if (this._cCount == 0) return;
+    if (!this._cMod) this._cMod = this._cCount;
+    if (ind >= this._cCount) return;
     this._processAllArrays(ind, this._cCount - 1, [null, null, null, null, null, null, null, null, null, null, null]);
     this._processAllRows("_deleteColInRow", ind);
     this._cCount--;
@@ -52,35 +52,35 @@ dhtmlXGridObject.prototype.deleteColumn = function (ind) {
 dhtmlXGridObject.prototype._processAllRows = function (method, oldInd, newInd) {
     this[method](this.obj.rows[0], oldInd, newInd, 0);
     var z = this.hdr.rows.length;
-    for (var i = 0; i < z; i++)this[method](this.hdr.rows[i], oldInd, newInd, i);
+    for (var i = 0; i < z; i++) this[method](this.hdr.rows[i], oldInd, newInd, i);
     if (this.ftr) {
         var z = this.ftr.firstChild.rows.length;
-        for (var i = 0; i < z; i++)this[method](this.ftr.firstChild.rows[i], oldInd, newInd, i);
+        for (var i = 0; i < z; i++) this[method](this.ftr.firstChild.rows[i], oldInd, newInd, i);
     }
     ;
     this.forEachRow(function (id) {
-        if (this.rowsAr[id] && this.rowsAr[id].tagName == "TR")this[method](this.rowsAr[id], oldInd, newInd, -1);
+        if (this.rowsAr[id] && this.rowsAr[id].tagName == "TR") this[method](this.rowsAr[id], oldInd, newInd, -1);
     });
 };
 dhtmlXGridObject.prototype._processAllArrays = function (oldInd, newInd, vals) {
     var ars = ["hdrLabels", "initCellWidth", "cellType", "cellAlign", "cellVAlign", "fldSort", "columnColor", "_hrrar", "_c_order"];
-    if (this.cellWidthPX.length)ars.push("cellWidthPX");
-    if (this.cellWidthPC.length)ars.push("cellWidthPC");
-    if (this._col_combos)ars.push("_col_combos");
-    if (this._mCols)ars[ars.length] = "_mCols";
-    if (this.columnIds)ars[ars.length] = "columnIds";
-    if (this._maskArr)ars.push("_maskArr");
-    if (this._drsclmW)ars.push("_drsclmW");
-    if (this.clists)ars.push("clists");
-    if (this._validators && this._validators.data)ars.push(this._validators.data);
+    if (this.cellWidthPX.length) ars.push("cellWidthPX");
+    if (this.cellWidthPC.length) ars.push("cellWidthPC");
+    if (this._col_combos) ars.push("_col_combos");
+    if (this._mCols) ars[ars.length] = "_mCols";
+    if (this.columnIds) ars[ars.length] = "columnIds";
+    if (this._maskArr) ars.push("_maskArr");
+    if (this._drsclmW) ars.push("_drsclmW");
+    if (this.clists) ars.push("clists");
+    if (this._validators && this._validators.data) ars.push(this._validators.data);
     ars.push("combos");
-    if (this._customSorts)ars.push("_customSorts");
-    if (this._aggregators)ars.push("_aggregators");
+    if (this._customSorts) ars.push("_customSorts");
+    if (this._aggregators) ars.push("_aggregators");
     var mode = (oldInd <= newInd);
     if (!this._c_order) {
         this._c_order = new Array();
         var l = this._cCount;
-        for (var i = 0; i < l; i++)this._c_order[i] = i;
+        for (var i = 0; i < l; i++) this._c_order[i] = i;
     }
     ;
     for (var i = 0; i < ars.length; i++) {
@@ -88,7 +88,7 @@ dhtmlXGridObject.prototype._processAllArrays = function (oldInd, newInd, vals) {
         if (t) {
             if (mode) {
                 var val = t[oldInd];
-                for (var j = oldInd; j < newInd; j++)t[j] = t[j + 1];
+                for (var j = oldInd; j < newInd; j++) t[j] = t[j + 1];
                 t[newInd] = val;
             } else {
                 var val = t[oldInd];
@@ -97,7 +97,7 @@ dhtmlXGridObject.prototype._processAllArrays = function (oldInd, newInd, vals) {
                 t[newInd + 1] = val;
             }
             ;
-            if (vals)t[newInd + (mode ? 0 : 1)] = vals[i];
+            if (vals) t[newInd + (mode ? 0 : 1)] = vals[i];
         }
     }
 };
@@ -105,13 +105,13 @@ dhtmlXGridObject.prototype.moveColumn = function (oldInd, newInd) {
     newInd--;
     oldInd = parseInt(oldInd);
     newInd = parseInt(newInd);
-    if (newInd < oldInd)var tInd = newInd + 1; else var tInd = newInd;
+    if (newInd < oldInd) var tInd = newInd + 1; else var tInd = newInd;
     if (!this.callEvent("onBeforeCMove", [oldInd, tInd])) return false;
-    if (oldInd == tInd)return;
+    if (oldInd == tInd) return;
     this.editStop();
     this._processAllRows("_moveColInRow", oldInd, newInd);
     this._processAllArrays(oldInd, newInd);
-    if (this.fldSorted)this.setSortImgPos(this.fldSorted._cellIndex);
+    if (this.fldSorted) this.setSortImgPos(this.fldSorted._cellIndex);
     this.callEvent("onAfterCMove", [oldInd, tInd]);
 };
 dhtmlXGridObject.prototype._swapColumns = function (cols) {
@@ -127,19 +127,19 @@ dhtmlXGridObject.prototype._swapColumns = function (cols) {
 dhtmlXGridObject.prototype._moveColInRow = function (row, oldInd, newInd) {
     var c = row.childNodes[oldInd];
     var ci = row.childNodes[newInd + 1];
-    if (!c)return;
-    if (ci)row.insertBefore(c, ci); else
+    if (!c) return;
+    if (ci) row.insertBefore(c, ci); else
         row.appendChild(c);
-    for (var i = 0; i < row.childNodes.length; i++)row.childNodes[i]._cellIndex = row.childNodes[i]._cellIndexS = i;
+    for (var i = 0; i < row.childNodes.length; i++) row.childNodes[i]._cellIndex = row.childNodes[i]._cellIndexS = i;
 };
 dhtmlXGridObject.prototype._addColInRow = function (row, ind, old, mod) {
     var cind = ind;
     if (row._childIndexes) {
         if (row._childIndexes[ind - 1] == row._childIndexes[ind] || !row.childNodes[row._childIndexes[ind - 1]]) {
-            for (var i = row._childIndexes.length; i >= ind; i--)row._childIndexes[i] = i ? (row._childIndexes[i - 1] + 1) : 0;
+            for (var i = row._childIndexes.length; i >= ind; i--) row._childIndexes[i] = i ? (row._childIndexes[i - 1] + 1) : 0;
             row._childIndexes[ind]--;
         } else
-            for (var i = row._childIndexes.length; i >= ind; i--)row._childIndexes[i] = i ? (row._childIndexes[i - 1] + 1) : 0;
+            for (var i = row._childIndexes.length; i >= ind; i--) row._childIndexes[i] = i ? (row._childIndexes[i - 1] + 1) : 0;
         var cind = row._childIndexes[ind];
     }
     ;
@@ -148,27 +148,27 @@ dhtmlXGridObject.prototype._addColInRow = function (row, ind, old, mod) {
     if (mod) {
         z._attrs = {}
     } else z.style.width = (parseInt(this.cellWidthPX[ind]) || "100") + "px";
-    if (c)row.insertBefore(z, c); else
+    if (c) row.insertBefore(z, c); else
         row.appendChild(z);
-    if (this.dragAndDropOff && row.idd)this.dragger.addDraggableItem(row.childNodes[cind], this);
+    if (this.dragAndDropOff && row.idd) this.dragger.addDraggableItem(row.childNodes[cind], this);
     for (var i = cind + 1; i < row.childNodes.length; i++) {
         row.childNodes[i]._cellIndex = row.childNodes[i]._cellIndexS = row.childNodes[i]._cellIndex + 1;
     }
     ;
-    if (row.childNodes[cind])row.childNodes[cind]._cellIndex = row.childNodes[cind]._cellIndexS = ind;
+    if (row.childNodes[cind]) row.childNodes[cind]._cellIndex = row.childNodes[cind]._cellIndexS = ind;
     if (row.idd || typeof(row.idd) != "undefined") {
         this.cells3(row, ind).setValue("");
         z.align = this.cellAlign[ind];
         z.style.verticalAlign = this.cellVAlign[ind];
         z.bgColor = this.columnColor[ind];
     } else if (z.tagName == "TD") {
-        if (!row.idd && this.forceDivInHeader)z.innerHTML = "<div class='hdrcell'>&nbsp;</div>"; else z.innerHTML = "&nbsp;";
+        if (!row.idd && this.forceDivInHeader) z.innerHTML = "<div class='hdrcell'>&nbsp;</div>"; else z.innerHTML = "&nbsp;";
     }
 };
 dhtmlXGridObject.prototype._deleteColInRow = function (row, ind) {
-    if (row._childIndexes)ind = row._childIndexes[ind];
+    if (row._childIndexes) ind = row._childIndexes[ind];
     var c = row.childNodes[ind];
-    if (!c)return;
+    if (!c) return;
     if (c.colSpan && c.colSpan > 1 && c.parentNode.idd) {
         var t = c.colSpan - 1;
         var v = this.cells4(c).getValue();
@@ -178,15 +178,15 @@ dhtmlXGridObject.prototype._deleteColInRow = function (row, ind) {
             this.setColspan(c.parentNode.idd, cind + 1, t)
             this.cells(c.parentNode.idd, c._cellIndex * 1 + 1).setValue(v)
             row._childIndexes.splice(cind, 1)
-            for (var i = cind; i < row._childIndexes.length; i++)row._childIndexes[i] -= 1;
+            for (var i = cind; i < row._childIndexes.length; i++) row._childIndexes[i] -= 1;
         }
     } else if (row._childIndexes) {
         row._childIndexes.splice(ind, 1);
-        for (var i = ind; i < row._childIndexes.length; i++)row._childIndexes[i]--;
+        for (var i = ind; i < row._childIndexes.length; i++) row._childIndexes[i]--;
     }
     ;
-    if (c)row.removeChild(c);
-    for (var i = ind; i < row.childNodes.length; i++)row.childNodes[i]._cellIndex = row.childNodes[i]._cellIndexS = row.childNodes[i]._cellIndex - 1;
+    if (c) row.removeChild(c);
+    for (var i = ind; i < row.childNodes.length; i++) row.childNodes[i]._cellIndex = row.childNodes[i]._cellIndexS = row.childNodes[i]._cellIndex - 1;
 };
 dhtmlXGridObject.prototype.enableColumnMove = function (mode, columns) {
     this._mCol = convertStringToBoolean(mode);
@@ -203,13 +203,13 @@ dhtmlXGridObject.prototype._startColumnMove = function (e) {
     e = e || event;
     var el = e.target || e.srcElement;
     var zel = el;
-    while (zel.tagName != "TABLE")zel = zel.parentNode;
+    while (zel.tagName != "TABLE") zel = zel.parentNode;
     var grid = zel.grid;
-    if (!grid)return;
+    if (!grid) return;
     grid.setActive();
-    if (!grid._mCol || e.button == 2)return;
+    if (!grid._mCol || e.button == 2) return;
     el = grid.getFirstParentOfType(el, "TD")
-    if (el.style.cursor != "default")return true;
+    if (el.style.cursor != "default") return true;
     if ((grid) && (!grid._colInMove)) {
         grid.resized = null;
         if ((!grid._mCols) || (grid._mCols[el._cellIndex] == "true"))
@@ -222,7 +222,7 @@ dhtmlXGridObject.prototype._onColumnMove = function (e) {
     e = e || event;
     var grid = window.globalActiveDHTMLGridObject;
     if ((grid) && (grid._colInMove)) {
-        if (grid._showHContext)grid._showHContext(false)
+        if (grid._showHContext) grid._showHContext(false)
         if (typeof(grid._colInMove) != "object") {
             var z = document.createElement("DIV");
             z._aIndex = (grid._colInMove - 1);
@@ -249,7 +249,7 @@ dhtmlXGridObject.prototype._onColumnMove = function (e) {
         }
         ;
         if (el) {
-            if (grid.hdr.rows[1]._childIndexes)var he = grid.hdr.rows[1].cells[grid.hdr.rows[1]._childIndexes[el._cellIndexS]]; else
+            if (grid.hdr.rows[1]._childIndexes) var he = grid.hdr.rows[1].cells[grid.hdr.rows[1]._childIndexes[el._cellIndexS]]; else
                 var he = grid.hdr.rows[1].cells[el._cellIndexS];
             var z = e.clientX - (getAbsoluteLeft(he) - grid.hdrBox.scrollLeft);
             if (z / he.offsetWidth > 0.5) {
@@ -279,8 +279,8 @@ dhtmlXGridObject.prototype._stopColumnMove = function (e) {
     if ((grid) && (grid._colInMove)) {
         if (typeof(grid._colInMove) == "object") {
             grid._colInMove.parentNode.removeChild(grid._colInMove);
-            if (grid._colInMove._bIndex != null)grid.moveColumn(grid._colInMove._aIndex, grid._colInMove._bIndex + 1);
-            if (grid._colInMove._oldHe)grid._colInMove._oldHe.className = grid._colInMove._oldHe.className.replace(/columnTarget(L|R)/g, "");
+            if (grid._colInMove._bIndex != null) grid.moveColumn(grid._colInMove._aIndex, grid._colInMove._bIndex + 1);
+            if (grid._colInMove._oldHe) grid._colInMove._oldHe.className = grid._colInMove._oldHe.className.replace(/columnTarget(L|R)/g, "");
             grid._colInMove._oldHe = null;
             grid._colInMove.grid = null;
             grid.resized = true;

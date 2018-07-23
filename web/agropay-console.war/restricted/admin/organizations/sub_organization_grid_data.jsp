@@ -19,8 +19,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -51,12 +51,12 @@
     String organizationName = request.getParameter("organizationName");
     List<Organization> organizations = null;
     if (searching) {
-        if(searchValue.equalsIgnoreCase("0")){
+        if (searchValue.equalsIgnoreCase("0")) {
             organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
-        }else{
+        } else {
             organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationsWithNameLike(searchValue).getPayload().getValues();
         }
-    }else{
+    } else {
         organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
     }
 
@@ -83,7 +83,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            isActive = organization.getActive()?"Active":"Inactive";
+            isActive = organization.getActive() ? "Active" : "Inactive";
             out.println("<row id='" + locationId + "'>");
             out.println("<cell>");
             out.println(numbers);
@@ -98,7 +98,7 @@
             out.println(code);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(type==null ? OrganizationType.UNKNOWN.getName():type.getName());
+            out.println(type == null ? OrganizationType.UNKNOWN.getName() : type.getName());
             out.println("</cell>");
             out.println("</row>");
             numbers++;

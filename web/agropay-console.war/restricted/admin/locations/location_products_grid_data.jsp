@@ -13,9 +13,9 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <%
-   // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    // set content type and xml tag
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -33,14 +33,14 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
 
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String locationProductQuery = "SELECT li.active, inp.inputId, inp.inputName,inty.typeName,o.organizationName, li.creationTime " +
                 " FROM location_inputs li, inputs inp, organizations o, input_types inty " +
-                " WHERE li.locationId = " +locationId+
+                " WHERE li.locationId = " + locationId +
                 " AND inp.inputId = li.inputId " +
                 " AND inty.typeId = inp.inputType " +
                 " AND o.organizationId = inp.productOwner ";
@@ -49,9 +49,8 @@
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM ("+locationProductQuery+") as tbl ";
+                " FROM (" + locationProductQuery + ") as tbl ";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -77,7 +76,7 @@
         locationProductQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationProductQuery);
-        String img = null,inputName = null, locationName = null,typeName = null,organizationName=null;
+        String img = null, inputName = null, locationName = null, typeName = null, organizationName = null;
         Timestamp creationTime = null;
         int number = 1;
         long inputId = 0;

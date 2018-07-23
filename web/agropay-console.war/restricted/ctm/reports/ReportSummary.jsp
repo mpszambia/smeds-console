@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Date" %>

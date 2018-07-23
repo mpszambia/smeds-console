@@ -46,18 +46,18 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String loadsQuery = " SELECT * FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.orderId = "+ orderId +"";
+        String loadsQuery = " SELECT * FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.orderId = " + orderId + "";
         String userConstraint = "";
         loadsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.orderId = "+ orderId +"";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.orderId = " + orderId + "";
         sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND ld.loadNumber like '%" + fieldValue + "%' OR ordr.orderNumber like '%"+fieldValue+"%'";
+            String fieldConstraint = " AND ld.loadNumber like '%" + fieldValue + "%' OR ordr.orderNumber like '%" + fieldValue + "%'";
             loadsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -83,7 +83,7 @@
         String shipmentNumber;
         long loadId;
         int orderVolume = 0;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         Timestamp creationTime;
         String contextPath = application.getContextPath();
         String img = null;
@@ -107,10 +107,10 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            if(loadNumber==null || loadNumber.length()<1){
+            if (loadNumber == null || loadNumber.length() < 1) {
                 loadNumber = "-";
             }
-            if(shipmentNumber==null || shipmentNumber.length()<1){
+            if (shipmentNumber == null || shipmentNumber.length() < 1) {
                 shipmentNumber = "-";
             }
 

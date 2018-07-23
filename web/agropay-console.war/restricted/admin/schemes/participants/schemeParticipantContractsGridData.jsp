@@ -19,8 +19,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
@@ -51,18 +51,18 @@
                 " WHERE sc.contractId = c.contractId " +
                 " AND c.contractorId = sp.organizationId " +
                 " AND c.clientId = cl.organizationId " +
-                " AND sc.schemeId = "+ schemeId;
+                " AND sc.schemeId = " + schemeId;
 
 
         String userConstraint = "";
         contractsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCountQuery = "SELECT count(*) as cnt  FROM ("+contractsQuery+") as tbl";
+        String sqlCountQuery = "SELECT count(*) as cnt  FROM (" + contractsQuery + ") as tbl";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
+        /*query for number of linkages that the agro-dealer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
                 " FROM scheme_contracts bl " +
-                " WHERE bl.schemeId = ? "+
+                " WHERE bl.schemeId = ? " +
                 " AND bl.contractId = ? ";
 
 
@@ -82,9 +82,9 @@
         //and limit statements
         contractsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        int number = Integer.parseInt(posStart)+1;
-        int  mySchemeLinkageCnt = 0;
-        String organizationName,clientName,creationTime,contractNumber;
+        int number = Integer.parseInt(posStart) + 1;
+        int mySchemeLinkageCnt = 0;
+        String organizationName, clientName, creationTime, contractNumber;
         long contractId = 0;
         long serviceProviderId = 0;
         ServicesType contractType = null;
@@ -106,8 +106,8 @@
 
             mySchemeLinkagePreparedStatement.setLong(1, schemeId);
             mySchemeLinkagePreparedStatement.setLong(2, contractId);
-            mySchemeLinkageResult =  mySchemeLinkagePreparedStatement.executeQuery();
-            while(mySchemeLinkageResult.next()){
+            mySchemeLinkageResult = mySchemeLinkagePreparedStatement.executeQuery();
+            while (mySchemeLinkageResult.next()) {
                 mySchemeLinkageCnt = mySchemeLinkageResult.getInt("myLinkageCnt");
             }
 

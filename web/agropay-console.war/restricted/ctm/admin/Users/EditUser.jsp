@@ -29,7 +29,8 @@
 %>
 <html>
 <head>
-    <title>Agility Dataflow Systems QueueMaster - Edit User Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>Agility Dataflow Systems QueueMaster - Edit User Information<c:forEach begin="1"
+                                                                                  end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style type="text/css">
         BODY {
@@ -138,6 +139,7 @@
                 }
             }
         }
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");

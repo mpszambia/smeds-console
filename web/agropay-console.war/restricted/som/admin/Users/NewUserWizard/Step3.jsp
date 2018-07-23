@@ -56,7 +56,9 @@
             document.getElementById("userOrganization").value = loc;
         }
 
-        function document.onkeydown()
+        function document
+
+        .onkeydown()
         {
             var ev = window.event;
             var key = ev.keyCode;

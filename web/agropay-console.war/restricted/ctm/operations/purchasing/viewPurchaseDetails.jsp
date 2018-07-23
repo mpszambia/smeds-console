@@ -77,7 +77,7 @@
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
             myToolbar.addButton("btnViewReceipt", 0, "&nbsp;View Receipt", "document_ok.gif",
-                    "document_ok.gif");
+                "document_ok.gif");
             myToolbar.setItemToolTip('btnViewReceipt', 'View this receipt');
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
@@ -96,15 +96,14 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnViewReceipt' :
-                {
+                case 'btnViewReceipt' : {
                     viewReceipt('${produceReceipt.purchaseId}');
                 }
                     break;
             }
         }
 
-        function viewReceipt(prcnId){
+        function viewReceipt(prcnId) {
             parent.displayPrcnPDF(prcnId);
         }
 
@@ -162,9 +161,8 @@
 </table>
 <br>
 <script type="text/javascript">
-        myToolbar = new dhtmlXToolbarObject("toolbarObj");
-        setupToolBar(myToolbar);
-
+    myToolbar = new dhtmlXToolbarObject("toolbarObj");
+    setupToolBar(myToolbar);
 
 
 </script>

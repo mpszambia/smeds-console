@@ -17,8 +17,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -41,18 +41,18 @@
     try {
         String serviceInputsQuery = " SELECT o.organizationName,ic.inputCatalogId, inp.inputId,inp.inputName,inp.creationTime, inp.unitPrice  " +
                 " FROM inputs inp, inputs_catalog ic, organizations o " +
-                " WHERE inp.inputId = ic.inputId "+
-                " AND o.organizationId = ic.distributorId "+
-                " AND ic.distributorId = "+serviceProvider;
+                " WHERE inp.inputId = ic.inputId " +
+                " AND o.organizationId = ic.distributorId " +
+                " AND ic.distributorId = " + serviceProvider;
         String userConstraint = "";
         serviceInputsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+serviceInputsQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM (" + serviceInputsQuery + ") as tbl";
 
-         /*query for number of locations that the distributor has*/
+        /*query for number of locations that the distributor has*/
         String linkedServices = "SELECT COUNT(*) as links FROM services_catalog sc " +
                 " WHERE sc.serviceId = ? " +
-                " AND sc.registerId = ? "+
+                " AND sc.registerId = ? " +
                 " AND sc.active = true ";
 
 
@@ -71,10 +71,10 @@
         //and limit statements
         serviceInputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         int links = 0;
-        String inputName,creationTime,unitPrice,organizationName;
-        long inputCatalogId = 0,inputId = 0;
+        String inputName, creationTime, unitPrice, organizationName;
+        long inputCatalogId = 0, inputId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -93,12 +93,12 @@
 
             linkedServicesPreparedStatement.setLong(1, serviceId);
             linkedServicesPreparedStatement.setLong(2, inputId);
-            myLocationCntResult =  linkedServicesPreparedStatement.executeQuery();
-            while(myLocationCntResult.next()){
+            myLocationCntResult = linkedServicesPreparedStatement.executeQuery();
+            while (myLocationCntResult.next()) {
                 links = myLocationCntResult.getInt("links");
             }
 
-            if (links>0) {
+            if (links > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 checked = 1;
             } else {
@@ -125,7 +125,7 @@
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>" + checked + "</cell>");
             out.println("</row>");
             number++;
         }

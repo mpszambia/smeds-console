@@ -98,10 +98,10 @@
         stateMap["AVAILABILITY"] = "Available Stock";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PROVINCE', 'obj', 'Provincial'),
-                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-                new Array('AVAILABILITY', 'obj', 'Available Stock')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PROVINCE', 'obj', 'Provincial'),
+            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+            new Array('AVAILABILITY', 'obj', 'Available Stock')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -159,19 +159,16 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadSubLocationGrid();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

@@ -1,4 +1,3 @@
-
 <%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
@@ -13,9 +12,9 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
 <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
@@ -29,15 +28,15 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
+    pageContext.setAttribute("pageColor", pageColor);
 
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -53,7 +52,7 @@
          src="<c:url value="/images/icons/refresh.png"/>"
          alt="refresh the charts"
          width="24"
-         height="24" >
+         height="24">
 </div>
 
 <%--first row of charts here--%>
@@ -72,15 +71,15 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
+    var volumeChart, completedPercentageChart, fulfilledChart, overSpillChart, regDisChart, cicoChart, wiwoChart;
     var locationVolumeChart, globalTransactionsChart, yearVolumeChart, provinceVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
-    function changeBackColor(element,state){
-        if(state){
+    function changeBackColor(element, state) {
+        if (state) {
             element.style.backgroundColor = '#fff2a6';
-        }else{
+        } else {
             element.style.backgroundColor = '${pageColor}';
 
         }
@@ -89,62 +88,62 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     /**
      *
      */
-    function loadCharts(){
+    function loadCharts() {
         loadGlobalTransactionsChart();
     }
 
-    function refreshCharts(){
+    function refreshCharts() {
         loadGlobalTransactionsChart();
 
     }
 
-    function loadGlobalTransactionsChart(){
-        if(globalTransactionsChart){
+    function loadGlobalTransactionsChart() {
+        if (globalTransactionsChart) {
             globalTransactionsChart.destructor();
         }
-        globalTransactionsChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"global_transactions_chart_container",
-            value:"#volume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#volume#",
+        globalTransactionsChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "global_transactions_chart_container",
+            value: "#volume#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#volume#",
             tooltip: "",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
+            xAxis: {
                 title: "Transaction Class",
                 template: "#class#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:20000,
-                step:5000,
-                title:"&nbsp;&nbsp;Volume",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 20000,
+                step: 5000,
+                title: "&nbsp;&nbsp;Volume",
+                lines: true
             }
 
 
         });
 
         //globalTransactionsChart.attachEvent("onItemClick", );
-        globalTransactionsChart.load("<c:url value="transactions_data.jsp" />","xml");
+        globalTransactionsChart.load("<c:url value="transactions_data.jsp" />", "xml");
     }
 
-    
+
 </script>
 
 </body>

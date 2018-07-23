@@ -65,7 +65,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.width/2.25;
+        var width = screen.width / 2.25;
         layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -93,10 +93,10 @@
         stateMap["AVAILABILITY"] = "Available Stock";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PROVINCE', 'obj', 'Provincial'),
-                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-                new Array('AVAILABILITY', 'obj', 'Available Stock')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PROVINCE', 'obj', 'Provincial'),
+            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+            new Array('AVAILABILITY', 'obj', 'Available Stock')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -130,6 +130,7 @@
 
         return true;
     }
+
     /**
      *
      * @param itemId
@@ -140,6 +141,7 @@
             searchSchemes(searchValue);
         }
     }
+
     /**
      *
      * @param searchValue
@@ -156,26 +158,22 @@
 
         switch (buttonId) {
 
-            case 'btnAdd' :
-            {
+            case 'btnAdd' : {
                 loadAddCommodityCatalogForm();
             }
                 break;
 
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadCommoditiesCatalogGrid();
                 loadNoContext();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchSchemes(searchValue);

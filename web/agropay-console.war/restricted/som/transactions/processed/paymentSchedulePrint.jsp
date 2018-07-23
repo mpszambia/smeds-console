@@ -224,9 +224,11 @@
                     <td align="right" class="tdFormat"><fmt:formatNumber value="${beneficiary.daysWorked}"
                                                                          pattern="${numberFormat}"/></td>
                     <td align="right" class="tdFormat"><fmt:formatNumber value="${beneficiary.totalAmount}"
-                                                                         pattern="${numberFormat}" minFractionDigits="${decimalPlaces}"/></td>
+                                                                         pattern="${numberFormat}"
+                                                                         minFractionDigits="${decimalPlaces}"/></td>
                     <td align="right" class="tdFormat"><fmt:formatNumber value="${transferFee}"
-                                                                         pattern="${numberFormat}" minFractionDigits="${decimalPlaces}"/></td>
+                                                                         pattern="${numberFormat}"
+                                                                         minFractionDigits="${decimalPlaces}"/></td>
                     <td align="right" class="tdFormat"><fmt:formatNumber
                             value="${(transferFee + beneficiary.totalAmount)}"
                             pattern="${numberFormat}" minFractionDigits="${decimalPlaces}"/></td>

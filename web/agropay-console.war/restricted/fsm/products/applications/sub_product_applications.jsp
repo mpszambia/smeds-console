@@ -78,7 +78,7 @@
     }
 
     function setupModuleContentPane(layout) {
-        var width = screen.availWidth*0.6;
+        var width = screen.availWidth * 0.6;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
         layout.cells("a").setWidth(width);
@@ -110,10 +110,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -133,10 +133,10 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-       /* toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
-                "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
+        /* toolbar.addSeparator("sep", 7);
+         toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
+                 "agropay_receipt_add.png");
+         toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
 
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
@@ -176,25 +176,21 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadSubOrderGrid();
             }
                 break;
 
-            case 'btnCreateReceipt' :
-            {
+            case 'btnCreateReceipt' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="purchasesReceiptForm.jsp"/> ");
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);
@@ -208,7 +204,7 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?purchaseId=" + prcnId);
     }
 
-    function displayPrcnPDF(prcnId){
+    function displayPrcnPDF(prcnId) {
         var url = "${persistenceUrl}" + prcnId;
 
         dhxLayoutCenter.cells("b").attachURL(url);

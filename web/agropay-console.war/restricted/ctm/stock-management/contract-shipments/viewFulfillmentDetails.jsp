@@ -73,6 +73,7 @@
     <script type="text/javascript">
 
         var myToolbar;
+
         function doOnLoad() {
             myToolbar = new dhtmlXToolbarObject({
                 parent: "toolbarObj"
@@ -96,11 +97,11 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnAuthorizeShipment' :{
+                case 'btnAuthorizeShipment' : {
                     authorizeTransfer();
                 }
                     break;
-                case 'btnApproveShipment' :{
+                case 'btnApproveShipment' : {
                     reviewedTransfer();
                 }
                     break;
@@ -108,14 +109,14 @@
             }
         }
 
-        function authorizeTransfer(){
-            document.getElementById("action").value='${approvalGranted}';
+        function authorizeTransfer() {
+            document.getElementById("action").value = '${approvalGranted}';
             submitForm();
         }
 
-        function reviewedTransfer(){
+        function reviewedTransfer() {
 
-            document.getElementById("action").value='${reviewApproved}';
+            document.getElementById("action").value = '${reviewApproved}';
             submitForm();
         }
 
@@ -124,7 +125,7 @@
         //3. Loading Order is in a state of PENDING-COLLECTION
         function submitForm() {
             var actionValue = document.getElementById("action").value;
-            var url = '<c:url value="actions/actionAuthorizeShipment.jsp"/>?stockMovementId=${stockMovement.stockMovementId}&action='+actionValue;
+            var url = '<c:url value="actions/actionAuthorizeShipment.jsp"/>?stockMovementId=${stockMovement.stockMovementId}&action=' + actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -143,7 +144,8 @@
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
+<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0"
+      topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolbarObj"></div>
 <input type="hidden" id="stockMovementId" name="stockMovementId" value="${stockMovement.stockMovementId}"/>

@@ -17,8 +17,8 @@
 <%
     // set content type and xml tag
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -45,24 +45,24 @@
         if (schemeRegisteredInputs) {
             catalogQuery = "SELECT  o.organizationName, ip.*, sp.schemeCost,sp.allocationQty, pt.productType as typeOfInput " +
                     " FROM inputs ip, organizations o,product_types pt, scheme_inputs sp  " +
-                    " WHERE o.organizationId = ip.productOwner  "+
-                    " AND sp.productId = ip.inputId  "+
+                    " WHERE o.organizationId = ip.productOwner  " +
+                    " AND sp.productId = ip.inputId  " +
                     " AND pt.typeId = ip.inputType " +
-                    " AND sp.schemeId =  "+schemeId;
+                    " AND sp.schemeId =  " + schemeId;
         } else {
             catalogQuery = "SELECT ip.*,o.organizationName, pt.productType as typeOfInput" +
                     " FROM scheme_organizations so, organizations o,product_types pt, inputs ip " +
                     " WHERE so.organizationId = o.organizationId " +
                     " AND ip.productOwner = o.organizationId " +
                     " AND pt.typeId = ip.inputType " +
-                    " AND so.schemeId = " +schemeId+
+                    " AND so.schemeId = " + schemeId +
                     " AND ip.inputId NOT IN (SELECT sp.productId FROM scheme_inputs sp)";
         }
         String userConstraint = "";
         catalogQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+catalogQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + catalogQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -89,7 +89,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
         long inputId;
-        String inputName, productType, unitPrice="0",schemeCost = "0",allocationQty="0", organizationName;
+        String inputName, productType, unitPrice = "0", schemeCost = "0", allocationQty = "0", organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -99,7 +99,7 @@
             productType = resultSet.getString("typeOfInput");
             organizationName = resultSet.getString("organizationName");
             unitPrice = resultSet.getString("unitPrice");
-            if(schemeRegisteredInputs) {
+            if (schemeRegisteredInputs) {
                 schemeCost = resultSet.getString("schemeCost");
                 allocationQty = resultSet.getString("allocationQty");
             }
@@ -124,7 +124,7 @@
             out.println("<cell>");
             out.println(unitPrice);
             out.println("</cell>");
-            if(schemeRegisteredInputs){
+            if (schemeRegisteredInputs) {
                 out.println("<cell>");
                 out.println(schemeCost);
                 out.println("</cell>");

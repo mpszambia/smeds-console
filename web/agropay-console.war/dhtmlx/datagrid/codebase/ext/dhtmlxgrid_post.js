@@ -13,11 +13,11 @@ dhtmlXGridObject.prototype.post = function (url, post, call, type) {
     ;
     type = type || "xml";
     post = post || "";
-    if (!this.xmlFileUrl)this.xmlFileUrl = url;
+    if (!this.xmlFileUrl) this.xmlFileUrl = url;
     this._data_type = type;
     this.xmlLoader.onloadAction = function (that, b, c, d, xml) {
         xml = that["_process_" + type](xml);
-        if (!that._contextCallTimer)that.callEvent("onXLE", [that, 0, 0, xml]);
+        if (!that._contextCallTimer) that.callEvent("onXLE", [that, 0, 0, xml]);
         if (call) {
             call();
             call = null;

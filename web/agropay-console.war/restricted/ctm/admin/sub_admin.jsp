@@ -43,7 +43,7 @@
     var dhxAccordFunctions;
     var dhtmlxWindow;
     var dhxDataGridView;
-    var gridWidth  = "265";
+    var gridWidth = "265";
     var contextUrl = "<c:url value="NoContext.jsp"/>";
 
     function setupLayout() {
@@ -66,7 +66,7 @@
     }
 
     function setupAdminFunctions() {
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/ctm/admin/adminFunctionsDisplay.jsp?gridWidth="/>"+gridWidth);
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="/restricted/ctm/admin/adminFunctionsDisplay.jsp?gridWidth="/>" + gridWidth);
     }
 
     function displayFunction(functionUrl) {

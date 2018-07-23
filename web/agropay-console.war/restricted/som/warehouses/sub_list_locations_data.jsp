@@ -18,8 +18,8 @@
 <%
     //testing git upload
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -41,8 +41,8 @@
     try {
         String ordersQuery =
                 " SELECT l.*, p.name, t.name, sl.qty FROM locations l, provinces p, towns t, stock_levels sl " +
-                "WHERE l.province = p.provinceId " +
-                "AND l.town = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
+                        "WHERE l.province = p.provinceId " +
+                        "AND l.town = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
         String userConstraint = "";
         ordersQuery += userConstraint;
 
@@ -54,8 +54,8 @@
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-            if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%"+fieldValue+"%' ";
+        if (!fieldValue.equals("")) {
+            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%" + fieldValue + "%' ";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -76,7 +76,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(ordersQuery);
         String locationId = null;
-        String locationName,locationCode, city,province, qty;
+        String locationName, locationCode, city, province, qty;
         long loadId;
         boolean active = false;
         int capacity, minimum, maximum;

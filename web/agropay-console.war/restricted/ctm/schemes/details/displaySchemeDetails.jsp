@@ -12,7 +12,7 @@
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
     RestResponse<Scheme> restResponse = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId);
     Scheme scheme = new Scheme();
-    if(restResponse.isSuccess()){
+    if (restResponse.isSuccess()) {
         scheme = restResponse.getPayload();
     }
 
@@ -24,7 +24,7 @@
     List<AgroDealer> agroDealers = new ArrayList<AgroDealer>();
     Set<Organization> all = scheme.getSchemeParticipants();
     for (Organization organization : all) {
-        if(organization!=null) {
+        if (organization != null) {
             if (organization.getOrganizationType() == OrganizationType.BANK) {
                 banks.add((Bank) organization);
             } else if (organization.getOrganizationType() == OrganizationType.AIS) {
@@ -78,7 +78,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -89,8 +90,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -99,7 +102,8 @@
 
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
+        var dhxTabbar, applicationLayout, dhtmlxWin, dhxWins, dhxSatelliteDataGridView, dhxBranchesDataGridView,
+            dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -115,8 +119,8 @@
         }
 
 
-        function createNewLocation(agroDealerId){
-            if(agroDealerId>0){
+        function createNewLocation(agroDealerId) {
+            if (agroDealerId > 0) {
                 //save this field
                 var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -133,7 +137,7 @@
                             if (code == 0) {
                                 //update successful, refresh satellite grid
                                 reloadMe(agroDealerId);
-                            }else{
+                            } else {
                                 //not successful with update, notify user
                             }
                         }
@@ -144,24 +148,24 @@
                 ajaxRequest.send(null);
                 moduleProgressOn();
 
-            }else{
+            } else {
                 alert("Enter a value for this field.");
             }
         }
 
-        function reloadMe(agroDealerId){
+        function reloadMe(agroDealerId) {
             parent.displayDealerDetails(agroDealerId);
         }
 
-        function saveFieldValue(field){
+        function saveFieldValue(field) {
             var fieldValue = field.value;
             var fieldName = field.id;
-            if(fieldValue.length>0){
+            if (fieldValue.length > 0) {
                 disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
+                if (ifFieldValueChanged(field, "tempField")) {
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -175,9 +179,9 @@
                                 if (code == 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
+                                    updateHtmlField(field, newValue, "Html");
                                     //moduleProgressOff();
-                                }else{
+                                } else {
                                     //not successful with update, notify user
                                 }
                             }
@@ -185,7 +189,7 @@
                     };
                     ajaxRequest.open("GET", submitUrl, true);
                     ajaxRequest.send(null);
-                }else{
+                } else {
                     alert("Enter a value for this field.");
                 }
             }
@@ -217,7 +221,8 @@
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
+<body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"
+      background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
 <input type="hidden" id="tempField" name="tempField" value="0"/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
@@ -227,13 +232,14 @@
                     <td>
                         <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                             <tr>
-                                <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
+                                <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>"
+                                                                 width="30"
                                                                  height="22"></td>
                                 <td colspan="4" width="100%"><b>${scheme.schemeName} details.</b></td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
+                                <td valign="top" colspan="4">
                                     <ul>
                                         <li><b>Scheme Owner:</b> ${schemeOwner.organizationName}</li>
                                         <li>Scheme Code: ${scheme.schemeCode}</li>
@@ -244,7 +250,7 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" >
+                                <td valign="top">
                                     <b>Scheme Participants:</b>
                                     <BR>
                                     <b>Banks:</b>
@@ -254,7 +260,7 @@
                                         </c:forEach>
                                     </ul>
                                 </td>
-                                <td valign="top" >
+                                <td valign="top">
                                     <BR>
                                     <b>Input Suppliers:</b>
                                     <ul>
@@ -263,7 +269,7 @@
                                         </c:forEach>
                                     </ul>
                                 </td>
-                                <td valign="top" >
+                                <td valign="top">
                                     <BR>
                                     <b>Agro-dealers:</b>
                                     <ul>
@@ -272,7 +278,7 @@
                                         </c:forEach>
                                     </ul>
                                 </td>
-                                <td valign="top" >
+                                <td valign="top">
                                     <BR>
                                     <b>Farmers:</b>
                                     <ul>

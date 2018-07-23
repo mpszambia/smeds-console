@@ -20,8 +20,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -44,7 +44,7 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String organizationQuery = "SELECT * FROM organizations o where o.organizationType = '"+ OrganizationType.AIS.getType()+"'";
+        String organizationQuery = "SELECT * FROM organizations o where o.organizationType = '" + OrganizationType.AIS.getType() + "'";
         String userConstraint = "";
         organizationQuery += userConstraint;
 
@@ -76,7 +76,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationQuery);
         long organizationId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         String organizationName, description, organizationCode;
         String contextPath = application.getContextPath();
         Boolean active;

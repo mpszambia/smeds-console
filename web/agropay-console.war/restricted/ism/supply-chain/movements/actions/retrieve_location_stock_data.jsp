@@ -15,14 +15,14 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     ResultSet resultSet = null;
     String output = "-4|Unknown error.";
-    Long locationId  = Long.valueOf(request.getParameter("locationId"));
-    Long selectedProductId  = Long.valueOf(request.getParameter("selectedProductId"));
+    Long locationId = Long.valueOf(request.getParameter("locationId"));
+    Long selectedProductId = Long.valueOf(request.getParameter("selectedProductId"));
     connection = DatabaseConnector.getConnection();
 
     String stockLevelQuery = " select sl.qty from stock_levels sl " +
@@ -31,17 +31,17 @@
 
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;
-    try{
+    try {
         stockPreparedStatement = connection.prepareStatement(stockLevelQuery);
         stockPreparedStatement.setLong(1, locationId);
         stockPreparedStatement.setLong(2, selectedProductId);
         resultSet = stockPreparedStatement.executeQuery();
         output = "0|";
-        while(resultSet.next()){
+        while (resultSet.next()) {
             qty = resultSet.getInt("qty");
         }
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     } finally {
 
@@ -61,7 +61,7 @@
         }
 
     }
-    output = output+qty;
+    output = output + qty;
     out.print(output);
 
 %>

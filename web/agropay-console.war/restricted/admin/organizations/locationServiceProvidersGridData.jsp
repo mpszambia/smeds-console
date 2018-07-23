@@ -16,9 +16,9 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <%
-   // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    // set content type and xml tag
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -36,31 +36,30 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
 
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String serviceProviderQuery = "SELECT sl.businessLinkId, l.locationName,b.organizationCode, bb.locationName, sl.ServicesType,bb.active " +
                 " FROM locations l, locations bb, organizations b, business_links sl " +
-                " WHERE sl.recipientId = " +locationId+
+                " WHERE sl.recipientId = " + locationId +
                 " AND bb.locationId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.organizationId = bb.parentOrganizationId " +
-                " AND sl.ServicesType = '"+ServicesType.getType()+"'";
+                " AND sl.ServicesType = '" + ServicesType.getType() + "'";
         String userConstraint = "";
         serviceProviderQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
                 " FROM locations l,organizations b, locations bb, business_links sl " +
-                " WHERE sl.recipientId = " +locationId+
+                " WHERE sl.recipientId = " + locationId +
                 " AND bb.locationId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.organizationId = bb.parentOrganizationId " +
-                " AND sl.ServicesType = '"+ServicesType.getType()+"'";
+                " AND sl.ServicesType = '" + ServicesType.getType() + "'";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -86,7 +85,7 @@
         serviceProviderQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(serviceProviderQuery);
-        String img = null,branchName = null, locationName = null,bankName = null,type=null;
+        String img = null, branchName = null, locationName = null, bankName = null, type = null;
         boolean active = false;
         int number = 1;
         long businessLinkId = 0;

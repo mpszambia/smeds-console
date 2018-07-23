@@ -1,18 +1,17 @@
-
-function enableFieldEditing(fieldName){
+function enableFieldEditing(fieldName) {
     var field = document.getElementById(fieldName);
     field.style.display = "block";
     field.focus();
     //set it's value in the tempField for comparison purposes later
     var tempField = document.getElementById("tempField");
-    if(field.type.indexOf("select")>-1){
+    if (field.type.indexOf("select") > -1) {
         tempField.value = field.options[field.selectedIndex].value;//if a select field, then use the text
-    }else{
+    } else {
         tempField.value = field.value;//if a text field, use the value attribute
     }
 }
 
-function disableFieldEditing(field){
+function disableFieldEditing(field) {
     field.style.display = "none";
 }
 
@@ -27,19 +26,19 @@ function saveFieldOnEnter(evt, saveFieldValue) {
 }
 
 
-function updateHtmlField(field,newValue,suffix) {
+function updateHtmlField(field, newValue, suffix) {
     var fieldName = field.id;
     alert(fieldName);
-    var htmlField = document.getElementById(fieldName+suffix);
+    var htmlField = document.getElementById(fieldName + suffix);
     //now update the html value that the user sees
     htmlField.innerHTML = newValue;
 }
 
 
-function ifFieldValueChanged(field, tempField){
+function ifFieldValueChanged(field, tempField) {
     var newValue = field.value;
     var currentValue = document.getElementById(tempField).value;
-    if(currentValue==newValue){
+    if (currentValue == newValue) {
         return false;
     }
     return true;

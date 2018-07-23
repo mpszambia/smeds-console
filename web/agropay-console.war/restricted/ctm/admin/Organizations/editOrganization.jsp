@@ -8,7 +8,8 @@
 <util:noCache/>
 <html>
 <head>
-    <title><%=application.getInitParameter("applicationName")%> - Edit Location Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title><%=application.getInitParameter("applicationName")%> - Edit Location Information<c:forEach begin="1"
+                                                                                                      end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -41,6 +42,7 @@
                 parent.loadNoContext(contextUrl);
             }
         }
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");

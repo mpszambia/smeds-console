@@ -1,4 +1,3 @@
-
 <%@ page import="org.joda.time.DateTime" %>
 <%--
   Created by IntelliJ IDEA.
@@ -82,7 +81,7 @@
         return true;
     }
 
-    function refreshContractsGrid(){
+    function refreshContractsGrid() {
         setupTabbar();
         loadNoContext();
     }
@@ -99,7 +98,7 @@
 
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
-        var width = screen.availWidth*0.625;
+        var width = screen.availWidth * 0.625;
         layout.cells("a").setWidth(width);
         layout.cells("b").hideHeader();
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
@@ -124,26 +123,26 @@
         dhxTabbar.setTabActive('completedTab');
         dhxTabbar.setTabActive('currentTab');
         setActiveTab();
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedLoadingTab='+tabId+'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedLoadingTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }
 
-    function setActiveTab(){
+    function setActiveTab() {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedLoadingTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('completedTab')>-1){
+        var activeTab = '${cookie.LastViewedLoadingTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('completedTab') > -1) {
                 dhxTabbar.setTabActive('completedTab');
-            }else{
+            } else {
                 dhxTabbar.setTabActive('currentTab');
             }
-        }else{
+        } else {
             dhxTabbar.setTabActive('currentTab');
         }
         return true;
@@ -157,7 +156,7 @@
 
 
         var opts = new Array(
-                ['*', 'obj', 'ALL']
+            ['*', 'obj', 'ALL']
         );
 
 
@@ -181,7 +180,6 @@
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRegister', 8, "Register Contract", "add_button.png", "add_button_off.png");
         toolbar.setItemToolTip('btnRegister', 'Register a new contract on Agropay');
-
 
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -218,24 +216,20 @@
 
     function onButtonClick(buttonId) {
         switch (buttonId) {
-            case 'btnRegister' :
-            {
+            case 'btnRegister' : {
                 displayContractAddForm();
             }
                 break;
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refresh();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
 
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchContracts(searchValue);
@@ -245,14 +239,15 @@
         }
     }
 
-    function refresh(){
+    function refresh() {
         refreshContractsGrid();
         setActiveTab();
     }
 
-    function displayContractAddForm(){
+    function displayContractAddForm() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewContractForm.jsp?global=true"/>");
     }
+
     function displayContractProfile(contractId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="displayContractProfile.jsp"/>?contractId=" + contractId);
     }
@@ -277,8 +272,6 @@
     function moduleProgressOff() {
         parent.applicationProgressOff();
     }
-
-
 
 
 </script>

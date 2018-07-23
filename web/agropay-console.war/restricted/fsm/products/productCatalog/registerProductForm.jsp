@@ -51,7 +51,7 @@
         }
         List<Organization> fsp = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.FSP.getType()).getPayload().getValues();
         List<Organization> banks = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.BANK.getType()).getPayload().getValues();
-        List<Organization> organizations = new ArrayList<Organization>(banks.size()+fsp.size());
+        List<Organization> organizations = new ArrayList<Organization>(banks.size() + fsp.size());
         organizations.addAll(banks);
         organizations.addAll(fsp);
         pageContext.setAttribute("loanProducts", agrofinProductList);
@@ -88,7 +88,8 @@
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
-                                    <select onchange="adjustFormFields(this);" id="agrofinProductId" name="agrofinProductId" class="textfield_effect">
+                                    <select onchange="adjustFormFields(this);" id="agrofinProductId"
+                                            name="agrofinProductId" class="textfield_effect">
                                         <c:forEach items="${loanProducts}" var="loanProduct">
                                             <option value="${loanProduct.id}">${loanProduct.name}</option>
                                         </c:forEach>
@@ -121,10 +122,9 @@
 <script>
 
 
-
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
-            parent.  loadNoContext();
+            parent.loadNoContext();
         } else if (buttonId == 'btnSave') {
             createFinancialProduct();
         }
@@ -150,13 +150,13 @@
         frmValidator.EnableMsgsTogether();
     }
 
-    function createFinancialProduct(){
+    function createFinancialProduct() {
         var agrofinProductId, serviceProvider;
         agrofinProductId = document.getElementById("agrofinProductId").value;
         serviceProvider = document.getElementById("serviceProvider").value;
 
-        var urlParams = "?agrofinProductId="+agrofinProductId+"&serviceProvider="+serviceProvider+"&type=${param.type}";
-        var url = '<c:url value="actions/actionRegisterBankProduct.jsp"/>'+urlParams;
+        var urlParams = "?agrofinProductId=" + agrofinProductId + "&serviceProvider=" + serviceProvider + "&type=${param.type}";
+        var url = '<c:url value="actions/actionRegisterBankProduct.jsp"/>' + urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -167,10 +167,11 @@
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code!=0) {
+                    if (code != 0) {
                         alert(resultList[1]);
                     }
-                    parent.loadSchemeLoansGrid('');;
+                    parent.loadSchemeLoansGrid('');
+                    ;
                     parent.loadNoContext();
 
                 }
@@ -181,10 +182,10 @@
         ajaxRequest.send(null);
     }
 
-    function adjustFormFields(field){
+    function adjustFormFields(field) {
         var selectedServiceType = field.value;
-        if(selectedServiceType=='${commodityPurchasing}' || selectedServiceType=='${commoditySupply}'){
-           //hide the service unit and price fields
+        if (selectedServiceType == '${commodityPurchasing}' || selectedServiceType == '${commoditySupply}') {
+            //hide the service unit and price fields
             document.getElementById("unitPrice").disabled = true;
             document.getElementById("serviceUnit").disabled = true;
             document.getElementById("unitPrice").value = "0";

@@ -33,14 +33,13 @@
         Boolean requiresLoadingOrder = Boolean.valueOf(request.getParameter("i"));
 
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
-        RestResponse<StockMovement> restResponse = businessResource.createStockTransfer(createdBy,supplyContractId,transferFrom,transferTo,qty,stockMovementType,agropayModule,productId,requiresLoadingOrder);
+        RestResponse<StockMovement> restResponse = businessResource.createStockTransfer(createdBy, supplyContractId, transferFrom, transferTo, qty, stockMovementType, agropayModule, productId, requiresLoadingOrder);
         BankConfirmationList bankConfirmationList = null;
-        if(restResponse.isSuccess()){
-            output ="0|"+restResponse.getMessage();
+        if (restResponse.isSuccess()) {
+            output = "0|" + restResponse.getMessage();
         }
 
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

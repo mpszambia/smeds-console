@@ -8,9 +8,9 @@ function eXcell_context(cell) {
     if (cell) {
         this.cell = cell;
         this.grid = this.cell.parentNode.grid;
-        if (!this.grid._sub_context)return;
+        if (!this.grid._sub_context) return;
         this._sub = this.grid._sub_context[cell._cellIndex];
-        if (!this._sub)return;
+        if (!this._sub) return;
         this._sindex = this._sub[1];
         this._sub = this._sub[0];
     }
@@ -52,7 +52,7 @@ dhtmlXGridObject.prototype.setSubContext = function (ctx, s_index, t_index) {
         ctx.hideContextMenu();
         return true;
     });
-    if (!this._sub_context)this._sub_context = [];
+    if (!this._sub_context) this._sub_context = [];
     this._sub_context[s_index] = [ctx, t_index];
     ctx.hideContextMenu();
 };//(c)dhtmlx ltd. www.dhtmlx.com

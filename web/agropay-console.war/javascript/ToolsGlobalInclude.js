@@ -15,24 +15,21 @@ function eventCheck() {
     var dragable = getVal(evEl, "dragOp", "true");
 
     switch (tmpType) {
-        case "selectstart":
-        {
+        case "selectstart": {
             if (srcTag != "input" && srcTag != "textarea" && !selectable) {
                 window.event.returnValue = false;
             }
         }
             break;
 
-        case "dragstart":
-        {
+        case "dragstart": {
             if (srcTag != "a" && srcTag != "input" && srcTag != "textarea" && !dragable) {
                 window.event.returnValue = false;
             }
         }
             break;
 
-        case "contextmenu":
-        {
+        case "contextmenu": {
             if (selectable) {
                 if (document.selection.type.toLowerCase() != "text") {
                     window.event.returnValue = false;
@@ -44,8 +41,7 @@ function eventCheck() {
         }
             break;
 
-        case "click":
-        {
+        case "click": {
             if (srcTag == "input") {
                 if (lastObj != evEl) {
                     evEl.select();
@@ -57,20 +53,17 @@ function eventCheck() {
         }
             break;
 
-        case "mouseover":
-        {
+        case "mouseover": {
             window.status = "Done";
             return true;
         }
             break;
-        case "mousedown":
-        {
+        case "mousedown": {
             window.status = "Done";
             return true;
         }
             break;
-        case "mouseout":
-        {
+        case "mouseout": {
             window.status = "Done";
             return true;
         }

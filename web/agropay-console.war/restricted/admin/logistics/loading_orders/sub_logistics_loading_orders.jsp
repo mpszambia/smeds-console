@@ -101,10 +101,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -124,12 +124,12 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-     /*
-        toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
-                "label_shipment-add.png");
-        toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
-*/
+        /*
+           toolbar.addSeparator("sep", 7);
+           toolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
+                   "label_shipment-add.png");
+           toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
+   */
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
@@ -168,25 +168,21 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadSubOrderGrid();
             }
                 break;
 
-            case 'btnCreateTransfer' :
-            {
+            case 'btnCreateTransfer' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="requestTransferForm.jsp"/> ");
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

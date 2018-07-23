@@ -51,7 +51,7 @@
         }
 
         if (typeof options == 'function') {
-            options = { success: options };
+            options = {success: options};
         }
 
         var action = this.attr('action');
@@ -90,13 +90,13 @@
             for (n in options.data) {
                 if (options.data[n] instanceof Array) {
                     for (var k in options.data[n]) {
-                        a.push({ name: n, value: options.data[n][k] });
+                        a.push({name: n, value: options.data[n][k]});
                     }
                 }
                 else {
                     v = options.data[n];
                     v = $.isFunction(v) ? v() : v; // if value is fn, invoke it
-                    a.push({ name: n, value: v });
+                    a.push({name: n, value: v});
                 }
             }
         }
@@ -199,7 +199,7 @@
             var $io = $('<iframe id="' + id + '" name="' + id + '" src="' + s.iframeSrc + '" />');
             var io = $io[0];
 
-            $io.css({ position: 'absolute', top: '-1000px', left: '-1000px' });
+            $io.css({position: 'absolute', top: '-1000px', left: '-1000px'});
 
             var xhr = { // mock object
                 aborted: 0,
@@ -485,7 +485,7 @@
     $.fn.ajaxForm = function (options) {
         // in jQuery 1.3+ we can fix mistakes with the ready state
         if (this.length === 0) {
-            var o = { s: this.selector, c: this.context };
+            var o = {s: this.selector, c: this.context};
             if (!$.isReady && o.s) {
                 log('DOM not ready, queuing ajaxForm');
                 $(function () {

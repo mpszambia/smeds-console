@@ -8,8 +8,8 @@ dhtmlXGridObject.prototype._process_xmlA = function (xml) {
     if (!xml.doXPath) {
         var t = new dtmlXMLLoaderObject(function () {
         });
-        if (typeof xml == "string")t.loadXMLString(xml); else {
-            if (xml.responseXML)t.xmlDoc = xml; else
+        if (typeof xml == "string") t.loadXMLString(xml); else {
+            if (xml.responseXML) t.xmlDoc = xml; else
                 t.xmlDoc = {};
             t.xmlDoc.responseXML = xml;
         }
@@ -24,7 +24,7 @@ dhtmlXGridObject.prototype._process_xmlA = function (xml) {
     var rows = xml.doXPath(this.xml.row, top)
     var cr = parseInt(xml.doXPath("//" + this.xml.top)[0].getAttribute("pos") || 0);
     var total = parseInt(xml.doXPath("//" + this.xml.top)[0].getAttribute("total_count") || 0);
-    if (total && !this.rowsBuffer[total - 1])this.rowsBuffer[total - 1] = null;
+    if (total && !this.rowsBuffer[total - 1]) this.rowsBuffer[total - 1] = null;
     if (this.isTreeGrid()) {
         this._get_xml_data = this._get_xml_dataA;
         this._process_xml_row = this._process_xml_rowA;
@@ -32,9 +32,14 @@ dhtmlXGridObject.prototype._process_xmlA = function (xml) {
     }
     ;
     for (var i = 0; i < rows.length; i++) {
-        if (this.rowsBuffer[i + cr])continue;
+        if (this.rowsBuffer[i + cr]) continue;
         var id = rows[i].getAttribute("id") || this.uid();
-        this.rowsBuffer[i + cr] = {idd: id, data: rows[i], _parser: this._process_xml_rowA, _locator: this._get_xml_dataA };
+        this.rowsBuffer[i + cr] = {
+            idd: id,
+            data: rows[i],
+            _parser: this._process_xml_rowA,
+            _locator: this._get_xml_dataA
+        };
         this.rowsAr[id] = rows[i];
     }
     ;
@@ -46,8 +51,8 @@ dhtmlXGridObject.prototype._process_xmlB = function (xml) {
     if (!xml.doXPath) {
         var t = new dtmlXMLLoaderObject(function () {
         });
-        if (typeof xml == "string")t.loadXMLString(xml); else {
-            if (xml.responseXML)t.xmlDoc = xml; else
+        if (typeof xml == "string") t.loadXMLString(xml); else {
+            if (xml.responseXML) t.xmlDoc = xml; else
                 t.xmlDoc = {};
             t.xmlDoc.responseXML = xml;
         }
@@ -62,7 +67,7 @@ dhtmlXGridObject.prototype._process_xmlB = function (xml) {
     var rows = xml.doXPath(this.xml.row, top)
     var cr = parseInt(xml.doXPath("//" + this.xml.top)[0].getAttribute("pos") || 0);
     var total = parseInt(xml.doXPath("//" + this.xml.top)[0].getAttribute("total_count") || 0);
-    if (total && !this.rowsBuffer[total - 1])this.rowsBuffer[total - 1] = null;
+    if (total && !this.rowsBuffer[total - 1]) this.rowsBuffer[total - 1] = null;
     if (this.isTreeGrid()) {
         this._get_xml_data = this._get_xml_dataB;
         this._process_xml_row = this._process_xml_rowB;
@@ -70,9 +75,14 @@ dhtmlXGridObject.prototype._process_xmlB = function (xml) {
     }
     ;
     for (var i = 0; i < rows.length; i++) {
-        if (this.rowsBuffer[i + cr])continue;
+        if (this.rowsBuffer[i + cr]) continue;
         var id = rows[i].getAttribute("id") || this.uid();
-        this.rowsBuffer[i + cr] = {idd: id, data: rows[i], _parser: this._process_xml_rowB, _locator: this._get_xml_dataB };
+        this.rowsBuffer[i + cr] = {
+            idd: id,
+            data: rows[i],
+            _parser: this._process_xml_rowB,
+            _locator: this._get_xml_dataB
+        };
         this.rowsAr[id] = rows[i];
     }
     ;
@@ -86,7 +96,7 @@ dhtmlXGridObject.prototype._process_xml_rowA = function (r, xml) {
     for (var j = 0; j < this.columnIds.length; j++) {
         var cid = this.columnIds[j];
         var cellVal = r._attrs[cid] || "";
-        if (r.childNodes[j])r.childNodes[j]._attrs = {};
+        if (r.childNodes[j]) r.childNodes[j]._attrs = {};
         strAr.push(cellVal);
     }
     ;
@@ -101,24 +111,24 @@ dhtmlXGridObject.prototype._process_xml_rowB = function (r, xml) {
     r._attrs = this._xml_attrs(xml);
     if (this._ud_enabled) {
         var udCol = this.xmlLoader.doXPath("./userdata", xml);
-        for (var i = udCol.length - 1; i >= 0; i--)this.setUserData(udCol[i].getAttribute("name"), udCol[i].firstChild ? udCol[i].firstChild.data : "");
+        for (var i = udCol.length - 1; i >= 0; i--) this.setUserData(udCol[i].getAttribute("name"), udCol[i].firstChild ? udCol[i].firstChild.data : "");
     }
     ;
     for (var jx = 0; jx < xml.childNodes.length; jx++) {
         var cellVal = xml.childNodes[jx];
-        if (!cellVal.tagName)continue;
+        if (!cellVal.tagName) continue;
         var j = this.getColIndexById(cellVal.tagName);
         if (isNaN(j)) continue;
         var exc = cellVal.getAttribute("type");
-        if (exc)r.childNodes[j]._cellType = exc;
+        if (exc) r.childNodes[j]._cellType = exc;
         r.childNodes[j]._attrs = this._xml_attrs(cellVal);
         if (cellVal.getAttribute("xmlcontent")) {
-        } else if (cellVal.firstChild)cellVal = cellVal.firstChild.data; else cellVal = "";
+        } else if (cellVal.firstChild) cellVal = cellVal.firstChild.data; else cellVal = "";
         strAr[j] = cellVal;
     }
     ;
     for (var i = 0; i < r.childNodes.length; i++) {
-        if (!r.childNodes[i]._attrs)r.childNodes[i]._attrs = {}
+        if (!r.childNodes[i]._attrs) r.childNodes[i]._attrs = {}
     }
     ;
     this._fillRow(r, (this._c_order ? this._swapColumns(strAr) : strAr));
@@ -128,8 +138,8 @@ dhtmlXGridObject.prototype._get_xml_dataB = function (data, ind) {
     var id = this.getColumnId(ind);
     data = data.firstChild;
     while (true) {
-        if (!data)return "";
-        if (data.tagName == id)return (data.firstChild ? data.firstChild.data : "")
+        if (!data) return "";
+        if (data.tagName == id) return (data.firstChild ? data.firstChild.data : "")
         data = data.nextSibling;
     }
     ;

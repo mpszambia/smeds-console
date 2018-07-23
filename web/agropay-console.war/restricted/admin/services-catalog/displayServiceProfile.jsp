@@ -118,14 +118,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     var locationVolumeChart;
     var dhxTabbar, applicationLayout, dhtmlxWin, dhxWins,
-            dhxSatelliteDataGridView, dhxBranchesDataGridView,
-            dhxDetailsTab, dhxLayout;
+        dhxSatelliteDataGridView, dhxBranchesDataGridView,
+        dhxDetailsTab, dhxLayout;
     var dhxDashboardTab, dhxBeneficiariesTab, dhxPurchasingTab, dhxDisbursementsTab, dhxLoadingOrdersTab;
     var registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell, disbursementsCell,
-            purchasingCell, foldersCell, beneficiariesCell, loadingOrdersCell,
-            titleCell, loadedStockSubModules;
+        registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+        detailsCell, dashboardCell, disbursementsCell,
+        purchasingCell, foldersCell, beneficiariesCell, loadingOrdersCell,
+        titleCell, loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
 
@@ -290,7 +290,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.attachURL("<c:url value="service-commodities/serviceCommodityLinkages.jsp?serviceId=${param.serviceId}"/>");
     }
 
-  function setUpAssociatedFinancialServicesTab(name, tabbar) {
+    function setUpAssociatedFinancialServicesTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
@@ -364,6 +364,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             }
         });
     }
+
     /**
      *
      * @param rowID

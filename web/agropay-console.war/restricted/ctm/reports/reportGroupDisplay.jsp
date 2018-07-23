@@ -41,7 +41,7 @@
 
         addReportGroup("Detailed LFR Reports", "RG1", "Shows the total LFR details of each given plant by day");
         /*addReportGroup("Truck Reports", "RG2", "Shows various report on trucks");*/
-       /* addReportGroup("Prioritization Reports", "RG3", "Shows various report on trucks");*/
+        /* addReportGroup("Prioritization Reports", "RG3", "Shows various report on trucks");*/
         addReportGroup("Order Fulfillment Reports", "RG4", "Shows performance on loads");
         view.attachEvent("onItemClick", onItemClick);
     }

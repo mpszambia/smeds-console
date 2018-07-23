@@ -35,7 +35,7 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
         connection = DatabaseConnector.getConnection();
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
@@ -82,8 +82,8 @@
             out.println("<row id='" + regionId + "'>");
             out.println("<cell>");
             out.println("<![CDATA[<b>  " + regionOfDelivery.getRegionName() + "</b>" +
-                    "<br/> &nbsp; > Priority: " + regionOfDelivery.getPriority() +"</b>"+
-                    "<br/> &nbsp; > Created On: " + dateFormat.format(regionOfDelivery.getCreationTime()) +  "]]>");
+                    "<br/> &nbsp; > Priority: " + regionOfDelivery.getPriority() + "</b>" +
+                    "<br/> &nbsp; > Created On: " + dateFormat.format(regionOfDelivery.getCreationTime()) + "]]>");
             out.println("</cell>");
             out.println("</row>");
         }

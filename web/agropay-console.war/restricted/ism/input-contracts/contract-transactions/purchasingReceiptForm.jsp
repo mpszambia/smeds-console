@@ -205,7 +205,7 @@
                                                id="qtyInspected"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
 
                                 </tr>
@@ -222,7 +222,7 @@
                                                id="qtyReceived"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
 
                                 </tr>
@@ -260,7 +260,8 @@
                                         SELECT CONCAT(firstName,' ',lastName) as name, userId FROM users order by name
                                     </sql:query>
                                     <td width="60%">
-                                        <select id="inspectedBy" name="inspectedBy" size="1" tabindex="2" onchange="showToolBarItem('btnSave');">
+                                        <select id="inspectedBy" name="inspectedBy" size="1" tabindex="2"
+                                                onchange="showToolBarItem('btnSave');">
                                             <option value="" selected></option>
                                             <c:forEach items="${inspectorsResultSet.rows}" var="inspectorsData">
                                                 <option
@@ -283,12 +284,12 @@
 </body>
 <script>
 
-    function setCarrierName(field){
+    function setCarrierName(field) {
         var carrierNameField = document.getElementById("carrierName");
         carrierNameField.value = field.options[field.selectedIndex].text;
     }
 
-    function setBeneficiaryId(field){
+    function setBeneficiaryId(field) {
         var beneficiaryIdField = document.getElementById("beneficiaryId");
         beneficiaryIdField.value = field.options[field.selectedIndex].text;
     }
@@ -304,7 +305,7 @@
                 if (ajaxRequest.readyState === 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
-                    processBeneficiarySearchOutcome(xml,beneficiaryNrc)
+                    processBeneficiarySearchOutcome(xml, beneficiaryNrc)
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -314,7 +315,6 @@
     }
 
     function processBeneficiarySearchOutcome(beneficiaryData, nrc) {
-
 
 
         var beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
@@ -335,7 +335,7 @@
             setFormSpanFieldValue('r_name', tokens[4] + " " + tokens[5]);
             setFormSpanFieldValue('r_town', tokens[7]);
 
-        }else {
+        } else {
             //provide feedback to user
             beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
             beneficiaryNrc = document.getElementById("beneficiaryNrc");
@@ -386,6 +386,7 @@
     function blurField(field) {
         field.blur();
     }
+
     function setDocumentFieldValue(xmlObject, tag) {
         try {
             var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;

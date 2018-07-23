@@ -28,20 +28,20 @@
         Boolean register = Boolean.valueOf(request.getParameter("state"));
         RestResponse<BusinessLink> schemeBusinessLinkRestResponse = null;
         RestResponse<Long> creationResponse = null;
-        if(register) {
+        if (register) {
             //register this provider on the scheme
             creationResponse = schemeBusinessResource.registerOrganization(providerId, schemeId, currentUser.getUserId());
-            if(creationResponse.isSuccess()) {
+            if (creationResponse.isSuccess()) {
                 //create a new entry business link entry
                 output = "0|Success";
             } else {
                 //some disaster at the db end
                 output = "4|" + creationResponse.getMessage();
             }
-        }else{
+        } else {
             /*de-register from scheme*/
-            creationResponse =schemeBusinessResource.deRegisterOrganization(providerId,schemeId,currentUser.getUserId());
-            if(creationResponse.isSuccess()) {
+            creationResponse = schemeBusinessResource.deRegisterOrganization(providerId, schemeId, currentUser.getUserId());
+            if (creationResponse.isSuccess()) {
                 //create a new entry business link entry
                 output = "0|Success";
             } else {
@@ -49,8 +49,8 @@
                 output = "4|" + creationResponse.getMessage();
             }
         }
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     out.print(output);

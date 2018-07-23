@@ -17,8 +17,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -40,20 +40,19 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String prcnQuery =
                 " select prcnId,bclId, prcnNumber, prcnStatus,ba.accountNumber, p.productName, qtyReceived,cropValue, l.locationName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                " from produce_receipts pr, commodities p, locations l, beneficiaries b, beneficiary_mpower_accounts ba " +
-                " where p.commodityId = pr.commodityId " +
-                " AND pr.deliveredTo = l.locationId " +
-                " AND b.beneficiaryId = ba.beneficiaryId " +
-                " AND l.locationId = " +satelliteId +
-                " AND pr.deliveredBy = b.beneficiaryId "+
-                " AND pr.bclId < 1 ";
+                        " from produce_receipts pr, commodities p, locations l, beneficiaries b, beneficiary_mpower_accounts ba " +
+                        " where p.commodityId = pr.commodityId " +
+                        " AND pr.deliveredTo = l.locationId " +
+                        " AND b.beneficiaryId = ba.beneficiaryId " +
+                        " AND l.locationId = " + satelliteId +
+                        " AND pr.deliveredBy = b.beneficiaryId " +
+                        " AND pr.bclId < 1 ";
         String userConstraint = "";
         prcnQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = " select count(*) as cnt " +
-                " from ("+prcnQuery+") as tbl ";
-
+                " from (" + prcnQuery + ") as tbl ";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -81,9 +80,9 @@
         resultSet = statement.executeQuery(prcnQuery);
         boolean selected = true;
         long prcnId, qty, bclId;
-        double cropValue  = 0;
-        int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, locationName, nrc, beneficiaryName,accountNumber;
+        double cropValue = 0;
+        int number = Integer.parseInt(posStart) + 1;
+        String prcnNumber, productName, locationName, nrc, beneficiaryName, accountNumber;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -103,8 +102,8 @@
             beneficiaryName = resultSet.getString("beneficiaryName");
             prcnNumber = resultSet.getString("prcnNumber");
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
-            age = new Duration(receiptDate.getMillis(),now.getTime());
-            if (bclId>0) {
+            age = new Duration(receiptDate.getMillis(), now.getTime());
+            if (bclId > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -118,7 +117,7 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringCaseTag.title(locationName)+" Satellite");
+            out.println(StringCaseTag.title(locationName) + " Satellite");
             out.println("</cell>");
             out.println("<cell>");
             out.println(prcnNumber);
@@ -130,7 +129,7 @@
             out.println(qty);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(cropValue));
+            out.println("K" + CurrencyFormatter.format(cropValue));
             out.println("</cell>");
             out.println("<cell>");
             out.println(beneficiaryName);

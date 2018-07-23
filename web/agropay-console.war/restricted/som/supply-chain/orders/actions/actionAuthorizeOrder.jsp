@@ -15,18 +15,18 @@
     BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
     String html = "0|";
     try {
-        if(dualControlStatus==DualControlStatus.AUTHORIZATION_GRANTED) {
+        if (dualControlStatus == DualControlStatus.AUTHORIZATION_GRANTED) {
             restResponse = businessResource.authorizeInputOrder(inputOrderId, srcLocationId, currentUser.getUserId());
-            html = html+restResponse.getMessage();
-        }else if(dualControlStatus==DualControlStatus.APPROVAL_GRANTED){
-            restResponse = businessResource.approveInputOrder(inputOrderId,currentUser.getUserId());
-            html = html+restResponse.getMessage();
+            html = html + restResponse.getMessage();
+        } else if (dualControlStatus == DualControlStatus.APPROVAL_GRANTED) {
+            restResponse = businessResource.approveInputOrder(inputOrderId, currentUser.getUserId());
+            html = html + restResponse.getMessage();
         }
 
     } catch (Exception ex) {
         ex.printStackTrace();
-        html = "-1|"+ex.getMessage();
-    } finally{
+        html = "-1|" + ex.getMessage();
+    } finally {
         out.write(html);
     }
 

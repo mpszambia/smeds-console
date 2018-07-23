@@ -16,7 +16,7 @@
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
         Boolean create = Boolean.valueOf(request.getParameter("create"));
         Double catalogPrice = Double.valueOf(request.getParameter("catalogPrice"));
-        if(create) {
+        if (create) {
 
             Long inputId = Long.valueOf(request.getParameter("productId"));
             String inputDistributor = request.getParameter("inputDistributor");
@@ -33,9 +33,9 @@
             } else {
                 output = "1|" + restResponse.getMessage();
             }
-        }else{
+        } else {
             InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
-            RestResponse<Boolean> updateResponse = inputsResource.updateInputCatalogPrice(inputCatalog.getInputCatalogId(),catalogPrice);
+            RestResponse<Boolean> updateResponse = inputsResource.updateInputCatalogPrice(inputCatalog.getInputCatalogId(), catalogPrice);
             if (updateResponse.isSuccess()) {
                 output = "0|" + updateResponse.getMessage();
             } else {
@@ -44,7 +44,7 @@
         }
     } catch (Exception ex) {
         ex.printStackTrace();
-        output = "-1|"+ex.getMessage();
+        output = "-1|" + ex.getMessage();
     }
     out.print(output);
 %>

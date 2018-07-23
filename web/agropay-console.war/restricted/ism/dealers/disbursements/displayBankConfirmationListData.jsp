@@ -21,8 +21,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -44,7 +44,7 @@
 
         BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
         List<BankConfirmationList> bankConfirmationLists = bankConfirmationListResource.getAllPending().getPayload().getValues();
-        if(bankConfirmationLists==null){
+        if (bankConfirmationLists == null) {
             bankConfirmationLists = new ArrayList<BankConfirmationList>();
         }
 
@@ -88,8 +88,7 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
     }
 

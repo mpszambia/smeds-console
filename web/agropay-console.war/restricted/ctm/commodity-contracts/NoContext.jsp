@@ -45,7 +45,7 @@
                 <tr>
                     <td valign="top" width="40">
                         <img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" width="32"
-                                                     height="32"></td>
+                             height="32"></td>
                     <td width="100%"><b>Manages registered contracts between two parties.</b></td>
                 </tr>
                 <tr>

@@ -54,7 +54,7 @@
         String workPackagesQuery = "SELECT b.beneficiaryId,b.name,b.nrc,b.registrationDate,b.gender " +
                 "FROM produce_receipt_payments ps " +
                 "JOIN beneficiaries b ON ps.beneficiaryId = b.beneficiaryId " +
-                "WHERE  ps.latest = true AND b.latest = true " ;
+                "WHERE  ps.latest = true AND b.latest = true ";
         String groupBy = "GROUP BY b.beneficiaryId ";
         String orderBy = "ORDER BY TRIM(b.name) ";
 
@@ -63,7 +63,7 @@
 
 //            workPackagesQuery += " AND wp.state IN( " + WorkPackageStates.WP_ST_CREATED + "," + WorkPackageStates.WP_ST_SUBMITTED +","+ WorkPackageStates.WP_ST_APPROVED +","+ WorkPackageStates.WP_ST_DISAPPROVED + ") ";
 
-        workPackagesQuery += " AND (b.nrc LIKE '%"+searchValue+"%' OR b.name LIKE '%"+searchValue+"%') ";
+        workPackagesQuery += " AND (b.nrc LIKE '%" + searchValue + "%' OR b.name LIKE '%" + searchValue + "%') ";
         workPackagesQuery += groupBy;
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -87,7 +87,7 @@
         resultSet = statement.executeQuery(workPackagesQuery);
 
         long beneficiaryId;
-        String beneficiaryName,nrc, gender;
+        String beneficiaryName, nrc, gender;
         Timestamp registrationDate;
 
         SimpleDateFormat sdf = new SimpleDateFormat("MMM, d yyyy");
@@ -124,11 +124,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

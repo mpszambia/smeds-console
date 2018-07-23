@@ -6,7 +6,7 @@
 <html>
 <head>
     <title><c:out value="${param.title}"/> - QueueMaster Search <c:forEach begin="1"
-                                                                          end="200">&nbsp;</c:forEach></title>
+                                                                           end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style> BODY {
         border: 0;
@@ -17,6 +17,7 @@
     <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
     <script Language="javascript">
         alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
+
         function ProcessForm() {
             if (!top.opener) {
                 window.close();

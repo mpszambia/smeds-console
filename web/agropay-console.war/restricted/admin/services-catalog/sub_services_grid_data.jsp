@@ -17,8 +17,8 @@
 <%
     //testing git upload
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -57,11 +57,11 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND inp.serviceName like '%" + fieldValue + "%' OR it.typeName like '%"+fieldValue+"%' ";
+            String fieldConstraint = " AND inp.serviceName like '%" + fieldValue + "%' OR it.typeName like '%" + fieldValue + "%' ";
             productsQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+productsQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + productsQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -84,7 +84,7 @@
         long serviceId;
         boolean active = false;
         double unitPrice = 0;
-        int engagements=0,capacity, minimum, maximum;
+        int engagements = 0, capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -98,17 +98,17 @@
             unitPrice = resultSet.getDouble("unitPrice");
             creationTime = resultSet.getTimestamp("creationTime");
 
-            if(productType==ServicesType.BANKING ||productType==ServicesType.FINANCIAL  ) {
+            if (productType == ServicesType.BANKING || productType == ServicesType.FINANCIAL) {
                 serviceEngagementStatement.setLong(1, serviceId);
                 engagementSet = serviceEngagementStatement.executeQuery();
-            }else{
+            } else {
                 contractEngagementStatement.setLong(1, serviceId);
                 engagementSet = contractEngagementStatement.executeQuery();
             }
-            while(engagementSet.next()){
+            while (engagementSet.next()) {
                 engagements = engagementSet.getInt("engagements");
             }
-            if (engagements>0) {
+            if (engagements > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -130,7 +130,7 @@
             out.println(CurrencyFormatter.format(unitPrice,true));
             out.println("</cell>");*/
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(engagements,false));
+            out.println(CurrencyFormatter.format(engagements, false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));
@@ -146,14 +146,14 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(engagementSet!=null)
+            if (engagementSet != null)
                 engagementSet.close();
 
             if (statement != null)
                 statement.close();
-            if(contractEngagementStatement!=null)
+            if (contractEngagementStatement != null)
                 contractEngagementStatement.close();
-            if(serviceEngagementStatement!=null)
+            if (serviceEngagementStatement != null)
                 serviceEngagementStatement.close();
             if (connection != null)
                 connection.close();

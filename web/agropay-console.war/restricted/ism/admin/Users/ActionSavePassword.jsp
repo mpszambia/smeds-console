@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.console.security.web.SessionManager" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>

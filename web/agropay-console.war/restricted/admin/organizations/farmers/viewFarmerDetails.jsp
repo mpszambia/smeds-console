@@ -15,11 +15,11 @@
     try {
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
         RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(beneficiaryId);
-        if(registeredResponse.isSuccess()) {
+        if (registeredResponse.isSuccess()) {
             isRegisteredWithBank = registeredResponse.getPayload();
-            if(isRegisteredWithBank) {
+            if (isRegisteredWithBank) {
                 String mobileNumber = beneficiary.getActiveMobileNumber();
-                if(mobileNumber!=null) {
+                if (mobileNumber != null) {
                     RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByMobileNumber(mobileNumber);
                     if (completeAccountTransactions.isSuccess()) {
                         if (completeAccountTransactions.getPayload() != null) {
@@ -30,7 +30,7 @@
                     }
                 }
             }
-        }else{
+        } else {
             System.err.println("registeredResponse.getMessage() = " + registeredResponse.getMessage());
         }
 
@@ -148,7 +148,8 @@
                                 <b>Transaction History:</b>
                                 <hr/>
                                 <c:forEach items="${transactions}" var="transaction">
-                                    <li>&nbsp;&nbsp;${transaction.date} - ${transaction.transactionType.value} - ${transaction.transfer.transferDescription} - ${transaction.amount}</li>
+                                    <li>&nbsp;&nbsp;${transaction.date} - ${transaction.transactionType.value}
+                                        - ${transaction.transfer.transferDescription} - ${transaction.amount}</li>
                                 </c:forEach>
 
                             </ul>
@@ -189,14 +190,14 @@
     function onButtonClick(buttonId) {
         if (buttonId == 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
+        } else if (buttonId == 'btnRegister') {
             registerBankAccount()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerBankAccount(){
+    function registerBankAccount() {
         var url = '<c:url value="empower-account/ActionCreateMPowerAccount.jsp?beneficiaryId=${beneficiaryId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -209,9 +210,9 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var messageBoard = document.getElementById("MessageBoard");
-                    if(code==0) {
+                    if (code == 0) {
                         messageBoard.style.color = "green";
-                    }else{
+                    } else {
                         messageBoard.style.color = "red";
                     }
                     messageBoard.innerHTML = resultList[1];

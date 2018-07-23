@@ -20,8 +20,8 @@
 <%
     //testing git upload
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -43,22 +43,22 @@
     try {
         String locationQuery =
                 " SELECT l.*, p.provinceName, t.townName, sl.qty FROM locations l, provinces p, towns t, stock_levels sl, districts d " +
-                " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
+                        " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
+                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
         String userConstraint = "";
         locationQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount =
                 " SELECT COUNT(*) as cnt FROM locations l, provinces p, towns t, stock_levels sl, districts d " +
-                " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1 ";
+                        " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
+                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1 ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-            if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%"+fieldValue+"%' ";
+        if (!fieldValue.equals("")) {
+            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%" + fieldValue + "%' ";
             locationQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -79,10 +79,10 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationQuery);
         String locationId = null;
-        String locationName,locationCode, city,province;
+        String locationName, locationCode, city, province;
         long loadId;
         boolean active = false;
-        int qty,capacity, minimum, maximum;
+        int qty, capacity, minimum, maximum;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -99,7 +99,7 @@
             capacity = resultSet.getInt("capacity");
             minimum = resultSet.getInt("minLevel");
             maximum = resultSet.getInt("maxLevel");
-            if (qty>0) {
+            if (qty > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

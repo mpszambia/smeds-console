@@ -35,19 +35,17 @@
     String id = "";
     PriorityTable priorityTable = null;
     LoadFulfillmentRecord LoadFulfillmentRecord = null;
-    try{
+    try {
 
         id = request.getParameter("id");
         priorityTable = ConsoleApplicationCore.getInstance().getPriorityTableResource().getById(Long.valueOf(id)).getPayload();
-        LoadFulfillmentRecord =   ConsoleApplicationCore.getInstance().getLoadFulfillmentRecordResource().getLoadFulfillment(String.valueOf(priorityTable.getLfrId())).getPayload();
-    }
-    catch(Exception ex)
-    {
+        LoadFulfillmentRecord = ConsoleApplicationCore.getInstance().getLoadFulfillmentRecordResource().getLoadFulfillment(String.valueOf(priorityTable.getLfrId())).getPayload();
+    } catch (Exception ex) {
         ex.printStackTrace();
     }
 
-    pageContext.setAttribute("id",id);
-    pageContext.setAttribute("LoadFulfillmentRecord",LoadFulfillmentRecord);
+    pageContext.setAttribute("id", id);
+    pageContext.setAttribute("LoadFulfillmentRecord", LoadFulfillmentRecord);
 
 %>
 
@@ -78,6 +76,7 @@
 
 
     }
+
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }

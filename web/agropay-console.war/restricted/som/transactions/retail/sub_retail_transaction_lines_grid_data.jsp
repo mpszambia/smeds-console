@@ -20,8 +20,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -49,13 +49,13 @@
         String transactionsQuery =
                 "SELECT rti.*, inp.inputName FROM retail_transaction_items rti, inputs inp  " +
                         " WHERE inp.inputId = rti.productId  " +
-                        " AND rti.parentSaleId =  "+transactionId;
+                        " AND rti.parentSaleId =  " + transactionId;
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt " +
-                " from ("+transactionsQuery+") as tbl ";
+                " from (" + transactionsQuery + ") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -74,7 +74,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
 
         long lineItemId = 0;
-        String ulast,ufirst,first, last, saleType,productId;
+        String ulast, ufirst, first, last, saleType, productId;
         DateTime receiptDate;
         int quantity = 0;
         double unitPriceAtSale = 0;
@@ -106,10 +106,10 @@
             out.println(quantity);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(unitPriceAtSale,true));
+            out.println(CurrencyFormatter.format(unitPriceAtSale, true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(unitPriceAtSale*quantity,true));
+            out.println(CurrencyFormatter.format(unitPriceAtSale * quantity, true));
             out.println("</cell>");
             out.println("</row>");
         }

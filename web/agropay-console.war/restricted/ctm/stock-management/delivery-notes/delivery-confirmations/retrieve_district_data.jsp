@@ -13,8 +13,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -38,11 +38,11 @@
     try {
 
 
-        String districtQuery = "select * from districts d where d.provinceId = "+provinceId;
+        String districtQuery = "select * from districts d where d.provinceId = " + provinceId;
         String userConstraint = "";
         districtQuery += userConstraint;
 
-        String prcnCountQuery =  "SELECT COUNT(*) as prcnCount FROM produce_receipts pr, towns t, districts d, provinces p, locations l " +
+        String prcnCountQuery = "SELECT COUNT(*) as prcnCount FROM produce_receipts pr, towns t, districts d, provinces p, locations l " +
                 "WHERE pr.bclId < 0 " +
                 "AND pr.deliveredTo = l.locationId " +
                 "AND l.townId = t.townId " +
@@ -53,7 +53,7 @@
         districtPreparedStatement = connection.prepareStatement(prcnCountQuery);
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "select count(*) as cnt from districts d where d.provinceId = "+provinceId;
+        String sqlCount = "select count(*) as cnt from districts d where d.provinceId = " + provinceId;
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -71,7 +71,7 @@
 
         resultSet = statement.executeQuery(districtQuery);
         long districtId, qty;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         String districtName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
@@ -81,13 +81,13 @@
         while (resultSet.next()) {
             districtId = resultSet.getLong("districtId");
             districtName = resultSet.getString("districtName");
-            districtPreparedStatement.setLong(1,districtId);
+            districtPreparedStatement.setLong(1, districtId);
             prcnCountResultSet = districtPreparedStatement.executeQuery();
-            while(prcnCountResultSet.next()){
+            while (prcnCountResultSet.next()) {
                 prcnCount = prcnCountResultSet.getInt("prcnCount");
             }
 
-            if (prcnCount<1) {
+            if (prcnCount < 1) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -101,7 +101,7 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(districtName+" District");
+            out.println(districtName + " District");
             out.println("</cell>");
             out.println("<cell>");
             out.println(prcnCount);
@@ -119,13 +119,13 @@
             if (resultSet != null) {
                 resultSet.close();
             }
-            if(prcnCountResultSet!=null){
+            if (prcnCountResultSet != null) {
                 prcnCountResultSet.close();
             }
             if (statement != null) {
                 statement.close();
             }
-            if(districtPreparedStatement!=null){
+            if (districtPreparedStatement != null) {
                 districtPreparedStatement.close();
             }
             if (connection != null) {

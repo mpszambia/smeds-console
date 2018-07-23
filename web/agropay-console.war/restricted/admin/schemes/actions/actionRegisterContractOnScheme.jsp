@@ -27,19 +27,19 @@
         Long contractId = Long.valueOf(request.getParameter("contractId"));
         Boolean register = Boolean.valueOf(request.getParameter("state"));
         RestResponse<Long> creationResponse = null;
-        if(register) {
+        if (register) {
             //register this provider on the scheme
             creationResponse = schemeBusinessResource.registerContract(contractId, schemeId, currentUser.getUserId());
-            if(creationResponse.isSuccess()) {
+            if (creationResponse.isSuccess()) {
                 output = "0|Success";
             } else {
                 //some disaster at the db end
                 output = "4|" + creationResponse.getMessage();
             }
-        }else{
+        } else {
             /*de-register from scheme*/
-            creationResponse =schemeBusinessResource.deRegisterContract(contractId,schemeId,currentUser.getUserId());
-            if(creationResponse.isSuccess()) {
+            creationResponse = schemeBusinessResource.deRegisterContract(contractId, schemeId, currentUser.getUserId());
+            if (creationResponse.isSuccess()) {
                 //create a new entry business link entry
                 output = "0|Success";
             } else {
@@ -47,8 +47,8 @@
                 output = "4|" + creationResponse.getMessage();
             }
         }
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     System.out.println("currentUser = " + currentUser);

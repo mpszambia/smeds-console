@@ -29,7 +29,6 @@
     Service selectService = (Service) session.getAttribute(Service.class.getName());
 
 
-
     AgroFinResource agroFinResource = ConsoleApplicationCore.getInstance().getAgroFinResource();
     FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
     ServicesType servicesType = ServicesType.resolve(request.getParameter("servicesType"));
@@ -39,7 +38,7 @@
     //now we have the agent clients, now get their products
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -59,11 +58,11 @@
 
     try {
         List<FinancialProduct> financialProducts = new ArrayList<FinancialProduct>();
-        List<Contract> serviceContracts =   ConsoleApplicationCore.getInstance().getContractResource().getAllServiceContracts(selectService.getAgroServiceId()).getPayload().getValues();
+        List<Contract> serviceContracts = ConsoleApplicationCore.getInstance().getContractResource().getAllServiceContracts(selectService.getAgroServiceId()).getPayload().getValues();
         for (Contract serviceContract : serviceContracts) {
             System.out.println("serviceContract.toXML() ===>" + serviceContract.toXML());
             //get the contract products
-            if(serviceContract.getContractType()==ServicesType.AGENCY){
+            if (serviceContract.getContractType() == ServicesType.AGENCY) {
                 financialProducts.addAll(serviceContract.getFinancialProducts());
             }
         }
@@ -88,8 +87,8 @@
         // if this is the first query - get total number of records in the query result
         // Execute the query
         boolean state;
-        Long agroFinProductId,repayments,repaymentFrequency;
-        String accountNumber, productName,bankName,shortName,amortization,frequency;
+        Long agroFinProductId, repayments, repaymentFrequency;
+        String accountNumber, productName, bankName, shortName, amortization, frequency;
         Float annualInterestRate = null;
         FinancialProductType productType;
         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy HH:mm");
@@ -151,19 +150,18 @@
 
 
             out.println("<cell>");
-            out.println(repayments+" repayments");
+            out.println(repayments + " repayments");
             out.println("</cell>");
 
 
             out.println("<cell>");
-            out.println("Every "+repaymentFrequency+" "+frequency);
+            out.println("Every " + repaymentFrequency + " " + frequency);
             out.println("</cell>");
             out.println("</row>");
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
     }
 

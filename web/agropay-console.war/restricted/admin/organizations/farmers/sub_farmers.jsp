@@ -99,10 +99,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -160,31 +160,26 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadFarmersGrid();
             }
                 break;
 
-            case 'btnCreateBeneficiary' :
-            {
+            case 'btnCreateBeneficiary' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="createBeneficiaryForm.jsp"/> ");
             }
                 break;
 
-            case 'btnPrintAllFarmers' :
-            {
+            case 'btnPrintAllFarmers' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="printAllBeneficiary.jsp"/> ");
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchFarmers(searchValue);
@@ -195,7 +190,7 @@
     }
 
     function displayBeneficiaryDetails(beneficiaryId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?beneficiaryId=" + beneficiaryId+"&moduleIcon=${param.moduleIcon}");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?beneficiaryId=" + beneficiaryId + "&moduleIcon=${param.moduleIcon}");
     }
 
     function setFilterMode(filterMode) {
@@ -221,7 +216,6 @@
         dhxLayoutCenter.cells("b").progressOff();
 
     }
-
 
 
 </script>

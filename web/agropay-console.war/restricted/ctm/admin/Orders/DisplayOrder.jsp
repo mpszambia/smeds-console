@@ -71,7 +71,7 @@
     }
 
 
-    function reloadOrder(){
+    function reloadOrder() {
         reloadWindow();
     }
 

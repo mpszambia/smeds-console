@@ -35,7 +35,7 @@ dhtmlXGridObject.prototype.startFastOperations = function () {
     }
 };
 dhtmlXGridObject.prototype.stopFastOperations = function () {
-    if (!this._disF)return;
+    if (!this._disF) return;
     for (var i = this._disF.length - 1; i >= 0; i--) {
         this[this._disF[i]] = this._disA[i];
     }

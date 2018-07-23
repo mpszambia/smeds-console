@@ -50,12 +50,12 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String ofrQuery = " SELECT * FROM load_fulfillment_records lfr WHERE lfrNumber = '"+lfrNumber+"'";
+        String ofrQuery = " SELECT * FROM load_fulfillment_records lfr WHERE lfrNumber = '" + lfrNumber + "'";
         String userConstraint = "";
         ofrQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = " SELECT COUNT(*) as cnt FROM load_fulfillment_records lfr WHERE lfrNumber = '"+lfrNumber+"'";
+        String sqlCount = " SELECT COUNT(*) as cnt FROM load_fulfillment_records lfr WHERE lfrNumber = '" + lfrNumber + "'";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");

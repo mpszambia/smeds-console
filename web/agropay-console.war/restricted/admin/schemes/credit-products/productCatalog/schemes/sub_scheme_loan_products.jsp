@@ -11,7 +11,7 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%
     String productType = FinancialProductType.SCHEME_LOAN.getType();
-    pageContext.setAttribute("productType",productType);
+    pageContext.setAttribute("productType", productType);
 %>
 
 <util:noCache/>
@@ -37,13 +37,13 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
 
         function setupLayout() {
-            var cellWidth = screen.availWidth*0.5;
+            var cellWidth = screen.availWidth * 0.5;
 
             dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
             dhxModuleLayout.cells("a").hideHeader();
@@ -113,14 +113,12 @@
 
             switch (buttonId) {
 
-                case 'btnAdd' :
-                {
+                case 'btnAdd' : {
                     loadProductRegisterForm();
                 }
                     break;
 
-                case 'btnRefresh' :
-                {
+                case 'btnRefresh' : {
                     searchValue = '';
                     dhxToolbar.setValue('searchText', '');
                     loadSchemeLoansGrid(searchValue);
@@ -128,13 +126,11 @@
                 }
                     break;
 
-                case 'btnClose' :
-                {
+                case 'btnClose' : {
                     loadNoContext();
                 }
                     break;
-                default:
-                {
+                default: {
                     filterText = buttonId;
                     var searchValue = dhxToolbar.getValue("searchText");
                     searchSchemes(searchValue);
@@ -155,7 +151,7 @@
         }
 
         function displayProductLoans(rowId) {
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="productLoansGrid.jsp"/>?productId=' + rowId+'&productType=<%=FinancialProductType.SCHEME_LOAN.getType()%>');
+            dhxLayoutCenter.cells("b").attachURL('<c:url value="productLoansGrid.jsp"/>?productId=' + rowId + '&productType=<%=FinancialProductType.SCHEME_LOAN.getType()%>');
         }
 
     </script>

@@ -12,7 +12,8 @@ function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
     this.style = "dhtmlxdblcalendar";
     this.uid = 'sc&dblCal' + Math.round(1000000 * Math.random());
     this.numLoaded = 2;
-    this.options = {isWinHeader: false,
+    this.options = {
+        isWinHeader: false,
         headerText: 'dhtmlxDblCalendarObject',
         headerButtons: '',
 
@@ -23,7 +24,7 @@ function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
         msgToday: "Today",
         msgClear: "Clear"
     };
-    if (options)for (x in options)this.options[x] = options[x];
+    if (options) for (x in options) this.options[x] = options[x];
     this.entBox = document.createElement("TABLE");
     this.entBox.cellPadding = "0px";
     this.entBox.cellSpacing = "0px";
@@ -49,21 +50,21 @@ function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
     dhtmlxEventable(this);
     var self = this;
     if (typeof(contId) != 'string') this.con = contId; else this.con = document.getElementById(contId);
-    if (isAutoDraw)this.draw();
+    if (isAutoDraw) this.draw();
 };
 dhtmlXDblCalendarObject = dhtmlxDblCalendarObject;
 dhtmlxDblCalendarObject.prototype.setHeader = function (isVisible, isDrag, btnsOpt) {
     this.leftCalendar.options.isWinHeader = this.options.isWinHeader = isVisible;
     this.leftCalendar.options.isWinDrag = this.options.isWinDrag = isDrag;
-    if (btnsOpt)this.options.headerButtons = this.leftCalendar.options.headerButtons = btnsOpt;
-    if (this.isAutoDraw)this.drawHeader();
+    if (btnsOpt) this.options.headerButtons = this.leftCalendar.options.headerButtons = btnsOpt;
+    if (this.isAutoDraw) this.drawHeader();
 };
 dhtmlxDblCalendarObject.prototype.setYearsRange = function (minYear, maxYear) {
     var cs = [this.leftCalendar, this.rightCalendar];
     for (var ind = 0; ind < cs.length; ind++) {
         cs[ind].options.yearsRange = [parseInt(minYear), parseInt(maxYear)];
         cs[ind].allYears = [];
-        for (var i = minYear; i <= maxYear; i++)cs[ind].allYears.push(i);
+        for (var i = minYear; i <= maxYear; i++) cs[ind].allYears.push(i);
     }
 };
 dhtmlxDblCalendarObject.prototype.show = function () {
@@ -84,7 +85,7 @@ dhtmlxDblCalendarObject.prototype.createStructure = function () {
     this.setParent(this.con);
 };
 dhtmlxDblCalendarObject.prototype.draw = function () {
-    if (!this.parent)this.createStructure();
+    if (!this.parent) this.createStructure();
     this.drawHeader();
     this.leftCalendar.draw();
     this.rightCalendar.draw();
@@ -92,7 +93,7 @@ dhtmlxDblCalendarObject.prototype.draw = function () {
 };
 dhtmlxDblCalendarObject.prototype.loadUserLanguage = function (lang, userCBfunction) {
     this.numLoaded = 0;
-    if (userCBfunction)this.onLanguageLoaded = userCBfunction;
+    if (userCBfunction) this.onLanguageLoaded = userCBfunction;
     this.leftCalendar.loadUserLanguage(lang, this.languageLoaded);
     this.rightCalendar.loadUserLanguage(lang, this.languageLoaded);
 };
@@ -100,9 +101,9 @@ dhtmlxDblCalendarObject.prototype.languageLoaded = function (status) {
     var self = this._dblC;
     self.numLoaded++;
     if (self.numLoaded == 2) {
-        for (param in this.options)self.options[param] = this.options[param];
-        if (this.isAutoDraw)self.drawHeader();
-        if (self.onLanguageLoaded)self.onLanguageLoaded(status);
+        for (param in this.options) self.options[param] = this.options[param];
+        if (this.isAutoDraw) self.drawHeader();
+        if (self.onLanguageLoaded) self.onLanguageLoaded(status);
     }
 };
 dhtmlxDblCalendarObject.prototype.setParent = function (newParent) {
@@ -118,13 +119,13 @@ dhtmlxDblCalendarObject.prototype.setOnClickHandler = function (func) {
 dhtmlxDblCalendarObject.prototype.doOnCLeftClick = function (date) {
     date = new Date(date);
     this._dblC.rightCalendar.setSensitive(date, null);
-    if (this._dblC.doOnClick)this._dblC.doOnClick(date, this, "left");
+    if (this._dblC.doOnClick) this._dblC.doOnClick(date, this, "left");
     return true;
 };
 dhtmlxDblCalendarObject.prototype.doOnCRightClick = function (date) {
     date = new Date(date);
     this._dblC.leftCalendar.setSensitive(null, date);
-    if (this._dblC.doOnClick)this._dblC.doOnClick(date, this, "right");
+    if (this._dblC.doOnClick) this._dblC.doOnClick(date, this, "right");
     return true;
 };
 dhtmlxDblCalendarObject.prototype.setSensitive = function () {
@@ -132,10 +133,10 @@ dhtmlxDblCalendarObject.prototype.setSensitive = function () {
     this.leftCalendar.setSensitive(this.rightCalendar.date[0], null);
 };
 dhtmlxDblCalendarObject.prototype.minimize = function () {
-    if (!this.winHeader)return;
+    if (!this.winHeader) return;
     var tr = this.winHeader.parentNode.parentNode.nextSibling;
     tr.parentNode.parentNode.style.width = parseInt(tr.parentNode.parentNode.offsetWidth) + 'px';
-    if (tr)tr.style.display = (tr.style.display == 'none') ? 'block' : 'none';
+    if (tr) tr.style.display = (tr.style.display == 'none') ? 'block' : 'none';
 };
 dhtmlxDblCalendarObject.prototype.setDate = function (dateFrom, dateTo) {
     this.leftCalendar.setDate(dateFrom);
@@ -154,10 +155,11 @@ dhtmlxDblCalendarObject.prototype.setHolidays = function (dates) {
     this.leftCalendar.setHolidays(dates);
     this.rightCalendar.setHolidays(dates);
 };
+
 function dhtmlxCalendarObject(base, isAutoDraw, options) {
     if (typeof(base) == "object" && base.parent) {
         options = {};
-        for (i in base)options [i] = base [i];
+        for (i in base) options [i] = base [i];
     }
     ;
     this.isAutoDraw = base.autoDraw === false ? false : (isAutoDraw === false ? false : true)
@@ -196,7 +198,8 @@ function dhtmlxCalendarObject(base, isAutoDraw, options) {
     this.useIframe = true;
     this._c = this;
     dhtmlxEventable(this);
-    this.options = {btnPrev: "&laquo;",
+    this.options = {
+        btnPrev: "&laquo;",
         btnBgPrev: null,
         btnNext: "&raquo;",
         btnBgNext: null,
@@ -212,7 +215,8 @@ function dhtmlxCalendarObject(base, isAutoDraw, options) {
 
         isWinDrag: true
     };
-    defLeng = {langname: 'en-us',
+    defLeng = {
+        langname: 'en-us',
         dateformat: '%Y-%m-%d',
         monthesFNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         monthesSNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -225,176 +229,177 @@ function dhtmlxCalendarObject(base, isAutoDraw, options) {
         msgToday: "Today",
         msgClear: "Clear"
     };
-    if (!window.dhtmlxCalendarLangModules)window.dhtmlxCalendarLangModules = {};
+    if (!window.dhtmlxCalendarLangModules) window.dhtmlxCalendarLangModules = {};
     window.dhtmlxCalendarLangModules['en-us'] = defLeng;
-    if (window.dhtmlxCalendarObjects)window.dhtmlxCalendarObjects.push(this); else window.dhtmlxCalendarObjects = [this];
+    if (window.dhtmlxCalendarObjects) window.dhtmlxCalendarObjects.push(this); else window.dhtmlxCalendarObjects = [this];
     dhtmlxEvent(document.body, "click", function (ev) {
         for (var i = 0; i < window.dhtmlxCalendarObjects.length; i++) {
             var wCal = window.dhtmlxCalendarObjects [i];
-            if (wCal.con[0].nodeName == 'INPUT')wCal.hide()
+            if (wCal.con[0].nodeName == 'INPUT') wCal.hide()
         }
     });
-    for (lg in defLeng)this.options[lg] = defLeng[lg];
-    if (options)for (param in options)this.options[param] = options[param];
+    for (lg in defLeng) this.options[lg] = defLeng[lg];
+    if (options) for (param in options) this.options[param] = options[param];
     this.loadUserLanguage();
-    if (options)for (param in options)this.options[param] = options[param];
+    if (options) for (param in options) this.options[param] = options[param];
     this.allYears = Array();
     with (this.options)
-        for (var i = yearsRange[0]; i <= yearsRange[1]; i++)this.allYears.push(i);
-    if (this.isAutoDraw !== false)this.draw(options);
+        for (var i = yearsRange[0]; i <= yearsRange[1]; i++) this.allYears.push(i);
+    if (this.isAutoDraw !== false) this.draw(options);
     return this;
 };
 dhtmlXCalendarObject = dhtmlxCalendarObject;
-dhtmlxCalendarObject.prototype = {createStructure: function () {
-    var self = this;
-    if (!this.entObj.className)this.setSkin(this.skinName);
-    this.entObj.style.position = "relative";
-    if (this.options.isWinHeader) {
-        this.winHeader = document.createElement('DIV');
-        this.entObj.appendChild(this.winHeader);
-    }
-    ;
-    this.entBox = document.createElement("TABLE");
-    this.entBox.className = "entbox";
-    with (this.entBox) {
-        cellPadding = "0px";
-        cellSpacing = "0px";
-        width = '100%';
-    }
-    ;
-    this.entObj.appendChild(this.entBox);
-    var monthBox = this.entBox.insertRow(0).insertCell(0);
-    with (this.monthPan) {
-        cellPadding = "0px";
-        cellSpacing = "0px";
-        width = '100%';
-        align = 'center';
-    }
-    ;
-    this.monthPan.className = "dxcalmonth";
-    monthBox.appendChild(this.monthPan);
-    var dlabelBox = this.entBox.insertRow(1).insertCell(0);
-    dlabelBox.appendChild(this.dlabelPan);
-    with (this.dlabelPan) {
-        cellPadding = "0px";
-        cellSpacing = "0px";
-        width = '100%';
-        align = 'center';
-    }
-    ;
-    this.dlabelPan.className = "dxcaldlabel";
-    var daysBox = this.entBox.insertRow(2).insertCell(0);
-    daysBox.appendChild(this.daysPan);
-    with (this.daysPan) {
-        cellPadding = "1px";
-        cellSpacing = "0px";
-        width = '100%';
-        align = 'center';
-    }
-    ;
-    if (_isIE || _isKHTML)this.daysPan.className = "dxcaldays_ie"; else
-        this.daysPan.className = "dxcaldays";
-    this.daysPan.onmousemove = function (e) {
-        self.doHotKeys(e);
-    };
-    this.daysPan.onmouseout = function () {
-        self.endHotKeys();
-    };
-    if (typeof(this.contId) != 'string') {
-        if (!this.contId.nodeName) {
-            for (var i = 0; i < this.contId.length; i++) {
-                this.con[i] = document.getElementById(this.contId[i]);
-                this.selDate[i] = this.cutTime(new Date());
-                this.conInd[this.contId[i]] = i;
+dhtmlxCalendarObject.prototype = {
+    createStructure: function () {
+        var self = this;
+        if (!this.entObj.className) this.setSkin(this.skinName);
+        this.entObj.style.position = "relative";
+        if (this.options.isWinHeader) {
+            this.winHeader = document.createElement('DIV');
+            this.entObj.appendChild(this.winHeader);
+        }
+        ;
+        this.entBox = document.createElement("TABLE");
+        this.entBox.className = "entbox";
+        with (this.entBox) {
+            cellPadding = "0px";
+            cellSpacing = "0px";
+            width = '100%';
+        }
+        ;
+        this.entObj.appendChild(this.entBox);
+        var monthBox = this.entBox.insertRow(0).insertCell(0);
+        with (this.monthPan) {
+            cellPadding = "0px";
+            cellSpacing = "0px";
+            width = '100%';
+            align = 'center';
+        }
+        ;
+        this.monthPan.className = "dxcalmonth";
+        monthBox.appendChild(this.monthPan);
+        var dlabelBox = this.entBox.insertRow(1).insertCell(0);
+        dlabelBox.appendChild(this.dlabelPan);
+        with (this.dlabelPan) {
+            cellPadding = "0px";
+            cellSpacing = "0px";
+            width = '100%';
+            align = 'center';
+        }
+        ;
+        this.dlabelPan.className = "dxcaldlabel";
+        var daysBox = this.entBox.insertRow(2).insertCell(0);
+        daysBox.appendChild(this.daysPan);
+        with (this.daysPan) {
+            cellPadding = "1px";
+            cellSpacing = "0px";
+            width = '100%';
+            align = 'center';
+        }
+        ;
+        if (_isIE || _isKHTML) this.daysPan.className = "dxcaldays_ie"; else
+            this.daysPan.className = "dxcaldays";
+        this.daysPan.onmousemove = function (e) {
+            self.doHotKeys(e);
+        };
+        this.daysPan.onmouseout = function () {
+            self.endHotKeys();
+        };
+        if (typeof(this.contId) != 'string') {
+            if (!this.contId.nodeName) {
+                for (var i = 0; i < this.contId.length; i++) {
+                    this.con[i] = document.getElementById(this.contId[i]);
+                    this.selDate[i] = this.cutTime(new Date());
+                    this.conInd[this.contId[i]] = i;
+                }
+            } else {
+                this.con [0] = this.contId;
+                this.conInd [this.contId.id] = 0;
             }
         } else {
-            this.con [0] = this.contId;
-            this.conInd [this.contId.id] = 0;
-        }
-    } else {
-        this.con [0] = document.getElementById(this.contId);
-        this.conInd [this.contId] = 0;
-    }
-    ;
-    this.activeCon = this.con[0];
-    if (this.con[0].nodeName == 'INPUT') {
-        var div = document.createElement('DIV');
-        with (div.style) {
-            position = 'absolute';
-            display = 'none';
-            zIndex = 101;
+            this.con [0] = document.getElementById(this.contId);
+            this.conInd [this.contId] = 0;
         }
         ;
-        this.setParent(div);
-        document.body.appendChild(div);
-        conOnclick = function (e) {
-            if (self.isVisible())
-                self.hide()
-            else {
-                self.activeCon = this;
-                if (this.value) {
-                    self.setFormatedDate(null, this.value);
-                } else if (self.time) {
-                    self.tp.reset();
+        this.activeCon = this.con[0];
+        if (this.con[0].nodeName == 'INPUT') {
+            var div = document.createElement('DIV');
+            with (div.style) {
+                position = 'absolute';
+                display = 'none';
+                zIndex = 101;
+            }
+            ;
+            this.setParent(div);
+            document.body.appendChild(div);
+            conOnclick = function (e) {
+                if (self.isVisible())
+                    self.hide()
+                else {
+                    self.activeCon = this;
+                    if (this.value) {
+                        self.setFormatedDate(null, this.value);
+                    } else if (self.time) {
+                        self.tp.reset();
+                    }
+                    ;
+                    self.show(this.id);
+                    self.draw();
                 }
                 ;
-                self.show(this.id);
-                self.draw();
+                if (this.id != self.activeCon.id) {
+                    self.show(this.id);
+                    self.draw();
+                }
+                ;
+                (e || event).cancelBubble = true;
+            };
+            this.doOnClick = function (date) {
+                self.hide();
+                self.activeCon.focus();
+                return true;
+            };
+            conOnkeydown = function (e) {
+                if ((e || window.event).keyCode == 27)
+                    self.hide(); else if ((e || window.event).keyCode == 13)
+                    self.show();
+            };
+            for (i in this.con) {
+                this.con[i].onclick = conOnclick;
+                this.con[i].onkeydown = conOnkeydown;
+            }
+        } else this.setParent(this.con [0]);
+        if (_isIE && this.useIframe) {
+            if (this.parent.style.zIndex == 0) {
+                this.parent.style.zIndex = 100;
             }
             ;
-            if (this.id != self.activeCon.id) {
-                self.show(this.id);
-                self.draw();
+            if (this.ifr == undefined && this._dblC == undefined) {
+                this.ifr = document.createElement("IFRAME");
+                this.ifr.src = "javascript:'';"
+                this.ifr.style.position = "absolute";
+                this.ifr.style.zIndex = 1;
+                this.ifr.frameBorder = "no";
+                this.ifr.style.top = getAbsoluteTop(this.entObj) + 'px';
+                this.ifr.scrolling = 'no';
+                this.ifr.style.display = this.parent.style.display;
+                this.ifr.className = this.style + (this.skinName ? '_' : "") + this.skinName + "_ifr";
+                this.parent.appendChild(this.ifr);
             }
-            ;
-            (e || event).cancelBubble = true;
-        };
-        this.doOnClick = function (date) {
-            self.hide();
-            self.activeCon.focus();
-            return true;
-        };
-        conOnkeydown = function (e) {
-            if ((e || window.event).keyCode == 27)
-                self.hide(); else if ((e || window.event).keyCode == 13)
-                self.show();
-        };
-        for (i in this.con) {
-            this.con[i].onclick = conOnclick;
-            this.con[i].onkeydown = conOnkeydown;
-        }
-    } else this.setParent(this.con [0]);
-    if (_isIE && this.useIframe) {
-        if (this.parent.style.zIndex == 0) {
-            this.parent.style.zIndex = 100;
         }
         ;
-        if (this.ifr == undefined && this._dblC == undefined) {
-            this.ifr = document.createElement("IFRAME");
-            this.ifr.src = "javascript:'';"
-            this.ifr.style.position = "absolute";
-            this.ifr.style.zIndex = 1;
-            this.ifr.frameBorder = "no";
-            this.ifr.style.top = getAbsoluteTop(this.entObj) + 'px';
-            this.ifr.scrolling = 'no';
-            this.ifr.style.display = this.parent.style.display;
-            this.ifr.className = this.style + (this.skinName ? '_' : "") + this.skinName + "_ifr";
-            this.parent.appendChild(this.ifr);
-        }
-    }
-    ;
-    this.entObj.onclick = function (e) {
-        e = e || event;
-        if (e.stopPropagation)e.stopPropagation(); else e.cancelBubble = true;
-    };
-    if (!this.entObj.className)this.setSkin(this.skinName);
-},
+        this.entObj.onclick = function (e) {
+            e = e || event;
+            if (e.stopPropagation) e.stopPropagation(); else e.cancelBubble = true;
+        };
+        if (!this.entObj.className) this.setSkin(this.skinName);
+    },
 
 
     drawHeader: function () {
         if (this._dblC
             || !this.options.isWinHeader
-            || !this.winHeader)return
+            || !this.winHeader) return
         var self = this;
         while (this.winHeader.hasChildNodes())
             this.winHeader.removeChild(this.winHeader.firstChild);
@@ -524,7 +529,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         cMonth.appendChild(this.planeMonth);
         if (this.options.isMonthEditable) {
             this.planeMonth.style.cursor = 'pointer';
-            this.editorMonth = new dhtmlxRichSelector({nodeBefore: this.planeMonth,
+            this.editorMonth = new dhtmlxRichSelector({
+                nodeBefore: this.planeMonth,
                 valueList: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
                 titleList: this.options.monthesFNames,
                 activeValue: this.options.monthesFNames[date.getMonth()],
@@ -543,7 +549,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         cYear.appendChild(this.planeYear);
         if (this.options.isYearEditable) {
             this.planeYear.style.cursor = 'pointer';
-            this.editorYear = new dhtmlxRichSelector({nodeBefore: this.planeYear,
+            this.editorYear = new dhtmlxRichSelector({
+                nodeBefore: this.planeYear,
                 valueList: this.allYears,
                 titleList: this.allYears,
                 activeValue: date.getFullYear(),
@@ -566,7 +573,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                 (this.weekCells [i] = row.insertCell(i)).appendChild(document.createTextNode(this.getDayName(i)))
             }
         } else {
-            for (var i = 0; i < 7; i++)this.weekCells[i].childNodes [0].nodeValue = this.getDayName(i);
+            for (var i = 0; i < 7; i++) this.weekCells[i].childNodes [0].nodeValue = this.getDayName(i);
         }
     },
 
@@ -588,7 +595,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         var selectedDate = this.selDate[this.activeConInd].toDateString();
         tempDate.setDate(1);
         var day1 = (tempDate.getDay() - this.options.weekstart) % 7;
-        if (day1 <= 0)day1 += 7;
+        if (day1 <= 0) day1 += 7;
         tempDate.setDate(-day1);
         tempDate.setDate(tempDate.getDate() + 1);
         if (tempDate.getDate() < tempDate.getDay())
@@ -611,7 +618,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                     var c = false;
                     for (var j = 0; j < this.insensitiveDates.length; j++) {
                         var s = /\.|\-/.exec(this.insensitiveDates[j])
-                        if (s)var f = (this.insensitiveDates[j].split(s).length == 2 ? '%m' + s + '%d' : '%Y' + s + '%m' + s + '%d');
+                        if (s) var f = (this.insensitiveDates[j].split(s).length == 2 ? '%m' + s + '%d' : '%Y' + s + '%m' + s + '%d');
                         if (s && this.getFormatedDate(f, tempDate) == this.insensitiveDates[j] || tempDate.getDay() == this.insensitiveDates[j]) {
                             this.addClass(cell, "insensitive");
                             tempDate.setDate(tempDate.getDate() + 1);
@@ -620,7 +627,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                         }
                     }
                     ;
-                    if (c)continue;
+                    if (c) continue;
                 }
                 ;
                 if (this.sensitiveFrom && this.sensitiveFrom instanceof Array) {
@@ -655,7 +662,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                     this.addClass(cell, "selected");
                 }
                 ;
-                if (this.holidays)for (var j = 0; j < this.holidays.length; j++) {
+                if (this.holidays) for (var j = 0; j < this.holidays.length; j++) {
                     var s = /\.|\-/.exec(this.holidays[j]);
                     var f = (this.holidays[j].split(s).length == 2 ? '%m' + s + '%d' : '%Y' + s + '%m' + s + '%d');
                     if (this.getFormatedDate(f, tempDate) == this.holidays[j])
@@ -676,7 +683,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
 
     draw: function () {
-        if (!this.parent)this.createStructure();
+        if (!this.parent) this.createStructure();
         var self = this;
         if (this.loadingLanguage) {
             setTimeout(function () {
@@ -695,7 +702,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
 
     loadUserLanguage: function (language, userCBfunction) {
-        if (userCBfunction)this.onLanguageLoaded = userCBfunction;
+        if (userCBfunction) this.onLanguageLoaded = userCBfunction;
         if (!language) {
             language = "en-us";
         }
@@ -713,14 +720,14 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         ;
         var __lm = window.dhtmlxCalendarLangModules;
         if (__lm[language]) {
-            for (lg in __lm[language])this.options[lg] = __lm[language][lg];
+            for (lg in __lm[language]) this.options[lg] = __lm[language][lg];
             this.loadUserLanguageCallback(true);
             return;
         }
         ;
         var src, path = null;
         var scripts = document.getElementsByTagName('SCRIPT');
-        for (var i = 0; i < scripts.length; i++)if (src = scripts[i].getAttribute('src'))
+        for (var i = 0; i < scripts.length; i++) if (src = scripts[i].getAttribute('src'))
             if (src.indexOf(this.scriptName) >= 0) {
                 path = src.substr(0, src.indexOf(this.scriptName));
                 break;
@@ -733,8 +740,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         ;
         this.options.langname = language;
         var langPath = path + 'lang/' + language + '.js';
-        for (var i = 0; i < scripts.length; i++)if (src = scripts[i].getAttribute('src'))
-            if (src == langPath)return;
+        for (var i = 0; i < scripts.length; i++) if (src = scripts[i].getAttribute('src'))
+            if (src == langPath) return;
         var script = document.createElement('SCRIPT');
         script.setAttribute('language', "Java-Script");
         script.setAttribute('type', "text/javascript");
@@ -744,7 +751,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
     loadUserLanguageCallback: function (status) {
         this.loadingLanguage = null;
-        if (this.isAutoDraw)this.draw();
+        if (this.isAutoDraw) this.draw();
         if (this.onLanguageLoaded && (typeof(this.onLanguageLoaded) == 'function'))
             this.onLanguageLoaded(status);
     },
@@ -753,7 +760,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         var __c = window.dhtmlxCalendarObjects;
         for (var i = 0; i < __c.length; i++) {
             if (__c[i].loadingLanguage == langModule.langname) {
-                for (lg in langModule)__c[i].options[lg] = langModule[lg];
+                for (lg in langModule) __c[i].options[lg] = langModule[lg];
                 __c[i].loadUserLanguageCallback(true);
             }
         }
@@ -777,9 +784,9 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
             ;
             var aLeft = getAbsoluteLeft(this.activeCon);
             var aTop = getAbsoluteTop(this.activeCon);
-            if (aTop + this.parent.offsetHeight > docHeight && this.parent.offsetHeight < aTop)this.parent.style.top = aTop - this.parent.offsetHeight + this.activeCon.offsetHeight + 'px'; else
+            if (aTop + this.parent.offsetHeight > docHeight && this.parent.offsetHeight < aTop) this.parent.style.top = aTop - this.parent.offsetHeight + this.activeCon.offsetHeight + 'px'; else
                 this.parent.style.top = aTop + 'px';
-            if (aLeft + this.parent.offsetWidth + this.activeCon.offsetWidth > docWidth)this.parent.style.left = aLeft + 'px'; else
+            if (aLeft + this.parent.offsetWidth + this.activeCon.offsetWidth > docWidth) this.parent.style.left = aLeft + 'px'; else
                 this.parent.style.left = aLeft + this.activeCon.offsetWidth + 'px';
         }
         ;
@@ -801,8 +808,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
     hide: function () {
         this.parent.style.display = 'none';
-        if (this.ifr != undefined)this.ifr.style.display = 'none';
-        if (this.time)this.tp.hide();
+        if (this.ifr != undefined) this.ifr.style.display = 'none';
+        if (this.time) this.tp.hide();
         return this;
     },
 
@@ -867,22 +874,22 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         this.skinName = newSkin;
         var mode = "";
         mode = (this.minimized
-            ? "_mini"
-            : (this.time
-            ? "_long"
-            : (this.options.isWinHeader
-            ? "_maxi"
-            : ""
-            )
-            )
-            );
+                ? "_mini"
+                : (this.time
+                        ? "_long"
+                        : (this.options.isWinHeader
+                                ? "_maxi"
+                                : ""
+                        )
+                )
+        );
         this.entObj.className = this.style + (newSkin ? '_' + newSkin : '');
-        if (mode)this.entObj.className += " " + this.entObj.className + mode;
+        if (mode) this.entObj.className += " " + this.entObj.className + mode;
         if (this.ifr != undefined) {
             this.ifr.className = this.style + (newSkin ? '_' + newSkin : '') + mode + "_ifr";
         }
         ;
-        if (this.time)(this.isVisible() && !this.minimized) ? this.tp.show() : this.tp.hide();
+        if (this.time) (this.isVisible() && !this.minimized) ? this.tp.show() : this.tp.hide();
     },
 
 
@@ -896,7 +903,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         date.setDate(1);
         date.setMonth(month = date.getMonth() + 1);
         this.callEvent("onChangeMonth", [(month + 1 > 12 ? 1 : month + 1), month || 12]);
-        if (this.isAutoDraw)this.draw();
+        if (this.isAutoDraw) this.draw();
     },
 
 
@@ -905,7 +912,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         date.setDate(1);
         date.setMonth(month = date.getMonth() - 1);
         this.callEvent("onChangeMonth", [month + 1 || 12, month + 2 > 12 ? 1 : (month + 2 || 12)]);
-        if (this.isAutoDraw)this.draw();
+        if (this.isAutoDraw) this.draw();
     },
 
     setOnClickHandler: function (func) {
@@ -914,8 +921,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
 
     getFormatedDate: function (dateformat, date, conInd) {
-        if (!dateformat)dateformat = this.options.dateformat
-        if (!date)date = this.selDate[this._activeConInd(conInd)];
+        if (!dateformat) dateformat = this.options.dateformat
+        if (!date) date = this.selDate[this._activeConInd(conInd)];
         date = new Date(date);
         var out = '';
         var plain = true;
@@ -999,15 +1006,16 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
             return new Date;
         }
         ;
-        if (!dateformatarg)dateformatarg = this.options.dateformat;
+        if (!dateformatarg) dateformatarg = this.options.dateformat;
         if (this.time) {
             this.tp.setFormatedTime(dateformatarg, date);
         }
         ;
+
         function parseMonth(val) {
             var tmpAr = new Array(this.options.monthesSNames, this.options.monthesFNames);
             for (var j = 0; j < tmpAr.length; j++) {
-                for (var i = 0; i < tmpAr[j].length; i++)if (tmpAr[j][i].indexOf(val) == 0)
+                for (var i = 0; i < tmpAr[j].length; i++) if (tmpAr[j][i].indexOf(val) == 0)
                     return i;
             }
             ;
@@ -1022,10 +1030,10 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                 var _nextpc = dateformatarg.indexOf("%", i + 1);
                 var _nextDelim = dateformatarg.substr(i + 2, _nextpc - i - 1 - 1);
                 var _nDelimInDatePos = date.indexOf(_nextDelim, j);
-                if (_nextDelim == "")_nDelimInDatePos = date.length
-                if (_nDelimInDatePos == -1)return null;
+                if (_nextDelim == "") _nDelimInDatePos = date.length
+                if (_nDelimInDatePos == -1) return null;
                 var value = date.substr(j, _nDelimInDatePos - j);
-                if (_cd != 'M' && _cd != 'b')value = parseFloat(value);
+                if (_cd != 'M' && _cd != 'b') value = parseFloat(value);
                 j = _nDelimInDatePos + _nextDelim.length
                 switch (_cd) {
                     case 'd':
@@ -1038,12 +1046,12 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                         break;
                     case "M":
                         var val = parseMonth.call(this, value);
-                        if (val != -1)outputDate.setMonth(parseFloat(val)); else
+                        if (val != -1) outputDate.setMonth(parseFloat(val)); else
                             return null;
                         break;
                     case "b":
                         var val = parseMonth.call(this, value);
-                        if (val != -1)outputDate.setMonth(parseFloat(val)); else
+                        if (val != -1) outputDate.setMonth(parseFloat(val)); else
                             return null;
                         break;
                     case 'Y':
@@ -1059,7 +1067,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         ;
         if (isNaN(outputDate))
             outputDate = new Date(this.selDate[this._activeConInd]);
-        if (skip)return outputDate;
+        if (skip) return outputDate;
         this.setDate(outputDate, conInd);
         return this.selDate[this.activeConInd];
     },
@@ -1067,15 +1075,15 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
     isWeekend: function (k) {
         var q = k + this.options.weekstart;
-        if (q > 6)q -= 7;
-        for (var i = 0; i < this.options.weekend.length; i++)if (this.options.weekend[i] == q)return true;
+        if (q > 6) q -= 7;
+        for (var i = 0; i < this.options.weekend.length; i++) if (this.options.weekend[i] == q) return true;
         return false;
     },
 
 
     getDayName: function (k) {
         var q = k + this.options.weekstart;
-        if (q > 6)q = q - 7;
+        if (q > 6) q = q - 7;
         return this.options.daysSNames[q];
     },
 
@@ -1089,7 +1097,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         if (cell.className.toString().indexOf('insensitive') >= 0) {
             this.endHotKeys();
         } else {
-            if (this.hotCell)this.resetHotClass(this.hotCell);
+            if (this.hotCell) this.resetHotClass(this.hotCell);
             this.addClass(cell, 'hover');
             this.hotCell = cell;
         }
@@ -1102,13 +1110,15 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         }
     },
     _activeConInd: function (ind) {
-        if (!this.parent)this.createStructure();
+        if (!this.parent) this.createStructure();
         return (this.activeConInd = (this.conInd[ind] == 0 ? '0' : this.conInd[ind]) || (ind == 0 ? '0' : ind) || this.conInd[this.activeCon.id] || 0);
-    }};
+    }
+};
+
 function dhtmlxRichSelector(parametres) {
-    for (x in parametres)this[x] = parametres[x];
+    for (x in parametres) this[x] = parametres[x];
     this.initValue = this.activeValue;
-    if (!this.selectorSize)this.selectorSize = 7;
+    if (!this.selectorSize) this.selectorSize = 7;
     var self = this;
     this.blurTimer = null;
     this.nodeBefore.onclick = function () {
@@ -1123,7 +1133,7 @@ function dhtmlxRichSelector(parametres) {
     this.selector = document.createElement('SELECT');
     this.selector.size = this.selectorSize;
     this.selector.className = 'dhtmlxRichSelector';
-    if (this.valueList)for (var i = 0; i < this.valueList.length; i++)this.selector.options[i] = new Option(this.titleList[i], this.valueList[i], false, false);
+    if (this.valueList) for (var i = 0; i < this.valueList.length; i++) this.selector.options[i] = new Option(this.titleList[i], this.valueList[i], false, false);
     this.selector._s = this;
     this.selector.onfocus = this.onFocus;
     this.selector.onblur = this.onBlur;
@@ -1135,22 +1145,22 @@ function dhtmlxRichSelector(parametres) {
     this.selector.getIndexByValue = function (Value, isFull) {
         var Select = this;
         Value = Value.toString().toUpperCase();
-        if (!isFull)isFull = false;
+        if (!isFull) isFull = false;
         for (var i = 0; i < Select.length; i++) {
             var i_value = Select[i].text.toUpperCase();
             if (isFull) {
-                if (i_value == Value)return i;
+                if (i_value == Value) return i;
             } else {
                 if (i_value.indexOf(Value) == 0) return i;
             }
         }
         ;
         if (Select._s.isOrderedList) {
-            if (Select._s.isNumbersList)if (isNaN(Value)) return -1;
+            if (Select._s.isNumbersList) if (isNaN(Value)) return -1;
             i_value = Select[0].text.substring(0, Value.length).toUpperCase();
-            if (i_value > Value)return 0;
+            if (i_value > Value) return 0;
             i_value = Select[Select.length - 1].text.substring(0, Value.length);
-            if (i_value < Value)return Select.length - 1;
+            if (i_value < Value) return Select.length - 1;
         }
         ;
         return -1;
@@ -1204,13 +1214,13 @@ dhtmlxRichSelector.prototype.onFocus = function () {
         self.blurTimer = null;
     }
     ;
-    if (this === this._s.selector)self.editor.focus();
+    if (this === this._s.selector) self.editor.focus();
 };
 dhtmlxCalendarObject.prototype.setHeader = function (isVisible, isDrag, btnsOpt) {
     with (this.options) {
         isWinHeader = isVisible;
         isWinDrag = isDrag;
-        if (btnsOpt)headerButtons = btnsOpt;
+        if (btnsOpt) headerButtons = btnsOpt;
     }
     ;
     this.setSkin(this.skinName);
@@ -1218,7 +1228,7 @@ dhtmlxCalendarObject.prototype.setHeader = function (isVisible, isDrag, btnsOpt)
 dhtmlxCalendarObject.prototype.setYearsRange = function (minYear, maxYear) {
     this.options.yearsRange = [parseInt(minYear), parseInt(maxYear)];
     this.allYears = [];
-    for (var i = minYear; i <= maxYear; i++)this.allYears.push(i);
+    for (var i = minYear; i <= maxYear; i++) this.allYears.push(i);
 };
 dhtmlxCalendarObject.prototype.startDrag = function (e) {
     e = e || event;
@@ -1281,7 +1291,7 @@ dhtmlxCalendarObject.prototype.stopDrag = function (e) {
     this.dragging = false;
 };
 dhtmlxCalendarObject.prototype.minimize = function () {
-    if (!this.winHeader)return;
+    if (!this.winHeader) return;
     this.minimized = !this.minimized;
     this.entBox.style.display = (!this.minimized) ? '' : 'none';
     this.setSkin(this.skinName);
@@ -1324,13 +1334,13 @@ dhtmlxCalendarObject.prototype.setPosition = function (argA, argB, argC) {
         this.ifr.style.top = '0px';
     }
     ;
-    if (this.time)this.tp.setPosition(getAbsoluteLeft(this.parent) + 30, getAbsoluteTop(this.parent) + 160);
+    if (this.time) this.tp.setPosition(getAbsoluteLeft(this.parent) + 30, getAbsoluteTop(this.parent) + 160);
 };
 dhtmlxCalendarObject.prototype.close = function (func) {
     this.hide();
 };
 dhtmlxCalendarObject.prototype.getPosition = function (oNode, pNode) {
-    if (!pNode)var pNode = document.body
+    if (!pNode) var pNode = document.body
     var oCurrentNode = oNode;
     var iLeft = 0;
     var iTop = 0;
@@ -1342,8 +1352,8 @@ dhtmlxCalendarObject.prototype.getPosition = function (oNode, pNode) {
     ;
     if (pNode == document.body) {
         if (_isIE) {
-            if (document.documentElement.scrollTop)iTop += document.documentElement.scrollTop;
-            if (document.documentElement.scrollLeft)iLeft += document.documentElement.scrollLeft;
+            if (document.documentElement.scrollTop) iTop += document.documentElement.scrollTop;
+            if (document.documentElement.scrollLeft) iLeft += document.documentElement.scrollLeft;
         } else if (!_isFF) {
             iLeft += document.body.offsetLeft;
             iTop += document.body.offsetTop;
@@ -1353,32 +1363,32 @@ dhtmlxCalendarObject.prototype.getPosition = function (oNode, pNode) {
     return new Array(iLeft, iTop);
 };
 dhtmlxCalendarObject.prototype.setSensitive = function (fromDate, toDate) {
-    if (fromDate)if (fromDate instanceof Date) {
+    if (fromDate) if (fromDate instanceof Date) {
         this.sensitiveFrom = this.cutTime(fromDate);
     } else {
         this.sensitiveFrom = fromDate.toString().split(',');
     }
     ;
-    if (toDate)this.sensitiveTo = this.cutTime(toDate);
-    if (this.isAutoDraw)this.draw();
+    if (toDate) this.sensitiveTo = this.cutTime(toDate);
+    if (this.isAutoDraw) this.draw();
 };
 dhtmlxCalendarObject.prototype.setHolidays = function (dates) {
     this.holidays = dates.toString().split(",");
-    if (this.isAutoDraw)this.draw();
+    if (this.isAutoDraw) this.draw();
 };
 dhtmlxCalendarObject.prototype.onChangeMonth = function (func) {
     this.attachEvent("onChangeMonth", func);
 };
 dhtmlxCalendarObject.prototype.setInsensitiveDates = function (dates) {
     this.insensitiveDates = dates.toString().split(",");
-    if (this.isAutoDraw)this.draw();
+    if (this.isAutoDraw) this.draw();
 };
 dhtmlxCalendarObject.prototype.enableTime = function (mode) {
     if (this.time = mode) {
         this.tp = new dhtmlXTimePicker();
         this.tp.setPosition(getAbsoluteLeft(this.parent) + 30, getAbsoluteTop(this.parent) + 160);
-        for (m in dhtmlXTimePicker.prototype)(function (m) {
-            if (!dhtmlxCalendarObject.prototype [m])dhtmlxCalendarObject.prototype [m] = function () {
+        for (m in dhtmlXTimePicker.prototype) (function (m) {
+            if (!dhtmlxCalendarObject.prototype [m]) dhtmlxCalendarObject.prototype [m] = function () {
                 return this.tp[m].apply(this.tp, arguments)
             }
         })(m);

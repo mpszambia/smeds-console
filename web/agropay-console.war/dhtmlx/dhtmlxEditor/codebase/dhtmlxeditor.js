@@ -13,7 +13,7 @@ function dhtmlXEditor(base, skin) {
     this.iconsPath = dhtmlx.image_path || "../../codebase/imgs/";
     if (typeof(base) == "string") base = document.getElementById(base);
     this.base = base;
-    while (this.base.childNodes.length > 0)this.base.removeChild(this.base.childNodes[0]);
+    while (this.base.childNodes.length > 0) this.base.removeChild(this.base.childNodes[0]);
     this._isToolbar = (this.initDhtmlxToolbar != null && window.dhtmlXToolbarObject != null ? true : false);
     if (!this._isToolbar) {
         this.tbData = "<div class='dhxeditor_" + this.skin + "_btns'>" +
@@ -37,13 +37,13 @@ function dhtmlXEditor(base, skin) {
     this.editor = document.createElement("IFRAME");
     this.editor.className = "dhxeditor_mainiframe_" + this.skin;
     this.editor.frameBorder = 0;
-    if (_isOpera)this.editor.scrolling = "yes";
+    if (_isOpera) this.editor.scrolling = "yes";
     this.base.attachObject(this.editor);
     this.edWin = this.editor.contentWindow;
     this.edDoc = this.edWin.document;
     this._prepareContent = function (saveContent) {
         var storedContent = "";
-        if (saveContent === true && this.getContent != null)storedContent = this.getContent();
+        if (saveContent === true && this.getContent != null) storedContent = this.getContent();
         var content = this.edDoc;
         content.open("text/html", "replace");
         if (_isOpera) {
@@ -58,12 +58,12 @@ function dhtmlXEditor(base, skin) {
         ;
         content.close();
         this.edDoc.designMode = 'On';
-        if (_isFF)try {
+        if (_isFF) try {
             this.edDoc.execCommand("useCSS", false, true)
         } catch (e) {
         }
         ;
-        if (saveContent === true && this.setContent != null)this.setContent(storedContent)
+        if (saveContent === true && this.setContent != null) this.setContent(storedContent)
     };
     this._prepareContent();
     this.setIconsPath = function () {
@@ -79,7 +79,7 @@ function dhtmlXEditor(base, skin) {
     this._doOnResize = function () {
         window.clearTimeout(that._resizeTM);
         that._resizeTM = window.setTimeout(function () {
-            if (that.setSizes)that.setSizes()
+            if (that.setSizes) that.setSizes()
         }, that._resizeTMTime)
     };
     this._doOnUnload = function () {
@@ -91,7 +91,7 @@ function dhtmlXEditor(base, skin) {
         e = e || event;
         e.cancelBubble = true;
         e.returnValue = false;
-        if (e.preventDefault)e.preventDefault();
+        if (e.preventDefault) e.preventDefault();
         return false
     };
     for (var q = 0; q < this.base.childNodes[0].childNodes.length - 2; q++) {
@@ -105,9 +105,9 @@ function dhtmlXEditor(base, skin) {
     }
     ;
     this.runCommand = function (name, param) {
-        if (arguments.length < 2)param = null;
+        if (arguments.length < 2) param = null;
         this.edDoc.execCommand(name, false, param);
-        if (_isIE)this.edWin.focus()
+        if (_isIE) this.edWin.focus()
     };
     this.applyBold = function () {
         this.runCommand("Bold")
@@ -121,7 +121,7 @@ function dhtmlXEditor(base, skin) {
     this.clearFormatting = function () {
         this.runCommand("RemoveFormat")
     };
-    if (this._isToolbar)this.initDhtmlxToolbar();
+    if (this._isToolbar) this.initDhtmlxToolbar();
     dhtmlxEventable(this);
     dhtmlxEvent(this.edDoc, "click", function (e) {
         var ev = e || window.event;
@@ -145,16 +145,17 @@ function dhtmlXEditor(base, skin) {
     });
     var that = this;
     this.attachEvent("onFocusChanged", function (state) {
-        if (that._doOnFocusChanged)that._doOnFocusChanged(state)
+        if (that._doOnFocusChanged) that._doOnFocusChanged(state)
     });
     this.showInfo = function (el) {
         var el = (this.getSelectionBounds().root) ? this.getSelectionBounds().root : el;
-        if (!el)return
+        if (!el) return
         try {
             if (this.edWin.getComputedStyle) {
                 var st = this.edWin.getComputedStyle(el, null);
                 var fw = ((st.getPropertyValue("font-weight") == 401) ? 700 : st.getPropertyValue("font-weight"));
-                this.style = {fontStyle: st.getPropertyValue("font-style"),
+                this.style = {
+                    fontStyle: st.getPropertyValue("font-style"),
                     fontSize: st.getPropertyValue("font-size"),
                     textDecoration: st.getPropertyValue("text-decoration"),
                     fontWeight: fw,
@@ -169,7 +170,8 @@ function dhtmlXEditor(base, skin) {
                 }
             } else {
                 var st = el.currentStyle;
-                this.style = {fontStyle: st.fontStyle,
+                this.style = {
+                    fontStyle: st.fontStyle,
                     fontSize: st.fontSize,
                     textDecoration: st.textDecoration,
                     fontWeight: st.fontWeight,
@@ -202,19 +204,20 @@ function dhtmlXEditor(base, skin) {
             start = range.startContainer;
             end = range.endContainer;
             root = range.commonAncestorContainer;
-            if (start.nodeName == "#text")root = root.parentNode;
-            if (start.nodeName == "#text")start = start.parentNode;
+            if (start.nodeName == "#text") root = root.parentNode;
+            if (start.nodeName == "#text") start = start.parentNode;
             if (start.nodeName.toLowerCase() == "body") start = start.firstChild;
-            if (end.nodeName == "#text")end = end.parentNode;
+            if (end.nodeName == "#text") end = end.parentNode;
             if (end.nodeName.toLowerCase() == "body") end = end.lastChild;
-            if (start == end)root = start;
-            return {root: root,
+            if (start == end) root = start;
+            return {
+                root: root,
                 start: start,
                 end: end
             }
         } else if (this.edWin.document.selection) {
             range = this.edDoc.selection.createRange()
-            if (!range.duplicate)return null;
+            if (!range.duplicate) return null;
             root = range.parentElement();
             var r1 = range.duplicate();
             var r2 = range.duplicate();
@@ -230,8 +233,9 @@ function dhtmlXEditor(base, skin) {
             end = r2.parentElement();
             if (start.nodeName.toLowerCase() == "body") start = start.firstChild;
             if (end.nodeName.toLowerCase() == "body") end = end.lastChild;
-            if (start == end)root = start;
-            return {root: root,
+            if (start == end) root = start;
+            return {
+                root: root,
                 start: start,
                 end: end
             }
@@ -240,7 +244,7 @@ function dhtmlXEditor(base, skin) {
         return null
     };
     this.getContent = function () {
-        if (!this.edDoc.body)return ""; else {
+        if (!this.edDoc.body) return ""; else {
             if (_isFF) {
                 return this.edDoc.body.innerHTML.replace(/<br>$/, "")
             }
@@ -263,6 +267,7 @@ function dhtmlXEditor(base, skin) {
         }
     }
 };
+
 function dhtmlXContainerLite(obj) {
     var that = this;
     this.obj = obj;
@@ -287,12 +292,12 @@ function dhtmlXContainerLite(obj) {
         this.dhxcont.style.left = (this._offsetLeft || 0) + "px";
         this.dhxcont.style.top = (this._offsetTop || 0) + offsetTop + "px";
         var cw = parentObj.clientWidth + (this._offsetWidth || 0);
-        if (notCalcWidth !== true)this.dhxcont.style.width = Math.max(0, cw) + "px";
-        if (notCalcWidth !== true)if (this.dhxcont.offsetWidth > cw)this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
+        if (notCalcWidth !== true) this.dhxcont.style.width = Math.max(0, cw) + "px";
+        if (notCalcWidth !== true) if (this.dhxcont.offsetWidth > cw) this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
         var ch = parentObj.clientHeight + (this._offsetHeight || 0);
         this.dhxcont.style.height = Math.max(0, ch - offsetTop) + (marginTop != null ? marginTop : 0) + "px";
-        if (this.dhxcont.offsetHeight > ch - offsetTop)this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
-        if (offsetBottom)if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
+        if (this.dhxcont.offsetHeight > ch - offsetTop) this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
+        if (offsetBottom) if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
         if (this._minDataSizeH != null) {
             if (parseInt(this.dhxcont.style.height) < this._minDataSizeH) this.dhxcont.style.height = this._minDataSizeH + "px"
         }
@@ -303,14 +308,14 @@ function dhtmlXContainerLite(obj) {
         ;
         if (notCalcWidth !== true) {
             this.dhxcont.mainCont.style.width = this.dhxcont.clientWidth + "px";
-            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth)this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
+            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth) this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
         }
         ;
         var menuOffset = (this.menu != null ? (!this.menuHidden ? this.menuHeight : 0) : 0);
         var toolbarOffset = (this.toolbar != null ? (!this.toolbarHidden ? this.toolbarHeight : 0) : 0);
         var statusOffset = (this.sb != null ? (!this.sbHidden ? this.sbHeight : 0) : 0);
         this.dhxcont.mainCont.style.height = this.dhxcont.clientHeight + "px";
-        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight)this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
+        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight) this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
         this.dhxcont.mainCont.style.height = Math.max(0, parseInt(this.dhxcont.mainCont.style.height) - menuOffset - toolbarOffset - statusOffset) + "px"
     };
     this.obj.attachToolbar = function () {
@@ -322,7 +327,7 @@ function dhtmlXContainerLite(obj) {
         this.toolbar = new dhtmlXToolbarObject(toolbarObj.id, this.skin);
         this.toolbarHeight = toolbarObj.offsetHeight + (this._isLayout && this.skin == "dhx_skyblue" ? 2 : 0);
         this.toolbarId = toolbarObj.id;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("init");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("init");
         this.adjust();
         return this.toolbar
     };
@@ -347,7 +352,7 @@ function dhtmlXContainerLite(obj) {
                 if (this._isWindow || this._isLayout) {
                     document.getElementById(this.toolbarId).style.height = "29px";
                     this.toolbarHeight = document.getElementById(this.toolbarId).offsetHeight;
-                    if (this._doOnAttachToolbar)this._doOnAttachToolbar("show")
+                    if (this._doOnAttachToolbar) this._doOnAttachToolbar("show")
                 }
                 ;
                 if (this._isCell) {
@@ -383,7 +388,7 @@ function dhtmlXContainerLite(obj) {
         this.moveContentTo = null;
         this.adjustContent = null;
         this.attachToolbar = null;
-        while (this.dhxcont.mainCont.childNodes.length > 0)this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
+        while (this.dhxcont.mainCont.childNodes.length > 0) this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
         this.dhxcont.mainCont.innerHTML = "";
         this.dhxcont.mainCont = null;
         try {
@@ -391,7 +396,7 @@ function dhtmlXContainerLite(obj) {
         } catch (e) {
         }
         ;
-        while (this.dhxcont.childNodes.length > 0)this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
+        while (this.dhxcont.childNodes.length > 0) this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
         this.dhxcont.innerHTML = "";
         this.dhxcont = null;
         try {
@@ -401,9 +406,10 @@ function dhtmlXContainerLite(obj) {
     }
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXEditor", {_init: function (obj) {
-        return [obj.parent, obj.skin ]
-    },
+    dhtmlx.extend_api("dhtmlXEditor", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin]
+        },
         content: "setContent"
     }, {})
 })();

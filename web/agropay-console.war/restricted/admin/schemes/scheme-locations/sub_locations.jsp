@@ -139,16 +139,16 @@
         %>
 
         var opts = new Array(
-                new Array('ALL', 'obj', '- ALL -'),
-                <%
-                   for(LocationType locationType: locationTypes){
-                    pageContext.setAttribute("locationType", locationType);
-                %>
-                new Array('${locationType.type}', 'obj', '${locationType.name}'),
-                <%
-                      }
+            new Array('ALL', 'obj', '- ALL -'),
+            <%
+               for(LocationType locationType: locationTypes){
+                pageContext.setAttribute("locationType", locationType);
+            %>
+            new Array('${locationType.type}', 'obj', '${locationType.name}'),
+            <%
+                  }
 %>
-                new Array('${locationType.type}', 'obj', '${locationType.name}')
+            new Array('${locationType.type}', 'obj', '${locationType.name}')
         );
 
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
@@ -162,11 +162,11 @@
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep6", 5);
-        
+
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the display');
         toolbar.addSeparator("sep", 7);
-    
+
         toolbar.addButton('btnClose', 16, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
         dhxToolbar.disableItem('btnClose');
@@ -202,7 +202,7 @@
             targetURL = '<c:url value="CreateDistrict.jsp?type=district"/>';
             windowTitle = 'New District Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);
-        }   else if (buttonId == 'btnNewProvince') {
+        } else if (buttonId == 'btnNewProvince') {
             targetURL = '<c:url value="CreateProvince.jsp?type=province"/>';
             windowTitle = 'New Province Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);

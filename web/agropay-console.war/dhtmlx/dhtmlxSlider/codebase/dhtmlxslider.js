@@ -7,7 +7,7 @@
 
 
 function dhtmlxSlider(base, size, skin, vertical, min, max, value, step) {
-    if (_isIE)try {
+    if (_isIE) try {
         document.execCommand("BackgroundImageCache", false, true);
     } catch (e) {
     }
@@ -29,7 +29,7 @@ function dhtmlxSlider(base, size, skin, vertical, min, max, value, step) {
         parentNod = document.createElement("div");
         parentNod.setAttribute("id", z);
         var child = document.body.lastChild;
-        while (child.lastChild && child.lastChild.nodeType == 1)child = child.lastChild;
+        while (child.lastChild && child.lastChild.nodeType == 1) child = child.lastChild;
         child.parentNode.insertBefore(parentNod, child);
     } else if (typeof(base) != "object")
         parentNod = document.getElementById(base); else
@@ -55,15 +55,17 @@ function dhtmlxSlider(base, size, skin, vertical, min, max, value, step) {
     this.stepping = false;
     this.imgURL = window.dhx_globalImgPath || dhtmlx.image_path || "";
     this._skinsImgs =
-    {"default": {ls: 1, lz: 1, rz: 1, rs: 1},
-        ball: {ls: 1, lz: 1, rz: 1, rs: 1},
-        zipper: {bg: 1, lz: 1, rz: 1},
-        arrow: {bg: 1, ls: 1, rs: 1},
-        arrowgreen: {bg: 1, ls: 1, rs: 1},
-        simplesilver: {lz: 1, ls: 1, rs: 1, rz: 1},
-        simplegray: {lz: 1, ls: 1, rs: 1, rz: 1},
-        bar: {bg: 1, ls: 1, rs: 1},
-        dhx_skyblue: {bg: 1, ls: 1, rs: 1}};
+        {
+            "default": {ls: 1, lz: 1, rz: 1, rs: 1},
+            ball: {ls: 1, lz: 1, rz: 1, rs: 1},
+            zipper: {bg: 1, lz: 1, rz: 1},
+            arrow: {bg: 1, ls: 1, rs: 1},
+            arrowgreen: {bg: 1, ls: 1, rs: 1},
+            simplesilver: {lz: 1, ls: 1, rs: 1, rz: 1},
+            simplegray: {lz: 1, ls: 1, rs: 1, rz: 1},
+            bar: {bg: 1, ls: 1, rs: 1},
+            dhx_skyblue: {bg: 1, ls: 1, rs: 1}
+        };
     this._def = [min - 0 || 0, max - 0 || 100, step - 0 || 1, value - 0 || 0, size - 0];
     dhtmlxEventable(this);
     return this;
@@ -94,31 +96,31 @@ dhtmlxSlider.prototype.createStructure = function () {
     };
     this.con._etype = "slider";
     this.con.className = "dhtmlxSlider" + (this.skin != 'default' ? "_" + this.skin : "");
-    if (this._skinsImgs[this.skin]['bg'])this.con.style.backgroundImage = "url(" + skinImgPath + "bg.gif)";
+    if (this._skinsImgs[this.skin]['bg']) this.con.style.backgroundImage = "url(" + skinImgPath + "bg.gif)";
     this.drag = document.createElement("DIV");
     this.drag._etype = "drag";
     this.drag.className = "selector";
     this.drag.style.backgroundImage = "url(" + skinImgPath + "selector.gif)";
     var leftSide = document.createElement("DIV");
     leftSide.className = "leftSide";
-    if (this._skinsImgs[this.skin]['ls'])leftSide.style.background = "url(" + skinImgPath + "leftside_bg.gif)";
+    if (this._skinsImgs[this.skin]['ls']) leftSide.style.background = "url(" + skinImgPath + "leftside_bg.gif)";
     this.leftZone = document.createElement("DIV");
     this.leftZone.className = "leftZone";
-    if (this._skinsImgs[this.skin]['lz'])this.leftZone.style.background = "url(" + skinImgPath + "leftzone_bg.gif)";
+    if (this._skinsImgs[this.skin]['lz']) this.leftZone.style.background = "url(" + skinImgPath + "leftzone_bg.gif)";
     this.leftZone.style.width = this.value + 'px';
     var rightSide = document.createElement("DIV");
     rightSide.className = "rightSide";
-    if (this._skinsImgs[this.skin]['rs'])rightSide.style.background = "url(" + skinImgPath + "rightside_bg.gif)";
+    if (this._skinsImgs[this.skin]['rs']) rightSide.style.background = "url(" + skinImgPath + "rightside_bg.gif)";
     this.rightZone = document.createElement("DIV");
     this.rightZone.className = "rightZone";
-    if (this._skinsImgs[this.skin]['rz'])this.rightZone.style.background = "url(" + skinImgPath + "rightzone_bg.gif)";
+    if (this._skinsImgs[this.skin]['rz']) this.rightZone.style.background = "url(" + skinImgPath + "rightzone_bg.gif)";
     this.con.appendChild(leftSide);
     this.con.appendChild(this.leftZone);
     this.con.appendChild(this.rightZone);
     this.con.appendChild(rightSide);
     this.con.appendChild(this.drag);
     this.parent.appendChild(this.con);
-    if (!this.parent.parentNode || !this.parent.parentNode.tagName)document.body.appendChild(this.parent);
+    if (!this.parent.parentNode || !this.parent.parentNode.tagName) document.body.appendChild(this.parent);
     if (this.vMode) {
         this._sW = "height";
         this._sH = "width";
@@ -156,7 +158,7 @@ dhtmlxSlider.prototype.createStructure = function () {
     this._aCalc(this._def);
 };
 dhtmlxSlider.prototype._aCalc = function (def) {
-    if (!this.isInit)return;
+    if (!this.isInit) return;
     this.shift = def[0];
     this.limit = def[1] - this.shift;
     this._mod = (def[4] - this.dragLeft * 2 - this.dragWidth) / this.limit;
@@ -183,13 +185,13 @@ dhtmlxSlider.prototype.setStep = function (val) {
     this._aCalc(this._def);
 };
 dhtmlxSlider.prototype._applyPos = function (skip) {
-    if (!this.isInit)return;
-    if (this.step != 1)this.posX = Math.round(this.posX / this.step) * this.step;
-    if (this.posX < 0)this.posX = 0;
+    if (!this.isInit) return;
+    if (this.step != 1) this.posX = Math.round(this.posX / this.step) * this.step;
+    if (this.posX < 0) this.posX = 0;
     if (this.value < (this._def[0] || 0))
         this.value = this._def[0] || 0;
-    if (this.value > this._def[1])this.value = this._def[1];
-    if (this.posX > this._xlimit)this.posX = this._xlimit;
+    if (this.value > this._def[1]) this.value = this._def[1];
+    if (this.posX > this._xlimit) this.posX = this._xlimit;
     var a_old = this.drag.style[this._sL];
     this.drag.style[this._sL] = this.posX + this.dragLeft * 1 + "px";
     this.leftZone.style[this._sW] = this.posX + this.dragLeft * 1 + "px";
@@ -197,23 +199,23 @@ dhtmlxSlider.prototype._applyPos = function (skip) {
     this.rightZone.style[this._sW] = this.zoneSize - (this.posX + this.dragLeft * 1) + "px";
     var nw = this.getValue();
     if (this._link) {
-        if (this._linkBoth)this._link.value = nw; else
+        if (this._linkBoth) this._link.value = nw; else
             this._link.innerHTML = nw;
     }
     ;
-    if (!skip && a_old != this.drag.style[this._sL])this.callEvent("onChange", [nw, this]);
+    if (!skip && a_old != this.drag.style[this._sL]) this.callEvent("onChange", [nw, this]);
     this.value = this.getValue();
-    if (!this._dttp)this._setTooltip(nw);
+    if (!this._dttp) this._setTooltip(nw);
 };
 dhtmlxSlider.prototype._setTooltip = function (nw) {
     this.con.title = nw;
 };
 dhtmlxSlider.prototype.setSkin = function (skin) {
     this.skin = skin || "default";
-    if (this.isInit)this.createStructure();
+    if (this.isInit) this.createStructure();
 };
 dhtmlxSlider.prototype.startDrag = function (e) {
-    if (this._busy)return;
+    if (this._busy) return;
     if ((e.button === 0) || (e.button === 1)) {
         this.drag_mx = e.clientX;
         this.drag_my = e.clientY;
@@ -233,7 +235,7 @@ dhtmlxSlider.prototype.startDrag = function (e) {
 };
 dhtmlxSlider.prototype.onDrag = function (e) {
     if (this._busy) {
-        if (!this.vMode)this.posX = this.drag_cx + e.clientX - this.drag_mx; else
+        if (!this.vMode) this.posX = this.drag_cx + e.clientX - this.drag_mx; else
             this.posX = this.drag_cx + e.clientY - this.drag_my;
         this._applyPos();
     }
@@ -257,18 +259,18 @@ dhtmlxSlider.prototype.setValue = function (val, skip) {
     this._applyPos(skip == null ? true : skip);
 };
 dhtmlxSlider.prototype._getActionElement = function (nod) {
-    if (nod._etype)return nod;
-    if (nod.parentNode)return this._getActionElement(nod.parentNode);
+    if (nod._etype) return nod;
+    if (nod.parentNode) return this._getActionElement(nod.parentNode);
     return null;
 };
 dhtmlxSlider.prototype._onMouseDown = function (e) {
-    if (this.that.disabled)return;
+    if (this.that.disabled) return;
     e = e || event;
     var that = this.that;
     var nod = that._getActionElement(_isIE ? e.srcElement : e.target);
     switch (nod._etype) {
         case "slider":
-            if (that.vMode)var z = e.clientY - (getAbsoluteTop(that.con) - document.body.scrollTop); else
+            if (that.vMode) var z = e.clientY - (getAbsoluteTop(that.con) - document.body.scrollTop); else
                 var z = e.clientX - (getAbsoluteLeft(that.con) - document.body.scrollLeft);
             var posX = that.posX;
             that.posX = z - that.dragLeft - that.dragWidth / 2;
@@ -297,7 +299,7 @@ dhtmlxSlider.prototype.setOnChangeHandler = function (func) {
     this.attachEvent("onChange", func);
 };
 dhtmlxSlider.prototype._linkFrom = function () {
-    if (this.disabled)return;
+    if (this.disabled) return;
     this.setValue(parseFloat(this._link.value), false);
 };
 dhtmlxSlider.prototype.linkTo = function (obj) {
@@ -308,7 +310,7 @@ dhtmlxSlider.prototype.linkTo = function (obj) {
     if (this._linkBoth) {
         var self = this;
         var f = function () {
-            if (this._nextSlider)window.clearTimeout(this._nextSlider);
+            if (this._nextSlider) window.clearTimeout(this._nextSlider);
             this._nextSlider = window.setTimeout(function () {
                 self._linkFrom()
             }, 500);
@@ -339,9 +341,10 @@ dhtmlxSlider.prototype.disable = function (mode) {
     this.disabled = mode;
 };
 (function () {
-    dhtmlx.extend_api("dhtmlxSlider", {_init: function (obj) {
-        return [ obj.parent, obj.size, obj.skin, obj.vertical, obj.min, obj.max, obj.value, obj.step ];
-    },
+    dhtmlx.extend_api("dhtmlxSlider", {
+        _init: function (obj) {
+            return [obj.parent, obj.size, obj.skin, obj.vertical, obj.min, obj.max, obj.value, obj.step];
+        },
         link: "linkTo"
     }, {});
 })();

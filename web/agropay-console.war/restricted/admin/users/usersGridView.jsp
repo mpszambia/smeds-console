@@ -13,7 +13,7 @@
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
 <link rel="stylesheet" type="text/css"
-	  href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
@@ -25,59 +25,58 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 <script>
 
-	var dhxDataGridView;
-	var searchField;
-	var searchMode;
-	var dataURL = "<c:url value="/restricted/admin/users/data/getUsersData.jsp"/>";
+    var dhxDataGridView;
+    var searchField;
+    var searchMode;
+    var dataURL = "<c:url value="/restricted/admin/users/data/getUsersData.jsp"/>";
 
-	function setupUsersGrid() {
-		dhxDataGridView = new dhtmlXGridObject('gridbox');
-		dhxDataGridView.setHeader("&nbsp;,Organization,Name,Username,Role");
-		dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
-		dhxDataGridView.setSkin("dhx_skyblue");
-		dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
-		dhxDataGridView.setInitWidths("20,220,150,100,150,*");
-		dhxDataGridView.setColAlign("left");
-		dhxDataGridView.setColSorting("str");
-		dhxDataGridView.enableMultiline(true);
-		dhxDataGridView.enablePaging(true, 30, 4, "pagingArea", true, "infoArea");
-		dhxDataGridView.setPagingSkin("bricks");
-		dhxDataGridView.init();
-		dhxDataGridView.loadXML(dataURL);
-		dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-
-
-	}
+    function setupUsersGrid() {
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+        dhxDataGridView.setHeader("&nbsp;,Organization,Name,Username,Role");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+        dhxDataGridView.setInitWidths("20,220,150,100,150,*");
+        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.setColSorting("str");
+        dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.enablePaging(true, 30, 4, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
+        dhxDataGridView.init();
+        dhxDataGridView.loadXML(dataURL);
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
 
 
-	/**
-	 * Called by displayBillingModule.jsp in the search function
-	 * @param filterValue
-	 */
-	function filterGridData(filterValue){
-		var filterString = '?filterValue='+filterValue;
-		if(dhxDataGridView){
-			dhxDataGridView.clearAndLoad(dataURL+filterString);
-			//now change the paging area accordingly
-		}
-	}
+    }
 
 
-	function refreshGridData(){
-		if(dhxDataGridView){
-			dhxDataGridView.clearAndLoad(dataURL);
-		}
-	}
+    /**
+     * Called by displayBillingModule.jsp in the search function
+     * @param filterValue
+     */
+    function filterGridData(filterValue) {
+        var filterString = '?filterValue=' + filterValue;
+        if (dhxDataGridView) {
+            dhxDataGridView.clearAndLoad(dataURL + filterString);
+            //now change the paging area accordingly
+        }
+    }
 
 
+    function refreshGridData() {
+        if (dhxDataGridView) {
+            dhxDataGridView.clearAndLoad(dataURL);
+        }
+    }
 
-	function doOnRowSelected(rowID, celInd) {
-		displayUserDetails(rowID);
-	}
 
-	function displayUserDetails(userID) {
-		parent.displayUserDetails(userID);
-	}
+    function doOnRowSelected(rowID, celInd) {
+        displayUserDetails(rowID);
+    }
+
+    function displayUserDetails(userID) {
+        parent.displayUserDetails(userID);
+    }
 
 </script>
 

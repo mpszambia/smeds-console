@@ -337,7 +337,7 @@
                 <td align="left">
                     &nbsp;&nbsp;<input type="submit" id="btnConfirm" value="${buttonTitle}" class="btn" disabled
                                        onmouseover="this.className='btn btnhov';" onmouseout="this.className='btn';"
-                        />
+                />
                 </td>
             </tr>
         </table>
@@ -351,7 +351,7 @@
     btn = document.getElementById('btnConfirm');
 
     if (${previousItemConfirmed} &&
-    ( btn != null)
+    (btn != null)
     )
     document.form1.btnConfirm.disabled = false;
 

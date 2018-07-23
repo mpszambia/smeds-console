@@ -36,7 +36,7 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
         connection = DatabaseConnector.getConnection();
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
@@ -73,7 +73,7 @@
 
         resultSet = statement.executeQuery(orderQuery);
         LoadFulfillmentRecord loadFulfillmentRecord = null;
-        String deliveryType = "",loadNumber="", licensePlate = null;
+        String deliveryType = "", loadNumber = "", licensePlate = null;
         long lfrId = 0;
         String customerName = null;
         // Execute the query
@@ -85,19 +85,19 @@
             loadFulfillmentRecord = ConsoleApplicationCore.getInstance().getLoadFulfillmentRecordResource().getLoadFulfillment(String.valueOf(lfrId)).getPayload();
             lfrId = loadFulfillmentRecord.getLfrId();
             licensePlate = loadFulfillmentRecord.getVehicle().getLicensePlateNumber();
-            if(loadFulfillmentRecord.getLfrStatus()!= LFRStatus.REGISTERED){
+            if (loadFulfillmentRecord.getLfrStatus() != LFRStatus.REGISTERED) {
                 Load load = loadFulfillmentRecord.getLoad();
-                if(load!=null){
+                if (load != null) {
                     Order order = load.getOrder();
                     loadNumber = load.getLoadNumber();
-                    if(order!=null){
+                    if (order != null) {
                         Customer customer = order.getCustomer();
-                        if(customer!=null){
+                        if (customer != null) {
                             customerName = customer.getCustomerName();
                         }
                     }
                 }
-            } else{
+            } else {
                 customerName = "-";
                 loadNumber = "-";
             }
@@ -107,7 +107,7 @@
                     "<br/> &nbsp; > Status: " + loadFulfillmentRecord.getLfrStatus() +
                     "<br/> &nbsp; > Vehicle: " + licensePlate +
                     "<br/> &nbsp; > Customer: " + customerName +
-                    "<br/> &nbsp; > Load: " + loadNumber +"]]>");
+                    "<br/> &nbsp; > Load: " + loadNumber + "]]>");
             out.println("</cell>");
             out.println("</row>");
         }

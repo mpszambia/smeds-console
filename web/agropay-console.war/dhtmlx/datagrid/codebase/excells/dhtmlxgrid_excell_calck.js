@@ -6,6 +6,7 @@
  */
 
 document.write("<link rel='stylesheet' type='text/css' href='" + _css_prefix + "excells/dhtmlxgrid_calc.css'></link>");
+
 function eXcell_calck(cell) {
     try {
         this.cell = cell;
@@ -37,6 +38,7 @@ eXcell_calck.prototype.setValue = function (val) {
         val = "0"
     this.setCValue(this.grid._aplNF(val, this.cell._cellIndex), val);
 };
+
 function calcX(left, top, onReturnSub, val) {
     this.top = top || 0;
     this.left = left || 0;
@@ -59,7 +61,7 @@ function calcX(left, top, onReturnSub, val) {
         that = this.calk;
         var z = this.innerHTML;
         var rZone = that.inputZone;
-        if (((that.state == 0) || (that.state == 2)) && (that.isNumeric(z))) if (rZone.value != "0")rZone.value += z; else rZone.value = z;
+        if (((that.state == 0) || (that.state == 2)) && (that.isNumeric(z))) if (rZone.value != "0") rZone.value += z; else rZone.value = z;
         if ((((that.state == 0) || (that.state == 2)) && (z == '.')) && (that.dotState == 0)) {
             that.dotState = 1;
             rZone.value += z;
@@ -112,18 +114,18 @@ function calcX(left, top, onReturnSub, val) {
         ;
         if (z == "e") {
             rZone.value = Math.E;
-            if (that.state == 1)that.state = 2;
+            if (that.state == 1) that.state = 2;
             that.dotState = 0
         }
         ;
         if (z == "p") {
             rZone.value = Math.PI;
-            if (that.state == 1)that.state = 2;
+            if (that.state == 1) that.state = 2;
             that.dotState = 0
         }
         ;
-        if (z == "Off")that.topNod.parentNode.removeChild(that.topNod);
-        if (e || event)(e || event).cancelBubble = true;
+        if (z == "Off") that.topNod.parentNode.removeChild(that.topNod);
+        if (e || event) (e || event).cancelBubble = true;
     };
     this.sendResult = function () {
         that = this.calk;
@@ -141,7 +143,7 @@ function calcX(left, top, onReturnSub, val) {
         that.onReturnSub.grid.editStop(false);
     };
     this.removeSelf = function () {
-        if (this.topNod.parentNode)this.topNod.parentNode.removeChild(this.topNod);
+        if (this.topNod.parentNode) this.topNod.parentNode.removeChild(this.topNod);
     };
     this.keyDown = function () {
         this.className = "calcPressed";
@@ -152,7 +154,7 @@ function calcX(left, top, onReturnSub, val) {
     this.init_table = function () {
         var table = this.topNod.childNodes[0];
         if ((!table) || (table.tagName != "TABLE")) return;
-        for (i = 1; i < table.childNodes[0].childNodes.length; i++)for (j = 0; j < table.childNodes[0].childNodes[i].childNodes.length; j++) {
+        for (i = 1; i < table.childNodes[0].childNodes.length; i++) for (j = 0; j < table.childNodes[0].childNodes[i].childNodes.length; j++) {
             table.childNodes[0].childNodes[i].childNodes[j].onclick = this.onCalcKey;
             table.childNodes[0].childNodes[i].childNodes[j].onmousedown = this.keyDown;
             table.childNodes[0].childNodes[i].childNodes[j].onmouseout = this.keyUp;

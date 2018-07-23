@@ -40,6 +40,7 @@
             }
 
         }
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -89,7 +90,8 @@
                     <table class="fieldbox" width="100%" cellspacing="4">
                         <tr>
                             <td width="32%" align="right">
-                                <label for="townId"><font size="1" face="Tahoma"><b>Organization:&nbsp;&nbsp;</b><em><font
+                                <label for="townId"><font size="1"
+                                                          face="Tahoma"><b>Organization:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <sql:query var="organizations">
@@ -157,7 +159,8 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="street"><font size="1" face="Tahoma"><b>Physical Location:&nbsp;&nbsp;</b><em><font
+                                <label for="street"><font size="1" face="Tahoma"><b>Physical
+                                    Location:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
 
@@ -174,7 +177,8 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="locationPhone"><font size="1" face="Tahoma"><b>Location Phone:&nbsp;&nbsp;</b><em><font
+                                <label for="locationPhone"><font size="1" face="Tahoma"><b>Location
+                                    Phone:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
 

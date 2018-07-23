@@ -24,32 +24,32 @@
     try {
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         Long inputId = Long.valueOf(request.getParameter("inputId"));
-        if(state) {
+        if (state) {
             Double commissionValue = Double.valueOf(request.getParameter("commissionValue"));
             String commissionType = request.getParameter("commissionType");
             Double inputPrice = Double.valueOf(request.getParameter("inputPrice"));
             ContractSyndication contractSyndication = null;
             RestResponse<Long> registerResponse = null;
             //create a new entry
-            registerResponse = contractResource.registerContractInput(inputId,inputPrice,commissionValue,commissionType,contract.getContractId(),currentUser.getUserId());
-            if(registerResponse.isSuccess()) {
+            registerResponse = contractResource.registerContractInput(inputId, inputPrice, commissionValue, commissionType, contract.getContractId(), currentUser.getUserId());
+            if (registerResponse.isSuccess()) {
                 output = "0|Success";
-            }else{
+            } else {
                 //some disaster at the db end
-                output = "4|"+registerResponse.getMessage();
+                output = "4|" + registerResponse.getMessage();
             }
-        }else{
-            deRegisterResponse = contractResource.deRegisterContractInput(inputId,contract.getContractId());
-            if(deRegisterResponse.isSuccess()) {
+        } else {
+            deRegisterResponse = contractResource.deRegisterContractInput(inputId, contract.getContractId());
+            if (deRegisterResponse.isSuccess()) {
                 output = "0|Success";
-            }else{
+            } else {
                 //some disaster at the db end
-                output = "4|"+deRegisterResponse.getMessage();
+                output = "4|" + deRegisterResponse.getMessage();
             }
         }
-    }catch (Throwable ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
-    }finally {
+    } catch (Throwable ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
+    } finally {
         out.print(output);
     }
 %>

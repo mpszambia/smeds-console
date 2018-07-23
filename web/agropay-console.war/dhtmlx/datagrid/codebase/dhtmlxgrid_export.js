@@ -9,6 +9,7 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
     eXcell_ra.prototype.getContent = function () {
         return this.getValue();
     };
+
     function xml_top(profile) {
         var spans = [];
         for (var i = 1; i < grid.hdr.rows.length; i++) {
@@ -32,7 +33,7 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
             xml += "\n<columns>";
             for (var j = 0; j < grid._cCount; j++) {
                 var s = spans[i][j];
-                var rpans = (( s[1] && s[1] > 1 ) ? ' rowspan="' + s[1] + '" ' : "") + (( s[0] && s[0] > 1 ) ? ' colspan="' + s[0] + '" ' : "");
+                var rpans = ((s[1] && s[1] > 1) ? ' rowspan="' + s[1] + '" ' : "") + ((s[0] && s[0] > 1) ? ' colspan="' + s[0] + '" ' : "");
                 xml += "<column " + rpans + "><![CDATA[" + grid.getColumnLabel(j, i - 1) + "]]></column>"
             }
             ;
@@ -96,7 +97,7 @@ dhtmlXGridObject.prototype._serialiseExportConfig = function (spans) {
             sort = sort.replace(/function[\ ]*/, "").replace(/\([^\f]*/, "");
         }
         var s = spans[1][i];
-        var rpans = (( s[1] && s[1] > 1 ) ? ' rowspan="' + s[1] + '" ' : "") + (( s[0] && s[0] > 1 ) ? ' colspan="' + s[0] + '" ' : "");
+        var rpans = ((s[1] && s[1] > 1) ? ' rowspan="' + s[1] + '" ' : "") + ((s[0] && s[0] > 1) ? ' colspan="' + s[0] + '" ' : "");
         out += "<column " + rpans + " width='" + this.getColWidth(i) + "' align='" + this.cellAlign[i] + "' type='" + this.cellType[i]
             + "' sort='" + (sort || "na") + "' color='" + (this.columnColor[i] || "") + "'"
             + (this.columnIds[i]
@@ -109,7 +110,7 @@ dhtmlXGridObject.prototype._serialiseExportConfig = function (spans) {
         var z = this.getCombo(i);
 
         if (z)
-            for (var j = 0; j < z.keys.length; j++)out += "<option value='" + z.keys[j] + "'>" + z.values[j] + "</option>";
+            for (var j = 0; j < z.keys.length; j++) out += "<option value='" + z.keys[j] + "'>" + z.values[j] + "</option>";
         out += "</column>"
     }
     return out += "</head>";

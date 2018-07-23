@@ -61,8 +61,8 @@
                     closeWindow();
                 }
             };
-            ajaxRequest.open("POST",url,true);
-            ajaxRequest.setRequestHeader("Content-type","application/x-www-form-urlencoded");
+            ajaxRequest.open("POST", url, true);
+            ajaxRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
             ajaxRequest.send(data);
         }
 
@@ -75,8 +75,8 @@
                 var orderId = document.getElementById("orderId").value;
                 var createdBy = document.getElementById("createdBy").value;
                 var submitUrl = "ActionCreateLoad.jsp?";
-                var data = "orderId=" + orderId + "&loadNumber=" + loadNumber+"&shipmentNumber="+shipmentNumber+"&loadVolume="+loadVolume+"&targetDispatchDate="+targetDispatchDate+"&createdBy="+createdBy;
-                makeServerCall(submitUrl,data);
+                var data = "orderId=" + orderId + "&loadNumber=" + loadNumber + "&shipmentNumber=" + shipmentNumber + "&loadVolume=" + loadVolume + "&targetDispatchDate=" + targetDispatchDate + "&createdBy=" + createdBy;
+                makeServerCall(submitUrl, data);
             }
 
         }
@@ -89,6 +89,7 @@
                 closeWindow();
             }
         }
+
         /**
          * Parent is ViewRole.jsp
          */
@@ -121,8 +122,8 @@
     </script>
 </head>
 
-<body  bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>" leftmargin="0" topmargin="0"
-       marginwidth="0" marginheight="0">
+<body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>" leftmargin="0" topmargin="0"
+      marginwidth="0" marginheight="0">
 <c:set var="dateFormat" value="dd-MM-yyyy"/>
 <%
     Order order = null;
@@ -163,7 +164,7 @@
                             <td width="40%" align="right">
                                 <label id="customerNameLabel">
                                     Customer :&nbsp;</label></td>
-                            <td width="60%" align="left" >
+                            <td width="60%" align="left">
                                 ${order.customer.customerName}
                             </td>
                         </tr>
@@ -171,7 +172,7 @@
                             <td width="40%" align="right">
                                 <label id="orderNumberLabel">
                                     Order #:&nbsp;</label></td>
-                            <td width="60%" align="left" >
+                            <td width="60%" align="left">
                                 ${order.orderNumber}
                             </td>
                         </tr>
@@ -179,7 +180,7 @@
                             <td width="40%" align="right">
                                 <label id="orderVolumeLabel">
                                     Order Volume:&nbsp;</label></td>
-                            <td width="60%" align="left" >
+                            <td width="60%" align="left">
                                 ${order.orderVolume}
                             </td>
                         </tr>
@@ -187,7 +188,8 @@
                             <td width="40%" align="right">
                                 <label id="loadNumberLabel"
                                        for="loadNumber">
-                                    Enter Load #: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Enter Load #: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td width="60%" align="left">
                                 <input type="text"
                                        class="textfield_effect"
@@ -202,7 +204,8 @@
                             <td width="40%" align="right">
                                 <label id="shipmentNumberLabel"
                                        for="shipmentNumber">
-                                    Enter Shipment #: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Enter Shipment #: <font color="#FF0000" size="1"><b><font
+                                        size="1">*</font></b></font>&nbsp;</label></td>
                             <td width="60%" align="left">
                                 <input type="text"
                                        class="textfield_effect"
@@ -217,7 +220,9 @@
                             <td width="40%" align="right">
                                 <label id="loadVolumeLabel"
                                        for="loadVolume">
-                                    Enter Load Volume ( <= ${order.orderVolume}): <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Enter Load Volume ( <= ${order.orderVolume}): <font color="#FF0000"
+                                                                                        size="1"><b><font
+                                        size="1">*</font></b></font>&nbsp;</label></td>
                             <td width="60%" align="left">
                                 <input type="text"
                                        class="textfield_effect"
@@ -232,7 +237,8 @@
                             <td width="40%" align="right">
                                 <label id="targetDispatchDateLabel"
                                        for="targetDispatchDate">
-                                    Select dispatch date: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Select dispatch date: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td width="60%" align="left">
                                 <input type="text"
                                        class="textfield_effect"
@@ -268,7 +274,6 @@
     frmValidator.addValidation("loadVolume", "req", "Please enter the load volume");
     frmValidator.addValidation("targetDispatchDate", "req", "Please select a dispatch date");
     document.getElementById("loadNumber").focus();
-
 
 
 </script>

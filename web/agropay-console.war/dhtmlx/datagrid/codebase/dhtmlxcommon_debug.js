@@ -264,6 +264,7 @@ function getAbsoluteLeft(htmlObject) {
     }
     return xPos;
 }
+
 /**
  *     @desc: Calculate absolute position of html object
  *     @type: private
@@ -700,7 +701,7 @@ dtmlXMLLoaderObject.prototype.doXPathOpera = function (xpathExp, docObj) {
     } else
         return [];
 
-    for (i; i < z.length; i++)obj = this._getAllNamedChilds(obj, z[i]);
+    for (i; i < z.length; i++) obj = this._getAllNamedChilds(obj, z[i]);
 
     if (z[i - 1].indexOf("[") != -1)
         obj = this._filterXPath(obj, z[i - 1]);
@@ -723,7 +724,7 @@ dtmlXMLLoaderObject.prototype._getAllNamedChilds = function (a, b) {
     if (_isKHTML)
         b = b.toUpperCase();
 
-    for (var i = 0; i < a.length; i++)for (var j = 0; j < a[i].childNodes.length; j++) {
+    for (var i = 0; i < a.length; i++) for (var j = 0; j < a[i].childNodes.length; j++) {
         if (_isKHTML) {
             if (a[i].childNodes[j].tagName && a[i].childNodes[j].tagName.toUpperCase() == b)
                 c[c.length] = a[i].childNodes[j];
@@ -821,7 +822,7 @@ dhtmlxEventable = function (obj) {
         if (!this[name])
             this[name] = new this.eventCatcher(callObj || this);
 
-        return(name + ':' + this[name].addEvent(catcher)); //return ID (event name & event ID)
+        return (name + ':' + this[name].addEvent(catcher)); //return ID (event name & event ID)
     }
     obj.callEvent = function (name, arg0) {
         name = 'ev_' + name.toLowerCase();

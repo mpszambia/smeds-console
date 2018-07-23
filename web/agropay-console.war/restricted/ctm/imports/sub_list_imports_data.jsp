@@ -50,7 +50,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE loadNo like '%" + fieldValue + "%' OR shipmentNo like '%"+fieldValue+"%' ";
+            String fieldConstraint = " WHERE loadNo like '%" + fieldValue + "%' OR shipmentNo like '%" + fieldValue + "%' ";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -71,9 +71,9 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(ordersQuery);
         String orderNumber = null;
-        String shipmentNumber,loadNumber, truckId;
+        String shipmentNumber, loadNumber, truckId;
         long importId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         Timestamp creationTime;
         String startTime, endTime;
         boolean harvested;
@@ -105,21 +105,21 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }*/
 
-            if (harvested){
+            if (harvested) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            if(orderNumber==null||orderNumber.length()<1){
+            if (orderNumber == null || orderNumber.length() < 1) {
                 orderNumber = "-";
             }
-            if(shipmentNumber==null||shipmentNumber.length() <1){
+            if (shipmentNumber == null || shipmentNumber.length() < 1) {
                 shipmentNumber = "-";
             }
-            if(loadNumber==null||loadNumber.length()<1){
+            if (loadNumber == null || loadNumber.length() < 1) {
                 loadNumber = "-";
             }
-            if(qty==null||qty.length()<1){
+            if (qty == null || qty.length() < 1) {
                 qty = "-";
             }
 

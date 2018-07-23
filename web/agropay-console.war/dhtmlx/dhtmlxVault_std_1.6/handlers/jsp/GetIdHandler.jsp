@@ -1,5 +1,5 @@
 <%
-    String id =  request.getSession().getId().toString();
+    String id = request.getSession().getId().toString();
     out.println(id);
-    session.setAttribute("FileUpload.Progress."+id,"0");
+    session.setAttribute("FileUpload.Progress." + id, "0");
 %>

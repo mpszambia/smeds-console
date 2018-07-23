@@ -9,7 +9,7 @@
 <html>
 <head>
     <title>Agility Dataflow Systems - QueueMaster - Edit Load Information<c:forEach begin="1"
-                                                                                 end="200">&nbsp;</c:forEach></title>
+                                                                                    end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -103,6 +103,7 @@
                 parent.closeWindow();
             }
         }
+
         /**
          * Parent is ViewRole.jsp
          */
@@ -147,7 +148,7 @@
                             <td width="25%" align="right">
                                 <label id="customerNameLabel">
                                     Customer :&nbsp;</label></td>
-                            <td width="75%" align="left" >
+                            <td width="75%" align="left">
                                 ${load.order.customer.customerName}
                             </td>
                         </tr>
@@ -155,7 +156,7 @@
                             <td width="25%" align="right">
                                 <label id="shipmentNumberLabel">
                                     Shipment Number :&nbsp;</label></td>
-                            <td width="75%" align="left" >
+                            <td width="75%" align="left">
                                 ${load.shipmentNumber}
                             </td>
                         </tr>
@@ -163,7 +164,8 @@
                             <td width="25%" align="right">
                                 <label id="regionNameLabel"
                                        for="loadNumber">
-                                   Enter Loading #: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Enter Loading #: <font color="#FF0000" size="1"><b><font
+                                        size="1">*</font></b></font>&nbsp;</label></td>
                             <td width="75%" align="left">
                                 <input type="text"
                                        name="loadNumber"

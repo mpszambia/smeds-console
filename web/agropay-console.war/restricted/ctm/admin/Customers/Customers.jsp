@@ -40,6 +40,7 @@
     function setupLayout() {
         setupInnerLayout();
     }
+
     function reloadCustomer(customerId) {
         loadCustomersGrid();
         displayCustomer(customerId);
@@ -51,6 +52,7 @@
         var contextUrl = "<c:url value="NoContext.jsp"/>";
         loadNoContext(contextUrl);
     }
+
     function loadNoContext(contextUrl) {
         dhxLayoutCenter.cells("b").attachURL(contextUrl);
     }

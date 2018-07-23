@@ -9,7 +9,7 @@
 function dhtmlXToolbarObject(baseId, skin) {
     var main_self = this;
     this.cont = (typeof(baseId) != "object") ? document.getElementById(baseId) : baseId;
-    while (this.cont.childNodes.length > 0)this.cont.removeChild(this.cont.childNodes[0]);
+    while (this.cont.childNodes.length > 0) this.cont.removeChild(this.cont.childNodes[0]);
     this.cont.dir = "ltr";
     this.cont.innerHTML += "<div class='dhxtoolbar_hdrline_ll'></div><div class='dhxtoolbar_hdrline_rr'></div>" +
         "<div class='dhxtoolbar_hdrline_l'></div><div class='dhxtoolbar_hdrline_r'></div>";
@@ -20,10 +20,10 @@ function dhtmlXToolbarObject(baseId, skin) {
     this.setAlign = function (align) {
         this.align = (align == "right" ? "right" : "left");
         this.base.className = (align == "right" ? "float_right" : "float_left");
-        if (this._spacer)this._spacer.className = "dhxtoolbar_spacer " + (align == "right" ? " float_left" : " float_right");
+        if (this._spacer) this._spacer.className = "dhxtoolbar_spacer " + (align == "right" ? " float_left" : " float_right");
     };
     this._isIE6 = false;
-    if (_isIE)this._isIE6 = (window.XMLHttpRequest == null ? true : false);
+    if (_isIE) this._isIE6 = (window.XMLHttpRequest == null ? true : false);
     this.selectPolygonOffsetTop = 0;
     this.selectPolygonOffsetLeft = 0;
     this.setSkin = function (skin) {
@@ -62,7 +62,7 @@ function dhtmlXToolbarObject(baseId, skin) {
     this._doOnLoad = function () {
     };
     this.loadXML = function (xmlFile, onLoadFunction) {
-        if (onLoadFunction != null)this._doOnLoad = function () {
+        if (onLoadFunction != null) this._doOnLoad = function () {
             onLoadFunction();
         };
         this.callEvent("onXLS", []);
@@ -86,13 +86,13 @@ function dhtmlXToolbarObject(baseId, skin) {
         for (var q = 0; q < root.childNodes.length; q++) {
             if (root.childNodes[q].tagName == "item") {
                 var itemData = {};
-                for (var w = 0; w < t.length; w++)itemData[t[w]] = root.childNodes[q].getAttribute(t[w]);
+                for (var w = 0; w < t.length; w++) itemData[t[w]] = root.childNodes[q].getAttribute(t[w]);
                 itemData.items = [];
                 itemData.userdata = [];
                 for (var e = 0; e < root.childNodes[q].childNodes.length; e++) {
                     if (root.childNodes[q].childNodes[e].tagName == "item" && itemData.type == "buttonSelect") {
                         var u = {};
-                        for (var w = 0; w < p.length; w++)u[p[w]] = root.childNodes[q].childNodes[e].getAttribute(p[w]);
+                        for (var w = 0; w < p.length; w++) u[p[w]] = root.childNodes[q].childNodes[e].getAttribute(p[w]);
                         try {
                             u.itemText = root.childNodes[q].childNodes[e].getElementsByTagName("itemText")[0].firstChild.nodeValue;
                         } catch (k) {
@@ -139,13 +139,13 @@ function dhtmlXToolbarObject(baseId, skin) {
         }
         ;
         if (itemData.userdata) {
-            for (var q = 0; q < itemData.userdata.length; q++)this.setUserData(id, itemData.userdata[q].name, itemData.userdata[q].value);
+            for (var q = 0; q < itemData.userdata.length; q++) this.setUserData(id, itemData.userdata[q].name, itemData.userdata[q].value);
         }
     };
     this._genStr = function (w) {
         var s = "";
         var z = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        for (var q = 0; q < w; q++)s += z.charAt(Math.round(Math.random() * (z.length - 1)));
+        for (var q = 0; q < w; q++) s += z.charAt(Math.round(Math.random() * (z.length - 1)));
         return s;
     };
     this.rootTypes = new Array("button", "buttonSelect", "buttonTwoState", "separator", "label", "slider", "text", "buttonInput");
@@ -163,26 +163,26 @@ function dhtmlXToolbarObject(baseId, skin) {
     };
     this._addImgObj = function (obj) {
         var imgObj = document.createElement("IMG");
-        if (obj.childNodes.length > 0)obj.insertBefore(imgObj, obj.childNodes[0]); else obj.appendChild(imgObj);
+        if (obj.childNodes.length > 0) obj.insertBefore(imgObj, obj.childNodes[0]); else obj.appendChild(imgObj);
         return imgObj;
     };
     this._setItemImage = function (item, url, dis) {
-        if (dis == true)item.imgEn = url; else item.imgDis = url;
+        if (dis == true) item.imgEn = url; else item.imgDis = url;
         if ((!item.state && dis == true) || (item.state && dis == false)) return;
         var imgObj = this._getObj(item.obj, "img");
-        if (imgObj == null)imgObj = this._addImgObj(item.obj);
+        if (imgObj == null) imgObj = this._addImgObj(item.obj);
         imgObj.src = this.imagePath + url;
     };
     this._clearItemImage = function (item, dis) {
-        if (dis == true)item.imgEn = ""; else item.imgDis = "";
+        if (dis == true) item.imgEn = ""; else item.imgDis = "";
         if ((!item.state && dis == true) || (item.state && dis == false)) return;
         var imgObj = this._getObj(item.obj, "img");
-        if (imgObj != null)imgObj.parentNode.removeChild(imgObj);
+        if (imgObj != null) imgObj.parentNode.removeChild(imgObj);
     };
     this._setItemText = function (item, text) {
         var txtObj = this._getObj(item.obj, "div");
         if (text == null || text.length == 0) {
-            if (txtObj != null)txtObj.parentNode.removeChild(txtObj);
+            if (txtObj != null) txtObj.parentNode.removeChild(txtObj);
             return;
         }
         ;
@@ -195,11 +195,11 @@ function dhtmlXToolbarObject(baseId, skin) {
     };
     this._getItemText = function (item) {
         var txtObj = this._getObj(item.obj, "div");
-        if (txtObj != null)return txtObj.innerHTML;
+        if (txtObj != null) return txtObj.innerHTML;
         return "";
     };
     this._enableItem = function (item) {
-        if (item.state)return;
+        if (item.state) return;
         item.state = true;
         if (this.objPull[item.id]["type"] == "buttonTwoState" && this.objPull[item.id]["obj"]["pressed"] == true) {
             item.obj.className = "dhx_toolbar_btn pres";
@@ -209,40 +209,40 @@ function dhtmlXToolbarObject(baseId, skin) {
             item.obj.renderAs = item.obj.className;
         }
         ;
-        if (item.arw)item.arw.className = String(item.obj.className).replace("btn", "arw");
+        if (item.arw) item.arw.className = String(item.obj.className).replace("btn", "arw");
         var imgObj = this._getObj(item.obj, "img");
         if (item.imgEn != "") {
-            if (imgObj == null)imgObj = this._addImgObj(item.obj);
+            if (imgObj == null) imgObj = this._addImgObj(item.obj);
             imgObj.src = this.imagePath + item.imgEn;
         } else {
-            if (imgObj != null)imgObj.parentNode.removeChild(imgObj);
+            if (imgObj != null) imgObj.parentNode.removeChild(imgObj);
         }
     };
     this._disableItem = function (item) {
-        if (!item.state)return;
+        if (!item.state) return;
         item.state = false;
         item.obj.className = "dhx_toolbar_btn dis";
         item.obj.renderAs = "dhx_toolbar_btn def";
-        if (item.arw)item.arw.className = String(item.obj.className).replace("btn", "arw");
+        if (item.arw) item.arw.className = String(item.obj.className).replace("btn", "arw");
         var imgObj = this._getObj(item.obj, "img");
         if (item.imgDis != "") {
-            if (imgObj == null)imgObj = this._addImgObj(item.obj);
+            if (imgObj == null) imgObj = this._addImgObj(item.obj);
             imgObj.src = this.imagePath + item.imgDis;
         } else {
-            if (imgObj != null)imgObj.parentNode.removeChild(imgObj);
+            if (imgObj != null) imgObj.parentNode.removeChild(imgObj);
         }
         ;
         if (item.polygon != null) {
             if (item.polygon.style.display != "none") {
                 item.polygon.style.display = "none";
-                if (item.polygon._ie6cover)item.polygon._ie6cover.style.display = "none";
+                if (item.polygon._ie6cover) item.polygon._ie6cover.style.display = "none";
             }
         }
         ;
         this.anyUsed = "none";
     };
     this.clearAll = function () {
-        for (var a in this.objPull)this._removeItem(String(a).replace(this.idPrefix, ""));
+        for (var a in this.objPull) this._removeItem(String(a).replace(this.idPrefix, ""));
     };
     this._isWebToolbar = true;
     this._doOnClick = function (e) {
@@ -255,25 +255,25 @@ function dhtmlXToolbarObject(baseId, skin) {
                     item.arw.className = String(item.obj.renderAs).replace("btn", "arw");
                     main_self.anyUsed = "none";
                     item.polygon.style.display = "none";
-                    if (item.polygon._ie6cover)item.polygon._ie6cover.style.display = "none";
+                    if (item.polygon._ie6cover) item.polygon._ie6cover.style.display = "none";
                 }
             }
         });
     };
-    if (_isIE)document.body.attachEvent("onclick", this._doOnClick); else window.addEventListener("click", this._doOnClick, false);
+    if (_isIE) document.body.attachEvent("onclick", this._doOnClick); else window.addEventListener("click", this._doOnClick, false);
     return this;
 };
 dhtmlXToolbarObject.prototype.addSpacer = function (nextToId) {
     var nti = this.idPrefix + nextToId;
     if (this._spacer != null) {
-        if (this._spacer.idd == nextToId)return;
+        if (this._spacer.idd == nextToId) return;
         if (this._spacer == this.objPull[nti].obj.parentNode) {
             var doMove = true;
             while (doMove) {
                 var idd = this._spacer.childNodes[0].idd;
                 this.base.appendChild(this._spacer.childNodes[0]);
                 if (idd == nextToId || this._spacer.childNodes.length == 0) {
-                    if (this.objPull[nti].arw != null)this.base.appendChild(this.objPull[nti].arw);
+                    if (this.objPull[nti].arw != null) this.base.appendChild(this.objPull[nti].arw);
                     doMove = false;
                 }
             }
@@ -287,10 +287,10 @@ dhtmlXToolbarObject.prototype.addSpacer = function (nextToId) {
             var chArw = (this.objPull[nti].arw != null);
             while (doMove) {
                 var q = this.base.childNodes.length - 1;
-                if (chArw == true)if (this.base.childNodes[q] == this.objPull[nti].arw)doMove = false;
-                if (this.base.childNodes[q].idd == nextToId)doMove = false;
+                if (chArw == true) if (this.base.childNodes[q] == this.objPull[nti].arw) doMove = false;
+                if (this.base.childNodes[q].idd == nextToId) doMove = false;
                 if (doMove) {
-                    if (this._spacer.childNodes.length > 0)this._spacer.insertBefore(this.base.childNodes[q], this._spacer.childNodes[0]); else this._spacer.appendChild(this.base.childNodes[q]);
+                    if (this._spacer.childNodes.length > 0) this._spacer.insertBefore(this.base.childNodes[q], this._spacer.childNodes[0]); else this._spacer.appendChild(this.base.childNodes[q]);
                 }
             }
             ;
@@ -302,7 +302,7 @@ dhtmlXToolbarObject.prototype.addSpacer = function (nextToId) {
         for (var q = 0; q < this.base.childNodes.length; q++) {
             if (this.base.childNodes[q] == this.objPull[this.idPrefix + nextToId].obj) {
                 np = q;
-                if (this.objPull[this.idPrefix + nextToId].arw != null)np = q + 1;
+                if (this.objPull[this.idPrefix + nextToId].arw != null) np = q + 1;
             }
         }
         ;
@@ -311,14 +311,14 @@ dhtmlXToolbarObject.prototype.addSpacer = function (nextToId) {
             this._spacer.className = "dhxtoolbar_spacer " + (this.align == "right" ? " float_left" : " float_right");
             this._spacer.dir = "rtl";
             this._spacer.idd = nextToId;
-            while (this.base.childNodes.length > np + 1)this._spacer.appendChild(this.base.childNodes[np + 1]);
+            while (this.base.childNodes.length > np + 1) this._spacer.appendChild(this.base.childNodes[np + 1]);
             this.cont.appendChild(this._spacer);
         }
     }
 };
 dhtmlXToolbarObject.prototype.removeSpacer = function () {
-    if (!this._spacer)return;
-    while (this._spacer.childNodes.length > 0)this.base.appendChild(this._spacer.childNodes[0]);
+    if (!this._spacer) return;
+    while (this._spacer.childNodes.length > 0) this.base.appendChild(this._spacer.childNodes[0]);
     this._spacer.parentNode.removeChild(this._spacer);
     this._spacer = null;
 };
@@ -327,17 +327,17 @@ dhtmlXToolbarObject.prototype.getType = function (itemId) {
     if (parentId != null) {
         var typeExt = null;
         var itemData = this.objPull[this.idPrefix + parentId]._listOptions[itemId];
-        if (itemData != null)if (itemData.sep != null)typeExt = "buttonSelectSeparator"; else typeExt = "buttonSelectButton";
+        if (itemData != null) if (itemData.sep != null) typeExt = "buttonSelectSeparator"; else typeExt = "buttonSelectButton";
         return typeExt;
     } else {
-        if (this.objPull[this.idPrefix + itemId] == null)return null;
+        if (this.objPull[this.idPrefix + itemId] == null) return null;
         return this.objPull[this.idPrefix + itemId]["type"];
     }
 };
 dhtmlXToolbarObject.prototype.getTypeExt = function (itemId) {
     var type = this.getType(itemId);
     if (type == "buttonSelectButton" || type == "buttonSelectSeparator") {
-        if (type == "buttonSelectButton")type = "button"; else type = "separator";
+        if (type == "buttonSelectButton") type = "button"; else type = "separator";
         return type;
     }
     ;
@@ -345,14 +345,14 @@ dhtmlXToolbarObject.prototype.getTypeExt = function (itemId) {
 };
 dhtmlXToolbarObject.prototype.inArray = function (array, value) {
     for (var q = 0; q < array.length; q++) {
-        if (array[q] == value)return true;
+        if (array[q] == value) return true;
     }
     ;
     return false;
 };
 dhtmlXToolbarObject.prototype.getParentId = function (listId) {
     var parentId = null;
-    for (var a in this.objPull)if (this.objPull[a]._listOptions)for (var b in this.objPull[a]._listOptions)if (b == listId)parentId = String(a).replace(this.idPrefix, "");
+    for (var a in this.objPull) if (this.objPull[a]._listOptions) for (var b in this.objPull[a]._listOptions) if (b == listId) parentId = String(a).replace(this.idPrefix, "");
     return parentId;
 };
 dhtmlXToolbarObject.prototype._addItem = function (itemData, pos) {
@@ -383,7 +383,16 @@ dhtmlXToolbarObject.prototype.addButtonSelect = function (id, pos, text, opts, i
         items[items.length] = u;
     }
     ;
-    this._addItem({id: id, type: "buttonSelect", text: text, img: imgEnabled, imgdis: imgDisabled, renderSelect: renderSelect, openAll: openAll, items: items}, pos);
+    this._addItem({
+        id: id,
+        type: "buttonSelect",
+        text: text,
+        img: imgEnabled,
+        imgdis: imgDisabled,
+        renderSelect: renderSelect,
+        openAll: openAll,
+        items: items
+    }, pos);
 };
 dhtmlXToolbarObject.prototype.addButtonTwoState = function (id, pos, text, imgEnabled, imgDisabled) {
     this._addItem({id: id, type: "buttonTwoState", img: imgEnabled, imgdis: imgDisabled, text: text}, pos);
@@ -392,7 +401,17 @@ dhtmlXToolbarObject.prototype.addSeparator = function (id, pos) {
     this._addItem({id: id, type: "separator"}, pos);
 };
 dhtmlXToolbarObject.prototype.addSlider = function (id, pos, len, valueMin, valueMax, valueNow, textMin, textMax, tip) {
-    this._addItem({id: id, type: "slider", length: len, valueMin: valueMin, valueMax: valueMax, valueNow: valueNow, textMin: textMin, textMax: textMax, toolTip: tip}, pos);
+    this._addItem({
+        id: id,
+        type: "slider",
+        length: len,
+        valueMin: valueMin,
+        valueMax: valueMax,
+        valueNow: valueNow,
+        textMin: textMin,
+        textMax: textMax,
+        toolTip: tip
+    }, pos);
 };
 dhtmlXToolbarObject.prototype.addInput = function (id, pos, value, width) {
     this._addItem({id: id, type: "buttonInput", value: value, width: width}, pos);
@@ -410,7 +429,7 @@ dhtmlXToolbarObject.prototype.forEachItem = function (handler) {
     var functor = function (name, res) {
         return function (itemId, a, b) {
             itemId = this.idPrefix + itemId;
-            if (this.objPull[itemId][name] != null)return this.objPull[itemId][name].call(this.objPull[itemId], a, b)
+            if (this.objPull[itemId][name] != null) return this.objPull[itemId][name].call(this.objPull[itemId], a, b)
             else
                 return res;
         }
@@ -427,12 +446,12 @@ dhtmlXToolbarObject.prototype.getPosition = function (itemId) {
     return this._getPosition(itemId);
 };
 dhtmlXToolbarObject.prototype._getPosition = function (id, getRealPosition) {
-    if (this.objPull[this.idPrefix + id] == null)return null;
+    if (this.objPull[this.idPrefix + id] == null) return null;
     var pos = null;
     var w = 0;
     for (var q = 0; q < this.base.childNodes.length; q++) {
         if (this.base.childNodes[q].idd != null) {
-            if (this.base.childNodes[q].idd == id)pos = w;
+            if (this.base.childNodes[q].idd == id) pos = w;
             w++;
         }
     }
@@ -440,7 +459,7 @@ dhtmlXToolbarObject.prototype._getPosition = function (id, getRealPosition) {
     if (!pos && this._spacer != null) {
         for (var q = 0; q < this._spacer.childNodes.length; q++) {
             if (this._spacer.childNodes[q].idd != null) {
-                if (this._spacer.childNodes[q].idd == id)pos = w;
+                if (this._spacer.childNodes[q].idd == id) pos = w;
                 w++;
             }
         }
@@ -452,9 +471,9 @@ dhtmlXToolbarObject.prototype.setPosition = function (itemId, pos) {
     this._setPosition(itemId, pos);
 };
 dhtmlXToolbarObject.prototype._setPosition = function (id, pos) {
-    if (this.objPull[this.idPrefix + id] == null)return;
+    if (this.objPull[this.idPrefix + id] == null) return;
     if (isNaN(pos)) pos = this.base.childNodes.length;
-    if (pos < 0)pos = 0;
+    if (pos < 0) pos = 0;
     var spacerId = null;
     if (this._spacer) {
         spacerId = this._spacer.idd;
@@ -463,17 +482,17 @@ dhtmlXToolbarObject.prototype._setPosition = function (id, pos) {
     ;
     var item = this.objPull[this.idPrefix + id];
     this.base.removeChild(item.obj);
-    if (item.arw)this.base.removeChild(item.arw);
+    if (item.arw) this.base.removeChild(item.arw);
     var newPos = this._getIdByPosition(pos, true);
     if (newPos[0] == null) {
         this.base.appendChild(item.obj);
-        if (item.arw)this.base.appendChild(item.arw);
+        if (item.arw) this.base.appendChild(item.arw);
     } else {
         this.base.insertBefore(item.obj, this.base.childNodes[newPos[1]]);
-        if (item.arw)this.base.insertBefore(item.arw, this.base.childNodes[newPos[1] + 1]);
+        if (item.arw) this.base.insertBefore(item.arw, this.base.childNodes[newPos[1] + 1]);
     }
     ;
-    if (spacerId != null)this.addSpacer(spacerId);
+    if (spacerId != null) this.addSpacer(spacerId);
 };
 dhtmlXToolbarObject.prototype._getIdByPosition = function (pos, retRealPos) {
     var id = null;
@@ -484,7 +503,7 @@ dhtmlXToolbarObject.prototype._getIdByPosition = function (pos, retRealPos) {
             if ((w++) == pos) id = this.base.childNodes[q]["idd"];
         }
         ;
-        if (id == null)realPos++;
+        if (id == null) realPos++;
     }
     ;
     realPos = (id == null ? null : realPos);
@@ -570,7 +589,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
     }
     ;
     if (t == "buttonSelect") {
-        for (var a in p._listOptions)this.removeListOption(itemId, a);
+        for (var a in p._listOptions) this.removeListOption(itemId, a);
         p._listOptions = null;
         if (p.polygon._ie6cover) {
             document.body.removeChild(p.polygon._ie6cover);
@@ -706,7 +725,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         p.label = null;
         p.obj.onselectstart = null;
         p.obj.idd = null;
-        while (p.obj.childNodes.length > 0)p.obj.removeChild(p.obj.childNodes[0]);
+        while (p.obj.childNodes.length > 0) p.obj.removeChild(p.obj.childNodes[0]);
         p.obj.parentNode.removeChild(p.obj);
         p.obj = null;
         p.id = null;
@@ -767,7 +786,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         el.isVisible = null;
         el.showItem = null;
         el.obj.onselectstart = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
         el.tr = null;
     }
@@ -799,7 +818,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         el.obj.onmouseup = null;
         el.obj._doOnMouseUp = null;
         el.obj._doOnMouseUpOnceAnywhere = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
         el.tr = null;
     }
@@ -812,7 +831,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         el.setWidth = null;
         el.showItem = null;
         el.obj.onselectstart = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
         el.tr = null;
     }
@@ -862,7 +881,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
             op.onmouseout = null;
             op.onclick = null;
             op.onselectstart = null;
-            if (op.parentNode)op.parentNode.removeChild(op);
+            if (op.parentNode) op.parentNode.removeChild(op);
             op = null;
             try {
                 el._listOptions[k] = null;
@@ -873,25 +892,25 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         ;
         el._listOptions = null;
         if (el.polygon._ie6cover) {
-            if (el.polygon._ie6cover.parentNode)el.polygon._ie6cover.parentNode.removeChild(el.polygon._ie6cover);
+            if (el.polygon._ie6cover.parentNode) el.polygon._ie6cover.parentNode.removeChild(el.polygon._ie6cover);
             el.polygon._ie6cover = null;
         }
         ;
-        if (el.polygon.parentNode)el.polygon.parentNode.removeChild(el.polygon);
+        if (el.polygon.parentNode) el.polygon.parentNode.removeChild(el.polygon);
         el.polygon = null;
         el.obj.onmouseover = null;
         el.obj.onmouseout = null;
         el.obj.onclick = null;
         el.obj.onmousedown = null;
         el.obj.onmouseup = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
         el.arw.onmouseover = null;
         el.arw.onmouseout = null;
         el.arw.onclick = null;
         el.arw.onmousedown = null;
         el.arw.onmouseup = null;
-        if (el.arw.parentNode)el.arw.parentNode.removeChild(el.arw);
+        if (el.arw.parentNode) el.arw.parentNode.removeChild(el.arw);
         el.arw = null;
     }
     ;
@@ -909,7 +928,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         el.setWidth = null;
         el.showItem = null;
         el.obj.childNodes[0].onkeydown = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
         el.tr = null;
     }
@@ -939,7 +958,7 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         el.obj.onmouseup = null;
         el.obj._doOnMouseOver = null;
         el.obj._doOnMouseOut = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
         el.tr = null;
     }
@@ -980,11 +999,11 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
         el.pen.valueMax = null;
         el.pen.valueNow = null;
         el.label.tip = null;
-        if (el.pen.parentNode)el.pen.parentNode.removeChild(el.pen);
+        if (el.pen.parentNode) el.pen.parentNode.removeChild(el.pen);
         el.pen = null;
-        if (el.label.parentNode)el.label.parentNode.removeChild(el.label);
+        if (el.label.parentNode) el.label.parentNode.removeChild(el.label);
         el.label = null;
-        if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+        if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
         el.obj = null;
     }
     ;
@@ -1002,8 +1021,8 @@ dhtmlXToolbarObject.prototype._removeItem = function (itemId) {
     var functor = function (name) {
         return function (parentId, a, b, c, d, e) {
             parentId = this.idPrefix + parentId;
-            if (this.objPull[parentId] == null)return;
-            if (this.objPull[parentId]["type"] != "buttonSelect")return;
+            if (this.objPull[parentId] == null) return;
+            if (this.objPull[parentId]["type"] != "buttonSelect") return;
             return this.objPull[parentId][name].call(this.objPull[parentId], a, b, c, d, e);
         }
     };
@@ -1102,24 +1121,24 @@ dhtmlXToolbarObject.prototype._buttonObject = function (that, id, data) {
     };
     this.obj._doOnMouseOver = function () {
         this.allowClick = true;
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         this.className = "dhx_toolbar_btn over";
         this.renderAs = this.className;
     };
     this.obj._doOnMouseOut = function () {
         this.allowClick = false;
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         this.className = "dhx_toolbar_btn def";
         this.renderAs = this.renderAs;
     };
     this.obj.onclick = function (e) {
-        if (obj.state == false)return;
-        if (this.allowClick == false)return;
+        if (obj.state == false) return;
+        if (this.allowClick == false) return;
         e = e || event;
         var id = this.idd.replace(that.idPrefix, "");
-        if (this.extAction)try {
+        if (this.extAction) try {
             window[this.extAction](id);
         } catch (e) {
         }
@@ -1127,8 +1146,8 @@ dhtmlXToolbarObject.prototype._buttonObject = function (that, id, data) {
         that.callEvent("onClick", [id]);
     };
     this.obj.onmousedown = function (e) {
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         that.anyUsed = this.idd;
         this.className = "dhx_toolbar_btn pres";
         this.pressed = true;
@@ -1142,9 +1161,9 @@ dhtmlXToolbarObject.prototype._buttonObject = function (that, id, data) {
         return false;
     };
     this.obj.onmouseup = function (e) {
-        if (obj.state == false)return;
+        if (obj.state == false) return;
         if (that.anyUsed != "none") {
-            if (that.anyUsed != this.idd)return;
+            if (that.anyUsed != this.idd) return;
         }
         ;
         this._doOnMouseUp();
@@ -1244,16 +1263,16 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     var self = this;
     this.obj.onmouseover = function (e) {
         e = e || event;
-        if (that.anyUsed != "none")return;
-        if (!self.state)return;
+        if (that.anyUsed != "none") return;
+        if (!self.state) return;
         self.obj.renderAs = "dhx_toolbar_btn over";
         self.obj.className = self.obj.renderAs;
         self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
     };
     this.obj.onmouseout = function () {
         self.obj.allowClick = false;
-        if (that.anyUsed != "none")return;
-        if (!self.state)return;
+        if (that.anyUsed != "none") return;
+        if (!self.state) return;
         self.obj.renderAs = "dhx_toolbar_btn def";
         self.obj.className = self.obj.renderAs;
         self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
@@ -1264,11 +1283,11 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     } else {
         this.obj.onclick = function (e) {
             e = e || event;
-            if (!self.obj.allowClick)return;
-            if (!self.state)return;
-            if (that.anyUsed != "none")return;
+            if (!self.obj.allowClick) return;
+            if (!self.state) return;
+            if (that.anyUsed != "none") return;
             var id = self.obj.idd.replace(that.idPrefix, "");
-            if (self.obj.extAction)try {
+            if (self.obj.extAction) try {
                 window[self.obj.extAction](id);
             } catch (e) {
             }
@@ -1277,8 +1296,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         };
         this.obj.onmousedown = function (e) {
             e = e || event;
-            if (that.anyUsed != "none")return;
-            if (!self.state)return;
+            if (that.anyUsed != "none") return;
+            if (!self.state) return;
             self.obj.allowClick = true;
             self.obj.className = "dhx_toolbar_btn pres";
             self.arw.className = "dhx_toolbar_arw pres";
@@ -1286,8 +1305,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         this.obj.onmouseup = function (e) {
             e = e || event;
             e.cancelBubble = true;
-            if (that.anyUsed != "none")return;
-            if (!self.state)return;
+            if (that.anyUsed != "none") return;
+            if (!self.state) return;
             self.obj.className = self.obj.renderAs;
             self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
         }
@@ -1295,13 +1314,13 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     ;
     this.arw.onmousedown = function (e) {
         e = e || event;
-        if (!self.state)return;
+        if (!self.state) return;
         if (that.anyUsed == self.obj.idd) {
             self.obj.className = self.obj.renderAs;
             self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
             that.anyUsed = "none";
             self.polygon.style.display = "none";
-            if (self.polygon._ie6cover)self.polygon._ie6cover.style.display = "none";
+            if (self.polygon._ie6cover) self.polygon._ie6cover.style.display = "none";
         } else {
             if (that.anyUsed != "none") {
                 if (that.objPull[that.idPrefix + that.anyUsed]["type"] == "buttonSelect") {
@@ -1311,7 +1330,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
                         item.obj.className = item.obj.renderAs;
                         item.arw.className = String(self.obj.renderAs).replace("btn", "arw");
                         item.polygon.style.display = "none";
-                        if (item.polygon._ie6cover)item.polygon._ie6cover.style.display = "none";
+                        if (item.polygon._ie6cover) item.polygon._ie6cover.style.display = "none";
                     }
                 }
             }
@@ -1327,7 +1346,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             var newH = self.polygon.offsetHeight;
             if (newTop + newH > that.tY2) {
                 newTop = getAbsoluteTop(self.obj) - newH - that.selectPolygonOffsetTop;
-                if (newTop < 0)newTop = 0;
+                if (newTop < 0) newTop = 0;
             }
             ;
             self.polygon.style.top = newTop + "px";
@@ -1382,8 +1401,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             e.returnValue = false;
             return false;
         };
-        if (isNaN(pos)) pos = self.p_tbody.childNodes.length + 1; else if (pos < 1)pos = 1;
-        if (pos > self.p_tbody.childNodes.length)self.p_tbody.appendChild(this.obj.tr); else self.p_tbody.insertBefore(this.obj.tr, self.p_tbody.childNodes[pos - 1]);
+        if (isNaN(pos)) pos = self.p_tbody.childNodes.length + 1; else if (pos < 1) pos = 1;
+        if (pos > self.p_tbody.childNodes.length) self.p_tbody.appendChild(this.obj.tr); else self.p_tbody.insertBefore(this.obj.tr, self.p_tbody.childNodes[pos - 1]);
         this.obj.tr.appendChild(this.obj.td);
         this.obj.sep = document.createElement("DIV");
         this.obj.sep.className = "btn_sep";
@@ -1409,8 +1428,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             return false;
         };
         this.obj.tr.idd = String(id);
-        if (isNaN(pos)) pos = self.p_tbody.childNodes.length + 1; else if (pos < 1)pos = 1;
-        if (pos > self.p_tbody.childNodes.length)self.p_tbody.appendChild(this.obj.tr); else self.p_tbody.insertBefore(this.obj.tr, self.p_tbody.childNodes[pos - 1]);
+        if (isNaN(pos)) pos = self.p_tbody.childNodes.length + 1; else if (pos < 1) pos = 1;
+        if (pos > self.p_tbody.childNodes.length) self.p_tbody.appendChild(this.obj.tr); else self.p_tbody.insertBefore(this.obj.tr, self.p_tbody.childNodes[pos - 1]);
         this.obj.td_a = document.createElement("TD");
         this.obj.td_a.className = "td_btn_img";
         this.obj.td_a.onselectstart = function (e) {
@@ -1433,7 +1452,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             this.obj.tr.appendChild(this.obj.td_b);
         }
         ;
-        if (data.img != null)this.obj.td_a.innerHTML = "<img class='btn_sel_img' src='" + that.imagePath + data.img + "' border='0'>";
+        if (data.img != null) this.obj.td_a.innerHTML = "<img class='btn_sel_img' src='" + that.imagePath + data.img + "' border='0'>";
         var itemText = (data.text != null ? data.text : (data.itemText || ""));
         this.obj.td_b.innerHTML = "<div class='btn_sel_text'>" + itemText + "</div>";
         this.obj.tr.onmouseover = function () {
@@ -1441,7 +1460,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             this.className = "tr_btn tr_btn_over";
         };
         this.obj.tr.onmouseout = function () {
-            if (!this.en)return;
+            if (!this.en) return;
             if (this._selected && self.renderSelect) {
                 if (String(this.className).search("tr_btn_selected") == -1) this.className = "tr_btn tr_btn_selected";
             } else {
@@ -1451,16 +1470,16 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         this.obj.tr.onclick = function (e) {
             e = e || event;
             e.cancelBubble = true;
-            if (!this.en)return;
+            if (!this.en) return;
             self.setListOptionSelected(this.idd.replace(that.idPrefix, ""));
             self.obj.renderAs = "dhx_toolbar_btn def";
             self.obj.className = self.obj.renderAs;
             self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
             self.polygon.style.display = "none";
-            if (self.polygon._ie6cover)self.polygon._ie6cover.style.display = "none";
+            if (self.polygon._ie6cover) self.polygon._ie6cover.style.display = "none";
             that.anyUsed = "none";
             var id = this.idd.replace(that.idPrefix, "");
-            if (this.extAction)try {
+            if (this.extAction) try {
                 window[this.extAction](id);
             } catch (e) {
             }
@@ -1568,13 +1587,13 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         if (item.td_a != null && item.td_b != null) {
             item.td_a.onselectstart = null;
             item.td_b.onselectstart = null;
-            while (item.td_a.childNodes.length > 0)item.td_a.removeChild(item.td_a.childNodes[0]);
-            while (item.td_b.childNodes.length > 0)item.td_b.removeChild(item.td_b.childNodes[0]);
+            while (item.td_a.childNodes.length > 0) item.td_a.removeChild(item.td_a.childNodes[0]);
+            while (item.td_b.childNodes.length > 0) item.td_b.removeChild(item.td_b.childNodes[0]);
             item.tr.onselectstart = null;
             item.tr.onmouseover = null;
             item.tr.onmouseout = null;
             item.tr.onclick = null;
-            while (item.tr.childNodes.length > 0)item.tr.removeChild(item.tr.childNodes[0]);
+            while (item.tr.childNodes.length > 0) item.tr.removeChild(item.tr.childNodes[0]);
             item.tr.parentNode.removeChild(item.tr);
             item.td_a = null;
             item.td_b = null;
@@ -1583,8 +1602,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             item.sep.onselectstart = null;
             item.td.onselectstart = null;
             item.tr.onselectstart = null;
-            while (item.td.childNodes.length > 0)item.td.removeChild(item.td.childNodes[0]);
-            while (item.tr.childNodes.length > 0)item.tr.removeChild(item.tr.childNodes[0]);
+            while (item.td.childNodes.length > 0) item.td.removeChild(item.td.childNodes[0]);
+            while (item.tr.childNodes.length > 0) item.tr.removeChild(item.tr.childNodes[0]);
             item.tr.parentNode.removeChild(item.tr);
             item.sep = null;
             item.td = null;
@@ -1626,16 +1645,16 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.setListOptionPosition = function (id, pos) {
         if (!this._listOptions[id] || this.getListOptionPosition(id) == pos || isNaN(pos)) return;
-        if (pos < 1)pos = 1;
+        if (pos < 1) pos = 1;
         var tr = this._listOptions[id].tr;
         this.p_tbody.removeChild(tr);
-        if (pos > this.p_tbody.childNodes.length)this.p_tbody.appendChild(tr); else this.p_tbody.insertBefore(tr, this.p_tbody.childNodes[pos - 1]);
+        if (pos > this.p_tbody.childNodes.length) this.p_tbody.appendChild(tr); else this.p_tbody.insertBefore(tr, this.p_tbody.childNodes[pos - 1]);
         tr = null;
     };
     this.getListOptionPosition = function (id) {
         var pos = -1;
-        if (!this._listOptions[id])return pos;
-        for (var q = 0; q < this.p_tbody.childNodes.length; q++)if (this.p_tbody.childNodes[q] == this._listOptions[id].tr)pos = q + 1;
+        if (!this._listOptions[id]) return pos;
+        for (var q = 0; q < this.p_tbody.childNodes.length; q++) if (this.p_tbody.childNodes[q] == this._listOptions[id].tr) pos = q + 1;
         return pos;
     };
     this.setListOptionImage = function (id, img) {
@@ -1656,14 +1675,14 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         if (!this._isListButton(id)) return;
         var td = this._listOptions[id].tr.childNodes[(that.rtl ? 1 : 0)];
         var src = null;
-        if (td.childNodes.length > 0)src = td.childNodes[0].src;
+        if (td.childNodes.length > 0) src = td.childNodes[0].src;
         td = null;
         return src;
     };
     this.clearListOptionImage = function (id) {
         if (!this._isListButton(id)) return;
         var td = this._listOptions[id].tr.childNodes[(that.rtl ? 1 : 0)];
-        while (td.childNodes.length > 0)td.removeChild(td.childNodes[0]);
+        while (td.childNodes.length > 0) td.removeChild(td.childNodes[0]);
         td = null;
     };
     this.setListOptionText = function (id, text) {
@@ -1683,11 +1702,11 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         return this._listOptions[id].tr.title;
     };
     this.forEachListOption = function (handler) {
-        for (var a in this._listOptions)handler(a);
+        for (var a in this._listOptions) handler(a);
     };
     this.getAllListOptions = function () {
         var listData = new Array();
-        for (var a in this._listOptions)listData[listData.length] = a;
+        for (var a in this._listOptions) listData[listData.length] = a;
         return listData;
     };
     this.setListOptionSelected = function (id) {
@@ -1708,12 +1727,12 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.getListOptionSelected = function () {
         var id = null;
-        for (var a in this._listOptions)if (this._listOptions[a].tr._selected == true)id = a;
+        for (var a in this._listOptions) if (this._listOptions[a].tr._selected == true) id = a;
         return id;
     };
     this._isListButton = function (id, allowSeparator) {
-        if (this._listOptions[id] == null)return false;
-        if (!allowSeparator && this._listOptions[id].tr.className == "tr_sep")return false;
+        if (this._listOptions[id] == null) return false;
+        if (!allowSeparator && this._listOptions[id].tr.className == "tr_sep") return false;
         return true;
     };
     return this;
@@ -1807,27 +1826,27 @@ dhtmlXToolbarObject.prototype._buttonTwoStateObject = function (that, id, data) 
         this._doOnMouseOut();
     };
     this.obj._doOnMouseOver = function () {
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
-        if (this.pressed)return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
+        if (this.pressed) return;
         this.className = "dhx_toolbar_btn over";
         this.renderAs = this.className;
     };
     this.obj._doOnMouseOut = function () {
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
-        if (this.pressed)return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
+        if (this.pressed) return;
         this.className = "dhx_toolbar_btn def";
         this.renderAs = this.className;
     };
     this.obj.onmousedown = function (e) {
         if (that.checkEvent("onBeforeStateChange")) if (!that.callEvent("onBeforeStateChange", [this.idd.replace(that.idPrefix, ""), this.pressed])) return;
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         this.pressed = !this.pressed;
         this.className = (this.pressed ? "dhx_toolbar_btn pres" : this.renderAs);
         var id = this.idd.replace(that.idPrefix, "");
-        if (this.extAction)try {
+        if (this.extAction) try {
             window[this.extAction](id, this.pressed);
         } catch (e) {
         }
@@ -1849,7 +1868,7 @@ dhtmlXToolbarObject.prototype._buttonTwoStateObject = function (that, id, data) 
             ;
             if (callEvent == true) {
                 var id = this.obj.idd.replace(that.idPrefix, "");
-                if (this.obj.extAction)try {
+                if (this.obj.extAction) try {
                     window[this.obj.extAction](id, this.obj.pressed);
                 } catch (e) {
                 }
@@ -1937,10 +1956,10 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     var label = this.label;
     this.pen.valueMin = (data.valueMin != null ? Number(data.valueMin) : 0);
     this.pen.valueMax = (data.valueMax != null ? Number(data.valueMax) : 100);
-    if (this.pen.valueMin > this.pen.valueMax)this.pen.valueMin = this.pen.valueMax;
+    if (this.pen.valueMin > this.pen.valueMax) this.pen.valueMin = this.pen.valueMax;
     this.pen.valueNow = (data.valueNow != null ? Number(data.valueNow) : this.pen.valueMax);
-    if (this.pen.valueNow > this.pen.valueMax)this.pen.valueNow = this.pen.valueMax;
-    if (this.pen.valueNow < this.pen.valueMin)this.pen.valueNow = this.pen.valueMin;
+    if (this.pen.valueNow > this.pen.valueMax) this.pen.valueNow = this.pen.valueMax;
+    if (this.pen.valueNow < this.pen.valueMin) this.pen.valueNow = this.pen.valueMin;
     this.pen._detectLimits = function () {
         this.minX = self.obj.childNodes[1].offsetLeft - 4;
         this.maxX = self.obj.childNodes[3].offsetLeft - this.offsetWidth + 1;
@@ -1955,7 +1974,7 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     this.pen.initXY = 0;
     this.pen.allowMove = false;
     this.pen.onmousedown = function (e) {
-        if (self.state == false)return;
+        if (self.state == false) return;
         e = e || event;
         this.initXY = e.clientX;
         this.newValueNow = this.valueNow;
@@ -1972,13 +1991,13 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     };
     this.pen._doOnMouseMoveStart = function (e) {
         e = e || event;
-        if (!pen.allowMove)return;
+        if (!pen.allowMove) return;
         var ofst = e.clientX - pen.initXY;
         if (e.clientX < getAbsoluteLeft(pen) + Math.round(pen.offsetWidth / 2) && pen.nowX == pen.minX) return;
         if (e.clientX > getAbsoluteLeft(pen) + Math.round(pen.offsetWidth / 2) && pen.nowX == pen.maxX) return;
         pen.newNowX = pen.nowX + ofst;
-        if (pen.newNowX < pen.minX)pen.newNowX = pen.minX;
-        if (pen.newNowX > pen.maxX)pen.newNowX = pen.maxX;
+        if (pen.newNowX < pen.minX) pen.newNowX = pen.minX;
+        if (pen.newNowX > pen.maxX) pen.newNowX = pen.maxX;
         pen.nowX = pen.newNowX;
         pen.style.left = pen.nowX + "px";
         pen.initXY = e.clientX;
@@ -1990,12 +2009,12 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
         }
     };
     this.pen._doOnMouseMoveEnd = function () {
-        if (!pen.allowMove)return;
+        if (!pen.allowMove) return;
         pen.className = "sl_pen";
         pen.allowMove = false;
         pen.nowX = pen.newNowX;
         pen.valueNow = pen.newValueNow;
-        if (label.tip != "")label.style.display = "none";
+        if (label.tip != "") label.style.display = "none";
         that.callEvent("onValueChange", [self.obj.idd.replace(that.idPrefix, ""), pen.valueNow]);
     };
     if (_isIE) {
@@ -2007,12 +2026,12 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     }
     ;
     this.enableItem = function () {
-        if (this.state)return;
+        if (this.state) return;
         this.state = true;
         this.obj.className = "dhx_toolbar_btn def";
     };
     this.disableItem = function () {
-        if (!this.state)return;
+        if (!this.state) return;
         this.state = false;
         this.obj.className = "dhx_toolbar_btn dis";
     };
@@ -2030,32 +2049,32 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     };
     this.setValue = function (value, callEvent) {
         value = Number(value);
-        if (value < this.pen.valueMin)value = this.pen.valueMin;
-        if (value > this.pen.valueMax)value = this.pen.valueMax;
+        if (value < this.pen.valueMin) value = this.pen.valueMin;
+        if (value > this.pen.valueMax) value = this.pen.valueMax;
         this.pen.valueNow = value;
         this.pen._definePos();
-        if (callEvent == true)that.callEvent("onValueChange", [this.obj.idd.replace(that.idPrefix, ""), this.pen.valueNow]);
+        if (callEvent == true) that.callEvent("onValueChange", [this.obj.idd.replace(that.idPrefix, ""), this.pen.valueNow]);
     };
     this.getValue = function () {
         return this.pen.valueNow;
     };
     this.setMinValue = function (value, label) {
         value = Number(value);
-        if (value > this.pen.valueMax)return;
+        if (value > this.pen.valueMax) return;
         this.obj.childNodes[0].innerHTML = label;
         this.obj.childNodes[0].style.display = (label.length > 0 ? "" : "none");
         this.pen.valueMin = value;
-        if (this.pen.valueNow < this.pen.valueMin)this.pen.valueNow = this.pen.valueMin;
+        if (this.pen.valueNow < this.pen.valueMin) this.pen.valueNow = this.pen.valueMin;
         this.pen._detectLimits();
         this.pen._definePos();
     };
     this.setMaxValue = function (value, label) {
         value = Number(value);
-        if (value < this.pen.valueMin)return;
+        if (value < this.pen.valueMin) return;
         this.obj.childNodes[4].innerHTML = label;
         this.obj.childNodes[4].style.display = (label.length > 0 ? "" : "none");
         this.pen.valueMax = value;
-        if (this.pen.valueNow > this.pen.valueMax)this.pen.valueNow = this.pen.valueMax;
+        if (this.pen.valueNow > this.pen.valueMax) this.pen.valueNow = this.pen.valueMax;
         this.pen._detectLimits();
         this.pen._definePos();
     };
@@ -2078,7 +2097,7 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     return this;
 };
 dhtmlXToolbarObject.prototype.unload = function () {
-    if (_isIE)document.body.detachEvent("onclick", this._doOnClick); else window.removeEventListener("click", this._doOnClick, false);
+    if (_isIE) document.body.detachEvent("onclick", this._doOnClick); else window.removeEventListener("click", this._doOnClick, false);
     this._doOnClick = null;
     this.clearAll();
     this.objPull = null;
@@ -2087,10 +2106,10 @@ dhtmlXToolbarObject.prototype.unload = function () {
         this._xmlLoader = null;
     }
     ;
-    while (this.base.childNodes.length > 0)this.base.removeChild(this.base.childNodes[0]);
+    while (this.base.childNodes.length > 0) this.base.removeChild(this.base.childNodes[0]);
     this.cont.removeChild(this.base);
     this.base = null;
-    while (this.cont.childNodes.length > 0)this.cont.removeChild(this.cont.childNodes[0]);
+    while (this.cont.childNodes.length > 0) this.cont.removeChild(this.cont.childNodes[0]);
     this.cont.className = "";
     this.cont = null;
     this.detachAllEvents();
@@ -2224,43 +2243,46 @@ dhtmlXToolbarObject.prototype._autoDetectVisibleArea = function () {
     this.tY2 = this.tY1 + (_isIE ? Math.max(document.documentElement.clientHeight || 0, document.documentElement.offsetHeight || 0, document.body.clientHeight || 0) : window.innerHeight);
 };
 dhtmlXToolbarObject.prototype.setUserData = function (id, name, value) {
-    if (this.objPull[this.idPrefix + id] == null)return;
+    if (this.objPull[this.idPrefix + id] == null) return;
     var item = this.objPull[this.idPrefix + id];
-    if (item.userData == null)item.userData = {};
+    if (item.userData == null) item.userData = {};
     item.userData[name] = value;
 };
 dhtmlXToolbarObject.prototype.getUserData = function (id, name) {
-    if (this.objPull[this.idPrefix + id] == null)return null;
-    if (this.objPull[this.idPrefix + id].userData == null)return null;
-    if (this.objPull[this.idPrefix + id].userData[name] == null)return null;
+    if (this.objPull[this.idPrefix + id] == null) return null;
+    if (this.objPull[this.idPrefix + id].userData == null) return null;
+    if (this.objPull[this.idPrefix + id].userData[name] == null) return null;
     return this.objPull[this.idPrefix + id].userData[name];
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXToolbarObject", {_init: function (obj) {
-        return [obj.parent, obj.skin];
-    },
+    dhtmlx.extend_api("dhtmlXToolbarObject", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin];
+        },
         icon_path: "setIconsPath",
         xml: "loadXML",
         items: "items",
         align: "setAlign",
         rtl: "setRTL",
         skin: "setSkin"
-    }, {items: function (arr) {
-        for (var i = 0; i < arr.length; i++) {
-            var item = arr[i];
-            if (item.type == "button")this.addButton(item.id, null, item.text, item.img, item.img_disabled);
-            if (item.type == "separator")this.addSeparator(item.id, null);
-            if (item.type == "text")this.addText(item.id, null, item.text);
-            if (item.type == "buttonSelect")this.addButtonSelect(item.id, null, item.text, item.options, item.img, item.img_disabled);
-            if (item.type == "buttonTwoState")this.addButtonTwoState(item.id, null, item.text, item.img, item.img_disabled);
-            if (item.type == "buttonInput")this.addInput(item.id, null, item.text);
-            if (item.type == "slider")this.addSlider(item.id, null, item.length, item.value_min, item.value_max, item.value_now, item.text_min, item.text_max, item.tip_template);
-            if (item.width)this.setWidth(item.id, item.width);
-            if (item.disabled)this.disableItem(item.id);
-            if (item.tooltip)this.setItemToolTip(item.id, item.tooltip);
-            if (item.pressed === true)this.setItemState(item.id, true);
+    }, {
+        items: function (arr) {
+            for (var i = 0; i < arr.length; i++) {
+                var item = arr[i];
+                if (item.type == "button") this.addButton(item.id, null, item.text, item.img, item.img_disabled);
+                if (item.type == "separator") this.addSeparator(item.id, null);
+                if (item.type == "text") this.addText(item.id, null, item.text);
+                if (item.type == "buttonSelect") this.addButtonSelect(item.id, null, item.text, item.options, item.img, item.img_disabled);
+                if (item.type == "buttonTwoState") this.addButtonTwoState(item.id, null, item.text, item.img, item.img_disabled);
+                if (item.type == "buttonInput") this.addInput(item.id, null, item.text);
+                if (item.type == "slider") this.addSlider(item.id, null, item.length, item.value_min, item.value_max, item.value_now, item.text_min, item.text_max, item.tip_template);
+                if (item.width) this.setWidth(item.id, item.width);
+                if (item.disabled) this.disableItem(item.id);
+                if (item.tooltip) this.setItemToolTip(item.id, item.tooltip);
+                if (item.pressed === true) this.setItemState(item.id, true);
+            }
         }
-    }});
+    });
 })();
 //v.2.6 build 100722
 

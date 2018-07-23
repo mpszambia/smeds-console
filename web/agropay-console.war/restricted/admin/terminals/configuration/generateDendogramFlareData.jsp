@@ -19,8 +19,8 @@
 --%>
 
 <%
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/json");
     try {
         Long schemeId = Long.valueOf(request.getParameter("terminalId"));
@@ -43,7 +43,7 @@
         for (OrganizationType organizationType : registeredTypes) {
             //open the type object
             generator.writeStartObject()
-                    .write("name", organizationType.getName()+"s")
+                    .write("name", organizationType.getName() + "s")
                     .writeStartArray("children");
             //now add its children
             for (Organization organization : organizations) {
@@ -62,7 +62,7 @@
                 .writeEnd();//close the scheme object
         generator.close();
 
-    }catch(Throwable throwable){
+    } catch (Throwable throwable) {
         throwable.printStackTrace();
     }
 %>

@@ -33,7 +33,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
 
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -113,7 +113,7 @@
                 dhxToolbar.setValue('searchText', '');
                 populateBCLGrid(searchValue);
                 loadNoContext();
-            }else if (buttonId == 'btnNew') {
+            } else if (buttonId == 'btnNew') {
                 createNewBankConfirmationList();
             }
         }
@@ -128,7 +128,7 @@
             dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=committed&bclId=' + bclId);
         }
 
-        function refreshBCLGrid(){
+        function refreshBCLGrid() {
             populateBCLGrid('');
         }
 
@@ -139,7 +139,6 @@
         function moduleProgressOff() {
             parent.moduleProgressOff();
         }
-
 
 
     </script>

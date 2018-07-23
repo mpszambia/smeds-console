@@ -31,7 +31,7 @@
         System.out.println("isPendingAuthorization = " + isPendingAuthorization);
         isAuthorized = bankPaymentSchedule.isApproved();
         System.out.println("isAuthorized = " + isAuthorized);
-        isSubmittedForPayment = bankPaymentSchedule.getDualControlStatus()== DualControlStatus.PROCESSED;
+        isSubmittedForPayment = bankPaymentSchedule.getDualControlStatus() == DualControlStatus.PROCESSED;
         System.out.println("isSubmittedForPayment = " + isSubmittedForPayment);
 
     } catch (Exception ex) {
@@ -101,7 +101,7 @@
                 toolbar.addButton('btnRejectReview', 4, "Reject", "cross.gif", "cross-inactive.gif");
                 toolbar.setItemToolTip('btnRejectReview', 'Reject Payment Schedule ${bankPaymentSchedule.scheduleCode}');
 
-            }else if (${isPendingAuthorization}) {
+            } else if (${isPendingAuthorization}) {
                 toolbar.addButton('btnAuthorize', 1, "Approve", "check2.png", "check2-inactive.png");
                 toolbar.setItemToolTip('btnAuthorize', 'Approve Payment Schedule ${bankPaymentSchedule.scheduleCode}');
                 toolbar.addSeparator("sep4", 6);
@@ -129,7 +129,7 @@
             }
             else if (buttonId == 'btnRejectAuthorize') {
                 unauthorizePaymentSchedule();
-            }else if (buttonId == 'btnPrint') {
+            } else if (buttonId == 'btnPrint') {
 
                 printPaymentSchedule();
             }
@@ -165,7 +165,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -175,7 +175,7 @@
                         var code = resultList[0];
                         if (code == 0) {
                             refreshPaymentsGrid();
-                        }else{
+                        } else {
                             //an error occured so display the error
                         }
                     }
@@ -198,7 +198,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -217,11 +217,11 @@
 
         function authorizePaymentSchedule() {
             progressOn();
-/*
+            /*
 
-            dhxToolbar.disableItem('btnAuthorize');
-            dhxToolbar.disableItem('btnRejectAuthorize');
-*/
+                        dhxToolbar.disableItem('btnAuthorize');
+                        dhxToolbar.disableItem('btnRejectAuthorize');
+            */
 
             var color_success = 'green';
             var color_error = 'red';
@@ -230,7 +230,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -257,7 +257,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -278,7 +278,7 @@
             launchWin(1000, 400, page, 1, window, true);
         }
 
-        function refreshPaymentsGrid(){
+        function refreshPaymentsGrid() {
             setupSubmissionsGrid(false);
             /*parent.loadNoContext();
             parent.loadPaymentSchedulesGrid('');*/
@@ -288,12 +288,12 @@
         function setupSubmissionsGrid(initialSetup) {
             searchValue = "${searchValue}";
             var qString;
-            if (searchValue == null || searchValue == ""){
+            if (searchValue == null || searchValue == "") {
                 qString = "<c:url value="produceReceiptPaymentsData.jsp"/>?scheduleId=${param.scheduleId}&searching=false";
-            }else{
+            } else {
                 qString = "<c:url value="produceReceiptPaymentsData.jsp"/>?scheduleId=${param.scheduleId}&searching=true&searchValue=" + searchValue;
             }
-            if(initialSetup) {
+            if (initialSetup) {
                 dhxDataGridView = new dhtmlXGridObject('gridbox');
                 dhxDataGridView.setHeader("Payment#,PRCN#,Total Amount,Product Qty,Approval Status, Payment Status,Payee,Payee NRC,Payee Mobile");
                 dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");

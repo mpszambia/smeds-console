@@ -29,7 +29,7 @@
         long daysWorked = Long.valueOf(request.getParameter("daysWorked"));
         double unitCost = Double.valueOf(request.getParameter("unitCost"));
         double totalCost = Double.valueOf(request.getParameter("totalCost"));
-         String message = "" ;
+        String message = "";
         boolean success = true;
         if (success) {
             output = "0|Added.";
@@ -37,8 +37,7 @@
             output = "4|" + message;
         }
 
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

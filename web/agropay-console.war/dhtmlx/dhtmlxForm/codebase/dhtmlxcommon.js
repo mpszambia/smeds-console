@@ -282,6 +282,7 @@ function callerFunction(funcObject, dhtmlObject) {
 function getAbsoluteLeft(htmlObject) {
     return getOffset(htmlObject).left;
 }
+
 /**
  *     @desc: Calculate absolute position of html object
  *     @type: private
@@ -301,6 +302,7 @@ function getOffsetSum(elem) {
     }
     return {top: top, left: left};
 }
+
 function getOffsetRect(elem) {
     var box = elem.getBoundingClientRect();
     var body = document.body;
@@ -311,8 +313,9 @@ function getOffsetRect(elem) {
     var clientLeft = docElem.clientLeft || body.clientLeft || 0;
     var top = box.top + scrollTop - clientTop;
     var left = box.left + scrollLeft - clientLeft;
-    return { top: Math.round(top), left: Math.round(left) };
+    return {top: Math.round(top), left: Math.round(left)};
 }
+
 function getOffset(elem) {
     if (elem.getBoundingClientRect) {
         return getOffsetRect(elem);
@@ -763,7 +766,7 @@ dtmlXMLLoaderObject.prototype.doXPathOpera = function (xpathExp, docObj) {
     } else
         return [];
 
-    for (i; i < z.length; i++)obj = this._getAllNamedChilds(obj, z[i]);
+    for (i; i < z.length; i++) obj = this._getAllNamedChilds(obj, z[i]);
 
     if (z[i - 1].indexOf("[") != -1)
         obj = this._filterXPath(obj, z[i - 1]);
@@ -786,7 +789,7 @@ dtmlXMLLoaderObject.prototype._getAllNamedChilds = function (a, b) {
     if (_isKHTML)
         b = b.toUpperCase();
 
-    for (var i = 0; i < a.length; i++)for (var j = 0; j < a[i].childNodes.length; j++) {
+    for (var i = 0; i < a.length; i++) for (var j = 0; j < a[i].childNodes.length; j++) {
         if (_isKHTML) {
             if (a[i].childNodes[j].tagName && a[i].childNodes[j].tagName.toUpperCase() == b)
                 c[c.length] = a[i].childNodes[j];
@@ -890,7 +893,7 @@ dhtmlxEventable = function (obj) {
         if (!this[name])
             this[name] = new this.eventCatcher(callObj || this);
 
-        return(name + ':' + this[name].addEvent(catcher)); //return ID (event name & event ID)
+        return (name + ':' + this[name].addEvent(catcher)); //return ID (event name & event ID)
     }
     obj.callEvent = function (name, arg0) {
         name = 'ev_' + name.toLowerCase();

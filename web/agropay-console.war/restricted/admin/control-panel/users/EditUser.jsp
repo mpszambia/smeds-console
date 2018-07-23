@@ -7,7 +7,8 @@
 
 <html>
 <head>
-    <title>MPS - Agropay Information System - Edit User Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>MPS - Agropay Information System - Edit User Information<c:forEach begin="1"
+                                                                              end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -77,6 +78,7 @@
                 }
             }
         }
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -105,7 +107,7 @@
       marginwidth="0" marginheight="0">
 <form action="ActionSavePersonalInfo.jsp" method="post" name="form1">
     <input type="hidden" name="id" value="<c:out value="${param.id}"/>">
-    
+
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
     <%-- End toolbar container--%>
@@ -166,7 +168,8 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="selectedBranch"><font size="1" face="Tahoma">Location<em><font color="red">*</font></em></font></label>
+                                <label for="selectedBranch"><font size="1" face="Tahoma">Location<em><font
+                                        color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
                                 <select class="textfield_effect" id="selectedBranch" name="selectedBranch">

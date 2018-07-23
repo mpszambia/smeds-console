@@ -14,7 +14,9 @@
     <script language="javascript" src="<c:url value="/javascript/BitmapButtons.js"/>"></script>
 
     <script language="javascript">
-        function document.onkeydown()
+        function document
+
+        .onkeydown()
         {
             var ev = window.event;
             var key = ev.keyCode;

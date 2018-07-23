@@ -86,6 +86,7 @@
         }
 
         function document
+
         .onkeydown()
         {
             var ev = window.event;

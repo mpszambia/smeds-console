@@ -14,8 +14,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -35,8 +35,8 @@
         String districtQuery = "SELECT l.*,d.districtName  FROM locations l , towns t, districts d " +
                 " WHERE l.townId = t.townId " +
                 " AND t.districtId = d.districtId " +
-                " AND d.districtId = " +districtId+
-                " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
+                " AND d.districtId = " + districtId +
+                " AND l.locationType = '" + LocationType.SATELLITE_DEPOT + "'";
         String userConstraint = "";
         districtQuery += userConstraint;
 
@@ -50,8 +50,8 @@
         String districtCount = "select count(*) as cnt FROM districts d, towns t, locations l " +
                 " WHERE l.townId = t.townId " +
                 " AND t.districtId = d.districtId " +
-                " AND d.districtId = " +districtId+
-                " AND l.locationType = '"+ LocationType.SATELLITE_DEPOT+"'";
+                " AND d.districtId = " + districtId +
+                " AND l.locationType = '" + LocationType.SATELLITE_DEPOT + "'";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -67,7 +67,7 @@
         districtQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(districtQuery);
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         int prcnCount = 0;
         String satelliteName;
         long satelliteId = 0;
@@ -80,9 +80,9 @@
             satelliteId = resultSet.getLong("locationId");
             satelliteName = resultSet.getString("locationName");
 
-            satellitePreparedStatement.setLong(1,satelliteId);
+            satellitePreparedStatement.setLong(1, satelliteId);
             prcnCountResultSet = satellitePreparedStatement.executeQuery();
-            while(prcnCountResultSet.next()){
+            while (prcnCountResultSet.next()) {
                 prcnCount = prcnCountResultSet.getInt("prcnCount");
             }
 
@@ -102,12 +102,12 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringCaseTag.title(satelliteName) +" Satellite");
+            out.println(StringCaseTag.title(satelliteName) + " Satellite");
             out.println("</cell>");
             out.println("<cell>");
             out.println(prcnCount);
             out.println("</cell>");
-            out.println("<cell>"+processed+"</cell>");//checkbox
+            out.println("<cell>" + processed + "</cell>");//checkbox
             out.println("</row>");
             number++;
         }

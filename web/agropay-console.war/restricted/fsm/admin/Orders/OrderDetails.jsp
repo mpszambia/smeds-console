@@ -110,7 +110,7 @@
         String orderId = (request.getParameter("orderId"));
         Order order = ConsoleApplicationCore.getInstance().getOrderResource().getOrderById(orderId).getPayload();
         String orderNumber = order.getOrderNumber();
-        if(orderNumber==null|| orderNumber.length()<1){
+        if (orderNumber == null || orderNumber.length() < 1) {
             orderNumber = "Unassigned";
             addLoadNumber = true;
         }
@@ -145,7 +145,8 @@
             <table class="findercontexttable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr style="font: bold;" align="left">
                     <td rowspan="6" width="32" align="left" valign="top">
-                        <img src="<c:url value="/images/modIcons/document_order-package.png"/>" width="32" height="32" border="0"><br>
+                        <img src="<c:url value="/images/modIcons/document_order-package.png"/>" width="32" height="32"
+                             border="0"><br>
                     </td>
                     <td>Order Number:</td>
                     <td>
@@ -162,27 +163,27 @@
                     </td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Customer Name:</td>
+                    <td>&nbsp;&nbsp;Customer Name:</td>
                     <td>${order.customer.customerName}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Order Volume:</td>
+                    <td>&nbsp;&nbsp;Order Volume:</td>
                     <td>${order.orderVolume}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Order Status:</td>
+                    <td>&nbsp;&nbsp;Order Status:</td>
                     <td>${order.orderStatus.status}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Delivery Type:</td>
+                    <td>&nbsp;&nbsp;Delivery Type:</td>
                     <td>${order.deliveryType.type}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Region Of Delivery:</td>
+                    <td>&nbsp;&nbsp;Region Of Delivery:</td>
                     <td>${order.regionOfDelivery.regionName}</td>
                     <td>&nbsp;</td>
                 </tr>

@@ -18,12 +18,12 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     String output = "-4|Unknown error.";
-    Long supplyContractId  = Long.valueOf(request.getParameter("supplyContractId"));
-    try{
+    Long supplyContractId = Long.valueOf(request.getParameter("supplyContractId"));
+    try {
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         Contract contract = ConsoleApplicationCore.getInstance().getContractResource().getById(supplyContractId).getPayload();
@@ -31,16 +31,16 @@
         List<Location> locations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(contractorId).getPayload().getValues();
         for (Location location : locations) {
 
-            map = new HashMap<String,String>();
-            map.put("id",location.getLocationId());
-            map.put("name",location.getLocationName());
+            map = new HashMap<String, String>();
+            map.put("id", location.getLocationId());
+            map.put("name", location.getLocationName());
             jsonData.add(map);
         }
 
         output = new Gson().toJson(jsonData);
-        output= "0|"+output;
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+        output = "0|" + output;
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     } finally {
         out.print(output);

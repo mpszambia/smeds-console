@@ -25,13 +25,13 @@ function eXcell_math(cell) {
     };
     this.setValue = function (val) {
         val = this.grid._compileSCL(val, this.cell, this.fix_self);
-        if (this.grid._strangeParams[this.cell._cellIndex])this.grid.cells5(this.cell, this.grid._strangeParams[this.cell._cellIndex]).setValue(val); else {
+        if (this.grid._strangeParams[this.cell._cellIndex]) this.grid.cells5(this.cell, this.grid._strangeParams[this.cell._cellIndex]).setValue(val); else {
             this.setCValue(val);
             this.cell._clearCell = false;
         }
     };
     this.getValue = function () {
-        if (this.grid._strangeParams[this.cell._cellIndex])return this.grid.cells5(this.cell, this.grid._strangeParams[this.cell._cellIndex]).getValue();
+        if (this.grid._strangeParams[this.cell._cellIndex]) return this.grid.cells5(this.cell, this.grid._strangeParams[this.cell._cellIndex]).getValue();
         return this.cell.innerHTML;
     }
 };
@@ -48,7 +48,7 @@ dhtmlXGridObject.prototype._init_point = function () {
         if (this._mat_links[id]) {
             var cell = this._mat_links[id][ind];
             if (cell) {
-                for (var i = 0; i < cell.length; i++)this.cells5(cell[i]).setValue(this._calcSCL(cell[i]));
+                for (var i = 0; i < cell.length; i++) this.cells5(cell[i]).setValue(this._calcSCL(cell[i]));
             }
         }
         ;
@@ -61,7 +61,7 @@ dhtmlXGridObject.prototype._init_point = function () {
         }
     })
     this.attachEvent("onAfterRowDeleted", function (id, pid) {
-        if (pid != 0)if (!this._parsing && this._aggregators.length) {
+        if (pid != 0) if (!this._parsing && this._aggregators.length) {
             for (var ind = 0; ind < this._aggregators.length; ind++) {
                 if (this._aggregators[ind]) {
                     var ed = this.cells(pid, ind);
@@ -74,7 +74,7 @@ dhtmlXGridObject.prototype._init_point = function () {
     })
     this.attachEvent("onXLE", function () {
         for (var i = 0; i < this._aggregators.length; i++) {
-            if (this._aggregators[i])this._h2.forEachChild(0, function (el) {
+            if (this._aggregators[i]) this._h2.forEachChild(0, function (el) {
                 if (el.childs.length != 0) {
                     var ed = this.cells(el.id, i);
                     ed.setValue(this._calcSCL(ed.cell));
@@ -83,7 +83,7 @@ dhtmlXGridObject.prototype._init_point = function () {
         }
     })
     this._init_point = this._init_point_bm;
-    if (this._init_point)this._init_point();
+    if (this._init_point) this._init_point();
 };
 dhtmlXGridObject.prototype.enableMathSerialization = function (status) {
     this._mathSerialization = convertStringToBoolean(status);
@@ -96,7 +96,7 @@ dhtmlXGridObject.prototype.enableMathEditing = function (status) {
     this._mathEdit = convertStringToBoolean(status);
 };
 dhtmlXGridObject.prototype._calcSCL = function (cell) {
-    if (!cell._code)return this.cells5(cell).getValue();
+    if (!cell._code) return this.cells5(cell).getValue();
     try {
         var agrid = this;
         var z = eval(cell._code);
@@ -107,7 +107,7 @@ dhtmlXGridObject.prototype._calcSCL = function (cell) {
     if (this._roundD) {
         var pre = Math.abs(z) < 1 ? "0" : "";
         z = Math.round(z * this._roundD).toString();
-        if (z == 0)return 0;
+        if (z == 0) return 0;
         if (this._roundDl > 0) {
             var n = z.length - this._roundDl;
             if (n < 0) {
@@ -125,10 +125,10 @@ dhtmlXGridObject.prototype._countTotal = function (row, cell) {
     var b = 0;
     var z = this._h2.get[row];
     for (var i = 0; i < z.childs.length; i++) {
-        if (!z.childs[i].buff)return b;
+        if (!z.childs[i].buff) return b;
         if (z.childs[i].buff._parser) {
             this._h2.forEachChild(row, function (el) {
-                if (el.childs.length == 0)b += this._get_cell_value(el.buff, cell) * 1;
+                if (el.childs.length == 0) b += this._get_cell_value(el.buff, cell) * 1;
             }, this)
             return b;
         }
@@ -139,11 +139,11 @@ dhtmlXGridObject.prototype._countTotal = function (row, cell) {
     return b;
 };
 dhtmlXGridObject.prototype._compileSCL = function (code, cell, fix) {
-    if (code === null || code === window.undefined)return code;
+    if (code === null || code === window.undefined) return code;
     code = code.toString();
     if (code.indexOf("=") != 0) {
         this._reLink([], cell);
-        if (fix)cell._code = cell.original = null;
+        if (fix) cell._code = cell.original = null;
         return code;
     }
     ;
@@ -152,7 +152,7 @@ dhtmlXGridObject.prototype._compileSCL = function (code, cell, fix) {
     code = code.replace("=", "");
     if (code.indexOf("sum") != -1) {
         code = code.replace("sum", "(agrid._countTotal('" + cell.parentNode.idd + "'," + cell._cellIndex + "))");
-        if (!this._aggregators)this._aggregators = [];
+        if (!this._aggregators) this._aggregators = [];
         this._aggregators[cell._cellIndex] = "sum";
         cell._code = code;
         return this._parsing ? "" : this._calcSCL(cell);
@@ -164,7 +164,7 @@ dhtmlXGridObject.prototype._compileSCL = function (code, cell, fix) {
         linked = linked || (new Array());
         code = code.replace(test,
             function ($0, $1, $2, $3) {
-                if ($2 == "-")$2 = cell.parentNode.idd;
+                if ($2 == "-") $2 = cell.parentNode.idd;
                 if ($2.indexOf("#") == 0)
                     $2 = agrid.getRowId($2.replace("#", ""));
                 linked[linked.length] = [$2, $3];
@@ -199,11 +199,11 @@ dhtmlXGridObject.prototype._compileSCL = function (code, cell, fix) {
     return this._calcSCL(cell);
 };
 dhtmlXGridObject.prototype._reLink = function (ar, cell) {
-    if (!ar.length)return;
+    if (!ar.length) return;
     for (var i = 0; i < ar.length; i++) {
-        if (!this._mat_links[ar[i][0]])this._mat_links[ar[i][0]] = {};
+        if (!this._mat_links[ar[i][0]]) this._mat_links[ar[i][0]] = {};
         var t = this._mat_links[ar[i][0]];
-        if (!t[ar[i][1]])t[ar[i][1]] = [];
+        if (!t[ar[i][1]]) t[ar[i][1]] = [];
         t[ar[i][1]].push(cell);
     }
 };
@@ -220,9 +220,9 @@ if (_isKHTML) {
             if (!(search instanceof RegExp)) {
                 var idx = str.indexOf(search);
                 return (
-                        idx == -1 ? str :
-                    default_replace.apply(str, [search, callback(search, idx, str)])
-                    )
+                    idx == -1 ? str :
+                        default_replace.apply(str, [search, callback(search, idx, str)])
+                )
             }
             ;
             var reg = search;

@@ -21,11 +21,10 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
         RestResponse<Long> restResponse = bankConfirmationListResource.approve(bclId, currentUser.getUserId());
-        if(restResponse.isSuccess()){
-            output = "0|"+restResponse.getMessage();
+        if (restResponse.isSuccess()) {
+            output = "0|" + restResponse.getMessage();
         }
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

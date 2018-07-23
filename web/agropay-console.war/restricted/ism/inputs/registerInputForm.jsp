@@ -46,11 +46,11 @@
         List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
         List<Organization> inputSuppliers = new ArrayList<Organization>();
         List<Organization> agroDealers = new ArrayList<Organization>();
-        if(currentRole.getRoleType()== RoleType.ADMIN){
+        if (currentRole.getRoleType() == RoleType.ADMIN) {
             //we should allow the user to see all input suppliers
             inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
             agroDealers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AGRO_DEALER.getType()).getPayload().getValues();
-        }else{
+        } else {
             //user should only see their organization
             Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
             inputSuppliers.add(organization);
@@ -84,7 +84,9 @@
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                         <legend>Input Data Entry Form</legend>
                         <ul>
-                            <li>Add an input that an organization may use internally, and not sell to others on Agropay.</li>
+                            <li>Add an input that an organization may use internally, and not sell to others on
+                                Agropay.
+                            </li>
                         </ul>
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
@@ -127,7 +129,7 @@
                                            name="inputName"
                                            id="inputName"
                                            onfocus="highlight(event);"
-                                            />
+                                    />
                                 </td>
                             </tr>
                             <tr>
@@ -139,11 +141,11 @@
                                     <textarea
                                             tabindex="2"
                                             rows="4" cols="50"
-                                           class="textfield_effect"
-                                           name="inputDescription"
-                                           id="inputDescription"
-                                           onfocus="highlight(event);"
-                                            ></textarea>
+                                            class="textfield_effect"
+                                            name="inputDescription"
+                                            id="inputDescription"
+                                            onfocus="highlight(event);"
+                                    ></textarea>
                                 </td>
                             </tr>
                             <tr>
@@ -159,7 +161,7 @@
                                            id="unitPrice"
                                            onkeyup="ensureNumeric(this);"
                                            onfocus="highlight(event);"
-                                            />
+                                    />
                                 </td>
                             </tr>
 
@@ -175,10 +177,9 @@
 <script>
 
 
-
     function onButtonClick(buttonId) {
         if (buttonId == 'btnCancel') {
-            parent.  loadNoContext();
+            parent.loadNoContext();
         } else if (buttonId == 'btnSave') {
             createInput();
         }
@@ -205,9 +206,8 @@
     }
 
 
-
-    function createInput(){
-        var inputName, inputType, inputOwner,inputDescription,unitPrice;
+    function createInput() {
+        var inputName, inputType, inputOwner, inputDescription, unitPrice;
         inputName = document.getElementById("inputName").value;
         inputDescription = document.getElementById("inputDescription").value;
         unitPrice = document.getElementById("unitPrice").value;
@@ -217,8 +217,8 @@
         inputOwner = inputOwner.options[inputOwner.selectedIndex].value;
 
 
-        var urlParams = "?create=true&unitPrice="+unitPrice+"&inputDescription="+inputDescription+"&inputName="+inputName+"&inputType="+inputType+"&inputOwner="+inputOwner;
-        var url = '<c:url value="actions/actionRegisterInputOnAgroPay.jsp"/>'+urlParams;
+        var urlParams = "?create=true&unitPrice=" + unitPrice + "&inputDescription=" + inputDescription + "&inputName=" + inputName + "&inputType=" + inputType + "&inputOwner=" + inputOwner;
+        var url = '<c:url value="actions/actionRegisterInputOnAgroPay.jsp"/>' + urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -230,10 +230,10 @@
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code===0) {
+                    if (code === 0) {
 
-                    }else{
-                       alert(resultList[1]);
+                    } else {
+                        alert(resultList[1]);
                     }
                     parent.loadRegisteredInputsGrid();
                     parent.loadNoContext();

@@ -14,8 +14,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -46,17 +46,17 @@
                 " AND t.townId = b.town " +
                 " AND b.beneficiaryId = sia.farmerId " +
                 " AND t.districtId = d.districtId " +
-                " AND sia.schemeId =  "+schemeId;
+                " AND sia.schemeId =  " + schemeId;
 
         String collectedQtyQuery = "SELECT SUM(sid.disburseQty) AS collectedQty, MAX(sid.creationTime) AS lastCollectionDate, l.locationName " +
                 " FROM scheme_input_disbursements sid, locations l " +
                 " WHERE l.locationId = sid.disbursedAt " +
-                " AND sid.inputAllocationId = ?" ;
+                " AND sid.inputAllocationId = ?";
         String userConstraint = "";
         allocationDisbursementsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "select count(*) as cnt from ("+allocationDisbursementsQuery+") as tbl ";
+        String sqlCount = "select count(*) as cnt from (" + allocationDisbursementsQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -84,8 +84,8 @@
         preparedStatement = connection.prepareStatement(collectedQtyQuery);
         resultSet = statement.executeQuery(allocationDisbursementsQuery);
 
-        long id, qtyCollected,allocationQty;
-        String lastName, inputName, satellite,districtName, nrc,locationName, firstName,lastCollectionDate;
+        long id, qtyCollected, allocationQty;
+        String lastName, inputName, satellite, districtName, nrc, locationName, firstName, lastCollectionDate;
         Timestamp allocationDate;
         String contextPath = application.getContextPath();
         String img = null;
@@ -105,24 +105,24 @@
             allocationDate = resultSet.getTimestamp("creationTime");
             /*run the collected query*/
 
-            preparedStatement.setLong(1,id);
+            preparedStatement.setLong(1, id);
             collectedResultSet = preparedStatement.executeQuery();
-            while(collectedResultSet.next()){
+            while (collectedResultSet.next()) {
                 qtyCollected = collectedResultSet.getInt("collectedQty");
                 Timestamp temp = collectedResultSet.getTimestamp("lastCollectionDate");
-                if(temp!=null){
+                if (temp != null) {
                     lastCollectionDate = dateFormat.format(temp);
                     locationName = collectedResultSet.getString("locationName");
                 }
             }
             preparedStatement.clearParameters();
             /*end collected query*/
-            if (allocationQty==qtyCollected) {
+            if (allocationQty == qtyCollected) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            firstName = firstName+" "+lastName;
+            firstName = firstName + " " + lastName;
 
             out.println("<row id='" + id + "'>");
             out.println("<cell>");
@@ -144,13 +144,13 @@
             out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(allocationQty+" units");
+            out.println(allocationQty + " units");
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(allocationDate));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qtyCollected+" units");
+            out.println(qtyCollected + " units");
             out.println("</cell>");
             out.println("<cell>");
             out.println(lastCollectionDate);
@@ -169,12 +169,12 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(collectedResultSet!=null){
+            if (collectedResultSet != null) {
                 collectedResultSet.close();
             }
             if (statement != null)
                 statement.close();
-            if(preparedStatement!=null){
+            if (preparedStatement != null) {
                 preparedStatement.close();
             }
             if (connection != null)

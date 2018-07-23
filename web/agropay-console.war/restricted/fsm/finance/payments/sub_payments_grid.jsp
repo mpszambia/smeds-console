@@ -63,6 +63,7 @@
 
 
     }
+
     function doOnRowSelected(rowID, celInd) {
         var rowAmount = dhxDataGridView.cellById(rowID, celInd).getValue();
         var amount = "";

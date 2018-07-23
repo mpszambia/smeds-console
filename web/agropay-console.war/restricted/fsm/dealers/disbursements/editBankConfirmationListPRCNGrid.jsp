@@ -80,15 +80,15 @@
             var amount = cell.getValue();
             cell = dhxDataGridView.cellById(rowID, 4);
             var bank = cell.getValue();
-            parent.removePRCNFromBankConfirmationList(rowID,prcn,name,phone,amount,bank);
+            parent.removePRCNFromBankConfirmationList(rowID, prcn, name, phone, amount, bank);
             dhxDataGridView.deleteRow(rowID);
             //reduce my height
             var gridboxDiv = document.getElementById("gridbox");
             var currentHeight = parseInt(gridboxDiv.style.height);
-            var newHeight = (currentHeight/100)*3;//I lost 3% of my height.Also adjust my container
+            var newHeight = (currentHeight / 100) * 3;//I lost 3% of my height.Also adjust my container
             newHeight = currentHeight - newHeight;//so subtract it so I stay visible
             newHeight = Math.round(newHeight);
-            gridboxDiv.style.height  = newHeight+"px";
+            gridboxDiv.style.height = newHeight + "px";
         }
 
     </script>

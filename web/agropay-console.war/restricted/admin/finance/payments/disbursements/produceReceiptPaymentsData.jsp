@@ -22,7 +22,7 @@
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -55,8 +55,8 @@
                 " WHERE b.beneficiaryId = prp.beneficiaryId " +
                 " AND b.beneficiaryId = bmn.beneficiaryId " +
                 " AND pr.prcnId = prp.prcnId " +
-                " AND prp.paymentStatus IN ('" +ProduceReceiptPaymentStatus.DISBURSEMENT_APPROVED.getStatus()+"','"+ProduceReceiptPaymentStatus.PENDING_DISBURSEMENT.getStatus()+"')"+
-                " AND prp.paymentScheduleId = "+scheduleId;
+                " AND prp.paymentStatus IN ('" + ProduceReceiptPaymentStatus.DISBURSEMENT_APPROVED.getStatus() + "','" + ProduceReceiptPaymentStatus.PENDING_DISBURSEMENT.getStatus() + "')" +
+                " AND prp.paymentScheduleId = " + scheduleId;
 
         String orderBy = "ORDER BY paymentId DESC ";
         String searchValue = request.getParameter("searchValue");
@@ -80,8 +80,8 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(paymentsQuery);
         long paymentId, reviewedBy;
-        String approvalStatus, paymentNumber,paymentStatus,payee,mobile, nrc,prcnNumber;
-        double disbursalAmount,qtyReceived;
+        String approvalStatus, paymentNumber, paymentStatus, payee, mobile, nrc, prcnNumber;
+        double disbursalAmount, qtyReceived;
         SimpleDateFormat sdf = new SimpleDateFormat("MMM, d yyyy");
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
 
@@ -91,14 +91,13 @@
             paymentId = resultSet.getLong("paymentId");
             paymentNumber = resultSet.getString("paymentNumber");
             prcnNumber = resultSet.getString("prcnNumber");
-            payee = resultSet.getString("firstName") +" "+resultSet.getString("lastName");
+            payee = resultSet.getString("firstName") + " " + resultSet.getString("lastName");
             nrc = resultSet.getString("nrc");
             mobile = resultSet.getString("phoneNumber");
             qtyReceived = resultSet.getDouble("qtyReceived");
             disbursalAmount = resultSet.getDouble("disbursalAmount");
             approvalStatus = DualControlStatus.resolve(resultSet.getString("dualControlStatus")).getReadableValue();
             paymentStatus = ProduceReceiptPaymentStatus.resolve(resultSet.getString("paymentStatus")).getReadableValue();
-
 
 
             out.println("<row id='" + paymentId + "'>");
@@ -142,11 +141,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

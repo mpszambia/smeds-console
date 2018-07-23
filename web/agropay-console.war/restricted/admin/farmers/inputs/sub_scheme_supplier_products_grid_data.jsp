@@ -18,8 +18,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -43,16 +43,16 @@
                 " FROM organizations o, business_links bl, schemes sc " +
                 " WHERE  o.organizationId = bl.providerId " +
                 " AND bl.schemeLink = TRUE " +
-                " AND sc.schemeOwnerId =  "+ schemeOwnerId;
+                " AND sc.schemeOwnerId =  " + schemeOwnerId;
         String userConstraint = "";
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM (" + organizationsQuery + ") as tbl";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
+        /*query for number of linkages that the agro-dealer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
                 " FROM business_links bl " +
-                " WHERE bl.schemeId = ? "+
+                " WHERE bl.schemeId = ? " +
                 " AND bl.providerId = ? ";
 
 
@@ -71,9 +71,9 @@
         //and limit statements
         organizationsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        int number = Integer.parseInt(posStart)+1;
-        int  mySchemeLinkageCnt = 0;
-        String organizationName,creationTime;
+        int number = Integer.parseInt(posStart) + 1;
+        int mySchemeLinkageCnt = 0;
+        String organizationName, creationTime;
         long organizationId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
@@ -89,8 +89,8 @@
 
             mySchemeLinkagePreparedStatement.setLong(1, schemeId);
             mySchemeLinkagePreparedStatement.setLong(2, organizationId);
-            mySchemeLinkageResult =  mySchemeLinkagePreparedStatement.executeQuery();
-            while(mySchemeLinkageResult.next()){
+            mySchemeLinkageResult = mySchemeLinkagePreparedStatement.executeQuery();
+            while (mySchemeLinkageResult.next()) {
                 mySchemeLinkageCnt = mySchemeLinkageResult.getInt("myLinkageCnt");
             }
 
@@ -118,7 +118,7 @@
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>" + checked + "</cell>");
             out.println("</row>");
             number++;
         }

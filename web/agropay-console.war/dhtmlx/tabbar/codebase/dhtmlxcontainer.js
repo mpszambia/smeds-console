@@ -31,11 +31,11 @@ function dhtmlXContainer(obj) {
     };
     this.obj.moveContentTo = function (cont) {
         var pref = null;
-        if (this.grid)pref = "grid";
-        if (this.tree)pref = "tree";
-        if (this.tabbar)pref = "tabbar";
-        if (this.folders)pref = "folders";
-        if (this.layout)pref = "layout";
+        if (this.grid) pref = "grid";
+        if (this.tree) pref = "tree";
+        if (this.tabbar) pref = "tabbar";
+        if (this.folders) pref = "folders";
+        if (this.layout) pref = "layout";
         if (pref != null) {
             if (pref == "layout" && this._isCell && cont._isWindow) {
                 var aDim = this.layout._defineWindowMinDimension(this, true);
@@ -43,7 +43,7 @@ function dhtmlXContainer(obj) {
                 cont.setDimension((aDim[1] > bDim[0] ? aDim[1] : null), (aDim[2] > bDim[1] ? aDim[2] : null))
             }
             ;
-            if (pref == "tabbar" && cont._isCell)cont.hideHeader();
+            if (pref == "tabbar" && cont._isCell) cont.hideHeader();
             cont.attachObject(this[pref + "Id"]);
             cont[pref] = this[pref];
             cont[pref + "Id"] = this[pref + "Id"];
@@ -51,13 +51,13 @@ function dhtmlXContainer(obj) {
             if (pref == "layout") {
                 cont.layout._baseWFix = -2;
                 cont.layout._baseHFix = -2;
-                if (cont._isWindow)cont.attachEvent("_onBeforeTryResize", cont.layout._defineWindowMinDimension)
+                if (cont._isWindow) cont.attachEvent("_onBeforeTryResize", cont.layout._defineWindowMinDimension)
             }
             ;
             this[pref] = null;
             this[pref + "Id"] = null;
             this[pref + "Obj"] = null;
-            if (pref == "tabbar" && this._isCell)this.showHeader()
+            if (pref == "tabbar" && this._isCell) this.showHeader()
         }
         ;
         if (this.menu != null) {
@@ -68,8 +68,8 @@ function dhtmlXContainer(obj) {
             this.menu = null;
             this.menuId = null;
             this.menuHeight = null;
-            if (this._doOnAttachMenu)this._doOnAttachMenu("unload");
-            if (cont._doOnAttachMenu)cont._doOnAttachMenu("move")
+            if (this._doOnAttachMenu) this._doOnAttachMenu("unload");
+            if (cont._doOnAttachMenu) cont._doOnAttachMenu("move")
         }
         ;
         if (this.toolbar != null) {
@@ -80,8 +80,8 @@ function dhtmlXContainer(obj) {
             this.toolbar = null;
             this.toolbarId = null;
             this.toolbarHeight = null;
-            if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload");
-            if (cont._doOnAttachToolbar)cont._doOnAttachToolbar("move")
+            if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload");
+            if (cont._doOnAttachToolbar) cont._doOnAttachToolbar("move")
         }
         ;
         if (this.sb != null) {
@@ -92,25 +92,25 @@ function dhtmlXContainer(obj) {
             this.sb = null;
             this.sbId = null;
             this.sbHeight = null;
-            if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload");
-            if (cont._doOnAttachToolbar)cont._doOnAttachToolbar("move")
+            if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload");
+            if (cont._doOnAttachToolbar) cont._doOnAttachToolbar("move")
         }
         ;
         var objA = this.dhxcont.childNodes[0];
         var objB = cont.dhxcont.childNodes[0];
-        while (objA.childNodes.length > 0)objB.appendChild(objA.childNodes[0]);
+        while (objA.childNodes.length > 0) objB.appendChild(objA.childNodes[0]);
         cont.updateNestedObjects()
     };
     this.obj.adjustContent = function (parentObj, offsetTop, marginTop, notCalcWidth, offsetBottom) {
         this.dhxcont.style.left = (this._offsetLeft || 0) + "px";
         this.dhxcont.style.top = (this._offsetTop || 0) + offsetTop + "px";
         var cw = parentObj.clientWidth + (this._offsetWidth || 0);
-        if (notCalcWidth !== true)this.dhxcont.style.width = Math.max(0, cw) + "px";
-        if (notCalcWidth !== true)if (this.dhxcont.offsetWidth > cw)this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
+        if (notCalcWidth !== true) this.dhxcont.style.width = Math.max(0, cw) + "px";
+        if (notCalcWidth !== true) if (this.dhxcont.offsetWidth > cw) this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
         var ch = parentObj.clientHeight + (this._offsetHeight || 0);
         this.dhxcont.style.height = Math.max(0, ch - offsetTop) + (marginTop != null ? marginTop : 0) + "px";
-        if (this.dhxcont.offsetHeight > ch - offsetTop)this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
-        if (offsetBottom)if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
+        if (this.dhxcont.offsetHeight > ch - offsetTop) this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
+        if (offsetBottom) if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
         if (this._minDataSizeH != null) {
             if (parseInt(this.dhxcont.style.height) < this._minDataSizeH) this.dhxcont.style.height = this._minDataSizeH + "px"
         }
@@ -121,14 +121,14 @@ function dhtmlXContainer(obj) {
         ;
         if (notCalcWidth !== true) {
             this.dhxcont.mainCont.style.width = this.dhxcont.clientWidth + "px";
-            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth)this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
+            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth) this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
         }
         ;
         var menuOffset = (this.menu != null ? (!this.menuHidden ? this.menuHeight : 0) : 0);
         var toolbarOffset = (this.toolbar != null ? (!this.toolbarHidden ? this.toolbarHeight : 0) : 0);
         var statusOffset = (this.sb != null ? (!this.sbHidden ? this.sbHeight : 0) : 0);
         this.dhxcont.mainCont.style.height = this.dhxcont.clientHeight + "px";
-        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight)this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
+        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight) this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
         this.dhxcont.mainCont.style.height = Math.max(0, parseInt(this.dhxcont.mainCont.style.height) - menuOffset - toolbarOffset - statusOffset) + "px"
     };
     this.obj.coverBlocker = function () {
@@ -154,7 +154,7 @@ function dhtmlXContainer(obj) {
         }
         ;
         if (this.editor) {
-            if (!_isIE)this.editor._prepareContent(true);
+            if (!_isIE) this.editor._prepareContent(true);
             this.editor.setSizes()
         }
         ;
@@ -204,12 +204,12 @@ function dhtmlXContainer(obj) {
         this.sb = sbObj;
         this.sbHeight = sbObj.offsetHeight;
         this.sbId = sbObj.id;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("init");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("init");
         this.adjust();
         return this.sb
     };
     this.obj.detachStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.sb.setText = null;
         this.sb.getText = null;
         this.sb.onselectstart = null;
@@ -217,7 +217,7 @@ function dhtmlXContainer(obj) {
         this.sb = null;
         this.sbHeight = null;
         this.sbId = null;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("unload")
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("unload")
     };
     this.obj.attachMenu = function () {
         var menuObj = document.createElement("DIV");
@@ -228,12 +228,12 @@ function dhtmlXContainer(obj) {
         this.menu = new dhtmlXMenuObject(menuObj.id, this.skin);
         this.menuHeight = menuObj.offsetHeight;
         this.menuId = menuObj.id;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("init");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("init");
         this.adjust();
         return this.menu
     };
     this.obj.detachMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         var menuObj = document.getElementById(this.menuId);
         this.menu.unload();
         this.menu = null;
@@ -241,7 +241,7 @@ function dhtmlXContainer(obj) {
         this.menuHeight = null;
         menuObj.parentNode.removeChild(menuObj);
         menuObj = null;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("unload")
+        if (this._doOnAttachMenu) this._doOnAttachMenu("unload")
     };
     this.obj.attachToolbar = function () {
         var toolbarObj = document.createElement("DIV");
@@ -252,12 +252,12 @@ function dhtmlXContainer(obj) {
         this.toolbar = new dhtmlXToolbarObject(toolbarObj.id, this.skin);
         this.toolbarHeight = toolbarObj.offsetHeight + (this._isLayout && this.skin == "dhx_skyblue" ? 2 : 0);
         this.toolbarId = toolbarObj.id;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("init");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("init");
         this.adjust();
         return this.toolbar
     };
     this.obj.detachToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         var toolbarObj = document.getElementById(this.toolbarId);
         this.toolbar.unload();
         this.toolbar = null;
@@ -265,7 +265,7 @@ function dhtmlXContainer(obj) {
         this.toolbarHeight = null;
         toolbarObj.parentNode.removeChild(toolbarObj);
         toolbarObj = null;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload")
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload")
     };
     this.obj.attachGrid = function () {
         if (this._isWindow && this.skin == "dhx_skyblue") {
@@ -340,7 +340,7 @@ function dhtmlXContainer(obj) {
         }
         ;
         this.tabbar = new dhtmlXTabBar(obj.id, mode || "top", 20);
-        if (!this._isWindow)this.tabbar._s.expand = true;
+        if (!this._isWindow) this.tabbar._s.expand = true;
         this.tabbar.setSkin(this.skin);
         this.tabbar.adjustOuterSize();
         this.tabbarId = obj.id;
@@ -416,7 +416,7 @@ function dhtmlXContainer(obj) {
         document.body.appendChild(obj);
         this.attachObject(obj.id);
         this.layout = new dhtmlXLayoutObject(obj, view, this.skin);
-        if (this._isWindow)this.attachEvent("_onBeforeTryResize", this.layout._defineWindowMinDimension);
+        if (this._isWindow) this.attachEvent("_onBeforeTryResize", this.layout._defineWindowMinDimension);
         this.layoutId = obj.id;
         this.layoutObj = obj;
         return this.layout
@@ -459,19 +459,19 @@ function dhtmlXContainer(obj) {
     };
     this.obj.detachObject = function (remove) {
         var pref = null;
-        if (this.tree)pref = "tree";
-        if (this.grid)pref = "grid";
-        if (this.layout)pref = "layout";
-        if (this.tabbar)pref = "tabbar";
-        if (this.accordion)pref = "accordion";
-        if (this.folders)pref = "folders";
+        if (this.tree) pref = "tree";
+        if (this.grid) pref = "grid";
+        if (this.layout) pref = "layout";
+        if (this.tabbar) pref = "tabbar";
+        if (this.accordion) pref = "accordion";
+        if (this.folders) pref = "folders";
         if (pref != null) {
             var objHandler = null;
             var objLink = null;
             if (remove == true) {
-                if (this[pref].unload)this[pref].unload();
-                if (this[pref].destructor)this[pref].destructor();
-                while (this[pref + "Obj"].childNodes.length > 0)this[pref + "Obj"].removeChild(this[pref + "Obj"].childNodes[0])
+                if (this[pref].unload) this[pref].unload();
+                if (this[pref].destructor) this[pref].destructor();
+                while (this[pref + "Obj"].childNodes.length > 0) this[pref + "Obj"].removeChild(this[pref + "Obj"].childNodes[0])
             } else {
                 document.body.appendChild(this[pref + "Obj"]);
                 this[pref + "Obj"].style.display = "none";
@@ -516,7 +516,7 @@ function dhtmlXContainer(obj) {
                     this.menu._topLevelOffsetLeft = 0;
                     document.getElementById(this.menuId).style.height = "26px";
                     this.menuHeight = document.getElementById(this.menuId).offsetHeight;
-                    if (this._doOnAttachMenu)this._doOnAttachMenu("show")
+                    if (this._doOnAttachMenu) this._doOnAttachMenu("show")
                 }
                 ;
                 if (this._isCell) {
@@ -529,14 +529,14 @@ function dhtmlXContainer(obj) {
                     this.menuHeight = 25
                 }
                 ;
-                if (this._doOnAttachMenu)this._doOnAttachMenu("adjust")
+                if (this._doOnAttachMenu) this._doOnAttachMenu("adjust")
             }
             ;
             if (this.toolbar) {
                 if (this._isWindow || this._isLayout) {
                     document.getElementById(this.toolbarId).style.height = "29px";
                     this.toolbarHeight = document.getElementById(this.toolbarId).offsetHeight;
-                    if (this._doOnAttachToolbar)this._doOnAttachToolbar("show")
+                    if (this._doOnAttachToolbar) this._doOnAttachToolbar("show")
                 }
                 ;
                 if (this._isCell) {
@@ -571,7 +571,7 @@ function dhtmlXContainer(obj) {
             that.dhxcont.mainCont.appendChild(fr);
             fr.src = obj;
             this._frame = fr;
-            if (this._doOnAttachURL)this._doOnAttachURL(true)
+            if (this._doOnAttachURL) this._doOnAttachURL(true)
         } else if (type == "urlajax") {
             if (this._isWindow && obj.cmp == null && this.skin == "dhx_skyblue") {
                 this.dhxcont.mainCont.style.border = "#a4bed4 1px solid";
@@ -582,7 +582,7 @@ function dhtmlXContainer(obj) {
             var t = this;
             var xmlParser = function () {
                 t.attachHTMLString(this.xmlDoc.responseText);
-                if (t._doOnAttachURL)t._doOnAttachURL(false);
+                if (t._doOnAttachURL) t._doOnAttachURL(false);
                 this.destructor()
             };
             var xmlLoader = new dtmlXMLLoaderObject(xmlParser, window);
@@ -614,7 +614,7 @@ function dhtmlXContainer(obj) {
         if (!(this.menu && this.menuId)) return;
         if (document.getElementById(this.menuId).style.display != "none") return;
         this.menuHidden = false;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("show");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("show");
         document.getElementById(this.menuId).style.display = ""
     };
     this.obj.hideMenu = function () {
@@ -622,13 +622,13 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.menuId).style.display == "none") return;
         document.getElementById(this.menuId).style.display = "none";
         this.menuHidden = true;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("hide")
+        if (this._doOnAttachMenu) this._doOnAttachMenu("hide")
     };
     this.obj.showToolbar = function () {
         if (!(this.toolbar && this.toolbarId)) return;
         if (document.getElementById(this.toolbarId).style.display != "none") return;
         this.toolbarHidden = false;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("show");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("show");
         document.getElementById(this.toolbarId).style.display = ""
     };
     this.obj.hideToolbar = function () {
@@ -636,13 +636,13 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.toolbarId).style.display == "none") return;
         this.toolbarHidden = true;
         document.getElementById(this.toolbarId).style.display = "none";
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("hide")
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("hide")
     };
     this.obj.showStatusBar = function () {
         if (!(this.sb && this.sbId)) return;
         if (document.getElementById(this.sbId).style.display != "none") return;
         this.sbHidden = false;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("show");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("show");
         document.getElementById(this.sbId).style.display = ""
     };
     this.obj.hideStatusBar = function () {
@@ -650,18 +650,18 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.sbId).style.display == "none") return;
         this.sbHidden = true;
         document.getElementById(this.sbId).style.display = "none";
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("hide")
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("hide")
     };
     this.obj._dhxContDestruct = function () {
         this.detachMenu();
         this.detachToolbar();
         this.detachStatusBar();
         this.detachObject(true);
-        if (this.layout)this.layout.unlaod();
-        if (this.accordion)this.accordion.unlaod();
-        if (this.grid)this.grid.destructor();
-        if (this.tree)this.tree.destructor();
-        if (this.tabbar)this.tabbar.destructor();
+        if (this.layout) this.layout.unlaod();
+        if (this.accordion) this.accordion.unlaod();
+        if (this.grid) this.grid.destructor();
+        if (this.tree) this.tree.destructor();
+        if (this.tabbar) this.tabbar.destructor();
         this.layout = null;
         this.accordion = null;
         this.grid = null;
@@ -689,7 +689,7 @@ function dhtmlXContainer(obj) {
         this.hideToolbar = null;
         this.showStatusBar = null;
         this.hideStatusBar = null;
-        while (this.dhxcont.mainCont.childNodes.length > 0)this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
+        while (this.dhxcont.mainCont.childNodes.length > 0) this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
         this.dhxcont.mainCont.innerHTML = "";
         this.dhxcont.mainCont = null;
         try {
@@ -697,7 +697,7 @@ function dhtmlXContainer(obj) {
         } catch (e) {
         }
         ;
-        while (this.dhxcont.childNodes.length > 0)this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
+        while (this.dhxcont.childNodes.length > 0) this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
         this.dhxcont.innerHTML = "";
         this.dhxcont = null;
         try {

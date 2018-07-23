@@ -139,7 +139,7 @@
                     </td>
                 </tr>
                 <tr align="left">
-                    <td >Priority:</td>
+                    <td>Priority:</td>
                     <td>${customer.priority}</td>
                     <td>&nbsp;</td>
                 </tr>

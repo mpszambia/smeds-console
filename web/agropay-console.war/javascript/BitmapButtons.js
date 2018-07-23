@@ -8,11 +8,14 @@ function BB_getElement(el) {
     }
     return el;
 }
+
 var lastel = null;
+
 function switchon(el) {
     el = BB_getElement(el);
     lastel = el;
 }
+
 function switchoff(el) {
     if (lastel) {
         lastel.style.position = "relative";
@@ -20,6 +23,7 @@ function switchoff(el) {
         lastel.style.left = "0px";
     }
 }
+
 function switchpress(el) {
     if (lastel) {
         lastel.style.position = "relative";

@@ -60,8 +60,10 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_form.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+<script type="text/javascript"
+        src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+<script type="text/javascript"
+        src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -112,13 +114,13 @@
 
     }
 
-    function updateContractProductLink(productId, columnId,state){
+    function updateContractProductLink(productId, columnId, state) {
 
-        var url = "<c:url value="../actions/actionUpdateContractProductLink.jsp"/>?productId="+productId+"&state="+state;
+        var url = "<c:url value="../actions/actionUpdateContractProductLink.jsp"/>?productId=" + productId + "&state=" + state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         moduleProgressOn();
         // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
+        ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
@@ -129,7 +131,7 @@
                         //update successful, refresh grid
                         moduleProgressOff();
                         refreshProducts();
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -140,10 +142,10 @@
     }
 
 
-    function refreshProducts(){
-         if(dhxVendorProductsGridView){
-             dhxVendorProductsGridView.clearAll();
-         }
+    function refreshProducts() {
+        if (dhxVendorProductsGridView) {
+            dhxVendorProductsGridView.clearAll();
+        }
         dhxVendorProductsGridView.loadXML(gridData);
     }
 
@@ -155,7 +157,7 @@
         parent.moduleProgressOff();
         //dhxVendorProductsGridView.groupBy(columnGrouping,["","","#title","","","#stat_total","",""]);
         dhxVendorProductsGridView.groupBy(columnGrouping);
-        if(dhxVendorProductsGridView.rows()>25) {
+        if (dhxVendorProductsGridView.rows() > 25) {
             dhxVendorProductsGridView.collapseAllGroups();
         }
 
@@ -184,7 +186,7 @@
         /**
          * Filter toolbar
          */
-     setupVendorProductsGrid();
+        setupVendorProductsGrid();
         return true;
     }
 
@@ -198,10 +200,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -250,14 +252,12 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refreshProducts();
             }
                 break;
 
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

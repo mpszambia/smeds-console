@@ -23,7 +23,7 @@
 <%
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
 
@@ -56,7 +56,7 @@
         connection = DatabaseConnector.getConnection();
         String farmersQuery = " SELECT b.*, ba.accountNumber FROM  beneficiaries b, beneficiary_mpower_accounts ba " +
                 " WHERE b.beneficiaryId = (SELECT DISTINCT(p.beneficiaryId) " +
-                " FROM produce_receipt_payments p WHERE b.beneficiaryId = p.beneficiaryId) "+
+                " FROM produce_receipt_payments p WHERE b.beneficiaryId = p.beneficiaryId) " +
                 " AND ba.beneficiaryId = b.beneficiaryId ";
 
         String pendingCountQuery = " SELECT COUNT(*) AS pendingCount, SUM(disbursalAmount) as totalPaid " +
@@ -70,7 +70,7 @@
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
 
-        farmersQuery += " AND (b.nrc LIKE '%"+searchValue+"%' OR b.lastName LIKE '%"+searchValue+"%') ";
+        farmersQuery += " AND (b.nrc LIKE '%" + searchValue + "%' OR b.lastName LIKE '%" + searchValue + "%') ";
         farmersQuery += groupBy;
         farmersQuery += orderBy;
 
@@ -94,7 +94,7 @@
         resultSet = statement.executeQuery(farmersQuery);
 
         long beneficiaryId;
-        String firstName,accountNumber,lastName,nrc, gender,img;
+        String firstName, accountNumber, lastName, nrc, gender, img;
         Timestamp creationTime;
         ProduceReceiptPaymentStatus state = null;
         SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy");
@@ -113,14 +113,14 @@
             active = resultSet.getBoolean("b.active");
             gender = resultSet.getString("b.gender");
             creationTime = resultSet.getTimestamp("b.creationTime");
-            pendingCountPreparedStatement.setLong(1,beneficiaryId);
+            pendingCountPreparedStatement.setLong(1, beneficiaryId);
             pendingCountPreparedStatement.setString(2, ProduceReceiptPaymentStatus.DISBURSED.getValue());
             pendingCountResultSet = pendingCountPreparedStatement.executeQuery();
-            while(pendingCountResultSet.next()) {
-                 pendingCount = pendingCountResultSet.getInt("pendingCount");
+            while (pendingCountResultSet.next()) {
+                pendingCount = pendingCountResultSet.getInt("pendingCount");
                 totalPaid = pendingCountResultSet.getDouble("totalPaid");
             }
-            if (pendingCount<1) {
+            if (pendingCount < 1) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -132,7 +132,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(StringCaseTag.capitalize(firstName)+" "+StringCaseTag.capitalize(lastName));
+            out.println(StringCaseTag.capitalize(firstName) + " " + StringCaseTag.capitalize(lastName));
             out.println("</cell>");
 
             out.println("<cell>");
@@ -148,7 +148,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println("K"+numberFormat.format(totalPaid));
+            out.println("K" + numberFormat.format(totalPaid));
             out.println("</cell>");
 
             out.println("<cell>");
@@ -159,11 +159,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

@@ -79,13 +79,13 @@
         }
 
         function doOnRowSelected(rowID, celInd) {
-            var farmerName = dhxDataGridView.cells(rowID,farmerNameColumn).getValue();
-            displayPaymentHistory(rowID,farmerName);
+            var farmerName = dhxDataGridView.cells(rowID, farmerNameColumn).getValue();
+            displayPaymentHistory(rowID, farmerName);
         }
 
-        function displayPaymentHistory(beneficiaryId,beneficiaryName) {
+        function displayPaymentHistory(beneficiaryId, beneficiaryName) {
             //parent is sub_history.jsp
-            parent.displayPaymentHistory(beneficiaryId,beneficiaryName);
+            parent.displayPaymentHistory(beneficiaryId, beneficiaryName);
         }
     </script>
 

@@ -16,7 +16,10 @@
     <script src="<c:url value="/javascript/d3js/d3.v3.min.js"/>" language="JavaScript"></script>
     <script src="<c:url value="/javascript/d3js/liquidFillGauge.js"/>"></script>
     <style>
-        .liquidFillGaugeText { font-family: Helvetica; font-weight: bold; }
+        .liquidFillGaugeText {
+            font-family: Helvetica;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body style="display: block; width:95%;height:96%;background-color:#fff6ac;
@@ -24,12 +27,42 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
 <table border="0">
     <tr>
-        <td><center><svg id="schemeFarmerCountGauge" width="100%" onclick="schemeFarmerCountGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg></center></td>
-        <td><center><svg id="registeredFarmersGauge" width="100%"  onclick="registeredFarmersGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg></center></td>
-        <td><center><svg id="issuedVouchersGauge" width="100%" onclick="issuedVouchersGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg></center></td>
-        <td><center><svg id="redeemedVouchersGauge" width="100%" alignment-baseline="central" onclick="redeemedVouchersGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg></center></td>
-        <td><center><svg id="purchaseTransactionCountGauge" width="100%"  onclick="purchaseTransactionCountGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg></center></td>
-        <td><center><svg id="purchaseTransactionValueGauge" width="100%"  onclick="purchaseTransactionValueGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg></center></td>
+        <td>
+            <center>
+                <svg id="schemeFarmerCountGauge" width="100%"
+                     onclick="schemeFarmerCountGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg>
+            </center>
+        </td>
+        <td>
+            <center>
+                <svg id="registeredFarmersGauge" width="100%"
+                     onclick="registeredFarmersGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg>
+            </center>
+        </td>
+        <td>
+            <center>
+                <svg id="issuedVouchersGauge" width="100%"
+                     onclick="issuedVouchersGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg>
+            </center>
+        </td>
+        <td>
+            <center>
+                <svg id="redeemedVouchersGauge" width="100%" alignment-baseline="central"
+                     onclick="redeemedVouchersGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg>
+            </center>
+        </td>
+        <td>
+            <center>
+                <svg id="purchaseTransactionCountGauge" width="100%"
+                     onclick="purchaseTransactionCountGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg>
+            </center>
+        </td>
+        <td>
+            <center>
+                <svg id="purchaseTransactionValueGauge" width="100%"
+                     onclick="purchaseTransactionValueGauge.update(NewValue());loadCategoryBarChart(this.id);"></svg>
+            </center>
+        </td>
     </tr>
     <tr style=" width: inherit; font-family: Verdana; font-size: smaller; text-align: center">
         <td width="16%">Farmer Target<br>(Estimate)</td>
@@ -76,7 +109,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     issuedVouchersConfig.textVertPosition = 0.2;
     issuedVouchersConfig.waveAnimateTime = 1000;
 
-    var issuedVouchersGauge= loadLiquidFillGauge("issuedVouchersGauge", 28, issuedVouchersConfig);
+    var issuedVouchersGauge = loadLiquidFillGauge("issuedVouchersGauge", 28, issuedVouchersConfig);
 
 
     var redeemedVouchersConfig = liquidFillGaugeDefaultSettings();
@@ -88,7 +121,6 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     redeemedVouchersConfig.textVertPosition = 0.2;
     redeemedVouchersConfig.waveAnimateTime = 1000;
     var redeemedVouchersGauge = loadLiquidFillGauge("redeemedVouchersGauge", 10.1, redeemedVouchersConfig);
-
 
 
     var purchaseTransactionCountConfig = liquidFillGaugeDefaultSettings();
@@ -124,15 +156,15 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
     /*End the farmer gauges charts*/
 
-    function NewValue(){
-        if(Math.random() > .5){
-            return Math.round(Math.random()*100);
+    function NewValue() {
+        if (Math.random() > .5) {
+            return Math.round(Math.random() * 100);
         } else {
-            return (Math.random()*100).toFixed(1);
+            return (Math.random() * 100).toFixed(1);
         }
     }
 
-    function loadCategoryBarChart(category){
+    function loadCategoryBarChart(category) {
         parent.loadCategoryBarChart(category);
     }
 </script>

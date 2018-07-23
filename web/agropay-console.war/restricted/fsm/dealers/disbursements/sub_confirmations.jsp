@@ -33,7 +33,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
 
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -101,6 +101,7 @@
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
             moduleProgressOff();
         }
+
         function displayBankConfirmationList(satelliteId) {
             alert("displayBankConfirmationList");
             dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=free&satelliteId=' + satelliteId);
@@ -128,7 +129,7 @@
             dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=committed&bclId=' + bclId);
         }
 
-        function refreshBCLGrid(){
+        function refreshBCLGrid() {
             populateBCLGrid('');
         }
 
@@ -139,7 +140,6 @@
         function moduleProgressOff() {
             parent.moduleProgressOff();
         }
-
 
 
     </script>

@@ -20,8 +20,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -52,12 +52,12 @@
     String organizationType = request.getParameter("organizationType");
     List<Organization> organizations = null;
     if (searching) {
-        if(organizationType.equalsIgnoreCase("0")){
+        if (organizationType.equalsIgnoreCase("0")) {
             organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
-        }else{
+        } else {
             organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(organizationType).getPayload().getValues();
         }
-    }else{
+    } else {
         organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
     }
 
@@ -79,21 +79,21 @@
         for (Organization organization : organizations) {
             locationId = organization.getOrganizationId();
             headOffice = organization.getHeadOffice();
-            if(headOffice!=null){
+            if (headOffice != null) {
                 townName = headOffice.getTownName();
-                if(townName==null){
+                if (townName == null) {
                     townName = BaseView.UNASSIGNED_VALUE;
                 }
             }
             locationName = organization.getOrganizationName();
             type = organization.getOrganizationType();
-            if (organization.getBankAccount().getBankClientId()<1) {
+            if (organization.getBankAccount().getBankClientId() < 1) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
-            isActive = organization.getActive()?"Active":"Inactive";
+            isActive = organization.getActive() ? "Active" : "Inactive";
             out.println("<row id='" + locationId + "'>");
             out.println("<cell>");
             out.println(numbers);
@@ -105,7 +105,7 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(type==null ? OrganizationType.UNKNOWN.getName():type.getName());
+            out.println(type == null ? OrganizationType.UNKNOWN.getName() : type.getName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(townName);

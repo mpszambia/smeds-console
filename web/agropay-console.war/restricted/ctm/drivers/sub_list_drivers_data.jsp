@@ -54,7 +54,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE driverId like '%" + fieldValue + "%' OR firstDrivingLicenseNumber like '%"+fieldValue+"%' ";
+            String fieldConstraint = " WHERE driverId like '%" + fieldValue + "%' OR firstDrivingLicenseNumber like '%" + fieldValue + "%' ";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -75,7 +75,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(ordersQuery);
         long id;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         String surname, firstName, driverId, phoneNumber, nationalIdNumber, carrierId, status, license;
         String contextPath = application.getContextPath();
         String img = null;

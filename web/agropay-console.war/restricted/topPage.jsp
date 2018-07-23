@@ -62,7 +62,6 @@
         }
 
 
-
         function switchPasswordChange() {
 
             if (setBy == null) {
@@ -150,11 +149,12 @@
 </head>
 <body style="cursor:default; margin:0; height: 100%;" onunload="EndSession(true);" text="#000000">
 <input type="hidden" id="txtUser" value="<c:out value="${currentUser.userName}"/>">
-<table  width="100%" height="10px" border="0" cellspacing="0" cellpadding="0">
+<table width="100%" height="10px" border="0" cellspacing="0" cellpadding="0">
     <tr valign="top">
-        <td width="50%" >&nbsp;&nbsp;
+        <td width="50%">&nbsp;&nbsp;
             <nobr>You are logged on as '<span id="identity"
-                                              align="left">${currentUser.firstName} ${currentUser.lastName}</span>' | ${currentRole.roleName} | ${stationName} - ${parentOrganizationName}
+                                              align="left">${currentUser.firstName} ${currentUser.lastName}</span>'
+                | ${currentRole.roleName} | ${stationName} - ${parentOrganizationName}
             </nobr>
         </td>
         <td width="50%" nowrap>&nbsp;</td>

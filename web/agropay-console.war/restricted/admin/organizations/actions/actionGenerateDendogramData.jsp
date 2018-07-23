@@ -21,8 +21,8 @@
 --%>
 
 <%
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/json");
     try {
         Long organizationId = Long.valueOf(request.getParameter("organizationId"));
@@ -41,7 +41,7 @@
         generator.writeStartObject()
                 .write("name", agroDealer.getOrganizationCode())
                 .writeStartArray("children")
-               /*Add the banks*/
+                /*Add the banks*/
                 .writeStartObject()
                 .write("name", OrganizationType.BANK.getName())
                 .writeStartArray("children");
@@ -56,8 +56,8 @@
         }
         generator.writeEnd()//close banks children array
                 .writeEnd();//close banks
-            /*End the banks*/
-            /*Add the input suppliers*/
+        /*End the banks*/
+        /*Add the input suppliers*/
         generator.writeStartObject()
                 .write("name", OrganizationType.AIS.getName())
                 .writeStartArray("children");
@@ -71,8 +71,8 @@
         }
         generator.writeEnd()//close the AIS array
                 .writeEnd();//close the AIS object
-            /*End the input suppliers*/
-            /*Add the Commodity Traders*/
+        /*End the input suppliers*/
+        /*Add the Commodity Traders*/
         generator.writeStartObject()
                 .write("name", OrganizationType.COMMODITY_TRADER.getName())
                 .writeStartArray("children");
@@ -86,13 +86,13 @@
         }
         generator.writeEnd()//close the CT array
                 .writeEnd();//close the CT object
-            /*End the Commodity Traders*/
+        /*End the Commodity Traders*/
         generator.writeEnd()//close the children array
                 .writeEnd();//close the agro-dealer object
         System.out.println("organizationId = " + organizationId);
         generator.close();
 
-    }catch(Throwable throwable){
+    } catch (Throwable throwable) {
         throwable.printStackTrace();
     }
 %>

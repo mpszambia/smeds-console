@@ -20,8 +20,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Long organizationId = currentUser.getOrganizationId();
@@ -41,7 +41,7 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         Organization owner = null;
         long provinceId;
-        int counter = Integer.parseInt(posStart)+1;
+        int counter = Integer.parseInt(posStart) + 1;
         String productName;
         String contextPath = application.getContextPath();
         Boolean active = true;
@@ -58,8 +58,8 @@
             User approvedBy = stockMovement.getApprovedBy();
             String creationTime = dateFormat.format(stockMovement.getCreationTime());
             String status = stockMovement.getStockMovementStatus().toString();
-            String dualControlStatus =  stockMovement.getDualControlStatus().getReadableValue();
-            String identifier = stockMovementId+"|"+origin.getLocationId()+"|"+destination.getLocationId();
+            String dualControlStatus = stockMovement.getDualControlStatus().getReadableValue();
+            String identifier = stockMovementId + "|" + origin.getLocationId() + "|" + destination.getLocationId();
 
             if (true) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -109,7 +109,6 @@
     } catch (Exception ex) {
         ex.printStackTrace();
     } finally {
-
 
 
     }

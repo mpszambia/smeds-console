@@ -19,8 +19,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -54,22 +54,22 @@
     try {
         String town = "";
         long organizationId;
-        String districtName,transporterName;
+        String districtName, transporterName;
         String img = null;
         String isActive;
         String type = null;
-        int numbers = 1,truckCount=0;
+        int numbers = 1, truckCount = 0;
         String contextPath = application.getContextPath();
         Location headOffice = null;
         out.write("<rows>");
         for (Transporter transporter : transporterList) {
             organizationId = transporter.getOrganizationId();
             transporterName = transporter.getOrganizationName();
-            headOffice  = transporter.getHeadOffice();
-            truckCount  = transporter.getTruckCount();
-            if(headOffice!=null) {
+            headOffice = transporter.getHeadOffice();
+            truckCount = transporter.getTruckCount();
+            if (headOffice != null) {
                 districtName = headOffice.getDistrictName();
-            }else{
+            } else {
                 districtName = "Unknown";
             }
 
@@ -80,7 +80,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            isActive = transporter.getActive()?"Active":"Inactive";
+            isActive = transporter.getActive() ? "Active" : "Inactive";
             out.println("<row id='" + organizationId + "'>");
             out.println("<cell>");
             out.println(numbers);

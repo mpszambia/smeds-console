@@ -9,7 +9,8 @@
 </c:if>
 
 <head>
-    <title>UtiliPay Payment Gateway - New User Registration Wizard <c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>UtiliPay Payment Gateway - New User Registration Wizard <c:forEach begin="1"
+                                                                              end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>BODY {
         border: 0;
@@ -41,7 +42,10 @@
             document.getElementById("userLocation").value = loc;
         }
 
-        function document.onkeydown() {
+        function document
+
+        .onkeydown()
+        {
             var ev = window.event;
             var key = ev.keyCode;
             var tag = ev.srcElement.tagName.toLowerCase();

@@ -24,12 +24,10 @@
 
         ServerResponse serverResponse = worksheetController.rejectReviewWorkPackage(packageId, currentUser);
 
-        if(serverResponse.isRequestSuccessful())
-        {
+        if (serverResponse.isRequestSuccessful()) {
             output = "0|Work Package Rejected.";
-        }
-        else{
-            output = "4|"+serverResponse.getMessage();
+        } else {
+            output = "4|" + serverResponse.getMessage();
         }
 
     } catch (Exception ex) {

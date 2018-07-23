@@ -76,12 +76,12 @@
 
         dhxLayoutCenter.cells("a").setText("Load Fulfillment Records");
         dhxLayoutCenter.cells("a").showHeader();
-        var gridUrl = "<c:url value="lfrGrid.jsp?searchValue="/>"+searchValue;
+        var gridUrl = "<c:url value="lfrGrid.jsp?searchValue="/>" + searchValue;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }
 
     function displayOFR(lfrId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/LoadFulfillments/displayLoadFulfillmentRecord.jsp"/>?lfrId=" + lfrId+"");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/LoadFulfillments/displayLoadFulfillmentRecord.jsp"/>?lfrId=" + lfrId + "");
     }
 
     function moduleProgressOn() {
@@ -109,15 +109,15 @@
         stateMap["${CANCELLED}"] = "Cancelled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('${REGISTERED}', 'obj', 'Registered'),
-                new Array('${CHECKED_IN}', 'obj', 'Checked-In'),
-                new Array('${DISPLAYED}', 'obj', 'Displayed'),
-                new Array('${WEIGHED_IN}', 'obj', 'Weighed-In'),
-                new Array('${WEIGHED_OUT}', 'obj', 'Weighed-Out'),
-                new Array('${CHECKED_OUT}', 'obj', 'Checked-Out'),
-                new Array('${CLOSED}', 'obj', 'Closed'),
-                new Array('${CANCELLED}', 'obj', 'Cancelled'));
+            new Array('*', 'obj', 'ALL'),
+            new Array('${REGISTERED}', 'obj', 'Registered'),
+            new Array('${CHECKED_IN}', 'obj', 'Checked-In'),
+            new Array('${DISPLAYED}', 'obj', 'Displayed'),
+            new Array('${WEIGHED_IN}', 'obj', 'Weighed-In'),
+            new Array('${WEIGHED_OUT}', 'obj', 'Weighed-Out'),
+            new Array('${CHECKED_OUT}', 'obj', 'Checked-Out'),
+            new Array('${CLOSED}', 'obj', 'Closed'),
+            new Array('${CANCELLED}', 'obj', 'Cancelled'));
 
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -163,11 +163,11 @@
     }
 
     function onButtonClick(buttonId) {
-        if(buttonId== 'btnDelete'){
-            if(confirm('Are you sure you would like to delete this lifecycle record?')){
+        if (buttonId == 'btnDelete') {
+            if (confirm('Are you sure you would like to delete this lifecycle record?')) {
                 deleteLatestRecord(targetLfr);
             }
-        }else{
+        } else {
             //searchValue = dhxToolbar.getValue('searchText');
             //loadLocationsGrid();
             setFilterMode(stateMap[buttonId]);
@@ -175,9 +175,9 @@
     }
 
 
-    function deleteLatestRecord(lfrId){
+    function deleteLatestRecord(lfrId) {
         moduleProgressOn();
-        var url = '<c:url value="actionDeleteLFR.jsp"/>?lfrId=' +lfrId;
+        var url = '<c:url value="actionDeleteLFR.jsp"/>?lfrId=' + lfrId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -192,7 +192,7 @@
         ajaxRequest.send(null);
     }
 
-    function searchLFRs(lfrNumber){
+    function searchLFRs(lfrNumber) {
         loadSubListGrid(lfrNumber);
     }
 

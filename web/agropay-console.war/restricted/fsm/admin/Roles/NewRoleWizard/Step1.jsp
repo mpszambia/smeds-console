@@ -19,6 +19,7 @@
     <script language="javascript" src="<c:url value="/javascript/BitmapButtons.js"/>"></script>
     <script language="javascript">
         function document
+
         .onkeydown()
         {
             var ev = window.event;
@@ -34,6 +35,7 @@
         function next() {
             document.location.replace('Step2.jsp')
         }
+
         function closeWindow() {
             parent.closeWindow();
         }

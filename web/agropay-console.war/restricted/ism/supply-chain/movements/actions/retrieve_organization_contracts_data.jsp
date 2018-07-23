@@ -21,14 +21,14 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     ResultSet resultSet = null;
     String output = "-4|Unknown error.";
     //return all contract that this product is connected to for this organization
-    Long organizationId  = Long.valueOf(request.getParameter("organizationId"));
+    Long organizationId = Long.valueOf(request.getParameter("organizationId"));
     connection = DatabaseConnector.getConnection();
     String contractQuery = null;
     contractQuery = "SELECT o2.organizationId, cnt.contractId, cnt.contractNumber, cnt.clientId, cnt.contractorId, o1.organizationName AS serviceClient, o2.organizationName AS serviceProvider " +
@@ -40,7 +40,7 @@
             " AND o2.organizationId = cnt.contractorId";
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;
-    try{
+    try {
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         stockPreparedStatement = connection.prepareStatement(contractQuery);
@@ -48,15 +48,15 @@
         stockPreparedStatement.setLong(2, organizationId);
         resultSet = stockPreparedStatement.executeQuery();
         while (resultSet.next()) {
-            map = new HashMap<String,String>();
-            map.put("id",resultSet.getString("contractId"));
-            map.put("name",resultSet.getString("serviceProvider"));
+            map = new HashMap<String, String>();
+            map.put("id", resultSet.getString("contractId"));
+            map.put("name", resultSet.getString("serviceProvider"));
             jsonData.add(map);
         }
         output = new Gson().toJson(jsonData);
-        output= "0|"+output;
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+        output = "0|" + output;
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     } finally {
 

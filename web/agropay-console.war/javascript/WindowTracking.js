@@ -7,6 +7,7 @@ function erase(pos) {
     }
     return this;
 }
+
 Array.prototype.erase = erase;
 
 function urlIncQuerystring(str) {

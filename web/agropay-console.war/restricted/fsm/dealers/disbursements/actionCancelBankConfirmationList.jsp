@@ -26,15 +26,15 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long bclId = Long.valueOf(request.getParameter("bclId"));
         BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
-        BankConfirmationList bankConfirmationList =  bankConfirmationListResource.getById(bclId).getPayload();
+        BankConfirmationList bankConfirmationList = bankConfirmationListResource.getById(bclId).getPayload();
         bankConfirmationList.setBclStatus(BCLStatus.CANCELLED);
         bankConfirmationList.setCreatedBy(currentUser.getUserId());
         List<ProduceReceipt> produceReceipts = bankConfirmationList.getConfirmedList();
-        if(produceReceipts!=null) {
+        if (produceReceipts != null) {
             for (ProduceReceipt produceReceipt : produceReceipts) {
                 produceReceipt.setBclId(-1);
             }
-        }else{
+        } else {
             produceReceipts = new ArrayList<ProduceReceipt>();
         }
         bankConfirmationList.setConfirmedList(produceReceipts);
@@ -46,8 +46,7 @@
             output = "4|" + restResponse.getMessage();
         }
 
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

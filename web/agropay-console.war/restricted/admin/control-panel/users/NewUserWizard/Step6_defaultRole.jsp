@@ -6,7 +6,8 @@
 <%@ taglib prefix="cookie" uri="mps-cookie" %>
 
 <head>
-    <title>UtiliPay Payment Gateway - New User Registration Wizard <c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>UtiliPay Payment Gateway - New User Registration Wizard <c:forEach begin="1"
+                                                                              end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>BODY {
         border: 0;
@@ -19,8 +20,12 @@
         var alertpath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
 
         var defaultRole = -1;
+
         //      self.resizeTo(550,500);
-        function document.onkeydown() {
+        function document
+
+        .onkeydown()
+        {
             var ev = window.event;
             var key = ev.keyCode;
             var tag = ev.srcElement.tagName.toLowerCase();
@@ -46,6 +51,7 @@
             var email = '<c:out value="${param.email}"/>';
             document.location.replace("Step4.jsp?profile=<c:out value="${param.profile}" />&defaultRole=" + defaultRole + "&email=" + email);
         }
+
         function closeWindow() {
             parent.closeWindow();
         }
@@ -148,7 +154,8 @@
             </table>
             <table border="0" cellspacing="0" cellpadding="0" align="right">
                 <tr ONSELECTSTART="return false"
-                    onclick="javascript:document.location.replace('Step6.jsp?profile=<c:out value="${param.profile}"/>')"
+                    onclick="javascript:document.location.replace('Step6.jsp?profile=<c:out
+                            value="${param.profile}"/>')"
                     ONMOUSEDOWN="switchpress(event.toElement)" ONMOUSEOVER="switchon(event.toElement)"
                     ONMOUSEOUT="switchoff(event.toElement)">
                     <td><img src="<c:url value="/images/buttons/button_left.gif"/>"></td>

@@ -21,8 +21,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     long organizationId = Long.parseLong(request.getParameter("organizationId"));
     // define variables from incoming columnValuesArray
@@ -44,7 +44,7 @@
 
         RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
         List<RetailTransactionLineItem> retailTransactionLineItems = retailTransactionsResource.getOrganizationTransactions(organizationId).getPayload().getValues();
-        if(retailTransactionLineItems==null){
+        if (retailTransactionLineItems == null) {
             retailTransactionLineItems = new ArrayList<RetailTransactionLineItem>();
         }
 
@@ -67,7 +67,7 @@
         double total = 0;
         for (RetailTransactionLineItem transactionLineItem : retailTransactionLineItems) {
             rowId = transactionLineItem.getLineItemId();
-            total =  transactionLineItem.getQuantity()*transactionLineItem.getUnitPriceAtSale();
+            total = transactionLineItem.getQuantity() * transactionLineItem.getUnitPriceAtSale();
             disbursingBankBranch = transactionLineItem.getLocation().getLocationName();
             out.println("<row id='" + rowId + "'>");
             out.println("<cell>");
@@ -95,8 +95,7 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
     }
 

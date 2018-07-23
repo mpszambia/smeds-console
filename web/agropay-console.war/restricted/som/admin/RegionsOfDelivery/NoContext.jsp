@@ -48,7 +48,8 @@
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li>Use the Customers Administration Module to manage regions of delivery within QMaster.</li>
+                            <li>Use the Customers Administration Module to manage regions of delivery within QMaster.
+                            </li>
                         </ul>
                     </td>
                 </tr>

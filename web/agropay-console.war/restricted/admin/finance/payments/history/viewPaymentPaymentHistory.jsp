@@ -78,7 +78,8 @@
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
                 searchPaymentHistory();
-            }if (buttonId == 'btnPrint') {
+            }
+            if (buttonId == 'btnPrint') {
                 printPaymentHistory();
             }
         }

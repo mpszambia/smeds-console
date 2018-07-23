@@ -25,21 +25,45 @@
 <head>
     <title></title>
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
-        .tg th{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc; font-weight:bold;
-            color:#333;background-color:#f0f0f0;}
-        .tg td{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc;
-            color:#333;background-color:#fff;
+        .tg {
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-color: #ccc;
         }
-        .tg .tg-yw4l{vertical-align:top}
 
-        .even{
-            background-color:#E6E6FA;
+        .tg th {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            font-weight: bold;
+            color: #333;
+            background-color: #f0f0f0;
         }
-        .uneven{
-            background-color:#F0F8FF;
+
+        .tg td {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .tg .tg-yw4l {
+            vertical-align: top
+        }
+
+        .even {
+            background-color: #E6E6FA;
+        }
+
+        .uneven {
+            background-color: #F0F8FF;
         }
     </style>
     <link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>">
@@ -119,10 +143,10 @@
         }
 
         function onButtonClick(buttonId) {
-           if (buttonId == 'btnClose') {
+            if (buttonId == 'btnClose') {
                 noContext();
-            }else if (buttonId == 'btnRefresh') {
-               setupGeneratedStockMovementsGrid(true);
+            } else if (buttonId == 'btnRefresh') {
+                setupGeneratedStockMovementsGrid(true);
             }
         }
 
@@ -130,31 +154,31 @@
         /**
          * Clears the disbursing banks table if it has any values in it
          */
-        function clearStockViewTables(){
+        function clearStockViewTables() {
             var destinationStockViewTable = document.getElementById("destinationStockViewTable");
             var rowCount = destinationStockViewTable.rows.length;
-            while(--rowCount){
+            while (--rowCount) {
                 destinationStockViewTable.deleteRow(rowCount);
             }
 
             var originStockViewTable = document.getElementById("originStockViewTable");
             rowCount = originStockViewTable.rows.length;
-            while(--rowCount){
+            while (--rowCount) {
                 originStockViewTable.deleteRow(rowCount);
             }
         }
 
-        function updateStockViewTable(tableName,organizationName,locationName,productName,qty,inTransit){
+        function updateStockViewTable(tableName, organizationName, locationName, productName, qty, inTransit) {
             var destinationStockViewTable = document.getElementById(tableName);
             var tableReference = destinationStockViewTable.getElementsByTagName('tbody')[0];
             // Insert a row in the table in the 1st row
             var newRow = tableReference.insertRow(1);
             // Insert the cells in the row
-            var organizationNameCell  = newRow.insertCell(0);
-            var locationNameCell  = newRow.insertCell(1);
-            var productNameCell  = newRow.insertCell(2);
-            var qtyCell  = newRow.insertCell(3);
-            var inTransitCell  = newRow.insertCell(4);
+            var organizationNameCell = newRow.insertCell(0);
+            var locationNameCell = newRow.insertCell(1);
+            var productNameCell = newRow.insertCell(2);
+            var qtyCell = newRow.insertCell(3);
+            var inTransitCell = newRow.insertCell(4);
 
             organizationNameCell.setAttribute("class", "tg-yw4l");
             locationNameCell.setAttribute("class", "tg-yw4l");
@@ -185,15 +209,15 @@
             parent.moduleProgressOff();
         }
 
-        function clearStockMovementSummaryValues(){
-            var produceReceiptsField =  document.getElementById("produceReceipts");
+        function clearStockMovementSummaryValues() {
+            var produceReceiptsField = document.getElementById("produceReceipts");
             produceReceiptsField.value = "";
-            var bclTotalValueField =  document.getElementById("bclTotalValue");
-            var prcnTotalCountValueField =  document.getElementById("prcnTotalCountValue");
+            var bclTotalValueField = document.getElementById("bclTotalValue");
+            var prcnTotalCountValueField = document.getElementById("prcnTotalCountValue");
             bclTotalValueField.value = 0;
             prcnTotalCountValueField.value = 0;
-            var bclValueHtmlField =  document.getElementById("bclValue");
-            var prcnCountHtmlField =  document.getElementById("prcnCount");
+            var bclValueHtmlField = document.getElementById("bclValue");
+            var prcnCountHtmlField = document.getElementById("prcnCount");
             bclValueHtmlField.innerHTML = "K0.00";
             prcnCountHtmlField.innerHTML = "0";
             selectedPRCNs = 0;
@@ -205,7 +229,7 @@
 
             searchValue = "${param.searchValue}";
             var qString = "<c:url value="retrieve_stockMovement_data.jsp"/>";
-            if(!refresh) {
+            if (!refresh) {
                 dhxMovementDataGridView = new dhtmlXGridObject('stockMovementsGrid');
                 dhxMovementDataGridView.setHeader("#,&nbsp;,Serial#,Origin Organization,Product,Qty,Source Location, Destination Location,Status,Created By,Date");
                 dhxMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -222,7 +246,7 @@
                 dhxMovementDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxMovementDataGridView.attachEvent("onXLE", dataLoadingEnded);
                 dhxMovementDataGridView.loadXML(qString);
-            }else {
+            } else {
                 dhxMovementDataGridView.loadXML(qString);
             }
 
@@ -239,7 +263,7 @@
             moduleProgressOff();
         }
 
-        function displayLocationStockDetails(tableName,movementRecordId, type) {
+        function displayLocationStockDetails(tableName, movementRecordId, type) {
             var name = dhxMovementDataGridView.cells(movementRecordId, productColumn).getValue();
             moduleProgressOn();
             var url = "<c:url value="retrieve_location_stock_data.jsp"/>?type=" + type + "&stockMovementId=" + movementRecordId + "&productName=" + name;
@@ -266,7 +290,7 @@
                                     productName = entryList[2];
                                     qty = entryList[3];
                                     inTransit = entryList[4];
-                                    updateStockViewTable(tableName,organizationName, locationName, productName, qty, inTransit);
+                                    updateStockViewTable(tableName, organizationName, locationName, productName, qty, inTransit);
                                 }
                             }
                             moduleProgressOff();
@@ -279,6 +303,7 @@
             ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
         }
+
         /**
          *
          * @param movementRecordId
@@ -287,8 +312,8 @@
             //clear everything in the table
             clearStockViewTables();
             //clearStockMovementSummaryValues();
-            displayLocationStockDetails("destinationStockViewTable",movementRecordId,"DESTINATION");
-            displayLocationStockDetails("originStockViewTable",movementRecordId, "ORIGIN");
+            displayLocationStockDetails("destinationStockViewTable", movementRecordId, "DESTINATION");
+            displayLocationStockDetails("originStockViewTable", movementRecordId, "ORIGIN");
         }
 
     </script>
@@ -312,8 +337,8 @@
             <td width="50%">
                 <fieldset>
                     <legend>New Bank Confirmation List Details :</legend>
-                    <table  class="fieldbox" width="75%" cellspacing="4" id="editableForm">
-                        <tr valign="top" >
+                    <table class="fieldbox" width="75%" cellspacing="4" id="editableForm">
+                        <tr valign="top">
                             <td style="color:#55ac1b; border-right: 1px #9CBEE7 solid;">
                                 <table>
                                     <tr>

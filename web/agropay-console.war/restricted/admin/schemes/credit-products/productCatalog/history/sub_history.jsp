@@ -32,7 +32,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -114,8 +114,8 @@
             dhxLayoutCenter.cells("b").progressOff();
         }
 
-        function displayPaymentHistory(beneficiaryId,farmerName) {
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="viewPaymentPaymentHistory.jsp"/>?farmerName='+farmerName+'&beneficiaryId=' + beneficiaryId);
+        function displayPaymentHistory(beneficiaryId, farmerName) {
+            dhxLayoutCenter.cells("b").attachURL('<c:url value="viewPaymentPaymentHistory.jsp"/>?farmerName=' + farmerName + '&beneficiaryId=' + beneficiaryId);
         }
 
     </script>

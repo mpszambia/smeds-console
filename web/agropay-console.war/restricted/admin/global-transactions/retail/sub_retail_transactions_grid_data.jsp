@@ -21,8 +21,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -46,14 +46,14 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
                 "SELECT gt.*, CONCAT(u.firstName,' ',u.lastName) as creator " +
-                        " FROM global_transactions gt, users u "+
+                        " FROM global_transactions gt, users u " +
                         " WHERE gt.createdBy =  u.userId ";
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt " +
-                " from ("+transactionsQuery+") as tbl ";
+                " from (" + transactionsQuery + ") as tbl ";
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -83,7 +83,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
         long globalTransactionId, qty;
-        String status, createdBy,transactionNumber, globalTransactionClass, globalTransactionType;
+        String status, createdBy, transactionNumber, globalTransactionClass, globalTransactionType;
         Double value = null;
         DateTime receiptDate;
         GlobalTransactionStatus globalTransactionStatus = null;
@@ -114,13 +114,13 @@
             out.println(transactionNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(GlobalTransactionClass.resolve(globalTransactionClass).getReadableValue()+" Transaction");
+            out.println(GlobalTransactionClass.resolve(globalTransactionClass).getReadableValue() + " Transaction");
             out.println("</cell>");
             out.println("<cell>");
             out.println(GlobalTransactionType.resolve(globalTransactionType).getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(value,true));
+            out.println(CurrencyFormatter.format(value, true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(globalTransactionStatus.getReadableValue());

@@ -50,9 +50,9 @@ var triplets = new Array(
 
 function convertTri(num, tri) {
     var str = '', comma = '',
-        r = Math.round(( num / 1000 ) - 0.5),
-        x = Math.round(( num / 100 ) - 0.5) % 10,
-        y = Math.round(( num % 100 ) - 0.5);
+        r = Math.round((num / 1000) - 0.5),
+        x = Math.round((num / 100) - 0.5) % 10,
+        y = Math.round((num % 100) - 0.5);
     if (x > 0) { // hundreds
         str = ones[x] + ' hundred';
     }
@@ -74,7 +74,8 @@ function convertTri(num, tri) {
 }
 
 function update(wordsField, numberField) {
-    var num = document.getElementById(numberField).value, number, flip = 1, txt, t, decimalPart, deciWord = 'zero', isDecimal = 'false';
+    var num = document.getElementById(numberField).value, number, flip = 1, txt, t, decimalPart, deciWord = 'zero',
+        isDecimal = 'false';
     if (!num) {
         return;
     }
@@ -88,11 +89,11 @@ function update(wordsField, numberField) {
 
         var splitResult = num.split('.');
         num = splitResult[0];
-        decimalPart = (!isEmpty(splitResult[1]) ? splitResult[1] : "0" );
+        decimalPart = (!isEmpty(splitResult[1]) ? splitResult[1] : "0");
         isDecimal = 'true';
 
     }
-    while (( num.charAt() == ' ' || num.charAt() == '0' ) && num.length > 1) {
+    while ((num.charAt() == ' ' || num.charAt() == '0') && num.length > 1) {
         num = num.substring(1);
         if (num.charAt() == '-') {
             flip *= -1;
@@ -110,14 +111,14 @@ function update(wordsField, numberField) {
         }
 
     }
-    t = number ? ( ( flip < 0 ? 'minus' : '' ) + convertTri(number, 0) + (' kwacha ') + deciWord + ' ngwee only' ) : 'zero';
+    t = number ? ((flip < 0 ? 'minus' : '') + convertTri(number, 0) + (' kwacha ') + deciWord + ' ngwee only') : 'zero';
     txt = t;
     document.getElementById(wordsField).value = txt;
 }
 
 function ran(n, numberField) {
     document.getElementById(numberField).value =
-        ( n || new String(Math.random()).substring(Math.ceil(Math.random() * 16) + 1) ).replace(/[^-\d]/g, '');
+        (n || new String(Math.random()).substring(Math.ceil(Math.random() * 16) + 1)).replace(/[^-\d]/g, '');
     update();
 }
 

@@ -22,7 +22,7 @@
     boolean edit = false;
     try {
 
-        if(state.equalsIgnoreCase("committed")){
+        if (state.equalsIgnoreCase("committed")) {
             edit = true;
             long bclId = Long.valueOf(request.getParameter("bclId"));
             RestResponse<BankConfirmationList> restResponse = ConsoleApplicationCore.getInstance().getBankConfirmationListResource().getById(bclId);
@@ -30,7 +30,7 @@
                 bankConfirmationList = restResponse.getPayload();
                 pageContext.setAttribute("approved", bankConfirmationList.isApproved());
             }
-        }else  if(state.equalsIgnoreCase("free")){
+        } else if (state.equalsIgnoreCase("free")) {
             long satelliteId = Long.valueOf(request.getParameter("satelliteId"));
             pageContext.setAttribute("satelliteId", satelliteId);
         }
@@ -94,7 +94,7 @@
             }
         }
 
-        function loadNoContext(){
+        function loadNoContext() {
             parent.loadNoContext();
         }
 

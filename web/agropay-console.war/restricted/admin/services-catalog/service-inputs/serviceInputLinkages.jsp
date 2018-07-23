@@ -51,7 +51,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -64,8 +65,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_form.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -75,7 +78,7 @@
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxOrganizationsDataGridView, dhxLayout;
+        var dhxTabbar, applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -92,7 +95,7 @@
             setupCommodityLinkagesDendogram(${param.serviceId});
         }
 
-        function setupCommodityLinkagesDendogram(){
+        function setupCommodityLinkagesDendogram() {
             dhxLayout = applicationLayout.cells("b").attachLayout("1C");
             dhxLayout.setSkin("dhx_skyblue");
             dhxLayout.cells("a").showHeader();
@@ -101,12 +104,12 @@
 
         }
 
-        function setupOrganizationInputsGrid(serviceId){
-            var qString = "<c:url value="inputCatalogGridData.jsp"/>?serviceProvider=${organization.organizationId}&serviceId="+serviceId;
-            if(dhxOrganizationsDataGridView){
+        function setupOrganizationInputsGrid(serviceId) {
+            var qString = "<c:url value="inputCatalogGridData.jsp"/>?serviceProvider=${organization.organizationId}&serviceId=" + serviceId;
+            if (dhxOrganizationsDataGridView) {
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();
-            }else{
+            } else {
                 applicationLayout.cells("a").hideHeader();
                 applicationLayout.cells("a").setHeight(200);
                 //attach a grid to the layout
@@ -123,14 +126,14 @@
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(serviceId!=0) {
+            if (serviceId != 0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
 
             }
         }
 
         function dataLoadingEnded(grid_obj) {
-            if(dhxOrganizationsDataGridView.getRowsNum()>0) {
+            if (dhxOrganizationsDataGridView.getRowsNum() > 0) {
                 //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
             //dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
@@ -138,7 +141,7 @@
             moduleProgressOff();
         }
 
-        function setupGridToolbar(){
+        function setupGridToolbar() {
 
             dhxToolbar = applicationLayout.cells("a").attachToolbar();
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -161,13 +164,13 @@
         }
 
 
-        function updateServiceInputLink(catalogId, columnId,state){
+        function updateServiceInputLink(catalogId, columnId, state) {
 
-            var url = "<c:url value="../actions/actionUpdateInputInServiceCatalog.jsp"/>?serviceId=${param.serviceId}&catalogId="+catalogId+"&providerId=${organization.organizationId}&state="+state;
+            var url = "<c:url value="../actions/actionUpdateInputInServiceCatalog.jsp"/>?serviceId=${param.serviceId}&catalogId=" + catalogId + "&providerId=${organization.organizationId}&state=" + state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -176,7 +179,7 @@
                         var code = resultList[0];
                         if (code == 0) {
                             //update successful, refresh satellite grid
-                        }else{
+                        } else {
                             //not successful with update, notify user
                             alert(resultList[1]);
                         }
@@ -191,21 +194,22 @@
         }
 
 
-        function clearSatelliteCheckBoxes(state){
-            dhxSatelliteDataGridView.forEachRow(function(id){
-                var cell = dhxSatelliteDataGridView.cells(id,5);
-                if (cell.isCheckbox()){
+        function clearSatelliteCheckBoxes(state) {
+            dhxSatelliteDataGridView.forEachRow(function (id) {
+                var cell = dhxSatelliteDataGridView.cells(id, 5);
+                if (cell.isCheckbox()) {
                     cell.setValue(state);
                 }
             });
         }
+
         /**
          *
          * @param rowID
          * @param cInd
          * @param state
          */
-        function doOnCheck(rowID,cInd,state){
+        function doOnCheck(rowID, cInd, state) {
 
 
         }
@@ -214,8 +218,8 @@
             dhtmlxWin.close();
         }
 
-        function createNewLocation(serviceId){
-            if(serviceId>0){
+        function createNewLocation(serviceId) {
+            if (serviceId > 0) {
                 //save this field
                 var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?serviceId=${param.serviceId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -232,7 +236,7 @@
                             if (code == 0) {
                                 //update successful, refresh satellite grid
                                 reloadMe(serviceId);
-                            }else{
+                            } else {
                                 //not successful with update, notify user
                             }
                         }
@@ -243,20 +247,20 @@
                 ajaxRequest.send(null);
                 moduleProgressOn();
 
-            }else{
+            } else {
                 alert("Enter a value for this field.");
             }
         }
 
-        function saveFieldValue(field){
+        function saveFieldValue(field) {
             var fieldValue = field.value;
             var fieldName = field.id;
-            if(fieldValue.length>0){
+            if (fieldValue.length > 0) {
                 disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
+                if (ifFieldValueChanged(field, "tempField")) {
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?serviceId=${param.serviceId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -270,9 +274,9 @@
                                 if (code == 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
+                                    updateHtmlField(field, newValue, "Html");
                                     //moduleProgressOff();
-                                }else{
+                                } else {
                                     //not successful with update, notify user
                                 }
                             }
@@ -280,7 +284,7 @@
                     };
                     ajaxRequest.open("GET", submitUrl, true);
                     ajaxRequest.send(null);
-                }else{
+                } else {
                     alert("Enter a value for this field.");
                 }
             }

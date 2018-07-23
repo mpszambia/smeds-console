@@ -23,8 +23,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -59,7 +59,7 @@
                 "LEFT JOIN districts d ON aw.districtId = d.districtId " +
                 "WHERE wp.onlineCreation = true AND aw.exceptionCode IN (" + WorksheetExceptions.WS_EX_NO_EXCEPTION + "," + WorksheetExceptions.WS_EX_RESOLVED + ") " +
                 "AND aw.latest = true AND wp.latest = true " +
-                "AND wp.packageId = "+ packageId +" ";
+                "AND wp.packageId = " + packageId + " ";
 
         String orderBy = "ORDER BY TRIM(d.name),TRIM(aw.name),ABS(TRIM(wp.state)),aw.creationTime DESC ";
 
@@ -90,9 +90,9 @@
         resultSet = statement.executeQuery(workPackagesQuery);
 
         int state;
-        long worksheetId,beneficiaryId,districtId, daysWorked;
-        String beneficiaryName,nrc,phoneNumber,gender,districtName;
-        double totalAmount,unitCost;
+        long worksheetId, beneficiaryId, districtId, daysWorked;
+        String beneficiaryName, nrc, phoneNumber, gender, districtName;
+        double totalAmount, unitCost;
 
         SimpleDateFormat sdf = new SimpleDateFormat("MMM, d yyyy");
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
@@ -115,7 +115,7 @@
             unitCost = resultSet.getDouble("aw.unitCost");
 
 
-            rowId = worksheetId+"*"+districtId + "*" + beneficiaryName +"*"+ nrc +"*"+ phoneNumber+"*"+ gender +"*"+daysWorked +"*"+unitCost + "*" + totalAmount;
+            rowId = worksheetId + "*" + districtId + "*" + beneficiaryName + "*" + nrc + "*" + phoneNumber + "*" + gender + "*" + daysWorked + "*" + unitCost + "*" + totalAmount;
 
             out.println("<row id='" + rowId + "'>");
 
@@ -156,11 +156,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

@@ -11,8 +11,8 @@ import org.springframework.context.ApplicationContextAware;
 public class ApplicationContextProvider implements ApplicationContextAware {
 
 
-	public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-		 // Wiring the ApplicationContext into a static method
+    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+        // Wiring the ApplicationContext into a static method
         SpringAppContext.setApplicationContext(applicationContext);
-	}
+    }
 }

@@ -17,13 +17,13 @@
 --%>
 
 <%
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/json");
     try {
         Long serviceId = Long.valueOf(request.getParameter("serviceId"));
-        Service service =  ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
-        List<Input> inputs =  ConsoleApplicationCore.getInstance().getAgroServicesResource().getServiceInputs(serviceId).getPayload().getValues();
+        Service service = ConsoleApplicationCore.getInstance().getAgroServicesResource().getById(serviceId).getPayload();
+        List<Input> inputs = ConsoleApplicationCore.getInstance().getAgroServicesResource().getServiceInputs(serviceId).getPayload().getValues();
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
         JsonGeneratorFactory factory = Json.createGeneratorFactory(properties);
@@ -31,26 +31,26 @@
         generator.writeStartObject()
                 .write("name", service.getServiceName())
                 .writeStartArray("children")
-               /*Add the holding depots*/
+                /*Add the holding depots*/
                 .writeStartObject()
-                .write("name","Associated Inputs")
+                .write("name", "Associated Inputs")
                 .writeStartArray("children");
 
         for (Input commodity : inputs) {
-                generator.writeStartObject()
-                        .write("name", commodity.getInputName())
-                        .write("size", 3534)
-                        .writeEnd();//close this holding depot
+            generator.writeStartObject()
+                    .write("name", commodity.getInputName())
+                    .write("size", 3534)
+                    .writeEnd();//close this holding depot
         }
         generator.writeEnd()//close holding depot children array
                 .writeEnd();//close holding depot
-            /*End the holding depot*/
-            /*End the regional offices*/
+        /*End the holding depot*/
+        /*End the regional offices*/
         generator.writeEnd()//close the children array
                 .writeEnd();//close the input object
         generator.close();
 
-    }catch(Throwable throwable){
+    } catch (Throwable throwable) {
         throwable.printStackTrace();
     }
 %>

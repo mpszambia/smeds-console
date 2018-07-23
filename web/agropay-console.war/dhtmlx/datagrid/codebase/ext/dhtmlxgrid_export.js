@@ -14,20 +14,21 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
     eXcell_ra.prototype.getContent = function () {
         return this.getValue();
     };
+
     function xml_top(profile) {
         var spans = [];
         for (var i = 1; i < grid.hdr.rows.length; i++) {
             spans[i] = [];
             for (var j = 0; j < grid._cCount; j++) {
                 var cell = grid.hdr.rows[i].childNodes[j];
-                if (!spans[i][j])spans[i][j] = [0, 0];
-                if (cell)spans[i][cell._cellIndexS] = [cell.colSpan, cell.rowSpan];
+                if (!spans[i][j]) spans[i][j] = [0, 0];
+                if (cell) spans[i][cell._cellIndexS] = [cell.colSpan, cell.rowSpan];
             }
         }
         ;
         var xml = "<rows profile='" + profile + "'";
-        if (header)xml += " header='" + header + "'";
-        if (footer)xml += " footer='" + footer + "'";
+        if (header) xml += " header='" + header + "'";
+        if (footer) xml += " footer='" + footer + "'";
         xml += "><head>" + grid._serialiseExportConfig(spans).replace(/^<head/, "<columns").replace(/head>$/, "columns>");
         for (var i = 2; i < grid.hdr.rows.length; i++) {
             var empty_cols = 0;
@@ -35,7 +36,7 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
             var cxml = "";
             for (var j = 0; j < grid._cCount; j++) {
                 var s = spans[i][j];
-                var rspan = (( s[0] && s[0] > 1 ) ? ' colspan="' + s[0] + '" ' : "");
+                var rspan = ((s[0] && s[0] > 1) ? ' colspan="' + s[0] + '" ' : "");
                 if (s[1] && s[1] > 1) {
                     rspan += ' rowspan="' + s[1] + '" ';
                     empty_cols = -1;
@@ -52,27 +53,29 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
                     }
                 }
                 ;
-                if (!val || val == " ")empty_cols++;
+                if (!val || val == " ") empty_cols++;
                 cxml += "<column" + rspan + "><![CDATA[" + val + "]]></column>";
             }
             ;
-            if (empty_cols != grid._cCount)xml += "\n<columns>" + cxml + "</columns>";
+            if (empty_cols != grid._cCount) xml += "\n<columns>" + cxml + "</columns>";
         }
         ;
         xml += "</head>\n";
         return xml;
     };
+
     function xml_body() {
         var xml = [];
-        if (rows)for (var i = 0; i < rows.length; i++)xml.push(xml_row(grid.getRowIndex(rows[i]))); else
+        if (rows) for (var i = 0; i < rows.length; i++) xml.push(xml_row(grid.getRowIndex(rows[i]))); else
             for (var i = 0; i < grid.getRowsNum(); i++)
                 xml.push(xml_row(i));
         return xml.join("\n");
     };
+
     function xml_row(ind) {
-        if (!grid.rowsBuffer[ind])return "";
+        if (!grid.rowsBuffer[ind]) return "";
         var r = grid.render_row(ind);
-        if (r.style.display == "none")return "";
+        if (r.style.display == "none") return "";
         var xml = "<row>";
         for (var i = 0; i < grid._cCount; i++) {
             if ((!this._srClmn) || (this._srClmn[i])) {
@@ -83,6 +86,7 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
         ;
         return xml + "</row>";
     };
+
     function xml_end() {
         var xml = "</rows>";
         return xml;
@@ -100,7 +104,7 @@ dhtmlXGridObject.prototype.toPDF = function (url, mode, header, footer, rows) {
 dhtmlXGridObject.prototype._serialiseExportConfig = function (spans) {
     var out = "<head>";
     for (var i = 0; i < this.hdr.rows[0].cells.length; i++) {
-        if (this._srClmn && !this._srClmn[i])continue;
+        if (this._srClmn && !this._srClmn[i]) continue;
         var sort = this.fldSort[i];
         if (sort == "cus") {
             sort = this._customSorts[i].toString();
@@ -108,16 +112,16 @@ dhtmlXGridObject.prototype._serialiseExportConfig = function (spans) {
         }
         ;
         var s = spans[1][i];
-        var rpans = (( s[1] && s[1] > 1 ) ? ' rowspan="' + s[1] + '" ' : "") + (( s[0] && s[0] > 1 ) ? ' colspan="' + s[0] + '" ' : "");
+        var rpans = ((s[1] && s[1] > 1) ? ' rowspan="' + s[1] + '" ' : "") + ((s[0] && s[0] > 1) ? ' colspan="' + s[0] + '" ' : "");
         out += "<column " + rpans + " width='" + this.getColWidth(i) + "' align='" + this.cellAlign[i] + "' type='" + this.cellType[i]
             + "' sort='" + (sort || "na") + "' color='" + (this.columnColor[i] || "") + "'"
             + (this.columnIds[i]
                 ? (" id='" + this.columnIds[i] + "'")
                 : "") + ">";
-        if (this._asCDATA)out += "<![CDATA[" + this.getHeaderCol(i) + "]]>"; else
+        if (this._asCDATA) out += "<![CDATA[" + this.getHeaderCol(i) + "]]>"; else
             out += this.getHeaderCol(i);
         var z = this.getCombo(i);
-        if (z)for (var j = 0; j < z.keys.length; j++)out += "<option value='" + z.keys[j] + "'>" + z.values[j] + "</option>";
+        if (z) for (var j = 0; j < z.keys.length; j++) out += "<option value='" + z.keys[j] + "'>" + z.values[j] + "</option>";
         out += "</column>";
     }
     ;

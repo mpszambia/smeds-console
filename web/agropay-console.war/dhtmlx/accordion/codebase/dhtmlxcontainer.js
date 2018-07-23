@@ -45,13 +45,13 @@ function dhtmlXContainer(obj) {
         return this;
     };
     this.obj.setActive = function () {
-        if (!this.vs[this.av])return;
+        if (!this.vs[this.av]) return;
         this.cv = this.av;
         if (this.vs[this.avt].dhxcont == this.vs[this.avt].dhxcont.mainCont[this.avt].parentNode) {
             that.st.appendChild(this.vs[this.avt].dhxcont.mainCont[this.avt]);
-            if (this.vs[this.avt].menu)that.st.appendChild(document.getElementById(this.vs[this.avt].menuId));
-            if (this.vs[this.avt].toolbar)that.st.appendChild(document.getElementById(this.vs[this.avt].toolbarId));
-            if (this.vs[this.avt].sb)that.st.appendChild(document.getElementById(this.vs[this.avt].sbId));
+            if (this.vs[this.avt].menu) that.st.appendChild(document.getElementById(this.vs[this.avt].menuId));
+            if (this.vs[this.avt].toolbar) that.st.appendChild(document.getElementById(this.vs[this.avt].toolbarId));
+            if (this.vs[this.avt].sb) that.st.appendChild(document.getElementById(this.vs[this.avt].sbId));
         }
         ;
         if (this._isCell) {
@@ -59,12 +59,12 @@ function dhtmlXContainer(obj) {
         ;
         if (this.vs[this.av].dhxcont != this.vs[this.av].dhxcont.mainCont[this.av].parentNode) {
             this.vs[this.av].dhxcont.insertBefore(this.vs[this.av].dhxcont.mainCont[this.av], this.vs[this.av].dhxcont.childNodes[this.vs[this.av].dhxcont.childNodes.length - 1]);
-            if (this.vs[this.av].menu)this.vs[this.av].dhxcont.insertBefore(document.getElementById(this.vs[this.av].menuId), this.vs[this.av].dhxcont.childNodes[0]);
-            if (this.vs[this.av].toolbar)this.vs[this.av].dhxcont.insertBefore(document.getElementById(this.vs[this.av].toolbarId), this.vs[this.av].dhxcont.childNodes[(this.vs[this.av].menu ? 1 : 0)]);
-            if (this.vs[this.av].sb)this.vs[this.av].dhxcont.insertBefore(document.getElementById(this.vs[this.av].sbId), this.vs[this.av].dhxcont.childNodes[this.vs[this.av].dhxcont.childNodes.length - 1]);
+            if (this.vs[this.av].menu) this.vs[this.av].dhxcont.insertBefore(document.getElementById(this.vs[this.av].menuId), this.vs[this.av].dhxcont.childNodes[0]);
+            if (this.vs[this.av].toolbar) this.vs[this.av].dhxcont.insertBefore(document.getElementById(this.vs[this.av].toolbarId), this.vs[this.av].dhxcont.childNodes[(this.vs[this.av].menu ? 1 : 0)]);
+            if (this.vs[this.av].sb) this.vs[this.av].dhxcont.insertBefore(document.getElementById(this.vs[this.av].sbId), this.vs[this.av].dhxcont.childNodes[this.vs[this.av].dhxcont.childNodes.length - 1]);
         }
         ;
-        if (this._doOnResize)this._doOnResize();
+        if (this._doOnResize) this._doOnResize();
         this.avt = null;
     };
     this.obj._viewRestore = function () {
@@ -89,7 +89,7 @@ function dhtmlXContainer(obj) {
     this.obj._genStr = function (w) {
         var s = "";
         var z = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        for (var q = 0; q < w; q++)s += z.charAt(Math.round(Math.random() * (z.length - 1)));
+        for (var q = 0; q < w; q++) s += z.charAt(Math.round(Math.random() * (z.length - 1)));
         return s;
     };
     this.obj.setMinContentSize = function (w, h) {
@@ -115,11 +115,11 @@ function dhtmlXContainer(obj) {
         for (var a in this.vs) {
             cont.view(a).setActive();
             var pref = null;
-            if (this.vs[a].grid)pref = "grid";
-            if (this.vs[a].tree)pref = "tree";
-            if (this.vs[a].tabbar)pref = "tabbar";
-            if (this.vs[a].folders)pref = "folders";
-            if (this.vs[a].layout)pref = "layout";
+            if (this.vs[a].grid) pref = "grid";
+            if (this.vs[a].tree) pref = "tree";
+            if (this.vs[a].tabbar) pref = "tabbar";
+            if (this.vs[a].folders) pref = "folders";
+            if (this.vs[a].layout) pref = "layout";
             if (pref != null) {
                 cont.view(a).attachObject(this.vs[a][pref + "Id"]);
                 cont.vs[a][pref] = this.vs[a][pref];
@@ -148,8 +148,8 @@ function dhtmlXContainer(obj) {
                 this.vs[a].menu = null;
                 this.vs[a].menuId = null;
                 this.vs[a].menuHeight = null;
-                if (this.cv == this.av && this._doOnAttachMenu)this._doOnAttachMenu("unload");
-                if (cont.cv == cont.av && cont._doOnAttachMenu)cont._doOnAttachMenu("move");
+                if (this.cv == this.av && this._doOnAttachMenu) this._doOnAttachMenu("unload");
+                if (cont.cv == cont.av && cont._doOnAttachMenu) cont._doOnAttachMenu("move");
             }
             ;
             if (this.vs[a].toolbar != null) {
@@ -165,8 +165,8 @@ function dhtmlXContainer(obj) {
                 this.vs[a].toolbar = null;
                 this.vs[a].toolbarId = null;
                 this.vs[a].toolbarHeight = null;
-                if (this.cv == this.av && this._doOnAttachToolbar)this._doOnAttachToolbar("unload");
-                if (cont.cv == cont.av && cont._doOnAttachToolbar)cont._doOnAttachToolbar("move");
+                if (this.cv == this.av && this._doOnAttachToolbar) this._doOnAttachToolbar("unload");
+                if (cont.cv == cont.av && cont._doOnAttachToolbar) cont._doOnAttachToolbar("move");
             }
             ;
             if (this.vs[a].sb != null) {
@@ -182,13 +182,13 @@ function dhtmlXContainer(obj) {
                 this.vs[a].sb = null;
                 this.vs[a].sbId = null;
                 this.vs[a].sbHeight = null;
-                if (this.cv == this.av && this._doOnAttachStatusBar)this._doOnAttachStatusBar("unload");
-                if (cont.cv == cont.av && cont._doOnAttachStatusBar)cont._doOnAttachStatusBar("move");
+                if (this.cv == this.av && this._doOnAttachStatusBar) this._doOnAttachStatusBar("unload");
+                if (cont.cv == cont.av && cont._doOnAttachStatusBar) cont._doOnAttachStatusBar("move");
             }
             ;
             var objA = this.vs[a].dhxcont.mainCont[a];
             var objB = cont.vs[a].dhxcont.mainCont[a];
-            while (objA.childNodes.length > 0)objB.appendChild(objA.childNodes[0]);
+            while (objA.childNodes.length > 0) objB.appendChild(objA.childNodes[0]);
         }
         ;
         cont.view(this.av).setActive();
@@ -197,12 +197,12 @@ function dhtmlXContainer(obj) {
         this.vs[this.av].dhxcont.style.left = (this._offsetLeft || 0) + "px";
         this.vs[this.av].dhxcont.style.top = (this._offsetTop || 0) + offsetTop + "px";
         var cw = parentObj.clientWidth + (this._offsetWidth || 0);
-        if (notCalcWidth !== true)this.vs[this.av].dhxcont.style.width = Math.max(0, cw) + "px";
-        if (notCalcWidth !== true)if (this.vs[this.av].dhxcont.offsetWidth > cw)this.vs[this.av].dhxcont.style.width = Math.max(0, cw * 2 - this.vs[this.av].dhxcont.offsetWidth) + "px";
+        if (notCalcWidth !== true) this.vs[this.av].dhxcont.style.width = Math.max(0, cw) + "px";
+        if (notCalcWidth !== true) if (this.vs[this.av].dhxcont.offsetWidth > cw) this.vs[this.av].dhxcont.style.width = Math.max(0, cw * 2 - this.vs[this.av].dhxcont.offsetWidth) + "px";
         var ch = parentObj.clientHeight + (this._offsetHeight || 0);
         this.vs[this.av].dhxcont.style.height = Math.max(0, ch - offsetTop) + (marginTop != null ? marginTop : 0) + "px";
-        if (this.vs[this.av].dhxcont.offsetHeight > ch - offsetTop)this.vs[this.av].dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.vs[this.av].dhxcont.offsetHeight) + "px";
-        if (offsetBottom)if (!isNaN(offsetBottom)) this.vs[this.av].dhxcont.style.height = Math.max(0, parseInt(this.vs[this.av].dhxcont.style.height) - offsetBottom) + "px";
+        if (this.vs[this.av].dhxcont.offsetHeight > ch - offsetTop) this.vs[this.av].dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.vs[this.av].dhxcont.offsetHeight) + "px";
+        if (offsetBottom) if (!isNaN(offsetBottom)) this.vs[this.av].dhxcont.style.height = Math.max(0, parseInt(this.vs[this.av].dhxcont.style.height) - offsetBottom) + "px";
         if (this.vs[this.av]._minDataSizeH != null) {
             if (parseInt(this.vs[this.av].dhxcont.style.height) < this.vs[this.av]._minDataSizeH) this.vs[this.av].dhxcont.style.height = this.vs[this.av]._minDataSizeH + "px";
         }
@@ -213,14 +213,14 @@ function dhtmlXContainer(obj) {
         ;
         if (notCalcWidth !== true) {
             this.vs[this.av].dhxcont.mainCont[this.av].style.width = this.vs[this.av].dhxcont.clientWidth + "px";
-            if (this.vs[this.av].dhxcont.mainCont[this.av].offsetWidth > this.vs[this.av].dhxcont.clientWidth)this.vs[this.av].dhxcont.mainCont[this.av].style.width = Math.max(0, this.vs[this.av].dhxcont.clientWidth * 2 - this.vs[this.av].dhxcont.mainCont[this.av].offsetWidth) + "px";
+            if (this.vs[this.av].dhxcont.mainCont[this.av].offsetWidth > this.vs[this.av].dhxcont.clientWidth) this.vs[this.av].dhxcont.mainCont[this.av].style.width = Math.max(0, this.vs[this.av].dhxcont.clientWidth * 2 - this.vs[this.av].dhxcont.mainCont[this.av].offsetWidth) + "px";
         }
         ;
         var menuOffset = (this.vs[this.av].menu != null ? (!this.vs[this.av].menuHidden ? this.vs[this.av].menuHeight : 0) : 0);
         var toolbarOffset = (this.vs[this.av].toolbar != null ? (!this.vs[this.av].toolbarHidden ? this.vs[this.av].toolbarHeight : 0) : 0);
         var statusOffset = (this.vs[this.av].sb != null ? (!this.vs[this.av].sbHidden ? this.vs[this.av].sbHeight : 0) : 0);
         this.vs[this.av].dhxcont.mainCont[this.av].style.height = this.vs[this.av].dhxcont.clientHeight + "px";
-        if (this.vs[this.av].dhxcont.mainCont[this.av].offsetHeight > this.vs[this.av].dhxcont.clientHeight)this.vs[this.av].dhxcont.mainCont[this.av].style.height = Math.max(0, this.vs[this.av].dhxcont.clientHeight * 2 - this.vs[this.av].dhxcont.mainCont[this.av].offsetHeight) + "px";
+        if (this.vs[this.av].dhxcont.mainCont[this.av].offsetHeight > this.vs[this.av].dhxcont.clientHeight) this.vs[this.av].dhxcont.mainCont[this.av].style.height = Math.max(0, this.vs[this.av].dhxcont.clientHeight * 2 - this.vs[this.av].dhxcont.mainCont[this.av].offsetHeight) + "px";
         this.vs[this.av].dhxcont.mainCont[this.av].style.height = Math.max(0, parseInt(this.vs[this.av].dhxcont.mainCont[this.av].style.height) - menuOffset - toolbarOffset - statusOffset) + "px";
     };
     this.obj.coverBlocker = function () {
@@ -250,7 +250,7 @@ function dhtmlXContainer(obj) {
         }
         ;
         if (this.vs[this.av].editor) {
-            if (!_isIE)this.vs[this.av].editor._prepareContent(true);
+            if (!_isIE) this.vs[this.av].editor._prepareContent(true);
             this.vs[this.av].editor.setSizes();
         }
         ;
@@ -282,10 +282,10 @@ function dhtmlXContainer(obj) {
             this.vs[this.av].dockedCell.updateNestedObjects();
         }
         ;
-        if (this.vs[this.av].form)this.vs[this.av].form.setSizes();
+        if (this.vs[this.av].form) this.vs[this.av].form.setSizes();
     };
     this.obj.attachStatusBar = function () {
-        if (this.vs[this.av].sb)return;
+        if (this.vs[this.av].sb) return;
         var sbObj = document.createElement("DIV");
         if (this._isCell) {
             sbObj.className = "dhxcont_sb_container_layoutcell";
@@ -295,7 +295,7 @@ function dhtmlXContainer(obj) {
         ;
         sbObj.id = "sbobj_" + this._genStr(12);
         sbObj.innerHTML = "<div class='dhxcont_statusbar'></div>";
-        if (this.cv == this.av)this.vs[this.av].dhxcont.insertBefore(sbObj, this.vs[this.av].dhxcont.childNodes[this.vs[this.av].dhxcont.childNodes.length - 1]); else that.st.appendChild(sbObj);
+        if (this.cv == this.av) this.vs[this.av].dhxcont.insertBefore(sbObj, this.vs[this.av].dhxcont.childNodes[this.vs[this.av].dhxcont.childNodes.length - 1]); else that.st.appendChild(sbObj);
         sbObj.setText = function (text) {
             this.childNodes[0].innerHTML = text;
         };
@@ -310,12 +310,12 @@ function dhtmlXContainer(obj) {
         this.vs[this.av].sb = sbObj;
         this.vs[this.av].sbHeight = (this.skin == "dhx_web" ? 41 : (this.skin == "dhx_skyblue" ? 23 : sbObj.offsetHeight));
         this.vs[this.av].sbId = sbObj.id;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("init");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("init");
         this.adjust();
         return this.vs[this._viewRestore()].sb;
     };
     this.obj.detachStatusBar = function () {
-        if (!this.vs[this.av].sb)return;
+        if (!this.vs[this.av].sb) return;
         this.vs[this.av].sb.setText = null;
         this.vs[this.av].sb.getText = null;
         this.vs[this.av].sb.onselectstart = null;
@@ -324,24 +324,24 @@ function dhtmlXContainer(obj) {
         this.vs[this.av].sbHeight = null;
         this.vs[this.av].sbId = null;
         this._viewRestore();
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("unload");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("unload");
     };
     this.obj.attachMenu = function (skin) {
-        if (this.vs[this.av].menu)return;
+        if (this.vs[this.av].menu) return;
         var menuObj = document.createElement("DIV");
         menuObj.style.position = "relative";
         menuObj.style.overflow = "hidden";
         menuObj.id = "dhxmenu_" + this._genStr(12);
-        if (this.cv == this.av)this.vs[this.av].dhxcont.insertBefore(menuObj, this.vs[this.av].dhxcont.childNodes[0]); else that.st.appendChild(menuObj);
+        if (this.cv == this.av) this.vs[this.av].dhxcont.insertBefore(menuObj, this.vs[this.av].dhxcont.childNodes[0]); else that.st.appendChild(menuObj);
         this.vs[this.av].menu = new dhtmlXMenuObject(menuObj.id, (skin || this.skin));
         this.vs[this.av].menuHeight = (this.skin == "dhx_web" ? 29 : menuObj.offsetHeight);
         this.vs[this.av].menuId = menuObj.id;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("init");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("init");
         this.adjust();
         return this.vs[this._viewRestore()].menu;
     };
     this.obj.detachMenu = function () {
-        if (!this.vs[this.av].menu)return;
+        if (!this.vs[this.av].menu) return;
         var menuObj = document.getElementById(this.vs[this.av].menuId);
         this.vs[this.av].menu.unload();
         this.vs[this.av].menu = null;
@@ -350,24 +350,24 @@ function dhtmlXContainer(obj) {
         menuObj.parentNode.removeChild(menuObj);
         menuObj = null;
         this._viewRestore();
-        if (this._doOnAttachMenu)this._doOnAttachMenu("unload");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("unload");
     };
     this.obj.attachToolbar = function (skin) {
-        if (this.vs[this.av].toolbar)return;
+        if (this.vs[this.av].toolbar) return;
         var toolbarObj = document.createElement("DIV");
         toolbarObj.style.position = "relative";
         toolbarObj.style.overflow = "hidden";
         toolbarObj.id = "dhxtoolbar_" + this._genStr(12);
-        if (this.cv == this.av)this.vs[this.av].dhxcont.insertBefore(toolbarObj, this.vs[this.av].dhxcont.childNodes[(this.vs[this.av].menu != null ? 1 : 0)]); else that.st.appendChild(toolbarObj);
+        if (this.cv == this.av) this.vs[this.av].dhxcont.insertBefore(toolbarObj, this.vs[this.av].dhxcont.childNodes[(this.vs[this.av].menu != null ? 1 : 0)]); else that.st.appendChild(toolbarObj);
         this.vs[this.av].toolbar = new dhtmlXToolbarObject(toolbarObj.id, (skin || this.skin));
         this.vs[this.av].toolbarHeight = (this.skin == "dhx_web" ? 41 : toolbarObj.offsetHeight + (this._isLayout && this.skin == "dhx_skyblue" ? 2 : 0));
         this.vs[this.av].toolbarId = toolbarObj.id;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("init");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("init");
         this.adjust();
         return this.vs[this._viewRestore()].toolbar;
     };
     this.obj.detachToolbar = function () {
-        if (!this.vs[this.av].toolbar)return;
+        if (!this.vs[this.av].toolbar) return;
         var toolbarObj = document.getElementById(this.vs[this.av].toolbarId);
         this.vs[this.av].toolbar.unload();
         this.vs[this.av].toolbar = null;
@@ -376,7 +376,7 @@ function dhtmlXContainer(obj) {
         toolbarObj.parentNode.removeChild(toolbarObj);
         toolbarObj = null;
         this._viewRestore();
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload");
     };
     this.obj.attachGrid = function () {
         if (this._isWindow && this.skin == "dhx_skyblue") {
@@ -451,9 +451,9 @@ function dhtmlXContainer(obj) {
         obj.cmp = "tabbar";
         document.body.appendChild(obj);
         this.attachObject(obj.id, false, true);
-        if (this.className == "dhtmlxLayoutSinglePoly")this.hideHeader();
+        if (this.className == "dhtmlxLayoutSinglePoly") this.hideHeader();
         this.vs[this.av].tabbar = new dhtmlXTabBar(obj.id, mode || "top", 20);
-        if (!this._isWindow)this.vs[this.av].tabbar._s.expand = true;
+        if (!this._isWindow) this.vs[this.av].tabbar._s.expand = true;
         this.vs[this.av].tabbar.setSkin(this.skin);
         this.vs[this.av].tabbar.adjustOuterSize();
         this.vs[this.av].tabbarId = obj.id;
@@ -541,7 +541,7 @@ function dhtmlXContainer(obj) {
         document.body.appendChild(obj);
         this.attachObject(obj.id, false, true);
         this.vs[this.av].layout = new dhtmlXLayoutObject(obj, view, (skin || this.skin));
-        if (this._isWindow)this.attachEvent("_onBeforeTryResize", this.vs[this.av].layout._defineWindowMinDimension);
+        if (this._isWindow) this.attachEvent("_onBeforeTryResize", this.vs[this.av].layout._defineWindowMinDimension);
         this.vs[this.av].layoutId = obj.id;
         this.vs[this.av].layoutObj = obj;
         return this.vs[this._viewRestore()].layout;
@@ -578,7 +578,11 @@ function dhtmlXContainer(obj) {
         obj.cmp = "gmaps";
         document.body.appendChild(obj);
         this.attachObject(obj.id, false, true);
-        if (!opts)opts = {center: new google.maps.LatLng(40.719837, -73.992348), zoom: 11, mapTypeId: google.maps.MapTypeId.ROADMAP};
+        if (!opts) opts = {
+            center: new google.maps.LatLng(40.719837, -73.992348),
+            zoom: 11,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        };
         this.vs[this.av].gmaps = new google.maps.Map(obj, opts);
         return this.vs[this.av].gmaps;
     };
@@ -597,7 +601,7 @@ function dhtmlXContainer(obj) {
             this._adjustToContent(objW, objH);
         }
         ;
-        if (!localCall)this._viewRestore();
+        if (!localCall) this._viewRestore();
     };
     this.obj.detachObject = function (remove, moveTo) {
         var p = null;
@@ -608,9 +612,9 @@ function dhtmlXContainer(obj) {
                 p = this.vs[this.av][t[q]];
                 pObj = this.vs[this.av][t[q] + "Obj"];
                 if (remove) {
-                    if (p.unload)p.unload();
-                    if (p.destructor)p.destructor();
-                    while (pObj.childNodes.length > 0)pObj.removeChild(pObj.childNodes[0]);
+                    if (p.unload) p.unload();
+                    if (p.destructor) p.destructor();
+                    while (pObj.childNodes.length > 0) pObj.removeChild(pObj.childNodes[0]);
                     pObj.parentNode.removeChild(pObj);
                     pObj = null;
                     p = null;
@@ -625,7 +629,7 @@ function dhtmlXContainer(obj) {
             }
         }
         ;
-        if (p != null && pObj != null)return new Array(p, pObj);
+        if (p != null && pObj != null) return new Array(p, pObj);
         if (remove && this.vs[this.av]._frame) {
             this._detachURLEvents();
             this.vs[this.av]._frame = null;
@@ -660,7 +664,7 @@ function dhtmlXContainer(obj) {
         var z = str.match(/<script[^>]*>[^\f]*?<\/script>/g) || [];
         for (var i = 0; i < z.length; i++) {
             var s = z[i].replace(/<([\/]{0,1})script[^>]*>/g, "")
-            if (window.execScript)window.execScript(s); else window.eval(s);
+            if (window.execScript) window.execScript(s); else window.eval(s);
         }
     };
     this.obj.attachURL = function (url, ajax) {
@@ -674,7 +678,7 @@ function dhtmlXContainer(obj) {
                     this.vs[this.av].menu._topLevelOffsetLeft = 0;
                     document.getElementById(this.vs[this.av].menuId).style.height = "26px";
                     this.vs[this.av].menuHeight = document.getElementById(this.vs[this.av].menuId).offsetHeight;
-                    if (this._doOnAttachMenu)this._doOnAttachMenu("show");
+                    if (this._doOnAttachMenu) this._doOnAttachMenu("show");
                 }
                 ;
                 if (this._isCell) {
@@ -687,14 +691,14 @@ function dhtmlXContainer(obj) {
                     this.vs[this.av].menuHeight = 25;
                 }
                 ;
-                if (this._doOnAttachMenu)this._doOnAttachMenu("adjust");
+                if (this._doOnAttachMenu) this._doOnAttachMenu("adjust");
             }
             ;
             if (this.vs[this.av].toolbar) {
                 if (this._isWindow || this._isLayout) {
                     document.getElementById(this.vs[this.av].toolbarId).style.height = "29px";
                     this.vs[this.av].toolbarHeight = document.getElementById(this.vs[this.av].toolbarId).offsetHeight;
-                    if (this._doOnAttachToolbar)this._doOnAttachToolbar("show");
+                    if (this._doOnAttachToolbar) this._doOnAttachToolbar("show");
                 }
                 ;
                 if (this._isCell) {
@@ -717,7 +721,7 @@ function dhtmlXContainer(obj) {
                 this.vs[this.av]._frame = null;
             }
             ;
-            while (this.vs[this.av].dhxcont.mainCont[this.av].childNodes.length > 0)this.vs[this.av].dhxcont.mainCont[this.av].removeChild(this.vs[this.av].dhxcont.mainCont[this.av].childNodes[0]);
+            while (this.vs[this.av].dhxcont.mainCont[this.av].childNodes.length > 0) this.vs[this.av].dhxcont.mainCont[this.av].removeChild(this.vs[this.av].dhxcont.mainCont[this.av].childNodes[0]);
         }
         ;
         if (type == "url") {
@@ -746,7 +750,7 @@ function dhtmlXContainer(obj) {
             var t = this;
             var xmlParser = function () {
                 t.attachHTMLString(this.xmlDoc.responseText, this);
-                if (t._doOnFrameContentLoaded)t._doOnFrameContentLoaded();
+                if (t._doOnFrameContentLoaded) t._doOnFrameContentLoaded();
                 this.destructor();
             };
             var xmlLoader = new dtmlXMLLoaderObject(xmlParser, window);
@@ -782,13 +786,13 @@ function dhtmlXContainer(obj) {
                 if (fr.readyState == "complete") {
                     try {
                         fr.contentWindow.document.body.onmousedown = function () {
-                            if (t._doOnFrameMouseDown)t._doOnFrameMouseDown();
+                            if (t._doOnFrameMouseDown) t._doOnFrameMouseDown();
                         }
                     } catch (e) {
                     }
                     ;
                     try {
-                        if (t._doOnFrameContentLoaded)t._doOnFrameContentLoaded();
+                        if (t._doOnFrameContentLoaded) t._doOnFrameContentLoaded();
                     } catch (e) {
                     }
                 }
@@ -797,13 +801,13 @@ function dhtmlXContainer(obj) {
             fr.onload = function () {
                 try {
                     fr.contentWindow.onmousedown = function () {
-                        if (t._doOnFrameMouseDown)t._doOnFrameMouseDown();
+                        if (t._doOnFrameMouseDown) t._doOnFrameMouseDown();
                     }
                 } catch (e) {
                 }
                 ;
                 try {
-                    if (t._doOnFrameContentLoaded)t._doOnFrameContentLoaded();
+                    if (t._doOnFrameContentLoaded) t._doOnFrameContentLoaded();
                 } catch (e) {
                 }
             }
@@ -829,7 +833,7 @@ function dhtmlXContainer(obj) {
         if (!(this.vs[this.av].menu && this.vs[this.av].menuId)) return;
         if (document.getElementById(this.vs[this.av].menuId).style.display != "none") return;
         this.vs[this.av].menuHidden = false;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("show");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("show");
         document.getElementById(this.vs[this.av].menuId).style.display = "";
         this._viewRestore();
     };
@@ -838,14 +842,14 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.vs[this.av].menuId).style.display == "none") return;
         document.getElementById(this.vs[this.av].menuId).style.display = "none";
         this.vs[this.av].menuHidden = true;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("hide");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("hide");
         this._viewRestore();
     };
     this.obj.showToolbar = function () {
         if (!(this.vs[this.av].toolbar && this.vs[this.av].toolbarId)) return;
         if (document.getElementById(this.vs[this.av].toolbarId).style.display != "none") return;
         this.vs[this.av].toolbarHidden = false;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("show");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("show");
         document.getElementById(this.vs[this.av].toolbarId).style.display = "";
         this._viewRestore();
     };
@@ -854,14 +858,14 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.vs[this.av].toolbarId).style.display == "none") return;
         this.vs[this.av].toolbarHidden = true;
         document.getElementById(this.vs[this.av].toolbarId).style.display = "none";
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("hide");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("hide");
         this._viewRestore();
     };
     this.obj.showStatusBar = function () {
         if (!(this.vs[this.av].sb && this.vs[this.av].sbId)) return;
         if (document.getElementById(this.vs[this.av].sbId).style.display != "none") return;
         this.vs[this.av].sbHidden = false;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("show");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("show");
         document.getElementById(this.vs[this.av].sbId).style.display = "";
         this._viewRestore();
     };
@@ -870,7 +874,7 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.vs[this.av].sbId).style.display == "none") return;
         this.vs[this.av].sbHidden = true;
         document.getElementById(this.vs[this.av].sbId).style.display = "none";
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("hide");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("hide");
         this._viewRestore();
     };
     this.obj._dhxContDestruct = function () {
@@ -887,7 +891,7 @@ function dhtmlXContainer(obj) {
         ;
         this.vs[this.dv].dhxcont.mainCont = null;
         this.vs[this.dv].dhxcont.parentNode.removeChild(this.vs[this.dv].dhxcont);
-        for (var a in this.vs)this.vs[a].dhxcont = null;
+        for (var a in this.vs) this.vs[a].dhxcont = null;
         this.vs = null;
         this.attachMenu = null;
         this.attachToolbar = null;
@@ -938,9 +942,9 @@ function dhtmlXContainer(obj) {
         that.dhxcont = null;
         that.obj = null;
         that = null;
-        if (dhtmlx.detaches)for (var a in dhtmlx.detaches)dhtmlx.detaches[a](this);
+        if (dhtmlx.detaches) for (var a in dhtmlx.detaches) dhtmlx.detaches[a](this);
     };
-    if (dhtmlx.attaches)for (var a in dhtmlx.attaches)this.obj[a] = dhtmlx.attaches[a];
+    if (dhtmlx.attaches) for (var a in dhtmlx.attaches) this.obj[a] = dhtmlx.attaches[a];
 };
 //v.2.6 build 100722
 

@@ -24,7 +24,7 @@ dhtmlXGridObject.prototype.changePageRelative = function (ind) {
     this.changePage(this.currentPage + ind);
 };
 dhtmlXGridObject.prototype.changePage = function (pageNum) {
-    if (arguments.length == 0)pageNum = this.currentPage || 0;
+    if (arguments.length == 0) pageNum = this.currentPage || 0;
     pageNum = parseInt(pageNum);
     pageNum = Math.max(1, Math.min(pageNum, Math.ceil(this.rowsBuffer.length / this.rowsBufferOutSize)));
     if (!this.callEvent("onBeforePageChanged", [this.currentPage, pageNum]))
@@ -36,7 +36,7 @@ dhtmlXGridObject.prototype.changePage = function (pageNum) {
 };
 dhtmlXGridObject.prototype.setPagingSkin = function (name) {
     this._pgn_skin = this["_pgn_" + name];
-    if (name == "toolbar")this._pgn_skin_tlb = arguments[1];
+    if (name == "toolbar") this._pgn_skin_tlb = arguments[1];
 };
 dhtmlXGridObject.prototype.setPagingTemplates = function (a, b) {
     this._pgn_templateA = this._pgn_template_compile(a);
@@ -44,10 +44,10 @@ dhtmlXGridObject.prototype.setPagingTemplates = function (a, b) {
     this._page_skin_update();
 };
 dhtmlXGridObject.prototype._page_skin_update = function (name) {
-    if (!this.pagesInGroup)this.pagesInGroup = Math.ceil(Math.min(5, this.rowsBuffer.length / this.rowsBufferOutSize));
+    if (!this.pagesInGroup) this.pagesInGroup = Math.ceil(Math.min(5, this.rowsBuffer.length / this.rowsBufferOutSize));
     var totalPages = Math.ceil(this.rowsBuffer.length / this.rowsBufferOutSize);
-    if (totalPages && totalPages < this.currentPage)return this.changePage(totalPages);
-    if (this.pagingOn && this._pgn_skin)this._pgn_skin.apply(this, this.getStateOfView());
+    if (totalPages && totalPages < this.currentPage) return this.changePage(totalPages);
+    if (this.pagingOn && this._pgn_skin) this._pgn_skin.apply(this, this.getStateOfView());
 };
 dhtmlXGridObject.prototype._init_pgn_events = function (name) {
     this.attachEvent("onXLE", this._page_skin_update)
@@ -64,9 +64,9 @@ dhtmlXGridObject.prototype._pgn_default = function (page, start, end) {
         this.pagingBlock.className = "pagingBlock";
         this.recordInfoBlock = document.createElement("SPAN");
         this.recordInfoBlock.className = "recordsInfoBlock";
-        if (!this._pgn_parentObj)return;
+        if (!this._pgn_parentObj) return;
         this._pgn_parentObj.appendChild(this.pagingBlock)
-        if (this._pgn_recInfoParentObj && this.showRecInfo)this._pgn_recInfoParentObj.appendChild(this.recordInfoBlock)
+        if (this._pgn_recInfoParentObj && this.showRecInfo) this._pgn_recInfoParentObj.appendChild(this.recordInfoBlock)
 
 
         if (!this._pgn_templateA) {
@@ -86,18 +86,18 @@ dhtmlXGridObject.prototype._pgn_block = function (sep) {
     var start = Math.floor((this.currentPage - 1) / this.pagesInGroup) * this.pagesInGroup;
     var max = Math.min(Math.ceil(this.rowsBuffer.length / this.rowsBufferOutSize), start + this.pagesInGroup);
     var str = [];
-    for (var i = start + 1; i <= max; i++)if (i == this.currentPage)str.push("<a class='dhx_not_active'><b>" + i + "</b></a>"); else
+    for (var i = start + 1; i <= max; i++) if (i == this.currentPage) str.push("<a class='dhx_not_active'><b>" + i + "</b></a>"); else
         str.push("<a onclick='this.grid.changePage(" + i + ");return false;'>" + i + "</a>");
     return str.join(sep);
 };
 dhtmlXGridObject.prototype._pgn_link = function (mode, ac, ds) {
     if (mode == "prevpages" || mode == "prev") {
-        if (this.currentPage == 1)return ds;
+        if (this.currentPage == 1) return ds;
         return '<a onclick=\'this.grid.changePageRelative(-1*' + (mode == "prev" ? '1' : 'this.grid.pagesInGroup') + ');return false;\'>' + ac + '</a>'
     }
     ;
     if (mode == "nextpages" || mode == "next") {
-        if (this.rowsBuffer.length / this.rowsBufferOutSize <= this.currentPage)return ds;
+        if (this.rowsBuffer.length / this.rowsBufferOutSize <= this.currentPage) return ds;
         if (this.rowsBuffer.length / (this.rowsBufferOutSize * (mode == "next" ? '1' : this.pagesInGroup)) <= 1) return ds;
         return '<a onclick=\'this.grid.changePageRelative(' + (mode == "next" ? '1' : 'this.grid.pagesInGroup') + ');return false;\'>' + ac + '</a>'
     }
@@ -112,7 +112,7 @@ dhtmlXGridObject.prototype._pgn_link = function (mode, ac, ds) {
 };
 dhtmlXGridObject.prototype._pgn_template_active = function (block) {
     var tags = block.getElementsByTagName("A");
-    if (tags)for (var i = 0; i < tags.length; i++) {
+    if (tags) for (var i = 0; i < tags.length; i++) {
         tags[i].grid = this;
     }
 };
@@ -138,7 +138,8 @@ dhtmlXGridObject.prototype._pgn_template_compile = function (template) {
     })
     return new Function('return "' + template + '";')
 };
-dhtmlXGridObject.prototype.i18n.paging = {results: "Results",
+dhtmlXGridObject.prototype.i18n.paging = {
+    results: "Results",
     records: "Records from ",
     to: " to ",
     page: "Page ",
@@ -157,7 +158,7 @@ dhtmlXGridObject.prototype.setPagingWTMode = function (navButtons, navLabel, pag
 dhtmlXGridObject.prototype._pgn_bricks = function (page, start, end) {
     var tmp = (this.skin_name || "").split("_")[1];
     var sfx = "";
-    if (tmp == "light" || tmp == "modern" || tmp == "skyblue")sfx = "_" + tmp;
+    if (tmp == "light" || tmp == "modern" || tmp == "skyblue") sfx = "_" + tmp;
     this.pagerElAr = new Array();
     this.pagerElAr["pagerCont"] = document.createElement("DIV");
     this.pagerElAr["pagerBord"] = document.createElement("DIV");
@@ -241,7 +242,7 @@ dhtmlXGridObject.prototype._pgn_bricks = function (page, start, end) {
         this.pagerElAr["pagerLine"].style.width = lineWidth + "px";
     }
     ;
-    if (this.rowsBuffer.length > 0 && this.showRecInfo)this.pagerElAr["pagerInfoBox"].innerHTML = this.i18n.paging.records + (start + 1) + this.i18n.paging.to + end + this.i18n.paging.of + this.rowsBuffer.length; else if (this.rowsBuffer.length == 0) {
+    if (this.rowsBuffer.length > 0 && this.showRecInfo) this.pagerElAr["pagerInfoBox"].innerHTML = this.i18n.paging.records + (start + 1) + this.i18n.paging.to + end + this.i18n.paging.of + this.rowsBuffer.length; else if (this.rowsBuffer.length == 0) {
         this.pagerElAr["pagerLine"].parentNode.removeChild(this.pagerElAr["pagerLine"]);
         this.pagerElAr["pagerInfoBox"].innerHTML = this.i18n.paging.notfound;
     }
@@ -252,7 +253,7 @@ dhtmlXGridObject.prototype._pgn_bricks = function (page, start, end) {
     this.callEvent("onPaging", []);
 };
 dhtmlXGridObject.prototype._pgn_toolbar = function (page, start, end) {
-    if (!this.aToolBar)this.aToolBar = this._pgn_createToolBar();
+    if (!this.aToolBar) this.aToolBar = this._pgn_createToolBar();
     var totalPages = Math.ceil(this.rowsBuffer.length / this.rowsBufferOutSize);
     if (this._WTDef[0]) {
         this.aToolBar.enableItem("right");
@@ -288,12 +289,12 @@ dhtmlXGridObject.prototype._pgn_toolbar = function (page, start, end) {
             this.aToolBar.setItemText('results', "<div style='width:100%;text-align:center'>" + this.i18n.paging.records + (start + 1) + this.i18n.paging.to + end + "</div>");
     }
     ;
-    if (this._WTDef[3])this.aToolBar.setItemText("perpagenum", "<div style='width:100%;text-align:right'>" + this.rowsBufferOutSize.toString() + " " + this.i18n.paging.perpage + "</div>");
+    if (this._WTDef[3]) this.aToolBar.setItemText("perpagenum", "<div style='width:100%;text-align:right'>" + this.rowsBufferOutSize.toString() + " " + this.i18n.paging.perpage + "</div>");
     this.callEvent("onPaging", []);
 };
 dhtmlXGridObject.prototype._pgn_createToolBar = function () {
     this.aToolBar = new dhtmlXToolbarObject(this._pgn_parentObj, (this._pgn_skin_tlb || "dhx_blue"));
-    if (!this._WTDef)this.setPagingWTMode(true, true, true, true);
+    if (!this._WTDef) this.setPagingWTMode(true, true, true, true);
     var self = this;
     this.aToolBar.attachEvent("onClick", function (val) {
         val = val.split("_")
@@ -311,13 +312,13 @@ dhtmlXGridObject.prototype._pgn_createToolBar = function () {
                 self.changePage(self.currentPage + 1);
                 break;
             case "perpagenum":
-                if (val[1] === this.undefined)return;
+                if (val[1] === this.undefined) return;
                 self.rowsBufferOutSize = parseInt(val[1]);
                 self.changePage();
                 self.aToolBar.setItemText("perpagenum", "<div style='width:100%;text-align:right'>" + val[1] + " " + self.i18n.paging.perpage + "</div>");
                 break;
             case "pages":
-                if (val[1] === this.undefined)return;
+                if (val[1] === this.undefined) return;
                 self.changePage(val[1]);
                 self.aToolBar.setItemText("pages", "<div style='width:100%;text-align:right'>" + self.i18n.paging.page + val[1] + "</div>");
                 break;
@@ -351,8 +352,8 @@ dhtmlXGridObject.prototype._pgn_createToolBar = function () {
     var arr;
     if (arr = this._WTDef[3]) {
         this.aToolBar.addButtonSelect("perpagenum", NaN, "select size", []);
-        if (typeof arr != "object")arr = [5, 10, 15, 20, 25, 30];
-        for (var k = 0; k < arr.length; k++)this.aToolBar.addListOption('perpagenum', 'perpagenum_' + arr[k], NaN, "button", arr[k] + " " + this.i18n.paging.perpage);
+        if (typeof arr != "object") arr = [5, 10, 15, 20, 25, 30];
+        for (var k = 0; k < arr.length; k++) this.aToolBar.addListOption('perpagenum', 'perpagenum_' + arr[k], NaN, "button", arr[k] + " " + this.i18n.paging.perpage);
         this.aToolBar.setWidth("perpagenum", "135");
     }
     ;

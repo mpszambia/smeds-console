@@ -14,8 +14,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -34,11 +34,11 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String organizationsQuery = "SELECT * from organizations o where o.organizationId <> "+agroDealerId;
+        String organizationsQuery = "SELECT * from organizations o where o.organizationId <> " + agroDealerId;
         String userConstraint = "";
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM (" + organizationsQuery + ") as tbl";
         // if this is the first query - get total number of records in the query result
 
         /*query for a service link with the bank for this satellite*/
@@ -67,9 +67,9 @@
         organizationsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationsQuery);
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         int businessLinkCnt = 0, contractCnt = 0;
-        String organizationName,creationTime;
+        String organizationName, creationTime;
         long organizationId = 0;
         String contextPath = application.getContextPath();
         String img = null;
@@ -83,13 +83,13 @@
             businessLinkPreparedStatement.setLong(1, organizationId);
             businessLinkPreparedStatement.setLong(2, organizationId);
             countsResultSet = businessLinkPreparedStatement.executeQuery();
-            while(countsResultSet.next()){
+            while (countsResultSet.next()) {
                 businessLinkCnt = countsResultSet.getInt("businessLinkCnt");
             }
             contractPreparedStatement.setLong(1, organizationId);
             contractPreparedStatement.setLong(2, organizationId);
             countsResultSet = contractPreparedStatement.executeQuery();
-            while(countsResultSet.next()){
+            while (countsResultSet.next()) {
                 contractCnt = countsResultSet.getInt("contractCnt");
             }
 

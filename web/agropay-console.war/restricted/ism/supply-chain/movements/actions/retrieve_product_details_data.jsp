@@ -20,34 +20,34 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     ResultSet resultSet = null;
     String output = "-4|Unknown error.";
-    Long selectedProductId  = Long.valueOf(request.getParameter("productId"));
+    Long selectedProductId = Long.valueOf(request.getParameter("productId"));
     connection = DatabaseConnector.getConnection();
     String productQuery = "SELECT inputId,uom FROM inputs inp " +
             " WHERE inp.inputId = ? ";
     PreparedStatement stockPreparedStatement = null;
     Integer qty = 0;
-    try{
+    try {
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
         stockPreparedStatement = connection.prepareStatement(productQuery);
         stockPreparedStatement.setLong(1, selectedProductId);
         resultSet = stockPreparedStatement.executeQuery();
         while (resultSet.next()) {
-            map = new HashMap<String,String>();
-            map.put("id",resultSet.getString("inputId"));
-            map.put("uom",resultSet.getString("uom"));
+            map = new HashMap<String, String>();
+            map.put("id", resultSet.getString("inputId"));
+            map.put("uom", resultSet.getString("uom"));
             jsonData.add(map);
         }
         output = new Gson().toJson(jsonData);
-        output= "0|"+output;
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+        output = "0|" + output;
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     } finally {
 

@@ -17,49 +17,49 @@
 
 <%
 
-	// set content type and xml tag
-	response.setContentType("text/xml");
-	response.addHeader("Expires","-1");
-	response.addHeader("Pragma", "no-cache");
+    // set content type and xml tag
+    response.setContentType("text/xml");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
 
-	Connection connection = DatabaseConnector.getConnection();
-	// define variables from incoming values
-	String organizationId = request.getParameter("organizationId");
-	Statement statement = null;
-	ResultSet resultSet = null;
+    Connection connection = DatabaseConnector.getConnection();
+    // define variables from incoming values
+    String organizationId = request.getParameter("organizationId");
+    Statement statement = null;
+    ResultSet resultSet = null;
 
-	String locationsQuery = " select locationName,locationId from locations l where l.parentOrganizationId = "+organizationId+" and active = true ";
-	try{
-		long totalCount = 0;
-		locationsQuery = locationsQuery +" order by locationName";
-		// Execute the query
-		statement = connection.createStatement();
-		resultSet = statement.executeQuery(locationsQuery);
-		String locationName="";
-		String locationId="";
-		out.println("<complete>");
-			while (resultSet.next()) {
-				locationName =  resultSet.getString("locationName");
-				locationId =  resultSet.getString("locationId");
-				out.println("<option  value='"+locationId+"' >");
-				out.println(locationName);
-				out.println("</option >");
-			}
-		out.write("</complete>");
-	}catch(Exception ex){
-		ex.printStackTrace();
+    String locationsQuery = " select locationName,locationId from locations l where l.parentOrganizationId = " + organizationId + " and active = true ";
+    try {
+        long totalCount = 0;
+        locationsQuery = locationsQuery + " order by locationName";
+        // Execute the query
+        statement = connection.createStatement();
+        resultSet = statement.executeQuery(locationsQuery);
+        String locationName = "";
+        String locationId = "";
+        out.println("<complete>");
+        while (resultSet.next()) {
+            locationName = resultSet.getString("locationName");
+            locationId = resultSet.getString("locationId");
+            out.println("<option  value='" + locationId + "' >");
+            out.println(locationName);
+            out.println("</option >");
+        }
+        out.write("</complete>");
+    } catch (Exception ex) {
+        ex.printStackTrace();
 
-	}finally{
+    } finally {
 
-		try {
-			if(resultSet!=null)
-				resultSet.close();
-			if(statement!=null)
-				statement.close();
-			if(connection!=null)
-				connection.close();
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-	}
+        try {
+            if (resultSet != null)
+                resultSet.close();
+            if (statement != null)
+                statement.close();
+            if (connection != null)
+                connection.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 %>

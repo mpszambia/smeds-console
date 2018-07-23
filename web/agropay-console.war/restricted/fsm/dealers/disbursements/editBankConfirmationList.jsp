@@ -33,10 +33,42 @@
 <head>
     <title> Edit Bank Confirmation ~ ${param.packageName}</title>
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
-        .tg th{ font-family: Tahoma, serif;font-size:11px;font-weight:bold;padding:2px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:#ccc;color:#333;background-color:#f0f0f0;}
-        .tg td{ font-family: Tahoma, serif;font-size:11px;padding:2px 1px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:#ccc;color:#333;background-color:#fff;}
-        .tg .tg-yw4l{vertical-align:top}
+        .tg {
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-color: #ccc;
+        }
+
+        .tg th {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-style: solid;
+            border-width: 1px;
+            overflow: hidden;
+            word-break: normal;
+            border-color: #ccc;
+            color: #333;
+            background-color: #f0f0f0;
+        }
+
+        .tg td {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 1px;
+            border-style: solid;
+            border-width: 1px;
+            overflow: hidden;
+            word-break: normal;
+            border-color: #ccc;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .tg .tg-yw4l {
+            vertical-align: top
+        }
     </style>
     <link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>">
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout_full.css"/>">
@@ -66,9 +98,9 @@
 
     <script type="text/javascript">
 
-        var dhxExcludedPRCNLayout,dhxIncludedPRCNLayout;
-        var dhxBeneficiaryToolbar,dhxConfirmationListToolbar;
-        var beneficiarySearchValue = '',includedPRCNDivSearchValue;
+        var dhxExcludedPRCNLayout, dhxIncludedPRCNLayout;
+        var dhxBeneficiaryToolbar, dhxConfirmationListToolbar;
+        var beneficiarySearchValue = '', includedPRCNDivSearchValue;
         var appSkin = 'dhx_skyblue';
         var color_success = 'green';
         var color_error = 'red';
@@ -128,7 +160,7 @@
             var url = "<c:url value="actionApproveBankConfirmationList.jsp"/>?bclId=${param.bclId}";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -151,12 +183,12 @@
             ajaxRequest.send(null);
         }
 
-        function removePRCNFromBankConfirmationList(prcnId,prcn,name,phone,amount,bank) {
+        function removePRCNFromBankConfirmationList(prcnId, prcn, name, phone, amount, bank) {
             progressOn();
-            var url = "<c:url value="actionRemovePRCNFromBankConfirmationList.jsp"/>?prcnId="+prcnId;
+            var url = "<c:url value="actionRemovePRCNFromBankConfirmationList.jsp"/>?prcnId=" + prcnId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -165,7 +197,7 @@
                         var code = resultList[0];
                         var msg = resultList[1];
                         if (code == 0) {
-                            updateExcludedPRCNTable(prcn,name,phone,amount,bank)
+                            updateExcludedPRCNTable(prcn, name, phone, amount, bank)
                         } else {
                             dhxConfirmationListToolbar.setItemText('btnMessageBoard', msg);
                         }
@@ -185,7 +217,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -285,20 +317,20 @@
             dhxIncludedPRCNLayout.cells("a").attachURL(gridUrl);
         }
 
-        function updateExcludedPRCNTable(prcn,name,phone,amount,district){
+        function updateExcludedPRCNTable(prcn, name, phone, amount, district) {
 
             var excludedPRCNView = document.getElementById("excludedPRCNView");
             excludedPRCNView.style.display = "block";
             var excludedPRCNTable = document.getElementById("excludedPRCNTable");
             var tableRef = excludedPRCNTable.getElementsByTagName('tbody')[0];
             // Insert a row in the table in the second row
-            var newRow   = tableRef.insertRow(2);
+            var newRow = tableRef.insertRow(2);
             // Insert the cells in the row
-            var prcnCell  = newRow.insertCell(0);
-            var nameCell  = newRow.insertCell(1);
-            var phoneCell  = newRow.insertCell(2);
-            var amountCell  = newRow.insertCell(3);
-            var districtCell  = newRow.insertCell(4);
+            var prcnCell = newRow.insertCell(0);
+            var nameCell = newRow.insertCell(1);
+            var phoneCell = newRow.insertCell(2);
+            var amountCell = newRow.insertCell(3);
+            var districtCell = newRow.insertCell(4);
 
             prcnCell.setAttribute("class", "tg-yw4l");
             nameCell.setAttribute("class", "tg-yw4l");
@@ -315,13 +347,13 @@
             //reduce the height of dhxIncludedPRCNLayout
             var includedPRCNDiv = document.getElementById("includedPRCNDiv");
             var currentHeight = parseInt(includedPRCNDiv.style.height);
-            var newHeight = (currentHeight/100)*2.5;//I too should lose 3% of my height because my grid has reduce
+            var newHeight = (currentHeight / 100) * 2.5;//I too should lose 3% of my height because my grid has reduce
             newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
             newHeight = Math.round(newHeight);
-            includedPRCNDiv.style.height  = newHeight+"px";
+            includedPRCNDiv.style.height = newHeight + "px";
             //refresh the layout to suit the div adjustment
             dhxIncludedPRCNLayout.setSizes();
-            if(!dhxConfirmationListToolbar.isEnabled('btnApprove')){
+            if (!dhxConfirmationListToolbar.isEnabled('btnApprove')) {
                 dhxConfirmationListToolbar.enableItem('btnApprove');
             }
         }
@@ -353,7 +385,7 @@
             txtTotalCost.style.backgroundColor = fill_color_okay;
 
             if (includedPRCNDivId == '' || district == '' ||
-                    daysWorked == '' || (Number(daysWorked) == 0) || unitCost == '' || (Number(unitCost) == 0) || totalCost == '' || (Number(totalCost) == 0)) {
+                daysWorked == '' || (Number(daysWorked) == 0) || unitCost == '' || (Number(unitCost) == 0) || totalCost == '' || (Number(totalCost) == 0)) {
                 if (includedPRCNDivId == '') {
                     txtBeneficiaryName.style.backgroundColor = fill_color_warning;
                 }
@@ -377,7 +409,7 @@
                 var url = "<c:url value="actionUpdateBankConfirmationList.jsp"/>?includedPRCNDivId=" + includedPRCNDivId + "&district=" + district + "&daysWorked=" + daysWorked + "&unitCost=" + unitCost + "&totalCost=" + totalCost;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function() {
+                ajaxRequest.onreadystatechange = function () {
                     if (ajaxRequest.readyState == 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trimAll();
@@ -439,7 +471,7 @@
                 var ajaxRequest = GetBrowserXMLHttpRequest();
 
                 // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function() {
+                ajaxRequest.onreadystatechange = function () {
                     if (ajaxRequest.readyState == 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trimAll();
@@ -509,7 +541,7 @@
 <div style="position:absolute; width:100%; height:96%; overflow:auto">
     <div id="excludedPRCNView" style="position:relative;display:block; width: 100%;">
         <table class="tg" id="excludedPRCNTable">
-            <tr >
+            <tr>
                 <th align="left" colspan="5" class="tg-yw4l">Excluded Produce Receipt Numbers</th>
             </tr>
             <tr>

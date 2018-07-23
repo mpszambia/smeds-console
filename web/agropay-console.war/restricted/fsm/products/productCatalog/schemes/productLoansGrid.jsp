@@ -49,9 +49,9 @@
             searchValue = "${searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue == ""){
+            if (searchValue == null || searchValue == "") {
                 qString = "<c:url value="productLoansData.jsp"/>?productId=${param.productId}&productType=${param.productType}&searching=false";
-            }else{
+            } else {
                 qString = "<c:url value="productLoansData.jsp"/>?productId=${param.productId}&productType=${param.productType}&searching=true&searchValue=" + searchValue;
             }
 

@@ -83,7 +83,7 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function refreshGrid(){
+    function refreshGrid() {
         loadStockMovementsGrid();
     }
 
@@ -97,10 +97,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -122,12 +122,12 @@
 
         toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnAddStock', 8, "&nbsp;Add Stock", "symbol_delivery_arrival.png",
-                "symbol_delivery_arrival.png");
+            "symbol_delivery_arrival.png");
         toolbar.setItemToolTip('btnAddStock', 'Add stock to location inventory');
 
         toolbar.addSeparator("sep", 9);
         toolbar.addButton('btnCreateTransfer', 10, "&nbsp;Transfer Stock", "symbol_delivery_departure.png",
-                "symbol_delivery_departure.png");
+            "symbol_delivery_departure.png");
         toolbar.setItemToolTip('btnCreateTransfer', 'Create a new stock transfer');
 
 
@@ -168,30 +168,25 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadStockMovementsGrid();
             }
                 break;
 
-            case 'btnCreateTransfer' :
-            {
+            case 'btnCreateTransfer' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="stockTransferForm.jsp"/> ");
             }
                 break;
-            case 'btnAddStock' :
-            {
+            case 'btnAddStock' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="stockAdditionForm.jsp"/> ");
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

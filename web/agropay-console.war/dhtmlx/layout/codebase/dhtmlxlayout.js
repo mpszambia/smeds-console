@@ -8,6 +8,7 @@
 
 function dhtmlXLayoutPanel() {
 };
+
 function dhtmlXLayoutObject(base, view, skin) {
     if (!window.dhtmlXContainer) {
         alert(this.i18n.dhxcontalert);
@@ -18,27 +19,27 @@ function dhtmlXLayoutObject(base, view, skin) {
     this._autodetectSkin = function () {
         var t = document.createElement("DIV");
         t.className = "dhxlayout_skin_detect";
-        if (document.body.childNodes.length > 0)document.body.insertBefore(t, document.body.childNodes[0]); else document.body.appendChild(t);
+        if (document.body.childNodes.length > 0) document.body.insertBefore(t, document.body.childNodes[0]); else document.body.appendChild(t);
         var w = t.offsetWidth;
         document.body.removeChild(t);
         t = null;
-        if (w == 199)return "dhx_skyblue";
-        if (w == 299)return "dhx_blue";
-        if (w == 399)return "dhx_black";
-        if (w == 499)return "dhx_web";
+        if (w == 199) return "dhx_skyblue";
+        if (w == 299) return "dhx_blue";
+        if (w == 399) return "dhx_black";
+        if (w == 499) return "dhx_web";
         return "dhx_skyblue";
     };
     this.skin = (skin != null ? skin : this._autodetectSkin());
     this.setSkin = function (skin) {
-        if (!this.skinParams[skin])return;
+        if (!this.skinParams[skin]) return;
         this.skin = skin;
         this._CPanelHeight = this.skinParams[this.skin]["cpanel_height"];
         this._collapsedW = this.skinParams[this.skin]["cpanel_collapsed_width"];
         this._collapsedH = this.skinParams[this.skin]["cpanel_collapsed_height"];
         this.tpl.className = "dhtmlxLayoutPolyContainer_" + this.skin + (this._r ? " dhxlayout_rtl" : "");
         this.sizer.className = "dhxLayout_Sizer_" + this.skin;
-        if (this.dhxWins)this.dhxWins.setSkin(this.skin);
-        for (var a in this.polyObj)this.polyObj[a].skin = this.skin;
+        if (this.dhxWins) this.dhxWins.setSkin(this.skin);
+        for (var a in this.polyObj) this.polyObj[a].skin = this.skin;
         this.base.skin = this.skin;
         this._fixIcons();
         this.setSizes();
@@ -51,8 +52,8 @@ function dhtmlXLayoutObject(base, view, skin) {
     }
     ;
     if ((base._isWindow == true || base._isCell) && !this.base) {
-        if (base._isCell && base.attachLayout)return base.attachLayout(view, skin);
-        if (base.isWindow)return base.attachLayout(view, skin);
+        if (base._isCell && base.attachLayout) return base.attachLayout(view, skin);
+        if (base.isWindow) return base.attachLayout(view, skin);
         this.base = base;
     }
     ;
@@ -130,8 +131,8 @@ function dhtmlXLayoutObject(base, view, skin) {
         return null;
     };
     this.getIdByIndex = function (ind) {
-        if (ind < 0)return null;
-        if (ind >= this.items.length)return null;
+        if (ind < 0) return null;
+        if (ind >= this.items.length) return null;
         return this.items[ind]._idd;
     };
     this.getIndexById = function (id) {
@@ -149,11 +150,39 @@ function dhtmlXLayoutObject(base, view, skin) {
     this._minWidth = 40;
     this._minHeight = 40;
     this._CPanelBtnsWidth = 32;
-    this.skinParams = {"dhx_black": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 34, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "dhx_blue": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 34, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "dhx_skyblue": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 26, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
+    this.skinParams = {
+        "dhx_black": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 34,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "dhx_blue": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 34,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "dhx_skyblue": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 26,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
 
-        "dhx_web": {"hor_sep_height": 9, "ver_sep_width": 9, "cpanel_height": 27, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18, "cell_pading_max": 1, "cell_pading_min": 0}};
+        "dhx_web": {
+            "hor_sep_height": 9,
+            "ver_sep_width": 9,
+            "cpanel_height": 27,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18,
+            "cell_pading_max": 1,
+            "cell_pading_min": 0
+        }
+    };
     this._CPanelHeight = this.skinParams[this.skin]["cpanel_height"];
     this._collapsedW = this.skinParams[this.skin]["cpanel_collapsed_width"];
     this._collapsedH = this.skinParams[this.skin]["cpanel_collapsed_height"];
@@ -166,7 +195,7 @@ function dhtmlXLayoutObject(base, view, skin) {
     this.tpl.appendChild(bd);
     this.tpl.border = 0;
     this.tplSizes = {};
-    this._effects = {"collapse": false, "resize": false, "highlight": true };
+    this._effects = {"collapse": false, "resize": false, "highlight": true};
     this.sizer = document.createElement("DIV");
     this.sizer.className = "dhxLayout_Sizer_" + this.skin;
     this.sizer.style.display = "none";
@@ -176,8 +205,8 @@ function dhtmlXLayoutObject(base, view, skin) {
         that.sizer.style.top = getAbsoluteTop(obj) + "px";
         that.sizer.style.width = obj.offsetWidth + "px";
         that.sizer.style.height = obj.offsetHeight + "px";
-        if (that._sizerML != null)that.sizer.style.marginLeft = that._sizerML + "px";
-        if (that._sizerMT != null)that.sizer.style.marginTop = that._sizerMT + "px";
+        if (that._sizerML != null) that.sizer.style.marginLeft = that._sizerML + "px";
+        if (that._sizerMT != null) that.sizer.style.marginTop = that._sizerMT + "px";
         that.sizer.style.display = "";
         that.sizer.className = "dhxLayout_Sizer_" + that.skin;
         if (obj._dir != null) {
@@ -389,11 +418,11 @@ function dhtmlXLayoutObject(base, view, skin) {
                             if (tableDataH[q1][w1] == a && !f) {
                                 f = true;
                                 for (var e1 = 0; e1 < tableDataH[q1].length; e1++) {
-                                    if (tableDataH[q1][e1] != a)tableSeps[a][0]++;
+                                    if (tableDataH[q1][e1] != a) tableSeps[a][0]++;
                                 }
                                 ;
                                 for (var e1 = 0; e1 < tableDataH.length; e1++) {
-                                    if (tableDataH[e1][w1] != a)tableSeps[a][1]++;
+                                    if (tableDataH[e1][w1] != a) tableSeps[a][1]++;
                                 }
                             }
                         }
@@ -752,7 +781,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             this.polyObj[a].childNodes[0].appendChild(contObj);
             var cont = new dhtmlXContainer(this.polyObj[a]);
             cont.setContent(contObj);
-            if (this.skin == "dhx_web")this.polyObj[a]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_layout_dhx_web");
+            if (this.skin == "dhx_web") this.polyObj[a]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_layout_dhx_web");
             this.polyObj[a].adjustContent(this.polyObj[a].childNodes[0], this.skinParams[this.skin]["cpanel_height"]);
         }
         ;
@@ -977,7 +1006,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         return res;
     };
     this._resizeVer = function (e) {
-        if (this._resObj == null || this._anyExpL == null || this._anyExpR == null)return;
+        if (this._resObj == null || this._anyExpL == null || this._anyExpR == null) return;
         if (this._effects["resize"] == false) {
             this._resX = e.clientX;
             var offsetX = e.clientX - this._resXStart;
@@ -1015,22 +1044,22 @@ function dhtmlXLayoutObject(base, view, skin) {
             var newWL = wL + offsetX;
             if (newWL > objL[0]._minW && newWL > this._minWLAlter) {
                 var newWR = wR + wL - newWL;
-                for (var q = 0; q < objL.length; q++)this._setW(objL[q], newWL);
-                for (var q = 0; q < objR.length; q++)this._setW(objR[q], newWR);
+                for (var q = 0; q < objL.length; q++) this._setW(objL[q], newWL);
+                for (var q = 0; q < objR.length; q++) this._setW(objR[q], newWR);
                 this._resX = newX;
             }
         } else if (offsetX > 0) {
             var newWR = wR - offsetX;
             if (newWR > objR[0]._minW && newWR > this._minWRAlter) {
                 var newWL = wL + wR - newWR;
-                for (var q = 0; q < objL.length; q++)this._setW(objL[q], newWL);
-                for (var q = 0; q < objR.length; q++)this._setW(objR[q], newWR);
+                for (var q = 0; q < objL.length; q++) this._setW(objL[q], newWL);
+                for (var q = 0; q < objR.length; q++) this._setW(objR[q], newWR);
                 this._resX = newX;
             }
         }
     };
     this._resizeHor = function (e) {
-        if (this._resObj == null || this._anyExpT == null || this._anyExpB == null)return;
+        if (this._resObj == null || this._anyExpT == null || this._anyExpB == null) return;
         if (this._effects["resize"] == false) {
             this._resY = e.clientY;
             var offsetY = e.clientY - this._resYStart;
@@ -1068,16 +1097,16 @@ function dhtmlXLayoutObject(base, view, skin) {
             var newHT = hT + offsetY;
             if (newHT > objT[0]._minH + this._minHTAlter) {
                 var newHB = hB + hT - newHT;
-                for (var q = 0; q < objT.length; q++)this._setH(objT[q], newHT);
-                for (var q = 0; q < objB.length; q++)this._setH(objB[q], newHB);
+                for (var q = 0; q < objT.length; q++) this._setH(objT[q], newHT);
+                for (var q = 0; q < objB.length; q++) this._setH(objB[q], newHB);
                 this._resY = newY;
             }
         } else if (offsetY > 0) {
             var newHB = hB - offsetY;
             if (newHB > objB[0]._minH + this._minHBAlter) {
                 var newHT = hT + hB - newHB;
-                for (var q = 0; q < objT.length; q++)this._setH(objT[q], newHT);
-                for (var q = 0; q < objB.length; q++)this._setH(objB[q], newHB);
+                for (var q = 0; q < objT.length; q++) this._setH(objT[q], newHT);
+                for (var q = 0; q < objB.length; q++) this._setH(objB[q], newHB);
                 this._resY = newY;
             }
         }
@@ -1088,7 +1117,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             document.body.className = String(document.body.className).replace(/dhxCursorWResize/g, "").replace(/dhxCursorNResize/g, "");
         }
         ;
-        if (this._resObj == null)return;
+        if (this._resObj == null) return;
         if (this._effects["resize"] == false) {
             this.sizer.style.display = "none";
             if (this._resObj._dir == "hor") {
@@ -1188,7 +1217,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        for (var q = 0; q < cells.length; q++)cells[q].updateNestedObjects();
+        for (var q = 0; q < cells.length; q++) cells[q].updateNestedObjects();
         this.callEvent("onPanelResizeFinish", []);
     };
     this._showCovers = function () {
@@ -1221,11 +1250,11 @@ function dhtmlXLayoutObject(base, view, skin) {
         }
     };
     this._doOnDoubleClick = function (sep) {
-        if (sep._dblClick == null)return;
-        if (this.polyObj[sep._dblClick] == null)return;
-        if (this.polyObj[sep._dblClick]._noHeader)return;
+        if (sep._dblClick == null) return;
+        if (this.polyObj[sep._dblClick] == null) return;
+        if (this.polyObj[sep._dblClick]._noHeader) return;
         var obj = this.polyObj[sep._dblClick];
-        if (obj.childNodes[0].style.display == "none")return;
+        if (obj.childNodes[0].style.display == "none") return;
         if (obj._collapsed == true) {
             this._doExpand(obj._resize, sep._dblClick, obj._rowData, "hide");
         } else {
@@ -1238,11 +1267,11 @@ function dhtmlXLayoutObject(base, view, skin) {
     };
     this._doOnSelectStart = function (e) {
         e = e || event;
-        if (that._resObj != null)e.returnValue = false;
+        if (that._resObj != null) e.returnValue = false;
     };
     this._doOnMouseMove = function (e) {
         e = e || event;
-        if (that._resObj != null && that._resFunc != null)that._resFunc(e);
+        if (that._resObj != null && that._resFunc != null) that._resFunc(e);
     };
     this._doOnMouseUp = function () {
         that._resizeStop();
@@ -1257,7 +1286,7 @@ function dhtmlXLayoutObject(base, view, skin) {
     }
     ;
     this._doExpand = function (dir, pId, rowData, mode) {
-        if (rowData.length <= 1)return;
+        if (rowData.length <= 1) return;
         var ind = -1;
         for (var q = 0; q < rowData.length; q++) {
             if (rowData[q] == pId) {
@@ -1265,7 +1294,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        if (ind == -1)return;
+        if (ind == -1) return;
         var anyExp = null;
         for (var q = ind + 1; q < rowData.length; q++) {
             if (anyExp == null) {
@@ -1293,7 +1322,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        if (anyExp == null)return;
+        if (anyExp == null) return;
         if (typeof(anyExp) != "object") {
             anyExp = new Array(anyExp);
         }
@@ -1303,24 +1332,24 @@ function dhtmlXLayoutObject(base, view, skin) {
             for (var q = 0; q < anyExp.length; q++) {
                 var newDim = (this.polyObj[anyExp[q]].vs[this.polyObj[anyExp[q]].av].layout != null ? this.polyObj[anyExp[q]].vs[this.polyObj[anyExp[q]].av].layout._defineWindowMinDimension(this.polyObj[anyExp[q]], true) : [0, 0]);
                 var av2 = parseInt(this.polyObj[anyExp[q]].style.width) - this._minWidth - newDim[1];
-                if (av2 < availSpace)availSpace = av2;
+                if (av2 < availSpace) availSpace = av2;
             }
             ;
             var maxSize = this.polyObj[pId]._savedW;
-            if (maxSize > availSpace)maxSize = availSpace;
-            if (maxSize < this._minWidth)return;
+            if (maxSize > availSpace) maxSize = availSpace;
+            if (maxSize < this._minWidth) return;
             var step = Math.round(maxSize / 3);
         } else {
             var availSpace = 65536;
             for (var q = 0; q < anyExp.length; q++) {
                 var newDim = (this.polyObj[anyExp[q]].vs[this.polyObj[anyExp[q]].av].layout != null ? this.polyObj[anyExp[q]].vs[this.polyObj[anyExp[q]].av].layout._defineWindowMinDimension(this.polyObj[anyExp[q]], true) : [0, 0, 0]);
                 var av2 = parseInt(this.polyObj[anyExp[q]].style.height) - this._minHeight - newDim[2];
-                if (av2 < availSpace)availSpace = av2;
+                if (av2 < availSpace) availSpace = av2;
             }
             ;
             var maxSize = this.polyObj[pId]._savedH;
-            if (maxSize > availSpace)maxSize = availSpace;
-            if (maxSize < this._minHeight)return;
+            if (maxSize > availSpace) maxSize = availSpace;
+            if (maxSize < this._minHeight) return;
             var step = Math.round(maxSize / 3);
         }
         ;
@@ -1341,7 +1370,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         this._expandEffect(this.polyObj[pId], obj2, maxSize, mode, (this._effects["collapse"] == true ? step : 1000000), dir);
     };
     this._doCollapse = function (dir, pId, rowData, mode) {
-        if (rowData.length <= 1)return;
+        if (rowData.length <= 1) return;
         var ind = -1;
         for (var q = 0; q < rowData.length; q++) {
             if (rowData[q] == pId) {
@@ -1349,7 +1378,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        if (ind == -1)return;
+        if (ind == -1) return;
         var anyExp = null;
         for (var q = ind + 1; q < rowData.length; q++) {
             if (anyExp == null) {
@@ -1599,7 +1628,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         cellObj.adjustContent(cellObj.childNodes[0], (cellObj._noHeader ? 0 : this.skinParams[this.skin]["cpanel_height"]));
     };
     this._setWidth = function (pId, width) {
-        if (this.polyObj[pId] == null)return;
+        if (this.polyObj[pId] == null) return;
         if (!Number(width)) return;
         var sep = null;
         for (var q = 0; q < this.sepVer.length; q++) {
@@ -1632,7 +1661,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             var set = this._findDockCellsVer(sep[0]);
             var anyExpL = set[0];
             var anyExpR = set[1];
-            if (anyExpL == null || anyExpR == null)return;
+            if (anyExpL == null || anyExpR == null) return;
             var sumSize = parseInt(this.polyObj[anyExpL[0]].style.width) + parseInt(this.polyObj[anyExpR[0]].style.width);
             if (width < this._minWidth) {
                 width = this._minWidth;
@@ -1653,7 +1682,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         }
     };
     this._setHeight = function (pId, height) {
-        if (this.polyObj[pId] == null)return;
+        if (this.polyObj[pId] == null) return;
         if (!Number(height)) return;
         var sep = null;
         for (var q = 0; q < this.sepHor.length; q++) {
@@ -1686,7 +1715,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             var set = this._findDockCellsHor(sep[0]);
             var anyExpT = set[0];
             var anyExpB = set[1];
-            if (anyExpT == null || anyExpB == null)return;
+            if (anyExpT == null || anyExpB == null) return;
             var sumSize = parseInt(this.polyObj[anyExpT[0]].style.height) + parseInt(this.polyObj[anyExpB[0]].style.height);
             if (height < this._minHeight) {
                 height = this._minHeight;
@@ -1716,7 +1745,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         }
     };
     this.dockWindow = function (id) {
-        if (!this.dhxWins)return;
+        if (!this.dhxWins) return;
         if (!this.dhxWins.window(this.dhxWinsIdPrefix + id)) return;
         this.dhxWins.window(this.dhxWinsIdPrefix + id).close();
         this.dhxWins.window(this.dhxWinsIdPrefix + id).moveContentTo(this.polyObj[id]);
@@ -1730,13 +1759,13 @@ function dhtmlXLayoutObject(base, view, skin) {
         this.callEvent("onUnDock", [id]);
     };
     this._initWindows = function (id) {
-        if (!window.dhtmlXWindows)return;
+        if (!window.dhtmlXWindows) return;
         if (!this.dhxWins) {
             this.dhxWins = new dhtmlXWindows();
             this.dhxWins.setSkin(this.skin);
             this.dhxWins.setImagePath(this.imagePath);
             this.dhxWinsIdPrefix = "";
-            if (!id)return;
+            if (!id) return;
         }
         ;
         var idd = this.dhxWinsIdPrefix + id;
@@ -1761,22 +1790,22 @@ function dhtmlXLayoutObject(base, view, skin) {
         return (!this.polyObj[pId]._noHeader);
     };
     this.showPanel = function (pId) {
-        if (this.polyObj[pId] == null)return;
-        if (this.polyObj[pId]._collapsed == true)return;
+        if (this.polyObj[pId] == null) return;
+        if (this.polyObj[pId]._collapsed == true) return;
         var bar = this.polyObj[pId].childNodes[0].childNodes[0];
         bar.style.display = "";
         this.polyObj[pId]._noHeader = false;
-        if (this.skin == "dhx_web")this.polyObj[pId]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_layout_dhx_web");
+        if (this.skin == "dhx_web") this.polyObj[pId]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_layout_dhx_web");
         this.polyObj[pId].adjustContent(this.polyObj[pId].childNodes[0], this.skinParams[this.skin]["cpanel_height"]);
         this.polyObj[pId].updateNestedObjects();
     };
     this.hidePanel = function (pId) {
-        if (this.polyObj[pId] == null)return;
-        if (this.polyObj[pId]._collapsed == true)return;
+        if (this.polyObj[pId] == null) return;
+        if (this.polyObj[pId]._collapsed == true) return;
         var bar = this.polyObj[pId].childNodes[0].childNodes[0];
         bar.style.display = "none";
         this.polyObj[pId]._noHeader = true;
-        if (this.skin == "dhx_web")this.polyObj[pId]._setPadding(this.skinParams[this.skin]["cell_pading_min"], "");
+        if (this.skin == "dhx_web") this.polyObj[pId]._setPadding(this.skinParams[this.skin]["cell_pading_min"], "");
         this.polyObj[pId].adjustContent(this.polyObj[pId].childNodes[0], 0);
         this.polyObj[pId].updateNestedObjects();
     };
@@ -1788,7 +1817,7 @@ function dhtmlXLayoutObject(base, view, skin) {
     };
     this._changeCPanelText = function (pId, text) {
         var layout = that;
-        if (layout.polyObj[pId] == null)return;
+        if (layout.polyObj[pId] == null) return;
         layout.polyObj[pId].childNodes[0].childNodes[0].childNodes[0].innerHTML = text;
         if (that.dhxWins != null) {
             if (that.dhxWins.window(that.dhxWinsIdPrefix + pId) != null) {
@@ -1818,18 +1847,18 @@ function dhtmlXLayoutObject(base, view, skin) {
         return this.menu;
     };
     this.detachMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         this.cont.obj.detachMenu();
         this.setSizes();
         this.menu = null;
     };
     this.showMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         this.cont.obj.showMenu();
         this.setSizes();
     };
     this.hideMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         this.cont.obj.hideMenu();
         this.setSizes();
     };
@@ -1846,18 +1875,18 @@ function dhtmlXLayoutObject(base, view, skin) {
         return this.toolbar;
     };
     this.detachToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         this.cont.obj.detachToolbar();
         this.setSizes();
         this.toolbar = null;
     };
     this.showToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         this.cont.obj.showToolbar();
         this.setSizes();
     };
     this.hideToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         this.cont.obj.hideToolbar();
         this.setSizes();
     };
@@ -1873,18 +1902,18 @@ function dhtmlXLayoutObject(base, view, skin) {
         return this.statusbar;
     };
     this.detachStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.cont.obj.detachStatusBar();
         this.setSizes();
         this.sb = null;
     };
     this.showStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.cont.obj.showStatusBar();
         this.setSizes();
     };
     this.hideStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.cont.obj.hideStatusBar();
         this.setSizes();
     };
@@ -1895,7 +1924,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         this._progressControlGlobal(false);
     };
     this._progressControl = function (id, state) {
-        if (this.polyObj[id] == null)return;
+        if (this.polyObj[id] == null) return;
         if (this.polyObj[id]._progressCover == null) {
             var p1 = document.createElement("DIV");
             p1.className = "dhtmlxLayoutPolyProgress";
@@ -1924,7 +1953,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         this._progressCover[1].style.display = this._progressCover[0].style.display;
     };
     this._fixSize = function (pId, width, height) {
-        if (this.polyObj[pId] == null)return;
+        if (this.polyObj[pId] == null) return;
         this.polyObj[pId]._isBlockedWidth = width;
         this.polyObj[pId]._isBlockedHeight = height;
         this._fixSplitters();
@@ -2089,7 +2118,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             minHeight = that._dimension[1];
         }
         ;
-        if (inLayout == true)return ["", minWidth, minHeight];
+        if (inLayout == true) return ["", minWidth, minHeight];
         win.setMinDimension(minWidth, minHeight);
     };
     this._getNearestParents = function (resize) {
@@ -2104,7 +2133,7 @@ function dhtmlXLayoutObject(base, view, skin) {
                     if (typeof(rowData[w]) == "object") {
                         e = w;
                     } else {
-                        if (rowData[w] == id)e = w;
+                        if (rowData[w] == id) e = w;
                     }
                 }
                 ;
@@ -2149,8 +2178,8 @@ function dhtmlXLayoutObject(base, view, skin) {
         return pool;
     };
     this.setSizes = function (skipAdjust) {
-        if (!this.base.offsetParent)return;
-        if (this.cont && skipAdjust !== false)this.cont.obj.adjustContent(this.cont.obj, this._mTop, null, null, this._mBottom);
+        if (!this.base.offsetParent) return;
+        if (this.cont && skipAdjust !== false) this.cont.obj.adjustContent(this.cont.obj, this._mTop, null, null, this._mBottom);
         var xw = this.base.offsetParent.offsetWidth - this.base.offsetWidth + (this._baseWFix != null ? this._baseWFix : 0);
         var xh = this.base.offsetParent.offsetHeight - this.base.offsetHeight + (this._baseHFix != null ? this._baseHFix : 0);
         this.base.style.width = parseInt(this.base.style.width) + xw + "px";
@@ -2237,8 +2266,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
         bar._h = null;
         bar.ondblclick = null;
         bar.childNodes[4].onclick = null;
-        for (var r = 0; r < bar.childNodes.length; r++)bar.childNodes[r].onselectstart = null;
-        while (bar.childNodes.length > 0)bar.removeChild(bar.childNodes[0]);
+        for (var r = 0; r < bar.childNodes.length; r++) bar.childNodes[r].onselectstart = null;
+        while (bar.childNodes.length > 0) bar.removeChild(bar.childNodes[0]);
         bar.parentNode.removeChild(bar);
         bar = null;
         p._dhxContDestruct();
@@ -2248,8 +2277,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
         p = null;
     }
     ;
-    for (var a in this.polyObj)this.polyObj[a] = null;
-    for (var q = 0; q < this.items.length; q++)this.items[q] = null;
+    for (var a in this.polyObj) this.polyObj[a] = null;
+    for (var q = 0; q < this.items.length; q++) this.items[q] = null;
     this.polyObj = null;
     this.items = null;
     var t = this.tpl.childNodes[0];
@@ -2268,7 +2297,7 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
             r.onmousedown = null;
             r.onmouseup = null;
             r.onselectstart = null;
-            while (r.childNodes.length > 0)r.removeChild(r.childNodes[0]);
+            while (r.childNodes.length > 0) r.removeChild(r.childNodes[0]);
             r.parentNode.removeChild(r);
             r = null;
         }
@@ -2280,14 +2309,14 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     t = null;
     this.tpl.parentNode.removeChild(this.tpl);
     this.tpl = null;
-    for (var a in this.sepHor)this.sepHor[a] = null;
-    for (var a in this.sepVer)this.sepVer[a] = null;
+    for (var a in this.sepHor) this.sepHor[a] = null;
+    for (var a in this.sepVer) this.sepVer[a] = null;
     this.sepHor = null;
     this.sepVer = null;
     if (this._ha) {
         this.detachEvent(this._haEv);
         this._haEv = null;
-        while (this._ha.childNodes.length > 0)this._ha.removeChild(this._ha.childNodes[0]);
+        while (this._ha.childNodes.length > 0) this._ha.removeChild(this._ha.childNodes[0]);
         this._ha.parentNode.removeChild(this._ha);
         this._ha = null;
     }
@@ -2295,7 +2324,7 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     if (this._fa) {
         this.detachEvent(this._faEv);
         this._faEv = null;
-        while (this._fa.childNodes.length > 0)this._fa.removeChild(this._fa.childNodes[0]);
+        while (this._fa.childNodes.length > 0) this._fa.removeChild(this._fa.childNodes[0]);
         this._fa.parentNode.removeChild(this._fa);
         this._fa = null;
     }
@@ -2330,7 +2359,7 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     this.tplSizes = null;
     this._CPanelBtnsWidth = null;
     this._CPanelHeight = null;
-    if (this.sizer.parentNode)this.sizer.parentNode.removeChild(this.sizer);
+    if (this.sizer.parentNode) this.sizer.parentNode.removeChild(this.sizer);
     this.sizer = null;
     this._alterSizes = null;
     this._attachSizer = null;
@@ -2466,7 +2495,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     this.detachAllEvents();
     this.detachAllEvents = null;
 };
-dhtmlXLayoutObject.prototype.tplData = {"1C": '<layout><autosize hor="a" ver="a" rows="1" cols="1"/><table data="a"/><row><cell obj="a" wh="1,1" resize="ver" neighbors="a"/></row></layout>',
+dhtmlXLayoutObject.prototype.tplData = {
+    "1C": '<layout><autosize hor="a" ver="a" rows="1" cols="1"/><table data="a"/><row><cell obj="a" wh="1,1" resize="ver" neighbors="a"/></row></layout>',
     "2E": '<layout><autosize hor="a;b" ver="b" rows="2" cols="1"/><table data="a;b"/><row><cell obj="a" wh="1,2" resize="ver" neighbors="a;b"/></row><row sep="true"><cell sep="hor" top="a" bottom="b" dblclick="a"/></row><row><cell obj="b" wh="1,2" resize="ver" neighbors="a;b"/></row></layout>',
     "2U": '<layout><autosize hor="b" ver="a;b" rows="1" cols="2"/><table data="a,b"/><row><cell obj="a" wh="2,1" resize="hor" neighbors="a;b"/><cell sep="ver" left="a" right="b"/><cell obj="b" wh="2,1" resize="hor" neighbors="a;b"/></row></layout>',
 
@@ -2487,7 +2517,8 @@ dhtmlXLayoutObject.prototype.tplData = {"1C": '<layout><autosize hor="a" ver="a"
 
     "6I": '<layout><autosize hor="a;e;f" ver="f" rows="3" cols="4"/><table data="a,a,a,a;b,c,d,e;f,f,f,f"/><row><cell obj="a" wh="1,3" resize="ver" neighbors="a;b,c,d,e;f" colspan="7"/></row><row sep="true"><cell sep="hor" top="a" bottom="b,c,d,e;f" dblclick="a" colspan="7"/></row><row><cell obj="b" wh="4,3" resize="hor" neighbors="b;c;d;e"/><cell sep="ver" left="b" right="c;d;e" dblclick="b"/><cell obj="c" wh="4,3" resize="hor" neighbors="b;c;d;e"/><cell sep="ver" left="b;c" right="d;e" dblclick="c"/><cell obj="d" wh="4,3" resize="hor" neighbors="b;c;d;e"/><cell sep="ver" left="b;c;d" right="e" dblclick="d"/><cell obj="e" wh="4,3" resize="hor" neighbors="b;c;d;e"/></row><row sep="true"><cell sep="hor" top="a;b,c,d,e" bottom="f" dblclick="f" colspan="7"/></row><row><cell obj="f" wh="1,3" resize="ver" neighbors="a;b,c,d,e;f" colspan="7"/></row></layout>'
 };
-dhtmlXLayoutObject.prototype._availAutoSize = {"1C_hor": new Array("a"),
+dhtmlXLayoutObject.prototype._availAutoSize = {
+    "1C_hor": new Array("a"),
     "1C_ver": new Array("a"),
     "2E_hor": new Array("a;b"),
     "2E_ver": new Array("a", "b"),
@@ -2521,7 +2552,7 @@ dhtmlXLayoutObject.prototype._availAutoSize = {"1C_hor": new Array("a"),
     "6I_ver": new Array("a", "b;c;d;e", "f")
 };
 dhtmlXLayoutObject.prototype.setCollapsedText = function (cell, text) {
-    if (!this.polyObj[cell])return;
+    if (!this.polyObj[cell]) return;
     var bar = this.polyObj[cell].childNodes[0].childNodes[0];
     if (bar.childNodes[bar.childNodes.length - 1]._ct === true) {
         var p = bar.childNodes[bar.childNodes.length - 1];
@@ -2535,45 +2566,49 @@ dhtmlXLayoutObject.prototype.setCollapsedText = function (cell, text) {
     p.innerHTML = text;
     bar = null;
 };
-dhtmlXLayoutObject.prototype.i18n = {dhxcontalert: "dhtmlxcontainer.js is missed on the page",
+dhtmlXLayoutObject.prototype.i18n = {
+    dhxcontalert: "dhtmlxcontainer.js is missed on the page",
     collapse: "Collapse",
     expand: "Expand",
     dock: "Dock",
     undock: "UnDock"
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXLayoutObject", {_init: function (obj) {
-        return [obj.parent, obj.pattern, obj.skin];
-    },
+    dhtmlx.extend_api("dhtmlXLayoutObject", {
+        _init: function (obj) {
+            return [obj.parent, obj.pattern, obj.skin];
+        },
         image_path: "setImagePath",
         effect: "_effect",
         cells: "_cells",
         autosize: "_autosize"
-    }, {_cells: function (arr) {
-        for (var q = 0; q < arr.length; q++) {
-            var data = arr[q];
-            var cell = this.cells(data.id);
-            if (cell) {
-                if (data.height)cell.setHeight(data.height);
-                if (data.width)cell.setWidth(data.width);
-                if (data.text)cell.setText(data.text);
-                if (data.collapse)cell.collapse();
-                if (data.fix_size)cell.fixSize(data.fix_size[0], data.fix_size[1]);
-                if (data.header === false)cell.hideHeader();
+    }, {
+        _cells: function (arr) {
+            for (var q = 0; q < arr.length; q++) {
+                var data = arr[q];
+                var cell = this.cells(data.id);
+                if (cell) {
+                    if (data.height) cell.setHeight(data.height);
+                    if (data.width) cell.setWidth(data.width);
+                    if (data.text) cell.setText(data.text);
+                    if (data.collapse) cell.collapse();
+                    if (data.fix_size) cell.fixSize(data.fix_size[0], data.fix_size[1]);
+                    if (data.header === false) cell.hideHeader();
+                }
             }
-        }
-    },
+        },
         _autosize: function (arr) {
             this.setAutoSize(arr[0], arr[1]);
         },
         _effect: function (data) {
-            if (data.collapse)this.setEffect("collapse", data.collapse);
-            if (data.resize)this.setEffect("resize", data.resize);
-            if (data.highlight)this.setEffect("highlight", data.highlight);
-        }});
+            if (data.collapse) this.setEffect("collapse", data.collapse);
+            if (data.resize) this.setEffect("resize", data.resize);
+            if (data.highlight) this.setEffect("highlight", data.highlight);
+        }
+    });
 })();
 dhtmlXLayoutObject.prototype.attachHeader = function (obj) {
-    if (this._ha)return;
+    if (this._ha) return;
     if (typeof(obj) != "object") obj = document.getElementById(obj);
     var ofsH = obj.offsetHeight + (this.skin == "dhx_web" ? 9 : 2) + 2;
     this.cont.obj._offsetTop = ofsH;
@@ -2592,7 +2627,7 @@ dhtmlXLayoutObject.prototype.attachHeader = function (obj) {
     });
 };
 dhtmlXLayoutObject.prototype.attachFooter = function (obj) {
-    if (this._fa)return;
+    if (this._fa) return;
     if (typeof(obj) != "object") obj = document.getElementById(obj);
     var ofsH = obj.offsetHeight + (this.skin == "dhx_web" ? 9 : 2) - 2;
     this.cont.obj._offsetHeight = this.cont.obj._offsetHeight - ofsH;

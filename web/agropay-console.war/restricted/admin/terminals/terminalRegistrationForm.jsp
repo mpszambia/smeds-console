@@ -59,7 +59,8 @@
 <body onload="refreshForm();">
 <sql:setDataSource dataSource="jdbc/ads"/>
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="actions/actionRegisterTerminal.jsp" name="registerTerminalForm" id="registerTerminalForm" class="mpsform">
+    <form method="POST" action="actions/actionRegisterTerminal.jsp" name="registerTerminalForm"
+          id="registerTerminalForm" class="mpsform">
         <input type="hidden" name="locationName" value="${location}"/>
         <input type="hidden" name="carrierName" value=""/>
         <input type="hidden" name="terminalIsRegistered" id="terminalIsRegistered" value="false"/>
@@ -81,7 +82,7 @@
             <tr>
                 <%--Terminal details here--%>
                 <td width="33%" valign="top">
-                   
+
                     <%--this section is displayed if the terminal already exists within the system--%>
                     <div id="terminalDataPage">
                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
@@ -101,7 +102,7 @@
                                                id="imei"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
 
                                 </tr>
@@ -128,7 +129,7 @@
                         </FIELDSET>
                     </div>
 
-                <%--Driver details here--%>
+                    <%--Driver details here--%>
             </tr>
         </table>
     </form>
@@ -137,7 +138,7 @@
 </body>
 <script>
 
-    function setCarrierName(field){
+    function setCarrierName(field) {
         var carrierNameField = document.getElementById("carrierName");
         carrierNameField.value = field.options[field.selectedIndex].text;
     }
@@ -153,7 +154,7 @@
                 if (ajaxRequest.readyState == 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
-                    processVehicleSearchOutcome(xml,terminalRegistration)
+                    processVehicleSearchOutcome(xml, terminalRegistration)
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -187,7 +188,7 @@
             setFormSpanFieldValue('r_grossWeight', tokens[9]);
             setFormSpanFieldValue('r_createdOn', tokens[11]);
 
-        }else if(committed == 'true'){
+        } else if (committed == 'true') {
             //provide feedback to user
             terminalDataPage = document.getElementById("terminalDataPage");
             terminalSearchMessageBoard = document.getElementById("terminalSearchMessageBoard");
@@ -195,7 +196,7 @@
             terminalSearchMessageBoard.style.display = "block";
             terminalDataPage.style.display = "block";
 
-        }else {
+        } else {
             //provide feedback to user
             terminalSearchForm = document.getElementById("terminalSearchForm");
             var newTruckIdField = document.getElementById("newTruckId");

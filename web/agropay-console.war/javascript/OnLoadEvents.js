@@ -96,7 +96,8 @@ var BrowserDetect = {
             subString: "Chrome",
             identity: "Chrome"
         },
-        {    string: navigator.userAgent,
+        {
+            string: navigator.userAgent,
             subString: "OmniWeb",
             versionSearch: "OmniWeb/",
             identity: "OmniWeb"
@@ -199,9 +200,9 @@ function addLoadEvent(func) {
     }
 }
 
- addLoadEvent(function() {
- remCookie();
- });
+addLoadEvent(function () {
+    remCookie();
+});
 
 function onIndexLoad(context) {
     remCookie(context);

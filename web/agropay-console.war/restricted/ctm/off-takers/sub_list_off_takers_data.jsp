@@ -19,8 +19,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -44,7 +44,7 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String organizationQuery = "SELECT o.*, COUNT(l.locationId) AS outlets " +
                 " FROM organizations o, locations l " +
-                " where o.organizationType = '"+ OrganizationType.COMMODITY_TRADER.getType()+"'" +
+                " where o.organizationType = '" + OrganizationType.COMMODITY_TRADER.getType() + "'" +
                 " AND l.parentOrganizationId = o.organizationId " +
                 " GROUP BY o.organizationCode ";
         String userConstraint = "";
@@ -78,9 +78,9 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationQuery);
         long organizationId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         String organizationName, description, organizationCode;
-        Float outlets  = null;
+        Float outlets = null;
         String contextPath = application.getContextPath();
         Boolean active;
         String img = null;

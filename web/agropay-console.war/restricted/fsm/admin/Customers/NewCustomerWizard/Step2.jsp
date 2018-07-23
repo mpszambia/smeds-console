@@ -27,7 +27,9 @@
     <script language="javascript">
         var alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
 
-        function document.onkeydown()
+        function document
+
+        .onkeydown()
         {
             var ev = window.event;
             var key = ev.keyCode;
@@ -38,8 +40,6 @@
                 next();
             }
         }
-
-
 
 
         function next() {
@@ -121,14 +121,16 @@
                         <td colspan="2">
                             <b>This Customer needs to be assigned a priority.</b>
                             <br>
-                            Select Customer priority from the list below, with 3 being the highest, and 1 being the lowest.
+                            Select Customer priority from the list below, with 3 being the highest, and 1 being the
+                            lowest.
                             <br><br>
                         </td>
                     </tr>
                     <tr>
                         <td width="30%" align="right">
                             <label id="customerLabel"
-                                   for="customerName">Customer Name:<font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                   for="customerName">Customer Name:<font color="#FF0000" size="1"><b><font
+                                    size="1">*</font></b></font>&nbsp;</label></td>
                         <td width="70%" align="left">
                             <input type="text"
                                    name="customerName"
@@ -142,13 +144,14 @@
                     <tr>
                         <td width="25%" align="right">
                             <label id="priorityLabel"
-                                   for="priority">Customer Priority: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                   for="priority">Customer Priority: <font color="#FF0000" size="1"><b><font
+                                    size="1">*</font></b></font>&nbsp;</label></td>
                         <td>
                             <select style="width:100px" id="priority" name="priority" size="1">
-                                <option value="0" >Select Priority</option>
-                                <option value="1" >Priority 1</option>
-                                <option value="2" >Priority 2</option>
-                                <option value="3" >Priority 3</option>
+                                <option value="0">Select Priority</option>
+                                <option value="1">Priority 1</option>
+                                <option value="2">Priority 2</option>
+                                <option value="3">Priority 3</option>
                             </select>
                         </td>
                     </tr>

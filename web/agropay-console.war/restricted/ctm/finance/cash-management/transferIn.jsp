@@ -30,29 +30,29 @@
     long locationId = -1;
 
 
-        OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
-        Role currentRole = currentUser.getRole();
-        if (currentRole != null && currentRole.getRoleId() > 0) {
-            hasCashBox = currentRole.isCashBoxRequired();
-            managesVault = currentRole.isManagesVault();
-        }
+    OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
+    Role currentRole = currentUser.getRole();
+    if (currentRole != null && currentRole.getRoleId() > 0) {
+        hasCashBox = currentRole.isCashBoxRequired();
+        managesVault = currentRole.isManagesVault();
+    }
 
-        module = request.getParameter("module");
-        module = (module != null ? module : "");
-        locationId = currentUser.getLocationId();
-        Location location = currentUser.getLocation();
-        pageContext.setAttribute("currentLocation", location);
-        Double cashBoxTotal = Double.valueOf("0");
-        OrganizationVault vault = null;
-        if (managesVault) {
-            Long organizationId = currentUser.getOrganizationId();
-            RestResponse<OrganizationVault> organizationVaultRestResponse = organizationResource.getOrganizationVault(organizationId.intValue());
-            if (organizationVaultRestResponse.isSuccess()) {
-                vault = organizationVaultRestResponse.getPayload();
-                availableCash = vault.getAccountBalance();
+    module = request.getParameter("module");
+    module = (module != null ? module : "");
+    locationId = currentUser.getLocationId();
+    Location location = currentUser.getLocation();
+    pageContext.setAttribute("currentLocation", location);
+    Double cashBoxTotal = Double.valueOf("0");
+    OrganizationVault vault = null;
+    if (managesVault) {
+        Long organizationId = currentUser.getOrganizationId();
+        RestResponse<OrganizationVault> organizationVaultRestResponse = organizationResource.getOrganizationVault(organizationId.intValue());
+        if (organizationVaultRestResponse.isSuccess()) {
+            vault = organizationVaultRestResponse.getPayload();
+            availableCash = vault.getAccountBalance();
 
-            }
         }
+    }
     pageContext.setAttribute("locationId", locationId);
     pageContext.setAttribute("module", module);
     pageContext.setAttribute("currentUser", currentUser);
@@ -427,7 +427,8 @@
                                                     <c:when test="${isBranchOnline && module==offlineModuleName}">
                                                         <tr>
                                                             <td>&nbsp;Cash Box transfer funds in: <i>Location is
-                                                                online. Cash receipts can only be performed by the Branch Manager.</i>
+                                                                online. Cash receipts can only be performed by the
+                                                                Branch Manager.</i>
                                                             </td>
                                                         </tr>
                                                     </c:when>
@@ -436,7 +437,8 @@
                                                             <c:when test="${!isBranchOnline && module!=offlineModuleName}">
                                                                 <tr>
                                                                     <td>&nbsp;Cash Box funds transfer. <i>Location is
-                                                                        offline. Cash box cash transfers can only be performed by the Hub.</i>
+                                                                        offline. Cash box cash transfers can only be
+                                                                        performed by the Hub.</i>
                                                                     </td>
                                                                 </tr>
                                                             </c:when>
@@ -447,7 +449,9 @@
                                                                                 <%-- Display list of pending requests --%>
                                                                             <table cellpadding="2" cellspacing="5">
                                                                                 <tr class="tableHeading1">
-                                                                                    <td colspan="3">Transfer-In Pending Transactions</td>
+                                                                                    <td colspan="3">Transfer-In Pending
+                                                                                        Transactions
+                                                                                    </td>
                                                                                 </tr>
                                                                                 <tr class="tableHeading2">
                                                                                     <td>Requester</td>
@@ -460,7 +464,8 @@
                                                                                         <c:choose>
                                                                                             <c:when test="${(managesVault && !hasCashBox) || module==offlineModuleName}">
                                                                                                 <%--'Branch Manager'--%>
-                                                                                                <sql:query var="pendingRequestData">
+                                                                                                <sql:query
+                                                                                                        var="pendingRequestData">
                                                                                                     SELECT u.firstName,u.lastName,r.requestId,r.vaultId,r.cashBoxId,r.amountRequested,r.requestType,r.dateRequested
                                                                                                     FROM cash_management_requests r
                                                                                                     JOIN users u ON r.cashBoxId = u.userId
@@ -470,16 +475,20 @@
                                                                                                     AND vaultId = ?
                                                                                                     AND requestType in ( ?,?)
                                                                                                     ORDER BY r.dateRequested DESC
-                                                                                                    <sql:param value="${locationId}"/>
-                                                                                                    <sql:param value="${TRANSFER_IN}"/>
-                                                                                                    <sql:param value="${MANAGER_VAULT_TRANSFER_IN}"/>
+                                                                                                    <sql:param
+                                                                                                            value="${locationId}"/>
+                                                                                                    <sql:param
+                                                                                                            value="${TRANSFER_IN}"/>
+                                                                                                    <sql:param
+                                                                                                            value="${MANAGER_VAULT_TRANSFER_IN}"/>
                                                                                                 </sql:query>
                                                                                             </c:when>
                                                                                             <c:otherwise>
                                                                                                 <c:choose>
                                                                                                     <c:when test="${managesVault && hasCashBox}">
                                                                                                         <%--'Lead consultant'--%>
-                                                                                                        <sql:query var="pendingRequestData">
+                                                                                                        <sql:query
+                                                                                                                var="pendingRequestData">
                                                                                                             SELECT u.firstName,u.lastName,r.requestId,r.vaultId,r.cashBoxId,r.amountRequested,r.requestType,r.dateRequested
                                                                                                             FROM cash_management_requests r
                                                                                                             JOIN users u ON r.cashBoxId = u.userId
@@ -489,16 +498,20 @@
                                                                                                             AND cashBoxId = ?
                                                                                                             AND requestType IN (?,?)
                                                                                                             ORDER BY r.dateRequested DESC
-                                                                                                            <sql:param value="${currentUser.userId}"/>
-                                                                                                            <sql:param value="${TRANSFER_OUT}"/>
-                                                                                                            <sql:param value="${MANAGER_VAULT_TRANSFER_OUT}"/>
+                                                                                                            <sql:param
+                                                                                                                    value="${currentUser.userId}"/>
+                                                                                                            <sql:param
+                                                                                                                    value="${TRANSFER_OUT}"/>
+                                                                                                            <sql:param
+                                                                                                                    value="${MANAGER_VAULT_TRANSFER_OUT}"/>
                                                                                                         </sql:query>
                                                                                                     </c:when>
                                                                                                     <c:otherwise>
                                                                                                         <c:choose>
                                                                                                             <c:when test="${!managesVault && hasCashBox}">
                                                                                                                 <%--'consultant', should only see in-branch figures--%>
-                                                                                                                <sql:query var="pendingRequestData">
+                                                                                                                <sql:query
+                                                                                                                        var="pendingRequestData">
                                                                                                                     SELECT u.firstName,u.lastName,r.requestId,r.vaultId,r.cashBoxId,r.amountRequested,r.requestType,r.dateRequested
                                                                                                                     FROM cash_management_requests r
                                                                                                                     JOIN users u ON r.requestedBy = u.userId
@@ -508,8 +521,10 @@
                                                                                                                     AND cashBoxId = ?
                                                                                                                     AND requestType IN (?)
                                                                                                                     ORDER BY r.dateRequested DESC
-                                                                                                                    <sql:param value="${currentUser.userId}"/>
-                                                                                                                    <sql:param value="${TRANSFER_OUT}"/>
+                                                                                                                    <sql:param
+                                                                                                                            value="${currentUser.userId}"/>
+                                                                                                                    <sql:param
+                                                                                                                            value="${TRANSFER_OUT}"/>
                                                                                                                 </sql:query>
                                                                                                             </c:when>
                                                                                                         </c:choose>
@@ -520,32 +535,40 @@
 
                                                                                         <c:if test="${managesVault || module==offlineModuleName}">
                                                                                             <%--I am a 'manager': display consultant name,amount, date requested--%>
-                                                                                            <c:forEach items="${pendingRequestData.rows}" var="pendingRequest">
-                                                                                                <c:set var="requestType" value="${pendingRequest.requestType}" scope="request"/>
+                                                                                            <c:forEach
+                                                                                                    items="${pendingRequestData.rows}"
+                                                                                                    var="pendingRequest">
+                                                                                                <c:set var="requestType"
+                                                                                                       value="${pendingRequest.requestType}"
+                                                                                                       scope="request"/>
                                                                                                 <%
                                                                                                     String requestType = (String) request.getAttribute("requestType");
                                                                                                     CashManagementRequestType type = CashManagementRequestType.fromValue(requestType);
                                                                                                 %>
                                                                                                 <tr id="tr${pendingRequest.requestId}">
-                                                                                                    <td><label>&nbsp;<c:out
-                                                                                                            value="${pendingRequest.firstName} ${pendingRequest.lastName}"/></label>
+                                                                                                    <td>
+                                                                                                        <label>&nbsp;<c:out
+                                                                                                                value="${pendingRequest.firstName} ${pendingRequest.lastName}"/></label>
                                                                                                     </td>
-                                                                                                    <td><label style="position:relative;"
-                                                                                                               id="label${pendingRequest.requestId}">
+                                                                                                    <td><label
+                                                                                                            style="position:relative;"
+                                                                                                            id="label${pendingRequest.requestId}">
                                                                                                         <a style="cursor: hand;float:none;"
                                                                                                            onclick="displayRequestDetails('${pendingRequest.requestId}')"
                                                                                                            title="Click here to view transfer-in request details">
                                                                                                             <fmt:formatNumber
                                                                                                                     value="${pendingRequest.amountRequested}"
                                                                                                                     type="currency"
-                                                                                                                    currencySymbol="K"/></a> </label>
+                                                                                                                    currencySymbol="K"/></a>
+                                                                                                    </label>
                                                                                                     </td>
                                                                                                     <td>
                                                                                                         <label id="label${pendingRequest.requestId}"><%=type%>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <td><label style="position:relative;"
-                                                                                                               id="label${pendingRequest.requestId}"><fmt:formatDate
+                                                                                                    <td><label
+                                                                                                            style="position:relative;"
+                                                                                                            id="label${pendingRequest.requestId}"><fmt:formatDate
                                                                                                             value="${pendingRequest.dateRequested}"
                                                                                                             pattern="${dateFormat}"/> </label>
                                                                                                     </td>
@@ -554,16 +577,22 @@
                                                                                         </c:if>
                                                                                         <c:if test="${!managesVault && hasCashBox}">
                                                                                             <%--I am a consultant: display amount,date requested,--%>
-                                                                                            <c:forEach items="${pendingRequestData.rows}" var="pendingRequest">
-                                                                                                <c:set var="requestType" value="${pendingRequest.requestType}" scope="request"/>
+                                                                                            <c:forEach
+                                                                                                    items="${pendingRequestData.rows}"
+                                                                                                    var="pendingRequest">
+                                                                                                <c:set var="requestType"
+                                                                                                       value="${pendingRequest.requestType}"
+                                                                                                       scope="request"/>
                                                                                                 <%
                                                                                                     String requestType = (String) request.getAttribute("requestType");
                                                                                                     CashManagementRequestType type = CashManagementRequestType.fromValue(requestType);
                                                                                                 %>
                                                                                                 <tr id="tr${pendingRequest.requestId}">
-                                                                                                    <td>&nbsp;${pendingRequest.firstName} ${pendingRequest.lastName}
+                                                                                                    <td>
+                                                                                                        &nbsp;${pendingRequest.firstName} ${pendingRequest.lastName}
                                                                                                     </td>
-                                                                                                    <td><label id="label${pendingRequest.requestId}">
+                                                                                                    <td><label
+                                                                                                            id="label${pendingRequest.requestId}">
                                                                                                         <a style="cursor: hand;"
                                                                                                            onclick="displayRequestDetails('${pendingRequest.requestId}')"
                                                                                                            title="Click here view transfer-in request details"><fmt:formatNumber
@@ -575,7 +604,8 @@
                                                                                                         <label id="label${pendingRequest.requestId}"><%= type %>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <td><label id="label${pendingRequest.requestId}"><fmt:formatDate
+                                                                                                    <td><label
+                                                                                                            id="label${pendingRequest.requestId}"><fmt:formatDate
                                                                                                             value="${pendingRequest.dateRequested}"
                                                                                                             pattern="${dateFormat}"/> </label>
                                                                                                     </td>
@@ -591,12 +621,16 @@
                                                                             <%--Display request details--%>
                                                                         <fieldset id="requestDetails"
                                                                                   style="vertical-align:top;width:100%;height:auto;margin-left:8pt;display:none">
-                                                                            <legend><label><a onclick="hideRequestDetails();" title="Click to hide details"
-                                                                                              style="cursor: hand;">Request Details</a></label></legend>
+                                                                            <legend><label><a
+                                                                                    onclick="hideRequestDetails();"
+                                                                                    title="Click to hide details"
+                                                                                    style="cursor: hand;">Request
+                                                                                Details</a></label></legend>
                                                                             <table cellspacing="3">
                                                                                 <tr>
                                                                                     <td align="right">
-                                                                                        <label><font size="1" face="Tahoma"><b>Cashbox:&nbsp;&nbsp;</b></font></label>
+                                                                                        <label><font size="1"
+                                                                                                     face="Tahoma"><b>Cashbox:&nbsp;&nbsp;</b></font></label>
                                                                                     </td>
                                                                                     <td style="min-width:100px">
                                                                                         <label style="position:relative;"
@@ -605,7 +639,9 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td align="right">
-                                                                                        <label><font size="1" face="Tahoma"><b>Requested By:&nbsp;&nbsp;</b></font></label>
+                                                                                        <label><font size="1"
+                                                                                                     face="Tahoma"><b>Requested
+                                                                                            By:&nbsp;&nbsp;</b></font></label>
                                                                                     </td>
                                                                                     <td>
                                                                                         <label style="position:relative;"
@@ -614,7 +650,9 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td align="right">
-                                                                                        <label><font size="1" face="Tahoma"><b>Request Type:&nbsp;&nbsp;</b></font></label>
+                                                                                        <label><font size="1"
+                                                                                                     face="Tahoma"><b>Request
+                                                                                            Type:&nbsp;&nbsp;</b></font></label>
                                                                                     </td>
                                                                                     <td>
                                                                                         <label style="position:relative;"
@@ -623,7 +661,8 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td align="right">
-                                                                                        <label><font size="1" face="Tahoma"><b>Amount:&nbsp;&nbsp;</b></font></label>
+                                                                                        <label><font size="1"
+                                                                                                     face="Tahoma"><b>Amount:&nbsp;&nbsp;</b></font></label>
                                                                                     </td>
                                                                                     <td>
                                                                                         <label style="position:relative;"
@@ -636,13 +675,20 @@
                                                                                 </tr>
 
                                                                                 <tr id="commands">
-                                                                                    <td><input type="hidden" id="requestId" name="requestId"></td>
-                                                                                    <td align="center"><input type="submit" id="btnAccept"
-                                                                                                              name="btnAccept"
-                                                                                                              value="Accept" style="width:75px"
-                                                                                                              onclick="processRequest(this.id);"/>
-                                                                                        <input type="submit" id="btnReject" name="btnReject"
-                                                                                               value="Reject" style="width:75px"
+                                                                                    <td><input type="hidden"
+                                                                                               id="requestId"
+                                                                                               name="requestId"></td>
+                                                                                    <td align="center"><input
+                                                                                            type="submit" id="btnAccept"
+                                                                                            name="btnAccept"
+                                                                                            value="Accept"
+                                                                                            style="width:75px"
+                                                                                            onclick="processRequest(this.id);"/>
+                                                                                        <input type="submit"
+                                                                                               id="btnReject"
+                                                                                               name="btnReject"
+                                                                                               value="Reject"
+                                                                                               style="width:75px"
                                                                                                onclick="processRequest(this.id);"/>
                                                                                     </td>
                                                                                 </tr>
@@ -688,7 +734,8 @@
                                                                                 <td>&nbsp;</td>
                                                                                 <td>&nbsp;</td>
                                                                                 <td>&nbsp;</td>
-                                                                                <td align="right"><label><b>Decentralized: </b></label></td>
+                                                                                <td align="right"><label><b>Decentralized: </b></label>
+                                                                                </td>
                                                                                 <td>
                                                                                     <c:choose>
                                                                                         <c:when test="${currentLocation.decentralized}">
@@ -705,37 +752,44 @@
                                                                                 <td>&nbsp;</td>
                                                                                 <td>&nbsp;</td>
                                                                                 <td width="150px" align="right">
-                                                                                    <label><b>Branch Opening Balance:</b></label>
+                                                                                    <label><b>Branch Opening
+                                                                                        Balance:</b></label>
                                                                                 </td>
                                                                                 <td width="100px"><label
-                                                                                        ><fmt:formatNumber
+                                                                                ><fmt:formatNumber
                                                                                         type="currency"
                                                                                         currencySymbol="K"
-                                                                                        value="${openingBalance}"/></label></td>
+                                                                                        value="${openingBalance}"/></label>
+                                                                                </td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td>&nbsp;</td>
                                                                                 <td>&nbsp;</td>
                                                                                 <td>&nbsp;</td>
                                                                                 <td width="150px" align="right">
-                                                                                    <label><b>Vault Available cash:</b> </label>
-                                                                                    <input type="hidden" id="locationCash" value="<fmt:formatNumber
+                                                                                    <label><b>Vault Available cash:</b>
+                                                                                    </label>
+                                                                                    <input type="hidden"
+                                                                                           id="locationCash" value="<fmt:formatNumber
                                                     value="${availableCash}"/>"/>
                                                                                 </td>
                                                                                 <td width="100px"><label
                                                                                         id="availableCash"><fmt:formatNumber
                                                                                         type="currency"
                                                                                         currencySymbol="K"
-                                                                                        value="${availableCash}"/></label></td>
+                                                                                        value="${availableCash}"/></label>
+                                                                                </td>
 
                                                                             </tr>
                                                                             <c:choose>
                                                                                 <c:when test="${branchIsClosed}">
                                                                                     <tr>
-                                                                                        <td>&nbsp;Cash Box transfer funds out: <i>Location
-                                                                                            is
-                                                                                            closed. No Cash Receipts can take place
-                                                                                            today.</i>
+                                                                                        <td>&nbsp;Cash Box transfer
+                                                                                            funds out: <i>Location
+                                                                                                is
+                                                                                                closed. No Cash Receipts
+                                                                                                can take place
+                                                                                                today.</i>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </c:when>
@@ -744,23 +798,27 @@
                                                                                         <tr>
                                                                                             <td colspan="5">
                                                                                                 <div style="overflow:auto; height:200px;min-width:300px;width:100%;">
-                                                                                                    <table cellpadding="2" cellspacing="5">
+                                                                                                    <table cellpadding="2"
+                                                                                                           cellspacing="5">
                                                                                                         <c:choose>
                                                                                                             <c:when test="${currentLocation.decentralized}">
                                                                                                                 <c:choose>
                                                                                                                     <c:when test="${(managesVault && !hasCashBox) || module==offlineModuleName}">
-                                                                                                                        <sql:query var="cashBoxData">
+                                                                                                                        <sql:query
+                                                                                                                                var="cashBoxData">
                                                                                                                             SELECT u.firstName,u.lastName,u.username,tcbx.* FROM transfers_cash_box tcbx,users u
                                                                                                                             WHERE u.userId = tcbx.consultantId AND u.locationId = tcbx.locationId
                                                                                                                             AND u.locationId = ?
                                                                                                                             AND u.latest = true AND u.active = true AND tcbx.latest = true AND tcbx.active = true ORDER BY u.firstName,u.lastName,u.userName;
-                                                                                                                            <sql:param value="${locationId}"/>
+                                                                                                                            <sql:param
+                                                                                                                                    value="${locationId}"/>
                                                                                                                         </sql:query>
                                                                                                                     </c:when>
                                                                                                                     <c:otherwise>
                                                                                                                         <c:choose>
                                                                                                                             <c:when test="${hasCashBox}">
-                                                                                                                                <sql:query var="cashBoxData">
+                                                                                                                                <sql:query
+                                                                                                                                        var="cashBoxData">
                                                                                                                                     SELECT u.firstName,u.lastName,u.username,tcbx.* FROM transfers_cash_box tcbx,users u
                                                                                                                                     WHERE u.userId = tcbx.consultantId AND u.locationId = tcbx.locationId
                                                                                                                                     AND u.locationId = ?
@@ -768,7 +826,8 @@
                                                                                                                                     AND u.latest = true AND u.active = true AND tcbx.latest = true AND tcbx.active = true ORDER BY u.firstName,u.lastName,u.userName;
                                                                                                                                     <sql:param
                                                                                                                                             value="${currentUser.locationId}"/>
-                                                                                                                                    <sql:param value="${currentUser.userId}"/>
+                                                                                                                                    <sql:param
+                                                                                                                                            value="${currentUser.userId}"/>
                                                                                                                                 </sql:query>
                                                                                                                             </c:when>
                                                                                                                         </c:choose>
@@ -776,19 +835,24 @@
                                                                                                                 </c:choose>
 
 
-                                                                                                                <c:forEach items="${cashBoxData.rows}" var="cashBox">
+                                                                                                                <c:forEach
+                                                                                                                        items="${cashBoxData.rows}"
+                                                                                                                        var="cashBox">
                                                                                                                     <tr>
-                                                                                                                        <td>&nbsp;${cashBox.firstName} ${cashBox.lastName}</td>
-                                                                                                                        <td><a
-                                                                                                                                style="cursor: hand;"
-                                                                                                                                onclick="displayCashBoxSummary('${cashBox.consultantId}','${cashBox.cashBoxType}');"
-                                                                                                                                title="Click here to display ${cashBox.firstName} ${cashBox.lastName}'s  ${cashBox.cashBoxType} cash box summary.">${cashBox.cashBoxType}</a>
+                                                                                                                        <td>
+                                                                                                                            &nbsp;${cashBox.firstName} ${cashBox.lastName}</td>
+                                                                                                                        <td>
+                                                                                                                            <a
+                                                                                                                                    style="cursor: hand;"
+                                                                                                                                    onclick="displayCashBoxSummary('${cashBox.consultantId}','${cashBox.cashBoxType}');"
+                                                                                                                                    title="Click here to display ${cashBox.firstName} ${cashBox.lastName}'s  ${cashBox.cashBoxType} cash box summary.">${cashBox.cashBoxType}</a>
                                                                                                                         </td>
-                                                                                                                        <td><label style="position:relative;"
+                                                                                                                        <td>
+                                                                                                                            <label style="position:relative;"
                                                                                                                                    id="label${cashBox.consultantId}"><fmt:formatNumber
-                                                                                                                                value="${cashBox.availableCash}"
-                                                                                                                                type="currency"
-                                                                                                                                currencySymbol="K"/> </label>
+                                                                                                                                    value="${cashBox.availableCash}"
+                                                                                                                                    type="currency"
+                                                                                                                                    currencySymbol="K"/> </label>
                                                                                                                         </td>
                                                                                                                     </tr>
 
@@ -796,24 +860,30 @@
                                                                                                                 </c:forEach>
                                                                                                             </c:when>
                                                                                                             <c:otherwise>
-                                                                                                                <sql:query var="cashBoxData">
+                                                                                                                <sql:query
+                                                                                                                        var="cashBoxData">
                                                                                                                     SELECT u.firstName,u.lastName,u.username,tcbx.* FROM transfers_cash_box tcbx,users u
                                                                                                                     WHERE u.userId = tcbx.consultantId AND u.locationId = tcbx.locationId
                                                                                                                     AND u.locationId = ?
                                                                                                                     AND u.latest = true AND u.active = true AND tcbx.latest = true AND tcbx.active = true ORDER BY u.firstName,u.lastName,u.userName;
-                                                                                                                    <sql:param value="${currentUser.locationId}"/>
+                                                                                                                    <sql:param
+                                                                                                                            value="${currentUser.locationId}"/>
                                                                                                                 </sql:query>
-                                                                                                                <c:forEach items="${cashBoxData.rows}" var="cashBox">
+                                                                                                                <c:forEach
+                                                                                                                        items="${cashBoxData.rows}"
+                                                                                                                        var="cashBox">
                                                                                                                     <tr>
-                                                                                                                        <td>&nbsp;<label
+                                                                                                                        <td>
+                                                                                                                            &nbsp;<label
                                                                                                                                 title="Location not under decentralized cash management">${cashBox.firstName} ${cashBox.lastName}</label>
 
                                                                                                                         </td>
-                                                                                                                        <td><label style="position:relative;"
+                                                                                                                        <td>
+                                                                                                                            <label style="position:relative;"
                                                                                                                                    id="label${cashBox.consultantId}"><fmt:formatNumber
-                                                                                                                                value="${cashBox.availableCash}"
-                                                                                                                                type="currency"
-                                                                                                                                currencySymbol="K"/> </label>
+                                                                                                                                    value="${cashBox.availableCash}"
+                                                                                                                                    type="currency"
+                                                                                                                                    currencySymbol="K"/> </label>
                                                                                                                         </td>
                                                                                                                     </tr>
                                                                                                                 </c:forEach>
@@ -827,9 +897,12 @@
                                                                                     </c:if>
                                                                                     <c:if test="${!hasCashBox && !managesVault && module != offlineModuleName}">
                                                                                         <tr>
-                                                                                            <td>&nbsp;Cash Box transfer funds out:
+                                                                                            <td>&nbsp;Cash Box transfer
+                                                                                                funds out:
                                                                                                 <i>${currentUser.firstName } ${currentUser.lastName}
-                                                                                                    is not allowed to perform this task</i>
+                                                                                                    is not allowed to
+                                                                                                    perform this
+                                                                                                    task</i>
                                                                                             </td>
 
                                                                                         </tr>
@@ -841,22 +914,28 @@
                                                                                 <td>&nbsp;</td>
                                                                                 <td>&nbsp;</td>
                                                                                 <td width="150px" align="right">
-                                                                                    <label><b>Branch Total cash:</b></label>
-                                                                                    <input type="hidden" id="locationTotalCash" value="<fmt:formatNumber
+                                                                                    <label><b>Branch Total
+                                                                                        cash:</b></label>
+                                                                                    <input type="hidden"
+                                                                                           id="locationTotalCash"
+                                                                                           value="<fmt:formatNumber
                                                     value="${vaultBalance}"/>"/>
                                                                                 </td>
                                                                                 <td width="100px"><label
                                                                                         id="totalCash"><fmt:formatNumber
                                                                                         type="currency"
                                                                                         currencySymbol="K"
-                                                                                        value="${vaultBalance}"/></label></td>
+                                                                                        value="${vaultBalance}"/></label>
+                                                                                </td>
                                                                             </tr>
                                                                         </table>
                                                                     </fieldset>
                                                                 </td>
                                                                 <td>&nbsp;</td>
-                                                                <td class="specialTD" id="sep" style="display:none" align="right">
-                                                                    &nbsp;</td>
+                                                                <td class="specialTD" id="sep" style="display:none"
+                                                                    align="right">
+                                                                    &nbsp;
+                                                                </td>
                                                             </c:when>
                                                             <c:otherwise>
                                                                 <td>&nbsp;</td>
@@ -872,49 +951,91 @@
                                                                     <c:choose>
                                                                         <c:when test="${managesVault || module == offlineModuleName}">
                                                                             <td colspan="2">
-                                                                                <div id="cashBoxSummary" style="display:none">
+                                                                                <div id="cashBoxSummary"
+                                                                                     style="display:none">
                                                                                     <table>
                                                                                         <tr>
-                                                                                            <td align="center" valign="middle" id="cashBoxDrillDown">
-                                                                                                <fieldset style="width:auto;margin-left:8pt;">
-                                                                                                    <legend><label id="drillDownTitle"></label></legend>
+                                                                                            <td align="center"
+                                                                                                valign="middle"
+                                                                                                id="cashBoxDrillDown">
+                                                                                                <fieldset
+                                                                                                        style="width:auto;margin-left:8pt;">
+                                                                                                    <legend><label
+                                                                                                            id="drillDownTitle"></label>
+                                                                                                    </legend>
                                                                                                     <table cellspacing="5">
                                                                                                         <tr>
-                                                                                                            <td width="150px"><label>Starting Balance:</label></td>
-                                                                                                            <td><label id="startingBalance"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label>Transfer-In:</label></td>
-                                                                                                            <td><label id="cashInjection"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label>Cash-In:</label></td>
-                                                                                                            <td><label id="cashIn"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label>Cash-Out:</label></td>
-                                                                                                            <td><label id="cashOut"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label>Transfer-Out:</label></td>
-                                                                                                            <td><label id="cashReceipt"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label>Reversals:</label></td>
-                                                                                                            <td><label id="reversals"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label>Cancellations:</label></td>
-                                                                                                            <td><label id="cancellations"></label></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td colspan="2" class="specialBottomLine">&nbsp;</td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td width="150px"><label class="cashClassification">Cash
-                                                                                                                On-Hand:</label>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Starting
+                                                                                                                    Balance:</label>
                                                                                                             </td>
-                                                                                                            <td><label id="cashOnHand" class="cashClassification"></label></td>
+                                                                                                            <td><label
+                                                                                                                    id="startingBalance"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Transfer-In:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="cashInjection"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Cash-In:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="cashIn"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Cash-Out:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="cashOut"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Transfer-Out:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="cashReceipt"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Reversals:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="reversals"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label>Cancellations:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="cancellations"></label>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td colspan="2"
+                                                                                                                class="specialBottomLine">
+                                                                                                                &nbsp;
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td width="150px">
+                                                                                                                <label class="cashClassification">Cash
+                                                                                                                    On-Hand:</label>
+                                                                                                            </td>
+                                                                                                            <td><label
+                                                                                                                    id="cashOnHand"
+                                                                                                                    class="cashClassification"></label>
+                                                                                                            </td>
                                                                                                         </tr>
                                                                                                     </table>
                                                                                                 </fieldset>
@@ -929,50 +1050,91 @@
                                                                             <c:choose>
                                                                                 <c:when test="${hasCashBox && !managesVault}">
                                                                                     <td colspan="2">
-                                                                                        <div id="cashBoxSummary" style="display:block">
+                                                                                        <div id="cashBoxSummary"
+                                                                                             style="display:block">
                                                                                             <table>
                                                                                                 <tr>
-                                                                                                    <td align="center" valign="middle" id="cashBoxDrillDown">
-                                                                                                        <fieldset style="width:auto;margin-left:8pt;">
-                                                                                                            <legend><label id="drillDownTitle"></label></legend>
+                                                                                                    <td align="center"
+                                                                                                        valign="middle"
+                                                                                                        id="cashBoxDrillDown">
+                                                                                                        <fieldset
+                                                                                                                style="width:auto;margin-left:8pt;">
+                                                                                                            <legend>
+                                                                                                                <label id="drillDownTitle"></label>
+                                                                                                            </legend>
                                                                                                             <table cellspacing="5">
                                                                                                                 <tr>
-                                                                                                                    <td width="150px"><label>Starting Balance:</label></td>
-                                                                                                                    <td><label id="startingBalance"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label>Transfer-In:</label></td>
-                                                                                                                    <td><label id="cashInjection"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label>Cash-In:</label></td>
-                                                                                                                    <td><label id="cashIn"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label>Cash-Out:</label></td>
-                                                                                                                    <td><label id="cashOut"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label>Transfer-Out:</label></td>
-                                                                                                                    <td><label id="cashReceipt"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label>Reversals:</label></td>
-                                                                                                                    <td><label id="reversals"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label>Cancellations:</label></td>
-                                                                                                                    <td><label id="cancellations"></label></td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td colspan="2" class="specialBottomLine">&nbsp;</td>
-                                                                                                                </tr>
-                                                                                                                <tr>
-                                                                                                                    <td width="150px"><label class="cashClassification">Cash
-                                                                                                                        On-Hand:</label>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Starting
+                                                                                                                            Balance:</label>
                                                                                                                     </td>
-                                                                                                                    <td><label id="cashOnHand"
-                                                                                                                               class="cashClassification"></label></td>
+                                                                                                                    <td>
+                                                                                                                        <label id="startingBalance"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Transfer-In:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="cashInjection"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Cash-In:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="cashIn"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Cash-Out:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="cashOut"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Transfer-Out:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="cashReceipt"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Reversals:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="reversals"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label>Cancellations:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="cancellations"></label>
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td colspan="2"
+                                                                                                                        class="specialBottomLine">
+                                                                                                                        &nbsp;
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                                <tr>
+                                                                                                                    <td width="150px">
+                                                                                                                        <label class="cashClassification">Cash
+                                                                                                                            On-Hand:</label>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <label id="cashOnHand"
+                                                                                                                               class="cashClassification"></label>
+                                                                                                                    </td>
                                                                                                                 </tr>
                                                                                                             </table>
                                                                                                         </fieldset>

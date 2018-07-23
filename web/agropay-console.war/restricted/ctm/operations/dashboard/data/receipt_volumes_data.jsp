@@ -6,61 +6,61 @@
 <%@ page import="java.sql.SQLException" %>
 <%
 
-	// set content type and xml tag
-	response.addHeader("Expires","-1");
-	response.addHeader("Pragma","no-cache");
-	response.setContentType("text/xml");
+    // set content type and xml tag
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
+    response.setContentType("text/xml");
 
-	Connection connection = null;
-	PreparedStatement statement = null;
-	ResultSet rs = null;
-	Session hbSession = null;
-	try{
-		// connect to database
+    Connection connection = null;
+    PreparedStatement statement = null;
+    ResultSet rs = null;
+    Session hbSession = null;
+    try {
+        // connect to database
         connection = DatabaseConnector.getConnection();
-		statement = null;
-		rs = null;
+        statement = null;
+        rs = null;
 
-		String sql = "select sum(pr.qtyReceived) as totalVolume,DAYOFMONTH(creationTime) AS purchaseDate " +
-				" from produce_receipts pr " +
-				" where MONTH(NOW()) = MONTH(creationTime) " +
-				" group by purchaseDate ORDER BY purchaseDate";
-		// Execute the query
-		statement = connection.prepareStatement(sql);
-		rs = statement.executeQuery();
-		String paymentDate;
-		long totalVolume = 0;
-		// output data in XML format
-		out.println("<data>");
-		int i = 1;
-		while (rs.next()) {
-			totalVolume = rs.getLong("totalVolume");
-			paymentDate = rs.getString("purchaseDate");
-			out.println("<item id='" + i + "'>");
-			out.println("<totalVolume>");
-			out.println(totalVolume); //show thousands of kwacha
-			out.println("</totalVolume>");
-			out.println("<purchaseDate>");
-			out.println(paymentDate);
-			out.println("</purchaseDate>");
-			out.println("</item>");
-			i++;
-		}
-		out.write("</data>");
-	}catch(Exception ex){
+        String sql = "select sum(pr.qtyReceived) as totalVolume,DAYOFMONTH(creationTime) AS purchaseDate " +
+                " from produce_receipts pr " +
+                " where MONTH(NOW()) = MONTH(creationTime) " +
+                " group by purchaseDate ORDER BY purchaseDate";
+        // Execute the query
+        statement = connection.prepareStatement(sql);
+        rs = statement.executeQuery();
+        String paymentDate;
+        long totalVolume = 0;
+        // output data in XML format
+        out.println("<data>");
+        int i = 1;
+        while (rs.next()) {
+            totalVolume = rs.getLong("totalVolume");
+            paymentDate = rs.getString("purchaseDate");
+            out.println("<item id='" + i + "'>");
+            out.println("<totalVolume>");
+            out.println(totalVolume); //show thousands of kwacha
+            out.println("</totalVolume>");
+            out.println("<purchaseDate>");
+            out.println(paymentDate);
+            out.println("</purchaseDate>");
+            out.println("</item>");
+            i++;
+        }
+        out.write("</data>");
+    } catch (Exception ex) {
 
-	}finally{
-		try{
-			if(rs!=null)
-				rs.close();
-			if(statement!=null)
-				statement.close();
-			if(connection!=null)
-				connection.close();
-			if(hbSession!=null)
-				hbSession.close();
-		}catch(SQLException sqe){
-			sqe.printStackTrace();
-		}
-	}
+    } finally {
+        try {
+            if (rs != null)
+                rs.close();
+            if (statement != null)
+                statement.close();
+            if (connection != null)
+                connection.close();
+            if (hbSession != null)
+                hbSession.close();
+        } catch (SQLException sqe) {
+            sqe.printStackTrace();
+        }
+    }
 %>

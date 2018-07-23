@@ -25,7 +25,7 @@
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         ContractSyndication contractSyndication = null;
         RestResponse<Long> restResponse = null;
-        if(state) {
+        if (state) {
             //create a new entry
             contractSyndication = new ContractSyndication();
             contractSyndication.setParentContractId(parentContractId);
@@ -33,28 +33,28 @@
             contractSyndication.setCreatedBy(currentUser.getUserId());
             contractSyndication.setActive(true);
             restResponse = contractResource.registerContractSyndication(contractSyndication);
-            if(restResponse.isSuccess()) {
+            if (restResponse.isSuccess()) {
                 output = "0|Success";
-            }else{
+            } else {
                 //some disaster at the db end
-                output = "4|"+restResponse.getMessage();
+                output = "4|" + restResponse.getMessage();
             }
 
-        }else{
+        } else {
             //a delete because user unchecked the box
             RestResponse<ContractSyndication> dataResponse = contractResource.findContractSyndication(parentContractId, syndicatedContractId);
-            if(dataResponse.isSuccess()) {
+            if (dataResponse.isSuccess()) {
                 contractSyndication = dataResponse.getPayload();
                 contractSyndication.setActive(false);
                 contractResource.updateContractSyndication(contractSyndication);
                 output = "0|Success";
-            }else{
-                output = "4|"+dataResponse.getMessage();
+            } else {
+                output = "4|" + dataResponse.getMessage();
             }
         }
-    }catch (Throwable ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
-    }finally {
+    } catch (Throwable ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
+    } finally {
         out.print(output);
     }
 %>

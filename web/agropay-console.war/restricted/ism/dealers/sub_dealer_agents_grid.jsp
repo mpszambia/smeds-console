@@ -37,7 +37,7 @@
 
         if (organizationType == null || organizationType == "") {
             qString = "<c:url value="sub_dealer_agents_grid_data.jsp"/>?searching=false";
-        }else {
+        } else {
             qString = "<c:url value="sub_dealer_agents_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationType=" + organizationType;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');

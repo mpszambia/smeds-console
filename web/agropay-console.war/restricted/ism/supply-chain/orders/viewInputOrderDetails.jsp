@@ -85,15 +85,15 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnAuthorizeOrder' :{
+                case 'btnAuthorizeOrder' : {
                     authorizeOrder();
                 }
                     break;
-                case 'btnApproveOrder' :{
+                case 'btnApproveOrder' : {
                     approveOrder();
                 }
                     break;
-                case 'btnClose' :{
+                case 'btnClose' : {
                     parent.loadNoContext();
                 }
                     break;
@@ -101,14 +101,14 @@
             }
         }
 
-        function authorizeOrder(){
-            document.getElementById("action").value='${authorizationGranted}';
+        function authorizeOrder() {
+            document.getElementById("action").value = '${authorizationGranted}';
             submitForm();
         }
 
-        function approveOrder(){
+        function approveOrder() {
 
-            document.getElementById("action").value='${reviewApproved}';
+            document.getElementById("action").value = '${reviewApproved}';
             submitForm();
         }
 
@@ -119,7 +119,7 @@
             var actionValue = document.getElementById("action").value;
             var srcLocationId = document.getElementById("srcLocationId").value;
 
-            var url = '<c:url value="actions/actionAuthorizeOrder.jsp"/>?srcLocationId='+srcLocationId+'&inputOrderId=${inputOrder.inputOrderId}&action='+actionValue;
+            var url = '<c:url value="actions/actionAuthorizeOrder.jsp"/>?srcLocationId=' + srcLocationId + '&inputOrderId=${inputOrder.inputOrderId}&action=' + actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -127,19 +127,19 @@
                     parent.refreshGrid();
                 }
             };
-            if(srcLocationId>0) {
+            if (srcLocationId > 0) {
                 ajaxRequest.open("GET", url, true);
                 ajaxRequest.send(null);
-            }else{
+            } else {
                 alert("Please select a location that the product is to be sourced from.");
             }
 
         }
 
         /*begin new scripts here*/
-        function prepareFormForSubmission(){
+        function prepareFormForSubmission() {
             //check that all values are available before enabling the save button
-            if(document.getElementById('inputId').value>0) {
+            if (document.getElementById('inputId').value > 0) {
                 if (document.getElementById('transferFrom').value > 0) {
                     if (document.getElementById('transferTo').value > 0) {
                         if (document.getElementById('qty').value > 0) {
@@ -150,20 +150,20 @@
             }
         }
 
-        function enableIfStockAvailable(qty,field){
-            if (qty> 0) {
+        function enableIfStockAvailable(qty, field) {
+            if (qty > 0) {
                 enableField(field);
             }
         }
 
 
-        function setTransferFromName(field){
+        function setTransferFromName(field) {
             /*var transferFromfield = document.getElementById("transferFrom");
              transferFromfield.value = field.options[field.selectedIndex].text;*/
             return true;
         }
 
-        function setTransferToName(field){
+        function setTransferToName(field) {
             /*var transferTofield = document.getElementById("transferTo");
              transferTofield.value = field.options[field.selectedIndex].text;*/
         }
@@ -289,14 +289,14 @@
             parent.moduleProgressOff();
         }
 
-        function retrieveCurrentStockLevels(field,fieldRequiresEnabling,fieldToEnable){
+        function retrieveCurrentStockLevels(field, fieldRequiresEnabling, fieldToEnable) {
             selectedProductId = document.getElementById("inputId").value;
             var locationId = field.value;
-            var name = field.name+"Qty";
-            displayLocationStockDetails(locationId,selectedProductId,name,fieldRequiresEnabling,fieldToEnable);
+            var name = field.name + "Qty";
+            displayLocationStockDetails(locationId, selectedProductId, name, fieldRequiresEnabling, fieldToEnable);
         }
 
-        function displayLocationStockDetails(locationId,selectedProductId,htmlDiv,fieldRequiresEnabling, fieldToEnable) {
+        function displayLocationStockDetails(locationId, selectedProductId, htmlDiv, fieldRequiresEnabling, fieldToEnable) {
             var url = "<c:url value="retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             var qty, stock, entryList, organizationName, locationName, productName, inTransit;
@@ -313,20 +313,20 @@
                             qty = resultList[1];
                             var htmlField = document.getElementById(htmlDiv);
                             var stockStatusField = document.getElementById('stockStatus');
-                            var fieldValue = document.getElementById(htmlDiv+"Value");
+                            var fieldValue = document.getElementById(htmlDiv + "Value");
                             var inputName = '${inputOrder.input.inputName}';
-                            if(qty>0){
+                            if (qty > 0) {
                                 //make the text green
                                 htmlField.style.color = 'green';
                                 stockStatusField.style.color = 'green';
-                                stockStatusField.innerHTML = 'Available '+inputName+' Stock.';
-                                if(fieldRequiresEnabling) {
+                                stockStatusField.innerHTML = 'Available ' + inputName + ' Stock.';
+                                if (fieldRequiresEnabling) {
                                     myToolbar.enableItem('btnAuthorizeOrder');
                                 }
-                            }else{
+                            } else {
                                 htmlField.style.color = 'red';
                                 stockStatusField.style.color = 'red';
-                                stockStatusField.innerHTML = inputName+' not available.';
+                                stockStatusField.innerHTML = inputName + ' not available.';
                             }
                             htmlField.innerHTML = qty;
                             fieldValue.value = qty;
@@ -340,14 +340,13 @@
             ajaxRequest.send(null);
         }
 
-        function enableField(fieldName){
+        function enableField(fieldName) {
             var field = document.getElementById(fieldName);
-            if(field) {
+            if (field) {
                 field.disabled = false;
                 field.focus();
             }
         }
-
 
 
         function setupToolBar(toolbar) {
@@ -396,7 +395,8 @@
     <sql:param value="${currentUser.organizationId}"/>
     <sql:param value="${inputOrder.orderingLocation.locationId}"/>
 </sql:query>
-<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
+<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0"
+      topmargin="0"
       marginwidth="0" marginheight="0">
 <form method="POST" action="#"
       name="transferStockForm"
@@ -469,7 +469,8 @@
                                                     onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'btnAuthorizeOrder');">
                                                 <option value="-1" selected>Select Source Location</option>
                                                 <c:forEach items="${transferFromResultSet.rows}" var="data">
-                                                    <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
+                                                    <option value="${data.locationId}">${data.organizationCode}
+                                                        | ${data.locationName}</option>
                                                 </c:forEach>
                                             </select>
                                         </c:when>

@@ -10,7 +10,7 @@ function AFL_GetSide(parframe) {
     var frame;
     var out;
     if (parframe) frame = parframe.parent; else frame = frames.parent;
-    if (frame.name == "convea_leftframe" || frame.name == "convea_rightframe") return(frame); else out = AFL_GetSide(frame);
+    if (frame.name == "convea_leftframe" || frame.name == "convea_rightframe") return (frame); else out = AFL_GetSide(frame);
     return out;
 }
 

@@ -38,7 +38,7 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
 
-        final String transferCreationURL = serverIp+ BusinessResource.URI + BusinessResource.CREATE_CONTRACT_FULFILLMENT_REQUEST_URI;
+        final String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.CREATE_CONTRACT_FULFILLMENT_REQUEST_URI;
         pageContext.setAttribute("transferTypeText", StockMovementType.CONTRACT_FULFILLMENT.getReadableValue());
         pageContext.setAttribute("transferType", StockMovementType.CONTRACT_FULFILLMENT.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
@@ -101,7 +101,9 @@
                                                 tabindex="2">
                                             <option value="-1" selected>-Select Contract-</option>
                                             <c:forEach items="${contractResultSet.rows}" var="contractData">
-                                                <option value="${contractData.contractId}">${contractData.contractNumber} | ${contractData.contractType} | ${contractData.commodityName}</option>
+                                                <option value="${contractData.contractId}">${contractData.contractNumber}
+                                                    | ${contractData.contractType}
+                                                    | ${contractData.commodityName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -134,12 +136,12 @@
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
-                                        <select  disabled
-                                                 id="transferTo"
-                                                 name="transferTo"
-                                                 size="1"
-                                                 tabindex="2"
-                                                 onchange="setTransferToName(this);">
+                                        <select disabled
+                                                id="transferTo"
+                                                name="transferTo"
+                                                size="1"
+                                                tabindex="2"
+                                                onchange="setTransferToName(this);">
                                             <option value="-1" selected>-Select Stock Destination-</option>
                                         </select>
                                     </td>
@@ -163,7 +165,7 @@
                                                maxlength="5"
                                                onfocus="highlight(event);"
                                                onkeyup="enableSaveButton('btnSave');"
-                                                />
+                                        />
                                     </td>
                                     <td>
                                         <span id="volumeMessageBoard"></span>
@@ -174,8 +176,8 @@
                     </div>
                 </td>
             </tr>
-            <tr >
-                <td  valign="top" id="contractDetails" style="display:none">
+            <tr>
+                <td valign="top" id="contractDetails" style="display:none">
                     <%--this section is displayed when the contract is returned--%>
                     <hr width="100%" size="1" style="color:green;" align="center">
                     <table>
@@ -255,7 +257,7 @@
                         </tr>
                     </table>
                 </td>
-                <td  id="stockDetails" style="display:none">
+                <td id="stockDetails" style="display:none">
                     <%--this section is displayed if the control already exists within the system--%>
                     <hr width="100%" size="1" style="color:green;" align="center">
                     <table>
@@ -309,7 +311,7 @@
 
     function removeSelectBoxOptions(selectbox) {
         var i;
-        for(i = selectbox.options.length - 1 ; i >= 0 ; i--){
+        for (i = selectbox.options.length - 1; i >= 0; i--) {
             selectbox.remove(i);
         }
     }
@@ -317,7 +319,7 @@
     function retrieveContractData(field) {
         var message;
         var contractId = field.value;
-        var url = '<c:url value="actions/retrieve_contract_data.jsp?contractId="/>'+contractId;
+        var url = '<c:url value="actions/retrieve_contract_data.jsp?contractId="/>' + contractId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -346,10 +348,10 @@
                             message = contract[0].contractDescription;
                             document.getElementById("contractMessageBoard").innerHTML = message;
                             document.getElementById("contractMessageBoard").style.color = "black";
-                        }catch(err) {
+                        } catch (err) {
                             alert(err.message);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                         alert(resultList[1]);
                     }
@@ -362,15 +364,15 @@
         ajaxRequest.send(null);
     }
 
-    function loadShipmentSourceLocations(field){
+    function loadShipmentSourceLocations(field) {
 
         var contractId = field.value;
         //now get the data we need
         var transferFromField = document.getElementById("transferFrom");
         transferFromField.disabled = false;
         removeSelectBoxOptions(transferFromField);
-        var params = 'contractId='+contractId+'&type=source';
-        var url = '<c:url value="actions/retrieve_contract_locations_data.jsp?"/>'+params;
+        var params = 'contractId=' + contractId + '&type=source';
+        var url = '<c:url value="actions/retrieve_contract_locations_data.jsp?"/>' + params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -385,7 +387,7 @@
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
-                        for(var x in organizations){
+                        for (var x in organizations) {
                             arr.push(organizations[x]);
                         }
                         //now begin to populate the list
@@ -400,7 +402,7 @@
                             opt.innerHTML = arr[i].name;
                             transferFromField.appendChild(opt);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                     return true;
@@ -412,14 +414,14 @@
 
     }
 
-    function loadShipmentDestinationLocations(field){
+    function loadShipmentDestinationLocations(field) {
 
         var contractId = field.value;
         //now get the data we need
         var transferToField = document.getElementById("transferTo");
         removeSelectBoxOptions(transferToField);
-        var params = 'contractId='+contractId+'&type=destination';
-        var url = '<c:url value="actions/retrieve_contract_locations_data.jsp?"/>'+params;
+        var params = 'contractId=' + contractId + '&type=destination';
+        var url = '<c:url value="actions/retrieve_contract_locations_data.jsp?"/>' + params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -435,7 +437,7 @@
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
-                        for(var x in organizations){
+                        for (var x in organizations) {
                             arr.push(organizations[x]);
                         }
                         //now begin to populate the list
@@ -450,7 +452,7 @@
                             opt.innerHTML = arr[i].name;
                             transferToField.appendChild(opt);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -468,8 +470,8 @@
         var productName = document.getElementById("productName").value;
         var transferFromField = document.getElementById("transferFrom");
         var location = transferFromField.options[transferFromField.selectedIndex].text;
-        var params = 'locationId='+locationId+'&commodityId='+commodityId;
-        var url = '<c:url value="actions/retrieve_virtual_stock_data.jsp?"/>'+params;
+        var params = 'locationId=' + locationId + '&commodityId=' + commodityId;
+        var url = '<c:url value="actions/retrieve_virtual_stock_data.jsp?"/>' + params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -484,7 +486,7 @@
                         //update successful, refresh satellite grid
                         var virtualStock = JSON.parse(json);
                         var actualQty = virtualStock[0].actualQty;
-                        if(actualQty>0) {
+                        if (actualQty > 0) {
                             document.getElementById("transferTo").disabled = false;
                             document.getElementById("volume").disabled = false;
                             document.getElementById("productName").innerHTML = virtualStock[0].productName;
@@ -492,20 +494,20 @@
                             document.getElementById("incomingQty").innerHTML = virtualStock[0].incomingQty;
                             document.getElementById("outgoingQty").innerHTML = virtualStock[0].outgoingQty;
                             document.getElementById("stockDetails").style.display = 'block';
-                            message = location+" "+productName+" stock is "+actualQty+".";
+                            message = location + " " + productName + " stock is " + actualQty + ".";
                             document.getElementById("sourceStockMessageBoard").innerHTML = message;
                             document.getElementById("sourceStockMessageBoard").style.color = "green";
-                            document.getElementById("volumeMessageBoard").innerHTML = " Limit shipment volume to "+actualQty;
-                        }else{
+                            document.getElementById("volumeMessageBoard").innerHTML = " Limit shipment volume to " + actualQty;
+                        } else {
                             document.getElementById("transferTo").disabled = true;
                             document.getElementById("volume").disabled = true;
                             document.getElementById("stockDetails").style.display = 'none';
-                            message = location+" does not have any "+productName+" stock.";
+                            message = location + " does not have any " + productName + " stock.";
 
                             document.getElementById("sourceStockMessageBoard").innerHTML = message;
                             document.getElementById("sourceStockMessageBoard").style.color = "red";
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -515,7 +517,7 @@
         ajaxRequest.send(null);
     }
 
-    function setTransferToName(field){
+    function setTransferToName(field) {
         /*var transferToField = document.getElementById("transferTo");
          transferToField.value = field.options[field.selectedIndex].text;*/
     }
@@ -551,10 +553,10 @@
         }
     }
 
-    function submitFormAjax(){
+    function submitFormAjax() {
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
-        var a,b,c, d, e, f,g;
+        var a, b, c, d, e, f, g;
         a = document.getElementById("contractId").value;
         b = document.getElementById("transferFrom").value;
         c = document.getElementById("transferTo").value;
@@ -563,7 +565,7 @@
         f = document.getElementById("transferType").value;
         g = document.getElementById("createdBy").value;
 
-        var url = "<c:url value="actions/actionSaveContractShipment.jsp"/>?a="+a+"&b=" + b+"&c="+c+"&d="+d+"&e="+e+"&f="+f+"&g="+g;
+        var url = "<c:url value="actions/actionSaveContractShipment.jsp"/>?a=" + a + "&b=" + b + "&c=" + c + "&d=" + d + "&e=" + e + "&f=" + f + "&g=" + g;
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -586,7 +588,7 @@
         ajaxRequest.send(null);
     }
 
-    function closeForm(){
+    function closeForm() {
         parent.loadNoContext();
     }
 

@@ -32,29 +32,28 @@
                 " AND t.districtId = d.districtId " +
                 " AND d.provinceId = p.provinceId ";
         preparedStatement = connection.prepareStatement(regionalOfficeQuery);
-        preparedStatement.setLong(1,provinceId);
+        preparedStatement.setLong(1, provinceId);
         preparedStatement.setString(2, LocationType.REGIONAL_OFFICE.getType());
 
         resultSet = preparedStatement.executeQuery();
-        while(resultSet.next()){
+        while (resultSet.next()) {
             locationName = resultSet.getString("locationName");
             locationId = resultSet.getLong("locationId");
-            output = "0|"+ locationName+"@"+locationId;
+            output = "0|" + locationName + "@" + locationId;
         }
 
-    }
-    catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
-    }finally {
+    } finally {
         try {
-            if(resultSet!=null){
+            if (resultSet != null) {
                 resultSet.close();
             }
-            if(preparedStatement!=null){
+            if (preparedStatement != null) {
                 preparedStatement.close();
             }
-            if(connection!=null){
+            if (connection != null) {
                 connection.close();
             }
         } catch (SQLException e) {

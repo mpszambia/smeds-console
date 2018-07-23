@@ -55,7 +55,7 @@
                 "FROM payment_schedules ps " +
                 "JOIN beneficiaries b ON ps.beneficiaryId = b.beneficiaryId " +
                 "JOIN attendance_worksheets aw ON ps.worksheetId = aw.worksheetId " +
-                "WHERE ps.packageId = "+ packageId +" AND aw.districtId = "+ districtId +" AND ps.latest = true  ";
+                "WHERE ps.packageId = " + packageId + " AND aw.districtId = " + districtId + " AND ps.latest = true  ";
 
         String orderBy = "ORDER BY TRIM(b.name) DESC ";
 
@@ -86,8 +86,8 @@
 
         int state;
         long scheduleId, totalDays;
-        String  beneficiaryName,nrc,phoneNumber;
-        double totalAmount,unitCost;
+        String beneficiaryName, nrc, phoneNumber;
+        double totalAmount, unitCost;
         Timestamp startDate, endDate;
 
         SimpleDateFormat sdf = new SimpleDateFormat("MMM, d yyyy");
@@ -141,11 +141,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

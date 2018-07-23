@@ -20,32 +20,32 @@ function dhtmlXGridCellObject(obj) {
             return this.cell.innerHTML._dhx_trim();
     };
     this.getMathValue = function () {
-        if (this.cell.original)return this.cell.original; else
+        if (this.cell.original) return this.cell.original; else
             return this.getValue();
     };
     this.getFont = function () {
         arOut = new Array(3);
-        if (this.cell.style.fontFamily)arOut[0] = this.cell.style.fontFamily
+        if (this.cell.style.fontFamily) arOut[0] = this.cell.style.fontFamily
 
-        if (this.cell.style.fontWeight == 'bold' || this.cell.parentNode.style.fontWeight == 'bold')arOut[1] = 'bold';
-        if (this.cell.style.fontStyle == 'italic' || this.cell.parentNode.style.fontWeight == 'italic')arOut[1] += 'italic';
-        if (this.cell.style.fontSize)arOut[2] = this.cell.style.fontSize
+        if (this.cell.style.fontWeight == 'bold' || this.cell.parentNode.style.fontWeight == 'bold') arOut[1] = 'bold';
+        if (this.cell.style.fontStyle == 'italic' || this.cell.parentNode.style.fontWeight == 'italic') arOut[1] += 'italic';
+        if (this.cell.style.fontSize) arOut[2] = this.cell.style.fontSize
         else
             arOut[2] = "";
         return arOut.join("-")
     };
     this.getTextColor = function () {
-        if (this.cell.style.color)return this.cell.style.color
+        if (this.cell.style.color) return this.cell.style.color
         else
             return "#000000";
     };
     this.getBgColor = function () {
-        if (this.cell.bgColor)return this.cell.bgColor
+        if (this.cell.bgColor) return this.cell.bgColor
         else
             return "#FFFFFF";
     };
     this.getHorAlign = function () {
-        if (this.cell.style.textAlign)return this.cell.style.textAlign; else if (this.cell.style.textAlign)return this.cell.style.textAlign; else
+        if (this.cell.style.textAlign) return this.cell.style.textAlign; else if (this.cell.style.textAlign) return this.cell.style.textAlign; else
             return "left";
     };
     this.getWidth = function () {
@@ -69,27 +69,27 @@ function dhtmlXGridCellObject(obj) {
         this.cell.style.color = val;
     };
     this.setBgColor = function (val) {
-        if (val == "")val = null;
+        if (val == "") val = null;
         this.cell.bgColor = val;
     };
     this.setHorAlign = function (val) {
         if (val.length == 1) {
-            if (val == 'c')this.cell.style.textAlign = 'center'
+            if (val == 'c') this.cell.style.textAlign = 'center'
 
-            else if (val == 'l')this.cell.style.textAlign = 'left'; else
+            else if (val == 'l') this.cell.style.textAlign = 'left'; else
                 this.cell.style.textAlign = 'right';
         } else
             this.cell.style.textAlign = val
     };
     this.wasChanged = function () {
-        if (this.cell.wasChanged)return true; else
+        if (this.cell.wasChanged) return true; else
             return false;
     };
     this.isCheckbox = function () {
         var ch = this.cell.firstChild;
         if (ch && ch.tagName == 'INPUT') {
             type = ch.type;
-            if (type == 'radio' || type == 'checkbox')return true; else
+            if (type == 'radio' || type == 'checkbox') return true; else
                 return false;
         } else
             return false;
@@ -104,34 +104,36 @@ function dhtmlXGridCellObject(obj) {
     };
     this.setChecked = function (fl) {
         if (this.isCheckbox()) {
-            if (fl != 'true' && fl != 1)fl = false;
+            if (fl != 'true' && fl != 1) fl = false;
             this.cell.firstChild.checked = fl;
         }
     };
     this.setDisabled = function (fl) {
-        if (fl != 'true' && fl != 1)fl = false;
+        if (fl != 'true' && fl != 1) fl = false;
         if (this.isCheckbox()) {
             this.cell.firstChild.disabled = fl;
-            if (this.disabledF)this.disabledF(fl);
+            if (this.disabledF) this.disabledF(fl);
         }
         ;
         this.cell._disabled = fl;
     }
 };
-dhtmlXGridCellObject.prototype = {getAttribute: function (name) {
-    return this.cell._attrs[name];
-},
+dhtmlXGridCellObject.prototype = {
+    getAttribute: function (name) {
+        return this.cell._attrs[name];
+    },
     setAttribute: function (name, value) {
         this.cell._attrs[name] = value;
     },
     getInput: function () {
         if (this.obj && (this.obj.tagName == "INPUT" || this.obj.tagName == "TEXTAREA")) return this.obj;
         var inps = (this.obj || this.cell).getElementsByTagName("TEXTAREA");
-        if (!inps.length)inps = (this.obj || this.cell).getElementsByTagName("INPUT");
+        if (!inps.length) inps = (this.obj || this.cell).getElementsByTagName("INPUT");
         return inps[0];
-    }};
+    }
+};
 dhtmlXGridCellObject.prototype.setValue = function (val) {
-    if (( typeof (val) != "number") && (!val || val.toString()._dhx_trim() == "")) {
+    if ((typeof (val) != "number") && (!val || val.toString()._dhx_trim() == "")) {
         val = "&nbsp;"
         this.cell._clearCell = true;
     } else
@@ -162,9 +164,10 @@ dhtmlXGridCellObject.prototype.setLabel = function (val) {
     this.cell.innerHTML = val;
 };
 dhtmlXGridCellObject.prototype.getMath = function () {
-    if (this._val)return this.val; else
+    if (this._val) return this.val; else
         return this.getValue();
 };
+
 function eXcell() {
     this.obj = null;
     this.val = null;
@@ -191,6 +194,7 @@ function eXcell() {
     }
 };
 eXcell.prototype = new dhtmlXGridCellObject;
+
 function eXcell_ed(cell) {
     if (cell) {
         this.cell = cell;
@@ -224,17 +228,17 @@ function eXcell_ed(cell) {
         }
         ;
         this.obj.onselectstart = function (e) {
-            if (!e)e = event;
+            if (!e) e = event;
             e.cancelBubble = true;
             return true;
         };
-        if (_isIE)this.obj.focus();
+        if (_isIE) this.obj.focus();
         this.obj.focus()
     };
     this.getValue = function () {
         if ((this.cell.firstChild) && ((this.cell.atag) && (this.cell.firstChild.tagName == this.cell.atag)))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return this.cell.innerHTML.toString()._dhx_trim();
     };
     this.detach = function () {
@@ -243,6 +247,7 @@ function eXcell_ed(cell) {
     }
 };
 eXcell_ed.prototype = new eXcell;
+
 function eXcell_edtxt(cell) {
     if (cell) {
         this.cell = cell;
@@ -252,7 +257,7 @@ function eXcell_edtxt(cell) {
     this.getValue = function () {
         if ((this.cell.firstChild) && ((this.cell.atag) && (this.cell.firstChild.tagName == this.cell.atag)))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return (_isIE ? this.cell.innerText : this.cell.textContent);
     };
     this.setValue = function (val) {
@@ -265,6 +270,7 @@ function eXcell_edtxt(cell) {
     }
 };
 eXcell_edtxt.prototype = new eXcell_ed;
+
 function eXcell_edn(cell) {
     if (cell) {
         this.cell = cell;
@@ -274,7 +280,7 @@ function eXcell_edn(cell) {
     this.getValue = function () {
         if ((this.cell.firstChild) && (this.cell.firstChild.tagName == "TEXTAREA"))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return this.grid._aplNFb(this.cell.innerHTML.toString()._dhx_trim(), this.cell._cellIndex);
     };
     this.detach = function () {
@@ -292,6 +298,7 @@ eXcell_edn.prototype.setValue = function (val) {
         this.cell._clearCell = false;
     this.setCValue(this.grid._aplNF(val, this.cell._cellIndex));
 };
+
 function eXcell_ch(cell) {
     if (cell) {
         this.cell = cell;
@@ -315,7 +322,7 @@ function eXcell_ch(cell) {
         ])) {
             this.val = this.getValue()
 
-            if (this.val == "1")this.setValue("0")
+            if (this.val == "1") this.setValue("0")
             else
                 this.setValue("1")
 
@@ -377,9 +384,10 @@ eXcell_ch.prototype.setValue = function (val) {
     ;
     var obj = this;
     this.setCValue("<img src='" + this.grid.imgURL + "item_chk" + val
-            + ".gif' onclick='new eXcell_ch(this.parentNode).changeState();(arguments[0]||event).cancelBubble=true;'>",
+        + ".gif' onclick='new eXcell_ch(this.parentNode).changeState();(arguments[0]||event).cancelBubble=true;'>",
         this.cell.chstate);
 };
+
 function eXcell_ra(cell) {
     this.base = eXcell_ch;
     this.base(cell)
@@ -402,7 +410,7 @@ function eXcell_ra(cell) {
         ]) != false) {
             this.val = this.getValue()
 
-            if (this.val == "1")this.setValue("0")
+            if (this.val == "1") this.setValue("0")
             else
                 this.setValue("1")
             this.cell.wasChanged = true;
@@ -437,11 +445,11 @@ eXcell_ra.prototype.setValue = function (val) {
     }
     ;
     if (val) {
-        if (!this.grid._RaSeCol)this.grid._RaSeCol = [];
+        if (!this.grid._RaSeCol) this.grid._RaSeCol = [];
         if (this.grid._RaSeCol[this.cell._cellIndex]) {
             var z = this.grid.cells4(this.grid._RaSeCol[this.cell._cellIndex]);
             z.setValue("0")
-            if (this.grid.rowsAr[z.cell.parentNode.idd])this.grid.callEvent("onEditCell", [
+            if (this.grid.rowsAr[z.cell.parentNode.idd]) this.grid.callEvent("onEditCell", [
                 1,
                 z.cell.parentNode.idd,
                 z.cell._cellIndex
@@ -459,6 +467,7 @@ eXcell_ra.prototype.setValue = function (val) {
     this.setCValue("<img src='" + this.grid.imgURL + "radio_chk" + val + ".gif' onclick='new eXcell_ra(this.parentNode).changeState(false);'>",
         this.cell.chstate);
 };
+
 function eXcell_txt(cell) {
     if (cell) {
         this.cell = cell;
@@ -487,14 +496,15 @@ function eXcell_txt(cell) {
         }
         ;
         document.body.appendChild(this.obj);
-        if (_isOpera)this.obj.onkeypress = function (ev) {
-            if (ev.keyCode == 9)return false;
+        if (_isOpera) this.obj.onkeypress = function (ev) {
+            if (ev.keyCode == 9) return false;
         };
         this.obj.onkeydown = function (e) {
             var ev = (e || event);
             if (ev.keyCode == 9) {
                 globalActiveDHTMLGridObject.entBox.focus();
-                globalActiveDHTMLGridObject.doKey({keyCode: ev.keyCode,
+                globalActiveDHTMLGridObject.doKey({
+                    keyCode: ev.keyCode,
                     shiftKey: ev.shiftKey,
                     srcElement: "0"
                 });
@@ -503,7 +513,7 @@ function eXcell_txt(cell) {
         };
         this.obj.style.left = arPos[0] + "px";
         this.obj.style.top = arPos[1] + this.cell.offsetHeight + "px";
-        if (this.cell.offsetWidth < 200)var pw = 200; else
+        if (this.cell.offsetWidth < 200) var pw = 200; else
             var pw = this.cell.offsetWidth;
         this.obj.style.width = pw + (_isFF ? 18 : 16) + "px"
 
@@ -517,13 +527,13 @@ function eXcell_txt(cell) {
             this.obj.value = this.obj.value;
         }
         ;
-        if (_isFF)this.obj.firstChild.focus(); else {
+        if (_isFF) this.obj.firstChild.focus(); else {
             this.obj.focus()
         }
     };
     this.detach = function () {
         var a_val = "";
-        if (_isFF)a_val = this.obj.firstChild.value; else
+        if (_isFF) a_val = this.obj.firstChild.value; else
             a_val = this.obj.value;
         if (a_val == "") {
             this.cell._clearCell = true;
@@ -536,17 +546,18 @@ function eXcell_txt(cell) {
     };
     this.getValue = function () {
         if (this.obj) {
-            if (_isFF)return this.obj.firstChild.value; else
+            if (_isFF) return this.obj.firstChild.value; else
                 return this.obj.value;
         }
         ;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         if ((!this.grid.multiLine))
             return this.cell._brval || this.cell.innerHTML; else
             return this.cell.innerHTML.replace(/<br[^>]*>/gi, "\n")._dhx_trim();
     }
 };
 eXcell_txt.prototype = new eXcell;
+
 function eXcell_txttxt(cell) {
     if (cell) {
         this.cell = cell;
@@ -556,7 +567,7 @@ function eXcell_txttxt(cell) {
     this.getValue = function () {
         if ((this.cell.firstChild) && (this.cell.firstChild.tagName == "TEXTAREA"))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         if ((!this.grid.multiLine) && this.cell._brval)
             return this.cell._brval;
         return (_isIE ? this.cell.innerText : this.cell.textContent);
@@ -580,6 +591,7 @@ eXcell_txt.prototype.setValue = function (val) {
         this.setCValue(val, val); else
         this.setCValue(val.replace(/\n/g, "<br/>"), val);
 };
+
 function eXcell_co(cell) {
     if (cell) {
         this.cell = cell;
@@ -590,14 +602,14 @@ function eXcell_co(cell) {
     ;
     this.shiftNext = function () {
         var z = this.list.options[this.list.selectedIndex + 1];
-        if (z)z.selected = true;
+        if (z) z.selected = true;
         this.obj.value = this.list.options[this.list.selectedIndex].text;
         return true;
     };
     this.shiftPrev = function () {
         if (this.list.selectedIndex != 0) {
             var z = this.list.options[this.list.selectedIndex - 1];
-            if (z)z.selected = true;
+            if (z) z.selected = true;
             this.obj.value = this.list.options[this.list.selectedIndex].text;
         }
         ;
@@ -618,17 +630,17 @@ function eXcell_co(cell) {
         };
         this.obj.value = this.text
         this.obj.onselectstart = function (e) {
-            if (!e)e = event;
+            if (!e) e = event;
             e.cancelBubble = true;
             return true;
         };
         var editor_obj = this;
         this.obj.onkeyup = function (e) {
             var key = (e || event).keyCode;
-            if (key == 38 || key == 40 || key == 9)return;
+            if (key == 38 || key == 40 || key == 9) return;
             var val = this.readonly ? String.fromCharCode(key) : this.value;
             var c = editor_obj.list.options;
-            for (var i = 0; i < c.length; i++)if (c[i].text.indexOf(val) == 0)
+            for (var i = 0; i < c.length; i++) if (c[i].text.indexOf(val) == 0)
                 return c[i].selected = true;
         };
         this.list = document.createElement("SELECT");
@@ -641,7 +653,7 @@ function eXcell_co(cell) {
             var cell = ev.target || ev.srcElement
 
 
-            if (cell.tagName == "OPTION")cell = cell.parentNode;
+            if (cell.tagName == "OPTION") cell = cell.parentNode;
             editor_obj.editable = false;
             editor_obj.grid.editStop();
         };
@@ -686,7 +698,8 @@ function eXcell_co(cell) {
                 e = e || window.event;
                 editor_obj.grid.setActive(true)
 
-                if (e.keyCode < 30)return editor_obj.grid.doKey({target: editor_obj.cell,
+                if (e.keyCode < 30) return editor_obj.grid.doKey({
+                    target: editor_obj.cell,
                     keyCode: e.keyCode,
                     shiftKey: e.shiftKey,
                     ctrlKey: e.ctrlKey
@@ -705,18 +718,18 @@ function eXcell_co(cell) {
         if (this.list.parentNode != null) {
             if (this.editable) {
                 var ind = this.list.options[this.list.selectedIndex]
-                if (ind && ind.text == this.obj.value)this.setValue(this.list.value)
+                if (ind && ind.text == this.obj.value) this.setValue(this.list.value)
                 else {
                     var combo = (this.cell._combo || this.grid.getCombo(this.cell._cellIndex));
                     var val = combo.values._dhx_find(this.obj.value);
-                    if (val != -1)this.setValue(combo.keys[val]); else this.setCValue(this.cell.combo_value = this.obj.value);
+                    if (val != -1) this.setValue(combo.keys[val]); else this.setCValue(this.cell.combo_value = this.obj.value);
                 }
             } else
                 this.setValue(this.list.value)
         }
         ;
-        if (this.list.parentNode)this.list.parentNode.removeChild(this.list);
-        if (this.obj.parentNode)this.obj.parentNode.removeChild(this.obj);
+        if (this.list.parentNode) this.list.parentNode.removeChild(this.list);
+        if (this.obj.parentNode) this.obj.parentNode.removeChild(this.obj);
         return this.val != this.getValue();
     }
 };
@@ -727,8 +740,8 @@ eXcell_co.prototype.getText = function () {
 eXcell_co.prototype.setValue = function (val) {
     if (typeof (val) == "object") {
         var optCol = this.grid.xmlLoader.doXPath("./option", val);
-        if (optCol.length)this.cell._combo = new dhtmlXGridComboObject();
-        for (var j = 0; j < optCol.length; j++)this.cell._combo.put(optCol[j].getAttribute("value"),
+        if (optCol.length) this.cell._combo = new dhtmlXGridComboObject();
+        for (var j = 0; j < optCol.length; j++) this.cell._combo.put(optCol[j].getAttribute("value"),
             optCol[j].firstChild
                 ? optCol[j].firstChild.data
                 : "");
@@ -744,12 +757,14 @@ eXcell_co.prototype.setValue = function (val) {
     } else
         this.setCValue("&nbsp;", val);
 };
+
 function eXcell_coro(cell) {
     this.base = eXcell_co;
     this.base(cell)
     this.editable = false;
 };
 eXcell_coro.prototype = new eXcell_co;
+
 function eXcell_cotxt(cell) {
     this.base = eXcell_co;
     this.base(cell)
@@ -761,8 +776,8 @@ eXcell_cotxt.prototype.getText = function () {
 eXcell_cotxt.prototype.setValue = function (val) {
     if (typeof (val) == "object") {
         var optCol = this.grid.xmlLoader.doXPath("./option", val);
-        if (optCol.length)this.cell._combo = new dhtmlXGridComboObject();
-        for (var j = 0; j < optCol.length; j++)this.cell._combo.put(optCol[j].getAttribute("value"),
+        if (optCol.length) this.cell._combo = new dhtmlXGridComboObject();
+        for (var j = 0; j < optCol.length; j++) this.cell._combo.put(optCol[j].getAttribute("value"),
             optCol[j].firstChild
                 ? optCol[j].firstChild.data
                 : "");
@@ -772,16 +787,18 @@ eXcell_cotxt.prototype.setValue = function (val) {
     if ((val || "").toString()._dhx_trim() == "")
         val = null
 
-    if (val !== null)this.setCTxtValue((this.cell._combo || this.grid.getCombo(this.cell._cellIndex)).get(val) || val, val); else
+    if (val !== null) this.setCTxtValue((this.cell._combo || this.grid.getCombo(this.cell._cellIndex)).get(val) || val, val); else
         this.setCTxtValue(" ", val);
     this.cell.combo_value = val;
 };
+
 function eXcell_corotxt(cell) {
     this.base = eXcell_co;
     this.base(cell)
     this.editable = false;
 };
 eXcell_corotxt.prototype = new eXcell_cotxt;
+
 function eXcell_cp(cell) {
     try {
         this.cell = cell;
@@ -801,7 +818,7 @@ function eXcell_cp(cell) {
         this.obj.style.top = arPos[1] + this.cell.offsetHeight + "px";
     };
     this.toolDNum = function (value) {
-        if (value.length == 1)value = '0' + value;
+        if (value.length == 1) value = '0' + value;
         return value;
     };
     this.colorPanel = function (index, parent) {
@@ -853,17 +870,18 @@ function eXcell_cp(cell) {
         return Number(parseInt(this.getValue().substr(5, 2), 16))
     };
     this.detach = function () {
-        if (this.obj.offsetParent != null)document.body.removeChild(this.obj);
+        if (this.obj.offsetParent != null) document.body.removeChild(this.obj);
         return this.val != this.getValue();
     }
 };
 eXcell_cp.prototype = new eXcell;
 eXcell_cp.prototype.setValue = function (val) {
     this.setCValue("<div style='width:100%;height:" + ((this.grid.multiLine ? this.cell.offsetHeight - 2 : 16)) + ";background-color:" + (val || "")
-            + ";border:0px;'>&nbsp;</div>",
+        + ";border:0px;'>&nbsp;</div>",
         val);
     this.cell.firstChild._bg = val;
 };
+
 function eXcell_img(cell) {
     try {
         this.cell = cell;
@@ -872,12 +890,12 @@ function eXcell_img(cell) {
     }
     ;
     this.getValue = function () {
-        if (this.cell.firstChild.tagName == "IMG")return this.cell.firstChild.src + (this.cell.titFl != null
+        if (this.cell.firstChild.tagName == "IMG") return this.cell.firstChild.src + (this.cell.titFl != null
             ? "^" + this.cell._brval
             : ""); else if (this.cell.firstChild.tagName == "A") {
             var out = this.cell.firstChild.firstChild.src + (this.cell.titFl != null ? "^" + this.cell._brval : "");
             out += "^" + this.cell.lnk;
-            if (this.cell.trg)out += "^" + this.cell.trg
+            if (this.cell.trg) out += "^" + this.cell.trg
             return out;
         }
     };
@@ -898,7 +916,7 @@ eXcell_img.prototype.setValue = function (val) {
         if (ar.length > 2) {
             this.cell.lnk = ar[2]
 
-            if (ar[3])this.cell.trg = ar[3]
+            if (ar[3]) this.cell.trg = ar[3]
         }
         ;
         this.cell.titFl = "1";
@@ -911,11 +929,12 @@ eXcell_img.prototype.setValue = function (val) {
     ;
     this.cell._brval = title;
 };
+
 function eXcell_price(cell) {
     this.base = eXcell_ed;
     this.base(cell)
     this.getValue = function () {
-        if (this.cell.childNodes.length > 1)return this.cell.childNodes[1].innerHTML.toString()._dhx_trim()
+        if (this.cell.childNodes.length > 1) return this.cell.childNodes[1].innerHTML.toString()._dhx_trim()
         else
             return "0";
     }
@@ -927,9 +946,10 @@ eXcell_price.prototype.setValue = function (val) {
     }
     ;
     var color = "green";
-    if (val < 0)color = "red";
+    if (val < 0) color = "red";
     this.setCValue("<span>$</span><span style='padding-right:2px;color:" + color + ";'>" + val + "</span>", val);
 };
+
 function eXcell_dyn(cell) {
     this.base = eXcell_ed;
     this.base(cell)
@@ -940,7 +960,7 @@ function eXcell_dyn(cell) {
 eXcell_dyn.prototype = new eXcell_ed;
 eXcell_dyn.prototype.setValue = function (val) {
     if (!val || isNaN(Number(val))) {
-        if (val !== "")val = 0;
+        if (val !== "") val = 0;
     }
     ;
     if (val > 0) {
@@ -955,10 +975,11 @@ eXcell_dyn.prototype.setValue = function (val) {
     }
     ;
     this.setCValue("<div style='position:relative;padding-right:2px;width:100%;overflow:hidden;white-space:nowrap;'><img src='" + this.grid.imgURL + "" + img
-            + "' height='15' style='position:absolute;top:0px;left:0px;'><span style=' padding-left:20px;width:100%;color:" + color + ";'>" + val
-            + "</span></div>",
+        + "' height='15' style='position:absolute;top:0px;left:0px;'><span style=' padding-left:20px;width:100%;color:" + color + ";'>" + val
+        + "</span></div>",
         val);
 };
+
 function eXcell_ro(cell) {
     if (cell) {
         this.cell = cell;
@@ -975,6 +996,7 @@ function eXcell_ro(cell) {
     }
 };
 eXcell_ro.prototype = new eXcell;
+
 function eXcell_ron(cell) {
     this.cell = cell;
     this.grid = this.cell.parentNode.grid;
@@ -998,6 +1020,7 @@ eXcell_ron.prototype.setValue = function (val) {
     this.cell._clearCell = false;
     this.setCValue(val ? this.grid._aplNF(val, this.cell._cellIndex) : "0");
 };
+
 function eXcell_rotxt(cell) {
     this.cell = cell;
     this.grid = this.cell.parentNode.grid;
@@ -1015,11 +1038,12 @@ function eXcell_rotxt(cell) {
         this.setCTxtValue(val);
     };
     this.getValue = function () {
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return (_isIE ? this.cell.innerText : this.cell.textContent);
     }
 };
 eXcell_rotxt.prototype = new eXcell;
+
 function dhtmlXGridComboObject() {
     this.keys = new dhtmlxArray();
     this.values = new dhtmlxArray();
@@ -1059,7 +1083,7 @@ function dhtmlXGridComboObject() {
     this.size = function () {
         var j = 0;
         for (var i = 0; i < this.keys.length; i++) {
-            if (this.keys[i] != null)j++;
+            if (this.keys[i] != null) j++;
         }
         ;
         return j;
@@ -1067,14 +1091,14 @@ function dhtmlXGridComboObject() {
     this.getKeys = function () {
         var keyAr = new Array(0);
         for (var i = 0; i < this.keys.length; i++) {
-            if (this.keys[i] != null)keyAr[keyAr.length] = this.keys[i];
+            if (this.keys[i] != null) keyAr[keyAr.length] = this.keys[i];
         }
         ;
         return keyAr;
     };
     this.save = function () {
         this._save = new Array();
-        for (var i = 0; i < this.keys.length; i++)this._save[i] = [
+        for (var i = 0; i < this.keys.length; i++) this._save[i] = [
             this.keys[i],
             this.values[i]
         ];
@@ -1091,6 +1115,7 @@ function dhtmlXGridComboObject() {
     };
     return this;
 };
+
 function Hashtable() {
     this.keys = new dhtmlxArray();
     this.values = new dhtmlxArray();

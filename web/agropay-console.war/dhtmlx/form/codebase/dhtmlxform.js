@@ -864,7 +864,7 @@ dhtmlXForm.prototype = {
 
         for (var a in this.itemPull) {
             var el = this.itemPull[a];
-            if ((el._group || el._type == "ch" ) && el._bind) {
+            if ((el._group || el._type == "ch") && el._bind) {
                 var val = this.loadedCollection[el._bind];
                 if (val)
                     this.checkItem(el._group, val);
@@ -2559,7 +2559,6 @@ dhtmlXForm.prototype.items.fieldset = {
     getWidth: function (item) {
         return item._width;
     }
-
 
 
 };

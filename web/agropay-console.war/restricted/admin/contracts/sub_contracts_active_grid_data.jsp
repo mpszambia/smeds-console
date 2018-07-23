@@ -17,8 +17,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
@@ -44,9 +44,9 @@
     }
 
     int contractVolume = 0;
-    int delivered = 0,transferCount =0;
+    int delivered = 0, transferCount = 0;
     ContractStatus contractStatus = null;
-    Boolean syndicated,active;
+    Boolean syndicated, active;
     String contractNumber = null;
     String productName = null;
     String clientName = "";
@@ -60,30 +60,28 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
         String activeContractQuery = null;
 
-        if(globalContracts) {
+        if (globalContracts) {
             activeContractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName, " +
                     " contractors.organizationName AS contractorName  " +
                     " FROM contracts c , organizations clients, organizations contractors, services s " +
                     " WHERE c.contractorId = contractors.organizationId " +
-                    " AND c.clientId = clients.organizationId "+
-                    " AND s.serviceId = c.serviceId "+
-                    " AND c.internal = false "+
-                    " AND c.contractStatus <> '"+ ContractStatus.COMPLETE+"'";
+                    " AND c.clientId = clients.organizationId " +
+                    " AND s.serviceId = c.serviceId " +
+                    " AND c.internal = false " +
+                    " AND c.contractStatus <> '" + ContractStatus.COMPLETE + "'";
 
-        }else {
+        } else {
 
             activeContractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName   " +
                     " FROM contracts c , organizations clients, organizations contractors,services s  " +
-                    " WHERE (c.clientId =   " +organizationId+
-                    " OR c.contractorId =    " +organizationId+")"+
+                    " WHERE (c.clientId =   " + organizationId +
+                    " OR c.contractorId =    " + organizationId + ")" +
                     " AND clients.organizationId = c.clientId " +
-                    " AND contractors.organizationId = c.contractorId "+
-                    " AND s.serviceId = c.serviceId "+
-                    " AND c.internal = false "+
-                    " AND c.contractStatus <> '"+ ContractStatus.COMPLETE+"'";
+                    " AND contractors.organizationId = c.contractorId " +
+                    " AND s.serviceId = c.serviceId " +
+                    " AND c.internal = false " +
+                    " AND c.contractStatus <> '" + ContractStatus.COMPLETE + "'";
         }
-
-
 
 
         String deliveredCountQuery = "select IFNULL(sum(lo.volumeLoaded),0) as TOTAL" +
@@ -100,7 +98,7 @@
             fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
             activeContractQuery += fieldConstraint;
         }
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+activeContractQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + activeContractQuery + ") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -137,7 +135,7 @@
             deliveredPreparedStatement.setString(1, StockMovementStatus.DELIVERED.getValue());
             deliveredPreparedStatement.setLong(2, contractId);
             deliveredResultSet = deliveredPreparedStatement.executeQuery();
-            if(deliveredResultSet.next()){
+            if (deliveredResultSet.next()) {
                 delivered = deliveredResultSet.getInt("total");
             }
             contractStatus = ContractStatus.resolve(resultSet.getString("contractStatus"));
@@ -170,10 +168,10 @@
             out.println(dateFormat.format(effectiveDate));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(syndicated?"Yes":"No");
+            out.println(syndicated ? "Yes" : "No");
             out.println("</cell>");
             out.println("<cell>");
-            out.println(active?"Yes":"No");
+            out.println(active ? "Yes" : "No");
             out.println("</cell>");
             out.println("<cell>");
             out.println(contractStatus.toString());

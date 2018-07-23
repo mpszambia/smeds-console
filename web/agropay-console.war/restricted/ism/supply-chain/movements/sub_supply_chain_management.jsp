@@ -82,7 +82,7 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function refreshGrid(){
+    function refreshGrid() {
         loadStockMovementsGrid();
     }
 
@@ -177,29 +177,32 @@
         dhxTabbar.setTabActive('externalTransferTab');
         dhxTabbar.setTabActive('consignmentTransferTab');
         setActiveTab();
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        document.cookie = 'LastViewedTransferTypeTab=' + tabId +'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        document.cookie = 'LastViewedTransferTypeTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 
-    function setActiveTab(){
+    function setActiveTab() {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedTransferTypeTab.value}';
-        switch(activeTab){
-            case 'internalTransferTab' :{
+        var activeTab = '${cookie.LastViewedTransferTypeTab.value}';
+        switch (activeTab) {
+            case 'internalTransferTab' : {
                 dhxTabbar.setTabActive('internalTransferTab');
-            } break;
-            case 'externalTransferTab' :{
+            }
+                break;
+            case 'externalTransferTab' : {
                 dhxTabbar.setTabActive('externalTransferTab');
-            } break;
-            case 'consignmentTransferTab' :{
+            }
+                break;
+            case 'consignmentTransferTab' : {
                 dhxTabbar.setTabActive('consignmentTransferTab');
-            } break;
-            default:{
+            }
+                break;
+            default: {
                 dhxTabbar.setTabActive('internalTransferTab');
             }
                 return true;
@@ -207,75 +210,70 @@
     }
 
 
-        function onButtonClick(buttonId) {
+    function onButtonClick(buttonId) {
 
-            switch (buttonId) {
-                case 'btnRefresh' :
-                {
-                    loadStockMovementsGrid();
-                }
-                    break;
-
-                case 'btnCreateTransfer' :
-                {
-                    //dhxLayoutCenter.cells("b").attachURL("<c:url value="transfers/stockTransferFormExternal.jsp"/> ");
-                    setupTabbar();
-                }
-                    break;
-                case 'btnAddStock' :
-                {
-                    dhxLayoutCenter.cells("b").attachURL("<c:url value="stockAdditionForm.jsp"/> ");
-                }
-                    break;
-
-                case 'btnClose' :
-                {
-                    loadNoContext();
-                }
-                    break;
-                default:
-                {
-                    filterText = buttonId;
-                    var searchValue = dhxToolbar.getValue("searchText");
-                    searchOrders(searchValue);
-                    setFilterMode(stateMap[buttonId]);
-                }
-                    break;
+        switch (buttonId) {
+            case 'btnRefresh' : {
+                loadStockMovementsGrid();
             }
+                break;
+
+            case 'btnCreateTransfer' : {
+                //dhxLayoutCenter.cells("b").attachURL("<c:url value="transfers/stockTransferFormExternal.jsp"/> ");
+                setupTabbar();
+            }
+                break;
+            case 'btnAddStock' : {
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="stockAdditionForm.jsp"/> ");
+            }
+                break;
+
+            case 'btnClose' : {
+                loadNoContext();
+            }
+                break;
+            default: {
+                filterText = buttonId;
+                var searchValue = dhxToolbar.getValue("searchText");
+                searchOrders(searchValue);
+                setFilterMode(stateMap[buttonId]);
+            }
+                break;
         }
+    }
 
-        function displayStockMovementDetails(stockMovementId) {
-            dhxLayoutCenter.cells("b").attachURL("<c:url value="viewStockMovementDetails.jsp"/>?stockMovementId=" + stockMovementId);
-        }
+    function displayStockMovementDetails(stockMovementId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewStockMovementDetails.jsp"/>?stockMovementId=" + stockMovementId);
+    }
 
-        function setFilterMode(filterMode) {
-            dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
-        }
+    function setFilterMode(filterMode) {
+        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+    }
 
-        function moduleProgressOn() {
-            dhxLayoutCenter.cells("a").progressOn();
-            //dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
-            //dhxLayoutCenter.cells("b").progressOn();
-        }
+    function moduleProgressOn() {
+        dhxLayoutCenter.cells("a").progressOn();
+        //dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+        //dhxLayoutCenter.cells("b").progressOn();
+    }
 
-        function childProgressOn() {
-            dhxLayoutCenter.cells("b").progressOn();
-        }
+    function childProgressOn() {
+        dhxLayoutCenter.cells("b").progressOn();
+    }
 
-        function moduleProgressOff() {
-            dhxLayoutCenter.cells("a").progressOff();
-            //dhxLayoutCenter.cells("b").progressOff();
+    function moduleProgressOff() {
+        dhxLayoutCenter.cells("a").progressOff();
+        //dhxLayoutCenter.cells("b").progressOff();
 
-        }
+    }
 
-        function childProgressOff() {
-            dhxLayoutCenter.cells("b").progressOff();
-        }
+    function childProgressOff() {
+        dhxLayoutCenter.cells("b").progressOff();
+    }
 
-        function reloadOrderGrid(params) {
+    function reloadOrderGrid(params) {
 
 
-        }
+    }
 </script>
 <body onload="setupLayout();"></body>
 </html>

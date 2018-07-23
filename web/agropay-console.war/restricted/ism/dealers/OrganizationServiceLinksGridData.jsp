@@ -16,9 +16,9 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <%
-   // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    // set content type and xml tag
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -36,7 +36,7 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
 
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
@@ -47,7 +47,7 @@
                 " AND bb.branchId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.bankId = bb.parentBankId " +
-                " AND sl.ServicesType = '"+ServicesType.getType()+"'";
+                " AND sl.ServicesType = '" + ServicesType.getType() + "'";
         String userConstraint = "";
         serviceProviderQuery += userConstraint;
 
@@ -58,9 +58,8 @@
                 " AND bb.branchId = sl.providerId " +
                 " AND l.locationId = sl.recipientId " +
                 " AND b.bankId = bb.parentBankId " +
-                " AND sl.ServicesType = '"+ServicesType.getType()+"'";
+                " AND sl.ServicesType = '" + ServicesType.getType() + "'";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -86,7 +85,7 @@
         serviceProviderQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(serviceProviderQuery);
-        String img = null,branchName = null, locationName = null,bankName = null,type=null;
+        String img = null, branchName = null, locationName = null, bankName = null, type = null;
         boolean active = false;
         int number = 1;
         long businessLinkId = 0;

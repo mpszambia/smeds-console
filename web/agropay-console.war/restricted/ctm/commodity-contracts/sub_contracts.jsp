@@ -1,4 +1,3 @@
-
 <%@ page import="org.joda.time.DateTime" %>
 <%--
   Created by IntelliJ IDEA.
@@ -84,7 +83,7 @@
         return true;
     }
 
-    function refreshContractsGrid(){
+    function refreshContractsGrid() {
         setupTabbar();
         loadNoContext();
     }
@@ -102,7 +101,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         var width = screen.availWidth;
-        layout.cells("a").setWidth(width/1.65);
+        layout.cells("a").setWidth(width / 1.65);
         layout.cells("b").hideHeader();
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -126,26 +125,26 @@
         dhxTabbar.setTabActive('completedTab');
         dhxTabbar.setTabActive('currentTab');
         setActiveTab();
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedLoadingTab='+tabId+'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedLoadingTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }
 
-    function setActiveTab(){
+    function setActiveTab() {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedLoadingTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('completedTab')>-1){
+        var activeTab = '${cookie.LastViewedLoadingTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('completedTab') > -1) {
                 dhxTabbar.setTabActive('completedTab');
-            }else{
+            } else {
                 dhxTabbar.setTabActive('currentTab');
             }
-        }else{
+        } else {
             dhxTabbar.setTabActive('currentTab');
         }
         return true;
@@ -159,7 +158,7 @@
 
 
         var opts = new Array(
-                ['*', 'obj', 'ALL']
+            ['*', 'obj', 'ALL']
         );
 
 
@@ -219,25 +218,21 @@
 
     function onButtonClick(buttonId) {
         switch (buttonId) {
-            case 'btnRegister' :
-            {
+            case 'btnRegister' : {
                 displayContractAddForm();
             }
                 break;
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 refreshContractsGrid();
                 setActiveTab();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
 
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchContracts(searchValue);
@@ -247,7 +242,7 @@
         }
     }
 
-    function displayContractAddForm(){
+    function displayContractAddForm() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="registerNewCommodityContractForm.jsp"/>");
     }
 
@@ -275,8 +270,6 @@
     function moduleProgressOff() {
         parent.applicationProgressOff();
     }
-
-
 
 
 </script>

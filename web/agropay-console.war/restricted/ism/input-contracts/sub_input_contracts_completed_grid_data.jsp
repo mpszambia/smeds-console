@@ -21,8 +21,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -59,10 +59,10 @@
         String contractQuery = "SELECT c.contractId,client.organizationName as client, contractor.organizationName " +
                 " FROM contracts c , organizations client, organizations contractor " +
                 " WHERE c.contractorId = contractor.organizationId " +
-                " AND c.contractStatus = '" +ContractStatus.COMPLETE+"'"+
+                " AND c.contractStatus = '" + ContractStatus.COMPLETE + "'" +
                 " AND c.clientId = client.organizationId ";
 
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + contractQuery + ") as tbl";
 
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
@@ -99,7 +99,7 @@
             delivered = contract.getDeliveredVolume();
             contractStatus = contract.getContractStatus();
 
-            if (contractStatus==ContractStatus.ACTIVE) {
+            if (contractStatus == ContractStatus.ACTIVE) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

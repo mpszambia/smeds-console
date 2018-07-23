@@ -68,6 +68,7 @@
 
 
     }
+
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }

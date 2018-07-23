@@ -8,19 +8,19 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 
 <%
-	String modules = request.getParameter("modules");
-	String roleName = request.getParameter("roleName");
-	String description = request.getParameter("description");
-	User user = SessionManager.getCurrentSessionUser(request);
+    String modules = request.getParameter("modules");
+    String roleName = request.getParameter("roleName");
+    String description = request.getParameter("description");
+    User user = SessionManager.getCurrentSessionUser(request);
 
-	Role role = new Role();
+    Role role = new Role();
 
-	role.setAccessModules(modules);
-	role.setActive(true);
-	role.setDescription(description);
-	role.setRoleCode(roleName.toUpperCase());
-	role.setRoleName(roleName);
-	role.setCreatedBy(user.getUserId());
+    role.setAccessModules(modules);
+    role.setActive(true);
+    role.setDescription(description);
+    role.setRoleCode(roleName.toUpperCase());
+    role.setRoleName(roleName);
+    role.setCreatedBy(user.getUserId());
 
-	RoleUtil.setRole(role);
+    RoleUtil.setRole(role);
 %>

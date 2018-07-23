@@ -13,10 +13,10 @@
     Long agroDealerId = new Long(-1);
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Long organizationId = currentUser.getOrganizationId();
-    if(Objects.equals(organizationId, contract.getContractorId())){
+    if (Objects.equals(organizationId, contract.getContractorId())) {
         //then the dealer is the client
         agroDealerId = contract.getClientId();
-    }else if(Objects.equals(organizationId, contract.getClientId())){
+    } else if (Objects.equals(organizationId, contract.getClientId())) {
         //then the dealer is the contractor
         agroDealerId = contract.getContractorId();
     }
@@ -69,7 +69,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -80,8 +81,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -92,21 +95,21 @@
 </head>
 <%
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
+    pageContext.setAttribute("pageColor", pageColor);
 %>
 
 <body onload="doOnLoad();">
 <script type="text/javascript">
 
-    var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
-            dhxSatelliteDataGridView,dhxBranchesDataGridView,
-            dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxLoadingOrdersTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell,
-            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
-            titleCell,loadedStockSubModules;
+    var dhxTabbar, applicationLayout, dhtmlxWin, dhxWins,
+        dhxSatelliteDataGridView, dhxBranchesDataGridView,
+        dhxDetailsTab, dhxLayout;
+    var dhxDashboardTab, dhxBeneficiariesTab, dhxPurchasingTab, dhxLoadingOrdersTab;
+    var registeredOwnersGrid, registeredDriversGrid,
+        registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+        detailsCell, dashboardCell,
+        purchasingCell, foldersCell, beneficiariesCell, loadingOrdersCell,
+        titleCell, loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
 
@@ -132,12 +135,12 @@
         dhxTabbar.addTab("beneficiariesTab", "Affiliated Farmers", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpLinkagesTab('linkagesTab',dhxTabbar);
-        setUpScoreCardTab('monitoringTab',dhxTabbar);
-        setUpPurchasingTab('purchasingTab',dhxTabbar);
-        setUpDisbursementsTab('farmerPaymentsTab',dhxTabbar);
-        setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
+        setUpDetailsTab('detailsTab', dhxTabbar);
+        setUpLinkagesTab('linkagesTab', dhxTabbar);
+        setUpScoreCardTab('monitoringTab', dhxTabbar);
+        setUpPurchasingTab('purchasingTab', dhxTabbar);
+        setUpDisbursementsTab('farmerPaymentsTab', dhxTabbar);
+        setUpBeneficiariesTab('beneficiariesTab', dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('detailsTab');
@@ -148,45 +151,45 @@
         dhxTabbar.setTabActive('purchasingTab');
 
         setLastViewedTab(dhxTabbar);
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
 
     }
 
-    function setLastViewedTab(tabbar){
+    function setLastViewedTab(tabbar) {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedDealerProfileTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('detailsTab')>-1){
+        var activeTab = '${cookie.LastViewedDealerProfileTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('detailsTab') > -1) {
                 tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('dashboardTab')>-1){
+            } else if (activeTab.indexOf('dashboardTab') > -1) {
                 tabbar.setTabActive('dashboardTab');
-            }else if(activeTab.indexOf('linkagesTab')>-1){
+            } else if (activeTab.indexOf('linkagesTab') > -1) {
                 tabbar.setTabActive('linkagesTab');
-            }else if(activeTab.indexOf('monitoringTab')>-1){
+            } else if (activeTab.indexOf('monitoringTab') > -1) {
                 tabbar.setTabActive('monitoringTab');
-            }else if(activeTab.indexOf('farmerPaymentsTab')>-1){
+            } else if (activeTab.indexOf('farmerPaymentsTab') > -1) {
                 tabbar.setTabActive('farmerPaymentsTab');
-            }else if(activeTab.indexOf('beneficiariesTab')>-1){
+            } else if (activeTab.indexOf('beneficiariesTab') > -1) {
                 tabbar.setTabActive('beneficiariesTab');
-            }else if(activeTab.indexOf('purchasingTab')>-1){
+            } else if (activeTab.indexOf('purchasingTab') > -1) {
                 tabbar.setTabActive('purchasingTab');
-            }else{
+            } else {
                 tabbar.setTabActive('detailsTab');
             }
-        }else{
+        } else {
             tabbar.setTabActive('detailsTab');
         }
         return true;
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedDealerProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedDealerProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }
 
-    function setUpDetailsTab(name,tabbar) {
+    function setUpDetailsTab(name, tabbar) {
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
@@ -194,21 +197,21 @@
         detailsCell.attachURL(url);
     }
 
-    function setUpLinkagesTab(name,tabbar) {
+    function setUpLinkagesTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="linkages/dealerLinkages.jsp?agroDealerId=${agroDealerId}"/>");
     }
 
-    function setUpScoreCardTab(name,tabbar) {
+    function setUpScoreCardTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="scorecard/score-card.jsp?agroDealerId=${agroDealerId}"/>");
     }
 
-    function setUpPurchasingTab(name,tabbar) {
+    function setUpPurchasingTab(name, tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
@@ -216,27 +219,27 @@
 
     }
 
-    function setUpDisbursementsTab(name,tabbar) {
+    function setUpDisbursementsTab(name, tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
         purchasingCell.attachURL("<c:url value="disbursements/sub_confirmations.jsp?moduleIcon=people_recipient.png"/>");
     }
 
-    function setUpBeneficiariesTab(name,tabbar) {
+    function setUpBeneficiariesTab(name, tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
         beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleIcon=delivery_fast-certificate.png"/>");
     }
 
-    function displayAgentFarmers(agroDealerId){
+    function displayAgentFarmers(agroDealerId) {
 
-        var qString = "<c:url value="dealerFarmersGridData.jsp"/>?agroDealerId="+agroDealerId;
-        if(dhxSatelliteDataGridView){
+        var qString = "<c:url value="dealerFarmersGridData.jsp"/>?agroDealerId=" + agroDealerId;
+        if (dhxSatelliteDataGridView) {
             //do nothing
             dhxSatelliteDataGridView.clearAll();
-        }else{
+        } else {
             dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
             dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSatelliteDataGridView.setSkin("dhx_skyblue");
@@ -252,7 +255,7 @@
              dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
              dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
         }
-        if(agroDealerId!=0) {
+        if (agroDealerId != 0) {
             dhxSatelliteDataGridView.loadXML(qString);
         }
     }
@@ -276,13 +279,13 @@
         displayLocationFSPGrid(${param.locationId})
     }
 
-    function displayLocationFSPGrid(locationId){
+    function displayLocationFSPGrid(locationId) {
 
-        var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-        if(dhxBranchesDataGridView){
+        var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId=" + locationId;
+        if (dhxBranchesDataGridView) {
             //do nothing
             dhxBranchesDataGridView.clearAll();
-        }else{
+        } else {
             dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
             dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxBranchesDataGridView.setSkin("dhx_skyblue");
@@ -300,27 +303,28 @@
             dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
-        if(locationId!=0) {
+        if (locationId != 0) {
             dhxBranchesDataGridView.loadXML(qString);
         }
     }
 
 
-    function clearSatelliteCheckBoxes(state){
-        dhxSatelliteDataGridView.forEachRow(function(id){
-            var cell = dhxSatelliteDataGridView.cells(id,5);
-            if (cell.isCheckbox()){
+    function clearSatelliteCheckBoxes(state) {
+        dhxSatelliteDataGridView.forEachRow(function (id) {
+            var cell = dhxSatelliteDataGridView.cells(id, 5);
+            if (cell.isCheckbox()) {
                 cell.setValue(state);
             }
         });
     }
+
     /**
      *
      * @param rowID
      * @param cInd
      * @param state
      */
-    function doOnSatelliteCheck(rowID,cInd,state){
+    function doOnSatelliteCheck(rowID, cInd, state) {
 
     }
 
@@ -328,8 +332,8 @@
         dhtmlxWin.close();
     }
 
-    function createNewLocation(agroDealerId){
-        if(agroDealerId>0){
+    function createNewLocation(agroDealerId) {
+        if (agroDealerId > 0) {
             //save this field
             var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${agroDealerId}";
             var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -346,7 +350,7 @@
                         if (code == 0) {
                             //update successful, refresh satellite grid
                             displayContractDetails(agroDealerId);
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -357,24 +361,24 @@
             ajaxRequest.send(null);
             moduleProgressOn();
 
-        }else{
+        } else {
             alert("Enter a value for this field.");
         }
     }
 
-    function displayContractDetails(contractId){
+    function displayContractDetails(contractId) {
         parent.displayContractDetails(contractId);
     }
 
-    function saveFieldValue(field){
+    function saveFieldValue(field) {
         var fieldValue = field.value;
         var fieldName = field.id;
-        if(fieldValue.length>0){
+        if (fieldValue.length > 0) {
             disableFieldEditing(field);
-            if(ifFieldValueChanged(field,"tempField")){
+            if (ifFieldValueChanged(field, "tempField")) {
                 //moduleProgressOn();
                 //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${agroDealerId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
@@ -388,9 +392,9 @@
                             if (code == 0) {
                                 //update successful, refresh satellite grid
                                 field.style.display = "none";
-                                updateHtmlField(field,newValue,"Html");
+                                updateHtmlField(field, newValue, "Html");
                                 //moduleProgressOff();
-                            }else{
+                            } else {
                                 //not successful with update, notify user
                             }
                         }
@@ -398,7 +402,7 @@
                 };
                 ajaxRequest.open("GET", submitUrl, true);
                 ajaxRequest.send(null);
-            }else{
+            } else {
                 alert("Enter a value for this field.");
             }
         }

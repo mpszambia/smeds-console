@@ -11,7 +11,8 @@
 <util:noCache/>
 <html>
 <head>
-    <title>${applicationScope.applicationName} - Register Partner<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>${applicationScope.applicationName} - Register Partner<c:forEach begin="1"
+                                                                            end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -34,13 +35,12 @@
     <script language="javascript">
 
 
+        function registerContractOnScheme(contractId) {
 
-        function registerContractOnScheme(contractId){
-
-            var url = "<c:url value="../actions/actionRegisterContractOnScheme.jsp"/>?schemeId=${param.schemeId}&contractId="+contractId+"&state=true";
+            var url = "<c:url value="../actions/actionRegisterContractOnScheme.jsp"/>?schemeId=${param.schemeId}&contractId=" + contractId + "&state=true";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -51,7 +51,7 @@
                             //update successful, refresh satellite grid
                             parent.refreshPartners();
                             parent.closeWindow();
-                        }else{
+                        } else {
                             //not successful with update, notify user
                             alert(resultList[1]);
                         }
@@ -76,22 +76,20 @@
             return true;
         }
 
-        function removeOptions(selectbox)
-        {
+        function removeOptions(selectbox) {
             var i;
-            for(i = selectbox.options.length - 1 ; i >= 0 ; i--)
-            {
+            for (i = selectbox.options.length - 1; i >= 0; i--) {
                 selectbox.remove(i);
             }
         }
 
-        function loadOrganizationsTypesWithContracts(organizationType){
+        function loadOrganizationsTypesWithContracts(organizationType) {
             //save this field
             var organizationIdField = document.getElementById("organizationId");
             var roleTypeField = document.getElementById("roleType");
             var roleType = roleTypeField.options[roleTypeField.selectedIndex].value;
             removeOptions(organizationIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationsWithContracts.jsp"/>?global=${param.global}&roleType="+roleType+"&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}&organizationType="+organizationType;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationsWithContracts.jsp"/>?global=${param.global}&roleType=" + roleType + "&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}&organizationType=" + organizationType;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -106,7 +104,7 @@
                             //update successful, refresh satellite grid
                             var organizations = JSON.parse(json);
                             var arr = [];
-                            for(var x in organizations){
+                            for (var x in organizations) {
                                 arr.push(organizations[x]);
                             }
 
@@ -121,7 +119,7 @@
                                 opt.innerHTML = arr[i].name;
                                 organizationIdField.appendChild(opt);
                             }
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -133,12 +131,12 @@
 
         }
 
-        function loadOrganizationContracts(providerId){
+        function loadOrganizationContracts(providerId) {
 
             //save this field
             var contractIdField = document.getElementById("contractId");
             removeOptions(contractIdField);
-            var submitUrl = "<c:url value="../actions/retrieveOrganizationContractsData.jsp"/>?global=${param.global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}&providerId="+providerId;
+            var submitUrl = "<c:url value="../actions/retrieveOrganizationContractsData.jsp"/>?global=${param.global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}&providerId=" + providerId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -153,7 +151,7 @@
                             //update successful, refresh satellite grid
                             var contracts = JSON.parse(json);
                             var arr = [];
-                            for(var x in contracts){
+                            for (var x in contracts) {
                                 arr.push(contracts[x]);
                             }
                             /*now add the contracts*/
@@ -168,7 +166,7 @@
                                 opt.innerHTML = arr[i].name;
                                 contractIdField.appendChild(opt);
                             }
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -180,7 +178,7 @@
 
         }
 
-        function validateSelections(){
+        function validateSelections() {
 
         }
 
@@ -222,7 +220,8 @@
                     <table class="fieldbox" width="100%" cellspacing="4">
                         <tr>
                             <td width="32%" align="right">
-                                <label for="roleType"><font size="1" face="Tahoma"><b>Scheme Role:&nbsp;&nbsp;</b><em><font
+                                <label for="roleType"><font size="1" face="Tahoma"><b>Scheme
+                                    Role:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -255,7 +254,8 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="organizationId"><font size="1" face="Tahoma"><b>Organization:&nbsp;&nbsp;</b><em><font
+                                <label for="organizationId"><font size="1"
+                                                                  face="Tahoma"><b>Organization:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -269,7 +269,8 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="contractId"><font size="1" face="Tahoma"><b>Contracts:&nbsp;&nbsp;</b><em><font
+                                <label for="contractId"><font size="1"
+                                                              face="Tahoma"><b>Contracts:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -277,7 +278,8 @@
                                         name="contractId"
                                         id="contractId">
                                     <option onchange="validateSelections();"
-                                            value="">-Select Contract-</option>
+                                            value="">-Select Contract-
+                                    </option>
                                 </select>
                             </td>
                         </tr>

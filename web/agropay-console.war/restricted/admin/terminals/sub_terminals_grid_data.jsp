@@ -7,7 +7,6 @@
 --%>
 
 
-
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
@@ -16,8 +15,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -57,7 +56,7 @@
             fieldConstraint = " AND imei like '%" + fieldValue + "%' ";
             terminalQuery += fieldConstraint;
         }
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+terminalQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + terminalQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -89,7 +88,7 @@
         boolean active = true;
         boolean loading = true;
         long hoursOnSite = 0;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             terminalId = resultSet.getLong("t.terminalId");
@@ -106,7 +105,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
             locationName = (locationName == null) ? "" : locationName;
-            out.println("<row id='" + terminalId +"'>");
+            out.println("<row id='" + terminalId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

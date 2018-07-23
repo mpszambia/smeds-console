@@ -17,10 +17,13 @@
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxLayout/codebase/dhtmlxlayout.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/codebase/dhtmlx.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxLayout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxLayout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
 
 <script src="<c:url value="/dhtmlx/common/dhtmlxcommon.js"/>"></script>
@@ -32,198 +35,200 @@
 <script src="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.js"/>"></script>
 
 <%
-	User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-	pageContext.setAttribute("currentUser", currentUser);
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    pageContext.setAttribute("currentUser", currentUser);
 %>
 
 <script>
-	var dhxModuleLayout;
-	var dhxLayoutCenter;
-	var dhxToolbar;
-	var dhtmlxWin;
-	var dhxWins;
-	var searchField,mode;
-	var controlPanelButton = "controlPanelButton";
+    var dhxModuleLayout;
+    var dhxLayoutCenter;
+    var dhxToolbar;
+    var dhtmlxWin;
+    var dhxWins;
+    var searchField, mode;
+    var controlPanelButton = "controlPanelButton";
 
 
-	function setupLayout() {
-		setupInnerLayout();
-	}
+    function setupLayout() {
+        setupInnerLayout();
+    }
 
-	function remoteLoad(field, srchmode) {
-		searchField = field;
-		mode = srchmode;
+    function remoteLoad(field, srchmode) {
+        searchField = field;
+        mode = srchmode;
 
-		setupLayout();
-	}
+        setupLayout();
+    }
 
-	function refreshWindow(contextUrl) {
+    function refreshWindow(contextUrl) {
 
-		searchField = "";
-		loadUsers();
-		loadNoContext(contextUrl);
+        searchField = "";
+        loadUsers();
+        loadNoContext(contextUrl);
 
-		closeWindow();
-	}
+        closeWindow();
+    }
 
-	function reloadChannel(userId) {
-		searchField = "";
-		loadUsers();
+    function reloadChannel(userId) {
+        searchField = "";
+        loadUsers();
 
-		displayChannelDetails(userId);
-	}
+        displayChannelDetails(userId);
+    }
 
-	function loadNoContext(contextUrl) {
-		dhxLayoutCenter.cells("b").attachURL(contextUrl);
-	}
+    function loadNoContext(contextUrl) {
+        dhxLayoutCenter.cells("b").attachURL(contextUrl);
+    }
 
-	function closeWindow() {
-		dhtmlxWin.close();
-	}
+    function closeWindow() {
+        dhtmlxWin.close();
+    }
 
-	function setupInnerLayout() {
-		dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-		dhxModuleLayout.cells("a").hideHeader();
-		dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-		setupToolBar(dhxToolbar);
-		dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-		setupModuleContentPane(dhxLayoutCenter);
-		loadUsers();
+    function setupInnerLayout() {
+        dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
+        dhxModuleLayout.cells("a").hideHeader();
+        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
+        setupToolBar(dhxToolbar);
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        setupModuleContentPane(dhxLayoutCenter);
+        loadUsers();
 
-		return true;
-	}
+        return true;
+    }
 
-	function setupModuleContentPane(layout) {
-		layout.cells("a").hideHeader();
-		layout.cells("b").hideHeader();
-		layout.cells("a").setWidth(260);
-		var contextUrl = "<c:url value="NoContext.jsp"/>";
-		loadNoContext(contextUrl);
-	}
+    function setupModuleContentPane(layout) {
+        layout.cells("a").hideHeader();
+        layout.cells("b").hideHeader();
+        layout.cells("a").setWidth(260);
+        var contextUrl = "<c:url value="NoContext.jsp"/>";
+        loadNoContext(contextUrl);
+    }
 
-	function loadUsers() {
-		searchField = (searchField != null) ? searchField : "";
-		mode = (mode != null) ? mode : "";
+    function loadUsers() {
+        searchField = (searchField != null) ? searchField : "";
+        mode = (mode != null) ? mode : "";
 
-		dhxLayoutCenter.cells("a").showHeader();
-		dhxLayoutCenter.cells("a").setText("Payment Channels");
+        dhxLayoutCenter.cells("a").showHeader();
+        dhxLayoutCenter.cells("a").setText("Payment Channels");
 
-		var gridUrl = "<c:url value="channelsGridView.jsp"/>";
-		dhxLayoutCenter.cells("a").attachURL(gridUrl);
-	}
+        var gridUrl = "<c:url value="channelsGridView.jsp"/>";
+        dhxLayoutCenter.cells("a").attachURL(gridUrl);
+    }
 
-	function displayChannelDetails(channelID) {
-		dhxLayoutCenter.cells("b").attachURL('<c:url value="viewChannel.jsp?channelId="/>'+channelID);
-	}
+    function displayChannelDetails(channelID) {
+        dhxLayoutCenter.cells("b").attachURL('<c:url value="viewChannel.jsp?channelId="/>' + channelID);
+    }
 
-	/**
-	 *
-	 * @param toolbar
-	 */
-	function setupToolBar(toolbar) {
+    /**
+     *
+     * @param toolbar
+     */
+    function setupToolBar(toolbar) {
 
-		toolbar.setSkin("dhx_skyblue");
-		toolbar.setIconsPath("<c:url value="/dhtmlx/dhtmlxToolbar/codebase/imgs/"/>");
-
-
-		toolbar.addButton('btnNewChannel', 1, "New Channel", "wallet_open.png", null);
-		toolbar.setItemToolTip('btnNewChannel', 'Create a New Payment Channel');
-		toolbar.addSeparator("sep2", 2);
-
-		toolbar.addButton('btnRefresh', 3, "Refresh", "refresh.png", null);
-		toolbar.setItemToolTip('btnRefresh', 'Refresh');
-		toolbar.addSeparator("sep2", 4);
-
-		toolbar.addButton("search", 5, "", "view.png", "view.png");
-		toolbar.disableItem("search");
-		toolbar.addInput("searchText", 6, "", 200);
-
-		toolbar.addSeparator("sep3", 7);
-		toolbar.addButton(controlPanelButton, 8, "Close", "button_close.gif", "button_close.gif");
-		toolbar.addSeparator("sep4", 9);
-		toolbar.setItemToolTip(controlPanelButton, "Return to the Control Panel");
-
-		toolbar.attachEvent("onClick", onButtonClick);
-		toolbar.attachEvent("onEnter",handleEnter);
-
-		return true;
-	}
+        toolbar.setSkin("dhx_skyblue");
+        toolbar.setIconsPath("<c:url value="/dhtmlx/dhtmlxToolbar/codebase/imgs/"/>");
 
 
-	/**
-	 *
-	 * @param itemId
-	 */
-	function handleEnter(itemId){
-		if(itemId=='searchText'){
-			var searchValue = dhxToolbar.getValue(itemId);
-			searchChannels(searchValue);
-		}
-	}
+        toolbar.addButton('btnNewChannel', 1, "New Channel", "wallet_open.png", null);
+        toolbar.setItemToolTip('btnNewChannel', 'Create a New Payment Channel');
+        toolbar.addSeparator("sep2", 2);
 
-	/**
-	 *
-	 * @param searchValue
-	 */
-	function searchChannels(searchValue){
-		// calling function from rolesGridView.jsp
-		if(dhxLayoutCenter){
-			var frame = dhxLayoutCenter.cells("a").getFrame();
-			if(frame){
-				frame.contentWindow.filterGridData(searchValue);
-			}
-		}
-	}
+        toolbar.addButton('btnRefresh', 3, "Refresh", "refresh.png", null);
+        toolbar.setItemToolTip('btnRefresh', 'Refresh');
+        toolbar.addSeparator("sep2", 4);
 
-	function refreshUserList(){
-		// calling function from rolesGridView.jsp
-		if(dhxLayoutCenter){
-			var frame = dhxLayoutCenter.cells("a").getFrame();
-			if(frame){
-				frame.contentWindow.refreshGridData();
-			}
-		}
-	}
+        toolbar.addButton("search", 5, "", "view.png", "view.png");
+        toolbar.disableItem("search");
+        toolbar.addInput("searchText", 6, "", 200);
+
+        toolbar.addSeparator("sep3", 7);
+        toolbar.addButton(controlPanelButton, 8, "Close", "button_close.gif", "button_close.gif");
+        toolbar.addSeparator("sep4", 9);
+        toolbar.setItemToolTip(controlPanelButton, "Return to the Control Panel");
+
+        toolbar.attachEvent("onClick", onButtonClick);
+        toolbar.attachEvent("onEnter", handleEnter);
+
+        return true;
+    }
 
 
+    /**
+     *
+     * @param itemId
+     */
+    function handleEnter(itemId) {
+        if (itemId == 'searchText') {
+            var searchValue = dhxToolbar.getValue(itemId);
+            searchChannels(searchValue);
+        }
+    }
 
-	/**
-	 *
-	 * @param buttonId
-	 */
-	function onButtonClick(buttonId) {
+    /**
+     *
+     * @param searchValue
+     */
+    function searchChannels(searchValue) {
+        // calling function from rolesGridView.jsp
+        if (dhxLayoutCenter) {
+            var frame = dhxLayoutCenter.cells("a").getFrame();
+            if (frame) {
+                frame.contentWindow.filterGridData(searchValue);
+            }
+        }
+    }
 
-			switch(buttonId){
-			case "btnRefresh":{
-				refreshUserList();
-			} break;
+    function refreshUserList() {
+        // calling function from rolesGridView.jsp
+        if (dhxLayoutCenter) {
+            var frame = dhxLayoutCenter.cells("a").getFrame();
+            if (frame) {
+                frame.contentWindow.refreshGridData();
+            }
+        }
+    }
 
-			case "btnNewChannel":{
-				var targetURL = "<c:url value="NewChannelWizard/Step1.jsp"/>";
-				var title = 'New Payment Channel';
-				launchDHXWindow(550, 440, targetURL, 0, title);
-			} break;
 
-			case controlPanelButton :{
-				parent.navigateToPanel();
-			} break;
-		}
-		return true;				
-	}
+    /**
+     *
+     * @param buttonId
+     */
+    function onButtonClick(buttonId) {
 
-	function launchDHXWindow(w, h, srcURL, resizable, title) {
-		dhxWins = new dhtmlXWindows();
-		dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
-		dhtmlxWin.attachURL(srcURL);
-		dhtmlxWin.setText(title);
-		dhtmlxWin.button("park").hide();
-		dhtmlxWin.centerOnScreen();
-		//        dhtmlxWin.enableAutoViewport(true);
-		if (resizable)
-			dhtmlxWin.allowResize();
-		else
-			dhtmlxWin.denyResize();
-	}
+        switch (buttonId) {
+            case "btnRefresh": {
+                refreshUserList();
+            }
+                break;
+
+            case "btnNewChannel": {
+                var targetURL = "<c:url value="NewChannelWizard/Step1.jsp"/>";
+                var title = 'New Payment Channel';
+                launchDHXWindow(550, 440, targetURL, 0, title);
+            }
+                break;
+
+            case controlPanelButton : {
+                parent.navigateToPanel();
+            }
+                break;
+        }
+        return true;
+    }
+
+    function launchDHXWindow(w, h, srcURL, resizable, title) {
+        dhxWins = new dhtmlXWindows();
+        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+        dhtmlxWin.attachURL(srcURL);
+        dhtmlxWin.setText(title);
+        dhtmlxWin.button("park").hide();
+        dhtmlxWin.centerOnScreen();
+        //        dhtmlxWin.enableAutoViewport(true);
+        if (resizable)
+            dhtmlxWin.allowResize();
+        else
+            dhtmlxWin.denyResize();
+    }
 
 </script>
 <body onload="setupLayout();">

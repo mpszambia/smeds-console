@@ -29,12 +29,11 @@
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
         RestResponse<StockMovement> restResponse = businessResource.createStockAddition(createdBy, organizationId, productId, qty, stockMovementType, destinationId);
         BankConfirmationList bankConfirmationList = null;
-        if(restResponse.isSuccess()){
-            output ="0|"+restResponse.getMessage();
+        if (restResponse.isSuccess()) {
+            output = "0|" + restResponse.getMessage();
         }
 
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }

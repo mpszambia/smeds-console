@@ -18,19 +18,19 @@
     try {
 
         Long locationId = Long.valueOf((request.getParameter("locationId")));
-        Location location  = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(locationId).getPayload();
+        Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(locationId).getPayload();
         long townId = location.getTownId();
         Town town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
         pageContext.setAttribute("currentTown", town);
         pageContext.setAttribute("location", location);
         session.setAttribute(Location.class.getName(), location);
         pageContext.setAttribute("widgetWidth", 100);
-        pageContext.setAttribute("active", location.isActive()?"Yes":"No");
+        pageContext.setAttribute("active", location.isActive() ? "Yes" : "No");
         List<LocationType> types = new ArrayList<LocationType>();
         Collections.addAll(types, LocationType.values());
         boolean depot = false;
-        if(location.getLocationType()==LocationType.HOLDING_DEPOT||
-                location.getLocationType()==LocationType.SATELLITE_DEPOT){
+        if (location.getLocationType() == LocationType.HOLDING_DEPOT ||
+                location.getLocationType() == LocationType.SATELLITE_DEPOT) {
             depot = true;
         }
         pageContext.setAttribute("depot", depot);
@@ -70,7 +70,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -81,8 +82,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -90,7 +93,7 @@
 
     <script language="javascript">
 
-        var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxProductsDataGridView;
+        var dhtmlxWin, dhxWins, dhxSatelliteDataGridView, dhxProductsDataGridView;
         var satelliteRecordsPerPage = 20;
         var satellitePagesToDisplay = 15;
         var productType = 4;
@@ -116,14 +119,14 @@
             displayLocationProductsGrid(${param.locationId})
         }
 
-        function displayLocationProductsGrid(locationId){
+        function displayLocationProductsGrid(locationId) {
 
-            var qString = "<c:url value="scheme_location_products_grid_data.jsp"/>?locationId="+locationId;
+            var qString = "<c:url value="scheme_location_products_grid_data.jsp"/>?locationId=" + locationId;
 
-            if(dhxProductsDataGridView){
+            if (dhxProductsDataGridView) {
                 //do nothing
                 dhxProductsDataGridView.clearAll();
-            }else{
+            } else {
 
                 dhxProductsDataGridView = new dhtmlXGridObject('productsGrid');
                 dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -140,15 +143,15 @@
                 dhxProductsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
 
-            if(locationId!=0) {
+            if (locationId != 0) {
 
 
                 dhxProductsDataGridView.loadXML(qString);
             }
         }
 
-        function displayLocationEditor(locationId, columnId){
-            var srcURL = "<c:url value="EditLocation.jsp"/>?locationId="+locationId;
+        function displayLocationEditor(locationId, columnId) {
+            var srcURL = "<c:url value="EditLocation.jsp"/>?locationId=" + locationId;
             dhxWins = new dhtmlXWindows();
             dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 500, 275);
             dhtmlxWin.attachURL(srcURL);
@@ -160,17 +163,17 @@
         }
 
 
-        function displaySatelliteSummary(rowId,columnId){
+        function displaySatelliteSummary(rowId, columnId) {
 
         }
 
-        function updateLocationServiceLink(providerId, columnId,state){
+        function updateLocationServiceLink(providerId, columnId, state) {
             moduleProgressOn();
-            var url = "<c:url value="actionUpdateLocationServiceLink.jsp"/>?locationId=${param.locationId}&providerId="+providerId+"&state="+state;
+            var url = "<c:url value="actionUpdateLocationServiceLink.jsp"/>?locationId=${param.locationId}&providerId=" + providerId + "&state=" + state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -181,7 +184,7 @@
                             //update successful, refresh satellite grid
                             displayProductSalesGrid(locationId);
                             moduleProgressOff();
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -192,21 +195,22 @@
         }
 
 
-        function clearSatelliteCheckBoxes(state){
-            dhxSatelliteDataGridView.forEachRow(function(id){
-                var cell = dhxSatelliteDataGridView.cells(id,5);
-                if (cell.isCheckbox()){
+        function clearSatelliteCheckBoxes(state) {
+            dhxSatelliteDataGridView.forEachRow(function (id) {
+                var cell = dhxSatelliteDataGridView.cells(id, 5);
+                if (cell.isCheckbox()) {
                     cell.setValue(state);
                 }
             });
         }
+
         /**
          *
          * @param rowID
          * @param cInd
          * @param state
          */
-        function doOnSatelliteCheck(rowID,cInd,state){
+        function doOnSatelliteCheck(rowID, cInd, state) {
 
         }
 
@@ -214,15 +218,15 @@
             dhtmlxWin.close();
         }
 
-        function saveFieldValue(field){
+        function saveFieldValue(field) {
             var fieldValue = field.value;
             var fieldName = field.id;
-            if(fieldValue.length>0){
+            if (fieldValue.length > 0) {
                 disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
+                if (ifFieldValueChanged(field, "tempField")) {
                     moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="ActionUpdateLocationAttribute.jsp"/>?locationId=${param.locationId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="ActionUpdateLocationAttribute.jsp"/>?locationId=${param.locationId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -236,9 +240,9 @@
                                 if (code == 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
+                                    updateHtmlField(field, newValue, "Html");
                                     moduleProgressOff();
-                                }else{
+                                } else {
                                     //not successful with update, notify user
                                 }
                             }
@@ -246,7 +250,7 @@
                     };
                     ajaxRequest.open("GET", submitUrl, true);
                     ajaxRequest.send(null);
-                }else{
+                } else {
                     alert("Enter a value for this field.");
                 }
             }
@@ -280,7 +284,7 @@
 </head>
 <body style="cursor:default" leftmargin="8" topmargin="8" marginwidth="0" marginheight="0">
 
-<table width="${widgetWidth}%" >
+<table width="${widgetWidth}%">
     <input type="hidden" id="tempField" name="tempField" value="0"/>
     <tr>
         <td valign="top" width="${widgetWidth}%">
@@ -317,7 +321,7 @@
                             </tr>
                             <tr>
                                 <td style="width: 20px;"></td>
-                                <td style="width: 20%;" >
+                                <td style="width: 20%;">
                                     <a style="cursor:hand;"
                                        onclick="enableFieldEditing('locationType')"
                                        title="Click here to edit the location type">Location Type:</a>
@@ -336,38 +340,48 @@
                             </tr>
                             <tr>
                                 <td style="width: 20px;"></td>
-                                <td style="width: 20%;"><a style="cursor:hand;" onclick="enableFieldEditing('locationStreet')"
-                                                           title="Click here to edit the location street">Street:</a></td>
+                                <td style="width: 20%;"><a style="cursor:hand;"
+                                                           onclick="enableFieldEditing('locationStreet')"
+                                                           title="Click here to edit the location street">Street:</a>
+                                </td>
                                 <td id="locationStreetHtml">${location.street}</td>
 
                             </tr>
                             <c:if test="${depot}">
                                 <tr>
                                     <td style="width: 20px;"></td>
-                                    <td style="width: 20%;" ><a style="cursor:hand;" onclick="enableFieldEditing('locationCapacity')"
-                                                                title="Click here to edit the location capacity">Capacity:</a></td>
+                                    <td style="width: 20%;"><a style="cursor:hand;"
+                                                               onclick="enableFieldEditing('locationCapacity')"
+                                                               title="Click here to edit the location capacity">Capacity:</a>
+                                    </td>
                                     <td id="locationCapacityHtml">${location.capacity}</td>
 
                                 </tr>
                                 <tr>
                                     <td style="width: 20px;"></td>
-                                    <td style="width: 20%;" ><a style="cursor:hand;" onclick="enableFieldEditing('locationMinimum')"
-                                                                title="Click here to edit the location minimum capacity">Min. Level:</a></td>
+                                    <td style="width: 20%;"><a style="cursor:hand;"
+                                                               onclick="enableFieldEditing('locationMinimum')"
+                                                               title="Click here to edit the location minimum capacity">Min.
+                                        Level:</a></td>
                                     <td id="locationMinimumHtml">${location.minLevel}</td>
 
                                 </tr>
                                 <tr>
                                     <td style="width: 20px;"></td>
-                                    <td style="width: 20%;" ><a style="cursor:hand;" onclick="enableFieldEditing('locationMaximum')"
-                                                                title="Click here to edit the location maximum capacity">Max. Level:</a></td>
+                                    <td style="width: 20%;"><a style="cursor:hand;"
+                                                               onclick="enableFieldEditing('locationMaximum')"
+                                                               title="Click here to edit the location maximum capacity">Max.
+                                        Level:</a></td>
                                     <td id="locationMaximumHtml">${location.maxLevel}</td>
 
                                 </tr>
                             </c:if>
                             <tr>
                                 <td style="width: 20px;"></td>
-                                <td style="width: 20%;"><a style="cursor:hand;" onclick="enableFieldEditing('locationStatus')"
-                                                           title="Click here to edit the location status capacity">Active:</a></td>
+                                <td style="width: 20%;"><a style="cursor:hand;"
+                                                           onclick="enableFieldEditing('locationStatus')"
+                                                           title="Click here to edit the location status capacity">Active:</a>
+                                </td>
                                 <td id="locationStatusHtml">${active}</td>
 
                             </tr>
@@ -381,7 +395,8 @@
 
 <BR>
 
-<div id="productsGrid" style="width:${widgetWidth}%;height:50%;background-color:white;position: relative;float: left;"></div>
+<div id="productsGrid"
+     style="width:${widgetWidth}%;height:50%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
 <div id="fspRecInfoArea"></div>
 

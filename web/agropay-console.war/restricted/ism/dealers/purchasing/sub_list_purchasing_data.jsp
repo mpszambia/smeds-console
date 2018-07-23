@@ -15,8 +15,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -41,17 +41,17 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
                 " select prcnId, prcnNumber, prcnStatus, p.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, pr.creationTime " +
-                " from produce_receipts pr, commodities p, locations l, beneficiaries b,towns t, districts d " +
-                " where p.commodityId = pr.commodityId " +
-                " AND pr.deliveredTo = l.locationId " +
-                " AND l.townId = t.townId " +
-                " AND t.districtId = d.districtId " +
-                " AND pr.deliveredBy = b.beneficiaryId";
+                        " from produce_receipts pr, commodities p, locations l, beneficiaries b,towns t, districts d " +
+                        " where p.commodityId = pr.commodityId " +
+                        " AND pr.deliveredTo = l.locationId " +
+                        " AND l.townId = t.townId " +
+                        " AND t.districtId = d.districtId " +
+                        " AND pr.deliveredBy = b.beneficiaryId";
         String userConstraint = "";
         purchasesQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "select count(*) as cnt from ("+purchasesQuery+") as tbl ";
+        String sqlCount = "select count(*) as cnt from (" + purchasesQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -79,8 +79,8 @@
         resultSet = statement.executeQuery(purchasesQuery);
 
         long prcnId, qty;
-        int number = Integer.parseInt(posStart)+1;
-        String prcnNumber, productName, satellite,districtName, nrc, beneficiaryName;
+        int number = Integer.parseInt(posStart) + 1;
+        String prcnNumber, productName, satellite, districtName, nrc, beneficiaryName;
         Timestamp receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;

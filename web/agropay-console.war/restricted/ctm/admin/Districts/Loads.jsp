@@ -71,7 +71,7 @@
     }
 
     function displayOrder(loadId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/Loads/DisplayLoad.jsp"/>?loadId=" + loadId+"");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="/restricted/admin/Loads/DisplayLoad.jsp"/>?loadId=" + loadId + "");
     }
 
     function moduleProgressOn() {
@@ -93,8 +93,8 @@
         stateMap["NoLoadNumber"] = "Missing Load Numbers";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('NoLoadNumber', 'obj', 'Missing Load Numbers')
+            new Array('*', 'obj', 'ALL'),
+            new Array('NoLoadNumber', 'obj', 'Missing Load Numbers')
         );
 
 
@@ -129,8 +129,7 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnUpload' :
-            {
+            case 'btnUpload' : {
                 initializeFileUpload();
             }
                 break;

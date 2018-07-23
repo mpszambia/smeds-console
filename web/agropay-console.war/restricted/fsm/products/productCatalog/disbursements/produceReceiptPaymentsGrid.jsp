@@ -56,10 +56,10 @@
             pageContext.setAttribute("preWithdrawals", preWithdrawals);
 
             //deduct
-            postBalance = CurrencyFormatter.format(accountSummary.getAccountBalance() - bankPaymentSchedule.getTotalValue(),true);
+            postBalance = CurrencyFormatter.format(accountSummary.getAccountBalance() - bankPaymentSchedule.getTotalValue(), true);
             pageContext.setAttribute("postBalance", postBalance);
 
-            postWithdrawals = CurrencyFormatter.format(accountSummary.getTotalWithdrawals() + bankPaymentSchedule.getTotalValue(),true);
+            postWithdrawals = CurrencyFormatter.format(accountSummary.getTotalWithdrawals() + bankPaymentSchedule.getTotalValue(), true);
             pageContext.setAttribute("postWithdrawals", postWithdrawals);
 
         }
@@ -67,7 +67,7 @@
         isPendingReview = bankPaymentSchedule.isPendingReview();
         isPendingAuthorization = bankPaymentSchedule.isPendingApproval();
         isAuthorized = bankPaymentSchedule.isApproved();
-        isSubmittedForPayment = bankPaymentSchedule.getDualControlStatus()== DualControlStatus.PROCESSED;
+        isSubmittedForPayment = bankPaymentSchedule.getDualControlStatus() == DualControlStatus.PROCESSED;
 
     } catch (Throwable ex) {
         ex.printStackTrace();
@@ -83,21 +83,45 @@
 <html>
 <head>
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
-        .tg th{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc; font-weight:bold;
-            color:#333;background-color:#f0f0f0;}
-        .tg td{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc;
-            color:#333;background-color:#fff;
+        .tg {
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-color: #ccc;
         }
-        .tg .tg-yw4l{vertical-align:top}
 
-        .even{
-            background-color:#E6E6FA;
+        .tg th {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            font-weight: bold;
+            color: #333;
+            background-color: #f0f0f0;
         }
-        .uneven{
-            background-color:#F0F8FF;
+
+        .tg td {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .tg .tg-yw4l {
+            vertical-align: top
+        }
+
+        .even {
+            background-color: #E6E6FA;
+        }
+
+        .uneven {
+            background-color: #F0F8FF;
         }
     </style>
     <title>Payment Schedule</title>
@@ -163,7 +187,7 @@
         function onButtonClick(buttonId) {
             if (buttonId == 'btnPay') {
                 processPaymentOfSchedule();
-            }else if (buttonId == 'btnPrint') {
+            } else if (buttonId == 'btnPrint') {
                 printPaymentSchedule();
             }
         }
@@ -198,7 +222,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -220,19 +244,19 @@
             launchWin(1000, 400, page, 1, window, true);
         }
 
-        function refreshPaymentsGrid(){
+        function refreshPaymentsGrid() {
             setupDisbursementsGrid(false);
         }
 
         function setupDisbursementsGrid(initialSetup) {
             searchValue = "${searchValue}";
             var qString;
-            if (searchValue == null || searchValue == ""){
+            if (searchValue == null || searchValue == "") {
                 qString = "<c:url value="produceReceiptPaymentsData.jsp"/>?scheduleId=${param.scheduleId}&searching=false";
-            }else{
+            } else {
                 qString = "<c:url value="produceReceiptPaymentsData.jsp"/>?scheduleId=${param.scheduleId}&searching=true&searchValue=" + searchValue;
             }
-            if(initialSetup) {
+            if (initialSetup) {
                 dhxDataGridView = new dhtmlXGridObject('gridbox');
                 dhxDataGridView.setHeader("Payment#,PRCN#,Total Amount,Product Qty,Payment Channel, Payment Status,Payee,Payee NRC,Payee Mobile");
                 dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -280,10 +304,10 @@
         <td width="50%">
             <fieldset>
                 <legend>Current Funds Position :</legend>
-                <table  class="fieldbox" width="75%" cellspacing="4" id="editableForm">
-                    <tr valign="top" >
+                <table class="fieldbox" width="75%" cellspacing="4" id="editableForm">
+                    <tr valign="top">
                         <c:choose>
-                            <c:when test="${hasActiveAccount}" >
+                            <c:when test="${hasActiveAccount}">
                                 <td style="color:#357219; border-right: 1px #9CBEE7 solid;">
                                     <table>
                                         <tr>
@@ -294,7 +318,9 @@
                                                 <table class="tg" id="preDisbursalView">
 
                                                     <tr>
-                                                        <td colspan="3" class="tg-yw4l">${organization.organizationName} Account</td>
+                                                        <td colspan="3" class="tg-yw4l">${organization.organizationName}
+                                                            Account
+                                                        </td>
                                                     </tr>
                                                     <tr>
                                                         <th class="tg-yw4l">Available Funds</th>
@@ -341,7 +367,8 @@
                                     <img src="<c:url value="/images/icons/information.png"/>"/>
                                 </td>
                                 <td style="color:#d40000; border-left: 1px #9CBEE7 solid;">
-                                    &nbsp;Your organization does not have an account. Please register one in the Administration Module.
+                                    &nbsp;Your organization does not have an account. Please register one in the
+                                    Administration Module.
                                 </td>
                             </c:otherwise>
                         </c:choose>

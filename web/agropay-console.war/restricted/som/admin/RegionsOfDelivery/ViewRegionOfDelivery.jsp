@@ -132,7 +132,7 @@
                     </td>
                 </tr>
                 <tr align="left">
-                    <td >Priority:</td>
+                    <td>Priority:</td>
                     <td>${regionOfDelivery.priority}</td>
                     <td>&nbsp;</td>
                 </tr>

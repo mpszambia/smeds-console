@@ -24,59 +24,59 @@
         AgroDealer agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
         String updateValue = "";
         boolean updated = false;
-        if(agroDealer!=null && agroDealer.objectValid()) {
+        if (agroDealer != null && agroDealer.objectValid()) {
             output = "4|No action taken, field not recognized.";
-            if(Objects.equals(fieldName, "organizationName")) {
+            if (Objects.equals(fieldName, "organizationName")) {
                 agroDealer.setOrganizationName(fieldValue);
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = agroDealer.getOrganizationName();
                 updated = true;
-            }else if(Objects.equals(fieldName, "organizationCode")) {
+            } else if (Objects.equals(fieldName, "organizationCode")) {
                 agroDealer.setOrganizationCode(fieldValue);
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = agroDealer.getOrganizationCode();
                 updated = true;
 
-            }else if(Objects.equals(fieldName, "pointOfContact")) {
+            } else if (Objects.equals(fieldName, "pointOfContact")) {
                 agroDealer.setPointOfContact(fieldValue);
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = agroDealer.getPointOfContact();
                 updated = true;
-            }else if(Objects.equals(fieldName, "pointOfContactNumber")) {
+            } else if (Objects.equals(fieldName, "pointOfContactNumber")) {
                 agroDealer.setPointOfContactNumber(fieldValue);
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = agroDealer.getPointOfContactNumber();
                 updated = true;
-            }else if(Objects.equals(fieldName, "pointOfContactEmail")) {
+            } else if (Objects.equals(fieldName, "pointOfContactEmail")) {
                 agroDealer.setPointOfContactEmail(fieldValue);
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = agroDealer.getPointOfContactEmail();
                 updated = true;
-            }else if(Objects.equals(fieldName, "storageCapacity")) {
+            } else if (Objects.equals(fieldName, "storageCapacity")) {
                 agroDealer.setStorageCapacity(Integer.parseInt(fieldValue));
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = String.valueOf(agroDealer.getStorageCapacity());
                 updated = true;
-            }else if(Objects.equals(fieldName, "turnOver")) {
+            } else if (Objects.equals(fieldName, "turnOver")) {
                 agroDealer.setTurnOver(Integer.parseInt(fieldValue));
                 agroDealerResource.update(agroDealer);
                 agroDealer = agroDealerResource.getAgroDealerById(organizationId).getPayload();
                 updateValue = String.valueOf(agroDealer.getTurnOver());
                 updated = true;
-            }else if(Objects.equals(fieldName, "headOffice.street")) {
+            } else if (Objects.equals(fieldName, "headOffice.street")) {
                 Location headOffice = agroDealer.getHeadOffice();
                 headOffice.setStreet(fieldValue);
                 locationResource.update(headOffice);
                 headOffice = locationResource.getLocation(headOffice.getLocationId()).getPayload();
                 updateValue = headOffice.getStreet();
                 updated = true;
-            }else if(Objects.equals(fieldName, "townId")) {
+            } else if (Objects.equals(fieldName, "townId")) {
                 Location headOffice = agroDealer.getHeadOffice();
                 headOffice.setTownId(Integer.parseInt(fieldValue));
                 locationResource.update(headOffice);
@@ -84,8 +84,8 @@
                 updateValue = headOffice.getTownName();
                 updated = true;
             }
-            if(updated) {
-                output = "0|"+updateValue;
+            if (updated) {
+                output = "0|" + updateValue;
             }
         }
 

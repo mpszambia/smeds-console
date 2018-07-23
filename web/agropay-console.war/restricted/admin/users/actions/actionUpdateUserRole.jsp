@@ -20,18 +20,18 @@
     try {
         UserResource userResource = ConsoleApplicationCore.getInstance().getUserResource();
         String roleId = request.getParameter("roleId");
-        if(roleId!=null) {
-            int result = userResource.updateUserRole(targetUser.getUserId(), Long.parseLong(roleId),currentUser.getUserId());
-            if(result>0) {
+        if (roleId != null) {
+            int result = userResource.updateUserRole(targetUser.getUserId(), Long.parseLong(roleId), currentUser.getUserId());
+            if (result > 0) {
                 output = "0|Success";
             } else {
                 //some disaster at the db end
-                output = "4|Failed to update role" ;
+                output = "4|Failed to update role";
             }
         }
 
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     out.print(output);

@@ -41,7 +41,7 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
 
-        List<OrganizationType> organizationTypes =  new ArrayList<OrganizationType>();
+        List<OrganizationType> organizationTypes = new ArrayList<OrganizationType>();
         Collections.addAll(organizationTypes, OrganizationType.values());
         organizationTypes.remove(OrganizationType.UNKNOWN);
         pageContext.setAttribute("organizationTypes", organizationTypes);
@@ -140,7 +140,7 @@
                                            id="catalogPrice"
                                            onkeyup="ensureNumeric(this);"
                                            onfocus="highlight(event);"
-                                            />
+                                    />
                                 </td>
                             </tr>
 
@@ -154,7 +154,6 @@
 
 </body>
 <script>
-
 
 
     function onButtonClick(buttonId) {
@@ -186,11 +185,11 @@
     }
 
 
-    function loadOrganizationsOfType(organizationType){
+    function loadOrganizationsOfType(organizationType) {
 
         var clientIdField = document.getElementById("commodityTrader");
         removeSelectionOptions(clientIdField);
-        var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
+        var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType=" + organizationType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -205,7 +204,7 @@
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
-                        for(var x in organizations){
+                        for (var x in organizations) {
                             arr.push(organizations[x]);
                         }
                         //now begin to populate the list
@@ -220,7 +219,7 @@
                             opt.innerHTML = arr[i].name;
                             clientIdField.appendChild(opt);
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -233,8 +232,8 @@
     }
 
 
-    function createCatalogEntry(){
-        var commodityType, commodityTrader,catalogPrice;
+    function createCatalogEntry() {
+        var commodityType, commodityTrader, catalogPrice;
 
         catalogPrice = document.getElementById("catalogPrice").value;
         commodityType = document.getElementById("commodityType");
@@ -243,8 +242,8 @@
         commodityTrader = commodityTrader.options[commodityTrader.selectedIndex].value;
 
 
-        var urlParams = "?catalogPrice="+catalogPrice+"&commodityType="+commodityType+"&commodityType="+commodityType+"&commodityTrader="+commodityTrader;
-        var url = '<c:url value="actions/actionRegisterCommodityInCatalog.jsp"/>'+urlParams;
+        var urlParams = "?catalogPrice=" + catalogPrice + "&commodityType=" + commodityType + "&commodityType=" + commodityType + "&commodityTrader=" + commodityTrader;
+        var url = '<c:url value="actions/actionRegisterCommodityInCatalog.jsp"/>' + urlParams;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -256,10 +255,10 @@
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code==0) {
+                    if (code == 0) {
                         parent.refreshCommoditiesGrid();
-                    }else{
-                       alert(resultList[1]);
+                    } else {
+                        alert(resultList[1]);
                     }
                     parent.loadRegisteredInputsGrid();
                     parent.loadNoContext();

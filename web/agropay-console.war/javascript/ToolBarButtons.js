@@ -247,6 +247,7 @@ createButton.getAlwaysUp = function () {
 
 
 /*******************************************/
+
 /*used to filter alphabetically*/
 function picked(sourcePage, letter, dontreload) {
     var lastletter = document.getElementById("lastletter").value;
@@ -269,6 +270,7 @@ function picked(sourcePage, letter, dontreload) {
         document.frames["iframe1"].location.replace(sourcePage + '?Letter=' + letter);
     }
 }
+
 /************************************************************/
 function pickedPending(sourcePage, letter, dontreload) {
 

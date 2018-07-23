@@ -24,6 +24,7 @@
         function showObject(obj) {
             obj.visibility = "visible";
         }
+
         function hideObject(obj) {
             obj.visibility = "hidden";
         }
@@ -81,7 +82,9 @@
             document.styleSheets[0].addRule("#divList", "height: " + (document.body.clientHeight - ListHeader.offsetHeight));
         }
 
-        function window.onload()
+        function window
+
+        .onload()
         {
             document.getElementById("divList").onscroll = new Function("ListHeader.style.marginLeft = -divList.scrollLeft");
             repositionDIV();

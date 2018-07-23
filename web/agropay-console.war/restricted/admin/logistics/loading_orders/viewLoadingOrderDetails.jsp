@@ -21,12 +21,12 @@
     List<Transporter> transporterList = new ArrayList<Transporter>();
     List<Vehicle> vehicleList = new ArrayList<Vehicle>();
     LoadingOrder loadingOrder = ConsoleApplicationCore.getInstance().getLoadingOrderResource().getLoadingOrderById(loadingOrderId).getPayload();
-    if(loadingOrder.getLoadingOrderStatus()==StockMovementStatus.LO_GENERATED) {
-         transporterList = ConsoleApplicationCore.getInstance().getTransporterResource().getAllTransporters().getPayload().getValues();
+    if (loadingOrder.getLoadingOrderStatus() == StockMovementStatus.LO_GENERATED) {
+        transporterList = ConsoleApplicationCore.getInstance().getTransporterResource().getAllTransporters().getPayload().getValues();
     }
 
-    if(loadingOrder.getLoadingOrderStatus()==StockMovementStatus.LO_ISSUED) {
-        vehicleList = ConsoleApplicationCore.getInstance().getVehicleResource().getOrganizationVehicles(loadingOrder.getTransporterId(),false).getPayload().getValues();
+    if (loadingOrder.getLoadingOrderStatus() == StockMovementStatus.LO_ISSUED) {
+        vehicleList = ConsoleApplicationCore.getInstance().getVehicleResource().getOrganizationVehicles(loadingOrder.getTransporterId(), false).getPayload().getValues();
     }
     StockMovement stockMovement = loadingOrder.getStockMovement();
     String transferNumber = stockMovement.getStockMovementNumber();
@@ -95,6 +95,7 @@
     <script type="text/javascript">
 
         var myToolbar;
+
         function doOnLoad() {
             myToolbar = new dhtmlXToolbarObject({
                 parent: "toolbarObj"
@@ -117,11 +118,11 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnIssue' :{
+                case 'btnIssue' : {
                     issueLoadingOrder();
                 }
                     break;
-                case 'btnReceive' :{
+                case 'btnReceive' : {
                     receiveLoadingOrder();
                 }
                     break;
@@ -129,13 +130,13 @@
             }
         }
 
-        function issueLoadingOrder(){
-            document.getElementById("action").value='${LO_ISSUED}';
+        function issueLoadingOrder() {
+            document.getElementById("action").value = '${LO_ISSUED}';
             submitForm('transporterId');
         }
 
-        function receiveLoadingOrder(){
-            document.getElementById("action").value='${LO_RECEIVED}';
+        function receiveLoadingOrder() {
+            document.getElementById("action").value = '${LO_RECEIVED}';
             submitForm('vehicleId');
         }
 
@@ -145,7 +146,7 @@
         function submitForm(fieldName) {
             var actionValue = document.getElementById("action").value;
             var value = document.getElementById(fieldName).value;
-            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?targetField='+value+'&loadOrderId=${loadingOrder.loadOrderId}&action='+actionValue;
+            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?targetField=' + value + '&loadOrderId=${loadingOrder.loadOrderId}&action=' + actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -161,7 +162,8 @@
     </script>
 </head>
 <c:url var="iconBase" value="/images"/>
-<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
+<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0"
+      topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolbarObj"></div>
 <input type="hidden" id="action" name="action" value=""/>

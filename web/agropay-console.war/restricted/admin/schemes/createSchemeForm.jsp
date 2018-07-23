@@ -45,7 +45,7 @@
 
         String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String schemeCreationUrl = contextPath + SchemeResource.URI + "/create/form";
-        FinancialProductResource financialProductResource  = ConsoleApplicationCore.getInstance().getFinancialProductResource();
+        FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
 
         List<FinancialProduct> financialProducts = financialProductResource.getAllProducts().getPayload().getValues();
         List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getAllCommoditiesByTrader(currentUser.getOrganizationId()).getPayload().getValues();
@@ -93,112 +93,112 @@
             <tr>
                 <td width="33%" valign="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
-                        <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Scheme Creation Form</legend>
-                            <hr width="100%" size="1" style="color:green;" align="center">
-                            <table>
-                                <%--<tr>
-                                    <td width="40%" align="right">
-                                        <label for="commodityId">Scheme Commodity:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <select tabindex="2"
-                                                id="commodityId"
-                                                name="commodityId"
-                                                class="textfield_effect">
-                                            <option value="">-Select Commodity-</option>
-                                            <c:forEach items="${commodities}" var="commodity">
-                                                <option value="${commodity.commodityId}">${commodity.commodityName}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-                                </tr>--%>
-                                    <tr>
-                                      <td width="40%" align="right">
-                                          <label for="schemeOwnerId">Scheme Owner:<em><font
-                                                  color="red">*</font></em></label>
-                                      </td>
-                                      <td align="left">
-                                          <select tabindex="2"
-                                                  id="schemeOwnerId"
-                                                  name="schemeOwnerId"
-                                                  class="textfield_effect">
-                                              <option value="">-Select Scheme Owner-</option>
-                                              <c:forEach items="${organizations}" var="organization">
-                                                  <option value="${organization.organizationId}">${organization.organizationName}</option>
-                                              </c:forEach>
-                                          </select>
-                                      </td>
-                                  </tr>
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="schemeName">Scheme Name:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <input tabindex="2"
-                                               size="30"
-                                               class="textfield_effect"
-                                               name="schemeName"
-                                               id="schemeName"
-                                               onkeyup="restrictToAlphaNumericUpper(this);"
-                                               onfocus="highlight(event);"
-                                                />
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="schemeType">Scheme Type:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <select tabindex="2"
-                                                id="schemeType"
-                                                name="schemeType"
-                                                class="textfield_effect">
-                                            <option value="">-Scheme Type-</option>
-                                            <c:forEach items="${schemeTypes}" var="schemeType">
-                                                <option value="${schemeType.type}">${schemeType.readableValue}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-                                </tr>
-                                <%--<tr>
-                                    <td width="40%" align="right">
-                                        <label for="schemeCreditProduct">Scheme Credit Product:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <select tabindex="2"
-                                                id="schemeCreditProduct"
-                                                name="schemeCreditProduct"
-                                                class="textfield_effect">
-                                            <option value="">-Scheme Credit Product-</option>
-                                            <c:forEach items="${financialProducts}" var="financialProduct">
-                                                <option value="${financialProduct.productId}">${financialProduct.productName}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </td>
-                                </tr>--%>
-                                <%--<tr>
-                                    <td width="40%" align="right">
-                                        <label for="schemeCapital">Scheme Capital: K<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
-                                        <input tabindex="2"
-                                               size="30"
-                                               class="textfield_effect"
-                                               name="schemeCapital"
-                                               id="schemeCapital"
-                                               onfocus="highlight(event);"
-                                                />
-                                    </td>
-                                </tr>--%>
+                    <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
+                        <legend>Scheme Creation Form</legend>
+                        <hr width="100%" size="1" style="color:green;" align="center">
+                        <table>
+                            <%--<tr>
+                                <td width="40%" align="right">
+                                    <label for="commodityId">Scheme Commodity:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <select tabindex="2"
+                                            id="commodityId"
+                                            name="commodityId"
+                                            class="textfield_effect">
+                                        <option value="">-Select Commodity-</option>
+                                        <c:forEach items="${commodities}" var="commodity">
+                                            <option value="${commodity.commodityId}">${commodity.commodityName}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>--%>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="schemeOwnerId">Scheme Owner:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <select tabindex="2"
+                                            id="schemeOwnerId"
+                                            name="schemeOwnerId"
+                                            class="textfield_effect">
+                                        <option value="">-Select Scheme Owner-</option>
+                                        <c:forEach items="${organizations}" var="organization">
+                                            <option value="${organization.organizationId}">${organization.organizationName}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="schemeName">Scheme Name:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <input tabindex="2"
+                                           size="30"
+                                           class="textfield_effect"
+                                           name="schemeName"
+                                           id="schemeName"
+                                           onkeyup="restrictToAlphaNumericUpper(this);"
+                                           onfocus="highlight(event);"
+                                    />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="schemeType">Scheme Type:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <select tabindex="2"
+                                            id="schemeType"
+                                            name="schemeType"
+                                            class="textfield_effect">
+                                        <option value="">-Scheme Type-</option>
+                                        <c:forEach items="${schemeTypes}" var="schemeType">
+                                            <option value="${schemeType.type}">${schemeType.readableValue}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>
+                            <%--<tr>
+                                <td width="40%" align="right">
+                                    <label for="schemeCreditProduct">Scheme Credit Product:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <select tabindex="2"
+                                            id="schemeCreditProduct"
+                                            name="schemeCreditProduct"
+                                            class="textfield_effect">
+                                        <option value="">-Scheme Credit Product-</option>
+                                        <c:forEach items="${financialProducts}" var="financialProduct">
+                                            <option value="${financialProduct.productId}">${financialProduct.productName}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>--%>
+                            <%--<tr>
+                                <td width="40%" align="right">
+                                    <label for="schemeCapital">Scheme Capital: K<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <input tabindex="2"
+                                           size="30"
+                                           class="textfield_effect"
+                                           name="schemeCapital"
+                                           id="schemeCapital"
+                                           onfocus="highlight(event);"
+                                            />
+                                </td>
+                            </tr>--%>
 
-                            </table>
-                        </FIELDSET>
+                        </table>
+                    </FIELDSET>
                 </td>
             </tr>
         </table>
@@ -208,29 +208,29 @@
 </body>
 <script>
 
-    function setCarrierName(field){
+    function setCarrierName(field) {
         var carrierNameField = document.getElementById("carrierName");
         carrierNameField.value = field.options[field.selectedIndex].text;
     }
 
-    function setBeneficiaryId(field){
+    function setBeneficiaryId(field) {
         var beneficiaryIdField = document.getElementById("beneficiaryId");
         beneficiaryIdField.value = field.options[field.selectedIndex].text;
     }
 
 
-    function createScheme(){
-        var schemeName, schemeCapital, commodityIdField,commodityId,schemeOwnerId;
+    function createScheme() {
+        var schemeName, schemeCapital, commodityIdField, commodityId, schemeOwnerId;
         schemeName = document.getElementById("schemeName").value;
         schemeCapital = document.getElementById("schemeCapital").value;
         commodityId = document.getElementById("commodityId").value;
         schemeOwnerId = document.getElementById("schemeOwnerId").value;
         /*commodityIdField = document.getElementById("commodityId");
         commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;*/
-        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId="+schemeOwnerId+"&schemeName="+schemeName+"&schemeCapital="+schemeCapital+"&commodityId="+commodityId;
+        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId=" + schemeOwnerId + "&schemeName=" + schemeName + "&schemeCapital=" + schemeCapital + "&commodityId=" + commodityId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
+        ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
@@ -241,7 +241,7 @@
                         //update successful, refresh satellite grid
                         parent.loadSubSchemeGrid();
                         parent.loadNoContext();
-                    }else{
+                    } else {
                         //not successful with update, notify user
                         alert(resultList[1]);
                     }
@@ -278,7 +278,7 @@
             setFormSpanFieldValue('r_town', tokens[7]);
 
 
-        }else {
+        } else {
             //provide feedback to user
             beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
             /*var newTruckIdField = document.getElementById("newTruckId");

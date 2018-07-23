@@ -22,8 +22,12 @@
         var alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
 
         var assignedRoles = new Array();
+
         //      self.resizeTo(550,470);
-        function document.onkeydown(){
+        function document
+
+        .onkeydown()
+        {
             var ev = window.event;
             var key = ev.keyCode;
             var tag = ev.srcElement.tagName.toLowerCase();
@@ -67,6 +71,7 @@
             var email = '<c:out value="${param.email}"/>';
             document.location.replace("Step5_defaultRole.jsp?profile=" + userRoles + "&email=" + email);
         }
+
         function closeWindow() {
             parent.closeWindow();
         }

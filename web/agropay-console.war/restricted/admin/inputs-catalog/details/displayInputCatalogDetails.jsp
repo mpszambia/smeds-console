@@ -10,7 +10,7 @@
 <%
     Input input = (Input) session.getAttribute(Input.class.getName());
     InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
-    Organization inputSupplier =  input.getAgroInputSupplier();
+    Organization inputSupplier = input.getAgroInputSupplier();
     Organization distributor = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(inputCatalog.getDistributorId()).getPayload();
 
     pageContext.setAttribute("input", input);
@@ -56,7 +56,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -67,8 +68,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -108,11 +111,11 @@
         }
 
 
-        function closeEditWindow(reload){
-            if(dhtmlxWin) {
+        function closeEditWindow(reload) {
+            if (dhtmlxWin) {
                 dhtmlxWin.close();
             }
-            if(reload) {
+            if (reload) {
                 location.reload();
             }
         }
@@ -120,7 +123,8 @@
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
+<body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"
+      background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
 <input type="hidden" id="tempField" name="tempField" value="0"/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
@@ -130,49 +134,54 @@
                     <td>
                         <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                             <tr>
-                                <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
+                                <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>"
+                                                                 width="30"
                                                                  height="22"></td>
                                 <td colspan="4" width="100%"><b>${input.inputName} details.</b></td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
+                                <td valign="top" colspan="4">
                                     <b>Description:</b>&nbsp; ${input.inputDescription}
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
-                                   <b>Manufacturer:</b>&nbsp; ${inputSupplier.organizationName}
+                                <td valign="top" colspan="4">
+                                    <b>Manufacturer:</b>&nbsp; ${inputSupplier.organizationName}
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
-                                    <b>MSRP:</b>&nbsp;K<fmt:formatNumber value="${input.unitPrice}" minFractionDigits="2"/>
+                                <td valign="top" colspan="4">
+                                    <b>MSRP:</b>&nbsp;K<fmt:formatNumber value="${input.unitPrice}"
+                                                                         minFractionDigits="2"/>
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
 
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
+                                <td valign="top" colspan="4">
                                     <b>Catalog Distributor:</b>&nbsp; ${distributor.organizationName}
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td valign="top" colspan="4" >
-                                    <b>Distributor Price:</b>&nbsp;K<fmt:formatNumber value="${inputCatalog.catalogPrice}" minFractionDigits="2"/>
+                                <td valign="top" colspan="4">
+                                    <b>Distributor Price:</b>&nbsp;K<fmt:formatNumber
+                                        value="${inputCatalog.catalogPrice}" minFractionDigits="2"/>
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(450, 250, '<c:url value="editInputCatalogDialog.jsp"/>', 0, 'Edit ${input.inputName}');" title="Edit ${input.inputName} details">
+                                <td><a onclick="launchDHXWindow(450, 250, '<c:url
+                                        value="editInputCatalogDialog.jsp"/>', 0, 'Edit ${input.inputName}');"
+                                       title="Edit ${input.inputName} details">
                                     Edit ${input.inputName} Information</a></td>
                                 <td>&nbsp;</td>
                             </tr>

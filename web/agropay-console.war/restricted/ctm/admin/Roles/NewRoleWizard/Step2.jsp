@@ -23,6 +23,7 @@
         var alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
 
         function document
+
         .onkeydown()
         {
             var ev = window.event;
@@ -83,6 +84,7 @@
             document.step2.submit();
             closeWindow();
         }
+
         function closeWindow() {
             parent.closeWindow();
         }

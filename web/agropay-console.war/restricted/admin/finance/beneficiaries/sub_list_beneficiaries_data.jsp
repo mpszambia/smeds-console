@@ -18,8 +18,8 @@
 <%
     // set content type and xml tag
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -48,7 +48,7 @@
         farmersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + farmersQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -74,7 +74,7 @@
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
-        long beneficiaryId,bankAccountReferenceId;
+        long beneficiaryId, bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
@@ -91,26 +91,26 @@
             phoneNumber = resultSet.getString("phoneNumber");
             String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
 
-            if (phoneNumber == null || phoneNumber.length()<1){
+            if (phoneNumber == null || phoneNumber.length() < 1) {
                 phoneNumber = "-";
             }
 
-            if(nrc==null||nrc.length()<1){
+            if (nrc == null || nrc.length() < 1) {
                 nrc = "-";
             }
-            if(gender==null||gender.length()<1){
+            if (gender == null || gender.length() < 1) {
                 gender = "Unknown";
-            }else{
+            } else {
                 gender = Gender.resolve(gender).toString();
             }
 
 
-            if (bankAccountReferenceId>0) {
+            if (bankAccountReferenceId > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-             String fullName =  firstName +" "+lastName;
+            String fullName = firstName + " " + lastName;
             out.println("<row id='" + beneficiaryId + "'>");
             out.println("<cell>");
             out.println(img);

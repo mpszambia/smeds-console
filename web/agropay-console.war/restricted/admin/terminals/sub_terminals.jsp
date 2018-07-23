@@ -100,10 +100,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL')
-                /* ,new Array('PENDING', 'obj', 'Pending'),
-                 new Array('COMMITTED', 'obj', 'Committed'),
-                 new Array('FULFILLED', 'obj', 'Fulfilled')*/
+            new Array('*', 'obj', 'ALL')
+            /* ,new Array('PENDING', 'obj', 'Pending'),
+             new Array('COMMITTED', 'obj', 'Committed'),
+             new Array('FULFILLED', 'obj', 'Fulfilled')*/
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -127,9 +127,9 @@
         toolbar.setItemToolTip('btnRegisterTerminal', 'Register new terminal');
         toolbar.addSeparator("sep", 8);
 
-      /*  toolbar.addButton('btnUploadApk', 9, "Software update", "button_upload.gif", "button_upload.gif");
-        toolbar.setItemToolTip('btnUploadApk', 'Upload new terminal software');
-*/
+        /*  toolbar.addButton('btnUploadApk', 9, "Software update", "button_upload.gif", "button_upload.gif");
+          toolbar.setItemToolTip('btnUploadApk', 'Upload new terminal software');
+  */
         toolbar.addSeparator("sep", 10);
         toolbar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
@@ -168,29 +168,24 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadSubOrderGrid();
             }
                 break;
 
-            case 'btnRegisterTerminal' :
-            {
+            case 'btnRegisterTerminal' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="terminalRegistrationForm.jsp"/> ");
             }
                 break;
-            case 'btnUploadApk' :
-            {
+            case 'btnUploadApk' : {
                 initializeFileUpload();
             }
                 break;
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

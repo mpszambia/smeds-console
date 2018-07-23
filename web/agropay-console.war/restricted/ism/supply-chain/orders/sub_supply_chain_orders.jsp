@@ -90,7 +90,7 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function refreshGrid(){
+    function refreshGrid() {
         loadSubOrderGrid();
     }
 
@@ -105,11 +105,11 @@
         stateMap["<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>"] = "<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('<%=InputOrderStatus.GENERATED.getStatus()%>', 'obj', '<%=InputOrderStatus.GENERATED.getReadableValue()%>'),
-                new Array('<%=InputOrderStatus.REQUEST_PLACED.getStatus()%>', 'obj', '<%=InputOrderStatus.REQUEST_PLACED.getReadableValue()%>'),
-                new Array('<%=InputOrderStatus.REQUEST_APPROVED.getStatus()%>', 'obj', '<%=InputOrderStatus.REQUEST_APPROVED.getReadableValue()%>'),
-                new Array('<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>', 'obj', '<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>')
+            new Array('*', 'obj', 'ALL'),
+            new Array('<%=InputOrderStatus.GENERATED.getStatus()%>', 'obj', '<%=InputOrderStatus.GENERATED.getReadableValue()%>'),
+            new Array('<%=InputOrderStatus.REQUEST_PLACED.getStatus()%>', 'obj', '<%=InputOrderStatus.REQUEST_PLACED.getReadableValue()%>'),
+            new Array('<%=InputOrderStatus.REQUEST_APPROVED.getStatus()%>', 'obj', '<%=InputOrderStatus.REQUEST_APPROVED.getReadableValue()%>'),
+            new Array('<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>', 'obj', '<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -165,30 +165,25 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadSubOrderGrid();
             }
                 break;
 
-            case 'btnCreateTransfer' :
-            {
+            case 'btnCreateTransfer' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="stockTransferForm.jsp"/> ");
             }
                 break;
-            case 'btnAddStock' :
-            {
+            case 'btnAddStock' : {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="stockAdditionForm.jsp"/> ");
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchOrders(searchValue);

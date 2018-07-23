@@ -9,6 +9,7 @@ document.write("<script src='" + _js_prefix + "calendar/event.js'></script>");
 document.write("<script src='" + _js_prefix + "calendar/calendar.js'></script>");
 document.write("<script src='" + _js_prefix + "calendar/calendar_init.js'></script>");
 document.write("<link rel='stylesheet' type='text/css' href='" + _js_prefix + "calendar/calendar.css'></link>");
+
 function eXcell_calendar(cell) {
     try {
         this.cell = cell;
@@ -17,7 +18,7 @@ function eXcell_calendar(cell) {
     }
     ;
     this.edit = function () {
-        if (!window._grid_calendar)_grid_calendar_init();
+        if (!window._grid_calendar) _grid_calendar_init();
         var arPos = this.grid.getPosition(this.cell);
         var pval = this._date2str2(this.cell.val || new Date());
         window._grid_calendar.render(arPos[0], arPos[1] + this.cell.offsetHeight, this, pval);
@@ -29,7 +30,7 @@ function eXcell_calendar(cell) {
         this.val = this.cell.val;
     };
     this.getValue = function () {
-        if (this.cell.val)return this._date2str2(this.cell.val);
+        if (this.cell.val) return this._date2str2(this.cell.val);
         return this.cell.innerHTML.toString()._dhx_trim()
     };
     this.getContent = function () {
@@ -38,11 +39,11 @@ function eXcell_calendar(cell) {
     this.detach = function () {
         var z = window._grid_calendar.getSelectedDates()[0];
         window._grid_calendar.hide();
-        if (this._skip_detach)return;
+        if (this._skip_detach) return;
         if (!z.getFullYear()) return;
         this.cell.val = new Date(z.valueOf());
         this.setCValue(this._date2str(z), z);
-        if (!this.val)return true;
+        if (!this.val) return true;
         return (z.valueOf()) != (this.val.valueOf());
         return false;
     };

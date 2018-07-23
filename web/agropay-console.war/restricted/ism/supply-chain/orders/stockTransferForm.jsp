@@ -125,7 +125,8 @@
                                                 onchange="setTransferFromName(this);retrieveCurrentStockLevels(this,true,'transferTo');">
                                             <option value="-1" selected>Select Source Location</option>
                                             <c:forEach items="${transferFromResultSet.rows}" var="data">
-                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
+                                                <option value="${data.locationId}">${data.organizationCode}
+                                                    | ${data.locationName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -150,7 +151,8 @@
                                                 onchange="setTransferToName(this);retrieveCurrentStockLevels(this,false,'qty');">
                                             <option value="-1" selected>Select Destination Location</option>
                                             <c:forEach items="${transferToResultSet.rows}" var="data">
-                                                <option value="${data.locationId}">${data.organizationCode} | ${data.locationName}</option>
+                                                <option value="${data.locationId}">${data.organizationCode}
+                                                    | ${data.locationName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -189,50 +191,50 @@
                 </td>
             </tr>
         </table>
-<%--
-        <div id="fspGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-        <div id="satelliteGrid" style="width:${widgetWidth+5}%;height:60%;background-color:white;position: relative;float: left;"></div>
-        <div id="fspPagingArea"></div>
-        <div id="fspRecInfoArea"></div>--%>
+        <%--
+                <div id="fspGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
+                <div id="satelliteGrid" style="width:${widgetWidth+5}%;height:60%;background-color:white;position: relative;float: left;"></div>
+                <div id="fspPagingArea"></div>
+                <div id="fspRecInfoArea"></div>--%>
     </form>
 </div>
 
 </body>
 <script>
 
-    var dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView;
+    var dhtmlxWin, dhxWins, dhxSatelliteDataGridView, dhxBranchesDataGridView;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
     var selectedProductId = 0;
 
-    function prepareFormForSubmission(){
+    function prepareFormForSubmission() {
         //check that all values are available before enabling the save button
-        if(document.getElementById('productId').value>0) {
+        if (document.getElementById('productId').value > 0) {
             if (document.getElementById('transferFrom').value > 0) {
                 if (document.getElementById('transferTo').value > 0) {
                     if (document.getElementById('qty').value > 0) {
-                            enableToolBarItem('btnSave');
+                        enableToolBarItem('btnSave');
                     }
                 }
             }
         }
     }
 
-    function enableIfStockAvailable(qty,field){
-        if (qty> 0) {
+    function enableIfStockAvailable(qty, field) {
+        if (qty > 0) {
             enableField(field);
         }
     }
 
-    function displayOrganizationLocations(locationId){
+    function displayOrganizationLocations(locationId) {
 
-        var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-        if(dhxBranchesDataGridView){
+        var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId=" + locationId;
+        if (dhxBranchesDataGridView) {
             //do nothing
             dhxBranchesDataGridView.clearAll();
-        }else{
+        } else {
             dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
             dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxBranchesDataGridView.setSkin("dhx_skyblue");
@@ -250,18 +252,18 @@
              dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
              dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
         }
-        if(locationId!=0) {
+        if (locationId != 0) {
             dhxBranchesDataGridView.loadXML(qString);
         }
     }
 
-    function displayLocationSatellites(locationId){
+    function displayLocationSatellites(locationId) {
 
-        var qString = "<c:url value="locationSatelliteGridData.jsp"/>?locationId="+locationId;
-        if(dhxSatelliteDataGridView){
+        var qString = "<c:url value="locationSatelliteGridData.jsp"/>?locationId=" + locationId;
+        if (dhxSatelliteDataGridView) {
             //do nothing
             dhxSatelliteDataGridView.clearAll();
-        }else{
+        } else {
             dhxSatelliteDataGridView = new dhtmlXGridObject('satelliteGrid');
             dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSatelliteDataGridView.setSkin("dhx_skyblue");
@@ -276,18 +278,18 @@
              dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
              dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
         }
-        if(locationId!=0) {
+        if (locationId != 0) {
             dhxSatelliteDataGridView.loadXML(qString);
         }
     }
 
-    function setTransferFromName(field){
+    function setTransferFromName(field) {
         /*var transferFromfield = document.getElementById("transferFrom");
          transferFromfield.value = field.options[field.selectedIndex].text;*/
         return true;
     }
 
-    function setTransferToName(field){
+    function setTransferToName(field) {
         /*var transferTofield = document.getElementById("transferTo");
          transferTofield.value = field.options[field.selectedIndex].text;*/
     }
@@ -428,14 +430,14 @@
         parent.moduleProgressOff();
     }
 
-    function retrieveCurrentStockLevels(field,fieldRequiresEnabling,fieldToEnable){
+    function retrieveCurrentStockLevels(field, fieldRequiresEnabling, fieldToEnable) {
         selectedProductId = document.getElementById("productId").value;
         var locationId = field.value;
-        var name = field.name+"Qty";
-        displayLocationStockDetails(locationId,selectedProductId,name,fieldRequiresEnabling,fieldToEnable);
+        var name = field.name + "Qty";
+        displayLocationStockDetails(locationId, selectedProductId, name, fieldRequiresEnabling, fieldToEnable);
     }
 
-    function displayLocationStockDetails(locationId,selectedProductId,htmlDiv,fieldRequiresEnabling, fieldToEnable) {
+    function displayLocationStockDetails(locationId, selectedProductId, htmlDiv, fieldRequiresEnabling, fieldToEnable) {
         var url = "<c:url value="retrieve_location_stock_data.jsp"/>?locationId=" + locationId + "&selectedProductId=" + selectedProductId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var qty, stock, entryList, organizationName, locationName, productName, inTransit;
@@ -452,21 +454,21 @@
                         qty = resultList[1];
                         var htmlField = document.getElementById(htmlDiv);
                         var stockStatusField = document.getElementById('stockStatus');
-                        var fieldValue = document.getElementById(htmlDiv+"Value");
+                        var fieldValue = document.getElementById(htmlDiv + "Value");
                         var product = document.getElementById("productId");
                         var productName = product[product.selectedIndex].text;
-                        if(qty>0){
+                        if (qty > 0) {
                             //make the text green
                             htmlField.style.color = 'green';
                             stockStatusField.style.color = 'green';
-                            stockStatusField.innerHTML = 'Available '+productName+' Stock.';
-                            if(fieldRequiresEnabling) {
-                                enableIfStockAvailable(qty,fieldToEnable)
+                            stockStatusField.innerHTML = 'Available ' + productName + ' Stock.';
+                            if (fieldRequiresEnabling) {
+                                enableIfStockAvailable(qty, fieldToEnable)
                             }
-                        }else{
+                        } else {
                             htmlField.style.color = 'red';
                             stockStatusField.style.color = 'red';
-                            stockStatusField.innerHTML = productName+' not available.';
+                            stockStatusField.innerHTML = productName + ' not available.';
                         }
                         htmlField.innerHTML = qty;
                         fieldValue.value = qty;
@@ -480,9 +482,9 @@
         ajaxRequest.send(null);
     }
 
-    function enableField(fieldName){
+    function enableField(fieldName) {
         var field = document.getElementById(fieldName);
-        if(field) {
+        if (field) {
             field.disabled = false;
             field.focus();
         }

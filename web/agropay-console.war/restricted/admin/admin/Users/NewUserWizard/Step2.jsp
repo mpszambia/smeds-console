@@ -39,10 +39,10 @@
 
             <%-- control keys--%>
             if ((key == null) || (key == 0) || (key == 8) ||
-                    (key == 9) || (key == 13) || (key == 27))
+                (key == 9) || (key == 13) || (key == 27))
                 return true;
 
-                    <%--alphas and numbers--%>
+                <%--alphas and numbers--%>
             else if ((("abcdefghijklmnopqrstuvwxyz0123456789@.").indexOf(keychar) > -1))
                 return true;
             else
@@ -51,7 +51,10 @@
 
 
         /************************************/
-        function document.onkeydown(){
+        function document
+
+        .onkeydown()
+        {
 
             var ev = window.event;
             var key = ev.keyCode;
@@ -63,11 +66,11 @@
             }
         }
 
-        function generateUserName(field){
-           var firstName = document.getElementById("firstName").value;
-           var surname =  document.getElementById("surname").value;
+        function generateUserName(field) {
+            var firstName = document.getElementById("firstName").value;
+            var surname = document.getElementById("surname").value;
             var initial = firstName.charAt(0);
-            var username = initial+surname;
+            var username = initial + surname;
             username = username.toLowerCase();
             field.value = username;
             //@TODO -now make sure it is unique
@@ -111,12 +114,13 @@
 
         function ensureUnique(field) {
             var val = field.value;
-           //make sure there is no user with this name already.
+            //make sure there is no user with this name already.
         }
 
         function closeWindow() {
             parent.closeWindow();
         }
+
         function makeCellPhoneField(formName, elementName, phoneValue, elementClass, tabIndex1, tabIndex2, tabIndex3) {
             var correctMe = "";
             //phoneValue="0966.601.973";

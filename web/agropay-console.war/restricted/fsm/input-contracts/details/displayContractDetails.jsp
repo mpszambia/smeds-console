@@ -13,21 +13,47 @@
     <title>RDA</title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
-        .tg th{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc; font-weight:bold;
-            color:#333;background-color:#f0f0f0;}
-        .tg td{ font-family: Tahoma, serif;font-size:11px;padding:2px 5px;overflow:hidden;word-break:normal;
-            border: 1px solid #ccc;
-            color:#333;background-color:#fff;}
-        .tg .tg-yw4l{vertical-align:top}
+        .tg {
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-color: #ccc;
+        }
 
-        .even{
-            background-color:#E6E6FA;
+        .tg th {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            font-weight: bold;
+            color: #333;
+            background-color: #f0f0f0;
         }
-        .uneven{
-            background-color:#F0F8FF;
+
+        .tg td {
+            font-family: Tahoma, serif;
+            font-size: 11px;
+            padding: 2px 5px;
+            overflow: hidden;
+            word-break: normal;
+            border: 1px solid #ccc;
+            color: #333;
+            background-color: #fff;
         }
+
+        .tg .tg-yw4l {
+            vertical-align: top
+        }
+
+        .even {
+            background-color: #E6E6FA;
+        }
+
+        .uneven {
+            background-color: #F0F8FF;
+        }
+
         BODY {
             border: 0;
             margin: 0;
@@ -96,7 +122,8 @@
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
@@ -255,30 +282,25 @@
 
         function onButtonClick(buttonId) {
             switch (buttonId) {
-                case "btnSubmit":
-                {
+                case "btnSubmit": {
                     submitTransferForApproval();
                 }
                     break;
-                case "btnEdit":
-                {
+                case "btnEdit": {
                     editOFR();
                 }
                     break;
-                case "btnDispatch":
-                {
+                case "btnDispatch": {
                     dispatchTransfer();
                 }
                     break;
 
-                case "btnClose":
-                {
+                case "btnClose": {
                     parent.loadModuleContext();
                 }
                     break;
             }
         }
-
 
 
     </script>
@@ -288,9 +310,9 @@
         pageContext.setAttribute("contract", contract);
         List<Contract> syndicates = contract.getSyndicateContracts();
         List<Contract> activeSyndicates = new ArrayList<Contract>();
-        if(syndicates!=null && syndicates.size()>0){
+        if (syndicates != null && syndicates.size() > 0) {
             for (Contract syndicate : syndicates) {
-                if(syndicate.isActive()) {
+                if (syndicate.isActive()) {
                     activeSyndicates.add(syndicate);
                 }
             }
@@ -346,7 +368,8 @@
                                     <label><font size="1" face="Tahoma"><b>Contractor </b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${contract.contractor.organizationName}</font></label>
+                                    <label><font size="1"
+                                                 face="Tahoma">${contract.contractor.organizationName}</font></label>
                                 </td>
                             </tr>
                             <tr>
@@ -354,7 +377,8 @@
                                     <label><font size="1" face="Tahoma"><b>Contract Type</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${contract.contractType.readableValue}</font></label>
+                                    <label><font size="1"
+                                                 face="Tahoma">${contract.contractType.readableValue}</font></label>
                                 </td>
                             </tr>
                             <tr>
@@ -410,7 +434,8 @@
                                     <label><font size="1" face="Tahoma"><b>Service/Product</b>:</font></label>
                                 </td>
                                 <td align="left">
-                                    <label><font size="1" face="Tahoma">${contract.productType.readableValue}</font></label>
+                                    <label><font size="1"
+                                                 face="Tahoma">${contract.productType.readableValue}</font></label>
                                 </td>
                             </tr>
                             <tr>
@@ -465,8 +490,9 @@
                         <td colspan="2">
                             <table>
                                 <tr>
-                                    <td valign="top" align="right" >
-                                        <label for="contractSyndicateTable"><font size="1" face="Tahoma"><b>Syndicated Contracts</b>:</font></label>
+                                    <td valign="top" align="right">
+                                        <label for="contractSyndicateTable"><font size="1" face="Tahoma"><b>Syndicated
+                                            Contracts</b>:</font></label>
                                     </td>
                                     <td width="left">
                                         <table class="tg" id="contractSyndicateTable">
@@ -525,16 +551,16 @@
 
     }
 
-    function dataLoadingStarted(){
+    function dataLoadingStarted() {
 
     }
 
-    function dataLoadingEnded(){
+    function dataLoadingEnded() {
         <c:forEach items="${syndicates}" var="syndicatedContract">
         updateContractSyndicateTable('${syndicatedContract.contractNumber}',
-                '${syndicatedContract.contractType.readableValue}',
-                '${syndicatedContract.contractor.organizationCode}',
-                '<fmt:formatDate value="${syndicatedContract.effectiveDate}" />');
+            '${syndicatedContract.contractType.readableValue}',
+            '${syndicatedContract.contractor.organizationCode}',
+            '<fmt:formatDate value="${syndicatedContract.effectiveDate}" />');
         </c:forEach>
     }
 
@@ -542,26 +568,26 @@
     /**
      * Clears the disbursing banks table if it has any values in it
      */
-    function clearContractSyndicateTable(){
+    function clearContractSyndicateTable() {
         var contractSyndicateTable = document.getElementById("contractSyndicateTable");
         var rowCount = contractSyndicateTable.rows.length;
-        while(--rowCount){
+        while (--rowCount) {
             contractSyndicateTable.deleteRow(rowCount);
         }
 
 
     }
 
-    function updateContractSyndicateTable(contractNumber,contractType,contractor,effectiveDate){
+    function updateContractSyndicateTable(contractNumber, contractType, contractor, effectiveDate) {
         var contractSyndicateTable = document.getElementById("contractSyndicateTable");
         var tableReference = contractSyndicateTable.getElementsByTagName('tbody')[0];
         // Insert a row in the table in the 1st row
         var newRow = tableReference.insertRow(1);
         // Insert the cells in the row
-        var contractNumberCell  = newRow.insertCell(0);
-        var contractTypeCell  = newRow.insertCell(1);
-        var contractorNameCell  = newRow.insertCell(2);
-        var productCell  = newRow.insertCell(3);
+        var contractNumberCell = newRow.insertCell(0);
+        var contractTypeCell = newRow.insertCell(1);
+        var contractorNameCell = newRow.insertCell(2);
+        var productCell = newRow.insertCell(3);
 
         contractNumberCell.setAttribute("class", "tg-yw4l");
         contractTypeCell.setAttribute("class", "tg-yw4l");
@@ -578,31 +604,31 @@
         //reduce the height of dhxIncludedPRCNLayout
         var gridboxDiv = document.getElementById("gridbox");
         var currentHeight = parseInt(gridboxDiv.style.height);
-        var newHeight = (currentHeight/100)*10;//I too should lose 3% of my height because my grid has reduced
+        var newHeight = (currentHeight / 100) * 10;//I too should lose 3% of my height because my grid has reduced
         newHeight = currentHeight - newHeight;//so subtract it so I adjust accordingly
         newHeight = Math.round(newHeight);
-        gridboxDiv.style.height  = newHeight+"px";
+        gridboxDiv.style.height = newHeight + "px";
         //refresh the layout to suit the div adjustment
         dhxDataGridView.setSizes();
     }
 
-    function clearSatelliteCheckBoxes(state){
-        dhxDataGridView.forEachRow(function(id){
-            var cell = dhxDataGridView.cells(id,checkBoxColumn);
-            if (cell.isCheckbox()){
+    function clearSatelliteCheckBoxes(state) {
+        dhxDataGridView.forEachRow(function (id) {
+            var cell = dhxDataGridView.cells(id, checkBoxColumn);
+            if (cell.isCheckbox()) {
                 cell.setValue(state);
             }
         });
     }
 
 
-    function updateContractLinks(contractId, columnId,state){
+    function updateContractLinks(contractId, columnId, state) {
 
-        var url = "<c:url value="actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId="+contractId+"&state="+state;
+        var url = "<c:url value="actions/actionUpdateContractLinks.jsp"/>?parentContractId=${contract.contractId}&syndicatedContractId=" + contractId + "&state=" + state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         moduleProgressOn();
         // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
+        ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trimAll();
@@ -613,7 +639,7 @@
                         //update successful, refresh satellite grid
                         moduleProgressOff();
                         reloadMe();
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -623,7 +649,7 @@
         ajaxRequest.send(null);
     }
 
-    function reloadMe(){
+    function reloadMe() {
         parent.displayCurrentContractForm(${param.contractId});
     }
 
@@ -669,7 +695,7 @@
         nDecimalDigits = nDecimalDigits == null ? 2 : nDecimalDigits;
 
         var fixed = number.toFixed(nDecimalDigits), //limit/add decimal digits
-                parts = new RegExp('^(-?\\d{1,3})((?:\\d{3})+)(\\.(\\d{' + nDecimalDigits + '}))?$').exec(fixed); //separate begin [$1], middle [$2] and decimal digits [$4]
+            parts = new RegExp('^(-?\\d{1,3})((?:\\d{3})+)(\\.(\\d{' + nDecimalDigits + '}))?$').exec(fixed); //separate begin [$1], middle [$2] and decimal digits [$4]
 
         if (parts) { //number >= 1000 || number <= -1000
             return parts[1] + parts[2].replace(/\d{3}/g, thousandsSeparator + '$&') + (parts[4] ? decimalSeparator + parts[4] : '');

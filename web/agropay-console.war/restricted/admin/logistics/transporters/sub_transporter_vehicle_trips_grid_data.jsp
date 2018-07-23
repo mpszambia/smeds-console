@@ -7,7 +7,6 @@
 --%>
 
 
-
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="java.sql.*" %>
@@ -16,8 +15,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -45,7 +44,7 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String vehicleQuery = " SELECT lo.*, c.contractNumber,c.productType" +
                 " from loading_orders lo, contracts c " +
-                " where vehicleId =  "+ vehicleId+
+                " where vehicleId =  " + vehicleId +
                 " AND lo.contractId = c.contractId";
         String userConstraint = "";
         vehicleQuery += userConstraint;
@@ -53,7 +52,7 @@
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM ("+vehicleQuery+") as tbl ";
+                " FROM (" + vehicleQuery + ") as tbl ";
         sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -94,7 +93,7 @@
         Integer volumeLoaded = null;
         boolean loading = true;
         long hoursOnSite = 0;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             loadOrderId = resultSet.getLong("lo.loadOrderId");
@@ -115,7 +114,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
-            out.println("<row id='" + loadOrderId +"'>");
+            out.println("<row id='" + loadOrderId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");

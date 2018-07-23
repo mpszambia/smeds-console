@@ -19,8 +19,8 @@
     // set content type and xml tag
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
 
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -47,13 +47,12 @@
                 " WHERE tx.schemeId = ? AND tx.configId = ? and u.userId = tx.createdBy ";
 
 
-
         String userConstraint = "";
         configQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCountQuery = "SELECT count(*) as cnt  FROM ("+ configQuery +") as tbl";
+        String sqlCountQuery = "SELECT count(*) as cnt  FROM (" + configQuery + ") as tbl";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
+        /*query for number of linkages that the agro-dealer is providing to an organization*/
         myConfigurationPreparedStatement = connection.prepareStatement(myConfigurationsQuery);
 
 
@@ -70,11 +69,11 @@
         //and limit statements
         configQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        int number = Integer.parseInt(posStart)+1;
-        int  myConfigurationsCnt = 0;
-        String configValue = "",configName = "",creationTime = "",contractNumber = "",createdBy = "";
-        long contractId = 0 ;
-        long id = 0,configId = 0;
+        int number = Integer.parseInt(posStart) + 1;
+        int myConfigurationsCnt = 0;
+        String configValue = "", configName = "", creationTime = "", contractNumber = "", createdBy = "";
+        long contractId = 0;
+        long id = 0, configId = 0;
         String configDescription = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -90,14 +89,14 @@
             configValue = configurationResultSet.getString("configValue");
             myConfigurationPreparedStatement.setLong(1, schemeId);
             myConfigurationPreparedStatement.setLong(2, configId);
-            myConfigurationResult =  myConfigurationPreparedStatement.executeQuery();
-            while(myConfigurationResult.next()){
+            myConfigurationResult = myConfigurationPreparedStatement.executeQuery();
+            while (myConfigurationResult.next()) {
                 myConfigurationsCnt = myConfigurationResult.getInt("myConfigurationsCnt");
                 if (myConfigurationsCnt > 0) {
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                     checked = 1;
                     createdBy = myConfigurationResult.getString("u.firstName");
-                    createdBy = createdBy+" "+myConfigurationResult.getString("u.lastName");
+                    createdBy = createdBy + " " + myConfigurationResult.getString("u.lastName");
                     creationTime = dateFormat.format(myConfigurationResult.getTimestamp("tx.creationTime"));
                 } else {
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -106,7 +105,6 @@
                     creationTime = "-";
                 }
             }
-
 
 
             out.println("<row id='" + configId + "'>");
@@ -119,7 +117,7 @@
             out.println("<cell>");
             out.println(configValue);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>" + checked + "</cell>");
             out.println("<cell>");
             out.println(createdBy);
             out.println("</cell>");

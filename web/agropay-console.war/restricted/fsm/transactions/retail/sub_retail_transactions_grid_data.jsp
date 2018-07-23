@@ -21,8 +21,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -65,14 +65,14 @@
                         " LEFT JOIN  schemes s " +
                         " ON s.schemeId = tt.schemeId " +
                         " LEFT JOIN  locations l " +
-                        " ON l.locationId = tt.locationId "+
-                        " WHERE tt.saleType = '"+ type+"'";
+                        " ON l.locationId = tt.locationId " +
+                        " WHERE tt.saleType = '" + type + "'";
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt " +
-                " from ("+transactionsQuery+") as tbl ";
+                " from (" + transactionsQuery + ") as tbl ";
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -101,8 +101,8 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
-        long transactionId, qty,payeeId;
-        String cashierLast,cashierFirst,first = null, last = null,card, receiptNumber, locationName, terminalId, schemeName;
+        long transactionId, qty, payeeId;
+        String cashierLast, cashierFirst, first = null, last = null, card, receiptNumber, locationName, terminalId, schemeName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -116,7 +116,7 @@
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
             card = resultSet.getString("account");
-            if(terminalId.contains(TransactionPlatform.STORE.getType())) {
+            if (terminalId.contains(TransactionPlatform.STORE.getType())) {
                 customerPreparedStatement.setLong(1, payeeId);
                 customerResultSet = customerPreparedStatement.executeQuery();
                 while (customerResultSet.next()) {
@@ -127,7 +127,7 @@
                 terminalId = TransactionPlatform.STORE.getReadableValue();
                 card = StringUtils.leftPad(card, 5, "0");
                 locationName = "Online Store";
-            }else{
+            } else {
 
                 beneficiaryPreparedStatement.setLong(1, payeeId);
                 customerResultSet = beneficiaryPreparedStatement.executeQuery();
@@ -136,8 +136,8 @@
                     first = customerResultSet.getString("firstName");
                     last = customerResultSet.getString("lastName");
                 }
-                if(!Objects.equals(card, "UNKNOWN")){
-                    card = characterMasker.maskString(4,card,4,'*');
+                if (!Objects.equals(card, "UNKNOWN")) {
+                    card = characterMasker.maskString(4, card, 4, '*');
                 }
             }
 
@@ -172,28 +172,28 @@
             out.println("</cell>");
 
 
-            if(retailTransactionType==RetailTransactionType.E_MONEY){
+            if (retailTransactionType == RetailTransactionType.E_MONEY) {
                 out.println("<cell>");
-                out.println(first+" "+last);
+                out.println(first + " " + last);
                 out.println("</cell>");
                 out.println("<cell>");
                 out.println(card);
                 out.println("</cell>");
             }
 
-            if(retailTransactionType==RetailTransactionType.SCHEME){
+            if (retailTransactionType == RetailTransactionType.SCHEME) {
                 out.println("<cell>");
                 out.println(schemeName);
                 out.println("</cell>");
                 out.println("<cell>");
-                out.println(first+" "+last);
+                out.println(first + " " + last);
                 out.println("</cell>");
             }
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(transactionTotal,true));
+            out.println(CurrencyFormatter.format(transactionTotal, true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(cashierFirst+" "+cashierLast);
+            out.println(cashierFirst + " " + cashierLast);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
@@ -216,10 +216,10 @@
                 statement.close();
             if (connection != null)
                 connection.close();
-            if(customerResultSet!=null){
+            if (customerResultSet != null) {
                 customerResultSet.close();
             }
-            if(customerPreparedStatement!=null){
+            if (customerPreparedStatement != null) {
                 customerPreparedStatement.close();
             }
 

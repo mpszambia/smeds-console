@@ -8,6 +8,7 @@
 
 function dhtmlXAccordionItem() {
 };
+
 function dhtmlXAccordion(baseId, skin) {
     if (!window.dhtmlXContainer) {
         alert(this.i18n.dhxcontalert);
@@ -58,10 +59,12 @@ function dhtmlXAccordion(baseId, skin) {
     ;
     this.w = this.base.offsetWidth;
     this.h = this.base.offsetHeight;
-    this.skinParams = {"dhx_blue": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "dhx_skyblue": {"cell_height": 27, "cell_space": -1, "content_offset": -1 },
-        "dhx_black": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "dhx_web": {"cell_height": 26, "cell_space": 9, "content_offset": 0, "cell_pading_max": 1, "cell_pading_min": 0 }};
+    this.skinParams = {
+        "dhx_blue": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "dhx_skyblue": {"cell_height": 27, "cell_space": -1, "content_offset": -1},
+        "dhx_black": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "dhx_web": {"cell_height": 26, "cell_space": 9, "content_offset": 0, "cell_pading_max": 1, "cell_pading_min": 0}
+    };
     this.sk = this.skinParams[this.skin];
     this.setSkinParameters = function (cellSpace, contentOffset) {
         if (!isNaN(cellSpace)) this.sk["cell_space"] = cellSpace;
@@ -69,11 +72,11 @@ function dhtmlXAccordion(baseId, skin) {
         this._reopenItem();
     };
     this.setSkin = function (skin) {
-        if (!this.skinParams[skin])return;
+        if (!this.skinParams[skin]) return;
         this.skin = skin;
         this.sk = this.skinParams[this.skin];
         this.base.className = "dhx_acc_base_" + this.skin + (this._r ? " dhx_acc_rtl" : "");
-        for (var a in this.idPull)this.idPull[a].skin = this.skin;
+        for (var a in this.idPull) this.idPull[a].skin = this.skin;
         this._reopenItem();
     };
     this.idPull = {};
@@ -89,9 +92,9 @@ function dhtmlXAccordion(baseId, skin) {
     this.multiMode = false;
     this.enableMultiMode = function () {
         var totalItems = 0;
-        for (var a in this.idPull)totalItems++;
+        for (var a in this.idPull) totalItems++;
         if (totalItems == 0) {
-            if (!this.userOffset)this.skinParams["dhx_skyblue"]["cell_space"] = 3;
+            if (!this.userOffset) this.skinParams["dhx_skyblue"]["cell_space"] = 3;
             this.multiMode = true;
         }
     };
@@ -113,7 +116,7 @@ function dhtmlXAccordion(baseId, skin) {
         item._isAcc = true;
         item.skin = this.skin;
         this.base.appendChild(item);
-        if (this.multiMode)item.h = this.itemH;
+        if (this.multiMode) item.h = this.itemH;
         var label = document.createElement("DIV");
         label._idd = itemId;
         label.className = "dhx_acc_item_label";
@@ -126,7 +129,7 @@ function dhtmlXAccordion(baseId, skin) {
             e.returnValue = false;
         };
         label.onclick = function () {
-            if (!that.multiMode && that.idPull[this._idd]._isActive)return;
+            if (!that.multiMode && that.idPull[this._idd]._isActive) return;
             if (that.multiMode) {
                 if (that.idPull[this._idd]._isActive) {
                     if (that.checkEvent("onBeforeActive")) {
@@ -218,13 +221,13 @@ function dhtmlXAccordion(baseId, skin) {
             that._reopenItem();
         };
         this.openItem(itemId);
-        if (!this.multiMode)this._defineLastItem();
+        if (!this.multiMode) this._defineLastItem();
         return item;
     };
     this.openItem = function (itemId, callEvent, reOpenItem) {
-        if (this._openBuzy)return;
+        if (this._openBuzy) return;
         if (this._enableOpenEffect && !reOpenItem) {
-            if (this.multiMode && this.idPull[itemId]._isActive)return;
+            if (this.multiMode && this.idPull[itemId]._isActive) return;
             this._openWithEffect(itemId, null, null, null, null, callEvent);
             return;
         }
@@ -234,12 +237,12 @@ function dhtmlXAccordion(baseId, skin) {
                 if (this.idPull[a]._isActive || a == itemId) {
                     this.idPull[a].style.height = this.idPull[a].h + "px";
                     this.idPull[a].childNodes[1].style.display = "";
-                    if (this.skin == "dhx_web")this.idPull[a]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_acc_dhx_web");
+                    if (this.skin == "dhx_web") this.idPull[a]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_acc_dhx_web");
                     this.idPull[a].adjustContent(this.idPull[a], this.sk["cell_height"] + this.sk["content_offset"], null, null, (this.idPull[a] == this._lastVisible() && this.skin != "dhx_web" ? 0 : this.sk["cell_space"]));
                     this.idPull[a].updateNestedObjects();
                     this.idPull[a]._isActive = true;
                     this._updateArrows();
-                    if (callEvent == "dhx_accord_outer_event" && a == itemId)this.callEvent("onActive", [itemId, true]);
+                    if (callEvent == "dhx_accord_outer_event" && a == itemId) this.callEvent("onActive", [itemId, true]);
                 }
             }
             ;
@@ -247,7 +250,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
         ;
         if (itemId) {
-            if (this.idPull[itemId]._isActive && !reOpenItem)return;
+            if (this.idPull[itemId]._isActive && !reOpenItem) return;
         }
         ;
         var h = 0;
@@ -255,7 +258,7 @@ function dhtmlXAccordion(baseId, skin) {
             this.idPull[a].style.height = this.sk["cell_height"] + (this.idPull[a] != this._lastVisible() && a != itemId ? this.sk["cell_space"] : 0) + "px";
             if (a != itemId) {
                 this.idPull[a].childNodes[1].style.display = "none";
-                if (this.skin == "dhx_web")this.idPull[a]._setPadding(this.skinParams[this.skin]["cell_pading_min"], "");
+                if (this.skin == "dhx_web") this.idPull[a]._setPadding(this.skinParams[this.skin]["cell_pading_min"], "");
                 this.idPull[a]._isActive = false;
                 h += this.idPull[a].offsetHeight;
             }
@@ -265,11 +268,11 @@ function dhtmlXAccordion(baseId, skin) {
         if (itemId) {
             this.idPull[itemId].style.height = h + "px";
             this.idPull[itemId].childNodes[1].style.display = "";
-            if (this.skin == "dhx_web")this.idPull[itemId]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_acc_dhx_web");
+            if (this.skin == "dhx_web") this.idPull[itemId]._setPadding(this.skinParams[this.skin]["cell_pading_max"], "dhxcont_acc_dhx_web");
             this.idPull[itemId].adjustContent(this.idPull[itemId], this.sk["cell_height"] + this.sk["content_offset"], null, null, (this.idPull[itemId] == this._lastVisible() ? 0 : this.sk["cell_space"]));
             this.idPull[itemId].updateNestedObjects();
             this.idPull[itemId]._isActive = true;
-            if (callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [itemId, true]);
+            if (callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [itemId, true]);
         }
         ;
         this._updateArrows();
@@ -277,13 +280,13 @@ function dhtmlXAccordion(baseId, skin) {
     };
     this._lastVisible = function () {
         var item = null;
-        for (var q = this.base.childNodes.length - 1; q >= 0; q--)if (!this.base.childNodes[q]._isHidden && !item)item = this.base.childNodes[q];
+        for (var q = this.base.childNodes.length - 1; q >= 0; q--) if (!this.base.childNodes[q]._isHidden && !item) item = this.base.childNodes[q];
         return item;
     };
     this.closeItem = function (itemId, callEvent) {
-        if (this.idPull[itemId] == null)return;
-        if (!this.idPull[itemId]._isActive)return;
-        if (this._openBuzy)return;
+        if (this.idPull[itemId] == null) return;
+        if (!this.idPull[itemId]._isActive) return;
+        if (this._openBuzy) return;
         if (this._enableOpenEffect) {
             this._openWithEffect(this.multiMode ? itemId : null, null, null, null, null, callEvent);
             return;
@@ -291,9 +294,9 @@ function dhtmlXAccordion(baseId, skin) {
         ;
         this.idPull[itemId].style.height = this.sk["cell_height"] + (this.idPull[itemId] != this._lastVisible() ? this.sk["cell_space"] : 0) + "px";
         this.idPull[itemId].childNodes[1].style.display = "none";
-        if (this.skin == "dhx_web")this.idPull[itemId]._setPadding(this.skinParams[this.skin]["cell_pading_min"], "");
+        if (this.skin == "dhx_web") this.idPull[itemId]._setPadding(this.skinParams[this.skin]["cell_pading_min"], "");
         this.idPull[itemId]._isActive = false;
-        if (callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [itemId, false]);
+        if (callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [itemId, false]);
         this._updateArrows();
     };
     this._updateArrows = function () {
@@ -311,7 +314,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.setText = function (itemId, itemText, moveLabel) {
-        if (that.idPull[itemId] == null)return;
+        if (that.idPull[itemId] == null) return;
         var label = that.idPull[itemId].childNodes[0];
         var tObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
@@ -328,7 +331,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.getText = function (itemId) {
-        if (that.idPull[itemId] == null)return;
+        if (that.idPull[itemId] == null) return;
         var label = that.idPull[itemId].childNodes[0];
         var tObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
@@ -340,13 +343,13 @@ function dhtmlXAccordion(baseId, skin) {
         return tObj.innerHTML;
     };
     this._initWindows = function (id) {
-        if (!window.dhtmlXWindows)return;
+        if (!window.dhtmlXWindows) return;
         if (!this.dhxWins) {
             this.dhxWins = new dhtmlXWindows();
             this.dhxWins.setSkin(this.skin);
             this.dhxWins.setImagePath(this.imagePath);
             this.dhxWinsIdPrefix = "";
-            if (!id)return;
+            if (!id) return;
         }
         ;
         var idd = this.dhxWinsIdPrefix + id;
@@ -367,8 +370,8 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.dockWindow = function (itemId) {
-        if (!this.idPull[itemId]._isUnDocked)return;
-        if (!this.dhxWins)return;
+        if (!this.idPull[itemId]._isUnDocked) return;
+        if (!this.dhxWins) return;
         if (!this.dhxWins.window(this.dhxWinsIdPrefix + itemId)) return;
         this.dhxWins.window(this.dhxWinsIdPrefix + itemId).moveContentTo(this.idPull[itemId]);
         this.dhxWins.window(this.dhxWinsIdPrefix + itemId).close();
@@ -377,7 +380,7 @@ function dhtmlXAccordion(baseId, skin) {
         this.callEvent("onDock", [itemId]);
     };
     this.undockWindow = function (itemId) {
-        if (this.idPull[itemId]._isUnDocked)return;
+        if (this.idPull[itemId]._isUnDocked) return;
         this._initWindows(itemId);
         this.idPull[itemId].moveContentTo(this.dhxWins.window(this.dhxWinsIdPrefix + itemId));
         this.idPull[itemId]._isUnDocked = true;
@@ -388,8 +391,8 @@ function dhtmlXAccordion(baseId, skin) {
         this._reopenItem();
     };
     this.showItem = function (itemId) {
-        if (this.idPull[itemId] == null)return;
-        if (!this.idPull[itemId]._isHidden)return;
+        if (this.idPull[itemId] == null) return;
+        if (!this.idPull[itemId]._isHidden) return;
         if (this.idPull[itemId]._isUnDocked) {
             this.dockItem(itemId);
             return;
@@ -401,8 +404,8 @@ function dhtmlXAccordion(baseId, skin) {
         this._reopenItem();
     };
     this.hideItem = function (itemId) {
-        if (this.idPull[itemId] == null)return;
-        if (this.idPull[itemId]._isHidden)return;
+        if (this.idPull[itemId] == null) return;
+        if (this.idPull[itemId]._isHidden) return;
         this.closeItem(itemId);
         this.idPull[itemId].className = "dhx_acc_item_hidden";
         this.idPull[itemId]._isHidden = true;
@@ -411,11 +414,11 @@ function dhtmlXAccordion(baseId, skin) {
     };
     this._reopenItem = function () {
         var toOpen = null;
-        for (var a in this.idPull)if (this.idPull[a]._isActive && !this.idPull[a]._isHidden)toOpen = a;
+        for (var a in this.idPull) if (this.idPull[a]._isActive && !this.idPull[a]._isHidden) toOpen = a;
         this.openItem(toOpen, null, true);
     };
     this.forEachItem = function (handler) {
-        for (var a in this.idPull)handler(this.idPull[a]);
+        for (var a in this.idPull) handler(this.idPull[a]);
     };
     this._enableOpenEffect = false;
     this._openStep = 10;
@@ -477,8 +480,8 @@ function dhtmlXAccordion(baseId, skin) {
                 ;
                 this._updateArrows();
                 this._openBuzy = false;
-                if (toOpen && callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [toOpen, true]);
-                if (toClose && callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [toClose, false]);
+                if (toOpen && callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [toOpen, true]);
+                if (toClose && callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [toClose, false]);
             } else {
                 var that = this;
                 window.setTimeout(function () {
@@ -492,7 +495,7 @@ function dhtmlXAccordion(baseId, skin) {
         if (!step) {
             this._openBuzy = true;
             step = this._openStep;
-            if (toOpen)this.idPull[toOpen].childNodes[1].style.display = "";
+            if (toOpen) this.idPull[toOpen].childNodes[1].style.display = "";
         }
         ;
         if (!toClose || !minH || !maxH) {
@@ -505,7 +508,7 @@ function dhtmlXAccordion(baseId, skin) {
                     minH = th;
                 }
                 ;
-                if (a != toOpen)maxH += th;
+                if (a != toOpen) maxH += th;
             }
             ;
             maxH = this.base.offsetHeight - maxH;
@@ -514,12 +517,12 @@ function dhtmlXAccordion(baseId, skin) {
         var stopOpen = false;
         if (toOpen) {
             var ha = parseInt(this.idPull[toOpen].style.height) + step;
-            if (ha > maxH)stopOpen = true;
+            if (ha > maxH) stopOpen = true;
         }
         ;
         if (toClose) {
             var hb = parseInt(this.idPull[toClose].style.height) - step;
-            if (hb < minH)stopOpen = true;
+            if (hb < minH) stopOpen = true;
         }
         ;
         step += this._openStepIncrement;
@@ -528,8 +531,8 @@ function dhtmlXAccordion(baseId, skin) {
             hb = minH;
         }
         ;
-        if (toClose)this.idPull[toClose].style.height = hb + "px";
-        if (toOpen)this.idPull[toOpen].style.height = ha + "px";
+        if (toClose) this.idPull[toClose].style.height = hb + "px";
+        if (toOpen) this.idPull[toOpen].style.height = ha + "px";
         if (stopOpen) {
             if (toClose) {
                 this.idPull[toClose].childNodes[1].style.display = "none";
@@ -544,7 +547,7 @@ function dhtmlXAccordion(baseId, skin) {
             ;
             this._updateArrows();
             this._openBuzy = false;
-            if (callEvent == "dhx_accord_outer_event" && toOpen)this.callEvent("onActive", [toOpen, true]);
+            if (callEvent == "dhx_accord_outer_event" && toOpen) this.callEvent("onActive", [toOpen, true]);
         } else {
             var that = this;
             window.setTimeout(function () {
@@ -565,17 +568,17 @@ function dhtmlXAccordion(baseId, skin) {
         this.undockWindow(itemId);
     };
     this.setItemHeight = function (itemId, height) {
-        if (!this.multiMode)return;
+        if (!this.multiMode) return;
         if (isNaN(height)) return;
         this.idPull[itemId].h = height;
         this._reopenItem();
     };
     this.setIcon = function (itemId, icon) {
-        if (this.idPull[itemId] == null)return;
+        if (this.idPull[itemId] == null) return;
         var label = this.idPull[itemId].childNodes[0];
         var iconObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
-            if (label.childNodes[q].className == "dhx_acc_item_icon")iconObj = label.childNodes[q];
+            if (label.childNodes[q].className == "dhx_acc_item_icon") iconObj = label.childNodes[q];
         }
         ;
         if (iconObj == null) {
@@ -588,11 +591,11 @@ function dhtmlXAccordion(baseId, skin) {
         iconObj.src = this.imagePath + icon;
     };
     this.clearIcon = function (itemId) {
-        if (this.idPull[itemId] == null)return;
+        if (this.idPull[itemId] == null) return;
         var label = this.idPull[itemId].childNodes[0];
         var iconObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
-            if (label.childNodes[q].className == "dhx_acc_item_icon")iconObj = label.childNodes[q];
+            if (label.childNodes[q].className == "dhx_acc_item_icon") iconObj = label.childNodes[q];
         }
         ;
         if (iconObj != null) {
@@ -602,13 +605,13 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.moveOnTop = function (itemId) {
-        if (!this.idPull[itemId])return;
-        if (this.base.childNodes.length <= 1)return;
+        if (!this.idPull[itemId]) return;
+        if (this.base.childNodes.length <= 1) return;
         this.base.insertBefore(this.idPull[itemId], this.base.childNodes[0])
         this.setSizes();
     };
     this._defineLastItem = function () {
-        if (this.multiMode)return;
+        if (this.multiMode) return;
         var done = false;
         for (var q = this.base.childNodes.length - 1; q >= 0; q--) {
             if ((this.base.childNodes[q].className).search("last_item") >= 0) {
@@ -632,11 +635,11 @@ function dhtmlXAccordion(baseId, skin) {
         label.onselectstart = null;
         label._idd = null;
         label.className = "";
-        while (label.childNodes.length > 0)label.removeChild(label.childNodes[0]);
-        if (label.parentNode)label.parentNode.removeChild(label);
+        while (label.childNodes.length > 0) label.removeChild(label.childNodes[0]);
+        if (label.parentNode) label.parentNode.removeChild(label);
         label = null;
         item._dhxContDestruct();
-        while (item.childNodes.length > 0)item.removeChild(item.childNodes[0]);
+        while (item.childNodes.length > 0) item.removeChild(item.childNodes[0]);
         item._dhxContDestruct = null;
         item._doOnAttachMenu = null;
         item._doOnAttachToolbar = null;
@@ -654,7 +657,7 @@ function dhtmlXAccordion(baseId, skin) {
         item.setText = null;
         item.show = null;
         item.undock = null;
-        if (item.parentNode)item.parentNode.removeChild(item);
+        if (item.parentNode) item.parentNode.removeChild(item);
         item = null;
         this.idPull[itemId] = null;
         try {
@@ -672,7 +675,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
         ;
         this.skinParams = null;
-        for (var a in this.idPull)this.removeItem(a);
+        for (var a in this.idPull) this.removeItem(a);
         this.idPull = null;
         this.sk = null;
         this._initWindows = null;
@@ -734,7 +737,7 @@ function dhtmlXAccordion(baseId, skin) {
             this._resizeTMTime = null;
             document.body.className = String(document.body.className).replace("dhxacc_fullscreened", "");
             this.cont.obj._dhxContDestruct();
-            if (this.cont.dhxcont.parentNode)this.cont.dhxcont.parentNode.removeChild(this.cont.dhxcont);
+            if (this.cont.dhxcont.parentNode) this.cont.dhxcont.parentNode.removeChild(this.cont.dhxcont);
             this.cont.dhxcont = null;
             this.cont.setContent = null;
             this.cont = null;
@@ -747,7 +750,7 @@ function dhtmlXAccordion(baseId, skin) {
         ;
         this.base.className = "";
         this.base = null;
-        for (var a in this)try {
+        for (var a in this) try {
             delete this[a];
         } catch (e) {
         }
@@ -756,31 +759,35 @@ function dhtmlXAccordion(baseId, skin) {
     dhtmlxEventable(this);
     return this;
 };
-dhtmlXAccordion.prototype.i18n = {dhxcontalert: "dhtmlxcontainer.js is missed on the page"
+dhtmlXAccordion.prototype.i18n = {
+    dhxcontalert: "dhtmlxcontainer.js is missed on the page"
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXAccordion", {_init: function (obj) {
-        return [obj.parent, obj.skin];
-    },
+    dhtmlx.extend_api("dhtmlXAccordion", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin];
+        },
         icon_path: "setIconsPath",
         items: "_items",
         effect: "setEffect",
         multi_mode: "enableMultiMode"
-    }, {_items: function (arr) {
-        var toOpen = [];
-        var toClose = [];
-        for (var i = 0; i < arr.length; i++) {
-            var item = arr[i];
-            this.addItem(item.id, item.text);
-            if (item.img)this.cells(item.id).setIcon(item.img);
-            if (item.height)this.cells(item.id).setHeight(item.height);
-            if (item.open === true)toOpen[toOpen.length] = item.id;
-            if (item.open === false)toClose[toClose.length] = item.id;
+    }, {
+        _items: function (arr) {
+            var toOpen = [];
+            var toClose = [];
+            for (var i = 0; i < arr.length; i++) {
+                var item = arr[i];
+                this.addItem(item.id, item.text);
+                if (item.img) this.cells(item.id).setIcon(item.img);
+                if (item.height) this.cells(item.id).setHeight(item.height);
+                if (item.open === true) toOpen[toOpen.length] = item.id;
+                if (item.open === false) toClose[toClose.length] = item.id;
+            }
+            ;
+            for (var q = 0; q < toOpen.length; q++) this.cells(toOpen[q]).open();
+            for (var q = 0; q < toClose.length; q++) this.cells(toClose[q]).close();
         }
-        ;
-        for (var q = 0; q < toOpen.length; q++)this.cells(toOpen[q]).open();
-        for (var q = 0; q < toClose.length; q++)this.cells(toClose[q]).close();
-    }});
+    });
 })();
 
 //v.2.6 build 100722

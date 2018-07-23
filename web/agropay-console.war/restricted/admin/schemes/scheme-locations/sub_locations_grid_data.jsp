@@ -20,15 +20,15 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     pageContext.setAttribute("scheme", scheme);
 
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -46,7 +46,7 @@
     try {
         String locationQuery = "SELECT l.locationId, l.locationName, o.organizationName, l.locationType, t.townName,l.active " +
                 " FROM scheme_locations sl, locations l, towns t, organizations o " +
-                " WHERE sl.schemeId =  " +scheme.getSchemeId()+
+                " WHERE sl.schemeId =  " + scheme.getSchemeId() +
                 " AND sl.locationId = l.locationId " +
                 " AND l.townId = t.townId " +
                 " AND o.organizationId = l.parentOrganizationId ";
@@ -55,7 +55,7 @@
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM ("+locationQuery+") as tbl ";
+                " FROM (" + locationQuery + ") as tbl ";
         sqlCount += userConstraint;
 
         String totalCount = "";
@@ -75,7 +75,7 @@
         String contextPath = application.getContextPath();
         Boolean active = true;
         int numbers = 0;
-        String img,locationName,districtName,organization,type,isActive = null;
+        String img, locationName, districtName, organization, type, isActive = null;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -118,7 +118,7 @@
         out.write("</rows>");
     } catch (Throwable ex) {
         ex.printStackTrace();
-    }finally {
+    } finally {
 
         try {
             if (resultSet != null) {

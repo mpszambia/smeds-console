@@ -73,7 +73,7 @@
                 var branchId = document.getElementById("branchId").value;
                 var state = document.getElementById("state").value;
 
-                var submitUrl = "actionSaveBranchInfo.jsp?state="+state+"&action=update&branchId=" + branchId + "&branchName=" + branchName + "&townId=" + townId;
+                var submitUrl = "actionSaveBranchInfo.jsp?state=" + state + "&action=update&branchId=" + branchId + "&branchName=" + branchName + "&townId=" + townId;
                 makeServerCall(submitUrl, true);
             }
 
@@ -105,6 +105,7 @@
                 parent.closeWindow();
             }
         }
+
         /**
          * Parent is ViewRole.jsp
          */
@@ -138,7 +139,7 @@
             bankBranch = ConsoleApplicationCore.getInstance().getBankBranchResource().getById(Long.valueOf(branchId)).getPayload();
             towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
             Town currentTown = bankBranch.getTown();
-            if(currentTown!=null){
+            if (currentTown != null) {
                 townId = currentTown.getTownId();
             }
         } catch (Exception ex) {
@@ -160,7 +161,8 @@
                             <td width="25%" align="right">
                                 <label id="regionNameLabel"
                                        for="branchName">
-                                    Branch Name: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                    Branch Name: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td width="75%" align="left">
                                 <input type="text"
                                        name="branchName"
@@ -173,7 +175,8 @@
                         <tr>
                             <td width="25%" align="right">
                                 <label id="townLabel"
-                                       for="townId">Town: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                       for="townId">Town: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td>
                                 <select style="width:100px" id="townId" name="townId" size="1">
                                     <c:forEach items="${towns}" var="town">
@@ -189,7 +192,8 @@
                         <tr>
                             <td width="25%" align="right">
                                 <label id="stateLabel"
-                                       for="state">Active: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label></td>
+                                       for="state">Active: <font color="#FF0000" size="1"><b><font size="1">*</font></b></font>&nbsp;</label>
+                            </td>
                             <td>
                                 <select style="width:100px" id="state" name="state" size="1">
                                     <c:choose>
@@ -199,7 +203,7 @@
                                         </c:when>
                                         <c:otherwise>
                                             <option value="false" SELECTED>No</option>
-                                            <option value="true" >Yes</option>
+                                            <option value="true">Yes</option>
                                         </c:otherwise>
                                     </c:choose>
                                 </select>

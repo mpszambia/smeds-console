@@ -37,7 +37,7 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
         connection = DatabaseConnector.getConnection();
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
@@ -88,7 +88,7 @@
             loadStatus = load.getLoadStatus();
             customerName = load.getOrder().getCustomer().getCustomerName();
             loadNumber = load.getLoadNumber();
-            loadNumber = (loadNumber == null || loadNumber.length()<1) ? " Unassigned " : loadNumber;
+            loadNumber = (loadNumber == null || loadNumber.length() < 1) ? " Unassigned " : loadNumber;
             out.println("<row id='" + loadId + "'>");
             out.println("<cell>");
             out.println("<![CDATA[<b> Load Number: " + loadNumber + "</b>" +

@@ -68,7 +68,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth*0.55;
+        var width = screen.availWidth * 0.55;
         layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -96,10 +96,10 @@
         stateMap["AVAILABILITY"] = "Available Stock";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PROVINCE', 'obj', 'Provincial'),
-                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-                new Array('AVAILABILITY', 'obj', 'Available Stock')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PROVINCE', 'obj', 'Provincial'),
+            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+            new Array('AVAILABILITY', 'obj', 'Available Stock')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -160,26 +160,22 @@
 
         switch (buttonId) {
 
-            case 'btnAdd' :
-            {
+            case 'btnAdd' : {
                 loadAddInputForm();
             }
                 break;
 
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadInputCatalogGrid();
                 loadNoContext();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchInputCatalog(searchValue);

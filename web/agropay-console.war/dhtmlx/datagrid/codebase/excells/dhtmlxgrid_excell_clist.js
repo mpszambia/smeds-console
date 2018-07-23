@@ -15,14 +15,14 @@ function eXcell_clist(cell) {
     this.edit = function () {
         this.val = this.getValue();
         var a = (this.cell._combo || this.grid.clists[this.cell._cellIndex]);
-        if (!a)return;
+        if (!a) return;
         this.obj = document.createElement("DIV");
         var b = this.val.split(",");
         var text = "";
         for (var i = 0; i < a.length; i++) {
             var fl = false;
-            for (var j = 0; j < b.length; j++)if (a[i] == b[j])fl = true;
-            if (fl)text += "<div><input type='checkbox' checked='true' /><label>" + a[i] + "</label></div>"; else
+            for (var j = 0; j < b.length; j++) if (a[i] == b[j]) fl = true;
+            if (fl) text += "<div><input type='checkbox' checked='true' /><label>" + a[i] + "</label></div>"; else
                 text += "<div><input type='checkbox' id='ch_lst_" + i + "'/><label>" + a[i] + "</label></div>";
         }
         ;
@@ -42,8 +42,8 @@ function eXcell_clist(cell) {
         this.obj.style.top = arPos[1] + this.cell.offsetHeight + "px";
         this.obj.getValue = function () {
             var text = "";
-            for (var i = 0; i < this.childNodes.length - 1; i++)if (this.childNodes[i].childNodes[0].checked) {
-                if (text)text += ",";
+            for (var i = 0; i < this.childNodes.length - 1; i++) if (this.childNodes[i].childNodes[0].checked) {
+                if (text) text += ",";
                 text += this.childNodes[i].childNodes[1].innerHTML;
             }
             ;
@@ -51,7 +51,7 @@ function eXcell_clist(cell) {
         }
     };
     this.getValue = function () {
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return this.cell.innerHTML.toString()._dhx_trim()
     };
     this.detach = function (val) {
@@ -69,8 +69,8 @@ eXcell_clist.prototype = new eXcell;
 eXcell_clist.prototype.setValue = function (val) {
     if (typeof(val) == "object") {
         var optCol = this.grid.xmlLoader.doXPath("./option", val);
-        if (optCol.length)this.cell._combo = [];
-        for (var j = 0; j < optCol.length; j++)this.cell._combo.push(optCol[j].firstChild ? optCol[j].firstChild.data : "");
+        if (optCol.length) this.cell._combo = [];
+        for (var j = 0; j < optCol.length; j++) this.cell._combo.push(optCol[j].firstChild ? optCol[j].firstChild.data : "");
         val = val.firstChild.data;
     }
     ;
@@ -83,7 +83,7 @@ eXcell_clist.prototype.setValue = function (val) {
     }
 };
 dhtmlXGridObject.prototype.registerCList = function (col, list) {
-    if (!this.clists)this.clists = new Array();
+    if (!this.clists) this.clists = new Array();
     if (typeof(list) != "object") list = list.split(",");
     this.clists[col] = list;
 };//(c)dhtmlx ltd. www.dhtmlx.com

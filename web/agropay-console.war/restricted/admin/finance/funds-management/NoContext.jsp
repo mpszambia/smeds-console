@@ -48,7 +48,8 @@
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li>Use the Account Management Module to manage branch cash - Branch Vault and Consultant Account
+                            <li>Use the Account Management Module to manage branch cash - Branch Vault and Consultant
+                                Account
                                 box.
                             </li>
                         </ul>

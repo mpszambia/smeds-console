@@ -19,8 +19,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -44,15 +44,15 @@
     try {
         String productDistributorQuery = "SELECT p.* " +
                 " FROM business_links bl, organizations p " +
-                " WHERE bl.ServicesType = '" + distributionOrganizationServiceType.getType()+"'"+
+                " WHERE bl.ServicesType = '" + distributionOrganizationServiceType.getType() + "'" +
                 " AND p.organizationId = bl.providerId " +
-                " AND bl.recipientId = "+ serviceRecipientId;
+                " AND bl.recipientId = " + serviceRecipientId;
         String userConstraint = "";
         productDistributorQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+productDistributorQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM (" + productDistributorQuery + ") as tbl";
 
-         /*query for number of locations that the distributor has*/
+        /*query for number of locations that the distributor has*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLocationCnt " +
                 " FROM locations l " +
                 " WHERE l.parentOrganizationId = ? ";
@@ -73,9 +73,9 @@
         //and limit statements
         productDistributorQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        int number = Integer.parseInt(posStart)+1;
-        int  myLocationCnt = 0;
-        String organizationName,creationTime;
+        int number = Integer.parseInt(posStart) + 1;
+        int myLocationCnt = 0;
+        String organizationName, creationTime;
         long organizationId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
@@ -91,8 +91,8 @@
             creationTime = dateFormat.format(organizationsResultSet.getTimestamp("creationTime"));
 
             myLocationCntPreparedStatement.setLong(1, organizationId);
-            myLocationCntResult =  myLocationCntPreparedStatement.executeQuery();
-            while(myLocationCntResult.next()){
+            myLocationCntResult = myLocationCntPreparedStatement.executeQuery();
+            while (myLocationCntResult.next()) {
                 myLocationCnt = myLocationCntResult.getInt("myLocationCnt");
             }
 
@@ -123,7 +123,7 @@
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-           /* out.println("<cell>"+checked+"</cell>");*/
+            /* out.println("<cell>"+checked+"</cell>");*/
             out.println("</row>");
             number++;
         }

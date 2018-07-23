@@ -20,8 +20,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");//this is an absolute must for Mozilla family.
 
     Session hbmSession = null;
@@ -47,15 +47,15 @@
         String transfersQuery =
                 "SELECT stockMovementId, stockMovementNumber,stockMovementType, stockMovementStatus, qty, " +
                         " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
-                " FROM stock_movements t, locations lf, locations lt " +
-                " WHERE lf.locationId = t.originId " +
-                " AND  t.stockMovementType IN ('" + StockMovementType.INTER_DEPOT.getType()+"')"+
-                " AND lt.locationId = t.destinationId  ";
+                        " FROM stock_movements t, locations lf, locations lt " +
+                        " WHERE lf.locationId = t.originId " +
+                        " AND  t.stockMovementType IN ('" + StockMovementType.INTER_DEPOT.getType() + "')" +
+                        " AND lt.locationId = t.destinationId  ";
         String userConstraint = "";
         transfersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+transfersQuery+") as tbl";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + transfersQuery + ") as tbl";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -82,9 +82,9 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transfersQuery);
         long stockMovementId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         int qty;
-        String stockMovementNumber,transferFrom, transferTo;
+        String stockMovementNumber, transferFrom, transferTo;
         DateTime date;
         String contextPath = application.getContextPath();
         DualControlStatus dualControlStatus = null;
@@ -104,7 +104,7 @@
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
             currentStatus = StockMovementStatus.resolve(status);
-            if (currentStatus==StockMovementStatus.DELIVERED) {
+            if (currentStatus == StockMovementStatus.DELIVERED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

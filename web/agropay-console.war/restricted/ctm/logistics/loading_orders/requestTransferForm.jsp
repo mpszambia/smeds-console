@@ -181,10 +181,9 @@
                                                maxlength="5"
                                                onfocus="highlight(event);"
                                                onkeyup="showToolBarItem('btnSave');"
-                                                />
+                                        />
                                     </td>
                                 </tr>
-
 
 
                             </table>
@@ -216,7 +215,7 @@
                                                id="newVehiclePlate"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
 
                                 </tr>
@@ -235,7 +234,7 @@
                                                id="newTruckId"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
                                                onfocus="highlight(event);"
-                                                />
+                                        />
                                     </td>
 
                                 </tr>
@@ -253,7 +252,7 @@
                                                id="grossWeight"
                                                onfocus="highlight(event);"
                                                onkeyup="restrictToAlphaNumericUpper(this);"
-                                                />
+                                        />
                                     </td>
                                 </tr>
 
@@ -261,70 +260,70 @@
                         </FIELDSET>
                     </div>
                     <%--this section is displayed if the control already exists within the system--%>
-                   <%-- <div id="existingVehicleDataPage" style="display:none">
-                        <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                            <legend>Vehicle Details</legend>
-                            <hr width="100%" size="1" style="color:green;" align="center">
-                            <table>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Vehicle Registration</b>:&nbsp;
-                                        </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><b><span
-                                                id="r_vehicleRegistrationText"></span></b></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Truck Id</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_truckId"></span></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Carrier Name</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_vehicleOwner"></span></font></label>
-                                    </td>
-                                </tr>
+                    <%-- <div id="existingVehicleDataPage" style="display:none">
+                         <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
+                             <legend>Vehicle Details</legend>
+                             <hr width="100%" size="1" style="color:green;" align="center">
+                             <table>
+                                 <tr>
+                                     <td align="right">
+                                         <label><font size="1" face="Tahoma"><b>Vehicle Registration</b>:&nbsp;
+                                         </font></label>
+                                     </td>
+                                     <td align="left">
+                                         <label><font size="1" face="Tahoma"><b><span
+                                                 id="r_vehicleRegistrationText"></span></b></font></label>
+                                     </td>
+                                 </tr>
+                                 <tr>
+                                     <td align="right">
+                                         <label><font size="1" face="Tahoma"><b>Truck Id</b>:&nbsp; </font></label>
+                                     </td>
+                                     <td align="left">
+                                         <label><font size="1" face="Tahoma"><span
+                                                 id="r_truckId"></span></font></label>
+                                     </td>
+                                 </tr>
+                                 <tr>
+                                     <td align="right">
+                                         <label><font size="1" face="Tahoma"><b>Carrier Name</b>:&nbsp; </font></label>
+                                     </td>
+                                     <td align="left">
+                                         <label><font size="1" face="Tahoma"><span
+                                                 id="r_vehicleOwner"></span></font></label>
+                                     </td>
+                                 </tr>
 
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Tare Weight</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_tareWeight"></span></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Gross Weight</b>:&nbsp; </font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_grossWeight"></span></font></label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="right">
-                                        <label><font size="1" face="Tahoma"><b>Created On</b>:&nbsp;</font></label>
-                                    </td>
-                                    <td align="left">
-                                        <label><font size="1" face="Tahoma"><span
-                                                id="r_createdOn"></span></font></label>
-                                    </td>
-                                </tr>
-                            </table>
-                        </FIELDSET>
-                    </div>--%>
+                                 <tr>
+                                     <td align="right">
+                                         <label><font size="1" face="Tahoma"><b>Tare Weight</b>:&nbsp; </font></label>
+                                     </td>
+                                     <td align="left">
+                                         <label><font size="1" face="Tahoma"><span
+                                                 id="r_tareWeight"></span></font></label>
+                                     </td>
+                                 </tr>
+                                 <tr>
+                                     <td align="right">
+                                         <label><font size="1" face="Tahoma"><b>Gross Weight</b>:&nbsp; </font></label>
+                                     </td>
+                                     <td align="left">
+                                         <label><font size="1" face="Tahoma"><span
+                                                 id="r_grossWeight"></span></font></label>
+                                     </td>
+                                 </tr>
+                                 <tr>
+                                     <td align="right">
+                                         <label><font size="1" face="Tahoma"><b>Created On</b>:&nbsp;</font></label>
+                                     </td>
+                                     <td align="left">
+                                         <label><font size="1" face="Tahoma"><span
+                                                 id="r_createdOn"></span></font></label>
+                                     </td>
+                                 </tr>
+                             </table>
+                         </FIELDSET>
+                     </div>--%>
                 </td>
                 <%--Driver details here--%>
             </tr>
@@ -335,12 +334,12 @@
 </body>
 <script>
 
-    function setTransferFromName(field){
+    function setTransferFromName(field) {
         var transferFromfield = document.getElementById("transferFrom");
         transferFromfield.value = field.options[field.selectedIndex].text;
     }
 
-    function setTransferToName(field){
+    function setTransferToName(field) {
         /*var transferTofield = document.getElementById("transferTo");
         transferTofield.value = field.options[field.selectedIndex].text;*/
     }
@@ -356,7 +355,7 @@
                 if (ajaxRequest.readyState == 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
-                    processVehicleSearchOutcome(xml,vehicleRegistration)
+                    processVehicleSearchOutcome(xml, vehicleRegistration)
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -390,7 +389,7 @@
             setFormSpanFieldValue('r_grossWeight', tokens[9]);
             setFormSpanFieldValue('r_createdOn', tokens[11]);
 
-        }else if(committed == 'true'){
+        } else if (committed == 'true') {
             //provide feedback to user
             vehicleDataPage = document.getElementById("vehicleDataPage");
             vehicleSearchMessageBoard = document.getElementById("vehicleSearchMessageBoard");
@@ -398,7 +397,7 @@
             vehicleSearchMessageBoard.style.display = "block";
             vehicleDataPage.style.display = "block";
 
-        }else {
+        } else {
             //provide feedback to user
             vehicleSearchForm = document.getElementById("vehicleSearchForm");
             var newTruckIdField = document.getElementById("newTruckId");
@@ -452,6 +451,7 @@
     function blurField(field) {
         field.blur();
     }
+
     function setDocumentFieldValue(xmlObject, tag) {
         try {
             var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;

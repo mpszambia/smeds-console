@@ -51,7 +51,9 @@
                         <ul>
                             <li> The grid shows current Stock Movement requests</li>
                             <li> Select a Stock Movement Request you would like to view in detail.</li>
-                            <li> Use the 'Add Stock' and 'Transfer Stock' buttons in the module toolbar to receive or move stock between locations.</li>
+                            <li> Use the 'Add Stock' and 'Transfer Stock' buttons in the module toolbar to receive or
+                                move stock between locations.
+                            </li>
                             <br><br>
                             <br><br>
                         </ul>

@@ -7,7 +7,6 @@
 --%>
 
 
-
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DeliveryNoteStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
@@ -22,8 +21,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -49,14 +48,14 @@
                 " lt.locationName AS destination, lo.creationTime, lo.deliveryNoteStatus " +
                 " FROM locations lf, locations lt, contract_delivery_notes lo , contracts c" +
                 " WHERE lf.locationId = lo.sourceLocationId " +
-                " AND lt.locationId = lo.destinationLocationId "+
+                " AND lt.locationId = lo.destinationLocationId " +
                 " AND c.contractId = lo.contractId ";
         String userConstraint = "";
         notesQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                "FROM ("+notesQuery+") as tbl ";
+                "FROM (" + notesQuery + ") as tbl ";
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -83,7 +82,7 @@
         resultSet = statement.executeQuery(notesQuery);
         long loadOrderId;
         long transferVolume;
-        String contractNumber,loadOrderNumber,source, destination,loadingOrderStatus;
+        String contractNumber, loadOrderNumber, source, destination, loadingOrderStatus;
         DateTime date;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -93,7 +92,7 @@
             loadOrderId = resultSet.getLong("deliveryId");
             loadOrderNumber = resultSet.getString("deliveryNumber");
             loadingOrderStatus = resultSet.getString("deliveryNoteStatus");
-            DeliveryNoteStatus status =  DeliveryNoteStatus.resolve(loadingOrderStatus);
+            DeliveryNoteStatus status = DeliveryNoteStatus.resolve(loadingOrderStatus);
             source = resultSet.getString("source");
             destination = resultSet.getString("destination");
             contractNumber = resultSet.getString("contractNumber");

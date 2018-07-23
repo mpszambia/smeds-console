@@ -79,6 +79,7 @@
     <script type="text/javascript">
 
         var myToolbar;
+
         function doOnLoad() {
             myToolbar = new dhtmlXToolbarObject({
                 parent: "toolbarObj"
@@ -102,11 +103,11 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnIssue' :{
+                case 'btnIssue' : {
                     issueLoadingOrder();
                 }
                     break;
-                case 'btnReceive' :{
+                case 'btnReceive' : {
                     receiveLoadingOrder();
                 }
                     break;
@@ -114,13 +115,13 @@
             }
         }
 
-        function issueLoadingOrder(){
-            document.getElementById("action").value='${LO_ISSUED}';
+        function issueLoadingOrder() {
+            document.getElementById("action").value = '${LO_ISSUED}';
             submitForm();
         }
 
-        function receiveLoadingOrder(){
-            document.getElementById("action").value='${LO_RECEIVED}';
+        function receiveLoadingOrder() {
+            document.getElementById("action").value = '${LO_RECEIVED}';
             submitForm();
         }
 
@@ -129,7 +130,7 @@
         //3. Loading Order is in a state of PENDING-COLLECTION
         function submitForm() {
             var actionValue = document.getElementById("action").value;
-            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?loadOrderId=${loadingOrder.loadOrderId}&action='+actionValue;
+            var url = '<c:url value="actions/actionAdjustLoadingOrderWorkflow.jsp"/>?loadOrderId=${loadingOrder.loadOrderId}&action=' + actionValue;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -145,7 +146,8 @@
     </script>
 </head>
 <c:url var="iconBase" value="/images"/>
-<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
+<body onload="doOnLoad();" style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0"
+      topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolbarObj"></div>
 <input type="hidden" id="action" name="action" value=""/>
@@ -166,18 +168,18 @@
                             <hr/>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
                             <li>&nbsp;&nbsp;Requested by: ${stockMovement.approvedBy.firstName}
-                            ${stockMovement.approvedBy.lastName}</li>
+                                ${stockMovement.approvedBy.lastName}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;From: ${stockMovement.origin.locationName},
-                            ${stockMovement.origin.townName}</li>
+                                ${stockMovement.origin.townName}</li>
                             <li>&nbsp;&nbsp;To: ${stockMovement.destination.locationName},
                                 ${stockMovement.destination.townName}</li>
                             <li>&nbsp;&nbsp;Volume: ${transferVolume}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Authorised by: ${stockMovement.authorizedBy.firstName}
-                            ${stockMovement.authorizedBy.lastName}</li>
+                                ${stockMovement.authorizedBy.lastName}</li>
                             <li>&nbsp;&nbsp;Date: ${formattedAuthorizationDate}</li>
 
                         </ul>

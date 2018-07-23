@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Date" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>

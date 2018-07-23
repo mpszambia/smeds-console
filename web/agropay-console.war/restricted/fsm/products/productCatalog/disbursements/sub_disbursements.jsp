@@ -32,7 +32,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -88,10 +88,10 @@
 
         function handleEnter(itemId) {
             if (itemId == 'searchText') {
-                 searchValue = dhxToolbar.getValue(itemId);
+                searchValue = dhxToolbar.getValue(itemId);
                 loadProcessedPaymentSchedules(searchValue);
-            }else  if (itemId == 'btnRefresh') {
-                 searchValue = dhxToolbar.getValue(itemId);
+            } else if (itemId == 'btnRefresh') {
+                searchValue = dhxToolbar.getValue(itemId);
                 setupPaymentScheduleGrid(searchValue);
             }
         }
@@ -101,6 +101,7 @@
             var gridUrl = "<c:url value="paymentSchedulesGrid.jsp"/>?searchValue=" + searchValue;
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
         }
+
         function onButtonClick(buttonId) {
             if (buttonId == 'btnRefresh') {
                 searchValue = '';

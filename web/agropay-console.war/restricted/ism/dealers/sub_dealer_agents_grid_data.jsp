@@ -22,8 +22,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -54,26 +54,26 @@
     String orderBy = "";
     boolean isSet = false;
 
-    try{
+    try {
 
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String agencyQuery = null;
 
-        if(globalQuery){
+        if (globalQuery) {
             agencyQuery = "SELECT  inp.inputName,c.contractId, o1.organizationName AS distributor, o2.organizationName AS supplier," +
                     " c.contractNumber,c.contractType, c.active " +
                     " FROM contracts c, organizations o1, organizations o2, inputs inp, contract_inputs ci    " +
-                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') " +
+                    " WHERE c.contractType IN ('" + ServicesType.INPUT_DISTRIBUTION.getType() + "','" + ServicesType.INPUT_SUPPLY.getType() + "') " +
                     " AND o2.organizationId = c.clientId " +
                     " AND o1.organizationId = c.contractorId " +
                     " AND ci.contractId = c.contractId  AND inp.inputId = ci.inputId";
-        }else{
+        } else {
             agencyQuery = "SELECT o1.organizationId, inp.inputName,c.contractId, o1.organizationName  AS distributor, o2.organizationName AS supplier,c.contractNumber,c.contractType, c.active" +
                     " FROM contracts c, organizations o1, organizations o2, inputs inp, contract_inputs ci   " +
-                    " WHERE c.contractType IN ('"+ServicesType.INPUT_DISTRIBUTION.getType()+"','"+ServicesType.INPUT_SUPPLY.getType()+"') " +
-                    " AND (o1.organizationId =  " +organizationId+" OR o2.organizationId = "+organizationId+") "+
+                    " WHERE c.contractType IN ('" + ServicesType.INPUT_DISTRIBUTION.getType() + "','" + ServicesType.INPUT_SUPPLY.getType() + "') " +
+                    " AND (o1.organizationId =  " + organizationId + " OR o2.organizationId = " + organizationId + ") " +
                     " AND o2.organizationId = c.clientId " +
                     " AND o1.organizationId = c.contractorId " +
                     " AND ci.contractId = c.contractId " +
@@ -88,7 +88,6 @@
         String sqlCount = " SELECT COUNT(*) as cnt " +
                 " FROM (" + agencyQuery + ") AS tbl";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -115,7 +114,7 @@
         agencyQuery += " LIMIT " + posStart + "," + count;
         resultSet = statement.executeQuery(agencyQuery);
 
-        String supplier = null,img = null,product = null, distributor = null,contractNumber = null,contractType=null;
+        String supplier = null, img = null, product = null, distributor = null, contractNumber = null, contractType = null;
         boolean active = false;
         int number = 1;
         long contractId = 0;
@@ -188,7 +187,6 @@
         }
 
     }
-
 
 
 %>

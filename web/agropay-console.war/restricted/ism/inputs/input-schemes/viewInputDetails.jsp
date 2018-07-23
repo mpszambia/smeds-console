@@ -142,18 +142,18 @@
     function onButtonClick(buttonId) {
         if (buttonId == 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
+        } else if (buttonId == 'btnRegister') {
             registerProductOnScheme()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerProductOnScheme(){
+    function registerProductOnScheme() {
         var allocationField = document.getElementById("allocation");
         var schemeCost = document.getElementById("schemeCost").value;
         var allocation = allocationField.options[allocationField.selectedIndex].value;
-        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>'+allocation+'&schemeCost='+schemeCost;
+        var url = '<c:url value="../actions/actionRegisterProductOnScheme.jsp?schemeId=${param.schemeId}&productId=${param.productId}&allocation="/>' + allocation + '&schemeCost=' + schemeCost;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -166,9 +166,9 @@
                 parent.setupSchemeInputsGrid(true);
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code==0) {
+                    if (code == 0) {
 
-                    }else{
+                    } else {
                         alert(resultList[1]);
                     }
                 }

@@ -49,7 +49,7 @@
 
             if (searchValue == null || searchValue == "") {
                 qString = "<c:url value="paymentSchedulesData.jsp"/>?searching=false";
-            }else {
+            } else {
                 qString = "<c:url value="paymentSchedulesData.jsp"/>?searching=true&searchValue=" + searchValue;
             }
 

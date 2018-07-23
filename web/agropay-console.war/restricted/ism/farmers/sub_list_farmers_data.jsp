@@ -17,8 +17,8 @@
 <%
     // set content type and xml tag
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -75,7 +75,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(ordersQuery);
         long beneficiaryId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         String lastName, firstName, nrc, phoneNumber, name;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -88,9 +88,9 @@
             nrc = resultSet.getString("nrc");
             name = resultSet.getString("townName");
             active = resultSet.getBoolean("active");
-            if (resultSet.getString("phoneNumber") != null){
+            if (resultSet.getString("phoneNumber") != null) {
                 phoneNumber = resultSet.getString("phoneNumber");
-            }else{
+            } else {
                 phoneNumber = "N/A";
             }
 

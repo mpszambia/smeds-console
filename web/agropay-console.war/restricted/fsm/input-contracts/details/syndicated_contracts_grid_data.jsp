@@ -17,8 +17,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
@@ -46,9 +46,9 @@
     }
 
     int contractVolume = 0;
-    int delivered = 0, syndicatedCount =0;
+    int delivered = 0, syndicatedCount = 0;
     ContractStatus contractStatus = null;
-    Boolean syndicated,active;
+    Boolean syndicated, active;
     String contractNumber = null;
     String productName = null;
     String clientName = "";
@@ -64,11 +64,11 @@
                 " contractor.organizationName AS contractorName " +
                 " FROM contracts c , organizations client, organizations contractor, services s " +
                 " WHERE c.contractorId = contractor.organizationId " +
-                " AND c.clientId = client.organizationId "+
-                " AND c.contractId <>  "+parentContractId;
+                " AND c.clientId = client.organizationId " +
+                " AND c.contractId <>  " + parentContractId;
 
 
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contractQuery+") as tbl";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + contractQuery + ") as tbl";
 
         String deliveredCountQuery = "select IFNULL(sum(lo.volumeLoaded),0) as TOTAL" +
                 " FROM LOADING_ORDERS lo, CONTRACT_LOADING_ORDERS clo, CONTRACTS c " +
@@ -82,7 +82,7 @@
         String syndicatedQuery = " select count(*) as syndicatedCount" +
                 " FROM contract_syndicates cs  " +
                 " WHERE cs.parentContractId = ? " +
-                " AND cs.syndicatedContractId = ? "+
+                " AND cs.syndicatedContractId = ? " +
                 " AND cs.active = TRUE ";
 
         syndicatedPreparedStatement = connection.prepareStatement(syndicatedQuery);
@@ -122,21 +122,21 @@
             contractVolume = resultSet.getInt("contractVolume");
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
-            syndicatedPreparedStatement.setLong(1,parentContractId);
-            syndicatedPreparedStatement.setLong(2,contractId);
+            syndicatedPreparedStatement.setLong(1, parentContractId);
+            syndicatedPreparedStatement.setLong(2, contractId);
             syndicatedResultSet = syndicatedPreparedStatement.executeQuery();
-            if(syndicatedResultSet.next()){
+            if (syndicatedResultSet.next()) {
                 syndicatedCount = syndicatedResultSet.getInt("syndicatedCount");
             }
             deliveredPreparedStatement.setString(1, StockMovementStatus.DELIVERED.getValue());
             deliveredPreparedStatement.setLong(2, contractId);
             deliveredResultSet = deliveredPreparedStatement.executeQuery();
-            if(deliveredResultSet.next()){
+            if (deliveredResultSet.next()) {
                 delivered = deliveredResultSet.getInt("total");
             }
             contractStatus = ContractStatus.resolve(resultSet.getString("contractStatus"));
 
-            if (contractStatus==ContractStatus.ACTIVE) {
+            if (contractStatus == ContractStatus.ACTIVE) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -157,7 +157,7 @@
             out.println("<cell>");
             out.println(clientName);
             out.println("</cell>");
-            out.println("<cell>"+syndicatedCount+"</cell>");
+            out.println("<cell>" + syndicatedCount + "</cell>");
             out.println("</row>");
         }
 
@@ -169,10 +169,10 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(syndicatedResultSet !=null){
+            if (syndicatedResultSet != null) {
                 syndicatedResultSet.close();
             }
-            if(syndicatedPreparedStatement !=null){
+            if (syndicatedPreparedStatement != null) {
                 syndicatedPreparedStatement.close();
             }
             if (statement != null)

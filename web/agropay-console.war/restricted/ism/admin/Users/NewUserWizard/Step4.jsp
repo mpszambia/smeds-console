@@ -50,7 +50,9 @@
             document.getElementById("userLocation").value = loc;
         }
 
-        function document.onkeydown()
+        function document
+
+        .onkeydown()
         {
             var ev = window.event;
             var key = ev.keyCode;
@@ -128,7 +130,7 @@
                             <c:forEach items="${locations}" var="location">
                                 <option value="${location.locationId}"
                                         <c:if test="${location.locationId == cookie.NewUserLocation.value}">selected</c:if>
-                                        >${location.locationName}</option>
+                                >${location.locationName}</option>
                             </c:forEach>
                         </select>
                     </td>

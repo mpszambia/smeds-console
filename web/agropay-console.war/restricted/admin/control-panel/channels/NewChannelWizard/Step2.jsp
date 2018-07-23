@@ -6,7 +6,8 @@
 
 
 <head>
-    <title>UtiliPay Payment Gateway - New Payment Channel Registration Wizard <c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>UtiliPay Payment Gateway - New Payment Channel Registration Wizard <c:forEach begin="1"
+                                                                                         end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>BODY {
         border: 0;
@@ -37,12 +38,12 @@
             keychar = String.fromCharCode(key);
             keychar = keychar.toLowerCase();
 
-        <%-- control keys--%>
+            <%-- control keys--%>
             if ((key == null) || (key == 0) || (key == 8) ||
-                    (key == 9) || (key == 13) || (key == 27))
+                (key == 9) || (key == 13) || (key == 27))
                 return true;
 
-                    <%--alphas and numbers--%>
+                <%--alphas and numbers--%>
             else if ((("abcdefghijklmnopqrstuvwxyz0123456789@.").indexOf(keychar) > -1))
                 return true;
             else
@@ -51,7 +52,10 @@
 
 
         /************************************/
-        function document.onkeydown() {
+        function document
+
+        .onkeydown()
+        {
             var ev = window.event;
             var key = ev.keyCode;
             var tag = ev.srcElement.tagName.toLowerCase();
@@ -160,7 +164,6 @@
                         <td width="32%" align="right">&nbsp;</td>
                         <td width="68%">&nbsp;</td>
                     </tr>
-
 
 
                 </table>

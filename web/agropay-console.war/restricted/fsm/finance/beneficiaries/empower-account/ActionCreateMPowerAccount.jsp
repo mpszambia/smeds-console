@@ -11,17 +11,17 @@
 <%@ page contentType="text/html" %>
 <%
 
-  String html = "0|";
-  try {
-    Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
-    BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
-    RestResponse<Long> restResponse = beneficiaryResource.registerBankAccount(beneficiaryId);
-    html = html+restResponse.getMessage();
-  } catch (Exception ex) {
-    ex.printStackTrace();
-    html = "-1|"+ex.getMessage();
-  } finally{
-    out.write(html);
-  }
+    String html = "0|";
+    try {
+        Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
+        BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
+        RestResponse<Long> restResponse = beneficiaryResource.registerBankAccount(beneficiaryId);
+        html = html + restResponse.getMessage();
+    } catch (Exception ex) {
+        ex.printStackTrace();
+        html = "-1|" + ex.getMessage();
+    } finally {
+        out.write(html);
+    }
 
 %>

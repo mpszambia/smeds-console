@@ -93,10 +93,10 @@
         stateMap["AVAILABILITY"] = "Available Stock";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PROVINCE', 'obj', 'Provincial'),
-                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-                new Array('AVAILABILITY', 'obj', 'Available Stock')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PROVINCE', 'obj', 'Provincial'),
+            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+            new Array('AVAILABILITY', 'obj', 'Available Stock')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -159,26 +159,22 @@
 
         switch (buttonId) {
 
-            case 'btnAdd' :
-            {
+            case 'btnAdd' : {
                 loadAddSchemeForm();
             }
                 break;
 
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadSubSchemeGrid();
                 loadNoContext();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchSchemes(searchValue);

@@ -135,7 +135,7 @@
         //document.registerOFRForm.submit();
     }
 
-    function clearFormFields(){
+    function clearFormFields() {
 
     }
 </script>

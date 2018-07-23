@@ -18,14 +18,14 @@
 <%
     //testing git upload
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Role currentRole = currentUser.getRole();
     boolean globalQuery = false;
-    if(currentRole.getRoleType()== RoleType.ADMIN){
+    if (currentRole.getRoleType() == RoleType.ADMIN) {
         globalQuery = true;
     }
 
@@ -51,12 +51,12 @@
     String schemeQuery = null;
     Long schemeOwnerId = currentUser.getOrganizationId();
     try {
-        if(globalQuery) {
+        if (globalQuery) {
             schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
                     " FROM schemes sc, organizations o " +
                     " where sc.schemeOwnerId = o.organizationId " +
                     " and sc.active = true ";
-        }else{
+        } else {
             schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
                     " FROM schemes sc, organizations  " +
                     " where sc.schemeOwnerId = o.organizationId " +
@@ -72,12 +72,12 @@
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-            if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND sc.schemeName like '%" + fieldValue + "%' OR sc.schemeCode like '%"+fieldValue+"%' ";
+        if (!fieldValue.equals("")) {
+            String fieldConstraint = " AND sc.schemeName like '%" + fieldValue + "%' OR sc.schemeCode like '%" + fieldValue + "%' ";
             schemeQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+schemeQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + schemeQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -94,11 +94,11 @@
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
         resultSet = statement.executeQuery(schemeQuery);
-        String schemeName,schemeCode;
+        String schemeName, schemeCode;
         long schemeId;
         boolean active = false;
         double schemeCapital = 0;
-        int farmerCnt=0,capacity, minimum, maximum;
+        int farmerCnt = 0, capacity, minimum, maximum;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
@@ -113,10 +113,10 @@
             creationTime = resultSet.getTimestamp("sc.creationTime");
             schemeFarmerCntStatement.setLong(1, schemeId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
-            while(schemeFarmerSet.next()){
+            while (schemeFarmerSet.next()) {
                 farmerCnt = schemeFarmerSet.getInt("farmerCnt");
             }
-            if (farmerCnt>0) {
+            if (farmerCnt > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

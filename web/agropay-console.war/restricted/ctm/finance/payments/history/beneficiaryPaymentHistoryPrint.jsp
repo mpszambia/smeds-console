@@ -93,7 +93,7 @@
                 <td align="right">NRC:</td>
                 <td>${beneficiary.nrc}</td>
                 <td align="right">Registration Date:</td>
-                <td><fmt:formatDate value="${beneficiary.registrationDate}" pattern="${dateFormat}"/> </td>
+                <td><fmt:formatDate value="${beneficiary.registrationDate}" pattern="${dateFormat}"/></td>
 
             </tr>
         </table>
@@ -111,7 +111,7 @@
                 <td class="tdFormat" width="80">End Date</td>
                 <td class="tdFormat" width="125">Transaction Time</td>
                 <td class="tdFormat" width="90">District</td>
-                <td class="tdFormat" >Status</td>
+                <td class="tdFormat">Status</td>
             </tr>
 
             <sql:query var="paymentsList">
@@ -129,13 +129,16 @@
             <c:forEach items="${paymentsList.rows}" var="payment">
                 <tr>
                     <td class="tdFormat">${payment.phoneNumber}</td>
-                    <td class="tdFormat"><fmt:formatNumber value="${payment.totalAmount}" pattern="${numberFormat}"/></td>
+                    <td class="tdFormat"><fmt:formatNumber value="${payment.totalAmount}"
+                                                           pattern="${numberFormat}"/></td>
                     <td class="tdFormat"><fmt:formatNumber value="${payment.unitCost}" pattern="${numberFormat}"/></td>
-                    <td class="tdFormat"><fmt:formatNumber value="${payment.daysWorked}" pattern="${numberFormat}"/></td>
+                    <td class="tdFormat"><fmt:formatNumber value="${payment.daysWorked}"
+                                                           pattern="${numberFormat}"/></td>
                     <td class="tdFormat">${payment.packageName}</td>
                     <td class="tdFormat"><fmt:formatDate value="${payment.startDate}" pattern="${dateFormat}"/></td>
                     <td class="tdFormat"><fmt:formatDate value="${payment.endDate}" pattern="${dateFormat}"/></td>
-                    <td class="tdFormat"><fmt:formatDate value="${payment.creationTime}" pattern="${dateTimeFormat}"/></td>
+                    <td class="tdFormat"><fmt:formatDate value="${payment.creationTime}"
+                                                         pattern="${dateTimeFormat}"/></td>
                     <td class="tdFormat">${payment.districtName}</td>
                     <td class="tdFormat">
                         <c:if test="${payment.state == PS_ST_CREATED }">

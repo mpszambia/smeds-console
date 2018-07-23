@@ -13,8 +13,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -41,7 +41,7 @@
         provincesQuery += userConstraint;
 
 
-        String prcnCountQuery =  "SELECT COUNT(*) as prcnCount FROM produce_receipts pr, towns t, districts d, provinces p, locations l " +
+        String prcnCountQuery = "SELECT COUNT(*) as prcnCount FROM produce_receipts pr, towns t, districts d, provinces p, locations l " +
                 "WHERE pr.bclId < 0 " +
                 "AND pr.deliveredTo = l.locationId " +
                 "AND l.townId = t.townId " +
@@ -69,7 +69,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(provincesQuery);
         long provinceId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         String provinceName;
         String contextPath = application.getContextPath();
         Boolean active = true;
@@ -79,9 +79,9 @@
             provinceId = resultSet.getLong("provinceId");
             provinceName = resultSet.getString("provinceName");
 
-            provincePreparedStatement.setLong(1,provinceId);
+            provincePreparedStatement.setLong(1, provinceId);
             prcnCountResultSet = provincePreparedStatement.executeQuery();
-            while(prcnCountResultSet.next()){
+            while (prcnCountResultSet.next()) {
                 prcnCount = prcnCountResultSet.getInt("prcnCount");
             }
 
@@ -100,7 +100,7 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(provinceName+" Province");
+            out.println(provinceName + " Province");
             out.println("</cell>");
             out.println("<cell>");
             out.println(prcnCount);

@@ -24,9 +24,9 @@
 
         String type = request.getParameter("type");
         String id = request.getParameter("id");
-        if(type.equalsIgnoreCase("provinces")){
+        if (type.equalsIgnoreCase("provinces")) {
             //work on provinces only
-            if(id.equalsIgnoreCase("all")) {
+            if (id.equalsIgnoreCase("all")) {
                 //get all the provinces
                 List<Province> provinces = ConsoleApplicationCore.getInstance().getProvinceResource().getAllProvinces().getPayload().getValues();
                 output = "0|";
@@ -34,17 +34,17 @@
                     value = province.getProvinceName() + "@" + province.getProvinceId() + ",";
                     output = output + value;
                 }
-            }else{
+            } else {
                 //return a specific district
             }
-        }else if(type.equalsIgnoreCase("districts")){
+        } else if (type.equalsIgnoreCase("districts")) {
             //work on districts only
             List<District> districts = new ArrayList<District>();
             output = "0|";
-            if(id.equalsIgnoreCase("all")) {
+            if (id.equalsIgnoreCase("all")) {
                 //get all the provinces
                 districts = ConsoleApplicationCore.getInstance().getDistrictResource().getAllDistricts().getPayload().getValues();
-            }else{
+            } else {
                 //return districts for a specific province
                 districts = ConsoleApplicationCore.getInstance().getDistrictResource().getDistrictsByProvinceId(Long.parseLong(id)).getPayload().getValues();
             }
@@ -52,14 +52,14 @@
                 value = district.getDistrictName() + "@" + district.getDistrictId() + ",";
                 output = output + value;
             }
-        }else if(type.equalsIgnoreCase("satellites")){
+        } else if (type.equalsIgnoreCase("satellites")) {
             //work on satellites only
             List<Location> satellites = new ArrayList<Location>();
             output = "0|";
-            if(id.equalsIgnoreCase("all")) {
+            if (id.equalsIgnoreCase("all")) {
                 //get all the satellites
                 satellites = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.SATELLITE_DEPOT.toString()).getPayload().getValues();
-            }else{
+            } else {
                 //return satellites for a specific district
                 satellites = ConsoleApplicationCore.getInstance().getDistrictResource().getDistrictSatellites(Long.parseLong(id)).getPayload().getValues();
             }
@@ -69,9 +69,8 @@
             }
         }
 
-    }
-    catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
 

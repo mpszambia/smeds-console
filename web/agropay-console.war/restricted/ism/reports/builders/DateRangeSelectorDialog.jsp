@@ -43,7 +43,7 @@
             if (startDate.length > 0 && endDate.length > 0) {
                 var params = '&startDate=' + startDate + '&endDate=' + endDate + '&selectedField=' + selectedField;
                 var url = '<c:url value="/restricted/reports/data/orderFulfillmentReportData.jsp?reportType=${param.reportType}&reportName=${param.reportName}&reportId=${param.reportId}"/>' + params;
-                parent.setupReportGrid('${param.reportName}', '${param.reportId}',startDate,endDate);
+                parent.setupReportGrid('${param.reportName}', '${param.reportId}', startDate, endDate);
                 closeWindow();
             }
         }

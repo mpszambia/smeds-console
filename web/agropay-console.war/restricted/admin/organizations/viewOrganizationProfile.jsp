@@ -20,18 +20,18 @@
     Town town = new Town();
     final Long organizationId = Long.valueOf((request.getParameter("organizationId")));
     OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
-    Organization organization  = organizationResource.getOrganizationById(organizationId).getPayload();
-    session.setAttribute(Organization.class.getName(),organization);
+    Organization organization = organizationResource.getOrganizationById(organizationId).getPayload();
+    session.setAttribute(Organization.class.getName(), organization);
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
     Location headOffice = organization.getHeadOffice();
-    if(headOffice!=null && headOffice.objectValid()){
+    if (headOffice != null && headOffice.objectValid()) {
         long townId = headOffice.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
     }
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = organization.hasBankAccount();
-    if(isRegisteredWithBank) {
+    if (isRegisteredWithBank) {
         Long bankAccountReferenceId = organization.getBankAccount().getBankClientId().longValue();
         RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(bankAccountReferenceId.intValue());
         if (completeAccountTransactions.isSuccess()) {
@@ -48,7 +48,7 @@
     pageContext.setAttribute("availableLocations", availableLocations);
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("widgetWidth", 48);
-    pageContext.setAttribute("active", organization.getActive()?"Yes":"No");
+    pageContext.setAttribute("active", organization.getActive() ? "Yes" : "No");
     List<OrganizationType> types = new ArrayList<OrganizationType>();
     Collections.addAll(types, OrganizationType.values());
     pageContext.setAttribute("organizationTypes", types);
@@ -56,8 +56,6 @@
     pageContext.setAttribute("account", savingsAccountTransactions);
     pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
-
-
 
 
 %>
@@ -94,7 +92,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -105,8 +104,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -119,15 +120,15 @@
     <script language="javascript">
 
 
-        var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
-                dhxSatelliteDataGridView,dhxBranchesDataGridView,
-                dhxDetailsTab,dhxLayout;
-        var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxLoadingOrdersTab;
-        var   registeredOwnersGrid, registeredDriversGrid,
-                registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-                detailsCell, dashboardCell,
-                purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
-                titleCell,loadedStockSubModules;
+        var dhxTabbar, applicationLayout, dhtmlxWin, dhxWins,
+            dhxSatelliteDataGridView, dhxBranchesDataGridView,
+            dhxDetailsTab, dhxLayout;
+        var dhxDashboardTab, dhxBeneficiariesTab, dhxPurchasingTab, dhxLoadingOrdersTab;
+        var registeredOwnersGrid, registeredDriversGrid,
+            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+            detailsCell, dashboardCell,
+            purchasingCell, foldersCell, beneficiariesCell, loadingOrdersCell,
+            titleCell, loadedStockSubModules;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -138,14 +139,14 @@
         function onButtonClick(buttonId) {
             if (buttonId == 'btnSearch') {
 
-            }else if (buttonId == 'btnRegister') {
+            } else if (buttonId == 'btnRegister') {
                 registerBankAccount()
             } else if (buttonId == 'btnCancel') {
                 parent.closeWindow();
             }
         }
 
-        function registerBankAccount(){
+        function registerBankAccount() {
             var url = '<c:url value="empower-account/ActionCreateOrganizationMPowerAccount.jsp?organizationId=${organization.organizationId}"/>';
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
@@ -157,9 +158,9 @@
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var messageBoard = document.getElementById("MessageBoard");
-                        if(code===0) {
+                        if (code === 0) {
                             messageBoard.style.color = "green";
-                        }else{
+                        } else {
                             messageBoard.style.color = "red";
                         }
                         messageBoard.innerHTML = resultList[1];
@@ -212,13 +213,13 @@
             displayOrganizationServiceLinks(${param.organizationId})
         }
 
-        function displayOrganizationServiceLinks(organizationId){
+        function displayOrganizationServiceLinks(organizationId) {
 
-            var qString = "<c:url value="OrganizationServiceLinksGridData.jsp"/>?organizationId="+organizationId;
-            if(dhxBranchesDataGridView){
+            var qString = "<c:url value="OrganizationServiceLinksGridData.jsp"/>?organizationId=" + organizationId;
+            if (dhxBranchesDataGridView) {
                 //do nothing
                 dhxBranchesDataGridView.clearAll();
-            }else{
+            } else {
                 dhxBranchesDataGridView = new dhtmlXGridObject('serviceLinksGrid');
                 dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs" />");
                 dhxBranchesDataGridView.setSkin("dhx_skyblue");
@@ -236,13 +237,13 @@
                 dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(organizationId!=0) {
+            if (organizationId != 0) {
                 dhxBranchesDataGridView.loadXML(qString);
             }
         }
 
-        function displayOrganizationEditor(organizationId, columnId){
-            var srcURL = "<c:url value="editOrganization.jsp"/>?organizationId="+organizationId;
+        function displayOrganizationEditor(organizationId, columnId) {
+            var srcURL = "<c:url value="editOrganization.jsp"/>?organizationId=" + organizationId;
             dhxWins = new dhtmlXWindows();
             dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, 500, 275);
             dhtmlxWin.attachURL(srcURL);
@@ -253,13 +254,13 @@
 
         }
 
-        function displayOrganizationLocations(organizationId){
+        function displayOrganizationLocations(organizationId) {
 
-            var qString = "<c:url value="OrganizationLocationsGridData.jsp"/>?organizationId="+organizationId;
-            if(dhxSatelliteDataGridView){
+            var qString = "<c:url value="OrganizationLocationsGridData.jsp"/>?organizationId=" + organizationId;
+            if (dhxSatelliteDataGridView) {
                 //do nothing
                 dhxSatelliteDataGridView.clearAll();
-            }else{
+            } else {
                 dhxSatelliteDataGridView = new dhtmlXGridObject('satelliteGrid');
                 dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs" />");
                 dhxSatelliteDataGridView.setSkin("dhx_skyblue");
@@ -274,12 +275,12 @@
                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(organizationId!=0) {
+            if (organizationId != 0) {
                 dhxSatelliteDataGridView.loadXML(qString);
             }
         }
 
-        function displaySatelliteSummary(rowId,columnId){
+        function displaySatelliteSummary(rowId, columnId) {
 
         }
 
@@ -293,13 +294,13 @@
             parent.moduleProgressOff();
         }
 
-        function updateOrganizationServiceLink(providerId, columnId,state){
+        function updateOrganizationServiceLink(providerId, columnId, state) {
             moduleProgressOn();
-            var url = "<c:url value="actionUpdateOrganizationServiceLink.jsp"/>?organizationId=${param.organizationId}&providerId="+providerId+"&state="+state;
+            var url = "<c:url value="actionUpdateOrganizationServiceLink.jsp"/>?organizationId=${param.organizationId}&providerId=" + providerId + "&state=" + state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
 
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -310,7 +311,7 @@
                             //update successful, refresh satellite grid
                             displayOrganizationLocations(organizationId);
                             moduleProgressOff();
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -332,21 +333,22 @@
             parent.moduleProgressOff();
         }
 
-        function clearSatelliteCheckBoxes(state){
-            dhxSatelliteDataGridView.forEachRow(function(id){
-                var cell = dhxSatelliteDataGridView.cells(id,5);
-                if (cell.isCheckbox()){
+        function clearSatelliteCheckBoxes(state) {
+            dhxSatelliteDataGridView.forEachRow(function (id) {
+                var cell = dhxSatelliteDataGridView.cells(id, 5);
+                if (cell.isCheckbox()) {
                     cell.setValue(state);
                 }
             });
         }
+
         /**
          *
          * @param rowID
          * @param cInd
          * @param state
          */
-        function doOnSatelliteCheck(rowID,cInd,state){
+        function doOnSatelliteCheck(rowID, cInd, state) {
 
         }
 
@@ -374,12 +376,12 @@
             dhxTabbar.addTab("beneficiariesTab", "Affiliated Farmers", "130px");
             dhxTabbar.addTab("inputSalesTab", "Input Sales", "120px");
 
-            setUpDetailsTab('detailsTab',dhxTabbar);
-            setUpLocationsTab('locationsTab',dhxTabbar);
-            setUpDashboardTab('dashboardTab',dhxTabbar);
-            setUpLinkagesTab('linkagesTab',dhxTabbar);
-            setupInputSalesTab('inputSalesTab',dhxTabbar);
-            setUpFarmersTab('beneficiariesTab',dhxTabbar);
+            setUpDetailsTab('detailsTab', dhxTabbar);
+            setUpLocationsTab('locationsTab', dhxTabbar);
+            setUpDashboardTab('dashboardTab', dhxTabbar);
+            setUpLinkagesTab('linkagesTab', dhxTabbar);
+            setupInputSalesTab('inputSalesTab', dhxTabbar);
+            setUpFarmersTab('beneficiariesTab', dhxTabbar);
 
             /*run the following code to make the tabs look good*/
             dhxTabbar.setTabActive('detailsTab');
@@ -391,72 +393,73 @@
 
 
             setLastViewedTab(dhxTabbar);
-            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+            dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
 
         }
 
-        function setLastViewedTab(tabbar){
+        function setLastViewedTab(tabbar) {
             //now let's see what the user was looking at last before we set the active
-            var activeTab =  '${cookie.LastViewedDealerProfileTab.value}';
-            if(activeTab){
-                if(activeTab.indexOf('detailsTab')>-1){
+            var activeTab = '${cookie.LastViewedDealerProfileTab.value}';
+            if (activeTab) {
+                if (activeTab.indexOf('detailsTab') > -1) {
                     tabbar.setTabActive('detailsTab');
-                }else if(activeTab.indexOf('dashboardTab')>-1){
+                } else if (activeTab.indexOf('dashboardTab') > -1) {
                     tabbar.setTabActive('dashboardTab');
-                }else if(activeTab.indexOf('linkagesTab')>-1){
+                } else if (activeTab.indexOf('linkagesTab') > -1) {
                     tabbar.setTabActive('linkagesTab');
-                }else if(activeTab.indexOf('locationsTab')>-1){
+                } else if (activeTab.indexOf('locationsTab') > -1) {
                     tabbar.setTabActive('locationsTab');
-                }else if(activeTab.indexOf('inputSalesTab')>-1){
+                } else if (activeTab.indexOf('inputSalesTab') > -1) {
                     tabbar.setTabActive('inputSalesTab');
-                }else if(activeTab.indexOf('beneficiariesTab')>-1){
+                } else if (activeTab.indexOf('beneficiariesTab') > -1) {
                     tabbar.setTabActive('beneficiariesTab');
-                }else if(activeTab.indexOf('purchasingTab')>-1){
+                } else if (activeTab.indexOf('purchasingTab') > -1) {
                     tabbar.setTabActive('purchasingTab');
-                }else{
+                } else {
                     tabbar.setTabActive('detailsTab');
                 }
-            }else{
+            } else {
                 tabbar.setTabActive('detailsTab');
             }
             return true;
         }
 
-        function setActiveTabCookie(tabId,lastId){
-            var cookieEntry = 'LastViewedDealerProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        function setActiveTabCookie(tabId, lastId) {
+            var cookieEntry = 'LastViewedDealerProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
             document.cookie = cookieEntry;
             return true;
         }
 
-        function setUpDetailsTab(name,tabbar) {
+        function setUpDetailsTab(name, tabbar) {
             dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
             detailsCell = dhxDetailsTab.cells('a');
             detailsCell.hideHeader();
             detailsCell.attachURL("<c:url value="details/displayOrganizationDetails.jsp?organizationId=${param.organizationId}"/>");
         }
-        function setUpLocationsTab(name,tabbar) {
+
+        function setUpLocationsTab(name, tabbar) {
             dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
             detailsCell = dhxDetailsTab.cells('a');
             detailsCell.hideHeader();
             detailsCell.attachURL("<c:url value="locations/sub_organization_locations.jsp?moduleIcon=location-info.png&organizationName=${organization.organizationName}&organizationId=${param.organizationId}"/>");
         }
 
-        function setUpDashboardTab(name,tabbar) {
+        function setUpDashboardTab(name, tabbar) {
             dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
             dashboardCell = dhxDashboardTab.cells('a');
             dashboardCell.hideHeader();
             dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?organizationId=${param.organizationId}"/>");
         }
 
-        function setUpLinkagesTab(name,tabbar) {
+        function setUpLinkagesTab(name, tabbar) {
             dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
             dashboardCell = dhxDashboardTab.cells('a');
             dashboardCell.hideHeader();
             dashboardCell.attachURL("<c:url value="linkages/businessLinkages.jsp?organizationId=${param.organizationId}"/>");
         }
 
-        function setUpPurchasingTab(name,tabbar) {
+        function setUpPurchasingTab(name, tabbar) {
             dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
             purchasingCell = dhxPurchasingTab.cells('a');
             purchasingCell.hideHeader();
@@ -464,27 +467,27 @@
 
         }
 
-        function setupInputSalesTab(name,tabbar) {
+        function setupInputSalesTab(name, tabbar) {
             dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
             purchasingCell = dhxPurchasingTab.cells('a');
             purchasingCell.hideHeader();
             purchasingCell.attachURL("<c:url value="sales/sub_sales.jsp?organizationId=${param.organizationId}&organizationName=${organization.organizationName}&moduleIcon=people_recipient.png"/>");
         }
 
-        function setUpFarmersTab(name,tabbar) {
+        function setUpFarmersTab(name, tabbar) {
             dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
             beneficiariesCell = dhxBeneficiariesTab.cells('a');
             beneficiariesCell.hideHeader();
             beneficiariesCell.attachURL("<c:url value="farmers/sub_farmers.jsp?organizationId=${param.organizationId}&moduleIcon=delivery_fast-certificate.png"/>");
         }
 
-        function displayOrganizationFarmers(organizationId){
+        function displayOrganizationFarmers(organizationId) {
 
-            var qString = "<c:url value="dealerFarmersGridData.jsp"/>?organizationId="+organizationId;
-            if(dhxSatelliteDataGridView){
+            var qString = "<c:url value="dealerFarmersGridData.jsp"/>?organizationId=" + organizationId;
+            if (dhxSatelliteDataGridView) {
                 //do nothing
                 dhxSatelliteDataGridView.clearAll();
-            }else{
+            } else {
                 dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
                 dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSatelliteDataGridView.setSkin("dhx_skyblue");
@@ -500,18 +503,18 @@
                  dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
                  dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
             }
-            if(organizationId!=0) {
+            if (organizationId != 0) {
                 dhxSatelliteDataGridView.loadXML(qString);
             }
         }
 
-        function displayLocationFSPGrid(locationId){
+        function displayLocationFSPGrid(locationId) {
 
-            var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-            if(dhxBranchesDataGridView){
+            var qString = "<c:url value="locationServiceProvidersGridData.jsp"/>?locationId=" + locationId;
+            if (dhxBranchesDataGridView) {
                 //do nothing
                 dhxBranchesDataGridView.clearAll();
-            }else{
+            } else {
                 dhxBranchesDataGridView = new dhtmlXGridObject('fspGrid');
                 dhxBranchesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxBranchesDataGridView.setSkin("dhx_skyblue");
@@ -529,13 +532,13 @@
                 dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(locationId!=0) {
+            if (locationId != 0) {
                 dhxBranchesDataGridView.loadXML(qString);
             }
         }
 
-        function createNewLocation(organizationId){
-            if(organizationId>0){
+        function createNewLocation(organizationId) {
+            if (organizationId > 0) {
                 //save this field
                 var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?organizationId=${param.organizationId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -552,7 +555,7 @@
                             if (code === 0) {
                                 //update successful, refresh satellite grid
                                 displayDealerDetails(organizationId);
-                            }else{
+                            } else {
                                 //not successful with update, notify user
                             }
                         }
@@ -563,21 +566,23 @@
                 ajaxRequest.send(null);
                 moduleProgressOn();
 
-            }else{
+            } else {
                 alert("Enter a value for this field.");
             }
         }
 
-        function displayDealerDetails(organizationId){
+        function displayDealerDetails(organizationId) {
             parent.displayDealerDetails(organizationId);
         }
-        
+
 
     </script>
 </head>
 <body onload="doOnLoad();" style="cursor:default" leftmargin="8" topmargin="8" marginwidth="0" marginheight="0">
-<div id="serviceLinksGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
-<div id="satelliteGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
+<div id="serviceLinksGrid"
+     style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
+<div id="satelliteGrid"
+     style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
 <div id="fspRecInfoArea"></div>
 

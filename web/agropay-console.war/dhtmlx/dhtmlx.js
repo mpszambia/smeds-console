@@ -1,34 +1,35 @@
 dhtmlx = function (obj) {
-    for (var a in obj)dhtmlx[a] = obj[a];
+    for (var a in obj) dhtmlx[a] = obj[a];
     return dhtmlx
 };
 dhtmlx.extend_api = function (name, map, ext) {
     var t = window[name];
-    if (!t)return;
+    if (!t) return;
     window[name] = function (obj) {
         if (obj && typeof obj == "object" && !obj.tagName) {
             var that = t.apply(this, (map._init ? map._init(obj) : arguments));
-            for (var a in dhtmlx)if (map[a])this[map[a]](dhtmlx[a]);
+            for (var a in dhtmlx) if (map[a]) this[map[a]](dhtmlx[a]);
             for (var a in obj) {
-                if (map[a])this[map[a]](obj[a]); else if (a.indexOf("on") == 0) {
+                if (map[a]) this[map[a]](obj[a]); else if (a.indexOf("on") == 0) {
                     this.attachEvent(a, obj[a])
                 }
             }
         } else
             var that = t.apply(this, arguments);
-        if (map._patch)map._patch(this);
+        if (map._patch) map._patch(this);
         return that || this
     };
     window[name].prototype = t.prototype;
-    if (ext)dhtmlXHeir(window[name].prototype, ext)
+    if (ext) dhtmlXHeir(window[name].prototype, ext)
 };
-dhtmlxAjax = {get: function (url, callback) {
-    var t = new dtmlXMLLoaderObject(true);
-    t.async = (arguments.length < 3);
-    t.waitCall = callback;
-    t.loadXML(url)
-    return t
-},
+dhtmlxAjax = {
+    get: function (url, callback) {
+        var t = new dtmlXMLLoaderObject(true);
+        t.async = (arguments.length < 3);
+        t.waitCall = callback;
+        t.loadXML(url)
+        return t
+    },
     post: function (url, post, callback) {
         var t = new dtmlXMLLoaderObject(true);
         t.async = (arguments.length < 4);
@@ -41,7 +42,9 @@ dhtmlxAjax = {get: function (url, callback) {
     },
     postSync: function (url, post) {
         return this.post(url, post, null, true)
-    }};
+    }
+};
+
 function dtmlXMLLoaderObject(funcObject, dhtmlObject, async, rSeed) {
     this.xmlDoc = "";
     if (typeof (async) != "undefined")
@@ -58,9 +61,9 @@ dtmlXMLLoaderObject.prototype.waitLoadFunction = function (dhtmlObject) {
     this.check = function () {
         if ((dhtmlObject) && (dhtmlObject.onloadAction != null)) {
             if ((!dhtmlObject.xmlDoc.readyState) || (dhtmlObject.xmlDoc.readyState == 4)) {
-                if (!once)return;
+                if (!once) return;
                 once = false;
-                if (typeof dhtmlObject.onloadAction == "function")dhtmlObject.onloadAction(dhtmlObject.mainObject, null, null, null, dhtmlObject);
+                if (typeof dhtmlObject.onloadAction == "function") dhtmlObject.onloadAction(dhtmlObject.mainObject, null, null, null, dhtmlObject);
                 if (dhtmlObject.waitCall) {
                     dhtmlObject.waitCall.call(this, dhtmlObject);
                     dhtmlObject.waitCall = null
@@ -118,7 +121,7 @@ dtmlXMLLoaderObject.prototype.loadXMLString = function (xmlString) {
     }
 };
 dtmlXMLLoaderObject.prototype.loadXML = function (filePath, postMode, postVars, rpc) {
-    if (this.rSeed)filePath += ((filePath.indexOf("?") != -1) ? "&" : "?") + "a_dhx_rSeed=" + (new Date()).valueOf();
+    if (this.rSeed) filePath += ((filePath.indexOf("?") != -1) ? "&" : "?") + "a_dhx_rSeed=" + (new Date()).valueOf();
     this.filePath = filePath;
     if ((!_isIE) && (window.XMLHttpRequest))
         this.xmlDoc = new XMLHttpRequest(); else {
@@ -131,15 +134,15 @@ dtmlXMLLoaderObject.prototype.loadXML = function (filePath, postMode, postVars, 
             this.xmlDoc = new ActiveXObject("Microsoft.XMLHTTP")
     }
     ;
-    if (this.async)this.xmlDoc.onreadystatechange = new this.waitLoadFunction(this);
+    if (this.async) this.xmlDoc.onreadystatechange = new this.waitLoadFunction(this);
     this.xmlDoc.open(postMode ? "POST" : "GET", filePath, this.async);
     if (rpc) {
         this.xmlDoc.setRequestHeader("User-Agent", "dhtmlxRPC v0.1 (" + navigator.userAgent + ")");
         this.xmlDoc.setRequestHeader("Content-type", "text/xml")
-    } else if (postMode)this.xmlDoc.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    } else if (postMode) this.xmlDoc.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
     this.xmlDoc.setRequestHeader("X-Requested-With", "XMLHttpRequest");
     this.xmlDoc.send(null || postVars);
-    if (!this.async)(new this.waitLoadFunction(this))()
+    if (!this.async) (new this.waitLoadFunction(this))()
 };
 dtmlXMLLoaderObject.prototype.destructor = function () {
     this.onloadAction = null;
@@ -149,32 +152,36 @@ dtmlXMLLoaderObject.prototype.destructor = function () {
 };
 dtmlXMLLoaderObject.prototype.xmlNodeToJSON = function (node) {
     var t = {};
-    for (var i = 0; i < node.attributes.length; i++)t[node.attributes[i].name] = node.attributes[i].value;
+    for (var i = 0; i < node.attributes.length; i++) t[node.attributes[i].name] = node.attributes[i].value;
     t["_tagvalue"] = node.firstChild ? node.firstChild.nodeValue : "";
     for (var i = 0; i < node.childNodes.length; i++) {
         var name = node.childNodes[i].tagName;
         if (name) {
-            if (!t[name])t[name] = [];
+            if (!t[name]) t[name] = [];
             t[name].push(this.xmlNodeToJSON(node.childNodes[i]))
         }
     }
     ;
     return t
 };
+
 function callerFunction(funcObject, dhtmlObject) {
     this.handler = function (e) {
-        if (!e)e = window.event;
+        if (!e) e = window.event;
         funcObject(e, dhtmlObject);
         return true
     };
     return this.handler
 };
+
 function getAbsoluteLeft(htmlObject) {
     return getOffset(htmlObject).left
 };
+
 function getAbsoluteTop(htmlObject) {
     return getOffset(htmlObject).top
 };
+
 function getOffsetSum(elem) {
     var top = 0, left = 0;
     while (elem) {
@@ -185,6 +192,7 @@ function getOffsetSum(elem) {
     ;
     return {top: top, left: left}
 };
+
 function getOffsetRect(elem) {
     var box = elem.getBoundingClientRect();
     var body = document.body;
@@ -195,8 +203,9 @@ function getOffsetRect(elem) {
     var clientLeft = docElem.clientLeft || body.clientLeft || 0;
     var top = box.top + scrollTop - clientTop;
     var left = box.left + scrollLeft - clientLeft;
-    return {top: Math.round(top), left: Math.round(left) }
+    return {top: Math.round(top), left: Math.round(left)}
 };
+
 function getOffset(elem) {
     if (elem.getBoundingClientRect && !_isChrome) {
         return getOffsetRect(elem)
@@ -204,6 +213,7 @@ function getOffset(elem) {
         return getOffsetSum(elem)
     }
 };
+
 function convertStringToBoolean(inputString) {
     if (typeof (inputString) == "string")
         inputString = inputString.toLowerCase();
@@ -220,14 +230,16 @@ function convertStringToBoolean(inputString) {
             return false
     }
 };
+
 function getUrlSymbol(str) {
     if (str.indexOf("?") != -1)
         return "&"
     else
         return "?"
 };
+
 function dhtmlDragAndDropObject() {
-    if (window.dhtmlDragAndDrop)return window.dhtmlDragAndDrop;
+    if (window.dhtmlDragAndDrop) return window.dhtmlDragAndDrop;
     this.lastLanding = 0;
     this.dragNode = 0;
     this.dragStartNode = 0;
@@ -276,13 +288,13 @@ dhtmlDragAndDropObject.prototype.preCreateDragCopy = function (e) {
     return false
 };
 dhtmlDragAndDropObject.prototype.callDrag = function (e) {
-    if (!e)e = window.event;
+    if (!e) e = window.event;
     dragger = window.dhtmlDragAndDrop;
     if ((e.button == 0) && (_isIE))
         return dragger.stopDrag();
     if (!dragger.dragNode && dragger.waitDrag) {
         dragger.dragNode = dragger.dragStartObject._createDragNode(dragger.dragStartNode, e);
-        if (!dragger.dragNode)return dragger.stopDrag();
+        if (!dragger.dragNode) return dragger.stopDrag();
         dragger.dragNode.onselectstart = function () {
             return false
         };
@@ -296,7 +308,7 @@ dhtmlDragAndDropObject.prototype.callDrag = function (e) {
     ;
     if (dragger.dragNode.parentNode != window.document.body) {
         var grd = dragger.gldragNode;
-        if (dragger.gldragNode.old)grd = dragger.gldragNode.old;
+        if (dragger.gldragNode.old) grd = dragger.gldragNode.old;
         grd.parentNode.removeChild(grd);
         var oldBody = dragger.dragNode.pWindow;
         if (_isIE) {
@@ -319,7 +331,7 @@ dhtmlDragAndDropObject.prototype.callDrag = function (e) {
         ? dragger.fy * (-1)
         : 0)
         + (document.body.scrollTop || document.documentElement.scrollTop) + "px";
-    if (!e.srcElement)var z = e.target; else
+    if (!e.srcElement) var z = e.target; else
         z = e.srcElement;
     dragger.checkLanding(z, e)
 };
@@ -340,7 +352,7 @@ dhtmlDragAndDropObject.prototype.calculateFramePosition = function (n) {
             fy += ls.split('_')[1] * 1
         }
         ;
-        if (n)return fx + "_" + fy; else
+        if (n) return fx + "_" + fy; else
             this.fx = fx;
         this.fy = fy
     }
@@ -349,7 +361,7 @@ dhtmlDragAndDropObject.prototype.calculateFramePosition = function (n) {
 };
 dhtmlDragAndDropObject.prototype.checkLanding = function (htmlObject, e) {
     if ((htmlObject) && (htmlObject.dragLanding)) {
-        if (this.lastLanding)this.lastLanding.dragLanding._dragOut(this.lastLanding);
+        if (this.lastLanding) this.lastLanding.dragLanding._dragOut(this.lastLanding);
         this.lastLanding = htmlObject;
         this.lastLanding = this.lastLanding.dragLanding._dragIn(this.lastLanding, this.dragStartNode, e.clientX,
             e.clientY, e);
@@ -357,9 +369,9 @@ dhtmlDragAndDropObject.prototype.checkLanding = function (htmlObject, e) {
     } else {
         if ((htmlObject) && (htmlObject.tagName != "BODY"))
             this.checkLanding(htmlObject.parentNode, e); else {
-            if (this.lastLanding)this.lastLanding.dragLanding._dragOut(this.lastLanding, e.clientX, e.clientY, e);
+            if (this.lastLanding) this.lastLanding.dragLanding._dragOut(this.lastLanding, e.clientX, e.clientY, e);
             this.lastLanding = 0;
-            if (this._onNotFound)this._onNotFound()
+            if (this._onNotFound) this._onNotFound()
         }
     }
 };
@@ -369,7 +381,7 @@ dhtmlDragAndDropObject.prototype.stopDrag = function (e, mode) {
         dragger.stopFrameRoute();
         var temp = dragger.lastLanding;
         dragger.lastLanding = null;
-        if (temp)temp.dragLanding._drag(dragger.dragStartNode, dragger.dragStartObject, temp, (_isIE
+        if (temp) temp.dragLanding._drag(dragger.dragStartNode, dragger.dragStartObject, temp, (_isIE
             ? event.srcElement
             : e.target))
     }
@@ -390,7 +402,7 @@ dhtmlDragAndDropObject.prototype.stopDrag = function (e, mode) {
     dragger.waitDrag = 0
 };
 dhtmlDragAndDropObject.prototype.stopFrameRoute = function (win) {
-    if (win)window.dhtmlDragAndDrop.stopDrag(1, 1);
+    if (win) window.dhtmlDragAndDrop.stopDrag(1, 1);
     for (var i = 0; i < window.frames.length; i++) {
         try {
             if ((window.frames[i] != win) && (window.frames[i].dhtmlDragAndDrop))
@@ -464,14 +476,14 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
     if (_isKHTML || (!_isIE && !window.XPathResult))
         return this.doXPathOpera(xpathExp, docObj);
     if (_isIE) {
-        if (!docObj)if (!this.xmlDoc.nodeName)docObj = this.xmlDoc.responseXML
+        if (!docObj) if (!this.xmlDoc.nodeName) docObj = this.xmlDoc.responseXML
         else
             docObj = this.xmlDoc;
-        if (!docObj)dhtmlxError.throwError("LoadXML", "Incorrect XML", [
+        if (!docObj) dhtmlxError.throwError("LoadXML", "Incorrect XML", [
             (docObj || this.xmlDoc),
             this.mainObject
         ]);
-        if (namespace != null)docObj.setProperty("SelectionNamespaces", "xmlns:xsl='" + namespace + "'");
+        if (namespace != null) docObj.setProperty("SelectionNamespaces", "xmlns:xsl='" + namespace + "'");
         if (result_type == 'single') {
             return docObj.selectSingleNode(xpathExp)
         } else {
@@ -487,7 +499,7 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
             }
         }
         ;
-        if (!docObj)dhtmlxError.throwError("LoadXML", "Incorrect XML", [
+        if (!docObj) dhtmlxError.throwError("LoadXML", "Incorrect XML", [
             (docObj || this.xmlDoc),
             this.mainObject
         ]);
@@ -499,7 +511,7 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
         }
         ;
         var retType = XPathResult.ANY_TYPE;
-        if (result_type == 'single')retType = XPathResult.FIRST_ORDERED_NODE_TYPE
+        if (result_type == 'single') retType = XPathResult.FIRST_ORDERED_NODE_TYPE
         var rowsCol = new Array();
         var col = docObj.evaluate(xpathExp, nodeObj, function (pref) {
             return namespace
@@ -517,16 +529,17 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
         return rowsCol
     }
 };
+
 function _dhtmlxError(type, name, params) {
-    if (!this.catches)this.catches = new Array();
+    if (!this.catches) this.catches = new Array();
     return this
 };
 _dhtmlxError.prototype.catchError = function (type, func_name) {
     this.catches[type] = func_name
 };
 _dhtmlxError.prototype.throwError = function (type, name, params) {
-    if (this.catches[type])return this.catches[type](type, name, params);
-    if (this.catches["ALL"])return this.catches["ALL"](type, name, params);
+    if (this.catches[type]) return this.catches[type](type, name, params);
+    if (this.catches["ALL"]) return this.catches["ALL"](type, name, params);
     alert("Error type: " + arguments[0] + "\nDescription: " + arguments[1]);
     return null
 };
@@ -535,13 +548,13 @@ dtmlXMLLoaderObject.prototype.doXPathOpera = function (xpathExp, docObj) {
     var z = xpathExp.replace(/[\/]+/gi, "/").split('/');
     var obj = null;
     var i = 1;
-    if (!z.length)return [];
-    if (z[0] == ".")obj = [docObj]; else if (z[0] == "") {
+    if (!z.length) return [];
+    if (z[0] == ".") obj = [docObj]; else if (z[0] == "") {
         obj = (this.xmlDoc.responseXML || this.xmlDoc).getElementsByTagName(z[i].replace(/\[[^\]]*\]/g, ""));
         i++
     } else
         return [];
-    for (i; i < z.length; i++)obj = this._getAllNamedChilds(obj, z[i]);
+    for (i; i < z.length; i++) obj = this._getAllNamedChilds(obj, z[i]);
     if (z[i - 1].indexOf("[") != -1)
         obj = this._filterXPath(obj, z[i - 1]);
     return obj
@@ -549,46 +562,48 @@ dtmlXMLLoaderObject.prototype.doXPathOpera = function (xpathExp, docObj) {
 dtmlXMLLoaderObject.prototype._filterXPath = function (a, b) {
     var c = new Array();
     var b = b.replace(/[^\[]*\[\@/g, "").replace(/[\[\]\@]*/g, "");
-    for (var i = 0; i < a.length; i++)if (a[i].getAttribute(b))
+    for (var i = 0; i < a.length; i++) if (a[i].getAttribute(b))
         c[c.length] = a[i];
     return c
 };
 dtmlXMLLoaderObject.prototype._getAllNamedChilds = function (a, b) {
     var c = new Array();
-    if (_isKHTML)b = b.toUpperCase();
-    for (var i = 0; i < a.length; i++)for (var j = 0; j < a[i].childNodes.length; j++) {
+    if (_isKHTML) b = b.toUpperCase();
+    for (var i = 0; i < a.length; i++) for (var j = 0; j < a[i].childNodes.length; j++) {
         if (_isKHTML) {
             if (a[i].childNodes[j].tagName && a[i].childNodes[j].tagName.toUpperCase() == b)
                 c[c.length] = a[i].childNodes[j]
-        } else if (a[i].childNodes[j].tagName == b)c[c.length] = a[i].childNodes[j]
+        } else if (a[i].childNodes[j].tagName == b) c[c.length] = a[i].childNodes[j]
     }
     ;
     return c
 };
+
 function dhtmlXHeir(a, b) {
-    for (var c in b)if (typeof (b[c]) == "function")
+    for (var c in b) if (typeof (b[c]) == "function")
         a[c] = b[c];
     return a
 };
+
 function dhtmlxEvent(el, event, handler) {
-    if (el.addEventListener)el.addEventListener(event, handler, false); else if (el.attachEvent)el.attachEvent("on" + event, handler)
+    if (el.addEventListener) el.addEventListener(event, handler, false); else if (el.attachEvent) el.attachEvent("on" + event, handler)
 };
 dtmlXMLLoaderObject.prototype.xslDoc = null;
 dtmlXMLLoaderObject.prototype.setXSLParamValue = function (paramName, paramValue, xslDoc) {
-    if (!xslDoc)xslDoc = this.xslDoc
+    if (!xslDoc) xslDoc = this.xslDoc
 
-    if (xslDoc.responseXML)xslDoc = xslDoc.responseXML;
+    if (xslDoc.responseXML) xslDoc = xslDoc.responseXML;
     var item =
         this.doXPath("/xsl:stylesheet/xsl:variable[@name='" + paramName + "']", xslDoc,
             "http:/\/www.w3.org/1999/XSL/Transform", "single");
-    if (item != null)item.firstChild.nodeValue = paramValue
+    if (item != null) item.firstChild.nodeValue = paramValue
 };
 dtmlXMLLoaderObject.prototype.doXSLTransToObject = function (xslDoc, xmlDoc) {
-    if (!xslDoc)xslDoc = this.xslDoc;
-    if (xslDoc.responseXML)xslDoc = xslDoc.responseXML
+    if (!xslDoc) xslDoc = this.xslDoc;
+    if (xslDoc.responseXML) xslDoc = xslDoc.responseXML
 
-    if (!xmlDoc)xmlDoc = this.xmlDoc;
-    if (xmlDoc.responseXML)xmlDoc = xmlDoc.responseXML
+    if (!xmlDoc) xmlDoc = this.xmlDoc;
+    if (xmlDoc.responseXML) xmlDoc = xmlDoc.responseXML
 
 
     if (!_isIE) {
@@ -616,8 +631,8 @@ dtmlXMLLoaderObject.prototype.doXSLTransToString = function (xslDoc, xmlDoc) {
     return this.doSerialization(res)
 };
 dtmlXMLLoaderObject.prototype.doSerialization = function (xmlDoc) {
-    if (!xmlDoc)xmlDoc = this.xmlDoc;
-    if (xmlDoc.responseXML)xmlDoc = xmlDoc.responseXML
+    if (!xmlDoc) xmlDoc = this.xmlDoc;
+    if (xmlDoc.responseXML) xmlDoc = xmlDoc.responseXML
     if (!_isIE) {
         var xmlSerializer = new XMLSerializer();
         return xmlSerializer.serializeToString(xmlDoc)
@@ -628,12 +643,12 @@ dhtmlxEventable = function (obj) {
     obj.dhx_SeverCatcherPath = "";
     obj.attachEvent = function (name, catcher, callObj) {
         name = 'ev_' + name.toLowerCase();
-        if (!this[name])this[name] = new this.eventCatcher(callObj || this);
-        return(name + ':' + this[name].addEvent(catcher))
+        if (!this[name]) this[name] = new this.eventCatcher(callObj || this);
+        return (name + ':' + this[name].addEvent(catcher))
     };
     obj.callEvent = function (name, arg0) {
         name = 'ev_' + name.toLowerCase();
-        if (this[name])return this[name].apply(this, arg0);
+        if (this[name]) return this[name].apply(this, arg0);
         return true
     };
     obj.checkEvent = function (name) {
@@ -655,7 +670,7 @@ dhtmlxEventable = function (obj) {
         z.addEvent = function (ev) {
             if (typeof (ev) != "function")
                 ev = eval(ev);
-            if (ev)return dhx_catch.push(ev) - 1;
+            if (ev) return dhx_catch.push(ev) - 1;
             return false
         };
         z.removeEvent = function (id) {
@@ -670,8 +685,10 @@ dhtmlxEventable = function (obj) {
         }
     }
 };
+
 function dhtmlXAccordionItem() {
 };
+
 function dhtmlXAccordion(baseId, skin) {
     if (!dhtmlXContainer) {
         alert("dhtmlxcontainer.js is missed on the page");
@@ -722,19 +739,21 @@ function dhtmlXAccordion(baseId, skin) {
     ;
     this.w = this.base.offsetWidth;
     this.h = this.base.offsetHeight;
-    this.skinParams = {"standard": {"cell_height": 26, "cell_space": 1, "content_offset": 1 },
-        "dhx_blue": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "dhx_skyblue": {"cell_height": 27, "cell_space": -1, "content_offset": -1 },
-        "dhx_black": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "aqua_dark": {"cell_height": 22, "cell_space": 1, "content_offset": 1 },
-        "aqua_orange": {"cell_height": 22, "cell_space": 1, "content_offset": 1 },
-        "aqua_sky": {"cell_height": 22, "cell_space": 1, "content_offset": 1 },
-        "clear_blue": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "clear_green": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "clear_silver": {"cell_height": 24, "cell_space": 1, "content_offset": 1 },
-        "modern_black": {"cell_height": 29, "cell_space": 1, "content_offset": 1 },
-        "modern_blue": {"cell_height": 29, "cell_space": 1, "content_offset": 1 },
-        "modern_red": {"cell_height": 29, "cell_space": 1, "content_offset": 1 }};
+    this.skinParams = {
+        "standard": {"cell_height": 26, "cell_space": 1, "content_offset": 1},
+        "dhx_blue": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "dhx_skyblue": {"cell_height": 27, "cell_space": -1, "content_offset": -1},
+        "dhx_black": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "aqua_dark": {"cell_height": 22, "cell_space": 1, "content_offset": 1},
+        "aqua_orange": {"cell_height": 22, "cell_space": 1, "content_offset": 1},
+        "aqua_sky": {"cell_height": 22, "cell_space": 1, "content_offset": 1},
+        "clear_blue": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "clear_green": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "clear_silver": {"cell_height": 24, "cell_space": 1, "content_offset": 1},
+        "modern_black": {"cell_height": 29, "cell_space": 1, "content_offset": 1},
+        "modern_blue": {"cell_height": 29, "cell_space": 1, "content_offset": 1},
+        "modern_red": {"cell_height": 29, "cell_space": 1, "content_offset": 1}
+    };
     this.sk = this.skinParams[this.skin];
     this.setSkinParameters = function (cellSpace, contentOffset) {
         if (!isNaN(cellSpace)) this.sk["cell_space"] = cellSpace;
@@ -742,11 +761,11 @@ function dhtmlXAccordion(baseId, skin) {
         this._reopenItem()
     };
     this.setSkin = function (skin) {
-        if (!this.skinParams[skin])return;
+        if (!this.skinParams[skin]) return;
         this.skin = skin;
         this.sk = this.skinParams[this.skin];
         this.base.className = "dhx_acc_base_" + this.skin;
-        for (var a in this.idPull)this.idPull[a].skin = this.skin;
+        for (var a in this.idPull) this.idPull[a].skin = this.skin;
         this._reopenItem()
     };
     this.idPull = {};
@@ -762,9 +781,9 @@ function dhtmlXAccordion(baseId, skin) {
     this.multiMode = false;
     this.enableMultiMode = function () {
         var totalItems = 0;
-        for (var a in this.idPull)totalItems++;
+        for (var a in this.idPull) totalItems++;
         if (totalItems == 0) {
-            if (!this.userOffset)this.skinParams["dhx_skyblue"]["cell_space"] = 3;
+            if (!this.userOffset) this.skinParams["dhx_skyblue"]["cell_space"] = 3;
             this.multiMode = true
         }
     };
@@ -785,7 +804,7 @@ function dhtmlXAccordion(baseId, skin) {
         item._isAcc = true;
         item.skin = this.skin;
         this.base.appendChild(item);
-        if (this.multiMode)item.h = this.itemH;
+        if (this.multiMode) item.h = this.itemH;
         var label = document.createElement("DIV");
         label._idd = itemId;
         label.className = "dhx_acc_item_label";
@@ -798,7 +817,7 @@ function dhtmlXAccordion(baseId, skin) {
             e.returnValue = false
         };
         label.onclick = function () {
-            if (!that.multiMode && that.idPull[this._idd]._isActive)return;
+            if (!that.multiMode && that.idPull[this._idd]._isActive) return;
             if (that.multiMode) {
                 if (that.idPull[this._idd]._isActive) {
                     if (that.checkEvent("onBeforeActive")) {
@@ -893,9 +912,9 @@ function dhtmlXAccordion(baseId, skin) {
         return item
     };
     this.openItem = function (itemId, callEvent, reOpenItem) {
-        if (this._openBuzy)return;
+        if (this._openBuzy) return;
         if (this._enableOpenEffect && !reOpenItem) {
-            if (this.multiMode && this.idPull[itemId]._isActive)return;
+            if (this.multiMode && this.idPull[itemId]._isActive) return;
             this._openWithEffect(itemId, null, null, null, null, callEvent);
             return
         }
@@ -909,7 +928,7 @@ function dhtmlXAccordion(baseId, skin) {
                     this.idPull[a].updateNestedObjects();
                     this.idPull[a]._isActive = true;
                     this._updateArrows();
-                    if (callEvent == "dhx_accord_outer_event" && a == itemId)this.callEvent("onActive", [itemId, true])
+                    if (callEvent == "dhx_accord_outer_event" && a == itemId) this.callEvent("onActive", [itemId, true])
                 }
             }
             ;
@@ -917,7 +936,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
         ;
         if (itemId) {
-            if (this.idPull[itemId]._isActive && !reOpenItem)return
+            if (this.idPull[itemId]._isActive && !reOpenItem) return
         }
         ;
         var h = 0;
@@ -937,7 +956,7 @@ function dhtmlXAccordion(baseId, skin) {
             this.idPull[itemId].adjustContent(this.idPull[itemId], this.sk["cell_height"] + this.sk["content_offset"], null, null, (this.idPull[itemId] == this._lastVisible() ? 0 : this.sk["cell_space"]));
             this.idPull[itemId].updateNestedObjects();
             this.idPull[itemId]._isActive = true;
-            if (callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [itemId, true])
+            if (callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [itemId, true])
         }
         ;
         this._updateArrows();
@@ -945,13 +964,13 @@ function dhtmlXAccordion(baseId, skin) {
     };
     this._lastVisible = function () {
         var item = null;
-        for (var q = this.base.childNodes.length - 1; q >= 0; q--)if (!this.base.childNodes[q]._isHidden && !item)item = this.base.childNodes[q];
+        for (var q = this.base.childNodes.length - 1; q >= 0; q--) if (!this.base.childNodes[q]._isHidden && !item) item = this.base.childNodes[q];
         return item
     };
     this.closeItem = function (itemId, callEvent) {
-        if (this.idPull[itemId] == null)return;
-        if (!this.idPull[itemId]._isActive)return;
-        if (this._openBuzy)return;
+        if (this.idPull[itemId] == null) return;
+        if (!this.idPull[itemId]._isActive) return;
+        if (this._openBuzy) return;
         if (this._enableOpenEffect) {
             this._openWithEffect(this.multiMode ? itemId : null, null, null, null, null, callEvent);
             return
@@ -960,7 +979,7 @@ function dhtmlXAccordion(baseId, skin) {
         this.idPull[itemId].style.height = this.sk["cell_height"] + (this.idPull[itemId] != this._lastVisible() ? this.sk["cell_space"] : 0) + "px";
         this.idPull[itemId].childNodes[1].style.display = "none";
         this.idPull[itemId]._isActive = false;
-        if (callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [itemId, false]);
+        if (callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [itemId, false]);
         this._updateArrows()
     };
     this._updateArrows = function () {
@@ -978,7 +997,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.setText = function (itemId, itemText, moveLabel) {
-        if (that.idPull[itemId] == null)return;
+        if (that.idPull[itemId] == null) return;
         var label = that.idPull[itemId].childNodes[0];
         var tObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
@@ -994,7 +1013,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.getText = function (itemId) {
-        if (that.idPull[itemId] == null)return;
+        if (that.idPull[itemId] == null) return;
         var label = that.idPull[itemId].childNodes[0];
         var tObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
@@ -1006,13 +1025,13 @@ function dhtmlXAccordion(baseId, skin) {
         return tObj.innerHTML
     };
     this._initWindows = function (id) {
-        if (!window.dhtmlXWindows)return;
+        if (!window.dhtmlXWindows) return;
         if (!this.dhxWins) {
             this.dhxWins = new dhtmlXWindows();
             this.dhxWins.setSkin(this.skin);
             this.dhxWins.setImagePath(this.imagePath);
             this.dhxWinsIdPrefix = "";
-            if (!id)return
+            if (!id) return
         }
         ;
         var idd = this.dhxWinsIdPrefix + id;
@@ -1033,8 +1052,8 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.dockWindow = function (itemId) {
-        if (!this.idPull[itemId]._isUnDocked)return;
-        if (!this.dhxWins)return;
+        if (!this.idPull[itemId]._isUnDocked) return;
+        if (!this.dhxWins) return;
         if (!this.dhxWins.window(this.dhxWinsIdPrefix + itemId)) return;
         this.dhxWins.window(this.dhxWinsIdPrefix + itemId).moveContentTo(this.idPull[itemId]);
         this.dhxWins.window(this.dhxWinsIdPrefix + itemId).close();
@@ -1043,7 +1062,7 @@ function dhtmlXAccordion(baseId, skin) {
         this.callEvent("onDock", [itemId])
     };
     this.undockWindow = function (itemId) {
-        if (this.idPull[itemId]._isUnDocked)return;
+        if (this.idPull[itemId]._isUnDocked) return;
         this._initWindows(itemId);
         this.idPull[itemId].moveContentTo(this.dhxWins.window(this.dhxWinsIdPrefix + itemId));
         this.idPull[itemId]._isUnDocked = true;
@@ -1054,8 +1073,8 @@ function dhtmlXAccordion(baseId, skin) {
         this._reopenItem()
     };
     this.showItem = function (itemId) {
-        if (this.idPull[itemId] == null)return;
-        if (!this.idPull[itemId]._isHidden)return;
+        if (this.idPull[itemId] == null) return;
+        if (!this.idPull[itemId]._isHidden) return;
         if (this.idPull[itemId]._isUnDocked) {
             this.dockItem(itemId);
             return
@@ -1066,8 +1085,8 @@ function dhtmlXAccordion(baseId, skin) {
         this._reopenItem()
     };
     this.hideItem = function (itemId) {
-        if (this.idPull[itemId] == null)return;
-        if (this.idPull[itemId]._isHidden)return;
+        if (this.idPull[itemId] == null) return;
+        if (this.idPull[itemId]._isHidden) return;
         this.closeItem(itemId);
         this.idPull[itemId].className = "dhx_acc_item_hidden";
         this.idPull[itemId]._isHidden = true;
@@ -1075,11 +1094,11 @@ function dhtmlXAccordion(baseId, skin) {
     };
     this._reopenItem = function () {
         var toOpen = null;
-        for (var a in this.idPull)if (this.idPull[a]._isActive && !this.idPull[a]._isHidden)toOpen = a;
+        for (var a in this.idPull) if (this.idPull[a]._isActive && !this.idPull[a]._isHidden) toOpen = a;
         this.openItem(toOpen, null, true)
     };
     this.forEachItem = function (handler) {
-        for (var a in this.idPull)handler(this.idPull[a])
+        for (var a in this.idPull) handler(this.idPull[a])
     };
     this._enableOpenEffect = false;
     this._openStep = 10;
@@ -1141,8 +1160,8 @@ function dhtmlXAccordion(baseId, skin) {
                 ;
                 this._updateArrows();
                 this._openBuzy = false;
-                if (toOpen && callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [toOpen, true]);
-                if (toClose && callEvent == "dhx_accord_outer_event")this.callEvent("onActive", [toClose, false])
+                if (toOpen && callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [toOpen, true]);
+                if (toClose && callEvent == "dhx_accord_outer_event") this.callEvent("onActive", [toClose, false])
             } else {
                 var that = this;
                 window.setTimeout(function () {
@@ -1156,7 +1175,7 @@ function dhtmlXAccordion(baseId, skin) {
         if (!step) {
             this._openBuzy = true;
             step = this._openStep;
-            if (toOpen)this.idPull[toOpen].childNodes[1].style.display = ""
+            if (toOpen) this.idPull[toOpen].childNodes[1].style.display = ""
         }
         ;
         if (!toClose || !minH || !maxH) {
@@ -1169,7 +1188,7 @@ function dhtmlXAccordion(baseId, skin) {
                     minH = th
                 }
                 ;
-                if (a != toOpen)maxH += th
+                if (a != toOpen) maxH += th
             }
             ;
             maxH = this.base.offsetHeight - maxH
@@ -1178,12 +1197,12 @@ function dhtmlXAccordion(baseId, skin) {
         var stopOpen = false;
         if (toOpen) {
             var ha = parseInt(this.idPull[toOpen].style.height) + step;
-            if (ha > maxH)stopOpen = true
+            if (ha > maxH) stopOpen = true
         }
         ;
         if (toClose) {
             var hb = parseInt(this.idPull[toClose].style.height) - step;
-            if (hb < minH)stopOpen = true
+            if (hb < minH) stopOpen = true
         }
         ;
         step += this._openStepIncrement;
@@ -1192,8 +1211,8 @@ function dhtmlXAccordion(baseId, skin) {
             hb = minH
         }
         ;
-        if (toClose)this.idPull[toClose].style.height = hb + "px";
-        if (toOpen)this.idPull[toOpen].style.height = ha + "px";
+        if (toClose) this.idPull[toClose].style.height = hb + "px";
+        if (toOpen) this.idPull[toOpen].style.height = ha + "px";
         if (stopOpen) {
             if (toClose) {
                 this.idPull[toClose].childNodes[1].style.display = "none";
@@ -1208,7 +1227,7 @@ function dhtmlXAccordion(baseId, skin) {
             ;
             this._updateArrows();
             this._openBuzy = false;
-            if (callEvent == "dhx_accord_outer_event" && toOpen)this.callEvent("onActive", [toOpen, true])
+            if (callEvent == "dhx_accord_outer_event" && toOpen) this.callEvent("onActive", [toOpen, true])
         } else {
             var that = this;
             window.setTimeout(function () {
@@ -1230,17 +1249,17 @@ function dhtmlXAccordion(baseId, skin) {
         this.undockWindow(itemId)
     };
     this.setItemHeight = function (itemId, height) {
-        if (!this.multiMode)return;
+        if (!this.multiMode) return;
         if (isNaN(height)) return;
         this.idPull[itemId].h = height;
         this._reopenItem()
     };
     this.setIcon = function (itemId, icon) {
-        if (this.idPull[itemId] == null)return;
+        if (this.idPull[itemId] == null) return;
         var label = this.idPull[itemId].childNodes[0];
         var iconObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
-            if (label.childNodes[q].className == "dhx_acc_item_icon")iconObj = label.childNodes[q]
+            if (label.childNodes[q].className == "dhx_acc_item_icon") iconObj = label.childNodes[q]
         }
         ;
         if (iconObj == null) {
@@ -1253,11 +1272,11 @@ function dhtmlXAccordion(baseId, skin) {
         iconObj.src = this.imagePath + icon
     };
     this.clearIcon = function (itemId) {
-        if (this.idPull[itemId] == null)return;
+        if (this.idPull[itemId] == null) return;
         var label = this.idPull[itemId].childNodes[0];
         var iconObj = null;
         for (var q = 0; q < label.childNodes.length; q++) {
-            if (label.childNodes[q].className == "dhx_acc_item_icon")iconObj = label.childNodes[q]
+            if (label.childNodes[q].className == "dhx_acc_item_icon") iconObj = label.childNodes[q]
         }
         ;
         if (iconObj != null) {
@@ -1267,8 +1286,8 @@ function dhtmlXAccordion(baseId, skin) {
         }
     };
     this.moveOnTop = function (itemId) {
-        if (!this.idPull[itemId])return;
-        if (this.base.childNodes.length <= 1)return;
+        if (!this.idPull[itemId]) return;
+        if (this.base.childNodes.length <= 1) return;
         this.base.insertBefore(this.idPull[itemId], this.base.childNodes[0])
         this.setSizes()
     };
@@ -1281,11 +1300,11 @@ function dhtmlXAccordion(baseId, skin) {
         label.onselectstart = null;
         label._idd = null;
         label.className = "";
-        while (label.childNodes.length > 0)label.removeChild(label.childNodes[0]);
-        if (label.parentNode)label.parentNode.removeChild(label);
+        while (label.childNodes.length > 0) label.removeChild(label.childNodes[0]);
+        if (label.parentNode) label.parentNode.removeChild(label);
         label = null;
         item._dhxContDestruct();
-        while (item.childNodes.length > 0)item.removeChild(item.childNodes[0]);
+        while (item.childNodes.length > 0) item.removeChild(item.childNodes[0]);
         item._dhxContDestruct = null;
         item._doOnAttachMenu = null;
         item._doOnAttachToolbar = null;
@@ -1303,7 +1322,7 @@ function dhtmlXAccordion(baseId, skin) {
         item.setText = null;
         item.show = null;
         item.undock = null;
-        if (item.parentNode)item.parentNode.removeChild(item);
+        if (item.parentNode) item.parentNode.removeChild(item);
         item = null;
         this.idPull[itemId] = null;
         try {
@@ -1321,7 +1340,7 @@ function dhtmlXAccordion(baseId, skin) {
         }
         ;
         this.skinParams = null;
-        for (var a in this.idPull)this.removeItem(a);
+        for (var a in this.idPull) this.removeItem(a);
         this.idPull = null;
         this.sk = null;
         this._initWindows = null;
@@ -1383,7 +1402,7 @@ function dhtmlXAccordion(baseId, skin) {
             this._resizeTMTime = null;
             document.body.className = String(document.body.className).replace("dhxacc_fullscreened", "");
             this.cont.obj._dhxContDestruct();
-            if (this.cont.dhxcont.parentNode)this.cont.dhxcont.parentNode.removeChild(this.cont.dhxcont);
+            if (this.cont.dhxcont.parentNode) this.cont.dhxcont.parentNode.removeChild(this.cont.dhxcont);
             this.cont.dhxcont = null;
             this.cont.setContent = null;
             this.cont = null
@@ -1396,7 +1415,7 @@ function dhtmlXAccordion(baseId, skin) {
         ;
         this.base.className = "";
         this.base = null;
-        for (var a in this)try {
+        for (var a in this) try {
             delete this[a]
         } catch (e) {
         }
@@ -1406,29 +1425,33 @@ function dhtmlXAccordion(baseId, skin) {
     return this
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXAccordion", {_init: function (obj) {
-        return [obj.parent, obj.skin]
-    },
+    dhtmlx.extend_api("dhtmlXAccordion", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin]
+        },
         icon_path: "setIconsPath",
         items: "_items",
         effect: "setEffect",
         multi_mode: "enableMultiMode"
-    }, {_items: function (arr) {
-        var toOpen = [];
-        var toClose = [];
-        for (var i = 0; i < arr.length; i++) {
-            var item = arr[i];
-            this.addItem(item.id, item.text);
-            if (item.img)this.cells(item.id).setIcon(item.img);
-            if (item.height)this.cells(item.id).setHeight(item.height);
-            if (item.open === true)toOpen[toOpen.length] = item.id;
-            if (item.open === false)toClose[toClose.length] = item.id
+    }, {
+        _items: function (arr) {
+            var toOpen = [];
+            var toClose = [];
+            for (var i = 0; i < arr.length; i++) {
+                var item = arr[i];
+                this.addItem(item.id, item.text);
+                if (item.img) this.cells(item.id).setIcon(item.img);
+                if (item.height) this.cells(item.id).setHeight(item.height);
+                if (item.open === true) toOpen[toOpen.length] = item.id;
+                if (item.open === false) toClose[toClose.length] = item.id
+            }
+            ;
+            for (var q = 0; q < toOpen.length; q++) this.cells(toOpen[q]).open();
+            for (var q = 0; q < toClose.length; q++) this.cells(toClose[q]).close()
         }
-        ;
-        for (var q = 0; q < toOpen.length; q++)this.cells(toOpen[q]).open();
-        for (var q = 0; q < toClose.length; q++)this.cells(toClose[q]).close()
-    }})
+    })
 })();
+
 function dhtmlXContainer(obj) {
     var that = this;
     this.obj = obj;
@@ -1455,11 +1478,11 @@ function dhtmlXContainer(obj) {
     };
     this.obj.moveContentTo = function (cont) {
         var pref = null;
-        if (this.grid)pref = "grid";
-        if (this.tree)pref = "tree";
-        if (this.tabbar)pref = "tabbar";
-        if (this.folders)pref = "folders";
-        if (this.layout)pref = "layout";
+        if (this.grid) pref = "grid";
+        if (this.tree) pref = "tree";
+        if (this.tabbar) pref = "tabbar";
+        if (this.folders) pref = "folders";
+        if (this.layout) pref = "layout";
         if (pref != null) {
             if (pref == "layout" && this._isCell && cont._isWindow) {
                 var aDim = this.layout._defineWindowMinDimension(this, true);
@@ -1467,7 +1490,7 @@ function dhtmlXContainer(obj) {
                 cont.setDimension((aDim[1] > bDim[0] ? aDim[1] : null), (aDim[2] > bDim[1] ? aDim[2] : null))
             }
             ;
-            if (pref == "tabbar" && cont._isCell)cont.hideHeader();
+            if (pref == "tabbar" && cont._isCell) cont.hideHeader();
             cont.attachObject(this[pref + "Id"]);
             cont[pref] = this[pref];
             cont[pref + "Id"] = this[pref + "Id"];
@@ -1475,13 +1498,13 @@ function dhtmlXContainer(obj) {
             if (pref == "layout") {
                 cont.layout._baseWFix = -2;
                 cont.layout._baseHFix = -2;
-                if (cont._isWindow)cont.attachEvent("_onBeforeTryResize", cont.layout._defineWindowMinDimension)
+                if (cont._isWindow) cont.attachEvent("_onBeforeTryResize", cont.layout._defineWindowMinDimension)
             }
             ;
             this[pref] = null;
             this[pref + "Id"] = null;
             this[pref + "Obj"] = null;
-            if (pref == "tabbar" && this._isCell)this.showHeader()
+            if (pref == "tabbar" && this._isCell) this.showHeader()
         }
         ;
         if (this.menu != null) {
@@ -1492,8 +1515,8 @@ function dhtmlXContainer(obj) {
             this.menu = null;
             this.menuId = null;
             this.menuHeight = null;
-            if (this._doOnAttachMenu)this._doOnAttachMenu("unload");
-            if (cont._doOnAttachMenu)cont._doOnAttachMenu("move")
+            if (this._doOnAttachMenu) this._doOnAttachMenu("unload");
+            if (cont._doOnAttachMenu) cont._doOnAttachMenu("move")
         }
         ;
         if (this.toolbar != null) {
@@ -1504,8 +1527,8 @@ function dhtmlXContainer(obj) {
             this.toolbar = null;
             this.toolbarId = null;
             this.toolbarHeight = null;
-            if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload");
-            if (cont._doOnAttachToolbar)cont._doOnAttachToolbar("move")
+            if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload");
+            if (cont._doOnAttachToolbar) cont._doOnAttachToolbar("move")
         }
         ;
         if (this.sb != null) {
@@ -1516,25 +1539,25 @@ function dhtmlXContainer(obj) {
             this.sb = null;
             this.sbId = null;
             this.sbHeight = null;
-            if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload");
-            if (cont._doOnAttachToolbar)cont._doOnAttachToolbar("move")
+            if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload");
+            if (cont._doOnAttachToolbar) cont._doOnAttachToolbar("move")
         }
         ;
         var objA = this.dhxcont.childNodes[0];
         var objB = cont.dhxcont.childNodes[0];
-        while (objA.childNodes.length > 0)objB.appendChild(objA.childNodes[0]);
+        while (objA.childNodes.length > 0) objB.appendChild(objA.childNodes[0]);
         cont.updateNestedObjects()
     };
     this.obj.adjustContent = function (parentObj, offsetTop, marginTop, notCalcWidth, offsetBottom) {
         this.dhxcont.style.left = (this._offsetLeft || 0) + "px";
         this.dhxcont.style.top = (this._offsetTop || 0) + offsetTop + "px";
         var cw = parentObj.clientWidth + (this._offsetWidth || 0);
-        if (notCalcWidth !== true)this.dhxcont.style.width = Math.max(0, cw) + "px";
-        if (notCalcWidth !== true)if (this.dhxcont.offsetWidth > cw)this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
+        if (notCalcWidth !== true) this.dhxcont.style.width = Math.max(0, cw) + "px";
+        if (notCalcWidth !== true) if (this.dhxcont.offsetWidth > cw) this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
         var ch = parentObj.clientHeight + (this._offsetHeight || 0);
         this.dhxcont.style.height = Math.max(0, ch - offsetTop) + (marginTop != null ? marginTop : 0) + "px";
-        if (this.dhxcont.offsetHeight > ch - offsetTop)this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
-        if (offsetBottom)if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
+        if (this.dhxcont.offsetHeight > ch - offsetTop) this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
+        if (offsetBottom) if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
         if (this._minDataSizeH != null) {
             if (parseInt(this.dhxcont.style.height) < this._minDataSizeH) this.dhxcont.style.height = this._minDataSizeH + "px"
         }
@@ -1545,14 +1568,14 @@ function dhtmlXContainer(obj) {
         ;
         if (notCalcWidth !== true) {
             this.dhxcont.mainCont.style.width = this.dhxcont.clientWidth + "px";
-            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth)this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
+            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth) this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
         }
         ;
         var menuOffset = (this.menu != null ? (!this.menuHidden ? this.menuHeight : 0) : 0);
         var toolbarOffset = (this.toolbar != null ? (!this.toolbarHidden ? this.toolbarHeight : 0) : 0);
         var statusOffset = (this.sb != null ? (!this.sbHidden ? this.sbHeight : 0) : 0);
         this.dhxcont.mainCont.style.height = this.dhxcont.clientHeight + "px";
-        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight)this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
+        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight) this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
         this.dhxcont.mainCont.style.height = Math.max(0, parseInt(this.dhxcont.mainCont.style.height) - menuOffset - toolbarOffset - statusOffset) + "px"
     };
     this.obj.coverBlocker = function () {
@@ -1578,7 +1601,7 @@ function dhtmlXContainer(obj) {
         }
         ;
         if (this.editor) {
-            if (!_isIE)this.editor._prepareContent(true);
+            if (!_isIE) this.editor._prepareContent(true);
             this.editor.setSizes()
         }
         ;
@@ -1628,12 +1651,12 @@ function dhtmlXContainer(obj) {
         this.sb = sbObj;
         this.sbHeight = sbObj.offsetHeight;
         this.sbId = sbObj.id;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("init");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("init");
         this.adjust();
         return this.sb
     };
     this.obj.detachStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.sb.setText = null;
         this.sb.getText = null;
         this.sb.onselectstart = null;
@@ -1641,7 +1664,7 @@ function dhtmlXContainer(obj) {
         this.sb = null;
         this.sbHeight = null;
         this.sbId = null;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("unload")
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("unload")
     };
     this.obj.attachMenu = function () {
         var menuObj = document.createElement("DIV");
@@ -1652,12 +1675,12 @@ function dhtmlXContainer(obj) {
         this.menu = new dhtmlXMenuObject(menuObj.id, this.skin);
         this.menuHeight = menuObj.offsetHeight;
         this.menuId = menuObj.id;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("init");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("init");
         this.adjust();
         return this.menu
     };
     this.obj.detachMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         var menuObj = document.getElementById(this.menuId);
         this.menu.unload();
         this.menu = null;
@@ -1665,7 +1688,7 @@ function dhtmlXContainer(obj) {
         this.menuHeight = null;
         menuObj.parentNode.removeChild(menuObj);
         menuObj = null;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("unload")
+        if (this._doOnAttachMenu) this._doOnAttachMenu("unload")
     };
     this.obj.attachToolbar = function () {
         var toolbarObj = document.createElement("DIV");
@@ -1676,12 +1699,12 @@ function dhtmlXContainer(obj) {
         this.toolbar = new dhtmlXToolbarObject(toolbarObj.id, this.skin);
         this.toolbarHeight = toolbarObj.offsetHeight + (this._isLayout && this.skin == "dhx_skyblue" ? 2 : 0);
         this.toolbarId = toolbarObj.id;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("init");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("init");
         this.adjust();
         return this.toolbar
     };
     this.obj.detachToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         var toolbarObj = document.getElementById(this.toolbarId);
         this.toolbar.unload();
         this.toolbar = null;
@@ -1689,7 +1712,7 @@ function dhtmlXContainer(obj) {
         this.toolbarHeight = null;
         toolbarObj.parentNode.removeChild(toolbarObj);
         toolbarObj = null;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("unload")
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("unload")
     };
     this.obj.attachGrid = function () {
         if (this._isWindow && this.skin == "dhx_skyblue") {
@@ -1764,7 +1787,7 @@ function dhtmlXContainer(obj) {
         }
         ;
         this.tabbar = new dhtmlXTabBar(obj.id, mode || "top", 20);
-        if (!this._isWindow)this.tabbar._s.expand = true;
+        if (!this._isWindow) this.tabbar._s.expand = true;
         this.tabbar.setSkin(this.skin);
         this.tabbar.enableScroll(false)
 
@@ -1843,7 +1866,7 @@ function dhtmlXContainer(obj) {
         document.body.appendChild(obj);
         this.attachObject(obj.id);
         this.layout = new dhtmlXLayoutObject(obj, view, this.skin);
-        if (this._isWindow)this.attachEvent("_onBeforeTryResize", this.layout._defineWindowMinDimension);
+        if (this._isWindow) this.attachEvent("_onBeforeTryResize", this.layout._defineWindowMinDimension);
         this.layoutId = obj.id;
         this.layoutObj = obj;
         return this.layout
@@ -1886,19 +1909,19 @@ function dhtmlXContainer(obj) {
     };
     this.obj.detachObject = function (remove) {
         var pref = null;
-        if (this.tree)pref = "tree";
-        if (this.grid)pref = "grid";
-        if (this.layout)pref = "layout";
-        if (this.tabbar)pref = "tabbar";
-        if (this.accordion)pref = "accordion";
-        if (this.folders)pref = "folders";
+        if (this.tree) pref = "tree";
+        if (this.grid) pref = "grid";
+        if (this.layout) pref = "layout";
+        if (this.tabbar) pref = "tabbar";
+        if (this.accordion) pref = "accordion";
+        if (this.folders) pref = "folders";
         if (pref != null) {
             var objHandler = null;
             var objLink = null;
             if (remove == true) {
-                if (this[pref].unload)this[pref].unload();
-                if (this[pref].destructor)this[pref].destructor();
-                while (this[pref + "Obj"].childNodes.length > 0)this[pref + "Obj"].removeChild(this[pref + "Obj"].childNodes[0])
+                if (this[pref].unload) this[pref].unload();
+                if (this[pref].destructor) this[pref].destructor();
+                while (this[pref + "Obj"].childNodes.length > 0) this[pref + "Obj"].removeChild(this[pref + "Obj"].childNodes[0])
             } else {
                 document.body.appendChild(this[pref + "Obj"]);
                 this[pref + "Obj"].style.display = "none";
@@ -1943,7 +1966,7 @@ function dhtmlXContainer(obj) {
                     this.menu._topLevelOffsetLeft = 0;
                     document.getElementById(this.menuId).style.height = "26px";
                     this.menuHeight = document.getElementById(this.menuId).offsetHeight;
-                    if (this._doOnAttachMenu)this._doOnAttachMenu("show")
+                    if (this._doOnAttachMenu) this._doOnAttachMenu("show")
                 }
                 ;
                 if (this._isCell) {
@@ -1956,14 +1979,14 @@ function dhtmlXContainer(obj) {
                     this.menuHeight = 25
                 }
                 ;
-                if (this._doOnAttachMenu)this._doOnAttachMenu("adjust")
+                if (this._doOnAttachMenu) this._doOnAttachMenu("adjust")
             }
             ;
             if (this.toolbar) {
                 if (this._isWindow || this._isLayout) {
                     document.getElementById(this.toolbarId).style.height = "29px";
                     this.toolbarHeight = document.getElementById(this.toolbarId).offsetHeight;
-                    if (this._doOnAttachToolbar)this._doOnAttachToolbar("show")
+                    if (this._doOnAttachToolbar) this._doOnAttachToolbar("show")
                 }
                 ;
                 if (this._isCell) {
@@ -1998,7 +2021,7 @@ function dhtmlXContainer(obj) {
             that.dhxcont.mainCont.appendChild(fr);
             fr.src = obj;
             this._frame = fr;
-            if (this._doOnAttachURL)this._doOnAttachURL(true)
+            if (this._doOnAttachURL) this._doOnAttachURL(true)
         } else if (type == "urlajax") {
             if (this._isWindow && obj.cmp == null && this.skin == "dhx_skyblue") {
                 this.dhxcont.mainCont.style.border = "#a4bed4 1px solid";
@@ -2009,7 +2032,7 @@ function dhtmlXContainer(obj) {
             var t = this;
             var xmlParser = function () {
                 t.attachHTMLString(this.xmlDoc.responseText);
-                if (t._doOnAttachURL)t._doOnAttachURL(false);
+                if (t._doOnAttachURL) t._doOnAttachURL(false);
                 this.destructor()
             };
             var xmlLoader = new dtmlXMLLoaderObject(xmlParser, window);
@@ -2041,7 +2064,7 @@ function dhtmlXContainer(obj) {
         if (!(this.menu && this.menuId)) return;
         if (document.getElementById(this.menuId).style.display != "none") return;
         this.menuHidden = false;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("show");
+        if (this._doOnAttachMenu) this._doOnAttachMenu("show");
         document.getElementById(this.menuId).style.display = ""
     };
     this.obj.hideMenu = function () {
@@ -2049,13 +2072,13 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.menuId).style.display == "none") return;
         document.getElementById(this.menuId).style.display = "none";
         this.menuHidden = true;
-        if (this._doOnAttachMenu)this._doOnAttachMenu("hide")
+        if (this._doOnAttachMenu) this._doOnAttachMenu("hide")
     };
     this.obj.showToolbar = function () {
         if (!(this.toolbar && this.toolbarId)) return;
         if (document.getElementById(this.toolbarId).style.display != "none") return;
         this.toolbarHidden = false;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("show");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("show");
         document.getElementById(this.toolbarId).style.display = ""
     };
     this.obj.hideToolbar = function () {
@@ -2063,13 +2086,13 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.toolbarId).style.display == "none") return;
         this.toolbarHidden = true;
         document.getElementById(this.toolbarId).style.display = "none";
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("hide")
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("hide")
     };
     this.obj.showStatusBar = function () {
         if (!(this.sb && this.sbId)) return;
         if (document.getElementById(this.sbId).style.display != "none") return;
         this.sbHidden = false;
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("show");
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("show");
         document.getElementById(this.sbId).style.display = ""
     };
     this.obj.hideStatusBar = function () {
@@ -2077,18 +2100,18 @@ function dhtmlXContainer(obj) {
         if (document.getElementById(this.sbId).style.display == "none") return;
         this.sbHidden = true;
         document.getElementById(this.sbId).style.display = "none";
-        if (this._doOnAttachStatusBar)this._doOnAttachStatusBar("hide")
+        if (this._doOnAttachStatusBar) this._doOnAttachStatusBar("hide")
     };
     this.obj._dhxContDestruct = function () {
         this.detachMenu();
         this.detachToolbar();
         this.detachStatusBar();
         this.detachObject(true);
-        if (this.layout)this.layout.unlaod();
-        if (this.accordion)this.accordion.unlaod();
-        if (this.grid)this.grid.destructor();
-        if (this.tree)this.tree.destructor();
-        if (this.tabbar)this.tabbar.destructor();
+        if (this.layout) this.layout.unlaod();
+        if (this.accordion) this.accordion.unlaod();
+        if (this.grid) this.grid.destructor();
+        if (this.tree) this.tree.destructor();
+        if (this.tabbar) this.tabbar.destructor();
         this.layout = null;
         this.accordion = null;
         this.grid = null;
@@ -2116,7 +2139,7 @@ function dhtmlXContainer(obj) {
         this.hideToolbar = null;
         this.showStatusBar = null;
         this.hideStatusBar = null;
-        while (this.dhxcont.mainCont.childNodes.length > 0)this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
+        while (this.dhxcont.mainCont.childNodes.length > 0) this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
         this.dhxcont.mainCont.innerHTML = "";
         this.dhxcont.mainCont = null;
         try {
@@ -2124,7 +2147,7 @@ function dhtmlXContainer(obj) {
         } catch (e) {
         }
         ;
-        while (this.dhxcont.childNodes.length > 0)this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
+        while (this.dhxcont.childNodes.length > 0) this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
         this.dhxcont.innerHTML = "";
         this.dhxcont = null;
         try {
@@ -2133,6 +2156,7 @@ function dhtmlXContainer(obj) {
         }
     }
 };
+
 function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
     this.scriptName = 'dhtmlxcalendar.js';
     this.entObj = document.createElement("DIV");
@@ -2140,7 +2164,8 @@ function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
     this.style = "dhtmlxdblcalendar";
     this.uid = 'sc&dblCal' + Math.round(1000000 * Math.random());
     this.numLoaded = 2;
-    this.options = {isWinHeader: false,
+    this.options = {
+        isWinHeader: false,
         headerText: 'dhtmlxDblCalendarObject',
         headerButtons: '',
 
@@ -2151,7 +2176,7 @@ function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
         msgToday: "Today",
         msgClear: "Clear"
     };
-    if (options)for (x in options)this.options[x] = options[x];
+    if (options) for (x in options) this.options[x] = options[x];
     this.entBox = document.createElement("TABLE");
     this.entBox.cellPadding = "0px";
     this.entBox.cellSpacing = "0px";
@@ -2177,21 +2202,21 @@ function dhtmlxDblCalendarObject(contId, isAutoDraw, options) {
     dhtmlxEventable(this);
     var self = this;
     if (typeof(contId) != 'string') this.con = contId; else this.con = document.getElementById(contId);
-    if (isAutoDraw)this.draw()
+    if (isAutoDraw) this.draw()
 };
 dhtmlXDblCalendarObject = dhtmlxDblCalendarObject;
 dhtmlxDblCalendarObject.prototype.setHeader = function (isVisible, isDrag, btnsOpt) {
     this.leftCalendar.options.isWinHeader = this.options.isWinHeader = isVisible;
     this.leftCalendar.options.isWinDrag = this.options.isWinDrag = isDrag;
-    if (btnsOpt)this.options.headerButtons = this.leftCalendar.options.headerButtons = btnsOpt;
-    if (this.isAutoDraw)this.drawHeader()
+    if (btnsOpt) this.options.headerButtons = this.leftCalendar.options.headerButtons = btnsOpt;
+    if (this.isAutoDraw) this.drawHeader()
 };
 dhtmlxDblCalendarObject.prototype.setYearsRange = function (minYear, maxYear) {
     var cs = [this.leftCalendar, this.rightCalendar];
     for (var ind = 0; ind < cs.length; ind++) {
         cs[ind].options.yearsRange = [parseInt(minYear), parseInt(maxYear)];
         cs[ind].allYears = [];
-        for (var i = minYear; i <= maxYear; i++)cs[ind].allYears.push(i)
+        for (var i = minYear; i <= maxYear; i++) cs[ind].allYears.push(i)
     }
 };
 dhtmlxDblCalendarObject.prototype.show = function () {
@@ -2212,7 +2237,7 @@ dhtmlxDblCalendarObject.prototype.createStructure = function () {
     this.setParent(this.con)
 };
 dhtmlxDblCalendarObject.prototype.draw = function () {
-    if (!this.parent)this.createStructure();
+    if (!this.parent) this.createStructure();
     this.drawHeader();
     this.leftCalendar.draw();
     this.rightCalendar.draw();
@@ -2220,7 +2245,7 @@ dhtmlxDblCalendarObject.prototype.draw = function () {
 };
 dhtmlxDblCalendarObject.prototype.loadUserLanguage = function (lang, userCBfunction) {
     this.numLoaded = 0;
-    if (userCBfunction)this.onLanguageLoaded = userCBfunction;
+    if (userCBfunction) this.onLanguageLoaded = userCBfunction;
     this.leftCalendar.loadUserLanguage(lang, this.languageLoaded);
     this.rightCalendar.loadUserLanguage(lang, this.languageLoaded)
 };
@@ -2228,9 +2253,9 @@ dhtmlxDblCalendarObject.prototype.languageLoaded = function (status) {
     var self = this._dblC;
     self.numLoaded++;
     if (self.numLoaded == 2) {
-        for (param in this.options)self.options[param] = this.options[param];
-        if (this.isAutoDraw)self.drawHeader();
-        if (self.onLanguageLoaded)self.onLanguageLoaded(status)
+        for (param in this.options) self.options[param] = this.options[param];
+        if (this.isAutoDraw) self.drawHeader();
+        if (self.onLanguageLoaded) self.onLanguageLoaded(status)
     }
 };
 dhtmlxDblCalendarObject.prototype.setParent = function (newParent) {
@@ -2246,12 +2271,12 @@ dhtmlxDblCalendarObject.prototype.setOnClickHandler = function (func) {
 dhtmlxDblCalendarObject.prototype.doOnCLeftClick = function (date) {
     date = new Date(date)
     this._dblC.rightCalendar.setSensitive(date, null);
-    if (this._dblC.doOnClick)this._dblC.doOnClick(date, this, "left");
+    if (this._dblC.doOnClick) this._dblC.doOnClick(date, this, "left");
     return true
 };
 dhtmlxDblCalendarObject.prototype.doOnCRightClick = function (date) {
     this._dblC.leftCalendar.setSensitive(null, date);
-    if (this._dblC.doOnClick)this._dblC.doOnClick(date, this, "right");
+    if (this._dblC.doOnClick) this._dblC.doOnClick(date, this, "right");
     return true
 };
 dhtmlxDblCalendarObject.prototype.setSensitive = function () {
@@ -2259,10 +2284,10 @@ dhtmlxDblCalendarObject.prototype.setSensitive = function () {
     this.leftCalendar.setSensitive(this.rightCalendar.date[0], null)
 };
 dhtmlxDblCalendarObject.prototype.minimize = function () {
-    if (!this.winHeader)return;
+    if (!this.winHeader) return;
     var tr = this.winHeader.parentNode.parentNode.nextSibling;
     tr.parentNode.parentNode.style.width = parseInt(tr.parentNode.parentNode.offsetWidth) + 'px';
-    if (tr)tr.style.display = (tr.style.display == 'none') ? 'block' : 'none'
+    if (tr) tr.style.display = (tr.style.display == 'none') ? 'block' : 'none'
 };
 dhtmlxDblCalendarObject.prototype.setDate = function (dateFrom, dateTo) {
     this.leftCalendar.setDate(dateFrom);
@@ -2281,10 +2306,11 @@ dhtmlxDblCalendarObject.prototype.setHolidays = function (dates) {
     this.leftCalendar.setHolidays(dates);
     this.rightCalendar.setHolidays(dates)
 };
+
 function dhtmlxCalendarObject(base, isAutoDraw, options) {
     if (typeof(base) == "object" && !base.tagName) {
         options = {};
-        for (i in base)options [i] = base [i]
+        for (i in base) options [i] = base [i]
     }
     ;
     this.isAutoDraw = base.autoDraw || isAutoDraw || false;
@@ -2323,7 +2349,8 @@ function dhtmlxCalendarObject(base, isAutoDraw, options) {
     this.useIframe = true;
     this._c = this;
     dhtmlxEventable(this);
-    this.options = {btnPrev: "&laquo;",
+    this.options = {
+        btnPrev: "&laquo;",
         btnBgPrev: null,
         btnNext: "&raquo;",
         btnBgNext: null,
@@ -2339,7 +2366,8 @@ function dhtmlxCalendarObject(base, isAutoDraw, options) {
 
         isWinDrag: true
     };
-    defLeng = {langname: 'en-us',
+    defLeng = {
+        langname: 'en-us',
         dateformat: '%Y-%m-%d',
         monthesFNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         monthesSNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -2352,172 +2380,173 @@ function dhtmlxCalendarObject(base, isAutoDraw, options) {
         msgToday: "Today",
         msgClear: "Clear"
     };
-    if (!window.dhtmlxCalendarLangModules)window.dhtmlxCalendarLangModules = {};
+    if (!window.dhtmlxCalendarLangModules) window.dhtmlxCalendarLangModules = {};
     window.dhtmlxCalendarLangModules['en-us'] = defLeng;
-    if (window.dhtmlxCalendarObjects)window.dhtmlxCalendarObjects[window.dhtmlxCalendarObjects.length] = this; else window.dhtmlxCalendarObjects = [this];
+    if (window.dhtmlxCalendarObjects) window.dhtmlxCalendarObjects[window.dhtmlxCalendarObjects.length] = this; else window.dhtmlxCalendarObjects = [this];
     dhtmlxEvent(document.body, "click", function (ev) {
         for (cal in window.dhtmlxCalendarObjects) {
             var wCal = window.dhtmlxCalendarObjects[cal];
-            if (wCal.con[0].nodeName == 'INPUT')wCal.hide()
+            if (wCal.con[0].nodeName == 'INPUT') wCal.hide()
         }
     });
-    for (lg in defLeng)this.options[lg] = defLeng[lg];
-    if (options)for (param in options)this.options[param] = options[param];
+    for (lg in defLeng) this.options[lg] = defLeng[lg];
+    if (options) for (param in options) this.options[param] = options[param];
     this.loadUserLanguage();
-    if (options)for (param in options)this.options[param] = options[param];
+    if (options) for (param in options) this.options[param] = options[param];
     this.allYears = Array();
     with (this.options)
-        for (var i = yearsRange[0]; i <= yearsRange[1]; i++)this.allYears.push(i);
-    if (isAutoDraw !== false)this.draw(options);
+        for (var i = yearsRange[0]; i <= yearsRange[1]; i++) this.allYears.push(i);
+    if (isAutoDraw !== false) this.draw(options);
     return this
 };
 dhtmlXCalendarObject = dhtmlxCalendarObject;
-dhtmlxCalendarObject.prototype = {createStructure: function () {
-    var self = this;
-    if (!this.entObj.className)this.setSkin(this.skinName);
-    this.entObj.style.position = "relative";
-    if (this.options.isWinHeader) {
-        this.winHeader = document.createElement('DIV');
-        this.entObj.appendChild(this.winHeader)
-    }
-    ;
-    this.entBox = document.createElement("TABLE");
-    this.entBox.className = "entbox";
-    with (this.entBox) {
-        cellPadding = "0px";
-        cellSpacing = "0px";
-        width = '100%'
-    }
-    ;
-    this.entObj.appendChild(this.entBox);
-    var monthBox = this.entBox.insertRow(0).insertCell(0);
-    with (this.monthPan) {
-        cellPadding = "0px";
-        cellSpacing = "0px";
-        width = '100%';
-        align = 'center'
-    }
-    ;
-    this.monthPan.className = "dxcalmonth";
-    monthBox.appendChild(this.monthPan);
-    var dlabelBox = this.entBox.insertRow(1).insertCell(0);
-    dlabelBox.appendChild(this.dlabelPan);
-    with (this.dlabelPan) {
-        cellPadding = "0px";
-        cellSpacing = "0px";
-        width = '100%';
-        align = 'center'
-    }
-    ;
-    this.dlabelPan.className = "dxcaldlabel";
-    var daysBox = this.entBox.insertRow(2).insertCell(0);
-    daysBox.appendChild(this.daysPan);
-    with (this.daysPan) {
-        cellPadding = "1px";
-        cellSpacing = "0px";
-        width = '100%';
-        align = 'center'
-    }
-    ;
-    if (_isIE || _isKHTML)this.daysPan.className = "dxcaldays_ie"; else
-        this.daysPan.className = "dxcaldays";
-    this.daysPan.onmousemove = function (e) {
-        self.doHotKeys(e)
-    };
-    this.daysPan.onmouseout = function () {
-        self.endHotKeys()
-    };
-    if (typeof(this.contId) != 'string') {
-        if (!this.contId.nodeName) {
-            for (i in this.contId) {
-                this.con [i] = document.getElementById(this.contId [i]);
-                this.selDate [i] = this.cutTime(new Date());
-                this.conInd [this.contId [i]] = i
+dhtmlxCalendarObject.prototype = {
+    createStructure: function () {
+        var self = this;
+        if (!this.entObj.className) this.setSkin(this.skinName);
+        this.entObj.style.position = "relative";
+        if (this.options.isWinHeader) {
+            this.winHeader = document.createElement('DIV');
+            this.entObj.appendChild(this.winHeader)
+        }
+        ;
+        this.entBox = document.createElement("TABLE");
+        this.entBox.className = "entbox";
+        with (this.entBox) {
+            cellPadding = "0px";
+            cellSpacing = "0px";
+            width = '100%'
+        }
+        ;
+        this.entObj.appendChild(this.entBox);
+        var monthBox = this.entBox.insertRow(0).insertCell(0);
+        with (this.monthPan) {
+            cellPadding = "0px";
+            cellSpacing = "0px";
+            width = '100%';
+            align = 'center'
+        }
+        ;
+        this.monthPan.className = "dxcalmonth";
+        monthBox.appendChild(this.monthPan);
+        var dlabelBox = this.entBox.insertRow(1).insertCell(0);
+        dlabelBox.appendChild(this.dlabelPan);
+        with (this.dlabelPan) {
+            cellPadding = "0px";
+            cellSpacing = "0px";
+            width = '100%';
+            align = 'center'
+        }
+        ;
+        this.dlabelPan.className = "dxcaldlabel";
+        var daysBox = this.entBox.insertRow(2).insertCell(0);
+        daysBox.appendChild(this.daysPan);
+        with (this.daysPan) {
+            cellPadding = "1px";
+            cellSpacing = "0px";
+            width = '100%';
+            align = 'center'
+        }
+        ;
+        if (_isIE || _isKHTML) this.daysPan.className = "dxcaldays_ie"; else
+            this.daysPan.className = "dxcaldays";
+        this.daysPan.onmousemove = function (e) {
+            self.doHotKeys(e)
+        };
+        this.daysPan.onmouseout = function () {
+            self.endHotKeys()
+        };
+        if (typeof(this.contId) != 'string') {
+            if (!this.contId.nodeName) {
+                for (i in this.contId) {
+                    this.con [i] = document.getElementById(this.contId [i]);
+                    this.selDate [i] = this.cutTime(new Date());
+                    this.conInd [this.contId [i]] = i
+                }
+            } else {
+                this.con [0] = this.contId;
+                this.conInd [this.contId.id] = 0
             }
         } else {
-            this.con [0] = this.contId;
-            this.conInd [this.contId.id] = 0
-        }
-    } else {
-        this.con [0] = document.getElementById(this.contId);
-        this.conInd [this.contId] = 0
-    }
-    ;
-    this.activeCon = this.con[0];
-    if (this.con[0].nodeName == 'INPUT') {
-        var div = document.createElement('DIV');
-        with (div.style) {
-            position = 'absolute';
-            display = 'none';
-            zIndex = "99"
+            this.con [0] = document.getElementById(this.contId);
+            this.conInd [this.contId] = 0
         }
         ;
-        this.setParent(div);
-        document.body.appendChild(div);
-        conOnclick = function (e) {
-            if (self.isVisible())
-                self.hide()
-            else {
-                if (self.activeCon != self.con[self._activeConInd(this.id)]) {
-                    self.activeCon = self.con[self.activeConInd];
-                    var val = self.activeCon.value.split(" ");
-                    if (self.time)self.setFormatedTime(null, val [1]);
-                    self.setDate(self.getFormatedDate(val [0]))
-                }
-                ;
-                self.show(this.id)
+        this.activeCon = this.con[0];
+        if (this.con[0].nodeName == 'INPUT') {
+            var div = document.createElement('DIV');
+            with (div.style) {
+                position = 'absolute';
+                display = 'none';
+                zIndex = "99"
             }
             ;
-            if (this.id != self.activeCon.id)self.show(this.id);
-            e = (e || event);
-            (e || event).cancelBubble = true
-        };
-        this.doOnClick = function (date) {
-            self.hide();
-            self.activeCon.focus();
-            return true
-        };
-        conOnkeydown = function (e) {
-            if ((e || window.event).keyCode == 27)
-                self.hide(); else if ((e || window.event).keyCode == 13)
-                self.show()
-        };
-        for (i in this.con) {
-            this.con [i].onclick = conOnclick;
-            this.con [i].onkeydown = conOnkeydown
-        }
-    } else this.setParent(this.con [0]);
-    if (_isIE && this.useIframe) {
-        if (this.parent.style.zIndex == 0) {
-            this.parent.style.zIndex = 100
+            this.setParent(div);
+            document.body.appendChild(div);
+            conOnclick = function (e) {
+                if (self.isVisible())
+                    self.hide()
+                else {
+                    if (self.activeCon != self.con[self._activeConInd(this.id)]) {
+                        self.activeCon = self.con[self.activeConInd];
+                        var val = self.activeCon.value.split(" ");
+                        if (self.time) self.setFormatedTime(null, val [1]);
+                        self.setDate(self.getFormatedDate(val [0]))
+                    }
+                    ;
+                    self.show(this.id)
+                }
+                ;
+                if (this.id != self.activeCon.id) self.show(this.id);
+                e = (e || event);
+                (e || event).cancelBubble = true
+            };
+            this.doOnClick = function (date) {
+                self.hide();
+                self.activeCon.focus();
+                return true
+            };
+            conOnkeydown = function (e) {
+                if ((e || window.event).keyCode == 27)
+                    self.hide(); else if ((e || window.event).keyCode == 13)
+                    self.show()
+            };
+            for (i in this.con) {
+                this.con [i].onclick = conOnclick;
+                this.con [i].onkeydown = conOnkeydown
+            }
+        } else this.setParent(this.con [0]);
+        if (_isIE && this.useIframe) {
+            if (this.parent.style.zIndex == 0) {
+                this.parent.style.zIndex = 100
+            }
+            ;
+            if (this.ifr == undefined && this._dblC == undefined) {
+                this.ifr = document.createElement("IFRAME");
+                this.ifr.style.position = "absolute";
+                this.ifr.style.zIndex = 1;
+                this.ifr.frameBorder = "no";
+                this.ifr.style.top = this.entObj.offsetTop + 'px';
+                this.ifr.style.left = this.entObj.offsetLeft + 'px';
+                this.ifr.scrolling = 'no';
+                this.ifr.style.display = this.parent.style.display;
+                this.ifr.className = this.style + (this.skinName ? '_' : "") + this.skinName + "_ifr";
+                this.parent.appendChild(this.ifr)
+            }
         }
         ;
-        if (this.ifr == undefined && this._dblC == undefined) {
-            this.ifr = document.createElement("IFRAME");
-            this.ifr.style.position = "absolute";
-            this.ifr.style.zIndex = 1;
-            this.ifr.frameBorder = "no";
-            this.ifr.style.top = this.entObj.offsetTop + 'px';
-            this.ifr.style.left = this.entObj.offsetLeft + 'px';
-            this.ifr.scrolling = 'no';
-            this.ifr.style.display = this.parent.style.display;
-            this.ifr.className = this.style + (this.skinName ? '_' : "") + this.skinName + "_ifr";
-            this.parent.appendChild(this.ifr)
-        }
-    }
-    ;
-    this.entObj.onclick = function (e) {
-        e = e || event;
-        if (e.stopPropagation)e.stopPropagation(); else e.cancelBubble = true
-    };
-    if (!this.entObj.className)this.setSkin(this.skinName)
-},
+        this.entObj.onclick = function (e) {
+            e = e || event;
+            if (e.stopPropagation) e.stopPropagation(); else e.cancelBubble = true
+        };
+        if (!this.entObj.className) this.setSkin(this.skinName)
+    },
 
 
     drawHeader: function () {
         if (this._dblC
             || !this.options.isWinHeader
-            || !this.winHeader)return
+            || !this.winHeader) return
         var self = this;
         while (this.winHeader.hasChildNodes())
             this.winHeader.removeChild(this.winHeader.firstChild);
@@ -2647,7 +2676,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         cMonth.appendChild(this.planeMonth);
         if (this.options.isMonthEditable) {
             this.planeMonth.style.cursor = 'pointer';
-            this.editorMonth = new dhtmlxRichSelector({nodeBefore: this.planeMonth,
+            this.editorMonth = new dhtmlxRichSelector({
+                nodeBefore: this.planeMonth,
                 valueList: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
                 titleList: this.options.monthesFNames,
                 activeValue: this.options.monthesFNames[date.getMonth()],
@@ -2666,7 +2696,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         cYear.appendChild(this.planeYear);
         if (this.options.isYearEditable) {
             this.planeYear.style.cursor = 'pointer';
-            this.editorYear = new dhtmlxRichSelector({nodeBefore: this.planeYear,
+            this.editorYear = new dhtmlxRichSelector({
+                nodeBefore: this.planeYear,
                 valueList: this.allYears,
                 titleList: this.allYears,
                 activeValue: date.getFullYear(),
@@ -2689,7 +2720,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                 (this.weekCells [i] = row.insertCell(i)).appendChild(document.createTextNode(this.getDayName(i)))
             }
         } else {
-            for (var i = 0; i < 7; i++)this.weekCells[i].childNodes [0].nodeValue = this.getDayName(i)
+            for (var i = 0; i < 7; i++) this.weekCells[i].childNodes [0].nodeValue = this.getDayName(i)
         }
     },
 
@@ -2711,7 +2742,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         var selectedDate = this.selDate[this.activeConInd].toDateString();
         tempDate.setDate(1);
         var day1 = (tempDate.getDay() - this.options.weekstart) % 7;
-        if (day1 <= 0)day1 += 7;
+        if (day1 <= 0) day1 += 7;
         tempDate.setDate(-day1);
         tempDate.setDate(tempDate.getDate() + 1);
         if (tempDate.getDate() < tempDate.getDay())
@@ -2734,7 +2765,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                     var c = false;
                     for (var j = 0; j < this.insensitiveDates.length; j++) {
                         var s = /\.|\-/.exec(this.insensitiveDates[j])
-                        if (s)var f = (this.insensitiveDates[j].split(s).length == 2 ? '%m' + s + '%d' : '%Y' + s + '%m' + s + '%d');
+                        if (s) var f = (this.insensitiveDates[j].split(s).length == 2 ? '%m' + s + '%d' : '%Y' + s + '%m' + s + '%d');
                         if (s && this.getFormatedDate(f, tempDate) == this.insensitiveDates[j] || tempDate.getDay() == this.insensitiveDates[j]) {
                             this.addClass(cell, "insensitive");
                             tempDate.setDate(tempDate.getDate() + 1);
@@ -2743,7 +2774,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                         }
                     }
                     ;
-                    if (c)continue
+                    if (c) continue
                 }
                 ;
                 if (this.sensitiveFrom && this.sensitiveFrom instanceof Array) {
@@ -2778,7 +2809,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                     this.addClass(cell, "selected")
                 }
                 ;
-                if (this.holidays)for (var j = 0; j < this.holidays.length; j++) {
+                if (this.holidays) for (var j = 0; j < this.holidays.length; j++) {
                     var s = /\.|\-/.exec(this.holidays[j]);
                     var f = (this.holidays[j].split(s).length == 2 ? '%m' + s + '%d' : '%Y' + s + '%m' + s + '%d');
                     if (this.getFormatedDate(f, tempDate) == this.holidays[j])
@@ -2799,7 +2830,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
 
     draw: function () {
-        if (!this.parent)this.createStructure();
+        if (!this.parent) this.createStructure();
         var self = this;
         if (this.loadingLanguage) {
             setTimeout(function () {
@@ -2819,7 +2850,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
 
     loadUserLanguage: function (language, userCBfunction) {
-        if (userCBfunction)this.onLanguageLoaded = userCBfunction;
+        if (userCBfunction) this.onLanguageLoaded = userCBfunction;
         if (!language) {
             language = "en-us"
         }
@@ -2837,14 +2868,14 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         ;
         var __lm = window.dhtmlxCalendarLangModules;
         if (__lm[language]) {
-            for (lg in __lm[language])this.options[lg] = __lm[language][lg];
+            for (lg in __lm[language]) this.options[lg] = __lm[language][lg];
             this.loadUserLanguageCallback(true);
             return
         }
         ;
         var src, path = null;
         var scripts = document.getElementsByTagName('SCRIPT');
-        for (var i = 0; i < scripts.length; i++)if (src = scripts[i].getAttribute('src'))
+        for (var i = 0; i < scripts.length; i++) if (src = scripts[i].getAttribute('src'))
             if (src.indexOf(this.scriptName) >= 0) {
                 path = src.substr(0, src.indexOf(this.scriptName));
                 break
@@ -2857,8 +2888,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         ;
         this.options.langname = language;
         var langPath = path + 'lang/' + language + '.js';
-        for (var i = 0; i < scripts.length; i++)if (src = scripts[i].getAttribute('src'))
-            if (src == langPath)return;
+        for (var i = 0; i < scripts.length; i++) if (src = scripts[i].getAttribute('src'))
+            if (src == langPath) return;
         var script = document.createElement('SCRIPT');
         script.setAttribute('language', "Java-Script");
         script.setAttribute('type', "text/javascript");
@@ -2868,7 +2899,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
     loadUserLanguageCallback: function (status) {
         this.loadingLanguage = null;
-        if (this.isAutoDraw)this.draw();
+        if (this.isAutoDraw) this.draw();
         if (this.onLanguageLoaded && (typeof(this.onLanguageLoaded) == 'function'))
             this.onLanguageLoaded(status)
     },
@@ -2877,7 +2908,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         var __c = window.dhtmlxCalendarObjects;
         for (var i = 0; i < __c.length; i++) {
             if (__c[i].loadingLanguage == langModule.langname) {
-                for (lg in langModule)__c[i].options[lg] = langModule[lg];
+                for (lg in langModule) __c[i].options[lg] = langModule[lg];
                 __c[i].loadUserLanguageCallback(true)
             }
         }
@@ -2902,9 +2933,9 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
             var aLeft = getAbsoluteLeft(this.activeCon);
             var aTop = getAbsoluteTop(this.activeCon) - (this.activeCon.parentNode.scrollTop);
             ;
-            if (aTop + this.parent.offsetHeight > docHeight)this.parent.style.top = aTop - this.parent.offsetHeight + this.activeCon.offsetHeight + 'px'; else
+            if (aTop + this.parent.offsetHeight > docHeight) this.parent.style.top = aTop - this.parent.offsetHeight + this.activeCon.offsetHeight + 'px'; else
                 this.parent.style.top = aTop + 'px';
-            if (aLeft + this.parent.offsetWidth + this.activeCon.offsetWidth > docWidth)this.parent.style.left = aLeft + 'px'; else
+            if (aLeft + this.parent.offsetWidth + this.activeCon.offsetWidth > docWidth) this.parent.style.left = aLeft + 'px'; else
                 this.parent.style.left = aLeft + this.activeCon.offsetWidth + 'px'
         }
         ;
@@ -2926,8 +2957,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
     hide: function () {
         this.parent.style.display = 'none';
-        if (this.ifr != undefined)this.ifr.style.display = 'none';
-        if (this.time)this.tp.hide();
+        if (this.ifr != undefined) this.ifr.style.display = 'none';
+        if (this.time) this.tp.hide();
         return this
     },
 
@@ -2955,7 +2986,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         tmpDate = date;
         conId = this._activeConInd(conId);
         this.activeCon = this.con [conId];
-        if (typeof date != "Object")date = this.setFormatedDate(null, tmpDate);
+        if (typeof date != "Object") date = this.setFormatedDate(null, tmpDate);
         if (isNaN(date))
             date = new Date(tmpDate);
         if (!isNaN(date)) {
@@ -2967,7 +2998,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
             this.draw()
         }
         ;
-        if (this.activeCon.nodeName == 'INPUT')this.activeCon.value = this.getFormatedDate(this.options.dateformat, date) + (this.time ? " " + this.getFormatedTime() : "")
+        if (this.activeCon.nodeName == 'INPUT') this.activeCon.value = this.getFormatedDate(this.options.dateformat, date) + (this.time ? " " + this.getFormatedTime() : "")
     },
 
     addClass: function (obj, styleName) {
@@ -2988,22 +3019,22 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         this.skinName = newSkin;
         var mode = "";
         mode = (this.minimized
-            ? "_mini"
-            : (this.time
-            ? "_long"
-            : (this.options.isWinHeader
-            ? "_maxi"
-            : ""
-            )
-            )
-            );
+                ? "_mini"
+                : (this.time
+                        ? "_long"
+                        : (this.options.isWinHeader
+                                ? "_maxi"
+                                : ""
+                        )
+                )
+        );
         this.entObj.className = this.style + (newSkin ? '_' + newSkin : '');
-        if (mode)this.entObj.className += " " + this.entObj.className + mode;
+        if (mode) this.entObj.className += " " + this.entObj.className + mode;
         if (this.ifr != undefined) {
             this.ifr.className = this.style + (newSkin ? '_' + newSkin : '') + mode + "_ifr"
         }
         ;
-        if (this.time)(this.isVisible() && !this.minimized) ? this.tp.show() : this.tp.hide()
+        if (this.time) (this.isVisible() && !this.minimized) ? this.tp.show() : this.tp.hide()
     },
 
 
@@ -3017,7 +3048,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         date.setDate(1);
         date.setMonth(month = date.getMonth() + 1);
         this.callEvent("onChangeMonth", [(month + 1 > 12 ? 1 : month + 1), month || 12]);
-        if (this.isAutoDraw)this.draw()
+        if (this.isAutoDraw) this.draw()
     },
 
 
@@ -3026,7 +3057,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         date.setDate(1);
         date.setMonth(month = date.getMonth() - 1);
         this.callEvent("onChangeMonth", [month + 1 || 12, month + 2 > 12 ? 1 : (month + 2 || 12)]);
-        if (this.isAutoDraw)this.draw()
+        if (this.isAutoDraw) this.draw()
     },
 
     setOnClickHandler: function (func) {
@@ -3035,8 +3066,8 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
 
     getFormatedDate: function (dateformat, date, conInd) {
-        if (!dateformat)dateformat = this.options.dateformat
-        if (!date)date = this.selDate[this._activeConInd(conInd)];
+        if (!dateformat) dateformat = this.options.dateformat
+        if (!date) date = this.selDate[this._activeConInd(conInd)];
         date = new Date(date);
         var out = '';
         var plain = true;
@@ -3108,12 +3139,13 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
             self.time.setFormatedTIme(null, date.split(" ")[1])
         }
         ;
-        if (!dateformatarg)dateformatarg = this.options.dateformat;
+        if (!dateformatarg) dateformatarg = this.options.dateformat;
         date = date.split(" ")[0];
+
         function parseMonth(val) {
             var tmpAr = new Array(this.options.monthesSNames, this.options.monthesFNames);
             for (var j = 0; j < tmpAr.length; j++) {
-                for (var i = 0; i < tmpAr[j].length; i++)if (tmpAr[j][i].indexOf(val) == 0)
+                for (var i = 0; i < tmpAr[j].length; i++) if (tmpAr[j][i].indexOf(val) == 0)
                     return i
             }
             ;
@@ -3128,10 +3160,10 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                 var _nextpc = dateformatarg.indexOf("%", i + 1);
                 var _nextDelim = dateformatarg.substr(i + 2, _nextpc - i - 1 - 1);
                 var _nDelimInDatePos = date.indexOf(_nextDelim, j);
-                if (_nextDelim == "")_nDelimInDatePos = date.length
-                if (_nDelimInDatePos == -1)return null;
+                if (_nextDelim == "") _nDelimInDatePos = date.length
+                if (_nDelimInDatePos == -1) return null;
                 var value = date.substr(j, _nDelimInDatePos - j);
-                if (_cd != 'M' && _cd != 'b')value -= 0;
+                if (_cd != 'M' && _cd != 'b') value -= 0;
                 j = _nDelimInDatePos + _nextDelim.length
                 switch (_cd) {
                     case 'd':
@@ -3144,12 +3176,12 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
                         break;
                     case "M":
                         var val = parseMonth.call(this, value);
-                        if (val != -1)outputDate.setMonth(parseFloat(val)); else
+                        if (val != -1) outputDate.setMonth(parseFloat(val)); else
                             return null;
                         break;
                     case "b":
                         var val = parseMonth.call(this, value);
-                        if (val != -1)outputDate.setMonth(parseFloat(val)); else
+                        if (val != -1) outputDate.setMonth(parseFloat(val)); else
                             return null;
                         break;
                     case 'Y':
@@ -3172,15 +3204,15 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
 
     isWeekend: function (k) {
         var q = k + this.options.weekstart;
-        if (q > 6)q -= 7;
-        for (var i = 0; i < this.options.weekend.length; i++)if (this.options.weekend[i] == q)return true;
+        if (q > 6) q -= 7;
+        for (var i = 0; i < this.options.weekend.length; i++) if (this.options.weekend[i] == q) return true;
         return false
     },
 
 
     getDayName: function (k) {
         var q = k + this.options.weekstart;
-        if (q > 6)q = q - 7;
+        if (q > 6) q = q - 7;
         return this.options.daysSNames[q]
     },
 
@@ -3194,7 +3226,7 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         if (cell.className.toString().indexOf('insensitive') >= 0) {
             this.endHotKeys()
         } else {
-            if (this.hotCell)this.resetHotClass(this.hotCell);
+            if (this.hotCell) this.resetHotClass(this.hotCell);
             this.addClass(cell, 'hover');
             this.hotCell = cell
         }
@@ -3207,13 +3239,15 @@ dhtmlxCalendarObject.prototype = {createStructure: function () {
         }
     },
     _activeConInd: function (ind) {
-        if (!this.parent)this.createStructure();
+        if (!this.parent) this.createStructure();
         return (this.activeConInd = (this.conInd[ind] == 0 ? '0' : this.conInd[ind]) || (ind == 0 ? '0' : ind) || this.conInd[this.activeCon.id] || 0)
-    }};
+    }
+};
+
 function dhtmlxRichSelector(parametres) {
-    for (x in parametres)this[x] = parametres[x];
+    for (x in parametres) this[x] = parametres[x];
     this.initValue = this.activeValue;
-    if (!this.selectorSize)this.selectorSize = 7;
+    if (!this.selectorSize) this.selectorSize = 7;
     var self = this;
     this.blurTimer = null;
     this.nodeBefore.onclick = function () {
@@ -3228,7 +3262,7 @@ function dhtmlxRichSelector(parametres) {
     this.selector = document.createElement('SELECT');
     this.selector.size = this.selectorSize;
     this.selector.className = 'dhtmlxRichSelector';
-    if (this.valueList)for (var i = 0; i < this.valueList.length; i++)this.selector.options[i] = new Option(this.titleList[i], this.valueList[i], false, false);
+    if (this.valueList) for (var i = 0; i < this.valueList.length; i++) this.selector.options[i] = new Option(this.titleList[i], this.valueList[i], false, false);
     this.selector._s = this;
     this.selector.onfocus = this.onFocus;
     this.selector.onblur = this.onBlur;
@@ -3240,22 +3274,22 @@ function dhtmlxRichSelector(parametres) {
     this.selector.getIndexByValue = function (Value, isFull) {
         var Select = this;
         Value = Value.toString().toUpperCase();
-        if (!isFull)isFull = false;
+        if (!isFull) isFull = false;
         for (var i = 0; i < Select.length; i++) {
             var i_value = Select[i].text.toUpperCase();
             if (isFull) {
-                if (i_value == Value)return i
+                if (i_value == Value) return i
             } else {
                 if (i_value.indexOf(Value) == 0) return i
             }
         }
         ;
         if (Select._s.isOrderedList) {
-            if (Select._s.isNumbersList)if (isNaN(Value)) return -1;
+            if (Select._s.isNumbersList) if (isNaN(Value)) return -1;
             i_value = Select[0].text.substring(0, Value.length).toUpperCase();
-            if (i_value > Value)return 0;
+            if (i_value > Value) return 0;
             i_value = Select[Select.length - 1].text.substring(0, Value.length);
-            if (i_value < Value)return Select.length - 1
+            if (i_value < Value) return Select.length - 1
         }
         ;
         return -1
@@ -3309,13 +3343,13 @@ dhtmlxRichSelector.prototype.onFocus = function () {
         self.blurTimer = null
     }
     ;
-    if (this === this._s.selector)self.editor.focus()
+    if (this === this._s.selector) self.editor.focus()
 };
 dhtmlxCalendarObject.prototype.setHeader = function (isVisible, isDrag, btnsOpt) {
     with (this.options) {
         isWinHeader = isVisible;
         isWinDrag = isDrag;
-        if (btnsOpt)headerButtons = btnsOpt
+        if (btnsOpt) headerButtons = btnsOpt
     }
     ;
     this.setSkin(this.skinName)
@@ -3323,7 +3357,7 @@ dhtmlxCalendarObject.prototype.setHeader = function (isVisible, isDrag, btnsOpt)
 dhtmlxCalendarObject.prototype.setYearsRange = function (minYear, maxYear) {
     this.options.yearsRange = [parseInt(minYear), parseInt(maxYear)];
     this.allYears = [];
-    for (var i = minYear; i <= maxYear; i++)this.allYears.push(i)
+    for (var i = minYear; i <= maxYear; i++) this.allYears.push(i)
 };
 dhtmlxCalendarObject.prototype.startDrag = function (e) {
     e = e || event;
@@ -3386,7 +3420,7 @@ dhtmlxCalendarObject.prototype.stopDrag = function (e) {
     this.dragging = false
 };
 dhtmlxCalendarObject.prototype.minimize = function () {
-    if (!this.winHeader)return;
+    if (!this.winHeader) return;
     this.minimized = !this.minimized;
     this.entBox.style.display = (!this.minimized) ? '' : 'none';
     this.setSkin(this.skinName)
@@ -3429,13 +3463,13 @@ dhtmlxCalendarObject.prototype.setPosition = function (argA, argB, argC) {
         this.ifr.style.top = '0px'
     }
     ;
-    if (this.time)this.tp.setPosition(getAbsoluteLeft(this.parent) + 30, getAbsoluteTop(this.parent) + 160)
+    if (this.time) this.tp.setPosition(getAbsoluteLeft(this.parent) + 30, getAbsoluteTop(this.parent) + 160)
 };
 dhtmlxCalendarObject.prototype.close = function (func) {
     this.hide()
 };
 dhtmlxCalendarObject.prototype.getPosition = function (oNode, pNode) {
-    if (!pNode)var pNode = document.body
+    if (!pNode) var pNode = document.body
     var oCurrentNode = oNode;
     var iLeft = 0;
     var iTop = 0;
@@ -3447,8 +3481,8 @@ dhtmlxCalendarObject.prototype.getPosition = function (oNode, pNode) {
     ;
     if (pNode == document.body) {
         if (_isIE) {
-            if (document.documentElement.scrollTop)iTop += document.documentElement.scrollTop;
-            if (document.documentElement.scrollLeft)iLeft += document.documentElement.scrollLeft
+            if (document.documentElement.scrollTop) iTop += document.documentElement.scrollTop;
+            if (document.documentElement.scrollLeft) iLeft += document.documentElement.scrollLeft
         } else if (!_isFF) {
             iLeft += document.body.offsetLeft;
             iTop += document.body.offsetTop
@@ -3458,32 +3492,32 @@ dhtmlxCalendarObject.prototype.getPosition = function (oNode, pNode) {
     return new Array(iLeft, iTop)
 };
 dhtmlxCalendarObject.prototype.setSensitive = function (fromDate, toDate) {
-    if (fromDate)if (fromDate instanceof Date) {
+    if (fromDate) if (fromDate instanceof Date) {
         this.sensitiveFrom = this.cutTime(fromDate)
     } else {
         this.sensitiveFrom = fromDate.toString().split(',')
     }
     ;
-    if (toDate)this.sensitiveTo = this.cutTime(toDate);
-    if (this.isAutoDraw)this.draw()
+    if (toDate) this.sensitiveTo = this.cutTime(toDate);
+    if (this.isAutoDraw) this.draw()
 };
 dhtmlxCalendarObject.prototype.setHolidays = function (dates) {
     this.holidays = dates.toString().split(",");
-    if (this.isAutoDraw)this.draw()
+    if (this.isAutoDraw) this.draw()
 };
 dhtmlxCalendarObject.prototype.onChangeMonth = function (func) {
     this.attachEvent("onChangeMonth", func)
 };
 dhtmlxCalendarObject.prototype.setInsensitiveDates = function (dates) {
     this.insensitiveDates = dates.toString().split(",");
-    if (this.isAutoDraw)this.draw()
+    if (this.isAutoDraw) this.draw()
 };
 dhtmlxCalendarObject.prototype.enableTime = function (mode) {
     if (this.time = mode) {
         this.tp = new dhtmlXTimePicker();
         this.tp.setPosition(getAbsoluteLeft(this.parent) + 30, getAbsoluteTop(this.parent) + 160);
-        for (m in dhtmlXTimePicker.prototype)(function (m) {
-            if (!dhtmlxCalendarObject.prototype [m])dhtmlxCalendarObject.prototype [m] = function () {
+        for (m in dhtmlXTimePicker.prototype) (function (m) {
+            if (!dhtmlxCalendarObject.prototype [m]) dhtmlxCalendarObject.prototype [m] = function () {
                 return this.tp[m].apply(this.tp, arguments)
             }
         })(m)
@@ -3508,6 +3542,7 @@ dhtmlxCalendarObject.prototype.disableIESelectFix = function (mode) {
         this.ifr = null
     }
 };
+
 function dhtmlXColorPickerInput(container) {
     if (typeof(container) != "object")
         container = document.getElementById(container);
@@ -3535,12 +3570,13 @@ function dhtmlXColorPickerInput(container) {
     }
     ;
     var z2 = new dhtmlXColorPicker(null, cs, cc, true, cv);
-    if (sc)z2.setColor(sc);
+    if (sc) z2.setColor(sc);
     z2.linkToObjects = [k, n, n];
     return z2
 };
+
 function dhtmlXColorPicker(container, isClickOnly, customColors, hide, fullview) {
-    if (document.all)try {
+    if (document.all) try {
         document.execCommand("BackgroundImageCache", false, true)
     } catch (e) {
     }
@@ -3550,7 +3586,7 @@ function dhtmlXColorPicker(container, isClickOnly, customColors, hide, fullview)
         container = document.createElement("DIV");
         container.style.position = "absolute";
         var child = document.body.lastChild;
-        while (child.lastChild && child.lastChild.nodeType == 1)child = child.lastChild;
+        while (child.lastChild && child.lastChild.nodeType == 1) child = child.lastChild;
         child.parentNode.insertBefore(container, child);
         container._dhx_remove = true
     }
@@ -3593,12 +3629,13 @@ function dhtmlXColorPicker(container, isClickOnly, customColors, hide, fullview)
         window.cs_dechex = new Array();
         for (var i = 0; i < 256; i++) {
             var retval = hexDigit[i >> 4].toString() + hexDigit[i & 15].toString();
-            if (retval.length < 2)retval = '0' + retval;
+            if (retval.length < 2) retval = '0' + retval;
             window.cs_dechex[i] = retval
         }
     }
     ;
-    defLeng = {langname: 'en-us',
+    defLeng = {
+        langname: 'en-us',
         labelHue: "Hue",
         labelSat: "Sat",
         labelLum: "Lum",
@@ -3609,8 +3646,8 @@ function dhtmlXColorPicker(container, isClickOnly, customColors, hide, fullview)
         btnSelect: "Select",
         btnCancel: "Cancel"
     };
-    if (window.dhtmlxColorPickerObjects)window.dhtmlxColorPickerObjects[window.dhtmlxColorPickerObjects.length] = this; else window.dhtmlxColorPickerObjects = [this];
-    if (!window.dhtmlxColorPickerLangModules)window.dhtmlxColorPickerLangModules = {};
+    if (window.dhtmlxColorPickerObjects) window.dhtmlxColorPickerObjects[window.dhtmlxColorPickerObjects.length] = this; else window.dhtmlxColorPickerObjects = [this];
+    if (!window.dhtmlxColorPickerLangModules) window.dhtmlxColorPickerLangModules = {};
     window.dhtmlxColorPickerLangModules['en-us'] = defLeng;
     return this
 };
@@ -3679,11 +3716,11 @@ dhtmlXColorPicker.prototype.generate = function () {
         html += "</div>"
     }
     ;
-    if (!this.fullview)this.container.style.width = "252px"; else
+    if (!this.fullview) this.container.style.width = "252px"; else
         this.container.style.width = "320px";
     this.container.innerHTML = html;
     this._initCsIdElement();
-    if (!this.fullview)this.elements['cs_SelectorDiv'].style.backgroundImage = 'url(' + (this.imgURL || "") + 'colormini.png)'; else
+    if (!this.fullview) this.elements['cs_SelectorDiv'].style.backgroundImage = 'url(' + (this.imgURL || "") + 'colormini.png)'; else
         this.elements['cs_SelectorDiv'].style.backgroundImage = 'url(' + (this.imgURL || "") + 'color.png)';
     this.elements['cs_SelectorDiv'].z = this;
     this.elements['cs_LumSelect'].z = this;
@@ -3692,13 +3729,13 @@ dhtmlXColorPicker.prototype.generate = function () {
     this._drawLum();
     this._colorizeLum(this.old_hue, this.old_sat);
     this._initEvents();
-    if (this._cc)this._initCustomColors();
+    if (this._cc) this._initCustomColors();
     this.ColorNum = 0;
     this.restoreFromHSV();
     this._drawValues()
 };
 dhtmlXColorPicker.prototype._initCsIdElement = function (obj) {
-    if (obj == null)obj = this.container;
+    if (obj == null) obj = this.container;
     var childs = obj.childNodes;
     var l = childs.length;
     for (var i = 0; i < l; i++) {
@@ -3749,21 +3786,21 @@ dhtmlXColorPicker.prototype.resetHandlers = function (ev) {
 dhtmlXColorPicker.prototype.clickOk = function (ev) {
     var z = this.z;
     var t = z.getSelectedColor();
-    if (z.onSelectHandler)z.onSelectHandler.apply(z, t);
-    if (z.hideSelfOnSelect)z.hide()
+    if (z.onSelectHandler) z.onSelectHandler.apply(z, t);
+    if (z.hideSelfOnSelect) z.hide()
 };
 dhtmlXColorPicker.prototype.clickCancel = function (ev) {
     var z = this.z;
     z.callEvent("onCancel", []);
-    if (this.z.hideSelfOnSelect)this.z.hide()
+    if (this.z.hideSelfOnSelect) this.z.hide()
 };
 dhtmlXColorPicker.prototype._setCrossPos = function (ev) {
     var z = this.z;
     var offset = z._getOffset(this.elements['cs_SelectorDiv']);
     var y = ev.clientY - offset[0];
-    if (y < 0)y = 0; else if (y > this.colorSelectH)y = this.colorSelectH;
+    if (y < 0) y = 0; else if (y > this.colorSelectH) y = this.colorSelectH;
     var x = ev.clientX - offset[1];
-    if (x < 0)x = 0; else if (x > this.colorSelectW)x = this.colorSelectW;
+    if (x < 0) x = 0; else if (x > this.colorSelectW) x = this.colorSelectW;
     z.elements['cs_SelectorVer'].style.left = x + 'px';
     z.elements['cs_SelectorHor'].style.top = y + 'px';
     var H = x == this.colorSelectW ? 0 : 360 * x / this.colorSelectW;
@@ -3777,8 +3814,8 @@ dhtmlXColorPicker.prototype._setLumPos = function (ev) {
     var z = this.z;
     var offset = z._getOffset(z.elements['cs_LumSelect']);
     var y = ev.clientY - offset[0] - 4;
-    if (y < -3)y = -3;
-    if (y > this.colorSelectH - 4)y = this.colorSelectH - 4;
+    if (y < -3) y = -3;
+    if (y > this.colorSelectH - 4) y = this.colorSelectH - 4;
     z.elements['cs_LumSelectArrow'].style.top = y + 'px';
     z.elements['cs_LumSelectLine'].style.top = y + 4 + 'px';
     var V = (y + 3) / this.colorSelectH;
@@ -3786,17 +3823,17 @@ dhtmlXColorPicker.prototype._setLumPos = function (ev) {
 };
 dhtmlXColorPicker.prototype._startMoveColor = function (ev) {
     var z = this.z;
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     z.elements['cs_SelectorDiv'].onmousedown = null;
     z.b_move = document.body.onmousemove;
     z.b_up = document.body.onmouseup;
     var self = z;
     document.body.onmousemove = function (e) {
-        if (e == null)e = event;
+        if (e == null) e = event;
         self._mouseMoveColor(e)
     };
     document.body.onmouseup = function (e) {
-        if (e == null)e = event;
+        if (e == null) e = event;
         self._stopMoveColor(e);
         self = null
     };
@@ -3810,9 +3847,9 @@ dhtmlXColorPicker.prototype._startMoveColor = function (ev) {
 };
 dhtmlXColorPicker.prototype._mouseMoveColor = function (ev) {
     var z = this.z;
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     var HS = z._setCrossPos(ev);
-    if (z.isClickOnly)return;
+    if (z.isClickOnly) return;
     z.h = HS[0];
     z.s = HS[1];
     var col = z._calculateColor();
@@ -3820,7 +3857,7 @@ dhtmlXColorPicker.prototype._mouseMoveColor = function (ev) {
 };
 dhtmlXColorPicker.prototype._stopMoveColor = function (ev) {
     var z = this.z;
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     z.elements['cs_SelectorDiv'].onmousedown = z._startMoveColor;
     z.elements['cs_SelectorDiv'].onmousemove = null;
     z.elements['cs_SelectorDiv'].onmouseup = null;
@@ -3834,7 +3871,7 @@ dhtmlXColorPicker.prototype._stopMoveColor = function (ev) {
 };
 dhtmlXColorPicker.prototype._startMoveLum = function (ev) {
     var z = this.z;
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     z.elements['cs_LumSelect'].onmousedown = null;
     z.elements['cs_LumSelectArrow'].onmousedown = null;
     z.elements['cs_LumSelect'].onmousemove = z._mouseMoveLum;
@@ -3844,11 +3881,11 @@ dhtmlXColorPicker.prototype._startMoveLum = function (ev) {
     z.b_selstart = document.body.onselectstart;
     var self = z;
     document.body.onmousemove = function (e) {
-        if (e == null)e = event;
+        if (e == null) e = event;
         self._mouseMoveLum(e)
     };
     document.body.onmouseup = function (e) {
-        if (e == null)e = event;
+        if (e == null) e = event;
         self._stopMoveLum(e);
         self = null
     };
@@ -3860,14 +3897,14 @@ dhtmlXColorPicker.prototype._startMoveLum = function (ev) {
 };
 dhtmlXColorPicker.prototype._mouseMoveLum = function (ev) {
     var z = this.z;
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     z.v = z._setLumPos(ev);
-    if (z.isClickOnly)return;
+    if (z.isClickOnly) return;
     z._calculateColor()
 };
 dhtmlXColorPicker.prototype._stopMoveLum = function (ev) {
     var z = this.z;
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     z.elements['cs_LumSelect'].onmousedown = z._startMoveLum;
     z.elements['cs_LumSelectArrow'].onmousedown = z._startMoveLum;
     z.elements['cs_LumSelect'].onmousemove = null;
@@ -3886,12 +3923,12 @@ dhtmlXColorPicker.prototype._getOffset = function (node) {
 };
 dhtmlXColorPicker.prototype._getOffsetTop = function (node) {
     var offset = 0;
-    if (node.offsetParent)offset += node.offsetTop + this._getOffsetTop(node.offsetParent);
+    if (node.offsetParent) offset += node.offsetTop + this._getOffsetTop(node.offsetParent);
     return offset
 };
 dhtmlXColorPicker.prototype._getOffsetLeft = function (node) {
     var offset = 0;
-    if (node.offsetParent)offset += node.offsetLeft + this._getOffsetLeft(node.offsetParent);
+    if (node.offsetParent) offset += node.offsetLeft + this._getOffsetLeft(node.offsetParent);
     return offset
 };
 dhtmlXColorPicker.prototype._calculateColor = function () {
@@ -3931,7 +3968,7 @@ dhtmlXColorPicker.prototype.restoreColor = function (num) {
         var pos = document.cookie.indexOf(name + '=');
         if (pos != -1) {
             var pos2 = document.cookie.indexOf(';', pos);
-            if (pos2 == -1)pos2 = document.cookie.length;
+            if (pos2 == -1) pos2 = document.cookie.length;
             var pos3 = document.cookie.indexOf('=', pos) + 1;
             var rgb = document.cookie.substr(pos3, pos2 - pos3)
         }
@@ -4060,7 +4097,7 @@ dhtmlXColorPicker.prototype._initCustomColors = function () {
                     d.style.height = '14px'
                 }
             } else if (!this.fullview) {
-                if (document.compatMode != "BackCompat")d.style.width = '18px'; else
+                if (document.compatMode != "BackCompat") d.style.width = '18px'; else
                     d.style.width = '20px';
                 d.style.height = '20px'
             } else {
@@ -4098,10 +4135,10 @@ dhtmlXColorPicker.prototype._getColorHEX = function (rgb) {
     return (r + g + b)
 };
 dhtmlXColorPicker.prototype._selectCustomColor = function (ev) {
-    if (ev == null)ev = event;
+    if (ev == null) ev = event;
     var z = this.z;
     if (!this.selected) {
-        for (var i = 0; i < z.customColors.length; i++)z.customColors[i].style.border = '1px solid gray';
+        for (var i = 0; i < z.customColors.length; i++) z.customColors[i].style.border = '1px solid gray';
         this.style.border = '1px dashed black';
         this.selected = true;
         if (z.selectedColor != null) {
@@ -4143,7 +4180,7 @@ dhtmlXColorPicker.prototype.restoreFromRGB = function () {
     this.h = HSV[0];
     this.s = HSV[1];
     this.v = 1 - HSV[2];
-    if (this.ready)this.redraw()
+    if (this.ready) this.redraw()
 };
 dhtmlXColorPicker.prototype.restoreFromHSV = function () {
     var RGB = this._hsv2rgb(this.h, this.s, this.v);
@@ -4174,9 +4211,9 @@ dhtmlXColorPicker.prototype._changeValueHSV = function () {
     var H = parseInt(z.elements['cs_InputHue'].value) || 0;
     var S = parseInt(z.elements['cs_InputSat'].value) || 0;
     var V = parseInt(z.elements['cs_InputLum'].value) || 0;
-    if (H < 0 || H > 359)H = 0;
-    if (S < 0 || S > 100)S = 0;
-    if (V < 0 || V > 100)V = 0;
+    if (H < 0 || H > 359) H = 0;
+    if (S < 0 || S > 100) S = 0;
+    if (V < 0 || V > 100) V = 0;
     z.elements['cs_InputHue'].value = H;
     z.elements['cs_InputSat'].value = S;
     z.elements['cs_InputLum'].value = V;
@@ -4190,9 +4227,9 @@ dhtmlXColorPicker.prototype._changeValueRGB = function () {
     var R = parseInt(z.elements['cs_InputRed'].value) || 0;
     var G = parseInt(z.elements['cs_InputGreen'].value) || 0;
     var B = parseInt(z.elements['cs_InputBlue'].value) || 0;
-    if (R < 0 || R > 255)R = 0;
-    if (G < 0 || G > 255)G = 0;
-    if (B < 0 || B > 255)B = 0;
+    if (R < 0 || R > 255) R = 0;
+    if (G < 0 || G > 255) G = 0;
+    if (B < 0 || B > 255) B = 0;
     z.elements['cs_InputRed'].value = R;
     z.elements['cs_InputGreen'].value = G;
     z.elements['cs_InputBlue'].value = B;
@@ -4205,8 +4242,8 @@ dhtmlXColorPicker.prototype._changeValueHEX = function () {
     var z = this.z;
     var hex = (z.elements['cs_Hex'].value) || 000000;
     hex = hex.replace(/[^a-fA-F0-9]/gi, "0");
-    if (hex.length > 6)hex = hex.substr(0, 6)
-    else while (hex.length < 6)hex += '0';
+    if (hex.length > 6) hex = hex.substr(0, 6)
+    else while (hex.length < 6) hex += '0';
     z.elements['cs_Hex'].value = hex;
     z.hex = hex;
     z.restoreFromHEX()
@@ -4249,9 +4286,9 @@ dhtmlXColorPicker.prototype.setColor = function (rgb) {
     R = parseInt(R) || 0;
     G = parseInt(G) || 0;
     B = parseInt(B) || 0;
-    if (R < 0 || R > 255)R = 0;
-    if (G < 0 || G > 255)G = 0;
-    if (B < 0 || B > 255)B = 0;
+    if (R < 0 || R > 255) R = 0;
+    if (G < 0 || G > 255) G = 0;
+    if (B < 0 || B > 255) B = 0;
     this.r = R;
     this.g = G;
     this.b = B;
@@ -4263,13 +4300,13 @@ dhtmlXColorPicker.prototype.close = function () {
     this.elements['cs_LumSelectArrow'].z = null;
     this.elements['cs_ButtonOk'].z = null;
     this.elements['cs_ButtonCancel'].z = null;
-    if (this.cc)this.elements['cs_CustomColorAdd'].z = null;
+    if (this.cc) this.elements['cs_CustomColorAdd'].z = null;
     this.container.innerHTML = "";
-    if (this.container._dhx_remove)this.container.parentNode.removeChild(this.container)
+    if (this.container._dhx_remove) this.container.parentNode.removeChild(this.container)
 };
 dhtmlXColorPicker.prototype.show = function () {
     this.callEvent("onShow", []);
-    if (this.container.innerHTML == "")return;
+    if (this.container.innerHTML == "") return;
     this.elements['cs_Content'].style.display = '';
     this.elements['cs_InputHue'].focus()
 };
@@ -4280,7 +4317,7 @@ dhtmlXColorPicker.prototype.setPosition = function (x, y) {
 };
 dhtmlXColorPicker.prototype.hide = function () {
     this.resetHandlers();
-    if (this.elements['cs_Content'])this.elements['cs_Content'].style.display = 'none'
+    if (this.elements['cs_Content']) this.elements['cs_Content'].style.display = 'none'
 };
 dhtmlXColorPicker.prototype.setOnSelectHandler = function (func) {
     if (typeof(func) != "function")
@@ -4317,7 +4354,7 @@ dhtmlXColorPicker.prototype.linkTo = function (obj1, obj2, obj3) {
     };
     this.setOnSelectHandler(function (color) {
         obj1.style.backgroundColor = color;
-        if (obj3)obj3.value = color
+        if (obj3) obj3.value = color
     });
     this.close = this.hide;
     this.hide()
@@ -4329,15 +4366,15 @@ dhtmlXColorPicker.prototype.setImagePath = function (path) {
     this.imgURL = path
 };
 dhtmlXColorPicker.prototype.init = function () {
-    if (!this.language)this.loadUserLanguage("en-us");
+    if (!this.language) this.loadUserLanguage("en-us");
     this.generate();
     this.ready = true;
-    if (this._cc)this._reinitCustomColors();
-    if (this.linkToObjects.length > 0)this.linkTo(this.linkToObjects[0], this.linkToObjects[1], this.linkToObjects[2]);
-    if (!this.hideOnInit)this.show()
+    if (this._cc) this._reinitCustomColors();
+    if (this.linkToObjects.length > 0) this.linkTo(this.linkToObjects[0], this.linkToObjects[1], this.linkToObjects[2]);
+    if (!this.hideOnInit) this.show()
 };
 dhtmlXColorPicker.prototype.loadUserLanguage = function (lang) {
-    if (!window.dhtmlxColorPickerLangModules [lang])return;
+    if (!window.dhtmlxColorPickerLangModules [lang]) return;
     this.language = window.dhtmlxColorPickerLangModules [lang];
     if (this.ready) {
         this.generate();
@@ -4346,7 +4383,7 @@ dhtmlXColorPicker.prototype.loadUserLanguage = function (lang) {
 };
 dhtmlXColorPicker.prototype.setSkin = function (skin) {
     this.skinName = skin;
-    if (this.elements['cs_Content'])this.elements['cs_Content'].className = 'dhtmlxcolorpicker' + (skin ? '_' + skin : skin)
+    if (this.elements['cs_Content']) this.elements['cs_Content'].className = 'dhtmlxcolorpicker' + (skin ? '_' + skin : skin)
 };
 dhtmlXColorPicker.prototype.isVisible = function () {
     return !(this.elements['cs_Content'].style.display == 'none')
@@ -4358,18 +4395,22 @@ dhtmlXColorPicker.prototype.normalButton = function () {
     this.className = this.className.substr(0, this.className.length - 6)
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXColorPicker", {_init: function (obj) {
-        return [obj.parent, obj.click, obj.colors, obj.hide, obj.full ]
-    },
+    dhtmlx.extend_api("dhtmlXColorPicker", {
+        _init: function (obj) {
+            return [obj.parent, obj.click, obj.colors, obj.hide, obj.full]
+        },
         show: "showA",
         link: "linkTo",
         image_path: "setImagePath",
         color: "setColor"
-    }, {showA: function () {
-        this.init();
-        this.show()
-    }})
+    }, {
+        showA: function () {
+            this.init();
+            this.show()
+        }
+    })
 })();
+
 function dhtmlXComboFromSelect(parent, size) {
     if (typeof(parent) == "string")
         parent = document.getElementById(parent);
@@ -4377,7 +4418,7 @@ function dhtmlXComboFromSelect(parent, size) {
     if ((!size) || (size == "auto"))
         size = parent.offsetWidth || 100;
     var z = document.createElement("SPAN");
-    if (parent.style.direction == "rtl")z.style.direction = "rtl";
+    if (parent.style.direction == "rtl") z.style.direction = "rtl";
     parent.parentNode.insertBefore(z, parent);
     parent.style.display = 'none';
     var s_type = parent.getAttribute('opt_type');
@@ -4385,7 +4426,7 @@ function dhtmlXComboFromSelect(parent, size) {
     var x = new Array();
     var sel = 0;
     for (var i = 0; i < parent.options.length; i++) {
-        if (parent.options[i].selected)sel = i;
+        if (parent.options[i].selected) sel = i;
         var label = parent.options[i].innerHTML;
         var val = parent.options[i].getAttribute("value");
         if ((typeof(val) == "undefined") || (val === null)) val = label;
@@ -4395,10 +4436,11 @@ function dhtmlXComboFromSelect(parent, size) {
     w.addOption(x);
     parent.parentNode.removeChild(parent);
     w.selectOption(sel, null, true);
-    if (parent.onchange)w.attachEvent("onChange", parent.onchange);
+    if (parent.onchange) w.attachEvent("onChange", parent.onchange);
     return w
 };
 var dhtmlXCombo_optionTypes = [];
+
 function dhtmlXCombo(parent, name, width, optionType, tabIndex) {
     if (typeof(parent) == "string")
         parent = document.getElementById(parent);
@@ -4406,7 +4448,7 @@ function dhtmlXCombo(parent, name, width, optionType, tabIndex) {
     this.optionType = (optionType != window.undefined && dhtmlXCombo_optionTypes[optionType]) ? optionType : 'default';
     this._optionObject = dhtmlXCombo_optionTypes[this.optionType];
     this._disabled = false;
-    if (parent.style.direction == "rtl")this.rtl = true; else this.rtl = false;
+    if (parent.style.direction == "rtl") this.rtl = true; else this.rtl = false;
     if (!window.dhx_glbSelectAr) {
         window.dhx_glbSelectAr = new Array();
         window.dhx_openedSelect = null;
@@ -4422,13 +4464,13 @@ function dhtmlXCombo(parent, name, width, optionType, tabIndex) {
         })
     }
     ;
-    if (parent.tagName == "SELECT")return dhtmlXComboFromSelect(parent); else
+    if (parent.tagName == "SELECT") return dhtmlXComboFromSelect(parent); else
         this._createSelf(parent, name, width, tabIndex);
     dhx_glbSelectAr.push(this)
 };
 dhtmlXCombo.prototype.setSize = function (new_size) {
     this.DOMlist.style.width = new_size + "px";
-    if (this.DOMlistF)this.DOMlistF.style.width = new_size + "px";
+    if (this.DOMlistF) this.DOMlistF.style.width = new_size + "px";
     this.DOMelem.style.width = new_size + "px";
     this.DOMelem_input.style.width = Math.max(0, (new_size - 19)) + 'px'
 };
@@ -4442,12 +4484,12 @@ dhtmlXCombo.prototype.enableFilteringMode = function (mode, url, cache, autosubl
     if (convertStringToBoolean(cache)) this._xmlCache = []
 };
 dhtmlXCombo.prototype.setFilteringParam = function (name, value) {
-    if (!this._prs)this._prs = [];
+    if (!this._prs) this._prs = [];
     this._prs.push([name, value])
 };
 dhtmlXCombo.prototype.disable = function (mode) {
     var z = convertStringToBoolean(mode);
-    if (this._disabled == z)return;
+    if (this._disabled == z) return;
     this.DOMelem_input.disabled = z;
     this._disabled = z
 };
@@ -4460,7 +4502,7 @@ dhtmlXCombo.prototype.readonly = function (mode, autosearch) {
         var that = this;
         this.DOMelem.onkeyup = function (ev) {
             ev = ev || window.event;
-            if (ev.keyCode != 9)ev.cancelBubble = true;
+            if (ev.keyCode != 9) ev.cancelBubble = true;
             if ((ev.keyCode >= 48 && ev.keyCode <= 57) || (ev.keyCode >= 65 && ev.keyCode <= 90)) {
                 for (var i = 0; i < that.optionsArr.length; i++) {
                     var text = that.optionsArr[i].text;
@@ -4476,26 +4518,26 @@ dhtmlXCombo.prototype.readonly = function (mode, autosearch) {
     }
 };
 dhtmlXCombo.prototype.getOption = function (value) {
-    for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i].value == value)return this.optionsArr[i];
+    for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i].value == value) return this.optionsArr[i];
     return null
 };
 dhtmlXCombo.prototype.getOptionByLabel = function (value) {
-    for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i].text == value || this.optionsArr[i]._ctext == value)return this.optionsArr[i];
+    for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i].text == value || this.optionsArr[i]._ctext == value) return this.optionsArr[i];
     return null
 };
 dhtmlXCombo.prototype.getOptionByIndex = function (ind) {
     return this.optionsArr[ind]
 };
 dhtmlXCombo.prototype.clearAll = function (all) {
-    if (all)this.setComboText("");
+    if (all) this.setComboText("");
     this.optionsArr = new Array();
     this.redrawOptions();
-    if (all)this._confirmSelection()
+    if (all) this._confirmSelection()
 };
 dhtmlXCombo.prototype.deleteOption = function (value) {
     var ind = this.getIndexByValue(value);
-    if (ind < 0)return;
-    if (this.optionsArr[ind] == this._selOption)this._selOption = null;
+    if (ind < 0) return;
+    if (this.optionsArr[ind] == this._selOption) this._selOption = null;
     this.optionsArr.splice(ind, 1);
     this.redrawOptions()
 };
@@ -4534,7 +4576,7 @@ dhtmlXCombo.prototype._addOption = function (attr) {
     this.redrawOptions()
 };
 dhtmlXCombo.prototype.getIndexByValue = function (val) {
-    for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i].value == val)return i;
+    for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i].value == val) return i;
     return -1
 };
 dhtmlXCombo.prototype.getSelectedValue = function () {
@@ -4548,7 +4590,7 @@ dhtmlXCombo.prototype.setComboText = function (text) {
 };
 dhtmlXCombo.prototype.setComboValue = function (text) {
     this.setComboText(text);
-    for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i].data()[0] == text)
+    for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i].data()[0] == text)
         return this.selectOption(i, null, true);
     this.DOMelem_hidden_input.value = text
 };
@@ -4559,7 +4601,7 @@ dhtmlXCombo.prototype.getSelectedText = function () {
     return (this._selOption ? this._selOption.text : "")
 };
 dhtmlXCombo.prototype.getSelectedIndex = function () {
-    for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i] == this._selOption)return i;
+    for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i] == this._selOption) return i;
     return -1
 };
 dhtmlXCombo.prototype.setName = function (name) {
@@ -4592,10 +4634,10 @@ dhtmlXCombo.prototype._createSelf = function (selParent, name, width, tab) {
         var self = this;
         var resWidht = parseInt(width) / 100;
         window.setInterval(function () {
-            if (!selParent.parentNode)return;
+            if (!selParent.parentNode) return;
             var ts = selParent.parentNode.offsetWidth * resWidht - 2;
-            if (ts < 0)return;
-            if (ts == self._lastTs)return;
+            if (ts < 0) return;
+            if (ts == self._lastTs) return;
             self.setSize(self._lastTs = ts)
         }, 500);
         var width = parseInt(selParent.offsetWidth)
@@ -4613,7 +4655,7 @@ dhtmlXCombo.prototype._createSelf = function (selParent, name, width, tab) {
     this.DOMlist = document.createElement("DIV");
     this.DOMlist.className = 'dhx_combo_list' + (this.rtl ? "_rtl" : "") + ' ' + (dhtmlx.skin ? dhtmlx.skin + "_list" : "");
     this.DOMlist.style.width = width - (_isIE ? 0 : 0) + "px";
-    if (_isOpera || _isKHTML)this.DOMlist.style.overflow = "auto";
+    if (_isOpera || _isKHTML) this.DOMlist.style.overflow = "auto";
     this.DOMlist.style.display = "none";
     document.body.insertBefore(this.DOMlist, document.body.firstChild);
     if (_isIE) {
@@ -4648,11 +4690,11 @@ dhtmlXCombo.prototype._listOver = function (e) {
     var node = (_isIE ? event.srcElement : e.target);
     var that = this.combo;
     if (node.parentNode == that.DOMlist) {
-        if (that._selOption)that._selOption.deselect();
-        if (that._tempSel)that._tempSel.deselect();
+        if (that._selOption) that._selOption.deselect();
+        if (that._tempSel) that._tempSel.deselect();
         var i = 0;
         for (i; i < that.DOMlist.childNodes.length; i++) {
-            if (that.DOMlist.childNodes[i] == node)break
+            if (that.DOMlist.childNodes[i] == node) break
         }
         ;
         var z = that.optionsArr[i];
@@ -4678,7 +4720,7 @@ dhtmlXCombo.prototype._positList = function () {
 };
 dhtmlXCombo.prototype.getPosition = function (oNode, pNode) {
     if (_isChrome) {
-        if (!pNode)var pNode = document.body
+        if (!pNode) var pNode = document.body
 
         var oCurrentNode = oNode;
         var iLeft = 0;
@@ -4691,8 +4733,8 @@ dhtmlXCombo.prototype.getPosition = function (oNode, pNode) {
         ;
         if (pNode == document.body) {
             if (_isIE && _isIE < 8) {
-                if (document.documentElement.scrollTop)iTop += document.documentElement.scrollTop;
-                if (document.documentElement.scrollLeft)iLeft += document.documentElement.scrollLeft
+                if (document.documentElement.scrollTop) iTop += document.documentElement.scrollTop;
+                if (document.documentElement.scrollLeft) iLeft += document.documentElement.scrollLeft
             } else if (!_isFF) {
                 iLeft += document.body.offsetLeft;
                 iTop += document.body.offsetTop
@@ -4707,7 +4749,7 @@ dhtmlXCombo.prototype.getPosition = function (oNode, pNode) {
 };
 dhtmlXCombo.prototype._correctSelection = function () {
     if (this.getComboText() != "")
-        for (var i = 0; i < this.optionsArr.length; i++)if (!this.optionsArr[i].isHidden()) {
+        for (var i = 0; i < this.optionsArr.length; i++) if (!this.optionsArr[i].isHidden()) {
             return this.selectOption(i, true, false)
         }
     ;
@@ -4743,15 +4785,15 @@ dhtmlXCombo.prototype._onKey = function (e) {
     var that = this.parentNode.combo;
     (e || event).cancelBubble = true;
     var ev = (e || event).keyCode;
-    if (ev > 15 && ev < 19)return true;
-    if (ev == 27)return;
+    if (ev > 15 && ev < 19) return true;
+    if (ev == 27) return;
     if ((that.DOMlist.style.display != "block") && (ev != "13") && (ev != "9") && ((!that._filter) || (that._filterAny)))
         that.DOMelem.onclick(e || event);
     if ((ev != "13") && (ev != "9")) {
         window.setTimeout(function () {
             that._onKeyB(ev)
         }, 1);
-        if (ev == "40" || ev == "38")return false
+        if (ev == "40" || ev == "38") return false
     } else if (ev == 9) {
         that.closeAll();
         (e || event).cancelBubble = false
@@ -4764,8 +4806,8 @@ dhtmlXCombo.prototype._onKeyB = function (ev) {
         this.selectNext(-1)
     } else {
         this.callEvent("onKeyPressed", [ev])
-        if (this._filter)return this.filterSelf((ev == 8) || (ev == 46));
-        for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i].data()[1] == this.DOMelem_input.value) {
+        if (this._filter) return this.filterSelf((ev == 8) || (ev == 46));
+        for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i].data()[1] == this.DOMelem_input.value) {
             this.selectOption(i, false, false);
             return false
         }
@@ -4778,27 +4820,27 @@ dhtmlXCombo.prototype._onKeyB = function (ev) {
 dhtmlXCombo.prototype._onBlur = function () {
     var self = this.parentNode._self;
     window.setTimeout(function () {
-        if (self.DOMlist._skipBlur)return !(self.DOMlist._skipBlur = false);
+        if (self.DOMlist._skipBlur) return !(self.DOMlist._skipBlur = false);
         self._confirmSelection();
         self.callEvent("onBlur", [])
     }, 100)
 
 };
 dhtmlXCombo.prototype.redrawOptions = function () {
-    if (this._skiprender)return;
-    for (var i = this.DOMlist.childNodes.length - 1; i >= 0; i--)this.DOMlist.removeChild(this.DOMlist.childNodes[i]);
-    for (var i = 0; i < this.optionsArr.length; i++)this.DOMlist.appendChild(this.optionsArr[i].render())
+    if (this._skiprender) return;
+    for (var i = this.DOMlist.childNodes.length - 1; i >= 0; i--) this.DOMlist.removeChild(this.DOMlist.childNodes[i]);
+    for (var i = 0; i < this.optionsArr.length; i++) this.DOMlist.appendChild(this.optionsArr[i].render())
 };
 dhtmlXCombo.prototype.loadXML = function (url, afterCall) {
     this._load = true;
     this.callEvent("onXLS", []);
     if ((this._xmlCache) && (this._xmlCache[url])) {
         this._fillFromXML(this, null, null, null, this._xmlCache[url]);
-        if (afterCall)afterCall()
+        if (afterCall) afterCall()
     } else {
         var xml = (new dtmlXMLLoaderObject(this._fillFromXML, this, true, true));
-        if (afterCall)xml.waitCall = afterCall;
-        if (this._prs)for (var i = 0; i < this._prs.length; i++)url += [getUrlSymbol(url), escape(this._prs[i][0]), "=", escape(this._prs[i][1])].join("");
+        if (afterCall) xml.waitCall = afterCall;
+        if (this._prs) for (var i = 0; i < this._prs.length; i++) url += [getUrlSymbol(url), escape(this._prs[i][0]), "=", escape(this._prs[i][1])].join("");
         xml._cPath = url;
         xml.loadXML(url)
     }
@@ -4808,9 +4850,9 @@ dhtmlXCombo.prototype.loadXMLString = function (astring) {
     xml.loadXMLString(astring)
 };
 dhtmlXCombo.prototype._fillFromXML = function (obj, b, c, d, xml) {
-    if (obj._xmlCache)obj._xmlCache[xml._cPath] = xml;
+    if (obj._xmlCache) obj._xmlCache[xml._cPath] = xml;
     var toptag = xml.getXMLTopNode("complete");
-    if (toptag.tagName != "complete")return;
+    if (toptag.tagName != "complete") return;
     var top = xml.doXPath("//complete");
     var options = xml.doXPath("//option");
     var add = false;
@@ -4824,7 +4866,7 @@ dhtmlXCombo.prototype._fillFromXML = function (obj, b, c, d, xml) {
                 if (obj._activeMode) {
                     obj._positList();
                     obj.DOMlist.style.display = "block";
-                    if (_isIE)obj._IEFix(true)
+                    if (_isIE) obj._IEFix(true)
                 }
             }
         }
@@ -4838,7 +4880,7 @@ dhtmlXCombo.prototype._fillFromXML = function (obj, b, c, d, xml) {
         attr.text = options[i].firstChild ? options[i].firstChild.nodeValue : "";
         for (var j = 0; j < options[i].attributes.length; j++) {
             var a = options[i].attributes[j];
-            if (a)attr[a.nodeName] = a.nodeValue
+            if (a) attr[a.nodeName] = a.nodeValue
         }
         ;
         obj._addOption(attr)
@@ -4853,12 +4895,12 @@ dhtmlXCombo.prototype._fillFromXML = function (obj, b, c, d, xml) {
     }
     ;
     var selected = xml.doXPath("//option[@selected]");
-    if (selected.length)obj.selectOption(obj.getIndexByValue(selected[0].getAttribute("value")), false, true);
+    if (selected.length) obj.selectOption(obj.getIndexByValue(selected[0].getAttribute("value")), false, true);
     obj.callEvent("onXLE", [])
 };
 dhtmlXCombo.prototype.unSelectOption = function () {
-    if (this._selOption)this._selOption.deselect();
-    if (this._tempSel)this._tempSel.deselect();
+    if (this._selOption) this._selOption.deselect();
+    if (this._tempSel) this._tempSel.deselect();
     this._tempSel = this._selOption = null
 };
 dhtmlXCombo.prototype._confirmSelection = function (data, status) {
@@ -4880,16 +4922,16 @@ dhtmlXCombo.prototype._resetSelection = function (data, status) {
     this.setComboText(z ? z.data()[1] : this.DOMelem_hidden_input.value)
 };
 dhtmlXCombo.prototype.selectOption = function (ind, filter, conf) {
-    if (arguments.length < 3)conf = true;
+    if (arguments.length < 3) conf = true;
     this.unSelectOption();
     var z = this.optionsArr[ind];
-    if (!z)return;
+    if (!z) return;
     this._selOption = z;
     this._selOption.select();
     var corr = this._selOption.content.offsetTop + this._selOption.content.offsetHeight - this.DOMlist.scrollTop - this.DOMlist.offsetHeight;
-    if (corr > 0)this.DOMlist.scrollTop += corr;
+    if (corr > 0) this.DOMlist.scrollTop += corr;
     corr = this.DOMlist.scrollTop - this._selOption.content.offsetTop;
-    if (corr > 0)this.DOMlist.scrollTop -= corr;
+    if (corr > 0) this.DOMlist.scrollTop -= corr;
     var data = this._selOption.data();
     if (conf) {
         this.setComboText(data[1]);
@@ -4915,12 +4957,12 @@ dhtmlXCombo.prototype._selectOption = function (e) {
     var that = this.combo;
     while (!node._self) {
         node = node.parentNode;
-        if (!node)return
+        if (!node) return
     }
     ;
     var i = 0;
     for (i; i < that.DOMlist.childNodes.length; i++) {
-        if (that.DOMlist.childNodes[i] == node)break
+        if (that.DOMlist.childNodes[i] == node) break
     }
     ;
     that.selectOption(i, false, true);
@@ -4929,23 +4971,23 @@ dhtmlXCombo.prototype._selectOption = function (e) {
     that._activeMode = false
 };
 dhtmlXCombo.prototype.openSelect = function () {
-    if (this._disabled)return;
+    if (this._disabled) return;
     this.closeAll();
     this._positList();
     this.DOMlist.style.display = "block";
     this.callEvent("onOpen", []);
-    if (this._tempSel)this._tempSel.deselect();
-    if (this._selOption)this._selOption.select();
+    if (this._tempSel) this._tempSel.deselect();
+    if (this._selOption) this._selOption.select();
     if (this._selOption) {
         var corr = this._selOption.content.offsetTop + this._selOption.content.offsetHeight - this.DOMlist.scrollTop - this.DOMlist.offsetHeight;
-        if (corr > 0)this.DOMlist.scrollTop += corr;
+        if (corr > 0) this.DOMlist.scrollTop += corr;
         corr = this.DOMlist.scrollTop - this._selOption.content.offsetTop;
-        if (corr > 0)this.DOMlist.scrollTop -= corr
+        if (corr > 0) this.DOMlist.scrollTop -= corr
     }
     ;
-    if (_isIE)this._IEFix(true);
+    if (_isIE) this._IEFix(true);
     this.DOMelem_input.focus();
-    if (this._filter)this.filterSelf()
+    if (this._filter) this.filterSelf()
 };
 dhtmlXCombo.prototype._toggleSelect = function (e) {
     var that = this.combo;
@@ -4965,7 +5007,7 @@ dhtmlXCombo.prototype._fetchOptions = function (ind, text) {
     ;
     var url = this._xml + ((this._xml.indexOf("?") != -1) ? "&" : "?") + "pos=" + ind + "&mask=" + encodeURIComponent(text);
     this._lasttext = text;
-    if (this._load)this._load = url; else this.loadXML(url)
+    if (this._load) this._load = url; else this.loadXML(url)
 };
 dhtmlXCombo.prototype.filterSelf = function (mode) {
     var text = this.getComboText();
@@ -4991,11 +5033,11 @@ dhtmlXCombo.prototype.filterSelf = function (mode) {
         this.closeAll();
         this._activeMode = true
     } else {
-        if (this.DOMlist.style.display != "block")this.openSelect();
-        if (_isIE)this._IEFix(true)
+        if (this.DOMlist.style.display != "block") this.openSelect();
+        if (_isIE) this._IEFix(true)
     }
     ;
-    if (!mode)this._correctSelection(); else this.unSelectOption()
+    if (!mode) this._correctSelection(); else this.unSelectOption()
 };
 dhtmlXCombo.prototype._IEFix = function (mode) {
     this.DOMlistF.style.display = (mode ? "block" : "none");
@@ -5003,15 +5045,16 @@ dhtmlXCombo.prototype._IEFix = function (mode) {
     this.DOMlistF.style.left = this.DOMlist.style.left
 };
 dhtmlXCombo.prototype.closeAll = function () {
-    if (window.dhx_glbSelectAr)for (var i = 0; i < dhx_glbSelectAr.length; i++) {
+    if (window.dhx_glbSelectAr) for (var i = 0; i < dhx_glbSelectAr.length; i++) {
         if (dhx_glbSelectAr[i].DOMlist.style.display == "block") {
             dhx_glbSelectAr[i].DOMlist.style.display = "none";
-            if (_isIE)dhx_glbSelectAr[i]._IEFix(false)
+            if (_isIE) dhx_glbSelectAr[i]._IEFix(false)
         }
         ;
         dhx_glbSelectAr[i]._activeMode = false
     }
 };
+
 function dhtmlXRange(InputId, Start, End) {
     var Input = typeof(InputId) == 'object' ? InputId : document.getElementById(InputId);
     try {
@@ -5021,9 +5064,9 @@ function dhtmlXRange(InputId, Start, End) {
     ;
     var Length = Input.value.length;
     Start--;
-    if (Start < 0 || Start > End || Start > Length)Start = 0;
-    if (End > Length)End = Length;
-    if (Start == End)return;
+    if (Start < 0 || Start > End || Start > Length) Start = 0;
+    if (End > Length) End = Length;
+    if (Start == End) return;
     if (Input.setSelectionRange) {
         Input.setSelectionRange(Start, End)
     } else if (Input.createTextRange) {
@@ -5054,7 +5097,7 @@ dhtmlXCombo_defaultOption.prototype.isHidden = function () {
     return (this.render().style.display == "none")
 };
 dhtmlXCombo_defaultOption.prototype.deselect = function () {
-    if (this.content)this.render();
+    if (this.content) this.render();
     this.content.className = ""
 };
 dhtmlXCombo_defaultOption.prototype.setValue = function (attr) {
@@ -5068,7 +5111,7 @@ dhtmlXCombo_defaultOption.prototype.render = function () {
         this.content = document.createElement("DIV");
         this.content._self = this;
         this.content.style.cssText = 'width:100%;overflow:hidden;' + this.css;
-        if (_isOpera || _isKHTML)this.content.style.padding = "2px 0px 2px 0px";
+        if (_isOpera || _isKHTML) this.content.style.padding = "2px 0px 2px 0px";
         this.content.innerHTML = this.text;
         this._ctext = _isIE ? this.content.innerText : this.content.textContent
     }
@@ -5076,7 +5119,7 @@ dhtmlXCombo_defaultOption.prototype.render = function () {
     return this.content
 };
 dhtmlXCombo_defaultOption.prototype.data = function () {
-    if (this.content)return [this.value, this._ctext ? this._ctext : this.text]
+    if (this.content) return [this.value, this._ctext ? this._ctext : this.text]
 };
 dhtmlXCombo_defaultOption.prototype.DrawHeader = function (self, name, width, tab) {
     var z = document.createElement("DIV");
@@ -5106,7 +5149,7 @@ dhtmlXCombo_defaultOption.prototype._DrawHeaderInput = function (self, name, wid
         z.style.unicodeBidi = "bidi-override"
     }
     ;
-    if (tab)z.tabIndex = tab;
+    if (tab) z.tabIndex = tab;
     z.style.width = (width - 19) + 'px';
     self.DOMelem.appendChild(z);
     self.DOMelem_input = z;
@@ -5125,7 +5168,7 @@ dhtmlXCombo_defaultOption.prototype._DrawHeaderInput = function (self, name, wid
 dhtmlXCombo_defaultOption.prototype._DrawHeaderButton = function (self, name, width) {
     var z = document.createElement('img');
     z.className = (self.rtl) ? 'dhx_combo_img_rtl' : 'dhx_combo_img';
-    if (dhtmlx.image_path)dhx_globalImgPath = dhtmlx.image_path;
+    if (dhtmlx.image_path) dhx_globalImgPath = dhtmlx.image_path;
     z.src = (window.dhx_globalImgPath ? dhx_globalImgPath : "") + 'combo_select' + (dhtmlx.skin ? "_" + dhtmlx.skin : "") + '.gif';
     self.DOMelem.appendChild(z);
     self.DOMelem_button = z
@@ -5138,20 +5181,20 @@ dhtmlXCombo.prototype.dhx_Event = function () {
     this.attachEvent = function (original, catcher, CallObj) {
         CallObj = CallObj || this;
         original = 'ev_' + original;
-        if (( !this[original] ) || ( !this[original].addEvent )) {
+        if ((!this[original]) || (!this[original].addEvent)) {
             var z = new this.eventCatcher(CallObj);
             z.addEvent(this[original]);
             this[original] = z
         }
         ;
-        return ( original + ':' + this[original].addEvent(catcher) )
+        return (original + ':' + this[original].addEvent(catcher))
     };
     this.callEvent = function (name, arg0) {
-        if (this["ev_" + name])return this["ev_" + name].apply(this, arg0);
+        if (this["ev_" + name]) return this["ev_" + name].apply(this, arg0);
         return true
     };
     this.checkEvent = function (name) {
-        if (this["ev_" + name])return true;
+        if (this["ev_" + name]) return true;
         return false
     };
     this.eventCatcher = function (obj) {
@@ -5173,7 +5216,7 @@ dhtmlXCombo.prototype.dhx_Event = function () {
             return z
         };
         var z = function () {
-            if (dhx_catch)var res = true;
+            if (dhx_catch) var res = true;
             for (var i = 0; i < dhx_catch.length; i++) {
                 if (dhx_catch[i] != null) {
                     var zr = dhx_catch[i].apply(m_obj, arguments);
@@ -5188,7 +5231,7 @@ dhtmlXCombo.prototype.dhx_Event = function () {
                 if (ev && ev.indexOf && ev.indexOf("server:") == 0)
                     ev = new func_server(ev, m_obj.rpcServer); else
                     ev = eval(ev);
-            if (ev)return dhx_catch.push(ev) - 1;
+            if (ev) return dhx_catch.push(ev) - 1;
             return false
         };
         z.removeEvent = function (id) {
@@ -5199,15 +5242,16 @@ dhtmlXCombo.prototype.dhx_Event = function () {
     this.detachEvent = function (id) {
         if (id != false) {
             var list = id.split(':');
-            this[ list[0] ].removeEvent(list[1])
+            this[list[0]].removeEvent(list[1])
         }
     }
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXCombo", {_init: function (obj) {
-        if (obj.image_path)dhx_globalImgPath = obj.image_path;
-        return [obj.parent, obj.name, (obj.width || "100%"), obj.type, obj.index ]
-    },
+    dhtmlx.extend_api("dhtmlXCombo", {
+        _init: function (obj) {
+            if (obj.image_path) dhx_globalImgPath = obj.image_path;
+            return [obj.parent, obj.name, (obj.width || "100%"), obj.type, obj.index]
+        },
         filter: "filter_command",
         auto_height: "enableOptionAutoHeight",
         auto_position: "enableOptionAutoPositioning",
@@ -5215,10 +5259,12 @@ dhtmlXCombo.prototype.dhx_Event = function () {
         xml: "loadXML",
         readonly: "readonly",
         items: "addOption"
-    }, {filter_command: function (data) {
-        if (typeof data == "string")this.enableFilteringMode(true, data); else
-            this.enableFilteringMode(data)
-    }})
+    }, {
+        filter_command: function (data) {
+            if (typeof data == "string") this.enableFilteringMode(true, data); else
+                this.enableFilteringMode(data)
+        }
+    })
 })();
 dhtmlXCombo_imageOption = function () {
     this.init()
@@ -5236,7 +5282,7 @@ dhtmlXCombo_imageOption.prototype.render = function () {
         this.content._self = this;
         this.content.style.cssText = 'width:100%;overflow:hidden;' + this.css;
         var html = '';
-        if (this.img_src != '')html += '<img style="float:left;" src="' + this.img_src + '" />';
+        if (this.img_src != '') html += '<img style="float:left;" src="' + this.img_src + '" />';
         html += '<div style="float:left">' + this.text + '</div>';
         this.content.innerHTML = html
     }
@@ -5293,7 +5339,7 @@ dhtmlXCombo_checkboxOption.prototype.render = function () {
         this.content._self = this;
         this.content.style.cssText = 'width:100%;overflow:hidden;' + this.css;
         var html = '';
-        if (this.checked)html += '<input style="float:left;" type="checkbox" checked />'; else html += '<input style="float:left;" type="checkbox" />';
+        if (this.checked) html += '<input style="float:left;" type="checkbox" checked />'; else html += '<input style="float:left;" type="checkbox" />';
         html += '<div style="float:left">' + this.text + '</div>';
         this.content.innerHTML = html;
         this.content.firstChild.onclick = function (e) {
@@ -5339,7 +5385,7 @@ dhtmlXCombo_checkboxOption.prototype.RedrawHeader = function (self) {
 dhtmlXCombo_optionTypes['checkbox'] = dhtmlXCombo_checkboxOption;
 dhtmlXCombo.prototype.getChecked = function () {
     var res = [];
-    for (var i = 0; i < this.optionsArr.length; i++)if (this.optionsArr[i].data()[2])
+    for (var i = 0; i < this.optionsArr.length; i++) if (this.optionsArr[i].data()[2])
         res.push(this.optionsArr[i].value)
     return res
 };
@@ -5350,7 +5396,7 @@ dhtmlXCombo.prototype.setCheckedByValue = function (value, mode) {
     return this.setChecked(this.getIndexByValue(value), mode)
 };
 dhtmlXCombo.prototype.enableOptionAutoPositioning = function (fl) {
-    if (!this.ListAutoPosit)this.ListAutoPosit = 1;
+    if (!this.ListAutoPosit) this.ListAutoPosit = 1;
     this.attachEvent("onOpen", function () {
         this._setOptionAutoPositioning(fl)
     })
@@ -5376,18 +5422,18 @@ dhtmlXCombo.prototype._getClientHeight = function () {
 dhtmlXCombo.prototype.setOptionWidth = function (width) {
     if (arguments.length > 0) {
         this.DOMlist.style.width = width + "px";
-        if (this.DOMlistF)this.DOMlistF.style.width = width + "px"
+        if (this.DOMlistF) this.DOMlistF.style.width = width + "px"
     }
 };
 dhtmlXCombo.prototype.setOptionHeight = function (height) {
     if (arguments.length > 0) {
-        if (_isIE)this.DOMlist.style.height = this.DOMlistF.style.height = height + "px"; else
+        if (_isIE) this.DOMlist.style.height = this.DOMlistF.style.height = height + "px"; else
             this.DOMlist.style.height = height + "px";
         this._positList()
     }
 };
 dhtmlXCombo.prototype.enableOptionAutoWidth = function (fl) {
-    if (!this._listWidthConf)this._listWidthConf = parseInt(this.DOMlist.style.width);
+    if (!this._listWidthConf) this._listWidthConf = parseInt(this.DOMlist.style.width);
     if (arguments.length == 0) {
         var fl = 1
     }
@@ -5418,13 +5464,13 @@ dhtmlXCombo.prototype._setOptionAutoWidth = function () {
     this.setOptionWidth(x)
 };
 dhtmlXCombo.prototype.enableOptionAutoHeight = function (fl, maxHeight) {
-    if (!this._listHeightConf)this._listHeightConf = (this.DOMlist.style.height == "") ? 100 : parseInt(this.DOMlist.style.height);
-    if (arguments.length == 0)var fl = 1;
+    if (!this._listHeightConf) this._listHeightConf = (this.DOMlist.style.height == "") ? 100 : parseInt(this.DOMlist.style.height);
+    if (arguments.length == 0) var fl = 1;
     this.autoHeight = convertStringToBoolean(fl);
     if (this.autoHeight) {
         ahOnOpen = this.attachEvent("onOpen", function () {
             this._setOptionAutoHeight(fl, maxHeight);
-            if (_isIE)this._setOptionAutoHeight(fl, maxHeight)
+            if (_isIE) this._setOptionAutoHeight(fl, maxHeight)
         })
     } else {
         if (typeof(ahOnOpen) != "undefined") {
@@ -5474,7 +5520,7 @@ dhtmlXCombo.prototype.attachChildCombo = function (_chcombo, xml) {
         }
         ;
         if (_chcombo._xml) {
-            if (_arg_length == 1)xml = _chcombo._xml;
+            if (_arg_length == 1) xml = _chcombo._xml;
             _chcombo._xml = that.deleteParentVariable(xml) + ((_chcombo._xml.indexOf("?") != -1) ? "&" : "?") + "parent=" + that.getActualValue()
         } else {
             if (xml) {
@@ -5486,7 +5532,7 @@ dhtmlXCombo.prototype.attachChildCombo = function (_chcombo, xml) {
     })
 };
 dhtmlXCombo.prototype.setAutoSubCombo = function (xml, name) {
-    if (arguments.length == 1)name = "subcombo";
+    if (arguments.length == 1) name = "subcombo";
     if (!this._parentCombo) {
         var z = new dhtmlXCombo(this.DOMParent, name, this.DOMelem.style.width)
         z._parentCombo = this
@@ -5495,13 +5541,13 @@ dhtmlXCombo.prototype.setAutoSubCombo = function (xml, name) {
         z._parentCombo = this._parentCombo
     }
     ;
-    if (this._filter)z._filter = 1;
+    if (this._filter) z._filter = 1;
     if (this._xml) {
-        if (arguments.length > 0)z._xml = xml; else
+        if (arguments.length > 0) z._xml = xml; else
             z._xml = this._xml;
         xml = z._xml;
         z._autoxml = this._autoxml;
-        if (this._xmlCache)z._xmlCache = []
+        if (this._xmlCache) z._xmlCache = []
     }
     ;
     this.attachChildCombo(z, xml)
@@ -5527,6 +5573,7 @@ dhtmlXCombo.prototype.deleteParentVariable = function (str) {
     str = str.replace(/parent\=[^&]*/g, "").replace(/\?\&/, "?");
     return str
 };
+
 function dataProcessor(serverProcessorURL) {
     this.serverProcessor = serverProcessorURL;
     this.action_param = "!nativeeditor_status";
@@ -5541,7 +5588,8 @@ function dataProcessor(serverProcessorURL) {
     this._invalid = {};
     this.mandatoryFields = [];
     this.messages = [];
-    this.styles = {updated: "font-weight:bold;",
+    this.styles = {
+        updated: "font-weight:bold;",
         inserted: "font-weight:bold;",
         deleted: "text-decoration : line-through;",
         invalid: "background-color:FFE0E0;",
@@ -5553,12 +5601,13 @@ function dataProcessor(serverProcessorURL) {
     dhtmlxEventable(this);
     return this
 };
-dataProcessor.prototype = {setTransactionMode: function (mode, total) {
-    this._tMode = mode;
-    this._tSend = total
-},
+dataProcessor.prototype = {
+    setTransactionMode: function (mode, total) {
+        this._tMode = mode;
+        this._tSend = total
+    },
     escape: function (data) {
-        if (this._utf)return encodeURIComponent(data); else
+        if (this._utf) return encodeURIComponent(data); else
             return escape(data)
     },
 
@@ -5592,7 +5641,7 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
         var ind = this.findRow(rowId);
         mode = mode || "updated";
         var existing = this.obj.getUserData(rowId, this.action_param);
-        if (existing && mode == "updated")mode = existing;
+        if (existing && mode == "updated") mode = existing;
         if (state) {
             this.set_invalid(rowId, false);
             this.updatedRows[ind] = rowId;
@@ -5604,14 +5653,14 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
             }
         }
         ;
-        if (!state)this._clearUpdateFlag(rowId);
+        if (!state) this._clearUpdateFlag(rowId);
         this.markRow(rowId, state, mode);
-        if (state && this.autoUpdate)this.sendData(rowId)
+        if (state && this.autoUpdate) this.sendData(rowId)
     },
     _clearUpdateFlag: function (rowId) {
         if (this.obj.mytype != "tree") {
             var row = this.obj.getRowById(rowId);
-            if (row)for (var j = 0; j < this.obj._cCount; j++)this.obj.cells(rowId, j).cell.wasChanged = false
+            if (row) for (var j = 0; j < this.obj._cCount; j++) this.obj.cells(rowId, j).cell.wasChanged = false
         }
     },
     markRow: function (id, state, mode) {
@@ -5623,12 +5672,12 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
         }
         ;
         if (this.callEvent("onRowMark", [id, state, mode, invalid])) {
-            if (state)str += this.styles[mode]; else
+            if (state) str += this.styles[mode]; else
                 str += this.styles.clear;
             this.obj[this._methods[0]](id, str);
             if (invalid && invalid.details) {
                 str += this.styles[invalid + "_cell"];
-                for (var i = 0; i < invalid.details.length; i++)if (invalid.details[i])this.obj[this._methods[1]](id, i, str)
+                for (var i = 0; i < invalid.details.length; i++) if (invalid.details[i]) this.obj[this._methods[1]](id, i, str)
             }
         }
     },
@@ -5639,16 +5688,18 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
         return this._invalid[id]
     },
     set_invalid: function (id, mode, details) {
-        if (details)mode = {value: mode, details: details, toString: function () {
-            return this.value.toString()
-        }};
+        if (details) mode = {
+            value: mode, details: details, toString: function () {
+                return this.value.toString()
+            }
+        };
         this._invalid[id] = mode
     },
 
     checkBeforeUpdate: function (rowId) {
         var valid = true;
         var c_invalid = [];
-        for (var i = 0; i < this.obj._cCount; i++)if (this.mandatoryFields[i]) {
+        for (var i = 0; i < this.obj._cCount; i++) if (this.mandatoryFields[i]) {
             var res = this.mandatoryFields[i].call(this.obj, this.obj.cells(rowId, i).getValue(), rowId, i);
             if (typeof res == "string") {
                 this.messages.push(res);
@@ -5669,10 +5720,10 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
 
     sendData: function (rowId) {
         if (this._waitMode && (this.obj.mytype == "tree" || this.obj._h2)) return;
-        if (this.obj.editStop)this.obj.editStop();
-        if (this.obj.linked_form)this.obj.linked_form.update();
-        if (typeof rowId == "undefined" || this._tSend)return this.sendAllData();
-        if (this._in_progress[rowId])return false;
+        if (this.obj.editStop) this.obj.editStop();
+        if (this.obj.linked_form) this.obj.linked_form.update();
+        if (typeof rowId == "undefined" || this._tSend) return this.sendAllData();
+        if (this._in_progress[rowId]) return false;
         this.messages = [];
         if (!this.checkBeforeUpdate(rowId) && this.callEvent("onValidatationError", [rowId, this.messages])) return false;
         this._beforeSendData(this._getRowData(rowId), rowId)
@@ -5682,23 +5733,23 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
         this._sendData(data, rowId)
     },
     _sendData: function (a1, rowId) {
-        if (!a1)return;
-        if (rowId)this._in_progress[rowId] = (new Date()).valueOf();
+        if (!a1) return;
+        if (rowId) this._in_progress[rowId] = (new Date()).valueOf();
         if (!this.callEvent("onBeforeDataSending", rowId ? [rowId, this.getState(rowId)] : [])) return false;
         var a2 = new dtmlXMLLoaderObject(this.afterUpdate, this, true);
         var a3 = this.serverProcessor;
-        if (this._tMode != "POST")a2.loadXML(a3 + ((a3.indexOf("?") != -1) ? "&" : "?") + a1); else
+        if (this._tMode != "POST") a2.loadXML(a3 + ((a3.indexOf("?") != -1) ? "&" : "?") + a1); else
             a2.loadXML(a3, true, a1);
         this._waitMode++
     },
     sendAllData: function () {
-        if (!this.updatedRows.length)return;
+        if (!this.updatedRows.length) return;
         this.messages = [];
         var valid = true;
-        for (var i = 0; i < this.updatedRows.length; i++)valid &= this.checkBeforeUpdate(this.updatedRows[i]);
+        for (var i = 0; i < this.updatedRows.length; i++) valid &= this.checkBeforeUpdate(this.updatedRows[i]);
         if (!valid && !this.callEvent("onValidatationError", ["", this.messages])) return false;
-        if (this._tSend)this._sendData(this._getAllData()); else
-            for (var i = 0; i < this.updatedRows.length; i++)if (!this._in_progress[this.updatedRows[i]]) {
+        if (this._tSend) this._sendData(this._getAllData()); else
+            for (var i = 0; i < this.updatedRows.length; i++) if (!this._in_progress[this.updatedRows[i]]) {
                 if (this.is_invalid(this.updatedRows[i])) continue;
                 this._beforeSendData(this._getRowData(this.updatedRows[i]), this.updatedRows[i]);
                 if (this._waitMode && (this.obj.mytype == "tree" || this.obj._h2)) return
@@ -5718,7 +5769,7 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
             this._in_progress[id] = (new Date()).valueOf()
         }
         ;
-        if (out.length)out[out.length] = "ids=" + rs.join(",");
+        if (out.length) out[out.length] = "ids=" + rs.join(",");
         return out.join("&")
     },
     _getRowData: function (rowId, pref) {
@@ -5727,40 +5778,40 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
             var z = this.obj._globalIdStorageFind(rowId);
             var z2 = z.parentObject;
             var i = 0;
-            for (i = 0; i < z2.childsCount; i++)if (z2.childNodes[i] == z)break;
+            for (i = 0; i < z2.childsCount; i++) if (z2.childNodes[i] == z) break;
             var str = pref + "tr_id=" + this.escape(z.id);
             str += "&" + pref + "tr_pid=" + this.escape(z2.id);
             str += "&" + pref + "tr_order=" + i;
             str += "&" + pref + "tr_text=" + this.escape(z.span.innerHTML);
             z2 = (z._userdatalist || "").split(",");
-            for (i = 0; i < z2.length; i++)str += "&" + pref + this.escape(z2[i]) + "=" + this.escape(z.userData["t_" + z2[i]])
+            for (i = 0; i < z2.length; i++) str += "&" + pref + this.escape(z2[i]) + "=" + this.escape(z.userData["t_" + z2[i]])
         } else {
             var str = pref + "gr_id=" + this.escape(rowId);
             if (this.obj.isTreeGrid())
                 str += "&" + pref + "gr_pid=" + this.escape(this.obj.getParentId(rowId));
             var r = this.obj.getRowById(rowId);
             for (var i = 0; i < this.obj._cCount; i++) {
-                if (this.obj._c_order)var i_c = this.obj._c_order[i]; else
+                if (this.obj._c_order) var i_c = this.obj._c_order[i]; else
                     var i_c = i;
                 var c = this.obj.cells(r.idd, i);
                 if (this._changed && !c.wasChanged()) continue;
-                if (this._endnm)str += "&" + pref + this.obj.getColumnId(i) + "=" + this.escape(c.getValue()); else
+                if (this._endnm) str += "&" + pref + this.obj.getColumnId(i) + "=" + this.escape(c.getValue()); else
                     str += "&" + pref + "c" + i_c + "=" + this.escape(c.getValue())
             }
             ;
             var data = this.obj.UserData[rowId];
             if (data) {
-                for (var j = 0; j < data.keys.length; j++)if (data.keys[j].indexOf("__") != 0)
+                for (var j = 0; j < data.keys.length; j++) if (data.keys[j].indexOf("__") != 0)
                     str += "&" + pref + data.keys[j] + "=" + this.escape(data.values[j])
             }
             ;
             var data = this.obj.UserData["gridglobaluserdata"];
             if (data) {
-                for (var j = 0; j < data.keys.length; j++)str += "&" + pref + data.keys[j] + "=" + this.escape(data.values[j])
+                for (var j = 0; j < data.keys.length; j++) str += "&" + pref + data.keys[j] + "=" + this.escape(data.values[j])
             }
         }
         ;
-        if (this.obj.linked_form)str += this.obj.linked_form.get_serialized(rowId, pref);
+        if (this.obj.linked_form) str += this.obj.linked_form.get_serialized(rowId, pref);
         return str
     },
 
@@ -5778,13 +5829,13 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
 
     findRow: function (pattern) {
         var i = 0;
-        for (i = 0; i < this.updatedRows.length; i++)if (pattern == this.updatedRows[i])break;
+        for (i = 0; i < this.updatedRows.length; i++) if (pattern == this.updatedRows[i]) break;
         return i
     },
 
 
     defineAction: function (name, handler) {
-        if (!this._uActions)this._uActions = [];
+        if (!this._uActions) this._uActions = [];
         this._uActions[name] = handler
     },
 
@@ -5792,7 +5843,7 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
     afterUpdateCallback: function (sid, tid, action, btag) {
         delete this._in_progress[sid];
         var correct = (action != "error" && action != "invalid");
-        if (!correct)this.set_invalid(sid, action);
+        if (!correct) this.set_invalid(sid, action);
         if ((this._uActions) && (this._uActions[action]) && (!this._uActions[action](btag))) return;
         this.setUpdated(sid, false);
         var soid = sid;
@@ -5813,14 +5864,14 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
                 break
         }
         ;
-        if (correct)this.obj.setUserData(sid, this.action_param, '');
+        if (correct) this.obj.setUserData(sid, this.action_param, '');
         this.callEvent("onAfterUpdate", [sid, action, tid, btag])
     },
 
 
     afterUpdate: function (that, b, c, d, xml) {
         xml.getXMLTopNode("data");
-        if (!xml.xmlDoc.responseXML)return;
+        if (!xml.xmlDoc.responseXML) return;
         var atag = xml.doXPath("//data/action");
         for (var i = 0; i < atag.length; i++) {
             var btag = atag[i];
@@ -5830,26 +5881,26 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
             that.afterUpdateCallback(sid, tid, action, btag)
         }
         ;
-        if (that._waitMode)that._waitMode--;
+        if (that._waitMode) that._waitMode--;
         if ((that.obj.mytype == "tree" || that.obj._h2) && that.updatedRows.length)
             that.sendData();
         that.callEvent("onAfterUpdateFinish", []);
-        if (!that.updatedRows.length)that.callEvent("onFullSync", [])
+        if (!that.updatedRows.length) that.callEvent("onFullSync", [])
     },
 
 
     init: function (anObj) {
         this.obj = anObj;
-        if (this.obj._dp_init)return this.obj._dp_init(this);
+        if (this.obj._dp_init) return this.obj._dp_init(this);
         var self = this;
         if (this.obj.mytype == "tree") {
             this._methods = ["setItemStyle", "", "changeItemId", "deleteItem"];
             this.obj.attachEvent("onEdit", function (state, id) {
-                if (state == 3)self.setUpdated(id, true)
+                if (state == 3) self.setUpdated(id, true)
                 return true
             });
             this.obj.attachEvent("onDrop", function (id, id_2, id_3, tree_1, tree_2) {
-                if (tree_1 == tree_2)self.setUpdated(id, true)
+                if (tree_1 == tree_2) self.setUpdated(id, true)
             });
             this.obj._onrdlh = function (rowId) {
                 var z = self.getState(rowId);
@@ -5873,7 +5924,7 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
         } else {
             this._methods = ["setRowTextStyle", "setCellTextStyle", "changeRowId", "deleteRow"];
             this.obj.attachEvent("onEditCell", function (state, id, index) {
-                if (self._columns && !self._columns[index])return true;
+                if (self._columns && !self._columns[index]) return true;
                 var cell = self.obj.cells(id, index)
                 if (state == 1) {
                     if (cell.isCheckbox()) {
@@ -5892,14 +5943,14 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
             })
             this.obj.attachEvent("onRowIdChange", function (id, newid) {
                 var ind = self.findRow(id);
-                if (ind < self.updatedRows.length)self.updatedRows[ind] = newid
+                if (ind < self.updatedRows.length) self.updatedRows[ind] = newid
             })
             this.obj.attachEvent("onSelectStateChanged", function (rowId) {
-                if (self.updateMode == "row")self.sendData();
+                if (self.updateMode == "row") self.sendData();
                 return true
             });
             this.obj.attachEvent("onEnter", function (rowId, celInd) {
-                if (self.updateMode == "row")self.sendData();
+                if (self.updateMode == "row") self.sendData();
                 return true
             });
             this.obj.attachEvent("onBeforeRowDeleted", function (rowId) {
@@ -5924,7 +5975,7 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
                     return true
                 }
                 ;
-                if (z == "deleted")return false;
+                if (z == "deleted") return false;
                 if (z == "true_deleted") {
                     self.setUpdated(rowId, false);
                     return true
@@ -5934,7 +5985,7 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
                 return false
             });
             this.obj.attachEvent("onRowAdded", function (rowId) {
-                if (this.dragContext && self.dnd)return true;
+                if (this.dragContext && self.dnd) return true;
                 self.setUpdated(rowId, true, "inserted")
                 return true
             });
@@ -5956,14 +6007,16 @@ dataProcessor.prototype = {setTransactionMode: function (mode, total) {
     },
     setOnBeforeUpdateHandler: function (func) {
         this.attachEvent("onBeforeDataSending", func)
-    }};
+    }
+};
+
 function dhtmlXEditor(base, skin) {
     var that = this;
     this.skin = (skin || dhtmlx.skin || "dhx_skyblue");
     this.iconsPath = dhtmlx.image_path || "../../codebase/imgs/";
     if (typeof(base) == "string") base = document.getElementById(base);
     this.base = base;
-    while (this.base.childNodes.length > 0)this.base.removeChild(this.base.childNodes[0]);
+    while (this.base.childNodes.length > 0) this.base.removeChild(this.base.childNodes[0]);
     this._isToolbar = (this.initDhtmlxToolbar != null && window.dhtmlXToolbarObject != null ? true : false);
     if (!this._isToolbar) {
         this.tbData = "<div class='dhxeditor_" + this.skin + "_btns'>" +
@@ -5987,13 +6040,13 @@ function dhtmlXEditor(base, skin) {
     this.editor = document.createElement("IFRAME");
     this.editor.className = "dhxeditor_mainiframe_" + this.skin;
     this.editor.frameBorder = 0;
-    if (_isOpera)this.editor.scrolling = "yes";
+    if (_isOpera) this.editor.scrolling = "yes";
     this.base.attachObject(this.editor);
     this.edWin = this.editor.contentWindow;
     this.edDoc = this.edWin.document;
     this._prepareContent = function (saveContent) {
         var storedContent = "";
-        if (saveContent === true && this.getContent != null)storedContent = this.getContent();
+        if (saveContent === true && this.getContent != null) storedContent = this.getContent();
         var content = this.edDoc;
         content.open("text/html", "replace");
         if (_isOpera) {
@@ -6008,12 +6061,12 @@ function dhtmlXEditor(base, skin) {
         ;
         content.close();
         this.edDoc.designMode = 'On';
-        if (_isFF)try {
+        if (_isFF) try {
             this.edDoc.execCommand("useCSS", false, true)
         } catch (e) {
         }
         ;
-        if (saveContent === true && this.setContent != null)this.setContent(storedContent)
+        if (saveContent === true && this.setContent != null) this.setContent(storedContent)
     };
     this._prepareContent();
     this.setIconsPath = function () {
@@ -6029,7 +6082,7 @@ function dhtmlXEditor(base, skin) {
     this._doOnResize = function () {
         window.clearTimeout(that._resizeTM);
         that._resizeTM = window.setTimeout(function () {
-            if (that.setSizes)that.setSizes()
+            if (that.setSizes) that.setSizes()
         }, that._resizeTMTime)
     };
     this._doOnUnload = function () {
@@ -6041,7 +6094,7 @@ function dhtmlXEditor(base, skin) {
         e = e || event;
         e.cancelBubble = true;
         e.returnValue = false;
-        if (e.preventDefault)e.preventDefault();
+        if (e.preventDefault) e.preventDefault();
         return false
     };
     for (var q = 0; q < this.base.childNodes[0].childNodes.length - 2; q++) {
@@ -6055,9 +6108,9 @@ function dhtmlXEditor(base, skin) {
     }
     ;
     this.runCommand = function (name, param) {
-        if (arguments.length < 2)param = null;
+        if (arguments.length < 2) param = null;
         this.edDoc.execCommand(name, false, param);
-        if (_isIE)this.edWin.focus()
+        if (_isIE) this.edWin.focus()
     };
     this.applyBold = function () {
         this.runCommand("Bold")
@@ -6071,7 +6124,7 @@ function dhtmlXEditor(base, skin) {
     this.clearFormatting = function () {
         this.runCommand("RemoveFormat")
     };
-    if (this._isToolbar)this.initDhtmlxToolbar();
+    if (this._isToolbar) this.initDhtmlxToolbar();
     dhtmlxEventable(this);
     dhtmlxEvent(this.edDoc, "click", function (e) {
         var ev = e || window.event;
@@ -6095,16 +6148,17 @@ function dhtmlXEditor(base, skin) {
     });
     var that = this;
     this.attachEvent("onFocusChanged", function (state) {
-        if (that._doOnFocusChanged)that._doOnFocusChanged(state)
+        if (that._doOnFocusChanged) that._doOnFocusChanged(state)
     });
     this.showInfo = function (el) {
         var el = (this.getSelectionBounds().root) ? this.getSelectionBounds().root : el;
-        if (!el)return
+        if (!el) return
         try {
             if (this.edWin.getComputedStyle) {
                 var st = this.edWin.getComputedStyle(el, null);
                 var fw = ((st.getPropertyValue("font-weight") == 401) ? 700 : st.getPropertyValue("font-weight"));
-                this.style = {fontStyle: st.getPropertyValue("font-style"),
+                this.style = {
+                    fontStyle: st.getPropertyValue("font-style"),
                     fontSize: st.getPropertyValue("font-size"),
                     textDecoration: st.getPropertyValue("text-decoration"),
                     fontWeight: fw,
@@ -6119,7 +6173,8 @@ function dhtmlXEditor(base, skin) {
                 }
             } else {
                 var st = el.currentStyle;
-                this.style = {fontStyle: st.fontStyle,
+                this.style = {
+                    fontStyle: st.fontStyle,
                     fontSize: st.fontSize,
                     textDecoration: st.textDecoration,
                     fontWeight: st.fontWeight,
@@ -6152,19 +6207,20 @@ function dhtmlXEditor(base, skin) {
             start = range.startContainer;
             end = range.endContainer;
             root = range.commonAncestorContainer;
-            if (start.nodeName == "#text")root = root.parentNode;
-            if (start.nodeName == "#text")start = start.parentNode;
+            if (start.nodeName == "#text") root = root.parentNode;
+            if (start.nodeName == "#text") start = start.parentNode;
             if (start.nodeName.toLowerCase() == "body") start = start.firstChild;
-            if (end.nodeName == "#text")end = end.parentNode;
+            if (end.nodeName == "#text") end = end.parentNode;
             if (end.nodeName.toLowerCase() == "body") end = end.lastChild;
-            if (start == end)root = start;
-            return {root: root,
+            if (start == end) root = start;
+            return {
+                root: root,
                 start: start,
                 end: end
             }
         } else if (this.edWin.document.selection) {
             range = this.edDoc.selection.createRange()
-            if (!range.duplicate)return null;
+            if (!range.duplicate) return null;
             root = range.parentElement();
             var r1 = range.duplicate();
             var r2 = range.duplicate();
@@ -6180,8 +6236,9 @@ function dhtmlXEditor(base, skin) {
             end = r2.parentElement();
             if (start.nodeName.toLowerCase() == "body") start = start.firstChild;
             if (end.nodeName.toLowerCase() == "body") end = end.lastChild;
-            if (start == end)root = start;
-            return {root: root,
+            if (start == end) root = start;
+            return {
+                root: root,
                 start: start,
                 end: end
             }
@@ -6190,7 +6247,7 @@ function dhtmlXEditor(base, skin) {
         return null
     };
     this.getContent = function () {
-        if (!this.edDoc.body)return ""; else {
+        if (!this.edDoc.body) return ""; else {
             if (_isFF) {
                 return this.edDoc.body.innerHTML.replace(/<br>$/, "")
             }
@@ -6213,6 +6270,7 @@ function dhtmlXEditor(base, skin) {
         }
     }
 };
+
 function dhtmlXContainerLite(obj) {
     var that = this;
     this.obj = obj;
@@ -6237,12 +6295,12 @@ function dhtmlXContainerLite(obj) {
         this.dhxcont.style.left = (this._offsetLeft || 0) + "px";
         this.dhxcont.style.top = (this._offsetTop || 0) + offsetTop + "px";
         var cw = parentObj.clientWidth + (this._offsetWidth || 0);
-        if (notCalcWidth !== true)this.dhxcont.style.width = Math.max(0, cw) + "px";
-        if (notCalcWidth !== true)if (this.dhxcont.offsetWidth > cw)this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
+        if (notCalcWidth !== true) this.dhxcont.style.width = Math.max(0, cw) + "px";
+        if (notCalcWidth !== true) if (this.dhxcont.offsetWidth > cw) this.dhxcont.style.width = Math.max(0, cw * 2 - this.dhxcont.offsetWidth) + "px";
         var ch = parentObj.clientHeight + (this._offsetHeight || 0);
         this.dhxcont.style.height = Math.max(0, ch - offsetTop) + (marginTop != null ? marginTop : 0) + "px";
-        if (this.dhxcont.offsetHeight > ch - offsetTop)this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
-        if (offsetBottom)if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
+        if (this.dhxcont.offsetHeight > ch - offsetTop) this.dhxcont.style.height = Math.max(0, (ch - offsetTop) * 2 - this.dhxcont.offsetHeight) + "px";
+        if (offsetBottom) if (!isNaN(offsetBottom)) this.dhxcont.style.height = Math.max(0, parseInt(this.dhxcont.style.height) - offsetBottom) + "px";
         if (this._minDataSizeH != null) {
             if (parseInt(this.dhxcont.style.height) < this._minDataSizeH) this.dhxcont.style.height = this._minDataSizeH + "px"
         }
@@ -6253,14 +6311,14 @@ function dhtmlXContainerLite(obj) {
         ;
         if (notCalcWidth !== true) {
             this.dhxcont.mainCont.style.width = this.dhxcont.clientWidth + "px";
-            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth)this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
+            if (this.dhxcont.mainCont.offsetWidth > this.dhxcont.clientWidth) this.dhxcont.mainCont.style.width = Math.max(0, this.dhxcont.clientWidth * 2 - this.dhxcont.mainCont.offsetWidth) + "px"
         }
         ;
         var menuOffset = (this.menu != null ? (!this.menuHidden ? this.menuHeight : 0) : 0);
         var toolbarOffset = (this.toolbar != null ? (!this.toolbarHidden ? this.toolbarHeight : 0) : 0);
         var statusOffset = (this.sb != null ? (!this.sbHidden ? this.sbHeight : 0) : 0);
         this.dhxcont.mainCont.style.height = this.dhxcont.clientHeight + "px";
-        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight)this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
+        if (this.dhxcont.mainCont.offsetHeight > this.dhxcont.clientHeight) this.dhxcont.mainCont.style.height = Math.max(0, this.dhxcont.clientHeight * 2 - this.dhxcont.mainCont.offsetHeight) + "px";
         this.dhxcont.mainCont.style.height = Math.max(0, parseInt(this.dhxcont.mainCont.style.height) - menuOffset - toolbarOffset - statusOffset) + "px"
     };
     this.obj.attachToolbar = function () {
@@ -6272,7 +6330,7 @@ function dhtmlXContainerLite(obj) {
         this.toolbar = new dhtmlXToolbarObject(toolbarObj.id, this.skin);
         this.toolbarHeight = toolbarObj.offsetHeight + (this._isLayout && this.skin == "dhx_skyblue" ? 2 : 0);
         this.toolbarId = toolbarObj.id;
-        if (this._doOnAttachToolbar)this._doOnAttachToolbar("init");
+        if (this._doOnAttachToolbar) this._doOnAttachToolbar("init");
         this.adjust();
         return this.toolbar
     };
@@ -6297,7 +6355,7 @@ function dhtmlXContainerLite(obj) {
                 if (this._isWindow || this._isLayout) {
                     document.getElementById(this.toolbarId).style.height = "29px";
                     this.toolbarHeight = document.getElementById(this.toolbarId).offsetHeight;
-                    if (this._doOnAttachToolbar)this._doOnAttachToolbar("show")
+                    if (this._doOnAttachToolbar) this._doOnAttachToolbar("show")
                 }
                 ;
                 if (this._isCell) {
@@ -6333,7 +6391,7 @@ function dhtmlXContainerLite(obj) {
         this.moveContentTo = null;
         this.adjustContent = null;
         this.attachToolbar = null;
-        while (this.dhxcont.mainCont.childNodes.length > 0)this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
+        while (this.dhxcont.mainCont.childNodes.length > 0) this.dhxcont.mainCont.removeChild(this.dhxcont.mainCont.childNodes[0]);
         this.dhxcont.mainCont.innerHTML = "";
         this.dhxcont.mainCont = null;
         try {
@@ -6341,7 +6399,7 @@ function dhtmlXContainerLite(obj) {
         } catch (e) {
         }
         ;
-        while (this.dhxcont.childNodes.length > 0)this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
+        while (this.dhxcont.childNodes.length > 0) this.dhxcont.removeChild(this.dhxcont.childNodes[0]);
         this.dhxcont.innerHTML = "";
         this.dhxcont = null;
         try {
@@ -6351,12 +6409,14 @@ function dhtmlXContainerLite(obj) {
     }
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXEditor", {_init: function (obj) {
-        return [obj.parent, obj.skin ]
-    },
+    dhtmlx.extend_api("dhtmlXEditor", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin]
+        },
         content: "setContent"
     }, {})
 })();
+
 function dhtmlxFolders(parent) {
     if (typeof(parent) != "object")
         parent = document.getElementById(parent);
@@ -6368,7 +6428,7 @@ function dhtmlxFolders(parent) {
     this.cont = document.createElement("DIV");
     this.parent.appendChild(this.cont);
     this.cont.className = "dhx_folders_area";
-    if (_isIE)this.cont.className += " dhx_isIE6";
+    if (_isIE) this.cont.className += " dhx_isIE6";
     var self = this;
     this.clickTime = 0;
     this.clickedID = null;
@@ -6378,7 +6438,7 @@ function dhtmlxFolders(parent) {
         return true
     };
     this.cont.onselectstart = this.stopEvent;
-    if (_isMacOS)this.cont.oncontextmenu = function (e) {
+    if (_isMacOS) this.cont.oncontextmenu = function (e) {
         return self._onmupHandler(e || event, "context")
     };
     this.cont.onmousedown = function (e) {
@@ -6417,9 +6477,10 @@ function dhtmlxFolders(parent) {
     return this
 };
 dhtmlxFolders.prototype.config = function (data) {
-    for (a in data)this._set[a] = data[a]
+    for (a in data) this._set[a] = data[a]
 };
-dhtmlxFolders.prototype._xml = {itemTag: "item",
+dhtmlxFolders.prototype._xml = {
+    itemTag: "item",
     url: ""
 };
 dhtmlxFolders.prototype.enableEditMode = function (state) {
@@ -6431,7 +6492,8 @@ dhtmlxFolders.prototype.setImagePath = function (newPath) {
 dhtmlxFolders.prototype.setItemTagName = function (newTagName) {
     this._xml.itemTag = newTagName
 };
-dhtmlxFolders.prototype._types = {ficon: ["dhtmlxFoldersXMLBasedGeneric", "xml-xsl", "ficon", "ficon.xsl", "cells"],
+dhtmlxFolders.prototype._types = {
+    ficon: ["dhtmlxFoldersXMLBasedGeneric", "xml-xsl", "ficon", "ficon.xsl", "cells"],
     ftable: ["dhtmlxFoldersXMLBasedGeneric", "xml-xsl", "ftable", "ftable.xsl", "lines"],
     fthumbs: ["dhtmlxFoldersXMLBasedGeneric", "xml-xsl", "fthumbs", "fthumbs.xsl", "cells"],
     ftiles: ["dhtmlxFoldersXMLBasedGeneric", "xml-xsl", "ftiles", "ftiles.xsl", "cells"],
@@ -6442,7 +6504,7 @@ dhtmlxFolders.prototype._getCurrentPlacementType = function () {
     return this._types[this._item_type][4] || "cells"
 };
 dhtmlxFolders.prototype.setCSSBaseName = function (cssBaseName) {
-    if (!cssBaseName)cssBaseName = this._item_type;
+    if (!cssBaseName) cssBaseName = this._item_type;
     this._cssBaseName = cssBaseName
 };
 dhtmlxFolders.prototype.getCSSBaseName = function () {
@@ -6453,7 +6515,7 @@ dhtmlxFolders.prototype.getCSSBaseName = function () {
     }
 };
 dhtmlxFolders.prototype._ordIns = function (ind, z) {
-    if (ind != this._orderCol.length)this._orderCol = this._orderCol.slice(0, ind).concat([0]).concat(this._orderCol.slice(ind, this._orderCol.length));
+    if (ind != this._orderCol.length) this._orderCol = this._orderCol.slice(0, ind).concat([0]).concat(this._orderCol.slice(ind, this._orderCol.length));
     this._orderCol[ind] = z
 };
 dhtmlxFolders.prototype._ordDel = function (pos) {
@@ -6462,18 +6524,18 @@ dhtmlxFolders.prototype._ordDel = function (pos) {
 dhtmlxFolders.prototype._ordMov = function (s, e, m) {
     var tz = this._orderCol[e];
     var sz = this._orderCol[s];
-    if (s < e)this._orderCol = this._orderCol.slice(0, s).concat(this._orderCol.slice(s + 1, e)).concat(m == "next" ? [tz, sz] : [sz, tz]).concat(this._orderCol.slice(e + 1, this._orderCol.length)); else
+    if (s < e) this._orderCol = this._orderCol.slice(0, s).concat(this._orderCol.slice(s + 1, e)).concat(m == "next" ? [tz, sz] : [sz, tz]).concat(this._orderCol.slice(e + 1, this._orderCol.length)); else
         this._orderCol = this._orderCol.slice(0, e).concat(m == "next" ? [tz, sz] : [sz, tz]).concat(this._orderCol.slice(e + 1, s)).concat(this._orderCol.slice(s + 1, this._orderCol.length))
 };
 dhtmlxFolders.prototype.moveItem = function (sid, mode, tid, sObj, tObj) {
-    if (sid == tid)return;
+    if (sid == tid) return;
     sObj = sObj || this;
     tObj = tObj || this;
     var sz = sObj._idpullCol[sid].item;
     var tz = tObj._idpullCol[tid].item;
     sz.parentNode.removeChild(sz);
     this.matchId(function (id, ind2) {
-        if (mode == "next")if (this._orderCol[ind2 + 1])tz.parentNode.insertBefore(sz, this._orderCol[ind2 + 1].item); else
+        if (mode == "next") if (this._orderCol[ind2 + 1]) tz.parentNode.insertBefore(sz, this._orderCol[ind2 + 1].item); else
             tz.parentNode.appendChild(sz); else
             tz.parentNode.insertBefore(sz, tz);
         this.matchId(function (id2, ind) {
@@ -6516,13 +6578,13 @@ dhtmlxFolders.prototype.getItemDataObject = function (itemId) {
 };
 dhtmlxFolders.prototype.sortItems = function (sortFunc, order) {
     this._orderCol.sort(function (a, b) {
-        if (order == 'asc')return sortFunc(a, b); else
+        if (order == 'asc') return sortFunc(a, b); else
             return sortFunc(a, b) * -1
     });
     this.drawFolders()
 };
 dhtmlxFolders.prototype.filterItems = function (filterFunc, mask, preservePrevious) {
-    if (!preservePrevious)this.filterClear(true);
+    if (!preservePrevious) this.filterClear(true);
     for (var i = 0; i < this._orderCol.length; i++) {
         if (!filterFunc(this._orderCol[i], mask))
             this._orderCol[i].data.filteredOut = true
@@ -6537,12 +6599,12 @@ dhtmlxFolders.prototype.filterClear = function (skip_redraw) {
     }
     ;
     this._filtersAr = new Array();
-    if (!skip_redraw)this.goToPage(this.page)
+    if (!skip_redraw) this.goToPage(this.page)
 };
 dhtmlxFolders.prototype._getCurrentlyVisibleItemsArray = function () {
     var outArray = new Array();
     for (var i = 0; i < this._orderCol.length; i++) {
-        if (!this._orderCol[i].data.filteredOut)outArray[outArray.length] = this._orderCol[i]
+        if (!this._orderCol[i].data.filteredOut) outArray[outArray.length] = this._orderCol[i]
     }
     ;
     return outArray
@@ -6564,16 +6626,16 @@ dhtmlxFolders.prototype.getItemsNum = function () {
     return this._orderCol.length
 };
 dhtmlxFolders.prototype.loadJSON = function (data) {
-    for (var i = 0; i < data.length; i++)this.addItemJSON(data[i])
+    for (var i = 0; i < data.length; i++) this.addItemJSON(data[i])
 };
 dhtmlxFolders.prototype.loadXMLString = function (xmlString, xslFileURL) {
-    if (!this.XMLLoader)this.XMLLoader = new dtmlXMLLoaderObject(this._parseXML, this);
-    if (xslFileURL != "undefined")this._types[this._item_type][3] = xslFileURL;
+    if (!this.XMLLoader) this.XMLLoader = new dtmlXMLLoaderObject(this._parseXML, this);
+    if (xslFileURL != "undefined") this._types[this._item_type][3] = xslFileURL;
     this.XMLLoader.loadXMLString(xmlString)
 };
 dhtmlxFolders.prototype.loadXML = function (url, xslFileURL) {
-    if (!this.XMLLoader)this.XMLLoader = new dtmlXMLLoaderObject(this._parseXML, this, true, true);
-    if (xslFileURL != "undefined")this._types[this._item_type][3] = xslFileURL;
+    if (!this.XMLLoader) this.XMLLoader = new dtmlXMLLoaderObject(this._parseXML, this, true, true);
+    if (xslFileURL != "undefined") this._types[this._item_type][3] = xslFileURL;
     if (url.indexOf("dhx_global_page") == -1)
         url += ((url.indexOf("?") != -1) ? "&" : "?") + "dhx_global_page=1"
     else {
@@ -6588,7 +6650,7 @@ dhtmlxFolders.prototype.loadXML = function (url, xslFileURL) {
     this.XMLLoader.loadXML(this._xml.url)
 };
 dhtmlxFolders.prototype._parseXML = function (obj, a, b, c, xml) {
-    if (_isIE && !xml.xmlDoc.documentElement)xml.getXMLTopNode("data", xml);
+    if (_isIE && !xml.xmlDoc.documentElement) xml.getXMLTopNode("data", xml);
     var items = xml.doXPath("//" + obj._xml.itemTag);
     if (obj.globalPage == 1) {
         obj.globalPageSize = items.length;
@@ -6597,7 +6659,7 @@ dhtmlxFolders.prototype._parseXML = function (obj, a, b, c, xml) {
         }
     }
     ;
-    if (items.length == 0)obj.requestServerForPage = false;
+    if (items.length == 0) obj.requestServerForPage = false;
     var hide = false;
     if (obj.paging) {
         hide = true
@@ -6659,7 +6721,7 @@ dhtmlxFolders.prototype.enablePaging = function (itemsPerPage, withDynLoading) {
     return this.goToPage(1)
 };
 dhtmlxFolders.prototype.goToPage = function (pageNumber) {
-    if (this._filtersAr.length > 0)var itemsAr = this._getCurrentlyVisibleItemsArray(); else
+    if (this._filtersAr.length > 0) var itemsAr = this._getCurrentlyVisibleItemsArray(); else
         var itemsAr = this._orderCol;
     this.page = pageNumber || 1;
     var from = (this.page - 1) * this.itemsPerPage;
@@ -6688,14 +6750,14 @@ dhtmlxFolders.prototype.goToPage = function (pageNumber) {
     }
     ;
     this.drawFolders();
-    if (this.paging)this.drawPager();
+    if (this.paging) this.drawPager();
     return 1
 };
 dhtmlxFolders.prototype.getCurrentPage = function () {
     return this.page
 };
 dhtmlxFolders.prototype.getNumberOfPages = function () {
-    if (this._filtersAr.length > 0)var itemsAr = this._getCurrentlyVisibleItemsArray(); else
+    if (this._filtersAr.length > 0) var itemsAr = this._getCurrentlyVisibleItemsArray(); else
         var itemsAr = this._orderCol;
     return Math.ceil(itemsAr.length / this.itemsPerPage)
 };
@@ -6735,15 +6797,15 @@ dhtmlxFolders.prototype.drawPager = function () {
     }
 };
 dhtmlxFolders.prototype._putUserdataToCol = function (xmlObj) {
-    if (this._userdataCol == null)this._userdataCol = new Array();
+    if (this._userdataCol == null) this._userdataCol = new Array();
     var items = xmlObj.doXPath("/node()/userdata");
-    if (items != null && items.length > 0)for (var i = 0; i < items.length; i++) {
+    if (items != null && items.length > 0) for (var i = 0; i < items.length; i++) {
         var item = items[i];
         this._userdataCol[i] = [item.getAttribute("name"), item.firstChild.nodeValue]
     }
 };
 dhtmlxFolders.prototype.setUserData = function (name, value) {
-    if (this._userdataCol == null)this._userdataCol = new Array();
+    if (this._userdataCol == null) this._userdataCol = new Array();
     this._userdataCol[this._userdataCol.length] = [name, value]
 };
 dhtmlxFolders.prototype.clearAll = function () {
@@ -6754,9 +6816,9 @@ dhtmlxFolders.prototype.clearAll = function () {
     this._activeItemId = null
 };
 dhtmlxFolders.prototype.deleteItem = function (id) {
-    if (!id)return;
+    if (!id) return;
     if (typeof(id) == "object") {
-        for (var i = 0; i < id.length; i++)this.deleteItem(id[i])
+        for (var i = 0; i < id.length; i++) this.deleteItem(id[i])
     } else {
         var item = this._idpullCol[id].item;
         item.parentNode.removeChild(item)
@@ -6771,8 +6833,8 @@ dhtmlxFolders.prototype.deleteItem = function (id) {
         this._idpullCol[id] = null
     }
     ;
-    if (this.paging)this.goToPage(this.page);
-    if (id == this._activeItemId)this._activeItemId = null
+    if (this.paging) this.goToPage(this.page);
+    if (id == this._activeItemId) this._activeItemId = null
 };
 dhtmlxFolders.prototype.getSelectedId = function () {
     switch (this._selectedCol.length) {
@@ -6788,7 +6850,7 @@ dhtmlxFolders.prototype.enableSelection = function (mode) {
     this._set.selectable = mode
 };
 dhtmlxFolders.prototype._getLineLength = function () {
-    for (var i = 0; i < this._orderCol.length; i++)if (this._orderCol[i].item.offsetTop != this._orderCol[0].item.offsetTop)return i;
+    for (var i = 0; i < this._orderCol.length; i++) if (this._orderCol[i].item.offsetTop != this._orderCol[0].item.offsetTop) return i;
     return this._orderCol.length
 };
 dhtmlxFolders.prototype._rectToSelection = function () {
@@ -6806,13 +6868,13 @@ dhtmlxFolders.prototype._rectToSelection = function () {
     x1 = x1 < l ? x1 : l;
     x2 = x2 < l ? x2 : l;
     this.unselectAll();
-    for (var j = y1 - 1; j < y2; j++)for (var i = x1 - 1; i < x2; i++) {
+    for (var j = y1 - 1; j < y2; j++) for (var i = x1 - 1; i < x2; i++) {
         var ind = this._orderCol[j * l + i];
-        if (ind)this.selectItem(ind.data.id, true)
+        if (ind) this.selectItem(ind.data.id, true)
     }
 };
 dhtmlxFolders.prototype._drawRect = function () {
-    if (this._set.selectable != 1)return;
+    if (this._set.selectable != 1) return;
     var x = this._sPoint[0] - this._lPoint[0];
     var y = this._sPoint[1] - this._lPoint[1];
     this._selZone.style.left = this[x < 0 ? '_sPoint' : '_lPoint'][0] + "px";
@@ -6836,7 +6898,7 @@ dhtmlxFolders.prototype._setBSMove = function (e) {
     this._drawRect()
 };
 dhtmlxFolders.prototype.editItem = function (id) {
-    if (!this._set.editable)return;
+    if (!this._set.editable) return;
     this.selectItem(id);
     this.stopEdit();
     this.getItem(id).edit(true);
@@ -6845,7 +6907,7 @@ dhtmlxFolders.prototype.editItem = function (id) {
 dhtmlxFolders.prototype.stopEdit = function (saveFl) {
     if (this._editorId) {
         var it = this.getItem(this._editorId);
-        if (saveFl)it.saveDataFromEditor()
+        if (saveFl) it.saveDataFromEditor()
         it.edit(false);
         this.callEvent("onEditEnd", [this._editorId])
     }
@@ -6853,18 +6915,18 @@ dhtmlxFolders.prototype.stopEdit = function (saveFl) {
     this._editorId = null
 };
 dhtmlxFolders.prototype.unselectAll = function () {
-    for (var i = 0; i < this._selectedCol.length; i++)this.getItem(this._selectedCol[i]).setSelectedState(false);
+    for (var i = 0; i < this._selectedCol.length; i++) this.getItem(this._selectedCol[i]).setSelectedState(false);
     this._selectedCol = []
 };
 dhtmlxFolders.prototype.selectItem = function (id, ctr, shf) {
     this.stopEdit(id);
-    if (this._set.selectable == 0)return;
-    if (shf && this._set.selectable == 1)return this.forEachId(function (id) {
+    if (this._set.selectable == 0) return;
+    if (shf && this._set.selectable == 1) return this.forEachId(function (id) {
         this._selectItem(id)
     }, this._selectedCol[this._selectedCol.length - 1], id);
     if (((!ctr) && (this._selectedCol.length)) || this._set.selectable != 1)
         this.unselectAll();
-    if (ctr && this._set.selectable == 1)if (this.matchSelected(function (sid, sind) {
+    if (ctr && this._set.selectable == 1) if (this.matchSelected(function (sid, sind) {
         this.getItem(sid).setSelectedState(false);
         this._selectedCol.splice(sind, 1)
     }, id)) return true;
@@ -6878,14 +6940,14 @@ dhtmlxFolders.prototype.setItemActive = function (id) {
     this._activeItemId = id
 };
 dhtmlxFolders.prototype._selectItem = function (id) {
-    if (this._set.selectable == 0)return;
+    if (this._set.selectable == 0) return;
     var itemObj = this.getItem(id);
     if (!itemObj.data.selected && itemObj.setSelectedState(true))
         this._selectedCol.push(id)
 };
 dhtmlxFolders.prototype._unicId = function (id) {
-    if (!id)id = "agid";
-    while (this._idpullCol[id])id += "_" + Math.random().toString().substr(2, 14);
+    if (!id) id = "agid";
+    while (this._idpullCol[id]) id += "_" + Math.random().toString().substr(2, 14);
     return id
 };
 dhtmlxFolders.prototype.addItemJSON = function (jsonObj, hide, pos) {
@@ -6900,12 +6962,12 @@ dhtmlxFolders.prototype.addItem = function (id, itemObj, pos) {
     id = this._unicId(id);
     this._idpullCol[id] = itemObj;
     var ind = this._orderCol.length;
-    if (!pos)return this.addItemAt(itemObj, this._orderCol.length);
+    if (!pos) return this.addItemAt(itemObj, this._orderCol.length);
     var mode = pos.mode || "next";
     var id = pos.id;
     this.matchId(function (id, ind) {
-        if (mode == "next")ind++;
-        if (ind > this._orderCol.length)ind = this._orderCol.length;
+        if (mode == "next") ind++;
+        if (ind > this._orderCol.length) ind = this._orderCol.length;
         this.addItemAt(itemObj, ind)
     }, id);
     return itemObj
@@ -6927,15 +6989,15 @@ dhtmlxFolders.prototype.getItem = function (id) {
     return this._idpullCol[id]
 };
 dhtmlxFolders.prototype.matchSelected = function (func, id) {
-    for (var i = 0; i < this._selectedCol.length; i++)if (this._selectedCol[i] == id) {
-        if (func)func.apply(this, [id, i]);
+    for (var i = 0; i < this._selectedCol.length; i++) if (this._selectedCol[i] == id) {
+        if (func) func.apply(this, [id, i]);
         return true
     }
     ;
     return false
 };
 dhtmlxFolders.prototype.forEachSelected = function (func) {
-    for (var i = 0; i < this._selectedCol.length; i++)return func.apply(this, [this._selectedCol[i], i])
+    for (var i = 0; i < this._selectedCol.length; i++) return func.apply(this, [this._selectedCol[i], i])
 };
 dhtmlxFolders.prototype.matchId = function (func, a) {
     this.matchObj(func, this._idpullCol[a])
@@ -6944,7 +7006,7 @@ dhtmlxFolders.prototype.forEachId = function (func, a, b) {
     this.forEachObj(func, this._idpullCol[a], this._idpullCol[b])
 };
 dhtmlxFolders.prototype.matchObj = function (func, a) {
-    for (var i = 0; i < this._orderCol.length; i++)if (this._orderCol[i] == a) {
+    for (var i = 0; i < this._orderCol.length; i++) if (this._orderCol[i] == a) {
         func.apply(this, [this._orderCol[i].data.id, i]);
         return true
     }
@@ -6976,7 +7038,7 @@ dhtmlxFolders.prototype.applyValue = function (itemObj, newValue) {
 dhtmlxFolders.prototype._trackParent = function (e) {
     var z = (e.srcElement || e.target);
     while (z && z != this.cont) {
-        if (z.itemObj && z.itemObj.data.id)return z.itemObj.data.id;
+        if (z.itemObj && z.itemObj.data.id) return z.itemObj.data.id;
         z = z.parentNode
     }
     ;
@@ -6987,7 +7049,7 @@ dhtmlxFolders.prototype.stopEvent = function (e) {
     return false
 };
 dhtmlxFolders.prototype._onKeyPressed = function (e) {
-    if (e.keyCode == 13)return this.stopEdit(true); else if (e.keyCode == 27)return this.stopEdit(false)
+    if (e.keyCode == 13) return this.stopEdit(true); else if (e.keyCode == 27) return this.stopEdit(false)
 };
 dhtmlxFolders.prototype._onmmoveHandler = function (e) {
     if (this._state) {
@@ -7032,7 +7094,7 @@ dhtmlxFolders.prototype._onmupHandler = function (e) {
     var id = this._trackParent(e);
     switch (this._state) {
         case "BS":
-            if (this._orderCol.length)this._rectToSelection();
+            if (this._orderCol.length) this._rectToSelection();
             this._selZone.parentNode.removeChild(this._selZone);
             this._selZone = null;
         case "preBS":
@@ -7044,8 +7106,8 @@ dhtmlxFolders.prototype._onmupHandler = function (e) {
     if ((e.button == 2) && (this._ctmndx)) {
         if (!(this.callEvent("onBeforeContextMenu", [id]))) return true;
         var el = this.cont
-        if (id)el = this._idpullCol[id];
-        if (_isIE)e.srcElement.oncontextmenu = function () {
+        if (id) el = this._idpullCol[id];
+        if (_isIE) e.srcElement.oncontextmenu = function () {
             event.cancelBubble = true;
             return false
         };
@@ -7065,7 +7127,7 @@ dhtmlxFolders.prototype._onmupHandler = function (e) {
     }
     ;
     if (this._ctmndx) {
-        if (this._ctmndx.hideContextMenu)this._ctmndx.hideContextMenu()
+        if (this._ctmndx.hideContextMenu) this._ctmndx.hideContextMenu()
         else
             this._ctmndx._contextEnd()
     }
@@ -7074,7 +7136,7 @@ dhtmlxFolders.prototype._onmupHandler = function (e) {
 };
 dhtmlxFolders.prototype._onclickHandler = function (e) {
     var id = this._trackParent(e);
-    if (!id)return this.stopEdit();
+    if (!id) return this.stopEdit();
     this.stopEdit();
     if ((e.ctrlKey || e.metaKey) || (e.shiftKey) || this.getItem(id).data.selected || (!this.matchSelected(function (id, ind) {
         this.unselectAll()
@@ -7088,9 +7150,10 @@ dhtmlxFolders.prototype._onclickHandler = function (e) {
 };
 dhtmlxFolders.prototype._ondblclickHandler = function (e, id) {
     var id = id || this._trackParent(e);
-    if (!id)return;
+    if (!id) return;
     this.callEvent("ondblclick", [id])
 };
+
 function dhtmlxFoldersItem() {
     var self = this;
     this.master;
@@ -7098,10 +7161,20 @@ function dhtmlxFoldersItem() {
     this.item;
     this.setData = function (dataObject, masterObj, hide) {
         if (this.date == undefined) {
-            this.data = {dataObj: {}, selected: false, active: false, editmode: false, id: null, master: {}, hidden: hide, filteredOut: false, type: ""};
-            if (this.tmpId)this.data.id = this.tmpId
+            this.data = {
+                dataObj: {},
+                selected: false,
+                active: false,
+                editmode: false,
+                id: null,
+                master: {},
+                hidden: hide,
+                filteredOut: false,
+                type: ""
+            };
+            if (this.tmpId) this.data.id = this.tmpId
             else {
-                if (dataObject.id)this.data.id = dataObject.id
+                if (dataObject.id) this.data.id = dataObject.id
                 else if (dataObject.nodeName != "" && dataObject.getAttribute("id"))
                     this.data.id = dataObject.getAttribute("id"); else
                     this.data.id = masterObj._unicId()
@@ -7119,7 +7192,7 @@ function dhtmlxFoldersItem() {
         this.css = "dhx_folders" + (t ? ("_" + t.toUpperCase()) : "") + (this.data.master._item_type != "" ? "_" : "") + "item"
     };
     this.setId = function (id) {
-        if (this.data != undefined)this.data.id = id; else
+        if (this.data != undefined) this.data.id = id; else
             this.tmpId = id
     };
     this.getDataItem = function (name) {
@@ -7140,7 +7213,7 @@ function dhtmlxFoldersItem() {
         this.data.active = state;
         if (state) {
             this.renderToActive();
-            if (!this.aItem)return false;
+            if (!this.aItem) return false;
             this.item.parentNode.appendChild(this.aItem);
             var posArray = getPosition(this.item, this.item.parentNode)
             this.aItem.style.left = posArray[0];
@@ -7148,7 +7221,7 @@ function dhtmlxFoldersItem() {
             this.aItem.style.margin = "0px";
             this.item.style.visibility = "hidden"
         } else {
-            if (!this.aItem)return false;
+            if (!this.aItem) return false;
             this.aItem.parentNode.removeChild(this.aItem);
             this.item.style.visibility = "visible"
         }
@@ -7156,9 +7229,9 @@ function dhtmlxFoldersItem() {
         return true
     };
     this.edit = function (mode, newValue) {
-        if (this.data.editmode == mode)return false;
+        if (this.data.editmode == mode) return false;
         this.data.editmode = mode;
-        if (!mode && newValue)this.data.master.applyValue(this, newValue)
+        if (!mode && newValue) this.data.master.applyValue(this, newValue)
         this.render()
     };
     this.initEditor = function (obj) {
@@ -7171,6 +7244,7 @@ function dhtmlxFoldersItem() {
     this.saveDataFromEditor = function (attrName, value) {
     }
 };
+
 function dhtmlxFoldersJSBasedGeneric() {
     this.getDataItem = function (name) {
         return this.data.dataObj[name]
@@ -7205,6 +7279,7 @@ function dhtmlxFoldersJSBasedGeneric() {
     }
 };
 dhtmlxFoldersJSBasedGeneric.prototype = new dhtmlxFoldersItem;
+
 function dhtmlxFoldersXMLBasedGeneric() {
     this.getDataItem = function (name) {
         return
@@ -7235,8 +7310,9 @@ function dhtmlxFoldersXMLBasedGeneric() {
     }
 };
 dhtmlxFoldersXMLBasedGeneric.prototype = new dhtmlxFoldersItem;
+
 function getPosition(oNode, pNode) {
-    if (!pNode)var pNode = document.body
+    if (!pNode) var pNode = document.body
 
     var oCurrentNode = oNode;
     var iLeft = 0;
@@ -7249,8 +7325,8 @@ function getPosition(oNode, pNode) {
     ;
     if (pNode == document.body) {
         if (_isIE) {
-            if (document.documentElement.scrollTop)iTop += document.documentElement.scrollTop;
-            if (document.documentElement.scrollLeft)iLeft += document.documentElement.scrollLeft
+            if (document.documentElement.scrollTop) iTop += document.documentElement.scrollTop;
+            if (document.documentElement.scrollLeft) iLeft += document.documentElement.scrollLeft
         } else if (!_isFF) {
             iLeft += document.body.offsetLeft;
             iTop += document.body.offsetTop
@@ -7261,12 +7337,12 @@ function getPosition(oNode, pNode) {
 };
 dtmlXMLLoaderObject.prototype.xmlNodeToJSON = function (node) {
     var t = {};
-    for (var i = 0; i < node.attributes.length; i++)t[node.attributes[i].name] = node.attributes[i].value;
+    for (var i = 0; i < node.attributes.length; i++) t[node.attributes[i].name] = node.attributes[i].value;
     t["_nodevalue"] = node.firstChild ? node.firstChild.nodeValue : "";
     for (var i = 0; i < node.childNodes.length; i++) {
         var name = node.childNodes[i].tagName;
         if (name) {
-            if (!t[name])t[name] = [];
+            if (!t[name]) t[name] = [];
             t[name].push(this.xmlNodeToJSON(node.childNodes[i]))
         }
     }
@@ -7275,9 +7351,10 @@ dtmlXMLLoaderObject.prototype.xmlNodeToJSON = function (node) {
 };
 dhtmlXFolders = dhtmlxFolders;
 (function () {
-    dhtmlx.extend_api("dhtmlxFolders", {_init: function (obj) {
-        return [obj.parent]
-    },
+    dhtmlx.extend_api("dhtmlxFolders", {
+        _init: function (obj) {
+            return [obj.parent]
+        },
         context_menu: "enableContextMenu",
         css: "setCSSBaseName",
         drag: "enableDragAndDrop",
@@ -7315,7 +7392,11 @@ dhtmlxFolders.prototype._createDragNode = function (htmlObject, e) {
     } else
         var z = htmlObject.cloneNode(true);
     z.className += ' dhx_DnD_drag';
-    this._idpullCol[id].parentObject = {id: id, ex: this, treeNod: {_nonTrivialNode: this._dragInTree, _nonTrivialRow: this._dragInGrid}};
+    this._idpullCol[id].parentObject = {
+        id: id,
+        ex: this,
+        treeNod: {_nonTrivialNode: this._dragInTree, _nonTrivialRow: this._dragInGrid}
+    };
     htmlObject.parentObject = this._idpullCol[id].parentObject;
     z._exp_id = id;
     return z
@@ -7327,7 +7408,7 @@ dhtmlxFolders.prototype._dragInTree = function (tree, tobj, bnod, item) {
         if (!tree.callEvent("onDrag", [id, tobj.id, null, this, tree])) continue;
         var text = "new item";
         var src = "leaf.gif";
-        if (!bnod)tree.insertNewItem(tobj.id, id, text, src, src, src); else
+        if (!bnod) tree.insertNewItem(tobj.id, id, text, src, src, src); else
             tree.insertNewNext(bnod.id, id, text, src, src, src);
         that.deleteItem(id)
     }
@@ -7339,7 +7420,7 @@ dhtmlxFolders.prototype._dragInGrid = function (grid, row, mode, item) {
         if (!grid.callEvent("onDrag", [id, row, this, tree])) continue;
         var text = "new item";
         var src = "leaf.gif";
-        if (mode == "sibling")grid.addRow(id, [text], grid.getRowIndex(row)); else
+        if (mode == "sibling") grid.addRow(id, [text], grid.getRowIndex(row)); else
             tree.addRow(id, [text], null, row);
         that.deleteItem(id)
     }
@@ -7347,11 +7428,11 @@ dhtmlxFolders.prototype._dragInGrid = function (grid, row, mode, item) {
 dhtmlxFolders.prototype._drag = function (source, from, target, lastLanding) {
     this.hideDnDSelection(true);
     var tid = 0;
-    if (target.itemObj)tid = target.itemObj.data.id;
+    if (target.itemObj) tid = target.itemObj.data.id;
     if (source.itemObj && target.itemObj) {
         if (!this.matchSelected(null, target.itemObj.data.id))
             this.getItem(target.itemObj.data.id).setSelectedState(false);
-        if (source.itemObj.data.id == target.itemObj.data.id)return false;
+        if (source.itemObj.data.id == target.itemObj.data.id) return false;
         if (!this.callEvent("onBeforeDrop", [this._dndPos, this._getAllDragItemsIds(source), target.itemObj.data.id])) return false
     }
     ;
@@ -7393,21 +7474,21 @@ dhtmlxFolders.prototype.hideDnDSelection = function (mode, left, top, dy) {
         this.cont.appendChild(this._DnDSel[orientat])
     }
     ;
-    if (mode)this._DnDSel[orientat].style.display = "none"; else {
+    if (mode) this._DnDSel[orientat].style.display = "none"; else {
         this._DnDSel[orientat].style.display = "";
         this._DnDSel[orientat].style.top = top + "px";
         this._DnDSel[orientat].style.left = left + "px";
         this._DnDSel[orientat].style.width = "6px";
         this._DnDSel[orientat].style.height = "6px";
-        if (orientat == "cells")this._DnDSel[orientat].style.height = dy + "px"; else
+        if (orientat == "cells") this._DnDSel[orientat].style.height = dy + "px"; else
             this._DnDSel[orientat].style.width = dy + "px"
     }
 };
 dhtmlxFolders.prototype._dragIn = function (htmlObject, shtmlObject, x, y) {
-    if (htmlObject.tagName == "IMG")htmlObject = this._lastDH;
+    if (htmlObject.tagName == "IMG") htmlObject = this._lastDH;
     this._lastDH = htmlObject;
-    if (!htmlObject.itemObj)return htmlObject;
-    if (shtmlObject.itemObj && shtmlObject.itemObj.data.id == htmlObject.itemObj.data.id)return false;
+    if (!htmlObject.itemObj) return htmlObject;
+    if (shtmlObject.itemObj && shtmlObject.itemObj.data.id == htmlObject.itemObj.data.id) return false;
     tObjWidth = htmlObject.offsetWidth;
     tObjHeight = htmlObject.offsetHeight;
     tObjTop = getAbsoluteTop(htmlObject);
@@ -7445,7 +7526,7 @@ dhtmlxFolders.prototype._dragIn = function (htmlObject, shtmlObject, x, y) {
 };
 dhtmlxFolders.prototype._dragOut = function (htmlObject) {
     this.hideDnDSelection(true);
-    if (!htmlObject.itemObj)return;
+    if (!htmlObject.itemObj) return;
     if (!this.matchSelected(null, htmlObject.itemObj.data.id))
         this.getItem(htmlObject.itemObj.data.id).setSelectedState(false)
 };
@@ -7454,13 +7535,13 @@ dhtmlxFolders.prototype._getAllDragItemsIds = function (sHTMLObj) {
     var selected = this.getSelectedId();
     if (typeof(selected) == "object") {
         for (var i = 0; i < selected.length; i++) {
-            if (curItemId == selected[i])return selected
+            if (curItemId == selected[i]) return selected
         }
         ;
         selected[selected.length] = curItemId;
         return selected
     } else if (selected != null) {
-        if (selected != curItemId)return [selected, curItemId]; else
+        if (selected != curItemId) return [selected, curItemId]; else
             return selected
     } else
         return curItemId
@@ -7469,19 +7550,21 @@ var globalActiveDHTMLGridObject;
 String.prototype._dhx_trim = function () {
     return this.replace(/&nbsp;/g, " ").replace(/(^[ \t]*)|([ \t]*$)/g, "")
 };
+
 function dhtmlxArray(ar) {
     return dhtmlXHeir((ar || new Array()), dhtmlxArray._master)
 };
-dhtmlxArray._master = {_dhx_find: function (pattern) {
-    for (var i = 0; i < this.length; i++) {
-        if (pattern == this[i])return i
-    }
-    ;
-    return -1
-},
+dhtmlxArray._master = {
+    _dhx_find: function (pattern) {
+        for (var i = 0; i < this.length; i++) {
+            if (pattern == this[i]) return i
+        }
+        ;
+        return -1
+    },
     _dhx_insertAt: function (ind, value) {
         this[this.length] = null;
-        for (var i = this.length - 1; i >= ind; i--)this[i] = this[i - 1]
+        for (var i = this.length - 1; i >= ind; i--) this[i] = this[i - 1]
         this[ind] = value
     },
     _dhx_removeAt: function (ind) {
@@ -7491,9 +7574,11 @@ dhtmlxArray._master = {_dhx_find: function (pattern) {
         var tmp = this[ind1];
         this[ind1] = this[ind2]
         this[ind2] = tmp
-    }};
+    }
+};
+
 function dhtmlXGridObject(id) {
-    if (_isIE)try {
+    if (_isIE) try {
         document.execCommand("BackgroundImageCache", false, true)
     } catch (e) {
     }
@@ -7537,15 +7622,15 @@ function dhtmlXGridObject(id) {
         || (window.getComputedStyle
             ? (this.entBox.style.width || window.getComputedStyle(this.entBox, null)["width"])
             : (this.entBox.currentStyle
-            ? this.entBox.currentStyle["width"]
-            : this.entBox.style.width || 0))
+                ? this.entBox.currentStyle["width"]
+                : this.entBox.style.width || 0))
         || "100%";
     this.entBox.style.height = this.entBox.getAttribute("height")
         || (window.getComputedStyle
             ? (this.entBox.style.height || window.getComputedStyle(this.entBox, null)["height"])
             : (this.entBox.currentStyle
-            ? this.entBox.currentStyle["height"]
-            : this.entBox.style.height || 0))
+                ? this.entBox.currentStyle["height"]
+                : this.entBox.style.height || 0))
         || "100%";
     this.entBox.style.cursor = 'default';
     this.entBox.onselectstart = function () {
@@ -7608,7 +7693,7 @@ function dhtmlXGridObject(id) {
     this.rowsBufferOutSize = 0;
     dhtmlxEvent(window, "unload", function () {
         try {
-            if (self.destructor)self.destructor()
+            if (self.destructor) self.destructor()
         } catch (e) {
         }
     });
@@ -7668,8 +7753,8 @@ function dhtmlXGridObject(id) {
         ;
         this.setSizes()
     };
-    if (_isIE)this.preventIECaching(true);
-    if (window.dhtmlDragAndDropObject)this.dragger = new dhtmlDragAndDropObject();
+    if (_isIE) this.preventIECaching(true);
+    if (window.dhtmlDragAndDropObject) this.dragger = new dhtmlDragAndDropObject();
     this._doOnScroll = function (e, mode) {
         this.callEvent("onScroll", [
             this.objBox.scrollLeft,
@@ -7679,10 +7764,10 @@ function dhtmlXGridObject(id) {
     };
     this.doOnScroll = function (e, mode) {
         this.hdrBox.scrollLeft = this.objBox.scrollLeft;
-        if (this.ftr)this.ftr.parentNode.scrollLeft = this.objBox.scrollLeft;
-        if (mode)return;
+        if (this.ftr) this.ftr.parentNode.scrollLeft = this.objBox.scrollLeft;
+        if (mode) return;
         if (this._srnd) {
-            if (this._dLoadTimer)window.clearTimeout(this._dLoadTimer);
+            if (this._dLoadTimer) window.clearTimeout(this._dLoadTimer);
             this._dLoadTimer = window.setTimeout(function () {
                 self._update_srnd_view()
             }, 100)
@@ -7697,11 +7782,12 @@ function dhtmlXGridObject(id) {
             this._h2 = new dhtmlxHierarchy();
             if ((this._fake) && (!this._realfake))
                 this._fake._h2 = this._h2;
-            this._tgc = {imgURL: null
+            this._tgc = {
+                imgURL: null
             }
         }
         ;
-        if (!this._hstyles)return;
+        if (!this._hstyles) return;
         this.editStop()
 
         this.lastClicked = null;
@@ -7720,7 +7806,7 @@ function dhtmlXGridObject(id) {
             hdrRow.childNodes[i].style.height = "0px"
         }
         ;
-        if (_isIE && _isIE < 8)hdrRow.style.position = "absolute"; else
+        if (_isIE && _isIE < 8) hdrRow.style.position = "absolute"; else
             hdrRow.style.height = 'auto';
         var hdrRow = this.hdr.insertRow(_isKHTML ? 2 : 1);
         hdrRow._childIndexes = new Array();
@@ -7728,7 +7814,7 @@ function dhtmlXGridObject(id) {
         for (var i = 0; i < this.hdrLabels.length; i++) {
             hdrRow._childIndexes[i] = i - col_ex;
             if ((this.hdrLabels[i] == this.splitSign) && (i != 0)) {
-                if (_isKHTML)hdrRow.insertCell(i - col_ex);
+                if (_isKHTML) hdrRow.insertCell(i - col_ex);
                 hdrRow.cells[i - col_ex - 1].colSpan = (hdrRow.cells[i - col_ex - 1].colSpan || 1) + 1;
                 hdrRow.childNodes[i - col_ex - 1]._cellIndex++;
                 col_ex++;
@@ -7742,17 +7828,17 @@ function dhtmlXGridObject(id) {
             this.setColumnLabel(i, this.hdrLabels[i])
         }
         ;
-        if (col_ex == 0)hdrRow._childIndexes = null;
+        if (col_ex == 0) hdrRow._childIndexes = null;
         this._cCount = this.hdrLabels.length;
-        if (_isIE)window.setTimeout(function () {
+        if (_isIE) window.setTimeout(function () {
             self.setSizes()
         }, 1);
-        if (!this.obj.firstChild)this.obj.appendChild(document.createElement("TBODY"));
+        if (!this.obj.firstChild) this.obj.appendChild(document.createElement("TBODY"));
         var tar = this.obj.firstChild;
         if (!tar.firstChild) {
             tar.appendChild(document.createElement("TR"));
             tar = tar.firstChild;
-            if (_isIE && _isIE < 8)tar.style.position = "absolute"; else
+            if (_isIE && _isIE < 8) tar.style.position = "absolute"; else
                 tar.style.height = 'auto';
             for (var i = 0; i < this.hdrLabels.length; i++) {
                 tar.appendChild(document.createElement("TH"));
@@ -7761,7 +7847,7 @@ function dhtmlXGridObject(id) {
         }
         ;
         this._c_order = null;
-        if (this.multiLine != true)this.obj.className += " row20px";
+        if (this.multiLine != true) this.obj.className += " row20px";
         this.sortImg.style.position = "absolute";
         this.sortImg.style.display = "none";
         this.sortImg.src = this.imgURL + "sort_desc.gif";
@@ -7775,12 +7861,12 @@ function dhtmlXGridObject(id) {
         this.attachHeader();
         this.attachHeader(0, 0, "_aFoot");
         this.setSizes();
-        if (fl)this.parseXML()
+        if (fl) this.parseXML()
         this.obj.scrollTop = 0
 
-        if (this.dragAndDropOff)this.dragger.addDragLanding(this.entBox, this);
-        if (this._initDrF)this._initD();
-        if (this._init_point)this._init_point()
+        if (this.dragAndDropOff) this.dragger.addDragLanding(this.entBox, this);
+        if (this._initDrF) this._initD();
+        if (this._init_point) this._init_point()
     };
     this.setColumnSizes = function (gridWidth) {
         var summ = 0;
@@ -7793,18 +7879,18 @@ function dhtmlXGridObject(id) {
             }
             ;
             if (this.cellWidthType == '%') {
-                if (typeof this.cellWidthPC[i] == "undefined")this.cellWidthPC[i] = this.initCellWidth[i];
+                if (typeof this.cellWidthPC[i] == "undefined") this.cellWidthPC[i] = this.initCellWidth[i];
                 this.cellWidthPX[i] = Math.floor(gridWidth * this.cellWidthPC[i] / 100) || 0
             } else {
-                if (typeof this.cellWidthPX[i] == "undefined")this.cellWidthPX[i] = this.initCellWidth[i]
+                if (typeof this.cellWidthPX[i] == "undefined") this.cellWidthPX[i] = this.initCellWidth[i]
             }
             ;
-            if (!this._hrrar[i])summ += this.cellWidthPX[i] * 1
+            if (!this._hrrar[i]) summ += this.cellWidthPX[i] * 1
         }
         ;
         if (fcols.length) {
             var ms = Math.floor((gridWidth - summ) / fcols.length);
-            if (ms < 0)ms = 1;
+            if (ms < 0) ms = 1;
             for (var i = 0; i < fcols.length; i++) {
                 var next = Math.max((this._drsclmW ? this._drsclmW[fcols[i]] : 0), ms)
                 this.cellWidthPX[fcols[i]] = next;
@@ -7816,7 +7902,7 @@ function dhtmlXGridObject(id) {
         ;
         this.obj.style.width = summ + "px";
         this.hdr.style.width = summ + "px";
-        if (this.ftr)this.ftr.style.width = summ + "px";
+        if (this.ftr) this.ftr.style.width = summ + "px";
         this.chngCellWidth();
         return summ
     };
@@ -7853,7 +7939,7 @@ function dhtmlXGridObject(id) {
                     this.entBox.style.width = this._delta_x
             }
             ;
-            if (this._delta_y)this.entBox.style.height = this._delta_y
+            if (this._delta_y) this.entBox.style.height = this._delta_y
         }
         ;
         var isVScroll = this.parentGrid ? false : (this.objBox.scrollHeight > this.objBox.offsetHeight);
@@ -7867,12 +7953,12 @@ function dhtmlXGridObject(id) {
         var footerHeight = this.ftr ? this.ftr.clientHeight : 0;
         var newWidth = gridWidth;
         var newHeight = gridHeight - headerHeight - footerHeight;
-        if (this._awdth && this._awdth[0] && this._awdth[1] == 99999)isHScroll = 0;
+        if (this._awdth && this._awdth[0] && this._awdth[1] == 99999) isHScroll = 0;
         if (this._ahgr) {
-            if (this._ahgrMA)newHeight = this.entBox.parentNode.clientHeight - headerHeight - footerHeight; else
+            if (this._ahgrMA) newHeight = this.entBox.parentNode.clientHeight - headerHeight - footerHeight; else
                 newHeight = this.obj.offsetHeight + (isHScroll ? scrfix : 0);
             if (this._ahgrM) {
-                if (this._ahgrF)newHeight = Math.min(this._ahgrM, newHeight + headerHeight + footerHeight) - headerHeight - footerHeight; else
+                if (this._ahgrF) newHeight = Math.min(this._ahgrM, newHeight + headerHeight + footerHeight) - headerHeight - footerHeight; else
                     newHeight = Math.min(this._ahgrM, newHeight)
             }
             ;
@@ -7883,24 +7969,24 @@ function dhtmlXGridObject(id) {
         }
         ;
         if ((this._awdth) && (this._awdth[0])) {
-            if (this.cellWidthType == '%')this.cellWidthType = "px";
-            if (this._fake)summ += this._fake.entBox.clientWidth;
+            if (this.cellWidthType == '%') this.cellWidthType = "px";
+            if (this._fake) summ += this._fake.entBox.clientWidth;
             var newWidth = Math.min(Math.max(summ + (isVScroll ? scrfix : 0), this._awdth[2]), this._awdth[1]);
-            if (this._fake)newWidth -= this._fake.entBox.clientWidth
+            if (this._fake) newWidth -= this._fake.entBox.clientWidth
         }
         ;
         newHeight = Math.max(0, newHeight);
         this._ff_size_delta = (this._ff_size_delta == 0.1) ? 0.2 : 0.1;
-        if (!_isFF)this._ff_size_delta = 0;
+        if (!_isFF) this._ff_size_delta = 0;
         this.entBox.style.width = newWidth + (quirks ? 2 : 0) * outerBorder + this._ff_size_delta + "px";
         this.entBox.style.height = newHeight + (quirks ? 2 : 0) * outerBorder + headerHeight + footerHeight + "px";
         this.objBox.style.height = newHeight + ((quirks && !isVScroll) ? 2 : 0) * outerBorder + "px";
         this.hdrBox.style.height = headerHeight + "px";
-        if (newHeight != gridHeight)this.doOnScroll(0, !this._srnd);
+        if (newHeight != gridHeight) this.doOnScroll(0, !this._srnd);
         var ext = this["setSizes_" + this.skin_name];
-        if (ext)ext.call(this);
+        if (ext) ext.call(this);
         this.setSortImgPos();
-        if (headerHeight != this.hdr.clientHeight && this._ahgr)this.setSizes()
+        if (headerHeight != this.hdr.clientHeight && this._ahgr) this.setSizes()
     };
     this.setSizes_clear = function () {
         var y = this.hdr.offsetHeight;
@@ -7918,7 +8004,7 @@ function dhtmlXGridObject(id) {
         for (var i = 0; i < l; i++) {
             this.hdr.rows[0].cells[i].style.width = this.cellWidthPX[i] + "px";
             this.obj.rows[0].childNodes[i].style.width = this.cellWidthPX[i] + "px";
-            if (this.ftr)this.ftr.rows[0].cells[i].style.width = this.cellWidthPX[i] + "px"
+            if (this.ftr) this.ftr.rows[0].cells[i].style.width = this.cellWidthPX[i] + "px"
         }
     };
     this.setDelimiter = function (delim) {
@@ -7927,17 +8013,17 @@ function dhtmlXGridObject(id) {
     this.setInitWidthsP = function (wp) {
         this.cellWidthType = "%";
         this.initCellWidth = wp.split(this.delim.replace(/px/gi, ""));
-        if (!arguments[1])this._setAutoResize()
+        if (!arguments[1]) this._setAutoResize()
     };
     this._setAutoResize = function () {
-        if (this._realfake)return;
+        if (this._realfake) return;
         var el = window;
         var self = this;
         dhtmlxEvent(window, "resize", function () {
             window.clearTimeout(self._resize_timer);
-            if (self._setAutoResize)self._resize_timer = window.setTimeout(function () {
+            if (self._setAutoResize) self._resize_timer = window.setTimeout(function () {
                 self.setSizes();
-                if (self._fake)self._fake._correctSplit()
+                if (self._fake) self._fake._correctSplit()
             }, 100)
         })
     };
@@ -7945,7 +8031,7 @@ function dhtmlXGridObject(id) {
         this.cellWidthType = "px";
         this.initCellWidth = wp.split(this.delim);
         if (_isFF) {
-            for (var i = 0; i < this.initCellWidth.length; i++)if (this.initCellWidth[i] != "*")this.initCellWidth[i] = parseInt(this.initCellWidth[i])
+            for (var i = 0; i < this.initCellWidth.length; i++) if (this.initCellWidth[i] != "*") this.initCellWidth[i] = parseInt(this.initCellWidth[i])
         }
     };
     this.enableMultiline = function (state) {
@@ -7964,8 +8050,8 @@ function dhtmlXGridObject(id) {
     this.setIconsPath = this.setIconPath;
     this.changeCursorState = function (ev) {
         var el = ev.target || ev.srcElement;
-        if (el.tagName != "TD")el = this.getFirstParentOfType(el, "TD")
-        if (!el)return;
+        if (el.tagName != "TD") el = this.getFirstParentOfType(el, "TD")
+        if (!el) return;
         if ((el.tagName == "TD") && (this._drsclmn) && (!this._drsclmn[el._cellIndex]))
             return el.style.cursor = "default";
         var check = (ev.layerX || 0) + (((!_isIE) && (ev.target.tagName == "DIV")) ? el.offsetLeft : 0);
@@ -7975,12 +8061,12 @@ function dhtmlXGridObject(id) {
             el.style.cursor = "default"
         }
         ;
-        if (_isOpera)this.hdrBox.scrollLeft = this.objBox.scrollLeft
+        if (_isOpera) this.hdrBox.scrollLeft = this.objBox.scrollLeft
     };
     this.startColResize = function (ev) {
         this.resized = null;
         var el = ev.target || ev.srcElement;
-        if (el.tagName != "TD")el = this.getFirstParentOfType(el, "TD")
+        if (el.tagName != "TD") el = this.getFirstParentOfType(el, "TD")
         var x = ev.clientX;
         var tabW = this.hdr.offsetWidth;
         var startW = parseInt(el.offsetWidth)
@@ -8017,11 +8103,11 @@ function dhtmlXGridObject(id) {
             this
         ])))
             return;
-        if (_isIE)this.objBox.scrollLeft = this.hdrBox.scrollLeft;
+        if (_isIE) this.objBox.scrollLeft = this.hdrBox.scrollLeft;
         if (el.colSpan > 1) {
             var a_sizes = new Array();
-            for (var i = 0; i < el.colSpan; i++)a_sizes[i] = Math.round(fcolW * this.hdr.rows[0].childNodes[el._cellIndexS + i].offsetWidth / el.offsetWidth);
-            for (var i = 0; i < el.colSpan; i++)this._setColumnSizeR(el._cellIndexS + i * 1, a_sizes[i])
+            for (var i = 0; i < el.colSpan; i++) a_sizes[i] = Math.round(fcolW * this.hdr.rows[0].childNodes[el._cellIndexS + i].offsetWidth / el.offsetWidth);
+            for (var i = 0; i < el.colSpan; i++) this._setColumnSizeR(el._cellIndexS + i * 1, a_sizes[i])
         } else
             this._setColumnSizeR(el._cellIndex, fcolW);
         this.doOnScroll(0, 1);
@@ -8031,17 +8117,17 @@ function dhtmlXGridObject(id) {
         if (fcolW > ((this._drsclmW && !this._notresize) ? (this._drsclmW[ind] || 10) : 10)) {
             this.obj.rows[0].childNodes[ind].style.width = fcolW + "px";
             this.hdr.rows[0].childNodes[ind].style.width = fcolW + "px";
-            if (this.ftr)this.ftr.rows[0].childNodes[ind].style.width = fcolW + "px";
+            if (this.ftr) this.ftr.rows[0].childNodes[ind].style.width = fcolW + "px";
             if (this.cellWidthType == 'px') {
                 this.cellWidthPX[ind] = fcolW
             } else {
                 var gridWidth = parseInt(this.entBox.offsetWidth);
-                if (this.objBox.scrollHeight > this.objBox.offsetHeight)gridWidth -= 17;
+                if (this.objBox.scrollHeight > this.objBox.offsetHeight) gridWidth -= 17;
                 var pcWidth = Math.round(fcolW / gridWidth * 100)
                 this.cellWidthPC[ind] = pcWidth
             }
             ;
-            if (this.sortImg.style.display != "none")this.setSortImgPos()
+            if (this.sortImg.style.display != "none") this.setSortImgPos()
         }
     };
     this.setSortImgState = function (state, ind, order, row) {
@@ -8052,12 +8138,12 @@ function dhtmlXGridObject(id) {
             return
         }
         ;
-        if (order == "asc")this.sortImg.src = this.imgURL + "sort_asc.gif"; else
+        if (order == "asc") this.sortImg.src = this.imgURL + "sort_asc.gif"; else
             this.sortImg.src = this.imgURL + "sort_desc.gif";
         this.sortImg.style.display = "";
         this.fldSorted = this.hdr.rows[0].childNodes[ind];
         var r = this.hdr.rows[row || 1];
-        if (!r)return;
+        if (!r) return;
         for (var i = 0; i < r.childNodes.length; i++) {
             if (r.childNodes[i]._cellIndexS == ind) {
                 this.r_fldSorted = r.childNodes[i];
@@ -8068,9 +8154,9 @@ function dhtmlXGridObject(id) {
         return this.setSortImgState(state, ind, order, (row || 1) + 1)
     };
     this.setSortImgPos = function (ind, mode, hRowInd, el) {
-        if (this._hrrar && this._hrrar[this.r_fldSorted ? this.r_fldSorted._cellIndex : ind])return;
+        if (this._hrrar && this._hrrar[this.r_fldSorted ? this.r_fldSorted._cellIndex : ind]) return;
         if (!el) {
-            if (!ind)var el = this.r_fldSorted; else
+            if (!ind) var el = this.r_fldSorted; else
                 var el = this.hdr.rows[hRowInd || 0].cells[ind]
         }
         ;
@@ -8086,7 +8172,7 @@ function dhtmlXGridObject(id) {
         }
     };
     this.setActive = function (fl) {
-        if (arguments.length == 0)var fl = true;
+        if (arguments.length == 0) var fl = true;
         if (fl == true) {
             if (globalActiveDHTMLGridObject && (globalActiveDHTMLGridObject != this))
                 globalActiveDHTMLGridObject.editStop();
@@ -8099,7 +8185,7 @@ function dhtmlXGridObject(id) {
     this._doClick = function (ev) {
         var selMethod = 0;
         var el = this.getFirstParentOfType(_isIE ? ev.srcElement : ev.target, "TD");
-        if (!el)return;
+        if (!el) return;
         var fl = true;
         if (this.markedCells) {
             var markMethod = 0;
@@ -8129,7 +8215,7 @@ function dhtmlXGridObject(id) {
     };
     this._doContClick = function (ev) {
         var el = this.getFirstParentOfType(_isIE ? ev.srcElement : ev.target, "TD");
-        if ((!el) || ( typeof (el.parentNode.idd) == "undefined"))
+        if ((!el) || (typeof (el.parentNode.idd) == "undefined"))
             return true;
         if (ev.button == 2 || (_isMacOS && ev.ctrlKey)) {
             if (!this.callEvent("onRightClick", [
@@ -8152,7 +8238,7 @@ function dhtmlXGridObject(id) {
                     this
                 ])))
                     return true;
-                if (_isIE)ev.srcElement.oncontextmenu = function () {
+                if (_isIE) ev.srcElement.oncontextmenu = function () {
                     event.cancelBubble = true;
                     return false
                 };
@@ -8182,7 +8268,7 @@ function dhtmlXGridObject(id) {
                 ev.cancelBubble = true
             }
         } else if (this._ctmndx) {
-            if (this._ctmndx.hideContextMenu)this._ctmndx.hideContextMenu()
+            if (this._ctmndx.hideContextMenu) this._ctmndx.hideContextMenu()
             else
                 this._ctmndx._contextEnd()
         }
@@ -8190,11 +8276,11 @@ function dhtmlXGridObject(id) {
         return true
     };
     this.doClick = function (el, fl, selMethod, show) {
-        if (!this.selMultiRows)selMethod = 0;
+        if (!this.selMultiRows) selMethod = 0;
         var psid = this.row ? this.row.idd : 0;
         this.setActive(true);
-        if (!selMethod)selMethod = 0;
-        if (this.cell != null)this.cell.className = this.cell.className.replace(/cellselected/g, "");
+        if (!selMethod) selMethod = 0;
+        if (this.cell != null) this.cell.className = this.cell.className.replace(/cellselected/g, "");
         if (el.tagName == "TD") {
             if (this.checkEvent("onSelectStateChanged"))
                 var initial = this.getSelectedId();
@@ -8211,7 +8297,7 @@ function dhtmlXGridObject(id) {
                     var end = lcRowIndex
                 }
                 ;
-                for (var i = 0; i < this.rowsCol.length; i++)if ((i >= strt && i <= end)) {
+                for (var i = 0; i < this.rowsCol.length; i++) if ((i >= strt && i <= end)) {
                     if (this.rowsCol[i] && (!this.rowsCol[i]._sRow)) {
                         if (this.rowsCol[i].className.indexOf("rowselected") == -1 && this.callEvent("onBeforeSelect", [
                             this.rowsCol[i].idd,
@@ -8241,7 +8327,7 @@ function dhtmlXGridObject(id) {
                     el.parentNode.idd,
                     psid
                 ])) {
-                    if (selMethod == 0)this.clearSelection();
+                    if (selMethod == 0) this.clearSelection();
                     this.cell = el;
                     if ((prow == el.parentNode) && (this._chRRS))
                         fl = false;
@@ -8262,7 +8348,7 @@ function dhtmlXGridObject(id) {
             ;
             if (this.cell && this.cell.parentNode.className.indexOf("rowselected") != -1)
                 this.cell.className = this.cell.className.replace(/cellselected/g, "") + " cellselected";
-            if (selMethod != 1)if (!this.row)return;
+            if (selMethod != 1) if (!this.row) return;
             this.lastClicked = el.parentNode;
             var rid = this.row.idd;
             var cid = this.cell;
@@ -8276,18 +8362,18 @@ function dhtmlXGridObject(id) {
 
             if (this.checkEvent("onSelectStateChanged")) {
                 var afinal = this.getSelectedId();
-                if (initial != afinal)this.callEvent("onSelectStateChanged", [afinal, initial])
+                if (initial != afinal) this.callEvent("onSelectStateChanged", [afinal, initial])
             }
         }
         ;
         this.isActive = true;
-        if (show !== false && this.cell && this.cell.parentNode.idd)this.moveToVisible(this.cell)
+        if (show !== false && this.cell && this.cell.parentNode.idd) this.moveToVisible(this.cell)
     };
     this.selectAll = function () {
         this.clearSelection();
         this.selectedRows = dhtmlxArray([].concat(this.rowsCol));
         for (var i = this.rowsCol.length - 1; i >= 0; i--) {
-            if (this.rowsCol[i]._cntr)this.selectedRows.splice(i, 1); else
+            if (this.rowsCol[i]._cntr) this.selectedRows.splice(i, 1); else
                 this.rowsCol[i].className += " rowselected"
         }
         ;
@@ -8300,22 +8386,22 @@ function dhtmlXGridObject(id) {
             this._fake.selectAll()
     };
     this.selectCell = function (r, cInd, fl, preserve, edit, show) {
-        if (!fl)fl = false;
+        if (!fl) fl = false;
         if (typeof (r) != "object")
             r = this.render_row(r)
-        if (!r || r == -1)return null;
+        if (!r || r == -1) return null;
         var c = r.childNodes[cInd];
-        if (!c)c = r.childNodes[0];
-        if (preserve)this.doClick(c, fl, 3, show)
+        if (!c) c = r.childNodes[0];
+        if (preserve) this.doClick(c, fl, 3, show)
         else
             this.doClick(c, fl, 0, show)
 
-        if (edit)this.editCell()
+        if (edit) this.editCell()
     };
     this.moveToVisible = function (cell_obj, onlyVScroll) {
         if (this.pagingOn) {
             var newPage = Math.floor(this.getRowIndex(cell_obj.parentNode.idd) / this.rowsBufferOutSize) + 1;
-            if (newPage != this.currentPage)this.changePage(newPage)
+            if (newPage != this.currentPage) this.changePage(newPage)
         }
         ;
         if (!cell_obj.offsetHeight) {
@@ -8328,10 +8414,10 @@ function dhtmlXGridObject(id) {
             var distance = cell_obj.offsetLeft + cell_obj.offsetWidth + 20;
             var scrollLeft = 0;
             if (distance > (this.objBox.offsetWidth + this.objBox.scrollLeft)) {
-                if (cell_obj.offsetLeft > this.objBox.scrollLeft)scrollLeft = cell_obj.offsetLeft - 5
+                if (cell_obj.offsetLeft > this.objBox.scrollLeft) scrollLeft = cell_obj.offsetLeft - 5
             } else if (cell_obj.offsetLeft < this.objBox.scrollLeft) {
                 distance -= cell_obj.offsetWidth * 2 / 3;
-                if (distance < this.objBox.scrollLeft)scrollLeft = cell_obj.offsetLeft - 5
+                if (distance < this.objBox.scrollLeft) scrollLeft = cell_obj.offsetLeft - 5
             }
             ;
             if ((scrollLeft) && (!onlyVScroll))
@@ -8343,17 +8429,17 @@ function dhtmlXGridObject(id) {
                 var scrollTop = cell_obj.offsetTop - 5
             }
             ;
-            if (scrollTop)this.objBox.scrollTop = scrollTop
+            if (scrollTop) this.objBox.scrollTop = scrollTop
         } catch (er) {
         }
     };
     this.editCell = function () {
-        if (this.editor && this.cell == this.editor.cell)return;
+        if (this.editor && this.cell == this.editor.cell) return;
         this.editStop();
         if ((this.isEditable != true) || (!this.cell))
             return false;
         var c = this.cell;
-        if (c.parentNode._locked)return false;
+        if (c.parentNode._locked) return false;
         this.editor = this.cells4(c);
         if (this.editor != null) {
             if (this.editor.isDisabled()) {
@@ -8380,7 +8466,7 @@ function dhtmlXGridObject(id) {
         }
     };
     this.editStop = function (mode) {
-        if (_isOpera)if (this._Opera_stop) {
+        if (_isOpera) if (this._Opera_stop) {
             if ((this._Opera_stop * 1 + 50) > (new Date).valueOf())
                 return;
             this._Opera_stop = null
@@ -8407,13 +8493,13 @@ function dhtmlXGridObject(id) {
                 g.getValue(),
                 g.val
             ]);
-            if (( typeof (z) == "string") || ( typeof (z) == "number"))
-                g[g.setImage ? "setLabel" : "setValue"](z); else if (!z)g[g.setImage ? "setLabel" : "setValue"](g.val)
+            if ((typeof (z) == "string") || (typeof (z) == "number"))
+                g[g.setImage ? "setLabel" : "setValue"](z); else if (!z) g[g.setImage ? "setLabel" : "setValue"](g.val)
         }
     };
     this._nextRowCell = function (row, dir, pos) {
         row = this._nextRow((this._groups ? this.rowsCol : this.rowsBuffer)._dhx_find(row), dir);
-        if (!row)return null;
+        if (!row) return null;
         return row.childNodes[row._childIndexes ? row._childIndexes[pos] : pos]
     };
     this._getNextCell = function (acell, dir, i) {
@@ -8421,12 +8507,12 @@ function dhtmlXGridObject(id) {
         var arow = acell.parentNode;
         if (this._tabOrder) {
             i = this._tabOrder[acell._cellIndex];
-            if (typeof i != "undefined")if (i < 0)acell = this._nextRowCell(arow, dir, Math.abs(i) - 1); else
+            if (typeof i != "undefined") if (i < 0) acell = this._nextRowCell(arow, dir, Math.abs(i) - 1); else
                 acell = arow.childNodes[i]
         } else {
             var i = acell._cellIndex + dir;
             if (i >= 0 && i < this._cCount) {
-                if (arow._childIndexes)i = arow._childIndexes[acell._cellIndex] + dir;
+                if (arow._childIndexes) i = arow._childIndexes[acell._cellIndex] + dir;
                 acell = arow.childNodes[i]
             } else {
                 acell = this._nextRowCell(arow, dir, (dir == 1 ? 0 : (this._cCount - 1)))
@@ -8454,26 +8540,26 @@ function dhtmlXGridObject(id) {
     };
     this._nextRow = function (ind, dir) {
         var r = this.render_row(ind + dir);
-        if (!r || r == -1)return null;
-        if (r && r.style.display == "none")return this._nextRow(ind + dir, dir);
+        if (!r || r == -1) return null;
+        if (r && r.style.display == "none") return this._nextRow(ind + dir, dir);
         return r
     };
     this.scrollPage = function (dir) {
         var master = this._realfake ? this._fake : this;
         var new_ind = Math.floor((master._r_select || this.getRowIndex(this.row.idd) || 0) + (dir) * this.objBox.offsetHeight / (this._srdh || 20));
-        if (new_ind < 0)new_ind = 0;
-        if (new_ind >= this.rowsBuffer.length)new_ind = this.rowsBuffer.length - 1;
+        if (new_ind < 0) new_ind = 0;
+        if (new_ind >= this.rowsBuffer.length) new_ind = this.rowsBuffer.length - 1;
         if (this._srnd && !this.rowsBuffer[new_ind]) {
             this.objBox.scrollTop += Math.floor((dir) * this.objBox.offsetHeight / (this._srdh || 20)) * (this._srdh || 20);
             master._r_select = new_ind
         } else {
             this.selectCell(new_ind, this.cell._cellIndex, true, false, false, (this.multiLine || this._srnd));
-            if (!this.multiLine && !this._srnd && !this._realfake)this.objBox.scrollTop = this.getRowById(this.getRowId(new_ind)).offsetTop;
+            if (!this.multiLine && !this._srnd && !this._realfake) this.objBox.scrollTop = this.getRowById(this.getRowId(new_ind)).offsetTop;
             master._r_select = null
         }
     };
     this.doKey = function (ev) {
-        if (!ev)return true;
+        if (!ev) return true;
         if ((ev.target || ev.srcElement).value !== window.undefined) {
             var zx = (ev.target || ev.srcElement);
             if ((!zx.parentNode) || (zx.parentNode.className.indexOf("editable") == -1))
@@ -8486,7 +8572,7 @@ function dhtmlXGridObject(id) {
             return true
         }
         ;
-        if (this._htkebl)return true;
+        if (this._htkebl) return true;
         if (!this.callEvent("onKeyPress", [
             ev.keyCode,
             ev.ctrlKey,
@@ -8499,12 +8585,12 @@ function dhtmlXGridObject(id) {
             if (this._key_events[code]) {
                 if (false === this._key_events[code].call(this))
                     return true;
-                if (ev.preventDefault)ev.preventDefault();
+                if (ev.preventDefault) ev.preventDefault();
                 ev.cancelBubble = true;
                 return false
             }
             ;
-            if (this._key_events["k_other"])this._key_events.k_other.call(this, ev)
+            if (this._key_events["k_other"]) this._key_events.k_other.call(this, ev)
         }
         ;
         return true
@@ -8539,7 +8625,7 @@ function dhtmlXGridObject(id) {
     this.deleteSelectedRows = function () {
         var num = this.selectedRows.length
 
-        if (num == 0)return;
+        if (num == 0) return;
         var tmpAr = this.selectedRows;
         this.selectedRows = dhtmlxArray()
         for (var i = num - 1; i >= 0; i--) {
@@ -8556,7 +8642,7 @@ function dhtmlXGridObject(id) {
         ;
         if (ind) {
             try {
-                if (ind + 1 > this.rowsCol.length)ind--;
+                if (ind + 1 > this.rowsCol.length) ind--;
                 this.selectCell(ind, 0, true)
             } catch (er) {
                 this.row = null
@@ -8569,29 +8655,29 @@ function dhtmlXGridObject(id) {
         var uni = {};
         for (var i = 0; i < this.selectedRows.length; i++) {
             var id = this.selectedRows[i].idd;
-            if (uni[id])continue;
+            if (uni[id]) continue;
             selAr[selAr.length] = id;
             uni[id] = true
         }
         ;
-        if (selAr.length == 0)return null; else
+        if (selAr.length == 0) return null; else
             return selAr.join(this.delim)
     };
     this.getSelectedCellIndex = function () {
-        if (this.cell != null)return this.cell._cellIndex; else
+        if (this.cell != null) return this.cell._cellIndex; else
             return -1
     };
     this.getColWidth = function (ind) {
         return parseInt(this.cellWidthPX[ind]) + ((_isFF) ? 2 : 0)
     };
     this.setColWidth = function (ind, value) {
-        if (this._hrrar[ind])return;
-        if (this.cellWidthType == 'px')this.cellWidthPX[ind] = parseInt(value) - +((_isFF) ? 2 : 0); else
+        if (this._hrrar[ind]) return;
+        if (this.cellWidthType == 'px') this.cellWidthPX[ind] = parseInt(value) - +((_isFF) ? 2 : 0); else
             this.cellWidthPC[ind] = parseInt(value);
         this.setSizes()
     };
     this.getRowIndex = function (row_id) {
-        for (var i = 0; i < this.rowsBuffer.length; i++)if (this.rowsBuffer[i] && this.rowsBuffer[i].idd == row_id)return i;
+        for (var i = 0; i < this.rowsBuffer.length; i++) if (this.rowsBuffer[i] && this.rowsBuffer[i].idd == row_id) return i;
         return -1
     };
     this.getRowId = function (ind) {
@@ -8601,7 +8687,7 @@ function dhtmlXGridObject(id) {
         this.changeRowId(this.getRowId(ind), row_id)
     };
     this.changeRowId = function (oldRowId, newRowId) {
-        if (oldRowId == newRowId)return;
+        if (oldRowId == newRowId) return;
         var row = this.rowsAr[oldRowId]
         row.idd = newRowId;
         if (this.UserData[oldRowId]) {
@@ -8617,11 +8703,11 @@ function dhtmlXGridObject(id) {
         ;
         this.rowsAr[oldRowId] = null;
         this.rowsAr[newRowId] = row;
-        for (var i = 0; i < row.childNodes.length; i++)if (row.childNodes[i]._code)row.childNodes[i]._code = this._compileSCL(row.childNodes[i]._val, row.childNodes[i]);
+        for (var i = 0; i < row.childNodes.length; i++) if (row.childNodes[i]._code) row.childNodes[i]._code = this._compileSCL(row.childNodes[i]._val, row.childNodes[i]);
         if (this._mat_links && this._mat_links[oldRowId]) {
             var a = this._mat_links[oldRowId];
             delete this._mat_links[oldRowId];
-            for (var c in a)for (var i = 0; i < a[c].length; i++)this._compileSCL(a[c][i].original, a[c][i])
+            for (var c in a) for (var i = 0; i < a[c].length; i++) this._compileSCL(a[c][i].original, a[c][i])
         }
         ;
         this.callEvent("onRowIdChange", [oldRowId, newRowId])
@@ -8633,14 +8719,14 @@ function dhtmlXGridObject(id) {
         this.columnIds[ind] = id
     };
     this.getColIndexById = function (id) {
-        for (var i = 0; i < this.columnIds.length; i++)if (this.columnIds[i] == id)return i
+        for (var i = 0; i < this.columnIds.length; i++) if (this.columnIds[i] == id) return i
     };
     this.getColumnId = function (cin) {
         return this.columnIds[cin]
     };
     this.getColumnLabel = function (cin, ind, hdr) {
         var z = (hdr || this.hdr).rows[(ind || 0) + 1];
-        for (var i = 0; i < z.cells.length; i++)if (z.cells[i]._cellIndexS == cin)return (_isIE ? z.cells[i].innerText : z.cells[i].textContent);
+        for (var i = 0; i < z.cells.length; i++) if (z.cells[i]._cellIndexS == cin) return (_isIE ? z.cells[i].innerText : z.cells[i].textContent);
         return ""
     };
     this.getFooterLabel = function (cin, ind) {
@@ -8648,35 +8734,35 @@ function dhtmlXGridObject(id) {
     };
     this.setRowTextBold = function (row_id) {
         var r = this.getRowById(row_id)
-        if (r)r.style.fontWeight = "bold"
+        if (r) r.style.fontWeight = "bold"
     };
     this.setRowTextStyle = function (row_id, styleString) {
         var r = this.getRowById(row_id)
-        if (!r)return;
+        if (!r) return;
         for (var i = 0; i < r.childNodes.length; i++) {
             var pfix = r.childNodes[i]._attrs["style"] || "";
-            if (_isIE)r.childNodes[i].style.cssText = pfix + "width:" + r.childNodes[i].style.width + ";" + styleString; else
+            if (_isIE) r.childNodes[i].style.cssText = pfix + "width:" + r.childNodes[i].style.width + ";" + styleString; else
                 r.childNodes[i].style.cssText = pfix + "width:" + r.childNodes[i].style.width + ";" + styleString
         }
     };
     this.setRowColor = function (row_id, color) {
         var r = this.getRowById(row_id)
 
-        for (var i = 0; i < r.childNodes.length; i++)r.childNodes[i].bgColor = color
+        for (var i = 0; i < r.childNodes.length; i++) r.childNodes[i].bgColor = color
     };
     this.setCellTextStyle = function (row_id, ind, styleString) {
         var r = this.getRowById(row_id)
 
-        if (!r)return;
+        if (!r) return;
         var cell = r.childNodes[r._childIndexes ? r._childIndexes[ind] : ind];
-        if (!cell)return;
+        if (!cell) return;
         var pfix = "";
-        if (_isIE)cell.style.cssText = pfix + "width:" + cell.style.width + ";" + styleString; else
+        if (_isIE) cell.style.cssText = pfix + "width:" + cell.style.width + ";" + styleString; else
             cell.style.cssText = pfix + "width:" + cell.style.width + ";" + styleString
     };
     this.setRowTextNormal = function (row_id) {
         var r = this.getRowById(row_id);
-        if (r)r.style.fontWeight = "normal"
+        if (r) r.style.fontWeight = "normal"
     };
     this.doesRowExist = function (row_id) {
         if (this.getRowById(row_id) != null)
@@ -8699,7 +8785,7 @@ function dhtmlXGridObject(id) {
             this.setSizes();
             var bInd = this.rowsBuffer._dhx_find(r);
             this.rowsBuffer._dhx_swapItems(bInd, bInd - 1);
-            if (this._cssEven)this._fixAlterCss(rInd - 1)
+            if (this._cssEven) this._fixAlterCss(rInd - 1)
         }
     };
     this.moveRowDown = function (row_id) {
@@ -8711,13 +8797,13 @@ function dhtmlXGridObject(id) {
         if (r.nextSibling) {
             this.rowsCol._dhx_swapItems(rInd, rInd + 1)
 
-            if (r.nextSibling.nextSibling)r.parentNode.insertBefore(r, r.nextSibling.nextSibling)
+            if (r.nextSibling.nextSibling) r.parentNode.insertBefore(r, r.nextSibling.nextSibling)
             else
                 r.parentNode.appendChild(r)
             this.setSizes();
             var bInd = this.rowsBuffer._dhx_find(r);
             this.rowsBuffer._dhx_swapItems(bInd, bInd + 1);
-            if (this._cssEven)this._fixAlterCss(rInd)
+            if (this._cssEven) this._fixAlterCss(rInd)
         }
     };
     this.getCombo = function (col_ind) {
@@ -8728,12 +8814,12 @@ function dhtmlXGridObject(id) {
         return this.combos[col_ind]
     };
     this.setUserData = function (row_id, name, value) {
-        if (!row_id)row_id = "gridglobaluserdata";
-        if (!this.UserData[row_id])this.UserData[row_id] = new Hashtable()
+        if (!row_id) row_id = "gridglobaluserdata";
+        if (!this.UserData[row_id]) this.UserData[row_id] = new Hashtable()
         this.UserData[row_id].put(name, value)
     };
     this.getUserData = function (row_id, name) {
-        if (!row_id)row_id = "gridglobaluserdata";
+        if (!row_id) row_id = "gridglobaluserdata";
         this.getRowById(row_id);
         var z = this.UserData[row_id];
         return (z ? z.get(name) : "")
@@ -8742,7 +8828,7 @@ function dhtmlXGridObject(id) {
         this.isEditable = convertStringToBoolean(fl)
     };
     this.selectRowById = function (row_id, multiFL, show, call) {
-        if (!call)call = false;
+        if (!call) call = false;
         this.selectCell(this.getRowById(row_id), 0, call, multiFL, false, show)
     };
     this.clearSelection = function () {
@@ -8750,7 +8836,7 @@ function dhtmlXGridObject(id) {
 
         for (var i = 0; i < this.selectedRows.length; i++) {
             var r = this.rowsAr[this.selectedRows[i].idd];
-            if (r)r.className = r.className.replace(/rowselected/g, "")
+            if (r) r.className = r.className.replace(/rowselected/g, "")
         }
         ;
         this.selectedRows = dhtmlxArray()
@@ -8768,7 +8854,7 @@ function dhtmlXGridObject(id) {
                 this.cells(to_row_id, i).setValue(this.cells(from_row_id, i).getValue())
             } else
             this._copyTreeGridRowContent(frRow, from_row_id, to_row_id);
-        if (!_isIE)this.getRowById(from_row_id).cells[0].height = frRow.cells[0].offsetHeight
+        if (!_isIE) this.getRowById(from_row_id).cells[0].height = frRow.cells[0].offsetHeight
     };
     this.setFooterLabel = function (c, label, ind) {
         return this.setColumnLabel(c, label, ind, this.ftr)
@@ -8776,7 +8862,7 @@ function dhtmlXGridObject(id) {
     this.setColumnLabel = function (c, label, ind, hdr) {
         var z = (hdr || this.hdr).rows[ind || 1];
         var col = (z._childIndexes ? z._childIndexes[c] : c);
-        if (!z.cells[col])return;
+        if (!z.cells[col]) return;
         if (!this.useImagesInHeader) {
             var hdrHTML = "<div class='hdrcell'>"
 
@@ -8789,7 +8875,7 @@ function dhtmlXGridObject(id) {
             hdrHTML += label;
             hdrHTML += "</div>";
             z.cells[col].innerHTML = hdrHTML;
-            if (this._hstyles[col])z.cells[col].style.cssText = this._hstyles[col]
+            if (this._hstyles[col]) z.cells[col].style.cssText = this._hstyles[col]
         } else {
             z.cells[col].style.textAlign = "left";
             z.cells[col].innerHTML = "<img src='" + this.imgURL + "" + label + "' onerror='this.src = \"" + this.imgURL
@@ -8806,23 +8892,23 @@ function dhtmlXGridObject(id) {
             var t = label.match(/(^|{)#([^}]+)(}|$)/);
             if (t) {
                 var tn = "_in_header_" + t[2];
-                if (this[tn])this[tn]((this.forceDivInHeader ? z.cells[col].firstChild : z.cells[col]), col, label.split(t[0]))
+                if (this[tn]) this[tn]((this.forceDivInHeader ? z.cells[col].firstChild : z.cells[col]), col, label.split(t[0]))
             }
         }
     };
     this.clearAll = function (header) {
-        if (!this.obj.rows[0])return;
+        if (!this.obj.rows[0]) return;
         if (this._h2) {
             this._h2 = new dhtmlxHierarchy();
             if (this._fake) {
-                if (this._realfake)this._h2 = this._fake._h2; else
+                if (this._realfake) this._h2 = this._fake._h2; else
                     this._fake._h2 = this._h2
             }
         }
         ;
         this.limit = this._limitC = 0;
         this.editStop(true);
-        if (this._dLoadTimer)window.clearTimeout(this._dLoadTimer);
+        if (this._dLoadTimer) window.clearTimeout(this._dLoadTimer);
         if (this._dload) {
             this.objBox.scrollTop = 0;
             this.limit = this._limitC || 0;
@@ -8863,10 +8949,10 @@ function dhtmlXGridObject(id) {
         this.rowsBuffer = dhtmlxArray()
         this.UserData = []
         this.selectedRows = dhtmlxArray();
-        if (this.pagingOn || this._srnd)this.xmlFileUrl = "";
-        if (this.pagingOn)this.changePage(1);
-        if (this._contextCallTimer)window.clearTimeout(this._contextCallTimer);
-        if (this._sst)this.enableStableSorting(true);
+        if (this.pagingOn || this._srnd) this.xmlFileUrl = "";
+        if (this.pagingOn) this.changePage(1);
+        if (this._contextCallTimer) window.clearTimeout(this._contextCallTimer);
+        if (this._sst) this.enableStableSorting(true);
         this._fillers = this.undefined;
         this.setSortImgState(false);
         this.setSizes();
@@ -8876,11 +8962,11 @@ function dhtmlXGridObject(id) {
         if (this.getRowsNum() == 0)
             return false;
         var el = this.hdr.rows[0].cells[ind];
-        if (!el)return;
+        if (!el) return;
         if (el.tagName == "TH" && (this.fldSort.length - 1) >= el._cellIndex
             && this.fldSort[el._cellIndex] != 'na') {
             var data = this.getSortingState();
-            var sortType = ( data[0] == ind && data[1] == "asc" ) ? "des" : "asc";
+            var sortType = (data[0] == ind && data[1] == "asc") ? "des" : "asc";
             if (!this.callEvent("onBeforeSorting", [
                 ind,
                 this.fldSort[ind],
@@ -8930,7 +9016,7 @@ function dhtmlXGridObject(id) {
         this.splitSign = splitSign || "#cspan";
         this.hdrLabels = arLab;
         this.cellWidth = arWdth;
-        if (!this.initCellWidth.length)this.setInitWidthsP(arWdth.join(this.delim), true);
+        if (!this.initCellWidth.length) this.setInitWidthsP(arWdth.join(this.delim), true);
         this.cellType = arTyp;
         this.cellAlign = arAlg;
         this.cellVAlign = arVAlg;
@@ -8938,7 +9024,7 @@ function dhtmlXGridObject(id) {
         this._hstyles = styles || []
     };
     this._eSplit = function (str) {
-        if (![].push)return str.split(this.delim);
+        if (![].push) return str.split(this.delim);
         var a = "r" + (new Date()).valueOf();
         var z = this.delim.replace(/([\|\+\*\^])/g, "\\$1")
         return (str || "").replace(RegExp(z, "g"), a).replace(RegExp("\\\\" + a, "g"), this.delim).split(a)
@@ -8963,7 +9049,7 @@ function dhtmlXGridObject(id) {
                 }
             }
             ;
-            if (!window["eXcell_" + this.cellType[i]])dhtmlxError.throwError("Configuration", "Incorrect cell type: " + this.cellType[i], [this, this.cellType[i]])
+            if (!window["eXcell_" + this.cellType[i]]) dhtmlxError.throwError("Configuration", "Incorrect cell type: " + this.cellType[i], [this, this.cellType[i]])
         }
     };
     this.setColSorting = function (sortStr) {
@@ -8982,10 +9068,10 @@ function dhtmlXGridObject(id) {
     this.showRow = function (rowID) {
         this.getRowById(rowID)
 
-        if (this._h2)this.openItem(this._h2.get[rowID].parent.id);
+        if (this._h2) this.openItem(this._h2.get[rowID].parent.id);
         var c = this.getRowById(rowID).childNodes[0];
-        while (c && c.style.display == "none")c = c.nextSibling;
-        if (c)this.moveToVisible(c, true)
+        while (c && c.style.display == "none") c = c.nextSibling;
+        if (c) this.moveToVisible(c, true)
     };
     this.setStyle = function (ss_header, ss_grid, ss_selCell, ss_selRow) {
         this.ssModifier = [
@@ -8996,10 +9082,10 @@ function dhtmlXGridObject(id) {
             ss_selRow
         ];
         var prefs = ["#" + this.entBox.id + " table.hdr td", "#" + this.entBox.id + " table.obj td",
-                "#" + this.entBox.id + " table.obj tr.rowselected td.cellselected",
-                "#" + this.entBox.id + " table.obj td.cellselected", "#" + this.entBox.id + " table.obj tr.rowselected td"];
-        for (var i = 0; i < prefs.length; i++)if (this.ssModifier[i]) {
-            if (_isIE)document.styleSheets[0].addRule(prefs[i], this.ssModifier[i]); else
+            "#" + this.entBox.id + " table.obj tr.rowselected td.cellselected",
+            "#" + this.entBox.id + " table.obj td.cellselected", "#" + this.entBox.id + " table.obj tr.rowselected td"];
+        for (var i = 0; i < prefs.length; i++) if (this.ssModifier[i]) {
+            if (_isIE) document.styleSheets[0].addRule(prefs[i], this.ssModifier[i]); else
                 document.styleSheets[0].insertRule(prefs[i] + " {" + this.ssModifier[i] + " };", 0)
         }
     };
@@ -9007,9 +9093,9 @@ function dhtmlXGridObject(id) {
         this.columnColor = clr.split(this.delim)
     };
     this.enableAlterCss = function (cssE, cssU, perLevel, levelUnique) {
-        if (cssE || cssU)this.attachEvent("onGridReconstructed", function () {
+        if (cssE || cssU) this.attachEvent("onGridReconstructed", function () {
             this._fixAlterCss();
-            if (this._fake)this._fake._fixAlterCss()
+            if (this._fake) this._fake._fixAlterCss()
         });
         this._cssSP = perLevel;
         this._cssSU = levelUnique;
@@ -9017,18 +9103,18 @@ function dhtmlXGridObject(id) {
         this._cssUnEven = cssU
     };
     this._fixAlterCss = function (ind) {
-        if (this._cssSP && this._h2)return this._fixAlterCssTGR(ind);
-        if (!this._cssEven && !this._cssUnEven)return;
+        if (this._cssSP && this._h2) return this._fixAlterCssTGR(ind);
+        if (!this._cssEven && !this._cssUnEven) return;
         ind = ind || 0;
         var j = ind;
         for (var i = ind; i < this.rowsCol.length; i++) {
-            if (!this.rowsCol[i])continue;
+            if (!this.rowsCol[i]) continue;
             if (this.rowsCol[i].style.display != "none") {
                 if (this.rowsCol[i].className.indexOf("rowselected") != -1) {
-                    if (j % 2 == 1)this.rowsCol[i].className = this._cssUnEven + " rowselected " + (this.rowsCol[i]._css || ""); else
+                    if (j % 2 == 1) this.rowsCol[i].className = this._cssUnEven + " rowselected " + (this.rowsCol[i]._css || ""); else
                         this.rowsCol[i].className = this._cssEven + " rowselected " + (this.rowsCol[i]._css || "")
                 } else {
-                    if (j % 2 == 1)this.rowsCol[i].className = this._cssUnEven + " " + (this.rowsCol[i]._css || ""); else
+                    if (j % 2 == 1) this.rowsCol[i].className = this._cssUnEven + " " + (this.rowsCol[i]._css || ""); else
                         this.rowsCol[i].className = this._cssEven + " " + (this.rowsCol[i]._css || "")
                 }
                 ;
@@ -9085,7 +9171,7 @@ function dhtmlXGridObject(id) {
     this.obj.onmousemove = this._drawTooltip;
     this.obj.onclick = function (e) {
         this.grid._doClick(e || window.event);
-        if (this.grid._sclE)this.grid.editCell(e || window.event);
+        if (this.grid._sclE) this.grid.editCell(e || window.event);
         (e || event).cancelBubble = true
     };
     if (_isMacOS) {
@@ -9105,13 +9191,14 @@ function dhtmlXGridObject(id) {
     this.obj.ondblclick = function (e) {
         if (!this.grid.wasDblClicked(e || window.event))
             return false;
-        if (this.grid._dclE)this.grid.editCell(e || window.event);
+        if (this.grid._dclE) this.grid.editCell(e || window.event);
         (e || event).cancelBubble = true;
-        if (_isOpera)return false
+        if (_isOpera) return false
     };
     this.hdr.onclick = this._onHeaderClick;
     this.sortImg.onclick = function () {
-        self._onHeaderClick.apply({grid: self
+        self._onHeaderClick.apply({
+            grid: self
         }, [
             null,
             self.r_fldSorted
@@ -9120,13 +9207,13 @@ function dhtmlXGridObject(id) {
     this.hdr.ondblclick = this._onHeaderDblClick;
     if (!document.body._dhtmlxgrid_onkeydown) {
         dhtmlxEvent(document, _isOpera ? "keypress" : "keydown", function (e) {
-            if (globalActiveDHTMLGridObject)return globalActiveDHTMLGridObject.doKey(e || window.event)
+            if (globalActiveDHTMLGridObject) return globalActiveDHTMLGridObject.doKey(e || window.event)
         });
         document.body._dhtmlxgrid_onkeydown = true
     }
     ;
     dhtmlxEvent(document.body, "click", function () {
-        if (self.editStop)self.editStop()
+        if (self.editStop) self.editStop()
     });
     this.entBox.onbeforeactivate = function () {
         this._still_active = null;
@@ -9134,7 +9221,7 @@ function dhtmlXGridObject(id) {
         event.cancelBubble = true
     };
     this.entBox.onbeforedeactivate = function () {
-        if (this.grid._still_active)this.grid._still_active = null; else
+        if (this.grid._still_active) this.grid._still_active = null; else
             this.grid.isActive = false;
         event.cancelBubble = true
     };
@@ -9142,7 +9229,7 @@ function dhtmlXGridObject(id) {
         this._delta_y = this.entBox.style.height;
     if (this.entBox.style.width.toString().indexOf("%") != -1)
         this._delta_x = this.entBox.style.width;
-    if (this._delta_x || this._delta_y)this._setAutoResize();
+    if (this._delta_x || this._delta_y) this._setAutoResize();
     this.setColHidden = this.setColumnsVisibility
     this.enableCollSpan = this.enableColSpan
     this.setMultiselect = this.enableMultiselect;
@@ -9157,13 +9244,14 @@ function dhtmlXGridObject(id) {
     this.preventIECashing = this.preventIECaching;
     this.enableAutoHeigth = this.enableAutoHeight;
     this.getUID = this.uid;
-    if (dhtmlx.image_path)this.setImagePath(dhtmlx.image_path);
-    if (dhtmlx.skin)this.setSkin(dhtmlx.skin);
+    if (dhtmlx.image_path) this.setImagePath(dhtmlx.image_path);
+    if (dhtmlx.skin) this.setSkin(dhtmlx.skin);
     return this
 };
-dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
-    return this.getRowById(id)._attrs[name]
-},
+dhtmlXGridObject.prototype = {
+    getRowAttribute: function (id, name) {
+        return this.getRowById(id)._attrs[name]
+    },
     setRowAttribute: function (id, name, value) {
         this.getRowById(id)._attrs[name] = value
     },
@@ -9177,14 +9265,14 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         var f = convertStringToBoolean(state);
         var row = this.getRowById(id)
 
-        if (!row)return;
-        if (row.expand === "")this.collapseKids(row);
+        if (!row) return;
+        if (row.expand === "") this.collapseKids(row);
         if ((state) && (row.style.display != "none")) {
             row.style.display = "none";
             var z = this.selectedRows._dhx_find(row);
             if (z != -1) {
                 row.className = row.className.replace("rowselected", "");
-                for (var i = 0; i < row.childNodes.length; i++)row.childNodes[i].className = row.childNodes[i].className.replace(/cellselected/g, "");
+                for (var i = 0; i < row.childNodes.length; i++) row.childNodes[i].className = row.childNodes[i].className.replace(/cellselected/g, "");
                 this.selectedRows._dhx_removeAt(z)
             }
             ;
@@ -9206,14 +9294,14 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             if (!this._elmnh) {
                 this.obj._honmousemove = this.obj.onmousemove;
                 this.obj.onmousemove = this._setRowHover;
-                if (_isIE)this.obj.onmouseleave = this._unsetRowHover; else
+                if (_isIE) this.obj.onmouseleave = this._unsetRowHover; else
                     this.obj.onmouseout = this._unsetRowHover;
                 this._elmnh = true
             }
         } else {
             if (this._elmnh) {
                 this.obj.onmousemove = this.obj._honmousemove;
-                if (_isIE)this.obj.onmouseleave = null; else
+                if (_isIE) this.obj.onmouseleave = null; else
                     this.obj.onmouseout = null;
                 this._elmnh = false
             }
@@ -9238,7 +9326,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 this.obj._onclick = this.obj.onclick;
                 this.obj.onclick = function (e) {
                     var c = this.grid.getFirstParentOfType(e ? e.target : event.srcElement, 'TD');
-                    if (!c)return;
+                    if (!c) return;
                     this.grid.editStop();
                     this.grid.doClick(c);
                     this.grid.editCell();
@@ -9260,10 +9348,10 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     _unsetRowHover: function (e, c) {
-        if (c)that = this; else
+        if (c) that = this; else
             that = this.grid;
         if ((that._lahRw) && (that._lahRw != c)) {
-            for (var i = 0; i < that._lahRw.childNodes.length; i++)that._lahRw.childNodes[i].className = that._lahRw.childNodes[i].className.replace(that._hvrCss, "");
+            for (var i = 0; i < that._lahRw.childNodes.length; i++) that._lahRw.childNodes[i].className = that._lahRw.childNodes[i].className.replace(that._hvrCss, "");
             that._lahRw = null
         }
     },
@@ -9274,8 +9362,8 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         if (c && c.parentNode != this.grid._lahRw) {
             this.grid._unsetRowHover(0, c);
             c = c.parentNode;
-            if (!c.idd || c.idd == "__filler__")return;
-            for (var i = 0; i < c.childNodes.length; i++)c.childNodes[i].className += " " + this.grid._hvrCss;
+            if (!c.idd || c.idd == "__filler__") return;
+            for (var i = 0; i < c.childNodes.length; i++) c.childNodes[i].className += " " + this.grid._hvrCss;
             this.grid._lahRw = c
         }
         ;
@@ -9286,7 +9374,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     _autoMoveSelect: function (e) {
         if (!this.grid.editor) {
             var c = this.grid.getFirstParentOfType(e ? e.target : event.srcElement, 'TD');
-            if (c.parentNode.idd)this.grid.doClick(c, true, 0)
+            if (c.parentNode.idd) this.grid.doClick(c, true, 0)
         }
         ;
         this._onmousemove(e)
@@ -9294,13 +9382,13 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     destructor: function () {
-        if (this._sizeTime)this._sizeTime = window.clearTimeout(this._sizeTime);
+        if (this._sizeTime) this._sizeTime = window.clearTimeout(this._sizeTime);
         this.entBox.className = (this.entBox.className || "").replace(/gridbox.*/, "");
-        if (this.formInputs)for (var i = 0; i < this.formInputs.length; i++)this.parentForm.removeChild(this.formInputs[i]);
+        if (this.formInputs) for (var i = 0; i < this.formInputs.length; i++) this.parentForm.removeChild(this.formInputs[i]);
         var a;
         this.xmlLoader = this.xmlLoader.destructor();
-        for (var i = 0; i < this.rowsCol.length; i++)if (this.rowsCol[i])this.rowsCol[i].grid = null;
-        for (i in this.rowsAr)if (this.rowsAr[i])this.rowsAr[i] = null;
+        for (var i = 0; i < this.rowsCol.length; i++) if (this.rowsCol[i]) this.rowsCol[i].grid = null;
+        for (i in this.rowsAr) if (this.rowsAr[i]) this.rowsAr[i] = null;
         this.rowsCol = new dhtmlxArray();
         this.rowsAr = new Array();
         this.entBox.innerHTML = "";
@@ -9315,7 +9403,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             this[a] = null
         }
         ;
-        if (this == globalActiveDHTMLGridObject)globalActiveDHTMLGridObject = null;
+        if (this == globalActiveDHTMLGridObject) globalActiveDHTMLGridObject = null;
         return null
     },
 
@@ -9347,7 +9435,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         this.rowsCol.stablesort = function (cmp) {
             var size = this.length - 1;
             for (var i = 0; i < this.length - 1; i++) {
-                for (var j = 0; j < size; j++)if (cmp(this[j], this[j + 1]) > 0) {
+                for (var j = 0; j < size; j++) if (cmp(this[j], this[j + 1]) > 0) {
                     var temp = this[j];
                     this[j] = this[j + 1];
                     this[j + 1] = temp
@@ -9375,19 +9463,19 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     enableTooltips: function (list) {
         this._enbTts = list.split(",");
-        for (var i = 0; i < this._enbTts.length; i++)this._enbTts[i] = convertStringToBoolean(this._enbTts[i])
+        for (var i = 0; i < this._enbTts.length; i++) this._enbTts[i] = convertStringToBoolean(this._enbTts[i])
     },
 
 
     enableResizing: function (list) {
         this._drsclmn = list.split(",");
-        for (var i = 0; i < this._drsclmn.length; i++)this._drsclmn[i] = convertStringToBoolean(this._drsclmn[i])
+        for (var i = 0; i < this._drsclmn.length; i++) this._drsclmn[i] = convertStringToBoolean(this._drsclmn[i])
     },
 
 
     setColumnMinWidth: function (width, ind) {
         if (arguments.length == 2) {
-            if (!this._drsclmW)this._drsclmW = new Array();
+            if (!this._drsclmW) this._drsclmW = new Array();
             this._drsclmW[ind] = width
         } else
             this._drsclmW = width.split(",")
@@ -9423,7 +9511,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     _launchCommands: function (arr) {
         for (var i = 0; i < arr.length; i++) {
             var args = new Array();
-            for (var j = 0; j < arr[i].childNodes.length; j++)if (arr[i].childNodes[j].nodeType == 1)args[args.length] = arr[i].childNodes[j].firstChild.data;
+            for (var j = 0; j < arr[i].childNodes.length; j++) if (arr[i].childNodes[j].nodeType == 1) args[args.length] = arr[i].childNodes[j].firstChild.data;
             this[arr[i].getAttribute("command")].apply(this, args)
         }
     },
@@ -9437,9 +9525,9 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             var awidthmet = "setInitWidths";
             var split = false;
             if (asettings[0]) {
-                for (var s = 0; s < asettings[0].childNodes.length; s++)switch (asettings[0].childNodes[s].tagName) {
+                for (var s = 0; s < asettings[0].childNodes.length; s++) switch (asettings[0].childNodes[s].tagName) {
                     case "colwidth":
-                        if (asettings[0].childNodes[s].firstChild && asettings[0].childNodes[s].firstChild.data == "%")awidthmet = "setInitWidthsP";
+                        if (asettings[0].childNodes[s].firstChild && asettings[0].childNodes[s].firstChild.data == "%") awidthmet = "setInitWidthsP";
                         break;
                     case "splitat":
                         split = (asettings[0].childNodes[s].firstChild ? asettings[0].childNodes[s].firstChild.data : false);
@@ -9449,7 +9537,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             ;
             this._launchCommands(this.xmlLoader.doXPath("./beforeInit/call", hheadCol[0]));
             if (headCol.length > 0) {
-                if (this.hdr.rows.length > 0)this.clearAll(true);
+                if (this.hdr.rows.length > 0) this.clearAll(true);
                 var sets = [
                     [],
                     [],
@@ -9465,13 +9553,13 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 var calls = ["setHeader", awidthmet, "setColTypes", "setColAlign", "setColSorting", "setColumnColor", "",
                     "", "setColumnIds"];
                 for (var i = 0; i < headCol.length; i++) {
-                    for (var j = 1; j < attrs.length; j++)sets[j].push(headCol[i].getAttribute(attrs[j]));
+                    for (var j = 1; j < attrs.length; j++) sets[j].push(headCol[i].getAttribute(attrs[j]));
                     sets[0].push((headCol[i].firstChild
                         ? headCol[i].firstChild.data
                         : "").replace(/^\s*((\s\S)*.+)\s*$/gi, "$1"))
                 }
                 ;
-                for (var i = 0; i < calls.length; i++)if (calls[i])this[calls[i]](sets[i].join(this.delim))
+                for (var i = 0; i < calls.length; i++) if (calls[i]) this[calls[i]](sets[i].join(this.delim))
 
                 for (var i = 0; i < headCol.length; i++) {
                     if ((this.cellType[i].indexOf('co') == 0) || (this.cellType[i] == "clist")) {
@@ -9479,19 +9567,19 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                         if (optCol.length) {
                             var resAr = new Array();
                             if (this.cellType[i] == "clist") {
-                                for (var j = 0; j < optCol.length; j++)resAr[resAr.length] = optCol[j].firstChild
+                                for (var j = 0; j < optCol.length; j++) resAr[resAr.length] = optCol[j].firstChild
                                     ? optCol[j].firstChild.data
                                     : "";
                                 this.registerCList(i, resAr)
                             } else {
                                 var combo = this.getCombo(i);
-                                for (var j = 0; j < optCol.length; j++)combo.put(optCol[j].getAttribute("value"),
+                                for (var j = 0; j < optCol.length; j++) combo.put(optCol[j].getAttribute("value"),
                                     optCol[j].firstChild
                                         ? optCol[j].firstChild.data
                                         : "")
                             }
                         }
-                    } else if (sets[6][i])if ((this.cellType[i].toLowerCase().indexOf("calendar") != -1) || (this.fldSort[i] == "date"))
+                    } else if (sets[6][i]) if ((this.cellType[i].toLowerCase().indexOf("calendar") != -1) || (this.fldSort[i] == "date"))
                         this.setDateFormat(sets[6][i], i); else
                         this.setNumberFormat(sets[6][i], i)
                 }
@@ -9509,7 +9597,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         ;
         var gudCol = this.xmlLoader.doXPath("//rows/userdata", xmlDoc);
         if (gudCol.length > 0) {
-            if (!this.UserData["gridglobaluserdata"])this.UserData["gridglobaluserdata"] = new Hashtable();
+            if (!this.UserData["gridglobaluserdata"]) this.UserData["gridglobaluserdata"] = new Hashtable();
             for (var j = 0; j < gudCol.length; j++) {
                 this.UserData["gridglobaluserdata"].put(gudCol[j].getAttribute("name"),
                     gudCol[j].firstChild
@@ -9532,7 +9620,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     checkAll: function () {
         var mode = arguments.length ? arguments[0] : 1;
         for (var cInd = 0; cInd < this.getColumnsNum(); cInd++) {
-            if (this.getColType(cInd) == "ch")this.setCheckedRows(cInd, mode)
+            if (this.getColType(cInd) == "ch") this.setCheckedRows(cInd, mode)
         }
     },
 
@@ -9542,7 +9630,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     setCheckedRows: function (cInd, v) {
         this.forEachRow(function (id) {
-            if (this.cells(id, cInd).isCheckbox())this.cells(id, cInd).setValue(v)
+            if (this.cells(id, cInd).isCheckbox()) this.cells(id, cInd).setValue(v)
         })
     },
 
@@ -9552,25 +9640,25 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         if (!c || ((this.grid.editor) && (this.grid.editor.cell == c)))
             return true;
         var r = c.parentNode;
-        if (!r.idd || r.idd == "__filler__")return;
+        if (!r.idd || r.idd == "__filler__") return;
         var el = (e ? e.target : event.srcElement);
-        if (r.idd == window.unknown)return true;
+        if (r.idd == window.unknown) return true;
         if (!this.grid.callEvent("onMouseOver", [
             r.idd,
             c._cellIndex
         ]))
             return true;
         if ((this.grid._enbTts) && (!this.grid._enbTts[c._cellIndex])) {
-            if (el.title)el.title = '';
+            if (el.title) el.title = '';
             return true
         }
         ;
-        if (c._cellIndex >= this.grid._cCount)return;
+        if (c._cellIndex >= this.grid._cCount) return;
         var ced = this.grid.cells3(r, c._cellIndex);
-        if (!ced || !ced.cell || !ced.cell._attrs)return;
-        if (el._title)ced.cell.title = "";
-        if (!ced.cell._attrs['title'])el._title = true;
-        if (ced)el.title = ced.cell._attrs['title']
+        if (!ced || !ced.cell || !ced.cell._attrs) return;
+        if (el._title) ced.cell.title = "";
+        if (!ced.cell._attrs['title']) el._title = true;
+        if (ced) el.title = ced.cell._attrs['title']
             || (ced.getTitle
                 ? ced.getTitle()
                 : (ced.getValue() || "").toString().replace(/<[^>]*>/gi, ""));
@@ -9579,13 +9667,13 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     enableCellWidthCorrection: function (size) {
-        if (_isFF)this._wcorr = parseInt(size)
+        if (_isFF) this._wcorr = parseInt(size)
     },
 
 
     getAllRowIds: function (separator) {
         var ar = [];
-        for (var i = 0; i < this.rowsBuffer.length; i++)if (this.rowsBuffer[i])ar.push(this.rowsBuffer[i].idd);
+        for (var i = 0; i < this.rowsBuffer.length; i++) if (this.rowsBuffer[i]) ar.push(this.rowsBuffer[i].idd);
         return ar.join(separator || this.delim)
     },
     getAllItemIds: function () {
@@ -9604,13 +9692,13 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     _onHeaderDblClick: function (e) {
         var that = this.grid;
         var el = that.getFirstParentOfType(_isIE ? event.srcElement : e.target, "TD");
-        if (!that._eCAS)return false;
+        if (!that._eCAS) return false;
         that.adjustColumnSize(el._cellIndexS)
     },
 
 
     adjustColumnSize: function (cInd, complex) {
-        if (this._hrrar && this._hrrar[cInd])return;
+        if (this._hrrar && this._hrrar[cInd]) return;
         this._notresize = true;
         var m = 0;
         this._setColumnSizeR(cInd, 20);
@@ -9627,10 +9715,10 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         var l = this.obj.rows.length;
         for (var i = 1; i < l; i++) {
             var z = this.obj.rows[i];
-            if (z._childIndexes && z._childIndexes[cInd] != cInd || !z.childNodes[cInd])continue;
-            if (_isFF || _isOpera || complex)z = z.childNodes[cInd].textContent.length * 7; else
+            if (z._childIndexes && z._childIndexes[cInd] != cInd || !z.childNodes[cInd]) continue;
+            if (_isFF || _isOpera || complex) z = z.childNodes[cInd].textContent.length * 7; else
                 z = z.childNodes[cInd].scrollWidth;
-            if (z > m)m = z
+            if (z > m) m = z
         }
         ;
         m += 20 + (complex || 0);
@@ -9643,7 +9731,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     detachHeader: function (index, hdr) {
         hdr = hdr || this.hdr;
         var row = hdr.rows[index + 1];
-        if (row)row.parentNode.removeChild(row);
+        if (row) row.parentNode.removeChild(row);
         this.setSizes()
     },
 
@@ -9660,12 +9748,12 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             style = style.split(this.delim);
         _type = _type || "_aHead";
         if (this.hdr.rows.length) {
-            if (values)this._createHRow([
+            if (values) this._createHRow([
                 values,
                 style
-            ], this[(_type == "_aHead") ? "hdr" : "ftr"]); else if (this[_type])for (var i = 0; i < this[_type].length; i++)this.attachHeader.apply(this, this[_type][i])
+            ], this[(_type == "_aHead") ? "hdr" : "ftr"]); else if (this[_type]) for (var i = 0; i < this[_type].length; i++) this.attachHeader.apply(this, this[_type][i])
         } else {
-            if (!this[_type])this[_type] = new Array();
+            if (!this[_type]) this[_type] = new Array();
             this[_type][this[_type].length] = [
                 values,
                 style,
@@ -9676,7 +9764,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _createHRow: function (data, parent) {
         if (!parent) {
-            if (this.entBox.style.position != "absolute")this.entBox.style.position = "relative";
+            if (this.entBox.style.position != "absolute") this.entBox.style.position = "relative";
             var z = document.createElement("DIV");
             z.className = "c_ftr".substr(2);
             this.entBox.appendChild(z);
@@ -9699,7 +9787,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 hdrRow.childNodes[i]._cellIndex = i
             }
             ;
-            if (_isIE && _isIE < 8)hdrRow.style.position = "absolute"; else
+            if (_isIE && _isIE < 8) hdrRow.style.position = "absolute"; else
                 hdrRow.style.height = 'auto'
         }
         ;
@@ -9719,7 +9807,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 var pz = null;
                 while (!found) {
                     var pz = parent.rows[pind];
-                    for (var j = 0; j < pz.cells.length; j++)if (pz.cells[j]._cellIndex == i) {
+                    for (var j = 0; j < pz.cells.length; j++) if (pz.cells[j]._cellIndex == i) {
                         found = j + 1;
                         break
                     }
@@ -9734,26 +9822,26 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             ;
             var w = document.createElement("TD");
             w._cellIndex = w._cellIndexS = i;
-            if (this._hrrar && this._hrrar[i] && !_isIE)w.style.display = 'none';
-            if (typeof data[0][i] == "object")w.appendChild(data[0][i]); else {
-                if (this.forceDivInHeader)w.innerHTML = "<div class='hdrcell'>" + (data[0][i] || "&nbsp;") + "</div>"; else
+            if (this._hrrar && this._hrrar[i] && !_isIE) w.style.display = 'none';
+            if (typeof data[0][i] == "object") w.appendChild(data[0][i]); else {
+                if (this.forceDivInHeader) w.innerHTML = "<div class='hdrcell'>" + (data[0][i] || "&nbsp;") + "</div>"; else
                     w.innerHTML = (data[0][i] || "&nbsp;");
                 if ((data[0][i] || "").indexOf("#") != -1) {
                     var t = data[0][i].match(/(^|{)#([^}]+)(}|$)/);
                     if (t) {
                         var tn = "_in_header_" + t[2];
-                        if (this[tn])this[tn]((this.forceDivInHeader ? w.firstChild : w), i, data[0][i].split(t[0]))
+                        if (this[tn]) this[tn]((this.forceDivInHeader ? w.firstChild : w), i, data[0][i].split(t[0]))
                     }
                 }
             }
             ;
-            if (st1)w.style.cssText = st1[i];
+            if (st1) w.style.cssText = st1[i];
             z.appendChild(w)
         }
         ;
         var self = parent;
         if (_isKHTML) {
-            if (parent._kTimer)window.clearTimeout(parent._kTimer);
+            if (parent._kTimer) window.clearTimeout(parent._kTimer);
             parent._kTimer = window.setTimeout(function () {
                 parent.rows[1].style.display = 'none';
                 window.setTimeout(function () {
@@ -9765,18 +9853,18 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     forEachRow: function (custom_code) {
-        for (var a in this.rowsAr)if (this.rowsAr[a] && this.rowsAr[a].idd)custom_code.apply(this, [this.rowsAr[a].idd])
+        for (var a in this.rowsAr) if (this.rowsAr[a] && this.rowsAr[a].idd) custom_code.apply(this, [this.rowsAr[a].idd])
     },
     forEachRowA: function (custom_code) {
         for (var a = 0; a < this.rowsBuffer.length; a++) {
-            if (this.rowsBuffer[a])custom_code.call(this, this.render_row(a).idd)
+            if (this.rowsBuffer[a]) custom_code.call(this, this.render_row(a).idd)
         }
     },
 
     forEachCell: function (rowId, custom_code) {
         var z = this.getRowById(rowId);
-        if (!z)return;
-        for (var i = 0; i < this._cCount; i++)custom_code(this.cells3(z, i), i)
+        if (!z) return;
+        for (var i = 0; i < this._cCount; i++) custom_code(this.cells3(z, i), i)
     },
 
     enableAutoWidth: function (mode, max_limit, min_limit) {
@@ -9789,7 +9877,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     updateFromXML: function (url, insert_new, del_missed, afterCall) {
-        if (typeof insert_new == "undefined")insert_new = true;
+        if (typeof insert_new == "undefined") insert_new = true;
         this._refresh_mode = [
             true,
             insert_new,
@@ -9815,7 +9903,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         var pid = xml.doXPath("//rows")[0].getAttribute("parent") || 0;
         var del = {};
         if (this._refresh_mode[2]) {
-            if (tree != -1)this._h2.forEachChild(pid, function (obj) {
+            if (tree != -1) this._h2.forEachChild(pid, function (obj) {
                 del[obj.id] = true
             }, this); else
                 this.forEachRow(function (id) {
@@ -9830,19 +9918,20 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             del[id] = false;
             var pid = row.parentNode.getAttribute("id") || pid;
             if (this.rowsAr[id] && this.rowsAr[id].tagName != "TR") {
-                if (this._h2)this._h2.get[id].buff.data = row; else
+                if (this._h2) this._h2.get[id].buff.data = row; else
                     this.rowsBuffer[this.getRowIndex(id)].data = row;
                 this.rowsAr[id] = row
             } else if (this.rowsAr[id]) {
                 this._process_xml_row(this.rowsAr[id], row, -1);
                 this._postRowProcessing(this.rowsAr[id], true)
             } else if (this._refresh_mode[1]) {
-                var dadd = {idd: id,
+                var dadd = {
+                    idd: id,
                     data: row,
                     _parser: this._process_xml_row,
                     _locator: this._get_xml_data
                 };
-                if (this._refresh_mode[1] == "top")this.rowsBuffer.unshift(dadd); else
+                if (this._refresh_mode[1] == "top") this.rowsBuffer.unshift(dadd); else
                     this.rowsBuffer.push(dadd);
                 if (this._h2) {
                     reset = true;
@@ -9855,13 +9944,13 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             }
         }
         ;
-        if (this._refresh_mode[2])for (id in del) {
-            if (del[id] && this.rowsAr[id])this.deleteRow(id)
+        if (this._refresh_mode[2]) for (id in del) {
+            if (del[id] && this.rowsAr[id]) this.deleteRow(id)
         }
         ;
         this._refresh_mode = null;
-        if (window.eXcell_tree)eXcell_tree.prototype.setValue = eXcell_tree.prototype.setValueX;
-        if (reset)this._renderSort();
+        if (window.eXcell_tree) eXcell_tree.prototype.setValue = eXcell_tree.prototype.setValueX;
+        if (reset) this._renderSort();
         this.callEvent("onXLE", [
             this,
             rows.length
@@ -9871,7 +9960,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     getCustomCombo: function (id, ind) {
         var cell = this.cells(id, ind).cell;
-        if (!cell._combo)cell._combo = new dhtmlXGridComboObject();
+        if (!cell._combo) cell._combo = new dhtmlXGridComboObject();
         return cell._combo
     },
 
@@ -9880,27 +9969,30 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         var t = order.split(this.delim);
         this._tabOrder = [];
         var max = this._cCount || order.length;
-        for (var i = 0; i < max; i++)t[i] = {c: parseInt(t[i]),
+        for (var i = 0; i < max; i++) t[i] = {
+            c: parseInt(t[i]),
             ind: i
         };
         t.sort(function (a, b) {
             return (a.c > b.c ? 1 : -1)
         });
-        for (var i = 0; i < max; i++)if (!t[i + 1] || ( typeof t[i].c == "undefined"))
+        for (var i = 0; i < max; i++) if (!t[i + 1] || (typeof t[i].c == "undefined"))
             this._tabOrder[t[i].ind] = (t[0].ind + 1) * -1; else
             this._tabOrder[t[i].ind] = t[i + 1].ind
     },
 
-    i18n: {loading: "Loading",
+    i18n: {
+        loading: "Loading",
         decimal_separator: ".",
         group_separator: ","
     },
 
 
-    _key_events: {k13_1_0: function () {
-        var rowInd = this.rowsCol._dhx_find(this.row)
-        this.selectCell(this.rowsCol[rowInd + 1], this.cell._cellIndex, true)
-    },
+    _key_events: {
+        k13_1_0: function () {
+            var rowInd = this.rowsCol._dhx_find(this.row)
+            this.selectCell(this.rowsCol[rowInd + 1], this.cell._cellIndex, true)
+        },
         k13_0_1: function () {
             var rowInd = this.rowsCol._dhx_find(this.row)
             this.selectCell(this.rowsCol[rowInd - 1], this.cell._cellIndex, true)
@@ -9932,7 +10024,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             }
         },
         k113_0_0: function () {
-            if (this._f2kE)this.editCell()
+            if (this._f2kE) this.editCell()
         },
         k32_0_0: function () {
             var c = this.cells4(this.cell);
@@ -9943,11 +10035,11 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             this.editStop(true)
         },
         k33_0_0: function () {
-            if (this.pagingOn)this.changePage(this.currentPage - 1); else
+            if (this.pagingOn) this.changePage(this.currentPage - 1); else
                 this.scrollPage(-1)
         },
         k34_0_0: function () {
-            if (this.pagingOn)this.changePage(this.currentPage + 1); else
+            if (this.pagingOn) this.changePage(this.currentPage + 1); else
                 this.scrollPage(1)
         },
         k37_0_0: function () {
@@ -9964,16 +10056,16 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         },
         k40_0_0: function () {
             var master = this._realfake ? this._fake : this;
-            if (this.editor && this.editor.combo)this.editor.shiftNext(); else {
-                if (!this.row.idd)return;
+            if (this.editor && this.editor.combo) this.editor.shiftNext(); else {
+                if (!this.row.idd) return;
                 var rowInd = Math.max((master._r_select || 0), this.getRowIndex(this.row.idd)) + 1;
                 if (this.rowsBuffer[rowInd]) {
                     master._r_select = null;
                     this.selectCell(rowInd, this.cell._cellIndex, true);
-                    if (master.pagingOn)master.showRow(master.getRowId(rowInd))
+                    if (master.pagingOn) master.showRow(master.getRowId(rowInd))
                 } else {
                     this._key_events.k34_0_0.apply(this, []);
-                    if (this.pagingOn && this.rowsCol[rowInd])this.selectCell(rowInd, 0, true)
+                    if (this.pagingOn && this.rowsCol[rowInd]) this.selectCell(rowInd, 0, true)
                 }
             }
             ;
@@ -9981,38 +10073,39 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         },
         k38_0_0: function () {
             var master = this._realfake ? this._fake : this;
-            if (this.editor && this.editor.combo)this.editor.shiftPrev(); else {
-                if (!this.row.idd)return;
+            if (this.editor && this.editor.combo) this.editor.shiftPrev(); else {
+                if (!this.row.idd) return;
                 var rowInd = this.getRowIndex(this.row.idd) + 1;
                 if (rowInd != -1 && (!this.pagingOn || (rowInd != 1))) {
                     var nrow = this._nextRow(rowInd - 1, -1);
                     this.selectCell(nrow, this.cell._cellIndex, true);
-                    if (master.pagingOn && nrow)master.showRow(nrow.idd)
+                    if (master.pagingOn && nrow) master.showRow(nrow.idd)
                 } else {
                     this._key_events.k33_0_0.apply(this, [])
                 }
             }
             ;
             this._still_active = true
-        }},
+        }
+    },
 
 
     _build_master_row: function () {
         var t = document.createElement("DIV");
         var html = ["<table><tr>"];
-        for (var i = 0; i < this._cCount; i++)html.push("<td></td>");
+        for (var i = 0; i < this._cCount; i++) html.push("<td></td>");
         html.push("</tr></table>");
         t.innerHTML = html.join("");
         this._master_row = t.firstChild.rows[0]
     },
 
     _prepareRow: function (new_id) {
-        if (!this._master_row)this._build_master_row();
+        if (!this._master_row) this._build_master_row();
         var r = this._master_row.cloneNode(true);
         for (var i = 0; i < r.childNodes.length; i++) {
             r.childNodes[i]._cellIndex = i;
-            if (this._enbCid)r.childNodes[i].id = "c_" + new_id + "_" + i;
-            if (this.dragAndDropOff)this.dragger.addDraggableItem(r.childNodes[i], this)
+            if (this._enbCid) r.childNodes[i].id = "c_" + new_id + "_" + i;
+            if (this.dragAndDropOff) this.dragger.addDraggableItem(r.childNodes[i], this)
         }
         ;
         r.idd = new_id;
@@ -10023,7 +10116,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _process_jsarray_row: function (r, data) {
         r._attrs = {};
-        for (var j = 0; j < r.childNodes.length; j++)r.childNodes[j]._attrs = {};
+        for (var j = 0; j < r.childNodes.length; j++) r.childNodes[j]._attrs = {};
         this._fillRow(r, (this._c_order ? this._swapColumns(data) : data));
         return r
     },
@@ -10032,7 +10125,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     },
     _process_json_row: function (r, data) {
         r._attrs = {};
-        for (var j = 0; j < r.childNodes.length; j++)r.childNodes[j]._attrs = {};
+        for (var j = 0; j < r.childNodes.length; j++) r.childNodes[j]._attrs = {};
         this._fillRow(r, (this._c_order ? this._swapColumns(data.data) : data.data));
         return r
     },
@@ -10042,7 +10135,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _process_csv_row: function (r, data) {
         r._attrs = {};
-        for (var j = 0; j < r.childNodes.length; j++)r.childNodes[j]._attrs = {};
+        for (var j = 0; j < r.childNodes.length; j++) r.childNodes[j]._attrs = {};
         this._fillRow(r, (this._c_order ? this._swapColumns(data.split(this.csv.cell)) : data.split(this.csv.cell)));
         return r
     },
@@ -10057,7 +10150,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         r._attrs = this._xml_attrs(xml);
         if (this._ud_enabled) {
             var udCol = this.xmlLoader.doXPath("./userdata", xml);
-            for (var i = udCol.length - 1; i >= 0; i--)this.setUserData(r.idd, udCol[i].getAttribute("name"), udCol[i].firstChild
+            for (var i = udCol.length - 1; i >= 0; i--) this.setUserData(r.idd, udCol[i].getAttribute("name"), udCol[i].firstChild
                 ? udCol[i].firstChild.data
                 : "")
         }
@@ -10067,29 +10160,29 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             var cind = r._childIndexes ? r._childIndexes[j] : j;
             var exc = cellVal.getAttribute("type");
             if (r.childNodes[cind]) {
-                if (exc)r.childNodes[cind]._cellType = exc;
+                if (exc) r.childNodes[cind]._cellType = exc;
                 r.childNodes[cind]._attrs = this._xml_attrs(cellVal)
             }
             ;
             if (!cellVal.getAttribute("xmlcontent")) {
-                if (cellVal.firstChild)cellVal = cellVal.firstChild.data; else
+                if (cellVal.firstChild) cellVal = cellVal.firstChild.data; else
                     cellVal = ""
             }
             ;
             strAr.push(cellVal)
         }
         ;
-        for (j < cellsCol.length; j < r.childNodes.length; j++)r.childNodes[j]._attrs = {};
-        if (r.parentNode && r.parentNode.tagName == "row")r._attrs["parent"] = r.parentNode.getAttribute("idd");
+        for (j < cellsCol.length; j < r.childNodes.length; j++) r.childNodes[j]._attrs = {};
+        if (r.parentNode && r.parentNode.tagName == "row") r._attrs["parent"] = r.parentNode.getAttribute("idd");
         this._fillRow(r, strAr);
         return r
     },
     _get_xml_data: function (data, ind) {
         data = data.firstChild;
         while (true) {
-            if (!data)return "";
-            if (data.tagName == "cell")ind--;
-            if (ind < 0)break;
+            if (!data) return "";
+            if (data.tagName == "cell") ind--;
+            if (ind < 0) break;
             data = data.nextSibling
         }
         ;
@@ -10097,15 +10190,15 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     },
 
     _fillRow: function (r, text) {
-        if (this.editor)this.editStop();
+        if (this.editor) this.editStop();
         for (var i = 0; i < r.childNodes.length; i++) {
             if ((i < text.length) || (this.defVal[i])) {
                 var ii = r.childNodes[i]._cellIndex;
                 var val = text[ii];
                 var aeditor = this.cells4(r.childNodes[i]);
-                if ((this.defVal[ii]) && ((val == "") || ( typeof (val) == "undefined")))
+                if ((this.defVal[ii]) && ((val == "") || (typeof (val) == "undefined")))
                     val = this.defVal[ii];
-                if (aeditor)aeditor.setValue(val)
+                if (aeditor) aeditor.setValue(val)
             } else {
                 r.childNodes[i].innerHTML = "&nbsp;";
                 r.childNodes[i]._clearCell = true
@@ -10116,27 +10209,27 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     },
 
     _postRowProcessing: function (r, donly) {
-        if (r._attrs["class"])r._css = r.className = r._attrs["class"];
-        if (r._attrs.locked)r._locked = true;
-        if (r._attrs.bgColor)r.bgColor = r._attrs.bgColor;
+        if (r._attrs["class"]) r._css = r.className = r._attrs["class"];
+        if (r._attrs.locked) r._locked = true;
+        if (r._attrs.bgColor) r.bgColor = r._attrs.bgColor;
         var cor = 0;
         for (var i = 0; i < r.childNodes.length; i++) {
             var c = r.childNodes[i];
             var ii = c._cellIndex;
             var s = c._attrs.style || r._attrs.style;
-            if (s)c.style.cssText += ";" + s;
-            if (c._attrs["class"])c.className = c._attrs["class"];
+            if (s) c.style.cssText += ";" + s;
+            if (c._attrs["class"]) c.className = c._attrs["class"];
             s = c._attrs.align || this.cellAlign[ii];
-            if (s)c.align = s;
+            if (s) c.align = s;
             c.vAlign = c._attrs.valign || this.cellVAlign[ii];
             var color = c._attrs.bgColor || this.columnColor[ii];
-            if (color)c.bgColor = color;
+            if (color) c.bgColor = color;
             if (c._attrs["colspan"] && !donly) {
                 this.setColspan(r.idd, i + cor, c._attrs["colspan"]);
                 cor += (c._attrs["colspan"] - 1)
             }
             ;
-            if (this._hrrar && this._hrrar[ii] && !donly)c.style.display = "none"
+            if (this._hrrar && this._hrrar[ii] && !donly) c.style.display = "none"
         }
         ;
         this.callEvent("onRowCreated", [
@@ -10154,11 +10247,11 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         }
         ;
         type = type || "xml";
-        if (!this.xmlFileUrl)this.xmlFileUrl = url;
+        if (!this.xmlFileUrl) this.xmlFileUrl = url;
         this._data_type = type;
         this.xmlLoader.onloadAction = function (that, b, c, d, xml) {
             xml = that["_process_" + type](xml);
-            if (!that._contextCallTimer)that.callEvent("onXLE", [that, 0, 0, xml]);
+            if (!that._contextCallTimer) that.callEvent("onXLE", [that, 0, 0, xml]);
             if (call) {
                 call();
                 call = null
@@ -10180,11 +10273,12 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         type = type || "xml";
         this._data_type = type;
         data = this["_process_" + type](data);
-        if (!this._contextCallTimer)this.callEvent("onXLE", [this, 0, 0, data]);
-        if (call)call()
+        if (!this._contextCallTimer) this.callEvent("onXLE", [this, 0, 0, data]);
+        if (call) call()
     },
 
-    xml: {top: "rows",
+    xml: {
+        top: "rows",
         row: "./row",
         cell: "./cell",
         s_row: "row",
@@ -10193,14 +10287,15 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         cell_attrs: []
     },
 
-    csv: {row: "\n",
+    csv: {
+        row: "\n",
         cell: ","
     },
 
     _xml_attrs: function (node) {
         var data = {};
         if (node.attributes.length) {
-            for (var i = 0; i < node.attributes.length; i++)data[node.attributes[i].name] = node.attributes[i].value
+            for (var i = 0; i < node.attributes.length; i++) data[node.attributes[i].name] = node.attributes[i].value
         }
         ;
         return data
@@ -10210,8 +10305,8 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         if (!xml.doXPath) {
             var t = new dtmlXMLLoaderObject(function () {
             });
-            if (typeof xml == "string")t.loadXMLString(xml); else {
-                if (xml.responseXML)t.xmlDoc = xml; else
+            if (typeof xml == "string") t.loadXMLString(xml); else {
+                if (xml.responseXML) t.xmlDoc = xml; else
                     t.xmlDoc = {};
                 t.xmlDoc.responseXML = xml
             }
@@ -10219,7 +10314,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             xml = t
         }
         ;
-        if (this._refresh_mode)return this._refreshFromXML(xml);
+        if (this._refresh_mode) return this._refreshFromXML(xml);
         this._parsing = true;
         var top = xml.getXMLTopNode(this.xml.top)
         if (top.tagName.toLowerCase() != this.xml.top) return;
@@ -10227,13 +10322,14 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         var rows = xml.doXPath(this.xml.row, top)
         var cr = parseInt(xml.doXPath("//" + this.xml.top)[0].getAttribute("pos") || 0);
         var total = parseInt(xml.doXPath("//" + this.xml.top)[0].getAttribute("total_count") || 0);
-        if (total && !this.rowsBuffer[total - 1])this.rowsBuffer[total - 1] = null;
+        if (total && !this.rowsBuffer[total - 1]) this.rowsBuffer[total - 1] = null;
         if (this.isTreeGrid())
             return this._process_tree_xml(xml);
         for (var i = 0; i < rows.length; i++) {
-            if (this.rowsBuffer[i + cr])continue;
+            if (this.rowsBuffer[i + cr]) continue;
             var id = rows[i].getAttribute("id") || (i + cr + 1);
-            this.rowsBuffer[i + cr] = {idd: id,
+            this.rowsBuffer[i + cr] = {
+                idd: id,
                 data: rows[i],
                 _parser: this._process_xml_row,
                 _locator: this._get_xml_data
@@ -10249,10 +10345,11 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _process_jsarray: function (data) {
         this._parsing = true;
-        if (data && data.xmlDoc)eval("data=" + data.xmlDoc.responseText + ";");
+        if (data && data.xmlDoc) eval("data=" + data.xmlDoc.responseText + ";");
         for (var i = 0; i < data.length; i++) {
             var id = i + 1;
-            this.rowsBuffer.push({idd: id,
+            this.rowsBuffer.push({
+                idd: id,
                 data: data[i],
                 _parser: this._process_jsarray_row,
                 _locator: this._get_jsarray_data
@@ -10266,22 +10363,23 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _process_csv: function (data) {
         this._parsing = true;
-        if (data.xmlDoc)data = data.xmlDoc.responseText;
+        if (data.xmlDoc) data = data.xmlDoc.responseText;
         data = data.replace(/\r/g, "");
         data = data.split(this.csv.row);
         if (this._csvHdr) {
             this.clearAll();
             var thead = data.splice(0, 1)[0].split(this.csv.cell);
-            if (!this._csvAID)thead.splice(0, 1);
+            if (!this._csvAID) thead.splice(0, 1);
             this.setHeader(thead.join(this.delim));
             this.init()
         }
         ;
         for (var i = 0; i < data.length; i++) {
-            if (!data[i] && i == data.length - 1)continue;
+            if (!data[i] && i == data.length - 1) continue;
             if (this._csvAID) {
                 var id = i + 1;
-                this.rowsBuffer.push({idd: id,
+                this.rowsBuffer.push({
+                    idd: id,
                     data: data[i],
                     _parser: this._process_csv_row,
                     _locator: this._get_csv_data
@@ -10289,7 +10387,8 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             } else {
                 var temp = data[i].split(this.csv.cell);
                 var id = temp.splice(0, 1)[0];
-                this.rowsBuffer.push({idd: id,
+                this.rowsBuffer.push({
+                    idd: id,
                     data: temp,
                     _parser: this._process_jsarray_row,
                     _locator: this._get_jsarray_data
@@ -10305,10 +10404,11 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _process_json: function (data) {
         this._parsing = true;
-        if (data && data.xmlDoc)eval("data=" + data.xmlDoc.responseText + ";");
+        if (data && data.xmlDoc) eval("data=" + data.xmlDoc.responseText + ";");
         for (var i = 0; i < data.rows.length; i++) {
             var id = data.rows[i].id;
-            this.rowsBuffer.push({idd: id,
+            this.rowsBuffer.push({
+                idd: id,
                 data: data.rows[i],
                 _parser: this._process_json_row,
                 _locator: this._get_json_data
@@ -10322,7 +10422,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     render_dataset: function (min, max) {
         if (this._srnd) {
-            if (this._fillers)return this._update_srnd_view();
+            if (this._fillers) return this._update_srnd_view();
             max = Math.min((this._get_view_size() + (this._srnd_pr || 0)), this.rowsBuffer.length)
         }
         ;
@@ -10362,7 +10462,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                     that._contextCallTimer = null;
                     that.render_dataset(i, max);
                     if (!that._contextCallTimer) {
-                        if (that._context_parsing)that.callEvent("onXLE", [])
+                        if (that._context_parsing) that.callEvent("onXLE", [])
                         else
                             that._fixAlterCss();
                         that.callEvent("onDistributedEnd", []);
@@ -10372,15 +10472,15 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             }
         }
         ;
-        if (this._srnd && !this._fillers)this._fillers = [this._add_filler(max, this.rowsBuffer.length - max)];
+        if (this._srnd && !this._fillers) this._fillers = [this._add_filler(max, this.rowsBuffer.length - max)];
         this.setSizes()
     },
 
     render_row: function (ind) {
-        if (!this.rowsBuffer[ind])return -1;
+        if (!this.rowsBuffer[ind]) return -1;
         if (this.rowsBuffer[ind]._parser) {
             var r = this.rowsBuffer[ind];
-            if (this.rowsAr[r.idd] && this.rowsAr[r.idd].tagName == "TR")return this.rowsBuffer[ind] = this.rowsAr[r.idd];
+            if (this.rowsAr[r.idd] && this.rowsAr[r.idd].tagName == "TR") return this.rowsBuffer[ind] = this.rowsAr[r.idd];
             var row = this._prepareRow(r.idd);
             this.rowsBuffer[ind] = row;
             this.rowsAr[r.idd] = row;
@@ -10395,7 +10495,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     _get_cell_value: function (row, ind, method) {
         if (row._locator) {
-            if (this._c_order)ind = this._c_order[ind];
+            if (this._c_order) ind = this._c_order[ind];
             return row._locator.call(this, row.data, ind)
         }
         ;
@@ -10412,9 +10512,9 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             var arrTS = {};
             var atype = this.cellType[col];
             var amet = "getValue";
-            if (atype == "link")amet = "getContent";
-            if (atype == "dhxCalendar" || atype == "dhxCalendarA")amet = "getDate";
-            for (var i = 0; i < this.rowsBuffer.length; i++)arrTS[this.rowsBuffer[i].idd] = this._get_cell_value(this.rowsBuffer[i], col, amet);
+            if (atype == "link") amet = "getContent";
+            if (atype == "dhxCalendar" || atype == "dhxCalendarA") amet = "getDate";
+            for (var i = 0; i < this.rowsBuffer.length; i++) arrTS[this.rowsBuffer[i].idd] = this._get_cell_value(this.rowsBuffer[i], col, amet);
             this._sortRows(col, type, order, arrTS)
         }
         ;
@@ -10430,7 +10530,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         ;
         if (type == 'str') {
             s[sort](function (a, b) {
-                if (order == "asc")return arrTS[a.idd] > arrTS[b.idd] ? 1 : -1
+                if (order == "asc") return arrTS[a.idd] > arrTS[b.idd] ? 1 : -1
                 else
                     return arrTS[a.idd] < arrTS[b.idd] ? 1 : -1
             })
@@ -10440,14 +10540,14 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 aVal = isNaN(aVal) ? -99999999999999 : aVal;
                 var bVal = parseFloat(arrTS[b.idd]);
                 bVal = isNaN(bVal) ? -99999999999999 : bVal;
-                if (order == "asc")return aVal - bVal; else
+                if (order == "asc") return aVal - bVal; else
                     return bVal - aVal
             })
         } else if (type == 'date') {
             s[sort](function (a, b) {
                 var aVal = Date.parse(arrTS[a.idd]) || (Date.parse("01/01/1900"));
                 var bVal = Date.parse(arrTS[b.idd]) || (Date.parse("01/01/1900"));
-                if (order == "asc")return aVal - bVal
+                if (order == "asc") return aVal - bVal
                 else
                     return bVal - aVal
             })
@@ -10461,16 +10561,16 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     },
 
     _reset_view: function (skip) {
-        if (!this.obj.rows[0])return;
+        if (!this.obj.rows[0]) return;
         var tb = this.obj.rows[0].parentNode;
         var tr = tb.removeChild(tb.childNodes[0], true)
-        if (_isKHTML)for (var i = tb.parentNode.childNodes.length - 1; i >= 0; i--) {
-            if (tb.parentNode.childNodes[i].tagName == "TR")tb.parentNode.removeChild(tb.parentNode.childNodes[i], true)
-        } else if (_isIE)for (var i = tb.childNodes.length - 1; i >= 0; i--)tb.childNodes[i].removeNode(true); else
+        if (_isKHTML) for (var i = tb.parentNode.childNodes.length - 1; i >= 0; i--) {
+            if (tb.parentNode.childNodes[i].tagName == "TR") tb.parentNode.removeChild(tb.parentNode.childNodes[i], true)
+        } else if (_isIE) for (var i = tb.childNodes.length - 1; i >= 0; i--) tb.childNodes[i].removeNode(true); else
             tb.innerHTML = "";
         tb.appendChild(tr)
         this.rowsCol = dhtmlxArray();
-        if (this._sst)this.enableStableSorting(true);
+        if (this._sst) this.enableStableSorting(true);
         this._fillers = this.undefined;
         if (!skip) {
             if (_isIE && this._srnd) {
@@ -10482,9 +10582,9 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     deleteRow: function (row_id, node) {
-        if (!node)node = this.getRowById(row_id)
+        if (!node) node = this.getRowById(row_id)
 
-        if (!node)return;
+        if (!node) return;
         this.editStop();
         if (this.callEvent("onBeforeRowDeleted", [row_id]) == false)
             return false;
@@ -10493,10 +10593,10 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             pid = this._h2.get[row_id].parent.id;
             this._removeTrGrRow(node)
         } else {
-            if (node.parentNode)node.parentNode.removeChild(node);
+            if (node.parentNode) node.parentNode.removeChild(node);
             var ind = this.rowsCol._dhx_find(node);
-            if (ind != -1)this.rowsCol._dhx_removeAt(ind);
-            for (var i = 0; i < this.rowsBuffer.length; i++)if (this.rowsBuffer[i] && this.rowsBuffer[i].idd == row_id) {
+            if (ind != -1) this.rowsCol._dhx_removeAt(ind);
+            for (var i = 0; i < this.rowsBuffer.length; i++) if (this.rowsBuffer[i] && this.rowsBuffer[i].idd == row_id) {
                 this.rowsBuffer._dhx_removeAt(i);
                 ind = i;
                 break
@@ -10504,32 +10604,32 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         }
         ;
         this.rowsAr[row_id] = null;
-        for (var i = 0; i < this.selectedRows.length; i++)if (this.selectedRows[i].idd == row_id)this.selectedRows._dhx_removeAt(i);
+        for (var i = 0; i < this.selectedRows.length; i++) if (this.selectedRows[i].idd == row_id) this.selectedRows._dhx_removeAt(i);
         if (this._srnd) {
             for (var i = 0; i < this._fillers.length; i++) {
                 var f = this._fillers[i]
-                if (!f)continue;
-                if (f[0] >= ind)f[0] = f[0] - 1; else if (f[1] >= ind)f[1] = f[1] - 1
+                if (!f) continue;
+                if (f[0] >= ind) f[0] = f[0] - 1; else if (f[1] >= ind) f[1] = f[1] - 1
             }
             ;
             this._update_srnd_view()
         }
         ;
-        if (this.pagingOn)this.changePage();
-        if (!this._realfake)this.callEvent("onAfterRowDeleted", [row_id, pid]);
+        if (this.pagingOn) this.changePage();
+        if (!this._realfake) this.callEvent("onAfterRowDeleted", [row_id, pid]);
         this.callEvent("onGridReconstructed", []);
-        if (this._ahgr)this.setSizes();
+        if (this._ahgr) this.setSizes();
         return true
     },
 
     _addRow: function (new_id, text, ind) {
-        if (ind == -1 || typeof ind == "undefined")ind = this.rowsBuffer.length;
-        if (typeof text == "string")text = text.split(this.delim);
+        if (ind == -1 || typeof ind == "undefined") ind = this.rowsBuffer.length;
+        if (typeof text == "string") text = text.split(this.delim);
         var row = this._prepareRow(new_id);
         row._attrs = {};
-        for (var j = 0; j < row.childNodes.length; j++)row.childNodes[j]._attrs = {};
+        for (var j = 0; j < row.childNodes.length; j++) row.childNodes[j]._attrs = {};
         this.rowsAr[row.idd] = row;
-        if (this._h2)this._h2.get[row.idd].buff = row;
+        if (this._h2) this._h2.get[row.idd].buff = row;
         this._fillRow(row, text)
         this._postRowProcessing(row)
         if (this._skipInsert) {
@@ -10546,7 +10646,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         if (this._fillers) {
             this.rowsCol._dhx_insertAt(ind, null);
             this.rowsBuffer._dhx_insertAt(ind, row);
-            if (this._fake)this._fake.rowsCol._dhx_insertAt(ind, null);
+            if (this._fake) this._fake.rowsCol._dhx_insertAt(ind, null);
             this.rowsAr[row.idd] = row;
             var found = false;
             for (var i = 0; i < this._fillers.length; i++) {
@@ -10555,16 +10655,17 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                     f[1] = f[1] + 1;
                     f[2].firstChild.style.height = parseInt(f[2].firstChild.style.height) + this._srdh + "px";
                     found = true;
-                    if (this._fake)this._fake._fillers[i][1]++
+                    if (this._fake) this._fake._fillers[i][1]++
                 }
                 ;
                 if (f && f[0] > ind) {
                     f[0] = f[0] + 1
-                    if (this._fake)this._fake._fillers[i][0]++
+                    if (this._fake) this._fake._fillers[i][0]++
                 }
             }
             ;
-            if (!found)this._fillers.push(this._add_filler(ind, 1, (ind == 0 ? {parentNode: this.obj.rows[0].parentNode,
+            if (!found) this._fillers.push(this._add_filler(ind, 1, (ind == 0 ? {
+                parentNode: this.obj.rows[0].parentNode,
                 nextSibling: (this.rowsCol[1])
             } : this.rowsCol[ind - 1])));
             return row
@@ -10577,12 +10678,12 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     addRow: function (new_id, text, ind) {
         var r = this._addRow(new_id, text, ind);
-        if (!this.dragContext)this.callEvent("onRowAdded", [new_id]);
-        if (this.pagingOn)this.changePage(this.currentPage)
+        if (!this.dragContext) this.callEvent("onRowAdded", [new_id]);
+        if (this.pagingOn) this.changePage(this.currentPage)
 
-        if (this._srnd)this._update_srnd_view();
+        if (this._srnd) this._update_srnd_view();
         r._added = true;
-        if (this._ahgr)this.setSizes();
+        if (this._ahgr) this.setSizes();
         this.callEvent("onGridReconstructed", []);
         return r
     },
@@ -10596,7 +10697,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         ;
         if ((ind < 0) || ((!ind) && (parseInt(ind) !== 0)))
             ind = this.rowsCol.length; else {
-            if (ind > this.rowsCol.length)ind = this.rowsCol.length
+            if (ind > this.rowsCol.length) ind = this.rowsCol.length
         }
         ;
         if (this._cssEven) {
@@ -10605,8 +10706,8 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 r.className += " " + this._cssEven + (this._cssSU ? (" " + this._cssEven + "_" + this.getLevel(r.idd)) : "")
         }
         ;
-        if (!skip)if ((ind == (this.obj.rows.length - 1)) || (!this.rowsCol[ind]))
-            if (_isKHTML)this.obj.appendChild(r); else {
+        if (!skip) if ((ind == (this.obj.rows.length - 1)) || (!this.rowsCol[ind]))
+            if (_isKHTML) this.obj.appendChild(r); else {
                 this.obj.firstChild.appendChild(r)
             } else {
             this.rowsCol[ind].parentNode.insertBefore(r, this.rowsCol[ind])
@@ -10620,8 +10721,8 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         var row = this.rowsAr[id];
         if (row) {
             if (row.tagName != "TR") {
-                for (var i = 0; i < this.rowsBuffer.length; i++)if (this.rowsBuffer[i] && this.rowsBuffer[i].idd == id)return this.render_row(i);
-                if (this._h2)return this.render_row(null, row.idd)
+                for (var i = 0; i < this.rowsBuffer.length; i++) if (this.rowsBuffer[i] && this.rowsBuffer[i].idd == id) return this.render_row(i);
+                if (this._h2) return this.render_row(null, row.idd)
             }
             ;
             return row
@@ -10636,7 +10737,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     },
 
     cells: function (row_id, col) {
-        if (arguments.length == 0)return this.cells4(this.cell); else
+        if (arguments.length == 0) return this.cells4(this.cell); else
             var c = this.getRowById(row_id);
         var cell = (c._childIndexes ? c.childNodes[c._childIndexes[col]] : c.childNodes[col]);
         return this.cells4(cell)
@@ -10659,12 +10760,12 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
     cells4: function (cell) {
         var type = window["eXcell_" + (cell._cellType || this.cellType[cell._cellIndex])];
-        if (type)return new type(cell)
+        if (type) return new type(cell)
     },
     cells5: function (cell, type) {
         var type = type || (cell._cellType || this.cellType[cell._cellIndex]);
         if (!this._ecache[type]) {
-            if (!window["eXcell_" + type])var tex = eXcell_ro; else
+            if (!window["eXcell_" + type]) var tex = eXcell_ro; else
                 var tex = window["eXcell_" + type];
             this._ecache[type] = new tex(cell)
         }
@@ -10673,7 +10774,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         return this._ecache[type]
     },
     dma: function (mode) {
-        if (!this._ecache)this._ecache = {};
+        if (!this._ecache) this._ecache = {};
         if (mode && !this._dma) {
             this._dma = this.cells4;
             this.cells4 = this.cells5
@@ -10690,13 +10791,13 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
 
 
     enableEditTabOnly: function (mode) {
-        if (arguments.length > 0)this.smartTabOrder = convertStringToBoolean(mode); else
+        if (arguments.length > 0) this.smartTabOrder = convertStringToBoolean(mode); else
             this.smartTabOrder = true
     },
 
     setExternalTabOrder: function (start, end) {
         var grid = this;
-        this.tabStart = ( typeof (start) == "object") ? start : document.getElementById(start);
+        this.tabStart = (typeof (start) == "object") ? start : document.getElementById(start);
         this.tabStart.onkeydown = function (e) {
             var ev = (e || window.event);
             if (ev.keyCode == 9) {
@@ -10710,8 +10811,8 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 return false
             }
         };
-        if (_isOpera)this.tabStart.onkeypress = this.tabStart.onkeydown;
-        this.tabEnd = ( typeof (end) == "object") ? end : document.getElementById(end);
+        if (_isOpera) this.tabStart.onkeypress = this.tabStart.onkeydown;
+        this.tabEnd = (typeof (end) == "object") ? end : document.getElementById(end);
         this.tabEnd.onkeydown = this.tabEnd.onkeypress = function (e) {
             var ev = (e || window.event);
             if ((ev.keyCode == 9) && ev.shiftKey) {
@@ -10725,11 +10826,11 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
                 return false
             }
         };
-        if (_isOpera)this.tabEnd.onkeypress = this.tabEnd.onkeydown
+        if (_isOpera) this.tabEnd.onkeypress = this.tabEnd.onkeydown
     },
 
     uid: function () {
-        if (!this._ui_seed)this._ui_seed = (new Date()).valueOf();
+        if (!this._ui_seed) this._ui_seed = (new Date()).valueOf();
         return this._ui_seed++
     },
 
@@ -10744,7 +10845,7 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
     getStateOfView: function () {
         if (this.pagingOn) {
             var start = (this.currentPage - 1) * this.rowsBufferOutSize;
-            return [this.currentPage, start, Math.min(start + this.rowsBufferOutSize, this.rowsBuffer.length), this.rowsBuffer.length ]
+            return [this.currentPage, start, Math.min(start + this.rowsBufferOutSize, this.rowsBuffer.length), this.rowsBuffer.length]
         }
         ;
         return [
@@ -10752,64 +10853,70 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
             Math.ceil(parseInt(this.objBox.offsetHeight) / this._srdh),
             this.rowsBuffer.length
         ]
-    }};
+    }
+};
 (function () {
     function direct_set(name, value) {
         this[name] = value
     };
+
     function direct_call(name, value) {
         this[name].call(this, value)
     };
+
     function joined_call(name, value) {
         this[name].call(this, value.join(this.delim))
     };
+
     function set_options(name, value) {
-        for (var i = 0; i < value.length; i++)if (typeof value[i] == "object") {
+        for (var i = 0; i < value.length; i++) if (typeof value[i] == "object") {
             var combo = this.getCombo(i);
-            for (var key in value[i])combo.put(key, value[i][key])
+            for (var key in value[i]) combo.put(key, value[i][key])
         }
     };
+
     function header_set(name, value, obj) {
         var rows = 1;
         var header = [];
 
         function add(i, j, value) {
-            if (!header[j])header[j] = [];
-            if (typeof value == "object")value.toString = function () {
+            if (!header[j]) header[j] = [];
+            if (typeof value == "object") value.toString = function () {
                 return this.text
             };
             header[j][i] = value
         };
         for (var i = 0; i < value.length; i++) {
             if (typeof(value[i]) == "object" && value[i].length) {
-                for (var j = 0; j < value[i].length; j++)add(i, j, value[i][j])
+                for (var j = 0; j < value[i].length; j++) add(i, j, value[i][j])
             } else
                 add(i, 0, value[i])
         }
         ;
-        for (var i = 0; i < header.length; i++)for (var j = 0; j < header[0].length; j++) {
+        for (var i = 0; i < header.length; i++) for (var j = 0; j < header[0].length; j++) {
             var h = header[i][j];
             header[i][j] = (h || "").toString() || "&nbsp;";
-            if (h && h.colspan)for (var k = 1; k < h.colspan; k++)add(j + k, i, "#cspan");
-            if (h && h.rowspan)for (var k = 1; k < h.rowspan; k++)add(j, i + k, "#rspan")
+            if (h && h.colspan) for (var k = 1; k < h.colspan; k++) add(j + k, i, "#cspan");
+            if (h && h.rowspan) for (var k = 1; k < h.rowspan; k++) add(j, i + k, "#rspan")
         }
         ;
         this.setHeader(header[0]);
-        for (var i = 1; i < header.length; i++)this.attachHeader(header[i])
+        for (var i = 1; i < header.length; i++) this.attachHeader(header[i])
     };
     var columns_map = [
-        {name: "label", def: "&nbsp;", operation: "setHeader", type: header_set },
-        {name: "id", def: "", operation: "columnIds", type: direct_set },
-        {name: "width", def: "*", operation: "setInitWidths", type: joined_call },
-        {name: "align", def: "left", operation: "cellAlign", type: direct_set },
-        {name: "valign", def: "top", operation: "cellVAlign", type: direct_set },
-        {name: "sort", def: "na", operation: "fldSort", type: direct_set },
-        {name: "type", def: "ro", operation: "setColTypes", type: joined_call },
-        {name: "options", def: "", operation: "", type: set_options }
+        {name: "label", def: "&nbsp;", operation: "setHeader", type: header_set},
+        {name: "id", def: "", operation: "columnIds", type: direct_set},
+        {name: "width", def: "*", operation: "setInitWidths", type: joined_call},
+        {name: "align", def: "left", operation: "cellAlign", type: direct_set},
+        {name: "valign", def: "top", operation: "cellVAlign", type: direct_set},
+        {name: "sort", def: "na", operation: "fldSort", type: direct_set},
+        {name: "type", def: "ro", operation: "setColTypes", type: joined_call},
+        {name: "options", def: "", operation: "", type: set_options}
     ];
-    dhtmlx.extend_api("dhtmlXGridObject", {_init: function (obj) {
-        return [obj.parent]
-    },
+    dhtmlx.extend_api("dhtmlXGridObject", {
+        _init: function (obj) {
+            return [obj.parent]
+        },
         image_path: "setImagePath",
         columns: "columns",
         rows: "rows",
@@ -10860,22 +10967,25 @@ dhtmlXGridObject.prototype = {getRowAttribute: function (id, name) {
         submit_selected: "submitOnlySelected",
         submit_id: "submitOnlyRowID",
         xml: "load"
-    }, {columns: function (obj) {
-        for (var j = 0; j < columns_map.length; j++) {
-            var settings = [];
-            for (var i = 0; i < obj.length; i++)settings[i] = obj[i][columns_map[j].name] || columns_map[j].def;
-            var type = columns_map[j].type || direct_call;
-            type.call(this, columns_map[j].operation, settings, obj)
-        }
-        ;
-        this.init()
-    },
+    }, {
+        columns: function (obj) {
+            for (var j = 0; j < columns_map.length; j++) {
+                var settings = [];
+                for (var i = 0; i < obj.length; i++) settings[i] = obj[i][columns_map[j].name] || columns_map[j].def;
+                var type = columns_map[j].type || direct_call;
+                type.call(this, columns_map[j].operation, settings, obj)
+            }
+            ;
+            this.init()
+        },
         rows: function (obj) {
         },
         headers: function (obj) {
-            for (var i = 0; i < obj.length; i++)this.attachHeader(obj[i])
-        }})
+            for (var i = 0; i < obj.length; i++) this.attachHeader(obj[i])
+        }
+    })
 })();
+
 function dhtmlXGridCellObject(obj) {
     this.destructor = function () {
         this.cell.obj = null;
@@ -10891,32 +11001,32 @@ function dhtmlXGridCellObject(obj) {
             return this.cell.innerHTML._dhx_trim()
     };
     this.getMathValue = function () {
-        if (this.cell._val)return this.cell._val; else
+        if (this.cell._val) return this.cell._val; else
             return this.getValue()
     };
     this.getFont = function () {
         arOut = new Array(3);
-        if (this.cell.style.fontFamily)arOut[0] = this.cell.style.fontFamily
+        if (this.cell.style.fontFamily) arOut[0] = this.cell.style.fontFamily
 
-        if (this.cell.style.fontWeight == 'bold' || this.cell.parentNode.style.fontWeight == 'bold')arOut[1] = 'bold';
-        if (this.cell.style.fontStyle == 'italic' || this.cell.parentNode.style.fontWeight == 'italic')arOut[1] += 'italic';
-        if (this.cell.style.fontSize)arOut[2] = this.cell.style.fontSize
+        if (this.cell.style.fontWeight == 'bold' || this.cell.parentNode.style.fontWeight == 'bold') arOut[1] = 'bold';
+        if (this.cell.style.fontStyle == 'italic' || this.cell.parentNode.style.fontWeight == 'italic') arOut[1] += 'italic';
+        if (this.cell.style.fontSize) arOut[2] = this.cell.style.fontSize
         else
             arOut[2] = "";
         return arOut.join("-")
     };
     this.getTextColor = function () {
-        if (this.cell.style.color)return this.cell.style.color
+        if (this.cell.style.color) return this.cell.style.color
         else
             return "#000000"
     };
     this.getBgColor = function () {
-        if (this.cell.bgColor)return this.cell.bgColor
+        if (this.cell.bgColor) return this.cell.bgColor
         else
             return "#FFFFFF"
     };
     this.getHorAlign = function () {
-        if (this.cell.style.textAlign)return this.cell.style.textAlign; else if (this.cell.style.textAlign)return this.cell.style.textAlign; else
+        if (this.cell.style.textAlign) return this.cell.style.textAlign; else if (this.cell.style.textAlign) return this.cell.style.textAlign; else
             return "left"
     };
     this.getWidth = function () {
@@ -10940,27 +11050,27 @@ function dhtmlXGridCellObject(obj) {
         this.cell.style.color = val
     };
     this.setBgColor = function (val) {
-        if (val == "")val = null;
+        if (val == "") val = null;
         this.cell.bgColor = val
     };
     this.setHorAlign = function (val) {
         if (val.length == 1) {
-            if (val == 'c')this.cell.style.textAlign = 'center'
+            if (val == 'c') this.cell.style.textAlign = 'center'
 
-            else if (val == 'l')this.cell.style.textAlign = 'left'; else
+            else if (val == 'l') this.cell.style.textAlign = 'left'; else
                 this.cell.style.textAlign = 'right'
         } else
             this.cell.style.textAlign = val
     };
     this.wasChanged = function () {
-        if (this.cell.wasChanged)return true; else
+        if (this.cell.wasChanged) return true; else
             return false
     };
     this.isCheckbox = function () {
         var ch = this.cell.firstChild;
         if (ch && ch.tagName == 'INPUT') {
             type = ch.type;
-            if (type == 'radio' || type == 'checkbox')return true; else
+            if (type == 'radio' || type == 'checkbox') return true; else
                 return false
         } else
             return false
@@ -10975,34 +11085,36 @@ function dhtmlXGridCellObject(obj) {
     };
     this.setChecked = function (fl) {
         if (this.isCheckbox()) {
-            if (fl != 'true' && fl != 1)fl = false;
+            if (fl != 'true' && fl != 1) fl = false;
             this.cell.firstChild.checked = fl
         }
     };
     this.setDisabled = function (fl) {
-        if (fl != 'true' && fl != 1)fl = false;
+        if (fl != 'true' && fl != 1) fl = false;
         if (this.isCheckbox()) {
             this.cell.firstChild.disabled = fl;
-            if (this.disabledF)this.disabledF(fl)
+            if (this.disabledF) this.disabledF(fl)
         }
         ;
         this.cell._disabled = fl
     }
 };
-dhtmlXGridCellObject.prototype = {getAttribute: function (name) {
-    return this.cell._attrs[name]
-},
+dhtmlXGridCellObject.prototype = {
+    getAttribute: function (name) {
+        return this.cell._attrs[name]
+    },
     setAttribute: function (name, value) {
         this.cell._attrs[name] = value
     },
     getInput: function () {
         if (this.obj && (this.obj.tagName == "INPUT" || this.obj.tagName == "TEXTAREA")) return this.obj;
         var inps = (this.obj || this.cell).getElementsByTagName("TEXTAREA");
-        if (!inps.length)inps = (this.obj || this.cell).getElementsByTagName("INPUT");
+        if (!inps.length) inps = (this.obj || this.cell).getElementsByTagName("INPUT");
         return inps[0]
-    }};
+    }
+};
 dhtmlXGridCellObject.prototype.setValue = function (val) {
-    if (( typeof (val) != "number") && (!val || val.toString()._dhx_trim() == "")) {
+    if ((typeof (val) != "number") && (!val || val.toString()._dhx_trim() == "")) {
         val = "&nbsp;"
         this.cell._clearCell = true
     } else
@@ -11023,9 +11135,10 @@ dhtmlXGridCellObject.prototype.setLabel = function (val) {
     this.cell.innerHTML = val
 };
 dhtmlXGridCellObject.prototype.getMath = function () {
-    if (this._val)return this.val; else
+    if (this._val) return this.val; else
         return this.getValue()
 };
+
 function eXcell() {
     this.obj = null;
     this.val = null;
@@ -11052,6 +11165,7 @@ function eXcell() {
     }
 };
 eXcell.prototype = new dhtmlXGridCellObject;
+
 function eXcell_ed(cell) {
     if (cell) {
         this.cell = cell;
@@ -11085,17 +11199,17 @@ function eXcell_ed(cell) {
         }
         ;
         this.obj.onselectstart = function (e) {
-            if (!e)e = event;
+            if (!e) e = event;
             e.cancelBubble = true;
             return true
         };
-        if (_isIE)this.obj.focus();
+        if (_isIE) this.obj.focus();
         this.obj.focus()
     };
     this.getValue = function () {
         if ((this.cell.firstChild) && ((this.cell.atag) && (this.cell.firstChild.tagName == this.cell.atag)))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return this.cell.innerHTML.toString()._dhx_trim()
     };
     this.detach = function () {
@@ -11104,6 +11218,7 @@ function eXcell_ed(cell) {
     }
 };
 eXcell_ed.prototype = new eXcell;
+
 function eXcell_edtxt(cell) {
     if (cell) {
         this.cell = cell;
@@ -11113,7 +11228,7 @@ function eXcell_edtxt(cell) {
     this.getValue = function () {
         if ((this.cell.firstChild) && ((this.cell.atag) && (this.cell.firstChild.tagName == this.cell.atag)))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return (_isIE ? this.cell.innerText : this.cell.textContent)
     };
     this.setValue = function (val) {
@@ -11126,6 +11241,7 @@ function eXcell_edtxt(cell) {
     }
 };
 eXcell_edtxt.prototype = new eXcell_ed;
+
 function eXcell_ch(cell) {
     if (cell) {
         this.cell = cell;
@@ -11150,7 +11266,7 @@ function eXcell_ch(cell) {
         ])) {
             this.val = this.getValue()
 
-            if (this.val == "1")this.setValue("0")
+            if (this.val == "1") this.setValue("0")
             else
                 this.setValue("1")
 
@@ -11212,9 +11328,10 @@ eXcell_ch.prototype.setValue = function (val) {
     ;
     var obj = this;
     this.setCValue("<img src='" + this.grid.imgURL + "item_chk" + val
-            + ".gif' onclick='new eXcell_ch(this.parentNode).changeState();(arguments[0]||event).cancelBubble=true;'>",
+        + ".gif' onclick='new eXcell_ch(this.parentNode).changeState();(arguments[0]||event).cancelBubble=true;'>",
         this.cell.chstate)
 };
+
 function eXcell_ra(cell) {
     this.base = eXcell_ch;
     this.base(cell)
@@ -11237,7 +11354,7 @@ function eXcell_ra(cell) {
         ]) != false) {
             this.val = this.getValue()
 
-            if (this.val == "1")this.setValue("0")
+            if (this.val == "1") this.setValue("0")
             else
                 this.setValue("1")
             this.cell.wasChanged = true;
@@ -11272,11 +11389,11 @@ eXcell_ra.prototype.setValue = function (val) {
     }
     ;
     if (val) {
-        if (!this.grid._RaSeCol)this.grid._RaSeCol = [];
+        if (!this.grid._RaSeCol) this.grid._RaSeCol = [];
         if (this.grid._RaSeCol[this.cell._cellIndex]) {
             var z = this.grid.cells4(this.grid._RaSeCol[this.cell._cellIndex]);
             z.setValue("0")
-            if (this.grid.rowsAr[z.cell.parentNode.idd])this.grid.callEvent("onEditCell", [
+            if (this.grid.rowsAr[z.cell.parentNode.idd]) this.grid.callEvent("onEditCell", [
                 1,
                 z.cell.parentNode.idd,
                 z.cell._cellIndex
@@ -11294,6 +11411,7 @@ eXcell_ra.prototype.setValue = function (val) {
     this.setCValue("<img src='" + this.grid.imgURL + "radio_chk" + val + ".gif' onclick='new eXcell_ra(this.parentNode).changeState(false);'>",
         this.cell.chstate)
 };
+
 function eXcell_txt(cell) {
     if (cell) {
         this.cell = cell;
@@ -11308,7 +11426,7 @@ function eXcell_txt(cell) {
             (e || event).cancelBubble = true
         };
         var arPos = this.grid.getPosition(this.cell);
-        if (!this.cell._clearCell)this.obj.value = this.val;
+        if (!this.cell._clearCell) this.obj.value = this.val;
         this.obj.style.display = "";
         this.obj.style.textAlign = this.cell.style.textAlign;
         if (_isFF) {
@@ -11322,14 +11440,15 @@ function eXcell_txt(cell) {
         }
         ;
         document.body.appendChild(this.obj);
-        if (_isOpera)this.obj.onkeypress = function (ev) {
-            if (ev.keyCode == 9)return false
+        if (_isOpera) this.obj.onkeypress = function (ev) {
+            if (ev.keyCode == 9) return false
         };
         this.obj.onkeydown = function (e) {
             var ev = (e || event);
             if (ev.keyCode == 9) {
                 globalActiveDHTMLGridObject.entBox.focus();
-                globalActiveDHTMLGridObject.doKey({keyCode: ev.keyCode,
+                globalActiveDHTMLGridObject.doKey({
+                    keyCode: ev.keyCode,
                     shiftKey: ev.shiftKey,
                     srcElement: "0"
                 });
@@ -11338,7 +11457,7 @@ function eXcell_txt(cell) {
         };
         this.obj.style.left = arPos[0] + "px";
         this.obj.style.top = arPos[1] + this.cell.offsetHeight + "px";
-        if (this.cell.offsetWidth < 200)var pw = 200; else
+        if (this.cell.offsetWidth < 200) var pw = 200; else
             var pw = this.cell.offsetWidth;
         this.obj.style.width = pw + (_isFF ? 18 : 16) + "px"
 
@@ -11352,13 +11471,13 @@ function eXcell_txt(cell) {
             this.obj.value = this.obj.value
         }
         ;
-        if (_isFF)this.obj.firstChild.focus(); else {
+        if (_isFF) this.obj.firstChild.focus(); else {
             this.obj.focus()
         }
     };
     this.detach = function () {
         var a_val = "";
-        if (_isFF)a_val = this.obj.firstChild.value; else
+        if (_isFF) a_val = this.obj.firstChild.value; else
             a_val = this.obj.value;
         if (a_val == "") {
             this.cell._clearCell = true
@@ -11371,17 +11490,18 @@ function eXcell_txt(cell) {
     };
     this.getValue = function () {
         if (this.obj) {
-            if (_isFF)return this.obj.firstChild.value; else
+            if (_isFF) return this.obj.firstChild.value; else
                 return this.obj.value
         }
         ;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         if ((!this.grid.multiLine))
             return this.cell._brval || this.cell.innerHTML; else
             return this.cell.innerHTML.replace(/<br[^>]*>/gi, "\n")._dhx_trim()
     }
 };
 eXcell_txt.prototype = new eXcell;
+
 function eXcell_txttxt(cell) {
     if (cell) {
         this.cell = cell;
@@ -11391,7 +11511,7 @@ function eXcell_txttxt(cell) {
     this.getValue = function () {
         if ((this.cell.firstChild) && (this.cell.firstChild.tagName == "TEXTAREA"))
             return this.cell.firstChild.value;
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         if ((!this.grid.multiLine) && this.cell._brval)
             return this.cell._brval;
         return (_isIE ? this.cell.innerText : this.cell.textContent)
@@ -11415,6 +11535,7 @@ eXcell_txt.prototype.setValue = function (val) {
         this.setCValue(val, val); else
         this.setCValue(val.replace(/\n/g, "<br/>"), val)
 };
+
 function eXcell_co(cell) {
     if (cell) {
         this.cell = cell;
@@ -11425,14 +11546,14 @@ function eXcell_co(cell) {
     ;
     this.shiftNext = function () {
         var z = this.list.options[this.list.selectedIndex + 1];
-        if (z)z.selected = true;
+        if (z) z.selected = true;
         this.obj.value = this.list.options[this.list.selectedIndex].text;
         return true
     };
     this.shiftPrev = function () {
         if (this.list.selectedIndex != 0) {
             var z = this.list.options[this.list.selectedIndex - 1];
-            if (z)z.selected = true;
+            if (z) z.selected = true;
             this.obj.value = this.list.options[this.list.selectedIndex].text
         }
         ;
@@ -11453,17 +11574,17 @@ function eXcell_co(cell) {
         };
         this.obj.value = this.text
         this.obj.onselectstart = function (e) {
-            if (!e)e = event;
+            if (!e) e = event;
             e.cancelBubble = true;
             return true
         };
         var editor_obj = this;
         this.obj.onkeyup = function (e) {
             var key = (e || event).keyCode;
-            if (key == 38 || key == 40 || key == 9)return;
+            if (key == 38 || key == 40 || key == 9) return;
             var val = this.readonly ? String.fromCharCode(key) : this.value;
             var c = editor_obj.list.options;
-            for (var i = 0; i < c.length; i++)if (c[i].text.indexOf(val) == 0)
+            for (var i = 0; i < c.length; i++) if (c[i].text.indexOf(val) == 0)
                 return c[i].selected = true
         };
         this.list = document.createElement("SELECT");
@@ -11476,7 +11597,7 @@ function eXcell_co(cell) {
             var cell = ev.target || ev.srcElement
 
 
-            if (cell.tagName == "OPTION")cell = cell.parentNode;
+            if (cell.tagName == "OPTION") cell = cell.parentNode;
             editor_obj.setValue(cell.value);
             editor_obj.editable = false;
             editor_obj.grid.editStop()
@@ -11522,7 +11643,8 @@ function eXcell_co(cell) {
                 e = e || window.event;
                 editor_obj.grid.setActive(true)
 
-                if (e.keyCode < 30)return editor_obj.grid.doKey({target: editor_obj.cell,
+                if (e.keyCode < 30) return editor_obj.grid.doKey({
+                    target: editor_obj.cell,
                     keyCode: e.keyCode,
                     shiftKey: e.shiftKey,
                     ctrlKey: e.ctrlKey
@@ -11541,18 +11663,18 @@ function eXcell_co(cell) {
         if (this.list.parentNode != null) {
             if (this.editable) {
                 var ind = this.list.options[this.list.selectedIndex]
-                if (ind && ind.text == this.obj.value)this.setValue(this.list.value)
+                if (ind && ind.text == this.obj.value) this.setValue(this.list.value)
                 else {
                     var combo = (this.cell._combo || this.grid.getCombo(this.cell._cellIndex));
                     var val = combo.values._dhx_find(this.obj.value);
-                    if (val != -1)this.setValue(combo.keys[val]); else this.setCValue(this.cell.combo_value = this.obj.value)
+                    if (val != -1) this.setValue(combo.keys[val]); else this.setCValue(this.cell.combo_value = this.obj.value)
                 }
             } else
                 this.setValue(this.list.value)
         }
         ;
-        if (this.list.parentNode)this.list.parentNode.removeChild(this.list);
-        if (this.obj.parentNode)this.obj.parentNode.removeChild(this.obj);
+        if (this.list.parentNode) this.list.parentNode.removeChild(this.list);
+        if (this.obj.parentNode) this.obj.parentNode.removeChild(this.obj);
         return this.val != this.getValue()
     }
 };
@@ -11563,8 +11685,8 @@ eXcell_co.prototype.getText = function () {
 eXcell_co.prototype.setValue = function (val) {
     if (typeof (val) == "object") {
         var optCol = this.grid.xmlLoader.doXPath("./option", val);
-        if (optCol.length)this.cell._combo = new dhtmlXGridComboObject();
-        for (var j = 0; j < optCol.length; j++)this.cell._combo.put(optCol[j].getAttribute("value"),
+        if (optCol.length) this.cell._combo = new dhtmlXGridComboObject();
+        for (var j = 0; j < optCol.length; j++) this.cell._combo.put(optCol[j].getAttribute("value"),
             optCol[j].firstChild
                 ? optCol[j].firstChild.data
                 : "");
@@ -11574,15 +11696,17 @@ eXcell_co.prototype.setValue = function (val) {
     if ((val || "").toString()._dhx_trim() == "")
         val = null
     this.cell.combo_value = val;
-    if (val !== null)this.setCValue((this.cell._combo || this.grid.getCombo(this.cell._cellIndex)).get(val) || val, val); else
+    if (val !== null) this.setCValue((this.cell._combo || this.grid.getCombo(this.cell._cellIndex)).get(val) || val, val); else
         this.setCValue("&nbsp;", val)
 };
+
 function eXcell_coro(cell) {
     this.base = eXcell_co;
     this.base(cell)
     this.editable = false
 };
 eXcell_coro.prototype = new eXcell_co;
+
 function eXcell_cotxt(cell) {
     this.base = eXcell_co;
     this.base(cell)
@@ -11594,8 +11718,8 @@ eXcell_cotxt.prototype.getText = function () {
 eXcell_cotxt.prototype.setValue = function (val) {
     if (typeof (val) == "object") {
         var optCol = this.grid.xmlLoader.doXPath("./option", val);
-        if (optCol.length)this.cell._combo = new dhtmlXGridComboObject();
-        for (var j = 0; j < optCol.length; j++)this.cell._combo.put(optCol[j].getAttribute("value"),
+        if (optCol.length) this.cell._combo = new dhtmlXGridComboObject();
+        for (var j = 0; j < optCol.length; j++) this.cell._combo.put(optCol[j].getAttribute("value"),
             optCol[j].firstChild
                 ? optCol[j].firstChild.data
                 : "");
@@ -11605,16 +11729,18 @@ eXcell_cotxt.prototype.setValue = function (val) {
     if ((val || "").toString()._dhx_trim() == "")
         val = null
 
-    if (val !== null)this.setCTxtValue((this.cell._combo || this.grid.getCombo(this.cell._cellIndex)).get(val) || val, val); else
+    if (val !== null) this.setCTxtValue((this.cell._combo || this.grid.getCombo(this.cell._cellIndex)).get(val) || val, val); else
         this.setCTxtValue(" ", val);
     this.cell.combo_value = val
 };
+
 function eXcell_corotxt(cell) {
     this.base = eXcell_co;
     this.base(cell)
     this.editable = false
 };
 eXcell_corotxt.prototype = new eXcell_cotxt;
+
 function eXcell_cp(cell) {
     try {
         this.cell = cell;
@@ -11634,7 +11760,7 @@ function eXcell_cp(cell) {
         this.obj.style.top = arPos[1] + this.cell.offsetHeight + "px"
     };
     this.toolDNum = function (value) {
-        if (value.length == 1)value = '0' + value;
+        if (value.length == 1) value = '0' + value;
         return value
     };
     this.colorPanel = function (index, parent) {
@@ -11686,17 +11812,18 @@ function eXcell_cp(cell) {
         return Number(parseInt(this.getValue().substr(5, 2), 16))
     };
     this.detach = function () {
-        if (this.obj.offsetParent != null)document.body.removeChild(this.obj);
+        if (this.obj.offsetParent != null) document.body.removeChild(this.obj);
         return this.val != this.getValue()
     }
 };
 eXcell_cp.prototype = new eXcell;
 eXcell_cp.prototype.setValue = function (val) {
     this.setCValue("<div style='width:100%;height:" + ((this.grid.multiLine ? cell.offsetHeight - 2 : 16)) + ";background-color:" + (val || "")
-            + ";border:0px;'>&nbsp;</div>",
+        + ";border:0px;'>&nbsp;</div>",
         val);
     this.cell.firstChild._bg = val
 };
+
 function eXcell_img(cell) {
     try {
         this.cell = cell;
@@ -11705,12 +11832,12 @@ function eXcell_img(cell) {
     }
     ;
     this.getValue = function () {
-        if (this.cell.firstChild.tagName == "IMG")return this.cell.firstChild.src + (this.cell.titFl != null
+        if (this.cell.firstChild.tagName == "IMG") return this.cell.firstChild.src + (this.cell.titFl != null
             ? "^" + this.cell.tit
             : ""); else if (this.cell.firstChild.tagName == "A") {
             var out = this.cell.firstChild.firstChild.src + (this.cell.titFl != null ? "^" + this.cell.tit : "");
             out += "^" + this.cell.lnk;
-            if (this.cell.trg)out += "^" + this.cell.trg
+            if (this.cell.trg) out += "^" + this.cell.trg
             return out
         }
     };
@@ -11731,7 +11858,7 @@ eXcell_img.prototype.setValue = function (val) {
         if (ar.length > 2) {
             this.cell.lnk = ar[2]
 
-            if (ar[3])this.cell.trg = ar[3]
+            if (ar[3]) this.cell.trg = ar[3]
         }
         ;
         this.cell.titFl = "1"
@@ -11744,11 +11871,12 @@ eXcell_img.prototype.setValue = function (val) {
     ;
     this.cell.tit = title
 };
+
 function eXcell_price(cell) {
     this.base = eXcell_ed;
     this.base(cell)
     this.getValue = function () {
-        if (this.cell.childNodes.length > 1)return this.cell.childNodes[1].innerHTML.toString()._dhx_trim()
+        if (this.cell.childNodes.length > 1) return this.cell.childNodes[1].innerHTML.toString()._dhx_trim()
         else
             return "0"
     }
@@ -11760,9 +11888,10 @@ eXcell_price.prototype.setValue = function (val) {
     }
     ;
     var color = "green";
-    if (val < 0)color = "red";
+    if (val < 0) color = "red";
     this.setCValue("<span>$</span><span style='padding-right:2px;color:" + color + ";'>" + val + "</span>", val)
 };
+
 function eXcell_dyn(cell) {
     this.base = eXcell_ed;
     this.base(cell)
@@ -11773,7 +11902,7 @@ function eXcell_dyn(cell) {
 eXcell_dyn.prototype = new eXcell_ed;
 eXcell_dyn.prototype.setValue = function (val) {
     if (!val || isNaN(Number(val))) {
-        if (val !== "")val = 0
+        if (val !== "") val = 0
     }
     ;
     if (val > 0) {
@@ -11788,10 +11917,11 @@ eXcell_dyn.prototype.setValue = function (val) {
     }
     ;
     this.setCValue("<div style='position:relative;padding-right:2px;width:100%;overflow:hidden;white-space:nowrap;'><img src='" + this.grid.imgURL + "" + img
-            + "' height='15' style='position:absolute;top:0px;left:0px;'><span style=' padding-left:20px;width:100%;color:" + color + ";'>" + val
-            + "</span></div>",
+        + "' height='15' style='position:absolute;top:0px;left:0px;'><span style=' padding-left:20px;width:100%;color:" + color + ";'>" + val
+        + "</span></div>",
         val)
 };
+
 function eXcell_ro(cell) {
     if (cell) {
         this.cell = cell;
@@ -11808,6 +11938,7 @@ function eXcell_ro(cell) {
     }
 };
 eXcell_ro.prototype = new eXcell;
+
 function eXcell_ron(cell) {
     this.cell = cell;
     this.grid = this.cell.parentNode.grid;
@@ -11831,6 +11962,7 @@ eXcell_ron.prototype.setValue = function (val) {
     this.setCValue(val ? this.grid._aplNF(val, this.cell._cellIndex) : "0");
     this.cell._clearCell = false
 };
+
 function eXcell_rotxt(cell) {
     this.cell = cell;
     this.grid = this.cell.parentNode.grid;
@@ -11845,11 +11977,12 @@ function eXcell_rotxt(cell) {
         this.setCTxtValue(val)
     };
     this.getValue = function () {
-        if (this.cell._clearCell)return "";
+        if (this.cell._clearCell) return "";
         return (_isIE ? this.cell.innerText : this.cell.textContent)
     }
 };
 eXcell_rotxt.prototype = new eXcell;
+
 function dhtmlXGridComboObject() {
     this.keys = new dhtmlxArray();
     this.values = new dhtmlxArray();
@@ -11889,7 +12022,7 @@ function dhtmlXGridComboObject() {
     this.size = function () {
         var j = 0;
         for (var i = 0; i < this.keys.length; i++) {
-            if (this.keys[i] != null)j++
+            if (this.keys[i] != null) j++
         }
         ;
         return j
@@ -11897,14 +12030,14 @@ function dhtmlXGridComboObject() {
     this.getKeys = function () {
         var keyAr = new Array(0);
         for (var i = 0; i < this.keys.length; i++) {
-            if (this.keys[i] != null)keyAr[keyAr.length] = this.keys[i]
+            if (this.keys[i] != null) keyAr[keyAr.length] = this.keys[i]
         }
         ;
         return keyAr
     };
     this.save = function () {
         this._save = new Array();
-        for (var i = 0; i < this.keys.length; i++)this._save[i] = [
+        for (var i = 0; i < this.keys.length; i++) this._save[i] = [
             this.keys[i],
             this.values[i]
         ]
@@ -11921,6 +12054,7 @@ function dhtmlXGridComboObject() {
     };
     return this
 };
+
 function Hashtable() {
     this.keys = new dhtmlxArray();
     this.values = new dhtmlxArray();
@@ -11932,15 +12066,15 @@ dhtmlXGridObject.prototype.filterBy = function (column, value, preserve) {
     if (this._f_rowsBuffer) {
         if (!preserve) {
             this.rowsBuffer = dhtmlxArray([].concat(this._f_rowsBuffer));
-            if (this._fake)this._fake.rowsBuffer = this.rowsBuffer
+            if (this._fake) this._fake.rowsBuffer = this.rowsBuffer
         }
     } else
         this._f_rowsBuffer = [].concat(this.rowsBuffer);
-    if (!this.rowsBuffer.length)return;
+    if (!this.rowsBuffer.length) return;
     var d = true;
     this.dma(true)
     if (typeof(column) == "object")
-        for (var j = 0; j < value.length; j++)this._filterA(column[j], value[j]); else
+        for (var j = 0; j < value.length; j++) this._filterA(column[j], value[j]); else
         this._filterA(column, value);
     this.dma(false)
     if (this.pagingOn && this.rowsBuffer.length / this.rowsBufferOutSize < (this.currentPage - 1)) this.changePage(0);
@@ -11948,24 +12082,24 @@ dhtmlXGridObject.prototype.filterBy = function (column, value, preserve) {
     this.callEvent("onGridReconstructed", [])
 };
 dhtmlXGridObject.prototype._filterA = function (column, value) {
-    if (value == "")return;
+    if (value == "") return;
     var d = true;
     if (typeof(value) == "function") d = false; else value = (value || "").toString().toLowerCase();
-    if (!this.rowsBuffer.length)return;
-    for (var i = this.rowsBuffer.length - 1; i >= 0; i--)if (d ? (this._get_cell_value(this.rowsBuffer[i], column).toString().toLowerCase().indexOf(value) == -1) : (!value(this._get_cell_value(this.rowsBuffer[i], column), this.rowsBuffer[i].idd)))
+    if (!this.rowsBuffer.length) return;
+    for (var i = this.rowsBuffer.length - 1; i >= 0; i--) if (d ? (this._get_cell_value(this.rowsBuffer[i], column).toString().toLowerCase().indexOf(value) == -1) : (!value(this._get_cell_value(this.rowsBuffer[i], column), this.rowsBuffer[i].idd)))
         this.rowsBuffer.splice(i, 1)
 };
 dhtmlXGridObject.prototype.getFilterElement = function (index) {
-    if (!this.filters)return;
+    if (!this.filters) return;
     for (var i = 0; i < this.filters.length; i++) {
-        if (this.filters[i][1] == index)return (this.filters[i][0].combo || this.filters[i][0])
+        if (this.filters[i][1] == index) return (this.filters[i][0].combo || this.filters[i][0])
     }
     ;
     return null
 };
 dhtmlXGridObject.prototype.collectValues = function (column) {
     var value = this.callEvent("onCollectValues", [column]);
-    if (value !== true)return value;
+    if (value !== true) return value;
     if (this.isTreeGrid()) return this.collectTreeValues(column);
     this.dma(true)
     column = this._m_order ? this._m_order[column] : column;
@@ -11981,7 +12115,7 @@ dhtmlXGridObject.prototype.collectValues = function (column) {
     this.dma(false)
 
     var vals = this.combos[column];
-    for (d in c)if (c[d] === true)f.push(vals ? (vals.get(d) || d) : d);
+    for (d in c) if (c[d] === true) f.push(vals ? (vals.get(d) || d) : d);
     return f.sort()
 };
 dhtmlXGridObject.prototype._build_m_order = function () {
@@ -12011,26 +12145,26 @@ dhtmlXGridObject.prototype.filterByAll = function () {
     ;
     if (!this.callEvent("onFilterStart", [b, a])) return;
     this.filterBy(b, a);
-    if (this._cssEven)this._fixAlterCss();
+    if (this._cssEven) this._fixAlterCss();
     this.callEvent("onFilterEnd", [this.filters])
 };
 dhtmlXGridObject.prototype.makeFilter = function (id, column, preserve) {
-    if (!this.filters)this.filters = [];
+    if (!this.filters) this.filters = [];
     if (typeof(id) != "object")
         id = document.getElementById(id);
-    if (!id)return;
+    if (!id) return;
     var self = this;
-    if (!id.style.width)id.style.width = "90%";
+    if (!id.style.width) id.style.width = "90%";
     if (id.tagName == 'SELECT') {
         this.filters.push([id, column]);
         this._loadSelectOptins(id, column);
         id.onchange = function () {
             self.filterByAll()
         };
-        if (_isIE)id.style.marginTop = "1px";
+        if (_isIE) id.style.marginTop = "1px";
         this.attachEvent("onEditCell", function (stage, a, ind) {
             this._build_m_order();
-            if (stage == 2 && this.filters && ( this._m_order ? (ind == this._m_order[column]) : (ind == column) ))
+            if (stage == 2 && this.filters && (this._m_order ? (ind == this._m_order[column]) : (ind == column)))
                 this._loadSelectOptins(id, column);
             return true
         })
@@ -12038,7 +12172,7 @@ dhtmlXGridObject.prototype.makeFilter = function (id, column, preserve) {
         this.filters.push([id, column]);
         id.value = '';
         id.onkeydown = function () {
-            if (this._timer)window.clearTimeout(this._timer);
+            if (this._timer) window.clearTimeout(this._timer);
             this._timer = window.setTimeout(function () {
                 if (id.value != id.old_value) {
                     self.filterByAll();
@@ -12050,7 +12184,7 @@ dhtmlXGridObject.prototype.makeFilter = function (id, column, preserve) {
         this.filters.push([id, column]);
         id.style.padding = "0px";
         id.style.margin = "0px";
-        if (!window.dhx_globalImgPath)window.dhx_globalImgPath = this.imgURL;
+        if (!window.dhx_globalImgPath) window.dhx_globalImgPath = this.imgURL;
         var z = new dhtmlXCombo(id, "_filter", "90%");
         z.filterSelfA = z.filterSelf;
         z.filterSelf = function () {
@@ -12068,24 +12202,24 @@ dhtmlXGridObject.prototype.makeFilter = function (id, column, preserve) {
         })
     }
     ;
-    if (id.parentNode)id.parentNode.className += " filter";
+    if (id.parentNode) id.parentNode.className += " filter";
     this._filters_ready()
 };
 dhtmlXGridObject.prototype.findCell = function (value, c_ind, first) {
     var res = new Array();
     value = value.toString().toLowerCase();
-    if (!this.rowsBuffer.length)return res;
+    if (!this.rowsBuffer.length) return res;
     for (var i = (c_ind || 0); i < this._cCount; i++) {
-        if (this._h2)this._h2.forEachChild(0, function (el) {
+        if (this._h2) this._h2.forEachChild(0, function (el) {
             if (this._get_cell_value(el.buff, i).toString().toLowerCase().indexOf(value) != -1) {
                 res.push([el.id, i]);
-                if (first)return res
+                if (first) return res
             }
         }, this)
         else
-            for (var j = 0; j < this.rowsBuffer.length; j++)if (this._get_cell_value(this.rowsBuffer[j], i).toString().toLowerCase().indexOf(value) != -1) {
+            for (var j = 0; j < this.rowsBuffer.length; j++) if (this._get_cell_value(this.rowsBuffer[j], i).toString().toLowerCase().indexOf(value) != -1) {
                 res.push([this.rowsBuffer[j].idd, i]);
-                if (first)return res
+                if (first) return res
             }
         ;
         if (typeof (c_ind) != "undefined")
@@ -12097,23 +12231,23 @@ dhtmlXGridObject.prototype.findCell = function (value, c_ind, first) {
 dhtmlXGridObject.prototype.makeSearch = function (id, column) {
     if (typeof(id) != "object")
         id = document.getElementById(id);
-    if (!id)return;
+    if (!id) return;
     var self = this;
     if (id.tagName == 'INPUT') {
         id.onkeypress = function () {
-            if (this._timer)window.clearTimeout(this._timer);
+            if (this._timer) window.clearTimeout(this._timer);
             this._timer = window.setTimeout(function () {
-                if (id.value == "")return;
+                if (id.value == "") return;
                 var z = self.findCell(id.value, column, true);
                 if (z.length) {
-                    if (self._h2)self.openItem(z[0][0]);
+                    if (self._h2) self.openItem(z[0][0]);
                     self.selectCell(self.getRowIndex(z[0][0]), (column || 0))
                 }
             }, 500)
         }
     }
     ;
-    if (id.parentNode)id.parentNode.className += " filter"
+    if (id.parentNode) id.parentNode.className += " filter"
 };
 dhtmlXGridObject.prototype._loadSelectOptins = function (t, c) {
     var l = this.collectValues(c);
@@ -12121,11 +12255,11 @@ dhtmlXGridObject.prototype._loadSelectOptins = function (t, c) {
     t.innerHTML = "";
     t.options[0] = new Option("", "");
     var f = this._filter_tr ? this._filter_tr[c] : null;
-    for (var i = 0; i < l.length; i++)t.options[t.options.length] = new Option(f ? f(l[i]) : l[i], l[i]);
+    for (var i = 0; i < l.length; i++) t.options[t.options.length] = new Option(f ? f(l[i]) : l[i], l[i]);
     t.value = v
 };
 dhtmlXGridObject.prototype.setSelectFilterLabel = function (ind, fun) {
-    if (!this._filter_tr)this._filter_tr = [];
+    if (!this._filter_tr) this._filter_tr = [];
     this._filter_tr[ind] = fun
 };
 dhtmlXGridObject.prototype._loadComboOptins = function (t, c) {
@@ -12133,7 +12267,7 @@ dhtmlXGridObject.prototype._loadComboOptins = function (t, c) {
     t.combo.clearAll();
     t.combo.render(false);
     t.combo.addOption("", "&nbsp;");
-    for (var i = 0; i < l.length; i++)t.combo.addOption(l[i], l[i]);
+    for (var i = 0; i < l.length; i++) t.combo.addOption(l[i], l[i]);
     t.combo.render(true)
 };
 dhtmlXGridObject.prototype.refreshFilters = function () {
@@ -12154,9 +12288,9 @@ dhtmlXGridObject.prototype._filters_ready = function (fl, code) {
     this.attachEvent("onXLE", this.refreshFilters);
     this.attachEvent("onClearAll", function () {
         this._f_rowsBuffer = null;
-        if (!this.obj.rows.length)this.filters = []
+        if (!this.obj.rows.length) this.filters = []
     });
-    if (window.dhtmlXCombo)this.attachEvent("onScroll", dhtmlXCombo.prototype.closeAll);
+    if (window.dhtmlXCombo) this.attachEvent("onScroll", dhtmlXCombo.prototype.closeAll);
     this._filters_ready = function () {
     }
 };
@@ -12247,7 +12381,7 @@ dhtmlXGridObject.prototype._in_header_numeric_filter = function (t, i) {
                 num = parseFloat(v[0]);
                 num2 = parseFloat(v[1]);
                 return function (v) {
-                    if (v >= num && v <= num2)return true;
+                    if (v >= num && v <= num2) return true;
                     return false
                 }
             }
@@ -12319,7 +12453,7 @@ dhtmlXGridObject.prototype._in_header_stat_max = function (t, i, c) {
     var calck = function () {
         var summ = -999999999;
         if (this.getRowsNum() == 0) return "&nbsp;";
-        for (var j = 0; j < this.rowsBuffer.length; j++)summ = Math.max(summ, parseFloat(this._get_cell_value(this.rowsBuffer[j], i)));
+        for (var j = 0; j < this.rowsBuffer.length; j++) summ = Math.max(summ, parseFloat(this._get_cell_value(this.rowsBuffer[j], i)));
         return this._maskArr[i] ? this._aplNF(summ, i) : summ
     };
     this._stat_in_header(t, calck, i, c)
@@ -12328,7 +12462,7 @@ dhtmlXGridObject.prototype._in_header_stat_min = function (t, i, c) {
     var calck = function () {
         var summ = 999999999;
         if (this.getRowsNum() == 0) return "&nbsp;";
-        for (var j = 0; j < this.rowsBuffer.length; j++)summ = Math.min(summ, parseFloat(this._get_cell_value(this.rowsBuffer[j], i)));
+        for (var j = 0; j < this.rowsBuffer.length; j++) summ = Math.min(summ, parseFloat(this._get_cell_value(this.rowsBuffer[j], i)));
         return this._maskArr[i] ? this._aplNF(summ, i) : summ
     };
     this._stat_in_header(t, calck, i, c)
@@ -12366,7 +12500,7 @@ dhtmlXGridObject.prototype._stat_in_header = function (t, calck, i, c) {
         this._stat_events = [];
         this.attachEvent("onClearAll", function () {
             if (!this.hdr.rows[1]) {
-                for (var i = 0; i < this._stat_events.length; i++)for (var j = 0; j < 4; j++)this.detachEvent(this._stat_events[i][j]);
+                for (var i = 0; i < this._stat_events.length; i++) for (var j = 0; j < 4; j++) this.detachEvent(this._stat_events[i][j]);
                 this._stat_events = []
             }
         })
@@ -12377,7 +12511,7 @@ dhtmlXGridObject.prototype._stat_in_header = function (t, calck, i, c) {
         this.attachEvent("onXLE", f),
         this.attachEvent("onFilterEnd", f),
         this.attachEvent("onEditCell", function (stage, id, ind) {
-            if (stage == 2 && ( ind == i || ( i && i[ind]))) f.call(this);
+            if (stage == 2 && (ind == i || (i && i[ind]))) f.call(this);
             return true
         })]);
     t.innerHTML = ""
@@ -12421,32 +12555,32 @@ dhtmlXGridObject.prototype.enableDragOrder = function (mode) {
 };
 dhtmlXGridObject.prototype._checkParent = function (row, ids) {
     var z = this._h2.get[row.idd].parent;
-    if (!z.parent)return;
-    for (var i = 0; i < ids.length; i++)if (ids[i] == z.id)return true;
+    if (!z.parent) return;
+    for (var i = 0; i < ids.length; i++) if (ids[i] == z.id) return true;
     return this._checkParent(this.rowsAr[z.id], ids)
 };
 dhtmlXGridObject.prototype._createDragNode = function (htmlObject, e) {
     this.editStop();
-    if (window.dhtmlDragAndDrop.dragNode)return null;
-    if (!this.dADTempOff)return null;
+    if (window.dhtmlDragAndDrop.dragNode) return null;
+    if (!this.dADTempOff) return null;
     htmlObject.parentObject = new Object();
     htmlObject.parentObject.treeNod = this;
     var text = this.callEvent("onBeforeDrag", [htmlObject.parentNode.idd, htmlObject._cellIndex]);
-    if (!text)return null;
+    if (!text) return null;
     var z = new Array();
     z[this.selMultiRows ? z.length : 0] = htmlObject.parentNode.idd;
     if (this.isTreeGrid()) {
-        for (var i = z.length - 1; i >= 0; i--)if (this._checkParent(this.rowsAr[z[i]], z)) z.splice(i, 1)
+        for (var i = z.length - 1; i >= 0; i--) if (this._checkParent(this.rowsAr[z[i]], z)) z.splice(i, 1)
     }
     ;
     var self = this;
-    if (z.length && this._dndorder)z.sort(function (a, b) {
+    if (z.length && this._dndorder) z.sort(function (a, b) {
         return (self.rowsAr[a].rowIndex > self.rowsAr[b].rowIndex ? 1 : -1)
     });
     var el = this.getFirstParentOfType(_isIE ? e.srcElement : e.target, "TD");
-    if (el)this._dndExtra = el._cellIndex;
+    if (el) this._dndExtra = el._cellIndex;
     this._dragged = new Array();
-    for (var i = 0; i < z.length; i++)if (this.rowsAr[z[i]]) {
+    for (var i = 0; i < z.length; i++) if (this.rowsAr[z[i]]) {
         this._dragged[this._dragged.length] = this.rowsAr[z[i]];
         this.rowsAr[z[i]].treeNod = this
     }
@@ -12464,6 +12598,7 @@ dhtmlXGridObject.prototype._createSdrgc = function () {
     this._sdrgc.className = "gridDragLine";
     this.objBox.appendChild(this._sdrgc)
 };
+
 function dragContext(a, b, c, d, e, f, j, h, k, l) {
     this.source = a || "grid";
     this.target = b || "grid";
@@ -12478,12 +12613,12 @@ function dragContext(a, b, c, d, e, f, j, h, k, l) {
     return this
 };
 dragContext.prototype.valid = function () {
-    if (this.sobj != this.tobj)return true;
-    if (this.sid == this.tid)return false;
+    if (this.sobj != this.tobj) return true;
+    if (this.sid == this.tid) return false;
     if (this.target == "treeGrid") {
         var z = this.tid
         while (z = this.tobj.getParentId(z)) {
-            if (this.sid == z)return false
+            if (this.sid == z) return false
         }
     }
     ;
@@ -12502,37 +12637,37 @@ dragContext.prototype.set = function (a, b) {
 };
 dragContext.prototype.uid = function (a, b) {
     this.nid = this.sid;
-    while (this.tobj.rowsAr[this.nid])this.nid = this.nid + ((new Date()).valueOf());
+    while (this.tobj.rowsAr[this.nid]) this.nid = this.nid + ((new Date()).valueOf());
     return this
 };
 dragContext.prototype.data = function () {
-    if (this.sobj == this.tobj)return this.sobj._getRowArray(this.sobj.rowsAr[this.sid]);
-    if (this.source == "tree")return this.tobj.treeToGridElement(this.sobj, this.sid, this.tid); else
+    if (this.sobj == this.tobj) return this.sobj._getRowArray(this.sobj.rowsAr[this.sid]);
+    if (this.source == "tree") return this.tobj.treeToGridElement(this.sobj, this.sid, this.tid); else
         return this.tobj.gridToGrid(this.sid, this.sobj, this.tobj)
 };
 dragContext.prototype.childs = function () {
-    if (this.source == "treeGrid")return this.sobj._h2.get[this.sid]._xml_await ? this.sobj._h2.get[this.sid].has_kids : null;
+    if (this.source == "treeGrid") return this.sobj._h2.get[this.sid]._xml_await ? this.sobj._h2.get[this.sid].has_kids : null;
     return null
 };
 dragContext.prototype.pid = function () {
-    if (!this.tid)return 0;
-    if (!this.tobj._h2)return 0;
-    if (this.target == "treeGrid")if (this.dropmode == "child")return this.tid; else {
+    if (!this.tid) return 0;
+    if (!this.tobj._h2) return 0;
+    if (this.target == "treeGrid") if (this.dropmode == "child") return this.tid; else {
         var z = this.tobj.rowsAr[this.tid];
         var apid = this.tobj._h2.get[z.idd].parent.id;
         if ((this.alfa) && (this.tobj._sbmod) && (z.nextSibling)) {
             var zpid = this.tobj._h2.get[z.nextSibling.idd].parent.id;
-            if (zpid == this.tid)return this.tid;
-            if (zpid != apid)return zpid
+            if (zpid == this.tid) return this.tid;
+            if (zpid != apid) return zpid
         }
         ;
         return apid
     }
 };
 dragContext.prototype.ind = function () {
-    if (this.tid == window.unknown)return 0;
+    if (this.tid == window.unknown) return 0;
     if (this.target == "treeGrid") {
-        if (this.dropmode == "child")this.tobj.openItem(this.tid); else
+        if (this.dropmode == "child") this.tobj.openItem(this.tid); else
             this.tobj.openItem(this.tobj.getParentId(this.tid))
     }
     ;
@@ -12551,15 +12686,15 @@ dragContext.prototype.img = function () {
 };
 dragContext.prototype.slist = function () {
     var res = new Array();
-    for (var i = 0; i < this.sid.length; i++)res[res.length] = this.sid[i][(this.source == "tree") ? "id" : "idd"];
+    for (var i = 0; i < this.sid.length; i++) res[res.length] = this.sid[i][(this.source == "tree") ? "id" : "idd"];
     return res.join(",")
 };
 dhtmlXGridObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targetHtmlObject, lastLanding) {
-    if (this._realfake)return this._fake._drag()
+    if (this._realfake) return this._fake._drag()
 
     var z = (this.lastLanding)
 
-    if (this._autoOpenTimer)window.clearTimeout(this._autoOpenTimer);
+    if (this._autoOpenTimer) window.clearTimeout(this._autoOpenTimer);
     var r1 = targetHtmlObject.parentNode;
     var r2 = sourceHtmlObject.parentObject;
     if (!r1.idd) {
@@ -12568,7 +12703,7 @@ dhtmlXGridObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targ
     }
     ;
     var c = new dragContext(0, 0, 0, (r1.grid.dadmodec ? "sibling" : "child"));
-    if (r2 && r2.childNodes)c.set("source", "tree").set("sobj", r2.treeNod).set("sid", c.sobj._dragged); else {
+    if (r2 && r2.childNodes) c.set("source", "tree").set("sobj", r2.treeNod).set("sid", c.sobj._dragged); else {
         if (r2.treeNod.isTreeGrid && r2.treeNod.isTreeGrid()) c.set("source", "treeGrid");
         c.set("sobj", r2.treeNod).set("sid", c.sobj._dragged)
     }
@@ -12578,13 +12713,13 @@ dhtmlXGridObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targ
         c.set("dropmode", "sibling");
     c.set("tobj", r1.grid).set("tid", r1.idd);
     var el = this.getFirstParentOfType(lastLanding, "TD")
-    if (el)c.set("tExtra", el._cellIndex);
-    if (el)c.set("sExtra", c.sobj._dndExtra);
-    if (c.sobj.dpcpy)c.set("mode", "copy");
-    if (c.tobj._realfake)c.tobj = c.tobj._fake;
-    if (c.sobj._realfake)c.sobj = c.sobj._fake;
+    if (el) c.set("tExtra", el._cellIndex);
+    if (el) c.set("sExtra", c.sobj._dndExtra);
+    if (c.sobj.dpcpy) c.set("mode", "copy");
+    if (c.tobj._realfake) c.tobj = c.tobj._fake;
+    if (c.sobj._realfake) c.sobj = c.sobj._fake;
     c.tobj._clearMove();
-    if (r2 && r2.treeNod && r2.treeNod._nonTrivialRow)r2.treeNod._nonTrivialRow(this, c.tid, c.dropmode, r2); else {
+    if (r2 && r2.treeNod && r2.treeNod._nonTrivialRow) r2.treeNod._nonTrivialRow(this, c.tid, c.dropmode, r2); else {
         c.tobj.dragContext = c;
         if (!c.tobj.callEvent("onDrag", [c.slist(), c.tid, c.sobj, c.tobj, c.sExtra, c.tExtra])) return c.tobj.dragContext = null;
         var result = new Array();
@@ -12593,7 +12728,7 @@ dhtmlXGridObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targ
             for (var i = 0; i < c.sid.length; i++) {
                 if (!nc.set("alfa", (!i)).set("sid", c.sid[i][(c.source == "tree" ? "id" : "idd")]).valid()) continue;
                 nc.tobj._dragRoutine(nc);
-                if (nc.target == "treeGrid" && nc.dropmode == "child")nc.tobj.openItem(nc.tid);
+                if (nc.target == "treeGrid" && nc.dropmode == "child") nc.tobj.openItem(nc.tid);
                 result[result.length] = nc.nid;
                 nc.set("dropmode", "sibling").set("tid", nc.nid)
             }
@@ -12601,7 +12736,7 @@ dhtmlXGridObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targ
             nc.close()
         } else
             c.tobj._dragRoutine(c);
-        if (c.tobj.laterLink)c.tobj.laterLink();
+        if (c.tobj.laterLink) c.tobj.laterLink();
         c.tobj.callEvent("onDrop", [c.slist(), c.tid, result.join(","), c.sobj, c.tobj, c.sExtra, c.tExtra])
     }
     ;
@@ -12610,7 +12745,7 @@ dhtmlXGridObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targ
 };
 dhtmlXGridObject.prototype._dragRoutine = function (c) {
     if ((c.sobj == c.tobj) && (c.source == "grid") && (c.mode == "move") && !this._fake) {
-        if (c.sobj._dndProblematic)return;
+        if (c.sobj._dndProblematic) return;
         var fr = c.sobj.rowsAr[c.sid];
         var bind = c.sobj.rowsCol._dhx_find(fr);
         c.sobj.rowsCol._dhx_removeAt(c.sobj.rowsCol._dhx_find(fr));
@@ -12644,7 +12779,7 @@ dhtmlXGridObject.prototype._dragRoutine = function (c) {
             var nc = c.copy().set("tid", c.nid).set("dropmode", c.target == "grid" ? "sibling" : "child");
             for (var j = 0; j < sn.childsCount; j++) {
                 c.tobj._dragRoutine(nc.set("sid", sn.childNodes[j].id));
-                if (c.mode == "move")j--
+                if (c.mode == "move") j--
             }
             ;
             nc.close()
@@ -12653,11 +12788,11 @@ dhtmlXGridObject.prototype._dragRoutine = function (c) {
         c.tobj._copyUserData(c);
         this.callEvent("onRowAdded", [c.nid]);
         if ((c.source == "treeGrid")) {
-            if (c.sobj == c.tobj)new_row._xml = c.sobj.rowsAr[c.sid]._xml;
+            if (c.sobj == c.tobj) new_row._xml = c.sobj.rowsAr[c.sid]._xml;
             var snc = c.sobj._h2.get[c.sid];
             if ((snc) && (snc.childs.length)) {
                 var nc = c.copy().set("tid", c.nid);
-                if (c.target == "grid")nc.set("dropmode", "sibling"); else {
+                if (c.target == "grid") nc.set("dropmode", "sibling"); else {
                     nc.tobj.openItem(c.tid);
                     nc.set("dropmode", "child")
                 }
@@ -12687,18 +12822,18 @@ dhtmlXGridObject.prototype._dragRoutine = function (c) {
 };
 dhtmlXGridObject.prototype.gridToGrid = function (rowId, sgrid, tgrid) {
     var z = new Array();
-    for (var i = 0; i < sgrid.hdr.rows[0].cells.length; i++)z[i] = sgrid.cells(rowId, i).getValue();
+    for (var i = 0; i < sgrid.hdr.rows[0].cells.length; i++) z[i] = sgrid.cells(rowId, i).getValue();
     return z
 };
 dhtmlXGridObject.prototype.checkParentLine = function (node, id) {
     if ((!this._h2) || (!id) || (!node)) return false;
-    if (node.id == id)return true; else return this.checkParentLine(node.parent, id)
+    if (node.id == id) return true; else return this.checkParentLine(node.parent, id)
 };
 dhtmlXGridObject.prototype._dragIn = function (htmlObject, shtmlObject, x, y) {
-    if (!this.dADTempOff)return 0;
+    if (!this.dADTempOff) return 0;
     var tree = this.isTreeGrid();
     if (this._drag_validate) {
-        if (htmlObject.parentNode == shtmlObject.parentNode)return 0;
+        if (htmlObject.parentNode == shtmlObject.parentNode) return 0;
         if ((tree) && ((this.checkParentLine(this._h2.get[htmlObject.parentNode.idd], shtmlObject.parentNode.idd))))
             return 0
     }
@@ -12710,7 +12845,7 @@ dhtmlXGridObject.prototype._dragIn = function (htmlObject, shtmlObject, x, y) {
     if ((tree) && (htmlObject.parentNode.expand != "")) {
         this._autoOpenTimer = window.setTimeout(new callerFunction(this._autoOpenItem, this), 1000);
         this._autoOpenId = htmlObject.parentNode.idd
-    } else if (this._autoOpenTimer)window.clearTimeout(this._autoOpenTimer);
+    } else if (this._autoOpenTimer) window.clearTimeout(this._autoOpenTimer);
     return htmlObject
 };
 dhtmlXGridObject.prototype._autoOpenItem = function (e, gridObject) {
@@ -12720,32 +12855,32 @@ dhtmlXGridObject.prototype._dragOut = function (htmlObject) {
     this._clearMove();
     var obj = htmlObject.parentNode.parentObject ? htmlObject.parentObject.id : htmlObject.parentNode.idd;
     this.callEvent("onDragOut", [obj]);
-    if (this._autoOpenTimer)window.clearTimeout(this._autoOpenTimer)
+    if (this._autoOpenTimer) window.clearTimeout(this._autoOpenTimer)
 };
 dhtmlXGridObject.prototype._setMove = function (htmlObject, x, y, skip) {
-    if (!htmlObject.parentNode.idd)return;
+    if (!htmlObject.parentNode.idd) return;
     var a1 = getAbsoluteTop(htmlObject);
     var a2 = getAbsoluteTop(this.objBox);
     if ((a1 - a2 - parseInt(this.objBox.scrollTop)) > (parseInt(this.objBox.offsetHeight) - 50))
         this.objBox.scrollTop = parseInt(this.objBox.scrollTop) + 20;
     if ((a1 - a2) < (parseInt(this.objBox.scrollTop) + 30))
         this.objBox.scrollTop = parseInt(this.objBox.scrollTop) - 20;
-    if (skip)return 0;
+    if (skip) return 0;
     if (this.dadmode == 2) {
         var z = y - a1 + this.objBox.scrollTop + (document.body.scrollTop || document.documentElement.scrollTop) - 2 - htmlObject.offsetHeight / 2;
         if ((Math.abs(z) - htmlObject.offsetHeight / 6) > 0) {
             this.dadmodec = 1;
-            if (z < 0)this.dadmodefix = -1; else this.dadmodefix = 1
+            if (z < 0) this.dadmodefix = -1; else this.dadmodefix = 1
         } else this.dadmodec = 0
     } else
         this.dadmodec = this.dadmode;
     if (this.dadmodec) {
-        if (!this._sdrgc)this._createSdrgc();
+        if (!this._sdrgc) this._createSdrgc();
         this._sdrgc.style.display = "block";
         this._sdrgc.style.top = a1 - a2 + ((this.dadmodefix >= 0) ? htmlObject.offsetHeight : 0) + "px"
     } else {
         this._llSelD = htmlObject;
-        if (htmlObject.parentNode.tagName == "TR")for (var i = 0; i < htmlObject.parentNode.childNodes.length; i++) {
+        if (htmlObject.parentNode.tagName == "TR") for (var i = 0; i < htmlObject.parentNode.childNodes.length; i++) {
             var z = htmlObject.parentNode.childNodes[i];
             z._bgCol = z.style.backgroundColor;
             z.style.backgroundColor = "#FFCCCC"
@@ -12753,9 +12888,9 @@ dhtmlXGridObject.prototype._setMove = function (htmlObject, x, y, skip) {
     }
 };
 dhtmlXGridObject.prototype._clearMove = function () {
-    if (this._sdrgc)this._sdrgc.style.display = "none";
+    if (this._sdrgc) this._sdrgc.style.display = "none";
     if ((this._llSelD) && (this._llSelD.parentNode.tagName == "TR"))
-        for (var i = 0; i < this._llSelD.parentNode.childNodes.length; i++)this._llSelD.parentNode.childNodes[i].style.backgroundColor = this._llSelD._bgCol;
+        for (var i = 0; i < this._llSelD.parentNode.childNodes.length; i++) this._llSelD.parentNode.childNodes[i].style.backgroundColor = this._llSelD._bgCol;
     this._llSelD = null
 };
 dhtmlXGridObject.prototype.rowToDragElement = function (gridRowId) {
@@ -12763,7 +12898,7 @@ dhtmlXGridObject.prototype.rowToDragElement = function (gridRowId) {
     return out
 };
 dhtmlXGridObject.prototype._copyUserData = function (c) {
-    if (!c.tobj.UserData[c.nid] || c.tobj != c.sobj)c.tobj.UserData[c.nid] = new Hashtable();
+    if (!c.tobj.UserData[c.nid] || c.tobj != c.sobj) c.tobj.UserData[c.nid] = new Hashtable();
     var z1 = c.sobj.UserData[c.sid];
     var z2 = c.tobj.UserData[c.nid];
     if (z1) {
@@ -12802,12 +12937,12 @@ dhtmlXGridObject.prototype.loadCSVString = function (str) {
 };
 dhtmlXGridObject.prototype.serializeToCSV = function (textmode) {
     this.editStop()
-    if (this._mathSerialization)this._agetm = "getMathValue"; else if (this._strictText || textmode)this._agetm = "getTitle"; else this._agetm = "getValue";
+    if (this._mathSerialization) this._agetm = "getMathValue"; else if (this._strictText || textmode) this._agetm = "getTitle"; else this._agetm = "getValue";
     var out = [];
     if (this._csvHdr) {
         for (var j = 1; j < this.hdr.rows.length; j++) {
             var a = [];
-            for (var i = 0; i < this._cCount; i++)if ((!this._srClmn) || (this._srClmn[i]))
+            for (var i = 0; i < this._cCount; i++) if ((!this._srClmn) || (this._srClmn[i]))
                 a.push(this.getColumnLabel(i, j - 1));
             out.push(a.join(this.csv.cell))
         }
@@ -12817,7 +12952,7 @@ dhtmlXGridObject.prototype.serializeToCSV = function (textmode) {
     var leni = this.rowsBuffer.length;
     for (i; i < leni; i++) {
         var temp = this._serializeRowToCVS(null, i)
-        if (temp != "")out.push(temp)
+        if (temp != "") out.push(temp)
     }
     ;
     return out.join(this.csv.row)
@@ -12826,17 +12961,17 @@ dhtmlXGridObject.prototype._serializeRowToCVS = function (r, i, start, end) {
     var out = new Array();
     if (!r) {
         r = this.render_row(i)
-        if (this._fake && !this._fake.rowsAr[r.idd])this._fake.render_row(i)
+        if (this._fake && !this._fake.rowsAr[r.idd]) this._fake.render_row(i)
     }
     ;
-    if (!this._csvAID)out[out.length] = r.idd;
+    if (!this._csvAID) out[out.length] = r.idd;
     start = start || 0;
     end = end || this._cCount;
     var changeFl = false;
     var ind = start;
-    while (r.childNodes[start]._cellIndex > ind && start)start--;
+    while (r.childNodes[start]._cellIndex > ind && start) start--;
     for (var jj = start; ind < end; jj++) {
-        if (!r.childNodes[jj])break;
+        if (!r.childNodes[jj]) break;
         var real_ind = r.childNodes[jj]._cellIndex;
         if ((!this._srClmn) || (this._srClmn[real_ind])) {
             var cvx = r.childNodes[jj];
@@ -12844,19 +12979,19 @@ dhtmlXGridObject.prototype._serializeRowToCVS = function (r, i, start, end) {
             while (ind != real_ind) {
                 ind++;
                 out.push("")
-                if (ind >= end)break
+                if (ind >= end) break
             }
             ;
-            if (ind >= end)break;
+            if (ind >= end) break;
             ind++;
-            if (zx.cell)zxVal = zx[this._agetm](); else zxVal = "";
+            if (zx.cell) zxVal = zx[this._agetm](); else zxVal = "";
             if ((this._chAttr) && (zx.wasChanged()))
                 changeFl = true;
             out[out.length] = ((zxVal === null) ? "" : zxVal)
 
             if (this._ecspn && cvx.colSpan && cvx.colSpan > 1) {
                 cvx = cvx.colSpan - 1;
-                for (var u = 0; u < cvx; u++)out[out.length] = "";
+                for (var u = 0; u < cvx; u++) out[out.length] = "";
                 ind++
             }
         } else ind++
@@ -12866,16 +13001,16 @@ dhtmlXGridObject.prototype._serializeRowToCVS = function (r, i, start, end) {
     return out.join(this.csv.cell)
 };
 dhtmlXGridObject.prototype.toClipBoard = function (val) {
-    if (window.clipboardData)window.clipboardData.setData("Text", val); else
+    if (window.clipboardData) window.clipboardData.setData("Text", val); else
         (new Clipboard()).copy(val)
 };
 dhtmlXGridObject.prototype.fromClipBoard = function () {
-    if (window.clipboardData)return window.clipboardData.getData("Text"); else
+    if (window.clipboardData) return window.clipboardData.getData("Text"); else
         return (new Clipboard()).paste()
 };
 dhtmlXGridObject.prototype.cellToClipboard = function (rowId, cellInd) {
     if ((!rowId) || (!cellInd)) {
-        if (!this.selectedRows[0])return;
+        if (!this.selectedRows[0]) return;
         rowId = this.selectedRows[0].idd;
         cellInd = this.cell._cellIndex
     }
@@ -12885,7 +13020,7 @@ dhtmlXGridObject.prototype.cellToClipboard = function (rowId, cellInd) {
 };
 dhtmlXGridObject.prototype.updateCellFromClipboard = function (rowId, cellInd) {
     if ((!rowId) || (!cellInd)) {
-        if (!this.selectedRows[0])return;
+        if (!this.selectedRows[0]) return;
         rowId = this.selectedRows[0].idd;
         cellInd = this.cell._cellIndex
     }
@@ -12895,10 +13030,10 @@ dhtmlXGridObject.prototype.updateCellFromClipboard = function (rowId, cellInd) {
 };
 dhtmlXGridObject.prototype.rowToClipboard = function (rowId) {
     var out = "";
-    if (this._mathSerialization)this._agetm = "getMathValue"; else if (this._strictText)this._agetm = "getTitle"; else this._agetm = "getValue";
-    if (rowId)out = this._serializeRowToCVS(this.getRowById(rowId)); else
+    if (this._mathSerialization) this._agetm = "getMathValue"; else if (this._strictText) this._agetm = "getTitle"; else this._agetm = "getValue";
+    if (rowId) out = this._serializeRowToCVS(this.getRowById(rowId)); else
         for (var i = 0; i < this.selectedRows.length; i++) {
-            if (out)out += this.csv.row;
+            if (out) out += this.csv.row;
             out += this._serializeRowToCVS(this.selectedRows[i])
         }
     ;
@@ -12906,12 +13041,12 @@ dhtmlXGridObject.prototype.rowToClipboard = function (rowId) {
 };
 dhtmlXGridObject.prototype.updateRowFromClipboard = function (rowId) {
     var csv = this.fromClipBoard();
-    if (!csv)return;
-    if (rowId)var r = this.getRowById(rowId); else
+    if (!csv) return;
+    if (rowId) var r = this.getRowById(rowId); else
         var r = this.selectedRows[0];
-    if (!r)return;
+    if (!r) return;
     csv = (csv.split(this.csv.row)[0]).split(this.csv.cell);
-    if (!this._csvAID)csv.splice(0, 1);
+    if (!this._csvAID) csv.splice(0, 1);
     for (var i = 0; i < csv.length; i++) {
         var ed = this.cells3(r, i);
         ed[ed.setImage ? "setLabel" : "setValue"](csv[i])
@@ -12919,12 +13054,12 @@ dhtmlXGridObject.prototype.updateRowFromClipboard = function (rowId) {
 };
 dhtmlXGridObject.prototype.addRowFromClipboard = function () {
     var csv = this.fromClipBoard();
-    if (!csv)return;
+    if (!csv) return;
     var z = csv.split(this.csv.row);
-    for (var i = 0; i < z.length; i++)if (z[i]) {
+    for (var i = 0; i < z.length; i++) if (z[i]) {
         csv = z[i].split(this.csv.cell);
-        if (this._csvAID)this.addRow(this.getRowsNum() + 2, csv); else {
-            if (this.rowsAr[csv[0]])csv[0] = this.uid();
+        if (this._csvAID) this.addRow(this.getRowsNum() + 2, csv); else {
+            if (this.rowsAr[csv[0]]) csv[0] = this.uid();
             this.addRow(csv[0], csv.slice(1))
         }
     }
@@ -12934,7 +13069,7 @@ dhtmlXGridObject.prototype.gridToClipboard = function () {
 };
 dhtmlXGridObject.prototype.gridFromClipboard = function () {
     var csv = this.fromClipBoard();
-    if (!csv)return;
+    if (!csv) return;
     this.loadCSVString(csv)
 };
 dhtmlXGridObject.prototype.getXLS = function (path) {
@@ -12971,22 +13106,22 @@ dhtmlXGridObject.prototype.printView = function (before, after) {
     var st_hr = null;
     if (this._fake) {
         st_hr = [].concat(this._hrrar);
-        for (var i = 0; i < this._fake._cCount; i++)this._hrrar[i] = null
+        for (var i = 0; i < this._fake._cCount; i++) this._hrrar[i] = null
     }
     ;
     html += "<base href='" + document.location.href + "'></base>";
-    if (!this.parentGrid)html += (before || "");
+    if (!this.parentGrid) html += (before || "");
     html += '<table width="100%" border="2px" cellpadding="0" cellspacing="0">';
     var row_length = Math.max(this.rowsBuffer.length, this.rowsCol.length);
     var col_length = this._cCount;
     var width = this._printWidth();
     html += '<tr class="header_row_1">';
     for (var i = 0; i < col_length; i++) {
-        if (this._hrrar && this._hrrar[i])continue;
+        if (this._hrrar && this._hrrar[i]) continue;
         var hcell = this.hdr.rows[1].cells[this.hdr.rows[1]._childIndexes ? this.hdr.rows[1]._childIndexes[parseInt(i)] : i];
         var colspan = (hcell.colSpan || 1);
         var rowspan = (hcell.rowSpan || 1);
-        for (var j = 1; j < colspan; j++)width[i] += width[j];
+        for (var j = 1; j < colspan; j++) width[i] += width[j];
         html += '<td rowspan="' + rowspan + '" width="' + width[i] + '%" style="background-color:lightgrey;" colspan="' + colspan + '">' + this.getHeaderCol(i) + '</td>';
         i += colspan - 1
     }
@@ -12996,7 +13131,7 @@ dhtmlXGridObject.prototype.printView = function (before, after) {
         if (_isIE) {
             html += "<tr style='background-color:lightgrey' class='header_row_" + i + "'>";
             var cells = this.hdr.rows[i].childNodes;
-            for (var j = 0; j < cells.length; j++)if (!this._hrrar || !this._hrrar[cells[j]._cellIndex]) {
+            for (var j = 0; j < cells.length; j++) if (!this._hrrar || !this._hrrar[cells[j]._cellIndex]) {
                 html += cells[j].outerHTML
             }
             ;
@@ -13012,34 +13147,34 @@ dhtmlXGridObject.prototype.printView = function (before, after) {
             continue
         }
         ;
-        if (this.rowsCol[i] && this.rowsCol[i].style.display == "none")continue;
+        if (this.rowsCol[i] && this.rowsCol[i].style.display == "none") continue;
         var row_id
-        if (this.rowsCol[i])row_id = this.rowsCol[i].idd; else if (this.rowsBuffer[i])row_id = this.rowsBuffer[i].idd; else continue;
+        if (this.rowsCol[i]) row_id = this.rowsCol[i].idd; else if (this.rowsBuffer[i]) row_id = this.rowsBuffer[i].idd; else continue;
         for (var j = 0; j < col_length; j++) {
-            if (this._hrrar && this._hrrar[j])continue;
+            if (this._hrrar && this._hrrar[j]) continue;
             if (this.rowsAr[row_id] && this.rowsAr[row_id].tagName == "TR") {
                 var c = this.cells(row_id, j);
-                if (c._setState)var value = ""; else if (c.getContent)value = c.getContent(); else if (c.getImage || c.combo)var value = c.cell.innerHTML; else var value = c.getValue()
+                if (c._setState) var value = ""; else if (c.getContent) value = c.getContent(); else if (c.getImage || c.combo) var value = c.cell.innerHTML; else var value = c.getValue()
             } else
                 var value = this._get_cell_value(this.rowsBuffer[i], j);
             var color = this.columnColor[j] ? 'background-color:' + this.columnColor[j] + ';' : '';
             var align = this.cellAlign[j] ? 'text-align:' + this.cellAlign[j] + ';' : '';
             var cspan = c.getAttribute("colspan");
             html += '<td style="' + color + align + '" ' + (cspan ? 'colSpan="' + cspan + '"' : '') + '>' + (value === "" ? "&nbsp;" : value) + '</td>';
-            if (cspan)j += cspan - 1
+            if (cspan) j += cspan - 1
         }
         ;
         html += '</tr>';
         if (this.rowsCol[i] && this.rowsCol[i]._expanded) {
             var sub = this.cells4(this.rowsCol[i]._expanded.ctrl);
-            if (sub.getSubGrid)html += '<tr><td colspan="' + col_length + '">' + sub.getSubGrid().printView() + '</td></tr>'; else
+            if (sub.getSubGrid) html += '<tr><td colspan="' + col_length + '">' + sub.getSubGrid().printView() + '</td></tr>'; else
                 html += '<tr><td colspan="' + col_length + '">' + this.rowsCol[i]._expanded.innerHTML + '</td></tr>'
         }
     }
     ;
-    if (this.ftr)for (var i = 1; i < this.ftr.childNodes[0].rows.length; i++)html += "<tr style='background-color:lightgrey'>" + ((this._fake && _isFF) ? this._fake.ftr.childNodes[0].rows[i].innerHTML : "") + this.ftr.childNodes[0].rows[i].innerHTML + "</tr>";
+    if (this.ftr) for (var i = 1; i < this.ftr.childNodes[0].rows.length; i++) html += "<tr style='background-color:lightgrey'>" + ((this._fake && _isFF) ? this._fake.ftr.childNodes[0].rows[i].innerHTML : "") + this.ftr.childNodes[0].rows[i].innerHTML + "</tr>";
     html += '</table>';
-    if (this.parentGrid)return html;
+    if (this.parentGrid) return html;
     html += (after || "");
     var d = window.open('', '_blank');
     d.document.write(html);
@@ -13077,16 +13212,17 @@ dhtmlXGridObject.prototype.serializeToObject = function () {
 };
 dhtmlXGridObject.prototype.serializeToJSON = function () {
 };
-if (!window.clipboardData)window.clipboardData = {_make: function () {
-    var clip = Components.classes['@mozilla.org/widget/clipboard;1'].createInstance(Components.interfaces.nsIClipboard);
-    if (!clip)return null;
-    var trans = Components.classes['@mozilla.org/widget/transferable;1'].createInstance(Components.interfaces.nsITransferable);
-    if (!trans)return null;
-    trans.addDataFlavor('text/unicode');
-    var str = Components.classes["@mozilla.org/supports-string;1"].createInstance(Components.interfaces.nsISupportsString);
-    this._p = [clip, trans, str];
-    return true
-},
+if (!window.clipboardData) window.clipboardData = {
+    _make: function () {
+        var clip = Components.classes['@mozilla.org/widget/clipboard;1'].createInstance(Components.interfaces.nsIClipboard);
+        if (!clip) return null;
+        var trans = Components.classes['@mozilla.org/widget/transferable;1'].createInstance(Components.interfaces.nsITransferable);
+        if (!trans) return null;
+        trans.addDataFlavor('text/unicode');
+        var str = Components.classes["@mozilla.org/supports-string;1"].createInstance(Components.interfaces.nsISupportsString);
+        this._p = [clip, trans, str];
+        return true
+    },
     setData: function (type, text) {
         try {
             netscape.security.PrivilegeManager.enablePrivilege('UniversalXPConnect')
@@ -13119,15 +13255,16 @@ if (!window.clipboardData)window.clipboardData = {_make: function () {
             return ""
         }
         ;
-        if (str)str = str.value.QueryInterface(Components.interfaces.nsISupportsString);
-        if (str)return str.data.substring(0, strLength.value / 2);
+        if (str) str = str.value.QueryInterface(Components.interfaces.nsISupportsString);
+        if (str) return str.data.substring(0, strLength.value / 2);
         return ""
-    }};
+    }
+};
 dhtmlXGridObject.prototype.enableBlockSelection = function (mode) {
     if (typeof this._bs_mode == "undefined") {
         var self = this;
         this.obj.onmousedown = function (e) {
-            if (self._bs_mode)self._OnSelectionStart((e || event), this);
+            if (self._bs_mode) self._OnSelectionStart((e || event), this);
             return true
         };
         this._CSVRowDelimiter = this.csv.row;
@@ -13151,14 +13288,14 @@ dhtmlXGridObject.prototype.disableBlockSelection = function () {
 };
 dhtmlXGridObject.prototype._OnSelectionStart = function (event, obj) {
     var self = this;
-    if (event.button == 2)return;
+    if (event.button == 2) return;
     var src = event.srcElement || event.target;
     if (this.editor) {
         if (src.tagName && (src.tagName == "INPUT" || src.tagName == "TEXTAREA")) return;
         this.editStop()
     }
     ;
-    if (!self.isActive)self.setActive(true);
+    if (!self.isActive) self.setActive(true);
     var pos = this.getPosition(this.obj);
     var x = event.clientX - pos[0] + document.body.scrollLeft;
     var y = event.clientY - pos[1] + document.body.scrollTop;
@@ -13174,7 +13311,7 @@ dhtmlXGridObject.prototype._OnSelectionStart = function (event, obj) {
     ;
     this.obj.onmousedown = null;
     this.obj[_isIE ? "onmouseleave" : "onmouseout"] = function (e) {
-        if (self._blsTimer)window.clearTimeout(self._blsTimer)
+        if (self._blsTimer) window.clearTimeout(self._blsTimer)
     };
     this.obj.onmmold = this.obj.onmousemove;
     this._init_pos = [x, y];
@@ -13205,12 +13342,12 @@ dhtmlXGridObject.prototype._getCellByPos = function (x, y) {
         }
     }
     ;
-    if (!_x || !_x.idd)return null;
+    if (!_x || !_x.idd) return null;
     for (var i = 0; i < this._cCount; i++) {
         x -= this.obj.rows[0].childNodes[i].offsetWidth;
         if (x <= 0) {
             while (true) {
-                if (_x._childIndexes && _x._childIndexes[i + 1] == _x._childIndexes[i])_x = _x.previousSibling; else
+                if (_x._childIndexes && _x._childIndexes[i + 1] == _x._childIndexes[i]) _x = _x.previousSibling; else
                     return this.cells(_x.idd, i).cell
             }
         }
@@ -13225,11 +13362,11 @@ dhtmlXGridObject.prototype._OnSelectionMove = function (event) {
     var X = event.clientX - pos[0] + document.body.scrollLeft;
     var Y = event.clientY - pos[1] + document.body.scrollTop;
     if ((Math.abs(this._init_pos[0] - X) < 5) && (Math.abs(this._init_pos[1] - Y) < 5)) return this._HideSelection();
-    if (this._startSelectionCell == null)this._endSelectionCell = this._startSelectionCell = this.getFirstParentOfType(event.srcElement || event.target, "TD"); else if (event.srcElement || event.target) {
+    if (this._startSelectionCell == null) this._endSelectionCell = this._startSelectionCell = this.getFirstParentOfType(event.srcElement || event.target, "TD"); else if (event.srcElement || event.target) {
         if ((event.srcElement || event.target).className == "dhtmlxGrid_selection")
             this._endSelectionCell = (this._getCellByPos(X, Y) || this._endSelectionCell); else {
             var t = this.getFirstParentOfType(event.srcElement || event.target, "TD");
-            if (t.parentNode.idd)this._endSelectionCell = t
+            if (t.parentNode.idd) this._endSelectionCell = t
         }
     }
     ;
@@ -13238,7 +13375,7 @@ dhtmlXGridObject.prototype._OnSelectionMove = function (event) {
     var TopLeftX = this.objBox.scrollLeft;
     var TopLeftY = this.objBox.scrollTop;
     var nextCall = false;
-    if (this._blsTimer)window.clearTimeout(this._blsTimer);
+    if (this._blsTimer) window.clearTimeout(this._blsTimer);
     if (X + 20 >= BottomRightX) {
         this.objBox.scrollLeft = this.objBox.scrollLeft + 20;
         nextCall = true
@@ -13266,9 +13403,9 @@ dhtmlXGridObject.prototype._OnSelectionMove = function (event) {
 };
 dhtmlXGridObject.prototype._OnSelectionStop = function (event) {
     var self = this;
-    if (this._blsTimer)window.clearTimeout(this._blsTimer);
+    if (this._blsTimer) window.clearTimeout(this._blsTimer);
     this.obj.onmousedown = function (e) {
-        if (self._bs_mode)self._OnSelectionStart((e || event), this);
+        if (self._bs_mode) self._OnSelectionStart((e || event), this);
         return true
     };
     this.obj.onmousemove = this.obj.onmmold || null;
@@ -13281,7 +13418,7 @@ dhtmlXGridObject.prototype._OnSelectionStop = function (event) {
             src = this._endSelectionCell
         }
         ;
-        if (!src)return this._HideSelection();
+        if (!src) return this._HideSelection();
         while (src.tagName.toLowerCase() != 'td')
             src = src.parentNode;
         this._stopSelectionCell = src;
@@ -13360,19 +13497,19 @@ dhtmlXGridObject.prototype._CreateSelection = function (x, y) {
     this._selectionObj.startY = y
 };
 dhtmlXGridObject.prototype._ShowSelection = function () {
-    if (this._selectionObj)this._selectionObj.style.display = ''
+    if (this._selectionObj) this._selectionObj.style.display = ''
 };
 dhtmlXGridObject.prototype._HideSelection = function () {
-    if (this._selectionObj)this._selectionObj.style.display = 'none';
+    if (this._selectionObj) this._selectionObj.style.display = 'none';
     this._selectionArea = null
 };
 dhtmlXGridObject.prototype.copyBlockToClipboard = function () {
     if (this._selectionArea != null) {
         var serialized = new Array();
-        if (this._mathSerialization)this._agetm = "getMathValue"; else if (this._strictText)this._agetm = "getTitle"; else this._agetm = "getValue";
+        if (this._mathSerialization) this._agetm = "getMathValue"; else if (this._strictText) this._agetm = "getTitle"; else this._agetm = "getValue";
         for (var i = this._selectionArea.LeftTopRow; i <= this._selectionArea.RightBottomRow; i++) {
             var data = this._serializeRowToCVS(this.rowsCol[i], null, this._selectionArea.LeftTopCol, this._selectionArea.RightBottomCol + 1);
-            if (!this._csvAID)serialized[serialized.length] = data.substr(data.indexOf(this.csv.cell) + 1); else
+            if (!this._csvAID) serialized[serialized.length] = data.substr(data.indexOf(this.csv.cell) + 1); else
                 serialized[serialized.length] = data
         }
         ;
@@ -13401,11 +13538,11 @@ dhtmlXGridObject.prototype.pasteBlockFromClipboard = function () {
     ;
     var endRow = startRow + serialized.length;
     var endCol = startCol + serialized[0].length;
-    if (endCol > this._cCount)endCol = this._cCount;
+    if (endCol > this._cCount) endCol = this._cCount;
     var k = 0;
     for (var i = startRow; i < endRow; i++) {
         var row = this.render_row(i);
-        if (row == -1)continue;
+        if (row == -1) continue;
         var l = 0;
         for (var j = startCol; j < endCol; j++) {
             var ed = this.cells3(row, j);
@@ -13414,18 +13551,18 @@ dhtmlXGridObject.prototype.pasteBlockFromClipboard = function () {
                 continue
             }
             ;
-            if (this._onEditUndoRedo)this._onEditUndoRedo(2, row.idd, j, serialized[ k ][ l ], ed.getValue());
+            if (this._onEditUndoRedo) this._onEditUndoRedo(2, row.idd, j, serialized[k][l], ed.getValue());
             if (ed.combo) {
                 var comboVa = ed.combo.values;
-                for (var n = 0; n < comboVa.length; n++)if (serialized[ k ][ l ] == comboVa[n]) {
-                    ed.setValue(ed.combo.keys[ n ]);
+                for (var n = 0; n < comboVa.length; n++) if (serialized[k][l] == comboVa[n]) {
+                    ed.setValue(ed.combo.keys[n]);
                     comboVa = null;
                     break
                 }
                 ;
-                if (comboVa != null)ed.setValue(serialized[ k ][ l++ ])
+                if (comboVa != null) ed.setValue(serialized[k][l++])
             } else
-                ed[ ed.setImage ? "setLabel" : "setValue" ](serialized[ k ][ l++ ]);
+                ed[ed.setImage ? "setLabel" : "setValue"](serialized[k][l++]);
             ed.cell.wasChanged = true
         }
         ;
@@ -13435,7 +13572,7 @@ dhtmlXGridObject.prototype.pasteBlockFromClipboard = function () {
 };
 dhtmlXGridObject.prototype.enableSmartRendering = function (mode, buffer, reserved) {
     if (arguments.length > 2) {
-        if (buffer && !this.rowsBuffer[buffer - 1])this.rowsBuffer[buffer - 1] = 0;
+        if (buffer && !this.rowsBuffer[buffer - 1]) this.rowsBuffer[buffer - 1] = 0;
         buffer = reserved
     }
     ;
@@ -13448,7 +13585,7 @@ dhtmlXGridObject.prototype.enablePreRendering = function (buffer) {
 };
 dhtmlXGridObject.prototype.forceFullLoading = function (buffer) {
     buffer = buffer || 50;
-    for (var i = 0; i < this.rowsBuffer.length; i++)if (!this.rowsBuffer[i]) {
+    for (var i = 0; i < this.rowsBuffer.length; i++) if (!this.rowsBuffer[i]) {
         if (this.callEvent("onDynXLS", [i, buffer])) {
             var self = this;
             this.load(this.xmlFileUrl + getUrlSymbol(this.xmlFileUrl) + "posStart=" + i + "&count=" + buffer, function () {
@@ -13468,14 +13605,14 @@ dhtmlXGridObject.prototype._get_view_size = function () {
     return Math.floor(parseInt(this.entBox.offsetHeight) / this._srdh) + 2
 };
 dhtmlXGridObject.prototype._add_filler = function (pos, len, fil) {
-    if (!len)return null;
+    if (!len) return null;
     var id = "__filler__";
     var row = this._prepareRow(id);
     row.firstChild.style.width = "1px";
-    for (var i = 1; i < row.childNodes.length; i++)row.childNodes[i].style.display = 'none';
+    for (var i = 1; i < row.childNodes.length; i++) row.childNodes[i].style.display = 'none';
     row.firstChild.style.height = len * this._srdh + "px";
     fil = fil || this.rowsCol[pos];
-    if (fil && fil.nextSibling)fil.parentNode.insertBefore(row, fil.nextSibling); else if (_isKHTML)this.obj.appendChild(row); else
+    if (fil && fil.nextSibling) fil.parentNode.insertBefore(row, fil.nextSibling); else if (_isKHTML) this.obj.appendChild(row); else
         this.obj.rows[0].parentNode.appendChild(row);
     return [pos, len, row]
 };
@@ -13491,11 +13628,11 @@ dhtmlXGridObject.prototype._update_srnd_view = function () {
         }
         ;
         max = min + this._get_view_size();
-        if (min > 0)min--
+        if (min > 0) min--
     }
     ;
     max += (this._srnd_pr || 0);
-    if (max > this.rowsBuffer.length)max = this.rowsBuffer.length;
+    if (max > this.rowsBuffer.length) max = this.rowsBuffer.length;
     for (var j = min; j < max; j++) {
         if (!this.rowsCol[j]) {
             var res = this._add_from_buffer(j);
@@ -13520,18 +13657,18 @@ dhtmlXGridObject.prototype._update_srnd_view = function () {
         }
     }
     ;
-    if (this._fake && !this._realfake && this.multiLine)this._fake.objBox.scrollTop = this.objBox.scrollTop
+    if (this._fake && !this._realfake && this.multiLine) this._fake.objBox.scrollTop = this.objBox.scrollTop
 };
 dhtmlXGridObject.prototype._add_from_buffer = function (ind) {
     var row = this.render_row(ind);
-    if (row == -1)return -1;
+    if (row == -1) return -1;
     if (row._attrs["selected"] || row._attrs["select"]) {
         this.selectRow(row, false, true);
         row._attrs["selected"] = row._attrs["select"] = null
     }
     ;
     if (!this._cssSP) {
-        if (this._cssEven && ind % 2 == 0)row.className = this._cssEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || ""); else if (this._cssUnEven && ind % 2 == 1)row.className = this._cssUnEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || "")
+        if (this._cssEven && ind % 2 == 0) row.className = this._cssEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || ""); else if (this._cssUnEven && ind % 2 == 1) row.className = this._cssUnEven + ((row.className.indexOf("rowselected") != -1) ? " rowselected " : " ") + (row._css || "")
     } else if (this._h2) {
         var x = this._h2.get[row.idd];
         row.className += " " + ((x.level % 2) ? (this._cssUnEven + " " + this._cssUnEven) : (this._cssEven + " " + this._cssEven)) + "_" + x.level + (this.rowsAr[x.id]._css || "")
@@ -13572,10 +13709,11 @@ dhtmlXGridObject.prototype._insert_before = function (ind, row, fil) {
     this.rowsCol[ind] = row
 };
 dhtmlXGridObject.prototype._insert_after = function (ind, row, fil) {
-    if (fil.nextSibling)fil.parentNode.insertBefore(row, fil.nextSibling); else
+    if (fil.nextSibling) fil.parentNode.insertBefore(row, fil.nextSibling); else
         fil.parentNode.appendChild(row);
     this.rowsCol[ind] = row
 };
+
 function dhtmlXGridFromTable(obj, init) {
     if (typeof(obj) != 'object')
         obj = document.getElementById(obj);
@@ -13591,9 +13729,9 @@ function dhtmlXGridFromTable(obj, init) {
     window[f] = windowf;
     var acs = mr.getAttribute("onbeforeinit");
     var acs2 = mr.getAttribute("oninit");
-    if (acs)eval(acs);
+    if (acs) eval(acs);
     windowf.setImagePath(mr.getAttribute("imgpath") || "");
-    if (init)init(windowf);
+    if (init) init(windowf);
     var hrow = mr.rows[0];
     var za = "";
     var zb = "";
@@ -13608,7 +13746,7 @@ function dhtmlXGridFromTable(obj, init) {
         zd += (zd ? "," : "") + (hrow.cells[i].getAttribute("type") || "ed");
         ze += (ze ? "," : "") + (hrow.cells[i].getAttribute("sort") || "str");
         var f_a = hrow.cells[i].getAttribute("format");
-        if (f_a)if (hrow.cells[i].getAttribute("type").toLowerCase().indexOf("calendar") != -1)
+        if (f_a) if (hrow.cells[i].getAttribute("type").toLowerCase().indexOf("calendar") != -1)
             windowf._dtmask = f_a; else
             windowf.setNumberFormat(f_a, i)
     }
@@ -13622,20 +13760,20 @@ function dhtmlXGridFromTable(obj, init) {
         windowf.enableAutoHeigth(true);
     if (obj.getAttribute("multiline")) windowf.enableMultiline(true);
     var lmn = mr.getAttribute("lightnavigation");
-    if (lmn)windowf.enableLightMouseNavigation(lmn);
+    if (lmn) windowf.enableLightMouseNavigation(lmn);
     var evr = mr.getAttribute("evenrow");
     var uevr = mr.getAttribute("unevenrow");
-    if (evr || uevr)windowf.enableAlterCss(evr, uevr);
-    if (drag)windowf.enableDragAndDrop(true);
+    if (evr || uevr) windowf.enableAlterCss(evr, uevr);
+    if (drag) windowf.enableDragAndDrop(true);
     windowf.init();
     if (obj.getAttribute("split")) windowf.splitAt(obj.getAttribute("split"));
     windowf._process_inner_html(mr, 1);
-    if (acs2)eval(acs2);
-    if (obj.parentNode && obj.parentNode.removeChild)obj.parentNode.removeChild(obj);
+    if (acs2) eval(acs2);
+    if (obj.parentNode && obj.parentNode.removeChild) obj.parentNode.removeChild(obj);
     return windowf
 };
 dhtmlXGridObject.prototype._process_html = function (xml) {
-    if (xml.tagName && xml.tagName == "TABLE")return this._process_inner_html(xml, 0);
+    if (xml.tagName && xml.tagName == "TABLE") return this._process_inner_html(xml, 0);
     var temp = document.createElement("DIV");
     temp.innerHTML = xml.xmlDoc.responseText;
     var mr = temp.getElementsByTagName("TABLE")[0];
@@ -13645,7 +13783,12 @@ dhtmlXGridObject.prototype._process_inner_html = function (mr, start) {
     var n_l = mr.rows.length;
     for (var j = start; j < n_l; j++) {
         var id = mr.rows[j].getAttribute("id") || j;
-        this.rowsBuffer.push({idd: id, data: mr.rows[j], _parser: this._process_html_row, _locator: this._get_html_data })
+        this.rowsBuffer.push({
+            idd: id,
+            data: mr.rows[j],
+            _parser: this._process_html_row,
+            _locator: this._get_html_data
+        })
     }
     ;
     this.render_dataset();
@@ -13659,11 +13802,11 @@ dhtmlXGridObject.prototype._process_html_row = function (r, xml) {
         var cellVal = cellsCol[j];
         var exc = cellVal.getAttribute("type");
         if (r.childNodes[j]) {
-            if (exc)r.childNodes[j]._cellType = exc;
+            if (exc) r.childNodes[j]._cellType = exc;
             r.childNodes[j]._attrs = this._xml_attrs(cellsCol[j])
         }
         ;
-        if (cellVal.firstChild)strAr.push(cellVal.innerHTML); else strAr.push("");
+        if (cellVal.firstChild) strAr.push(cellVal.innerHTML); else strAr.push("");
         if (cellVal.colSpan > 1) {
             r.childNodes[j]._attrs["colspan"] = cellVal.colSpan;
             for (var k = 1; k < cellVal.colSpan; k++) {
@@ -13672,16 +13815,16 @@ dhtmlXGridObject.prototype._process_html_row = function (r, xml) {
         }
     }
     ;
-    for (j < cellsCol.length; j < r.childNodes.length; j++)r.childNodes[j]._attrs = {};
+    for (j < cellsCol.length; j < r.childNodes.length; j++) r.childNodes[j]._attrs = {};
     this._fillRow(r, (this._c_order ? this._swapColumns(strAr) : strAr));
     return r
 };
 dhtmlXGridObject.prototype._get_html_data = function (data, ind) {
     data = data.firstChild;
     while (true) {
-        if (!data)return "";
-        if (data.tagName == "TD")ind--;
-        if (ind < 0)break;
+        if (!data) return "";
+        if (data.tagName == "TD") ind--;
+        if (ind < 0) break;
         data = data.nextSibling
     }
     ;
@@ -13689,10 +13832,11 @@ dhtmlXGridObject.prototype._get_html_data = function (data, ind) {
 };
 dhtmlxEvent(window, "load", function () {
     var z = document.getElementsByTagName("table");
-    for (var a = 0; a < z.length; a++)if (z[a].className == "dhtmlxGrid") {
+    for (var a = 0; a < z.length; a++) if (z[a].className == "dhtmlxGrid") {
         dhtmlXGridFromTable(z[a])
     }
 });
+
 function eXcell_dhxCalendar(cell) {
     if (cell) {
         this.cell = cell;
@@ -13707,7 +13851,7 @@ function eXcell_dhxCalendar(cell) {
             document.body.insertBefore(z, document.body.firstChild);
             var cal = this.grid._grid_calendarA = new dhtmlxCalendarObject(z, false, {isYearEditable: true});
             cal.loadUserLanguage('en-us');
-            if (cal.setYearsRange)cal.setYearsRange(1900, 2100);
+            if (cal.setYearsRange) cal.setYearsRange(1900, 2100);
             cal.draw();
             cal.hide();
             cal.setSkin("yahoolike");
@@ -13747,17 +13891,17 @@ eXcell_dhxCalendar.prototype.edit = function () {
     this.grid._grid_calendarA.draw()
 };
 eXcell_dhxCalendar.prototype.getDate = function () {
-    if (this.cell.val)return this.cell.val;
+    if (this.cell.val) return this.cell.val;
     return null
 };
 eXcell_dhxCalendar.prototype.getValue = function () {
-    if (this.cell._clearCell)return "";
+    if (this.cell._clearCell) return "";
     return this.cell.innerHTML.toString()._dhx_trim()
 };
 eXcell_dhxCalendar.prototype.detach = function () {
-    if (!this.grid._grid_calendarA)return;
+    if (!this.grid._grid_calendarA) return;
     this.grid._grid_calendarA.hide();
-    if (this.cell._cediton)this.cell._cediton = false; else return;
+    if (this.cell._cediton) this.cell._cediton = false; else return;
     if (this.grid._grid_calendarA._last_operation_calendar) {
         var z1 = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"));
         var z2 = this.grid._grid_calendarA.getDate();
@@ -13784,7 +13928,7 @@ eXcell_dhxCalendar.prototype.setValue = function (val) {
     } else {
         this.cell._clearCell = false;
         this.cell.val = new Date(this.grid._grid_calendarA.setFormatedDate((this.grid._dtmask_inc || this.grid._dtmask || "%d/%m/%Y"), val.toString(), null, true));
-        if (this.grid._dtmask_inc)val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val)
+        if (this.grid._dtmask_inc) val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val)
     }
     ;
     if ((this.cell.val == "NaN") || (this.cell.val == "Invalid Date")) {
@@ -13794,6 +13938,7 @@ eXcell_dhxCalendar.prototype.setValue = function (val) {
     } else
         this.setCValue((val || "").toString(), this.cell.val)
 };
+
 function eXcell_dhxCalendarA(cell) {
     if (cell) {
         this.cell = cell;
@@ -13862,7 +14007,7 @@ eXcell_dhxCalendarA.prototype.edit = function () {
     }
     ;
     this.obj.onselectstart = function (e) {
-        if (!e)e = event;
+        if (!e) e = event;
         e.cancelBubble = true;
         return true
     };
@@ -13871,17 +14016,17 @@ eXcell_dhxCalendarA.prototype.edit = function () {
 
 };
 eXcell_dhxCalendarA.prototype.getDate = function () {
-    if (this.cell.val)return this.cell.val;
+    if (this.cell.val) return this.cell.val;
     return null
 };
 eXcell_dhxCalendarA.prototype.getValue = function () {
-    if (this.cell._clearCell)return "";
+    if (this.cell._clearCell) return "";
     return this.cell.innerHTML.toString()._dhx_trim()
 };
 eXcell_dhxCalendarA.prototype.detach = function () {
-    if (!this.grid._grid_calendarA)return;
+    if (!this.grid._grid_calendarA) return;
     this.grid._grid_calendarA.hide();
-    if (this.cell._cediton)this.cell._cediton = false; else return;
+    if (this.cell._cediton) this.cell._cediton = false; else return;
     if (this.grid._grid_calendarA._last_operation_calendar) {
         this.grid._grid_calendarA._last_operation_calendar = false;
         var z1 = this.grid._grid_calendarA.getFormatedDate(this.grid._dtmask || "%d/%m/%Y");
@@ -13912,7 +14057,7 @@ eXcell_dhxCalendarA.prototype.setValue = function (val) {
     } else {
         this.cell._clearCell = false;
         this.cell.val = new Date(this.grid._grid_calendarA.setFormatedDate((this.grid._dtmask_inc || this.grid._dtmask || "%d/%m/%Y"), val.toString(), null, true));
-        if (this.grid._dtmask_inc)val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val)
+        if (this.grid._dtmask_inc) val = this.grid._grid_calendarA.getFormatedDate((this.grid._dtmask || "%d/%m/%Y"), this.cell.val)
     }
     ;
     if ((this.cell.val == "NaN") || (this.cell.val == "Invalid Date")) {
@@ -13922,18 +14067,19 @@ eXcell_dhxCalendarA.prototype.setValue = function (val) {
     } else
         this.setCValue((val || "").toString(), this.cell.val)
 };
+
 function eXcell_cntr(cell) {
     this.cell = cell;
     this.grid = this.cell.parentNode.grid;
     if (!this.grid._ex_cntr_ready && !this._realfake) {
         this.grid._ex_cntr_ready = true;
-        if (this.grid._h2)this.grid.attachEvent("onOpenEn", function (id) {
+        if (this.grid._h2) this.grid.attachEvent("onOpenEn", function (id) {
             this.resetCounter(cell._cellIndex)
         });
         this.grid.attachEvent("onBeforeSorting", function () {
             var that = this;
             window.setTimeout(function () {
-                if (that._fake && !that._realfake && cell._cellIndex < that._fake._cCount)that._fake.resetCounter(cell._cellIndex); else
+                if (that._fake && !that._realfake && cell._cellIndex < that._fake._cCount) that._fake.resetCounter(cell._cellIndex); else
                     that.resetCounter(cell._cellIndex)
             }, 1)
             return true
@@ -13949,22 +14095,23 @@ function eXcell_cntr(cell) {
         this.cell.style.paddingRight = "2px";
         var cell = this.cell;
         window.setTimeout(function () {
-            if (!cell.parentNode)return;
+            if (!cell.parentNode) return;
             var val = cell.parentNode.rowIndex;
-            if (cell.parentNode.grid.currentPage || val < 0 || cell.parentNode.grid._srnd)val = cell.parentNode.grid.rowsBuffer._dhx_find(cell.parentNode) + 1;
+            if (cell.parentNode.grid.currentPage || val < 0 || cell.parentNode.grid._srnd) val = cell.parentNode.grid.rowsBuffer._dhx_find(cell.parentNode) + 1;
             cell.innerHTML = val;
-            if (cell.parentNode.grid._fake && cell._cellIndex < cell.parentNode.grid._fake._cCount && cell.parentNode.grid._fake.rowsAr[cell.parentNode.idd])cell.parentNode.grid._fake.cells(cell.parentNode.idd, cell._cellIndex).setCValue(val);
+            if (cell.parentNode.grid._fake && cell._cellIndex < cell.parentNode.grid._fake._cCount && cell.parentNode.grid._fake.rowsAr[cell.parentNode.idd]) cell.parentNode.grid._fake.cells(cell.parentNode.idd, cell._cellIndex).setCValue(val);
             cell = null
         }, 100)
     }
 };
 dhtmlXGridObject.prototype.resetCounter = function (ind) {
-    if (this._fake && !this._realfake && ind < this._fake._cCount)this._fake.resetCounter(ind, this.currentPage);
+    if (this._fake && !this._realfake && ind < this._fake._cCount) this._fake.resetCounter(ind, this.currentPage);
     var i = arguments[0] || 0;
-    if (this.currentPage)i = (this.currentPage - 1) * this.rowsBufferOutSize;
-    for (i = 0; i < this.rowsBuffer.length; i++)if (this.rowsBuffer[i].tagName == "TR")this.rowsAr[this.rowsBuffer[i].idd].childNodes[ind].innerHTML = i + 1
+    if (this.currentPage) i = (this.currentPage - 1) * this.rowsBufferOutSize;
+    for (i = 0; i < this.rowsBuffer.length; i++) if (this.rowsBuffer[i].tagName == "TR") this.rowsAr[this.rowsBuffer[i].idd].childNodes[ind].innerHTML = i + 1
 };
 eXcell_cntr.prototype = new eXcell;
+
 function eXcell_link(cell) {
     this.cell = cell;
     this.grid = this.cell.parentNode.grid;
@@ -13974,7 +14121,7 @@ function eXcell_link(cell) {
     this.edit = function () {
     };
     this.getValue = function () {
-        if (this.cell.firstChild.getAttribute)return this.cell.firstChild.innerHTML + "^" + this.cell.firstChild.getAttribute("href")
+        if (this.cell.firstChild.getAttribute) return this.cell.firstChild.innerHTML + "^" + this.cell.firstChild.getAttribute("href")
         else
             return ""
     };
@@ -13985,10 +14132,10 @@ function eXcell_link(cell) {
         }
         ;
         var valsAr = val.split("^");
-        if (valsAr.length == 1)valsAr[1] = ""; else {
+        if (valsAr.length == 1) valsAr[1] = ""; else {
             if (valsAr.length > 1) {
                 valsAr[1] = "href='" + valsAr[1] + "'";
-                if (valsAr.length == 3)valsAr[1] += " target='" + valsAr[2] + "'"; else
+                if (valsAr.length == 3) valsAr[1] += " target='" + valsAr[2] + "'"; else
                     valsAr[1] += " target='_blank'"
             }
         }
@@ -14005,8 +14152,10 @@ eXcell_link.prototype.getContent = function () {
     var z = this.cell.firstChild;
     return ((z && z.tagName) ? z.innerHTML : "")
 };
+
 function dhtmlXLayoutPanel() {
 };
+
 function dhtmlXLayoutObject(base, view, skin) {
     if (!dhtmlXContainer) {
         alert("dhtmlxcontainer.js is missed on the page");
@@ -14017,26 +14166,26 @@ function dhtmlXLayoutObject(base, view, skin) {
     this._autodetectSkin = function () {
         var t = document.createElement("DIV");
         t.className = "dhxlayout_skin_detect";
-        if (document.body.childNodes.length > 0)document.body.insertBefore(t, document.body.childNodes[0]); else document.body.appendChild(t);
+        if (document.body.childNodes.length > 0) document.body.insertBefore(t, document.body.childNodes[0]); else document.body.appendChild(t);
         var w = t.offsetWidth;
         document.body.removeChild(t);
         t = null;
-        if (w == 199)return "dhx_skyblue";
-        if (w == 299)return "dhx_blue";
-        if (w == 399)return "dhx_black";
+        if (w == 199) return "dhx_skyblue";
+        if (w == 299) return "dhx_blue";
+        if (w == 399) return "dhx_black";
         return "dhx_skyblue"
     };
     this.skin = (skin != null ? skin : this._autodetectSkin());
     this.setSkin = function (skin) {
-        if (!this.skinParams[skin])return;
+        if (!this.skinParams[skin]) return;
         this.skin = skin;
         this._CPanelHeight = this.skinParams[this.skin]["cpanel_height"];
         this._collapsedW = this.skinParams[this.skin]["cpanel_collapsed_width"];
         this._collapsedH = this.skinParams[this.skin]["cpanel_collapsed_height"];
         this.tpl.className = "dhtmlxLayoutPolyContainer_" + this.skin;
         this.sizer.className = "dhxLayout_Sizer_" + this.skin;
-        if (this.dhxWins)this.dhxWins.setSkin(this.skin);
-        for (var a in this.polyObj)this.polyObj[a].skin = this.skin;
+        if (this.dhxWins) this.dhxWins.setSkin(this.skin);
+        for (var a in this.polyObj) this.polyObj[a].skin = this.skin;
         this.base.skin = this.skin;
         this._fixIcons();
         this.setSizes()
@@ -14049,8 +14198,8 @@ function dhtmlXLayoutObject(base, view, skin) {
     }
     ;
     if ((base._isWindow == true || base._isCell) && !this.base) {
-        if (base._isCell && base.attachLayout)return base.attachLayout(view, skin);
-        if (base.isWindow)return base.attachLayout(view, skin);
+        if (base._isCell && base.attachLayout) return base.attachLayout(view, skin);
+        if (base.isWindow) return base.attachLayout(view, skin);
         this.base = base
     }
     ;
@@ -14116,8 +14265,8 @@ function dhtmlXLayoutObject(base, view, skin) {
         return null
     };
     this.getIdByIndex = function (ind) {
-        if (ind < 0)return null;
-        if (ind >= this.items.length)return null;
+        if (ind < 0) return null;
+        if (ind >= this.items.length) return null;
         return this.items[ind]._idd
     };
     this.getIndexById = function (id) {
@@ -14135,31 +14284,147 @@ function dhtmlXLayoutObject(base, view, skin) {
     this._minWidth = 40;
     this._minHeight = 40;
     this._CPanelBtnsWidth = 32;
-    this.skinParams = {"glassy_blue": {"hor_sep_height": 4, "ver_sep_width": 4, "cpanel_height": 23, "cpanel_collapsed_width": 7, "cpanel_collapsed_height": (_isFF ? 7 : 8)},
-        "glassy_caramel": {"hor_sep_height": 4, "ver_sep_width": 4, "cpanel_height": 23, "cpanel_collapsed_width": 7, "cpanel_collapsed_height": (_isFF ? 7 : 8)},
-        "glassy_greenapple": {"hor_sep_height": 4, "ver_sep_width": 4, "cpanel_height": 23, "cpanel_collapsed_width": 7, "cpanel_collapsed_height": (_isFF ? 7 : 8)},
-        "glassy_rainy": {"hor_sep_height": 4, "ver_sep_width": 4, "cpanel_height": 23, "cpanel_collapsed_width": 7, "cpanel_collapsed_height": (_isFF ? 7 : 8)},
-        "glassy_raspberries": {"hor_sep_height": 4, "ver_sep_width": 4, "cpanel_height": 23, "cpanel_collapsed_width": 7, "cpanel_collapsed_height": (_isFF ? 7 : 8)},
-        "glassy_yellow": {"hor_sep_height": 4, "ver_sep_width": 4, "cpanel_height": 23, "cpanel_collapsed_width": 7, "cpanel_collapsed_height": (_isFF ? 7 : 8)},
+    this.skinParams = {
+        "glassy_blue": {
+            "hor_sep_height": 4,
+            "ver_sep_width": 4,
+            "cpanel_height": 23,
+            "cpanel_collapsed_width": 7,
+            "cpanel_collapsed_height": (_isFF ? 7 : 8)
+        },
+        "glassy_caramel": {
+            "hor_sep_height": 4,
+            "ver_sep_width": 4,
+            "cpanel_height": 23,
+            "cpanel_collapsed_width": 7,
+            "cpanel_collapsed_height": (_isFF ? 7 : 8)
+        },
+        "glassy_greenapple": {
+            "hor_sep_height": 4,
+            "ver_sep_width": 4,
+            "cpanel_height": 23,
+            "cpanel_collapsed_width": 7,
+            "cpanel_collapsed_height": (_isFF ? 7 : 8)
+        },
+        "glassy_rainy": {
+            "hor_sep_height": 4,
+            "ver_sep_width": 4,
+            "cpanel_height": 23,
+            "cpanel_collapsed_width": 7,
+            "cpanel_collapsed_height": (_isFF ? 7 : 8)
+        },
+        "glassy_raspberries": {
+            "hor_sep_height": 4,
+            "ver_sep_width": 4,
+            "cpanel_height": 23,
+            "cpanel_collapsed_width": 7,
+            "cpanel_collapsed_height": (_isFF ? 7 : 8)
+        },
+        "glassy_yellow": {
+            "hor_sep_height": 4,
+            "ver_sep_width": 4,
+            "cpanel_height": 23,
+            "cpanel_collapsed_width": 7,
+            "cpanel_collapsed_height": (_isFF ? 7 : 8)
+        },
 
 
-        "aqua_dark": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 24, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "aqua_orange": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 24, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "aqua_sky": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 24, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
+        "aqua_dark": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 24,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "aqua_orange": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 24,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "aqua_sky": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 24,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
 
-        "clear_blue": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 26, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "clear_green": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 26, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "clear_silver": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 26, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
+        "clear_blue": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 26,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "clear_green": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 26,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "clear_silver": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 26,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
 
-        "modern_black": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 31, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "modern_blue": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 31, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "modern_red": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 31, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
+        "modern_black": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 31,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "modern_blue": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 31,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "modern_red": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 31,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
 
-        "dhx_black": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 34, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "dhx_blue": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 34, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
-        "dhx_skyblue": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 26, "cpanel_collapsed_width": 18, "cpanel_collapsed_height": 18},
+        "dhx_black": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 34,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "dhx_blue": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 34,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
+        "dhx_skyblue": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 26,
+            "cpanel_collapsed_width": 18,
+            "cpanel_collapsed_height": 18
+        },
 
-        "standard": {"hor_sep_height": 5, "ver_sep_width": 5, "cpanel_height": 28, "cpanel_collapsed_width": 20, "cpanel_collapsed_height": (_isFF ? 20 : 22)}};
+        "standard": {
+            "hor_sep_height": 5,
+            "ver_sep_width": 5,
+            "cpanel_height": 28,
+            "cpanel_collapsed_width": 20,
+            "cpanel_collapsed_height": (_isFF ? 20 : 22)
+        }
+    };
     this._CPanelHeight = this.skinParams[this.skin]["cpanel_height"];
     this._collapsedW = this.skinParams[this.skin]["cpanel_collapsed_width"];
     this._collapsedH = this.skinParams[this.skin]["cpanel_collapsed_height"];
@@ -14171,7 +14436,7 @@ function dhtmlXLayoutObject(base, view, skin) {
     this.tpl.appendChild(bd);
     this.tpl.border = 0;
     this.tplSizes = {};
-    this._effects = {"collapse": false, "resize": false, "highlight": true };
+    this._effects = {"collapse": false, "resize": false, "highlight": true};
     this.sizer = document.createElement("DIV");
     this.sizer.className = "dhxLayout_Sizer_" + this.skin;
     this.sizer.style.display = "none";
@@ -14181,8 +14446,8 @@ function dhtmlXLayoutObject(base, view, skin) {
         that.sizer.style.top = getAbsoluteTop(obj) + "px";
         that.sizer.style.width = obj.offsetWidth + "px";
         that.sizer.style.height = obj.offsetHeight + "px";
-        if (that._sizerML != null)that.sizer.style.marginLeft = that._sizerML + "px";
-        if (that._sizerMT != null)that.sizer.style.marginTop = that._sizerMT + "px";
+        if (that._sizerML != null) that.sizer.style.marginLeft = that._sizerML + "px";
+        if (that._sizerMT != null) that.sizer.style.marginTop = that._sizerMT + "px";
         that.sizer.style.display = "";
         that.sizer.className = "dhxLayout_Sizer_" + that.skin;
         if (obj._dir != null) {
@@ -14394,11 +14659,11 @@ function dhtmlXLayoutObject(base, view, skin) {
                             if (tableDataH[q1][w1] == a && !f) {
                                 f = true;
                                 for (var e1 = 0; e1 < tableDataH[q1].length; e1++) {
-                                    if (tableDataH[q1][e1] != a)tableSeps[a][0]++
+                                    if (tableDataH[q1][e1] != a) tableSeps[a][0]++
                                 }
                                 ;
                                 for (var e1 = 0; e1 < tableDataH.length; e1++) {
-                                    if (tableDataH[e1][w1] != a)tableSeps[a][1]++
+                                    if (tableDataH[e1][w1] != a) tableSeps[a][1]++
                                 }
                             }
                         }
@@ -14963,7 +15228,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         return res
     };
     this._resizeVer = function (e) {
-        if (this._resObj == null || this._anyExpL == null || this._anyExpR == null)return;
+        if (this._resObj == null || this._anyExpL == null || this._anyExpR == null) return;
         if (this._effects["resize"] == false) {
             this._resX = e.clientX;
             var offsetX = e.clientX - this._resXStart;
@@ -15001,22 +15266,22 @@ function dhtmlXLayoutObject(base, view, skin) {
             var newWL = wL + offsetX;
             if (newWL > objL[0]._minW && newWL > this._minWLAlter) {
                 var newWR = wR + wL - newWL;
-                for (var q = 0; q < objL.length; q++)this._setW(objL[q], newWL);
-                for (var q = 0; q < objR.length; q++)this._setW(objR[q], newWR);
+                for (var q = 0; q < objL.length; q++) this._setW(objL[q], newWL);
+                for (var q = 0; q < objR.length; q++) this._setW(objR[q], newWR);
                 this._resX = newX
             }
         } else if (offsetX > 0) {
             var newWR = wR - offsetX;
             if (newWR > objR[0]._minW && newWR > this._minWRAlter) {
                 var newWL = wL + wR - newWR;
-                for (var q = 0; q < objL.length; q++)this._setW(objL[q], newWL);
-                for (var q = 0; q < objR.length; q++)this._setW(objR[q], newWR);
+                for (var q = 0; q < objL.length; q++) this._setW(objL[q], newWL);
+                for (var q = 0; q < objR.length; q++) this._setW(objR[q], newWR);
                 this._resX = newX
             }
         }
     };
     this._resizeHor = function (e) {
-        if (this._resObj == null || this._anyExpT == null || this._anyExpB == null)return;
+        if (this._resObj == null || this._anyExpT == null || this._anyExpB == null) return;
         if (this._effects["resize"] == false) {
             this._resY = e.clientY;
             var offsetY = e.clientY - this._resYStart;
@@ -15054,16 +15319,16 @@ function dhtmlXLayoutObject(base, view, skin) {
             var newHT = hT + offsetY;
             if (newHT > objT[0]._minH + this._minHTAlter) {
                 var newHB = hB + hT - newHT;
-                for (var q = 0; q < objT.length; q++)this._setH(objT[q], newHT);
-                for (var q = 0; q < objB.length; q++)this._setH(objB[q], newHB);
+                for (var q = 0; q < objT.length; q++) this._setH(objT[q], newHT);
+                for (var q = 0; q < objB.length; q++) this._setH(objB[q], newHB);
                 this._resY = newY
             }
         } else if (offsetY > 0) {
             var newHB = hB - offsetY;
             if (newHB > objB[0]._minH + this._minHBAlter) {
                 var newHT = hT + hB - newHB;
-                for (var q = 0; q < objT.length; q++)this._setH(objT[q], newHT);
-                for (var q = 0; q < objB.length; q++)this._setH(objB[q], newHB);
+                for (var q = 0; q < objT.length; q++) this._setH(objT[q], newHT);
+                for (var q = 0; q < objB.length; q++) this._setH(objB[q], newHB);
                 this._resY = newY
             }
         }
@@ -15074,7 +15339,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             document.body.className = String(document.body.className).replace(/dhxCursorWResize/g, "").replace(/dhxCursorNResize/g, "")
         }
         ;
-        if (this._resObj == null)return;
+        if (this._resObj == null) return;
         if (this._effects["resize"] == false) {
             this.sizer.style.display = "none";
             if (this._resObj._dir == "hor") {
@@ -15174,7 +15439,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        for (var q = 0; q < cells.length; q++)cells[q].updateNestedObjects();
+        for (var q = 0; q < cells.length; q++) cells[q].updateNestedObjects();
         this.callEvent("onPanelResizeFinish", [])
     };
     this._showCovers = function () {
@@ -15207,11 +15472,11 @@ function dhtmlXLayoutObject(base, view, skin) {
         }
     };
     this._doOnDoubleClick = function (sep) {
-        if (sep._dblClick == null)return;
-        if (this.polyObj[sep._dblClick] == null)return;
-        if (this.polyObj[sep._dblClick]._noHeader)return;
+        if (sep._dblClick == null) return;
+        if (this.polyObj[sep._dblClick] == null) return;
+        if (this.polyObj[sep._dblClick]._noHeader) return;
         var obj = this.polyObj[sep._dblClick];
-        if (obj.childNodes[0].style.display == "none")return;
+        if (obj.childNodes[0].style.display == "none") return;
         if (obj._collapsed == true) {
             this._doExpand(obj._resize, sep._dblClick, obj._rowData, "hide")
         } else {
@@ -15224,11 +15489,11 @@ function dhtmlXLayoutObject(base, view, skin) {
     };
     this._doOnSelectStart = function (e) {
         e = e || event;
-        if (that._resObj != null)e.returnValue = false
+        if (that._resObj != null) e.returnValue = false
     };
     this._doOnMouseMove = function (e) {
         e = e || event;
-        if (that._resObj != null && that._resFunc != null)that._resFunc(e)
+        if (that._resObj != null && that._resFunc != null) that._resFunc(e)
     };
     this._doOnMouseUp = function () {
         that._resizeStop()
@@ -15243,7 +15508,7 @@ function dhtmlXLayoutObject(base, view, skin) {
     }
     ;
     this._doExpand = function (dir, pId, rowData, mode) {
-        if (rowData.length <= 1)return;
+        if (rowData.length <= 1) return;
         var ind = -1;
         for (var q = 0; q < rowData.length; q++) {
             if (rowData[q] == pId) {
@@ -15251,7 +15516,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        if (ind == -1)return;
+        if (ind == -1) return;
         var anyExp = null;
         for (var q = ind + 1; q < rowData.length; q++) {
             if (anyExp == null) {
@@ -15279,7 +15544,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        if (anyExp == null)return;
+        if (anyExp == null) return;
         if (typeof(anyExp) != "object") {
             anyExp = new Array(anyExp)
         }
@@ -15291,7 +15556,7 @@ function dhtmlXLayoutObject(base, view, skin) {
                 maxSize = availSpace
             }
             ;
-            if (maxSize < this._minWidth)return;
+            if (maxSize < this._minWidth) return;
             var step = Math.round(maxSize / 3)
         } else {
             var availSpace = parseInt(this.polyObj[anyExp[0]].style.height) - this._minHeight;
@@ -15300,7 +15565,7 @@ function dhtmlXLayoutObject(base, view, skin) {
                 maxSize = availSpace
             }
             ;
-            if (maxSize < this._minHeight)return;
+            if (maxSize < this._minHeight) return;
             var step = Math.round(maxSize / 3)
         }
         ;
@@ -15321,7 +15586,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         this._expandEffect(this.polyObj[pId], obj2, maxSize, mode, (this._effects["collapse"] == true ? step : 1000000), dir)
     };
     this._doCollapse = function (dir, pId, rowData, mode) {
-        if (rowData.length <= 1)return;
+        if (rowData.length <= 1) return;
         var ind = -1;
         for (var q = 0; q < rowData.length; q++) {
             if (rowData[q] == pId) {
@@ -15329,7 +15594,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             }
         }
         ;
-        if (ind == -1)return;
+        if (ind == -1) return;
         var anyExp = null;
         for (var q = ind + 1; q < rowData.length; q++) {
             if (anyExp == null) {
@@ -15576,7 +15841,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         cellObj.adjustContent(cellObj.childNodes[0], (cellObj._noHeader ? 0 : this.skinParams[this.skin]["cpanel_height"]))
     };
     this._setWidth = function (pId, width) {
-        if (this.polyObj[pId] == null)return;
+        if (this.polyObj[pId] == null) return;
         if (!Number(width)) return;
         var sep = null;
         for (var q = 0; q < this.sepVer.length; q++) {
@@ -15609,7 +15874,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             var set = this._findDockCellsVer(sep[0]);
             var anyExpL = set[0];
             var anyExpR = set[1];
-            if (anyExpL == null || anyExpR == null)return;
+            if (anyExpL == null || anyExpR == null) return;
             var sumSize = parseInt(this.polyObj[anyExpL[0]].style.width) + parseInt(this.polyObj[anyExpR[0]].style.width);
             if (width < this._minWidth) {
                 width = this._minWidth
@@ -15630,7 +15895,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         }
     };
     this._setHeight = function (pId, height) {
-        if (this.polyObj[pId] == null)return;
+        if (this.polyObj[pId] == null) return;
         if (!Number(height)) return;
         var sep = null;
         for (var q = 0; q < this.sepHor.length; q++) {
@@ -15663,7 +15928,7 @@ function dhtmlXLayoutObject(base, view, skin) {
             var set = this._findDockCellsHor(sep[0]);
             var anyExpT = set[0];
             var anyExpB = set[1];
-            if (anyExpT == null || anyExpB == null)return;
+            if (anyExpT == null || anyExpB == null) return;
             var sumSize = parseInt(this.polyObj[anyExpT[0]].style.height) + parseInt(this.polyObj[anyExpB[0]].style.height);
             if (height < this._minHeight) {
                 height = this._minHeight
@@ -15693,7 +15958,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         }
     };
     this.dockWindow = function (id) {
-        if (!this.dhxWins)return;
+        if (!this.dhxWins) return;
         if (!this.dhxWins.window(this.dhxWinsIdPrefix + id)) return;
         this.dhxWins.window(this.dhxWinsIdPrefix + id).close();
         this.dhxWins.window(this.dhxWinsIdPrefix + id).moveContentTo(this.polyObj[id]);
@@ -15707,13 +15972,13 @@ function dhtmlXLayoutObject(base, view, skin) {
         this.callEvent("onUnDock", [id])
     };
     this._initWindows = function (id) {
-        if (!window.dhtmlXWindows)return;
+        if (!window.dhtmlXWindows) return;
         if (!this.dhxWins) {
             this.dhxWins = new dhtmlXWindows();
             this.dhxWins.setSkin(this.skin);
             this.dhxWins.setImagePath(this.imagePath);
             this.dhxWinsIdPrefix = "";
-            if (!id)return
+            if (!id) return
         }
         ;
         var idd = this.dhxWinsIdPrefix + id;
@@ -15738,8 +16003,8 @@ function dhtmlXLayoutObject(base, view, skin) {
         return (!this.polyObj[pId]._noHeader)
     };
     this.showPanel = function (pId) {
-        if (this.polyObj[pId] == null)return;
-        if (this.polyObj[pId]._collapsed == true)return;
+        if (this.polyObj[pId] == null) return;
+        if (this.polyObj[pId]._collapsed == true) return;
         var bar = this.polyObj[pId].childNodes[0].childNodes[0];
         if (bar._tabbarMode == -2) {
             this.dhxWins.window(bar._win).tabbar._tabZone.style.display = '';
@@ -15747,15 +16012,15 @@ function dhtmlXLayoutObject(base, view, skin) {
             return bar._tabbarMode = -1
         }
         ;
-        if (bar._tabbarMode == -1)return;
+        if (bar._tabbarMode == -1) return;
         bar.style.display = "";
         this.polyObj[pId]._noHeader = false;
         this.polyObj[pId].adjustContent(this.polyObj[pId].childNodes[0], this.skinParams[this.skin]["cpanel_height"]);
         this.polyObj[pId].updateNestedObjects()
     };
     this.hidePanel = function (pId) {
-        if (this.polyObj[pId] == null)return;
-        if (this.polyObj[pId]._collapsed == true)return;
+        if (this.polyObj[pId] == null) return;
+        if (this.polyObj[pId]._collapsed == true) return;
         var bar = this.polyObj[pId].childNodes[0].childNodes[0];
         if (typeof bar._tabbarMode == "undefined") {
             bar.style.display = "none"
@@ -15782,7 +16047,7 @@ function dhtmlXLayoutObject(base, view, skin) {
     };
     this._changeCPanelText = function (pId, text) {
         var layout = that;
-        if (layout.polyObj[pId] == null)return;
+        if (layout.polyObj[pId] == null) return;
         layout.polyObj[pId].childNodes[0].childNodes[0].childNodes[0].innerHTML = text;
         if (that.dhxWins != null) {
             if (that.dhxWins.window(that.dhxWinsIdPrefix + pId) != null) {
@@ -15812,18 +16077,18 @@ function dhtmlXLayoutObject(base, view, skin) {
         return this.menu
     };
     this.detachMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         this.cont.obj.detachMenu();
         this.setSizes();
         this.menu = null
     };
     this.showMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         this.cont.obj.showMenu();
         this.setSizes()
     };
     this.hideMenu = function () {
-        if (!this.menu)return;
+        if (!this.menu) return;
         this.cont.obj.hideMenu();
         this.setSizes()
     };
@@ -15840,18 +16105,18 @@ function dhtmlXLayoutObject(base, view, skin) {
         return this.toolbar
     };
     this.detachToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         this.cont.obj.detachToolbar();
         this.setSizes();
         this.toolbar = null
     };
     this.showToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         this.cont.obj.showToolbar();
         this.setSizes()
     };
     this.hideToolbar = function () {
-        if (!this.toolbar)return;
+        if (!this.toolbar) return;
         this.cont.obj.hideToolbar();
         this.setSizes()
     };
@@ -15867,18 +16132,18 @@ function dhtmlXLayoutObject(base, view, skin) {
         return this.statusbar
     };
     this.detachStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.cont.obj.detachStatusBar();
         this.setSizes();
         this.sb = null
     };
     this.showStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.cont.obj.showStatusBar();
         this.setSizes()
     };
     this.hideStatusBar = function () {
-        if (!this.sb)return;
+        if (!this.sb) return;
         this.cont.obj.hideStatusBar();
         this.setSizes()
     };
@@ -15889,7 +16154,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         this._progressControlGlobal(false)
     };
     this._progressControl = function (id, state) {
-        if (this.polyObj[id] == null)return;
+        if (this.polyObj[id] == null) return;
         if (this.polyObj[id]._progressCover == null) {
             var p1 = document.createElement("DIV");
             p1.className = "dhtmlxLayoutPolyProgress";
@@ -15918,7 +16183,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         this._progressCover[1].style.display = this._progressCover[0].style.display
     };
     this._fixSize = function (pId, width, height) {
-        if (this.polyObj[pId] == null)return;
+        if (this.polyObj[pId] == null) return;
         this.polyObj[pId]._isBlockedWidth = width;
         this.polyObj[pId]._isBlockedHeight = height;
         this._fixSplitters()
@@ -16101,7 +16366,7 @@ function dhtmlXLayoutObject(base, view, skin) {
                     if (typeof(rowData[w]) == "object") {
                         e = w
                     } else {
-                        if (rowData[w] == id)e = w
+                        if (rowData[w] == id) e = w
                     }
                 }
                 ;
@@ -16146,7 +16411,7 @@ function dhtmlXLayoutObject(base, view, skin) {
         return pool
     };
     this.setSizes = function (skipAdjust) {
-        if (this.cont && skipAdjust !== false)this.cont.obj.adjustContent(this.cont.obj, this._mTop, null, null, this._mBottom);
+        if (this.cont && skipAdjust !== false) this.cont.obj.adjustContent(this.cont.obj, this._mTop, null, null, this._mBottom);
         var xw = this.base.offsetParent.offsetWidth - this.base.offsetWidth + (this._baseWFix != null ? this._baseWFix : 0);
         var xh = this.base.offsetParent.offsetHeight - this.base.offsetHeight + (this._baseHFix != null ? this._baseHFix : 0);
         this.base.style.width = parseInt(this.base.style.width) + xw + "px";
@@ -16213,8 +16478,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
         bar._h = null;
         bar.ondblclick = null;
         bar.childNodes[4].onclick = null;
-        for (var r = 0; r < bar.childNodes.length; r++)bar.childNodes[r].onselectstart = null;
-        while (bar.childNodes.length > 0)bar.removeChild(bar.childNodes[0]);
+        for (var r = 0; r < bar.childNodes.length; r++) bar.childNodes[r].onselectstart = null;
+        while (bar.childNodes.length > 0) bar.removeChild(bar.childNodes[0]);
         bar.parentNode.removeChild(bar);
         p._dhxContDestruct();
         p._dhxContDestruct = null;
@@ -16224,8 +16489,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
         p = null
     }
     ;
-    for (var a in this.polyObj)this.polyObj[a] = null;
-    for (var q = 0; q < this.items.length; q++)this.items[q] = null;
+    for (var a in this.polyObj) this.polyObj[a] = null;
+    for (var q = 0; q < this.items.length; q++) this.items[q] = null;
     this.polyObj = null;
     this.items = null;
     var t = this.tpl.childNodes[0];
@@ -16243,7 +16508,7 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
             r.onmousedown = null;
             r.onmouseup = null;
             r.onselectstart = null;
-            while (r.childNodes.length > 0)r.removeChild(r.childNodes[0]);
+            while (r.childNodes.length > 0) r.removeChild(r.childNodes[0]);
             r.parentNode.removeChild(r);
             r = null
         }
@@ -16255,8 +16520,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     t = null;
     this.tpl.parentNode.removeChild(this.tpl);
     this.tpl = null;
-    for (var a in this.sepHor)this.sepHor[a] = null;
-    for (var a in this.sepVer)this.sepVer[a] = null;
+    for (var a in this.sepHor) this.sepHor[a] = null;
+    for (var a in this.sepVer) this.sepVer[a] = null;
     this.sepHor = null;
     this.sepVer = null;
     this._autoHor = null;
@@ -16284,13 +16549,13 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     this.skinParams = null;
     this.tplData = null;
     this.tplSizes = null;
-    if (this.menu)this.menu.unload();
-    if (this.toolbar)this.toolbar.unload();
-    if (this.statusbar)this.statusbar.unload();
+    if (this.menu) this.menu.unload();
+    if (this.toolbar) this.toolbar.unload();
+    if (this.statusbar) this.statusbar.unload();
     this.menu = null;
     this.toolbar = null;
     this.statusbar = null;
-    if (this.sizer.parentNode)this.sizer.parentNode.removeChild(this.sizer);
+    if (this.sizer.parentNode) this.sizer.parentNode.removeChild(this.sizer);
     this.sizer = null;
     this._alterSizes = null;
     this._attachSizer = null;
@@ -16376,10 +16641,10 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     if (this.cont) {
         this.cont.obj._dhxContDestruct();
         this.cont.obj._dhxContDestruct = null;
-        if (this.cont.dhxcont.parentNode)this.cont.dhxcont.parentNode.removeChild(this.cont.dhxcont);
+        if (this.cont.dhxcont.parentNode) this.cont.dhxcont.parentNode.removeChild(this.cont.dhxcont);
         this.cont.dhxcont = null;
         this.cont.setContent = null;
-        if (this.cont.obj.parentNode && removeParent === true)this.cont.obj.parentNode.removeChild(this.cont.obj);
+        if (this.cont.obj.parentNode && removeParent === true) this.cont.obj.parentNode.removeChild(this.cont.obj);
         this.cont.obj = null;
         this.cont = null
     }
@@ -16415,7 +16680,8 @@ dhtmlXLayoutObject.prototype.unload = function (removeParent) {
     this._doOnMouseUp = null;
     that = null
 };
-dhtmlXLayoutObject.prototype.tplData = {"1C": '<layout><autosize hor="a" ver="a" rows="1" cols="1"/><table data="a"/><row><cell obj="a" wh="1,1" resize="ver" neighbors="a"/></row></layout>',
+dhtmlXLayoutObject.prototype.tplData = {
+    "1C": '<layout><autosize hor="a" ver="a" rows="1" cols="1"/><table data="a"/><row><cell obj="a" wh="1,1" resize="ver" neighbors="a"/></row></layout>',
     "2E": '<layout><autosize hor="a;b" ver="b" rows="2" cols="1"/><table data="a;b"/><row><cell obj="a" wh="1,2" resize="ver" neighbors="a;b"/></row><row sep="true"><cell sep="hor" top="a" bottom="b" dblclick="a"/></row><row><cell obj="b" wh="1,2" resize="ver" neighbors="a;b"/></row></layout>',
     "2U": '<layout><autosize hor="b" ver="a;b" rows="1" cols="2"/><table data="a,b"/><row><cell obj="a" wh="2,1" resize="hor" neighbors="a;b"/><cell sep="ver" left="a" right="b"/><cell obj="b" wh="2,1" resize="hor" neighbors="a;b"/></row></layout>',
 
@@ -16436,7 +16702,8 @@ dhtmlXLayoutObject.prototype.tplData = {"1C": '<layout><autosize hor="a" ver="a"
 
     "6I": '<layout><autosize hor="a;e;f" ver="f" rows="3" cols="4"/><table data="a,a,a,a;b,c,d,e;f,f,f,f"/><row><cell obj="a" wh="1,3" resize="ver" neighbors="a;b,c,d,e;f" colspan="7"/></row><row sep="true"><cell sep="hor" top="a" bottom="b,c,d,e;f" dblclick="a" colspan="7"/></row><row><cell obj="b" wh="4,3" resize="hor" neighbors="b;c;d;e"/><cell sep="ver" left="b" right="c;d;e" dblclick="b"/><cell obj="c" wh="4,3" resize="hor" neighbors="b;c;d;e"/><cell sep="ver" left="b;c" right="d;e" dblclick="c"/><cell obj="d" wh="4,3" resize="hor" neighbors="b;c;d;e"/><cell sep="ver" left="b;c;d" right="e" dblclick="d"/><cell obj="e" wh="4,3" resize="hor" neighbors="b;c;d;e"/></row><row sep="true"><cell sep="hor" top="a;b,c,d,e" bottom="f" dblclick="f" colspan="7"/></row><row><cell obj="f" wh="1,3" resize="ver" neighbors="a;b,c,d,e;f" colspan="7"/></row></layout>'
 };
-dhtmlXLayoutObject.prototype._availAutoSize = {"1C_hor": new Array("a"),
+dhtmlXLayoutObject.prototype._availAutoSize = {
+    "1C_hor": new Array("a"),
     "1C_ver": new Array("a"),
     "2E_hor": new Array("a;b"),
     "2E_ver": new Array("a", "b"),
@@ -16470,36 +16737,40 @@ dhtmlXLayoutObject.prototype._availAutoSize = {"1C_hor": new Array("a"),
     "6I_ver": new Array("a", "b;c;d;e", "f")
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXLayoutObject", {_init: function (obj) {
-        return [obj.parent, obj.pattern, obj.skin]
-    },
+    dhtmlx.extend_api("dhtmlXLayoutObject", {
+        _init: function (obj) {
+            return [obj.parent, obj.pattern, obj.skin]
+        },
         image_path: "setImagePath",
         effect: "_effect",
         cells: "_cells",
         autosize: "_autosize"
-    }, {_cells: function (arr) {
-        for (var q = 0; q < arr.length; q++) {
-            var data = arr[q];
-            var cell = this.cells(data.id);
-            if (cell) {
-                if (data.height)cell.setHeight(data.height);
-                if (data.width)cell.setWidth(data.width);
-                if (data.text)cell.setText(data.text);
-                if (data.collapse)cell.collapse();
-                if (data.fix_size)cell.fixSize(data.fix_size[0], data.fix_size[1]);
-                if (data.header === false)cell.hideHeader()
+    }, {
+        _cells: function (arr) {
+            for (var q = 0; q < arr.length; q++) {
+                var data = arr[q];
+                var cell = this.cells(data.id);
+                if (cell) {
+                    if (data.height) cell.setHeight(data.height);
+                    if (data.width) cell.setWidth(data.width);
+                    if (data.text) cell.setText(data.text);
+                    if (data.collapse) cell.collapse();
+                    if (data.fix_size) cell.fixSize(data.fix_size[0], data.fix_size[1]);
+                    if (data.header === false) cell.hideHeader()
+                }
             }
-        }
-    },
+        },
         _autosize: function (arr) {
             this.setAutoSize(arr[0], arr[1])
         },
         _effect: function (data) {
-            if (data.collapse)this.setEffect("collapse", data.collapse);
-            if (data.resize)this.setEffect("resize", data.resize);
-            if (data.highlight)this.setEffect("highlight", data.highlight)
-        }})
+            if (data.collapse) this.setEffect("collapse", data.collapse);
+            if (data.resize) this.setEffect("resize", data.resize);
+            if (data.highlight) this.setEffect("highlight", data.highlight)
+        }
+    })
 })();
+
 function dhtmlXMenuObject(baseId, skin) {
     var main_self = this;
     this.addBaseIdAsContextZone = null;
@@ -16554,7 +16825,7 @@ function dhtmlXMenuObject(baseId, skin) {
             "_countPolygonItems", "setOverflowHeight", "_getRadioImgObj", "_setRadioState", "_radioOnClickHandler",
             "getRadioChecked", "setRadioChecked", "addRadioButton", "_getCheckboxState", "_setCheckboxState", "_readLevel",
             "_updateCheckboxImage", "_checkboxOnClickHandler", "setCheckboxState", "getCheckboxState", "addCheckbox", "serialize");
-        for (var q = 0; q < extMethods.length; q++)this[extMethods[q]] = t;
+        for (var q = 0; q < extMethods.length; q++) this[extMethods[q]] = t;
         extMethods = null
     }
     ;
@@ -16744,7 +17015,7 @@ function dhtmlXMenuObject(baseId, skin) {
             if ((this.sxDacProc != null) && (this.idPull["sxDac_" + id] != null)) {
                 this.idPull["sxDac_" + id]._hide()
             } else {
-                if (this.idPull["polygon_" + id].style.display == "none")return;
+                if (this.idPull["polygon_" + id].style.display == "none") return;
                 this.idPull["polygon_" + id].style.display = "none";
                 if (this.idPull["arrowup_" + id] != null) {
                     this.idPull["arrowup_" + id].style.display = "none"
@@ -16762,21 +17033,21 @@ function dhtmlXMenuObject(baseId, skin) {
                 }
                 ;
                 id = String(id).replace(this.idPrefix, "");
-                if (id == this.topId)id = null;
+                if (id == this.topId) id = null;
                 this.callEvent("onHide", [id])
             }
         }
     };
     this._showPolygon = function (id, openType) {
         var itemCount = this._countVisiblePolygonItems(id);
-        if (itemCount == 0)return;
+        if (itemCount == 0) return;
         var pId = "polygon_" + id;
         if ((this.idPull[pId] != null) && (this.idPull[id] != null)) {
             if (this.menuModeTopLevelTimeout && this.menuMode == "web" && !this.context) {
-                if (!this.idPull[id]._mouseOver && openType == this.dirTopLevel)return
+                if (!this.idPull[id]._mouseOver && openType == this.dirTopLevel) return
             }
             ;
-            if (!this.fixedPosition)this._autoDetectVisibleArea();
+            if (!this.fixedPosition) this._autoDetectVisibleArea();
             var arrUpH = 0;
             var arrDownH = 0;
             var arrowUp = null;
@@ -16784,8 +17055,8 @@ function dhtmlXMenuObject(baseId, skin) {
             if (this.limit > 0 && this.limit < itemCount) {
                 var auId = "arrowup_" + id;
                 var adId = "arrowdown_" + id;
-                if (this.idPull["arrowup_" + id] == null)this._addUpArrow(String(id).replace(this.idPrefix, ""));
-                if (this.idPull["arrowdown_" + id] == null)this._addDownArrow(String(id).replace(this.idPrefix, ""));
+                if (this.idPull["arrowup_" + id] == null) this._addUpArrow(String(id).replace(this.idPrefix, ""));
+                if (this.idPull["arrowdown_" + id] == null) this._addDownArrow(String(id).replace(this.idPrefix, ""));
                 arrowUp = this.idPull["arrowup_" + id];
                 arrowUp.style.visibility = "hidden";
                 arrowUp.style.display = "";
@@ -16888,7 +17159,7 @@ function dhtmlXMenuObject(baseId, skin) {
             if (y + h > my && this.menuY2 != null) {
                 y = srcY + srcH - h + 2;
                 if (this.itemPull[id] != null && !this.context) {
-                    if (this.itemPull[id]["parent"] == this.idPrefix + this.topId)y = y - this.base.offsetHeight
+                    if (this.itemPull[id]["parent"] == this.idPrefix + this.topId) y = y - this.base.offsetHeight
                 }
             }
             ;
@@ -16930,7 +17201,7 @@ function dhtmlXMenuObject(baseId, skin) {
                 }
                 ;
                 id = String(id).replace(this.idPrefix, "");
-                if (id == this.topId)id = null;
+                if (id == this.topId) id = null;
                 this.callEvent("onShow", [id])
             }
         }
@@ -17115,14 +17386,14 @@ function dhtmlXMenuObject(baseId, skin) {
     this._doOnLoad = function () {
     };
     this.loadXML = function (xmlFile, onLoadFunction) {
-        if (onLoadFunction)this._doOnLoad = function () {
+        if (onLoadFunction) this._doOnLoad = function () {
             onLoadFunction()
         };
         this.callEvent("onXLS", []);
         this._xmlLoader.loadXML(xmlFile)
     };
     this.loadXMLString = function (xmlString, onLoadFunction) {
-        if (onLoadFunction)this._doOnLoad = function () {
+        if (onLoadFunction) this._doOnLoad = function () {
             onLoadFunction()
         };
         this._xmlLoader.loadXMLString(xmlString)
@@ -17254,7 +17525,7 @@ function dhtmlXMenuObject(baseId, skin) {
             var t = this.getXMLTopNode("menu");
             main_self._buildMenu(t, null);
             main_self.init();
-            if (!main_self.context)main_self._redistribTopLevelPositions();
+            if (!main_self.context) main_self._redistribTopLevelPositions();
             main_self.callEvent("onXLE", []);
             main_self._doOnLoad()
         }
@@ -17278,20 +17549,20 @@ function dhtmlXMenuObject(baseId, skin) {
     };
     this.idPrefix = this._genStr(12);
     dhtmlxEvent(document.body, "click", function (e) {
-        if (main_self._unloaded)return;
+        if (main_self._unloaded) return;
         if (main_self.context) {
             e = e || event;
             if (!_isOpera) {
-                if (main_self.contextAutoHide)main_self._hideContextMenu()
+                if (main_self.contextAutoHide) main_self._hideContextMenu()
             } else {
-                if (main_self.contextAutoHide && !e.ctrlKey)main_self._hideContextMenu()
+                if (main_self.contextAutoHide && !e.ctrlKey) main_self._hideContextMenu()
             }
         } else {
             main_self._clearAndHide()
         }
     });
     dhtmlxEvent(document.body, "contextmenu", function (e) {
-        if (main_self._unloaded)return;
+        if (main_self._unloaded) return;
         e = e || event;
         var t = (e.srcElement || e.target).className;
         if (t.search("dhtmlxMenu") != -1 && t.search("SubLevelArea") != -1) return;
@@ -17303,7 +17574,7 @@ function dhtmlXMenuObject(baseId, skin) {
             }
         }
         ;
-        if (toHide)main_self.hideContextMenu()
+        if (toHide) main_self.hideContextMenu()
     });
     this._UID = this._genStr(32);
     dhtmlxMenuObjectLiveInstances[this._UID] = this;
@@ -17388,7 +17659,7 @@ dhtmlXMenuObject.prototype._updateItemComplexState = function (id, state, over) 
         }
         ;
         if (this.dLoad && (this.itemPull[id]["loaded"] == "get") && this.loaderIcon) {
-            if (arrowObj.className != "dhtmlxMenu_SubLevelArea_Item_Arrow_Loading")arrowObj.className = "dhtmlxMenu_SubLevelArea_Item_Arrow_Loading"
+            if (arrowObj.className != "dhtmlxMenu_SubLevelArea_Item_Arrow_Loading") arrowObj.className = "dhtmlxMenu_SubLevelArea_Item_Arrow_Loading"
         } else {
             var genName = "arrow" + (this._rtl ? "r" : "l") + "_" + (this.itemPull[id]["state"] == "enabled" ? (over ? "over" : "en") : "dis");
             arrowObj.className = "dhtmlxMenu_SubLevelArea_Item_Arrow " + genName
@@ -17408,7 +17679,7 @@ dhtmlXMenuObject.prototype._getItemLevelType = function (id) {
     return (this.itemPull[this.idPrefix + id]["parent"] == this.idPrefix + this.topId ? "TopLevel" : "SubLevelArea")
 };
 dhtmlXMenuObject.prototype._redistribTopLevelPositions = function () {
-    if (this.context)return;
+    if (this.context) return;
     var w = this._topLevelOffsetLeft;
     if (this._align == "left") {
         for (var q = 0; q < this.base.childNodes.length; q++) {
@@ -17469,17 +17740,17 @@ dhtmlXMenuObject.prototype._initTopLevelMenu = function () {
     } else {
         var m = this._getMenuNodes(this.idPrefix + this.topId);
         for (var q = 0; q < m.length; q++) {
-            if (this.itemPull[m[q]]["type"] == "item")this._renderToplevelItem(m[q], null);
-            if (this.itemPull[m[q]]["type"] == "separator")this._renderSeparator(m[q], null)
+            if (this.itemPull[m[q]]["type"] == "item") this._renderToplevelItem(m[q], null);
+            if (this.itemPull[m[q]]["type"] == "separator") this._renderSeparator(m[q], null)
         }
     }
 };
 dhtmlXMenuObject.prototype._attachEvents = function () {
     var main_self = this;
     dhtmlxEvent(document.body, "click", function (e) {
-        if (main_self._unloaded)return;
+        if (main_self._unloaded) return;
         e = e || event;
-        if (_isOpera && e.ctrlKey == true)return;
+        if (_isOpera && e.ctrlKey == true) return;
         if (main_self._isContextMenuVisible() && main_self.contextAutoHide) main_self._hideContextMenu()
     })
 };
@@ -17835,7 +18106,7 @@ dhtmlXMenuObject.prototype.addContextZone = function (zoneId) {
         zoneExists = zoneExists || (a == zoneId) || (this.contextZones[a] == zone)
     }
     ;
-    if (zoneExists == true)return false;
+    if (zoneExists == true) return false;
     this.contextZones[zoneId] = zone;
     var main_self = this;
     if (_isOpera) {
@@ -17899,18 +18170,18 @@ dhtmlXMenuObject.prototype.isContextZone = function (zoneId) {
     return isZone
 };
 dhtmlXMenuObject.prototype._isContextMenuVisible = function () {
-    if (this.idPull["polygon_" + this.idPrefix + this.topId] == null)return false;
+    if (this.idPull["polygon_" + this.idPrefix + this.topId] == null) return false;
     return (this.idPull["polygon_" + this.idPrefix + this.topId].style.display == "")
 };
 dhtmlXMenuObject.prototype._showContextMenu = function (x, y, zoneId) {
-    if (this.idPull["polygon_" + this.idPrefix + this.topId] == null)return false;
+    if (this.idPull["polygon_" + this.idPrefix + this.topId] == null) return false;
     window.clearTimeout(this.menuTimeoutHandler);
     this.idPull[this.idPrefix + this.topId] = new Array(x, y);
     this._showPolygon(this.idPrefix + this.topId, "bottom");
     this.callEvent("onContextMenu", [zoneId])
 };
 dhtmlXMenuObject.prototype._hideContextMenu = function () {
-    if (this.idPull["polygon_" + this.idPrefix + this.topId] == null)return false;
+    if (this.idPull["polygon_" + this.idPrefix + this.topId] == null) return false;
     this._clearAndHide();
     this._hidePolygon(this.idPrefix + this.topId);
     this.zInd = this.zIndInit
@@ -17945,7 +18216,7 @@ dhtmlXMenuObject.prototype.hideContextMenu = function () {
     this._hideContextMenu()
 };
 dhtmlXMenuObject.prototype._autoDetectVisibleArea = function () {
-    if (this._isVisibleArea)return;
+    if (this._isVisibleArea) return;
     this.menuX1 = document.body.scrollLeft;
     this.menuX2 = this.menuX1 + (window.innerWidth || document.body.clientWidth);
     this.menuY1 = Math.max((_isIE ? document.documentElement : document.getElementsByTagName("html")[0]).scrollTop, document.body.scrollTop);
@@ -18023,13 +18294,13 @@ dhtmlXMenuObject.prototype.addNewChild = function (parentId, pos, itemId, itemTe
             parentId = this.topId
         } else {
             this.addNewSibling(parentId, itemId, itemText, disabled, imgEnabled, imgDisabled);
-            if (pos != null)this.setItemPosition(itemId, pos);
+            if (pos != null) this.setItemPosition(itemId, pos);
             return
         }
     }
     ;
     itemId = this.idPrefix + (itemId != null ? itemId : this._genStr(24));
-    if (this.setHotKey)this.setHotKey(parentId, "");
+    if (this.setHotKey) this.setHotKey(parentId, "");
     parentId = this.idPrefix + parentId;
     this._addItemIntoGlobalStrorage(itemId, parentId, itemText, "item", disabled, imgEnabled, imgDisabled);
     if (this.idPull["polygon_" + parentId] == null) {
@@ -18040,7 +18311,8 @@ dhtmlXMenuObject.prototype.addNewChild = function (parentId, pos, itemId, itemTe
     this._redefineComplexState(parentId)
 };
 dhtmlXMenuObject.prototype._addItemIntoGlobalStrorage = function (itemId, itemParentId, itemText, itemType, disabled, img, imgDis) {
-    var item = {id: itemId,
+    var item = {
+        id: itemId,
         title: itemText,
         imgen: (img != null ? img : ""),
         imgdis: (imgDis != null ? imgDis : ""),
@@ -18049,7 +18321,8 @@ dhtmlXMenuObject.prototype._addItemIntoGlobalStrorage = function (itemId, itemPa
         parent: itemParentId,
         complex: false,
         hotkey: "",
-        tip: ""};
+        tip: ""
+    };
     this.itemPull[item.id] = item
 };
 dhtmlXMenuObject.prototype._addSubMenuPolygon = function (id, parentId) {
@@ -18126,7 +18399,7 @@ dhtmlXMenuObject.prototype._renderSublevelItem = function (id, pos) {
     ;
     if (j_icon.length > 0) {
         var tp = this.itemPull[id]["type"];
-        if (tp == "checkbox" || tp == "radio")j_icon = "<div id='image_" + this.itemPull[id]["id"] + "' class='dhtmlxMenu_SubLevelArea_Item_Icon " + j_icon + "'></div>";
+        if (tp == "checkbox" || tp == "radio") j_icon = "<div id='image_" + this.itemPull[id]["id"] + "' class='dhtmlxMenu_SubLevelArea_Item_Icon " + j_icon + "'></div>";
         if (!(tp == "checkbox" || tp == "radio")) j_icon = "<div id='image_" + this.itemPull[id]["id"] + "' class='dhtmlxMenu_SubLevelArea_Item_Icon' style='background-image:url(\"" + this.imagePath + j_icon + "\");'></div>"
     }
     ;
@@ -18209,7 +18482,7 @@ dhtmlXMenuObject.prototype._renderSublevelItem = function (id, pos) {
 };
 dhtmlXMenuObject.prototype._renderSeparator = function (id, pos) {
     var level = (this.context ? "SubLevelArea" : (this.itemPull[id]["parent"] == this.idPrefix + this.topId ? "TopLevel" : "SubLevelArea"));
-    if (level == "topLevel" && this.context)return;
+    if (level == "topLevel" && this.context) return;
     var main_self = this;
     var k = document.createElement("DIV");
     k.id = "separator_" + id;
@@ -18295,7 +18568,7 @@ dhtmlXMenuObject.prototype.unload = function () {
         el.onclick = null;
         el.onselectstart = null;
         el.oncontextmenu = null;
-        if (el.parentNode)el.parentNode.removeChild(el);
+        if (el.parentNode) el.parentNode.removeChild(el);
         el = null;
         obj[a] = null;
         try {
@@ -18305,7 +18578,7 @@ dhtmlXMenuObject.prototype.unload = function () {
     }
     ;
     this.idPull = null;
-    for (var a in this.itemPull)this.itemPull[a] = null;
+    for (var a in this.itemPull) this.itemPull[a] = null;
     this.itemPull = null;
     if (this.base != null) {
         this.base.className = "";
@@ -18328,7 +18601,7 @@ dhtmlXMenuObject.prototype.unload = function () {
         "_addItemIntoGlobalStrorage", "_addSubMenuPolygon", "_renderSublevelPolygon", "_renderSublevelItem", "clearAll",
         "_renderSeparator", "addNewSeparator", "attachEvent", "callEvent", "checkEvent", "eventCatcher", "detachEvent",
         "dhx_Event", "unload", "_hideContextMenu", "items", "radio", "dacCycles", "dacCyclesIE");
-    for (var q = 0; q < basicMethods.length; q++)this[basicMethods[q]] = null;
+    for (var q = 0; q < basicMethods.length; q++) this[basicMethods[q]] = null;
     basicMethods = null;
     var extMethods = new Array("setItemEnabled", "setItemDisabled", "isItemEnabled", "_changeItemState", "getItemText", "setItemText",
         "loadFromHTML", "hideItem", "showItem", "isItemHidden", "_changeItemVisible", "setUserData", "getUserData",
@@ -18340,7 +18613,7 @@ dhtmlXMenuObject.prototype.unload = function () {
         "_countPolygonItems", "setOverflowHeight", "_getRadioImgObj", "_setRadioState", "_radioOnClickHandler", "userData",
         "getRadioChecked", "setRadioChecked", "addRadioButton", "_getCheckboxState", "_setCheckboxState", "_readLevel",
         "_updateCheckboxImage", "_checkboxOnClickHandler", "setCheckboxState", "getCheckboxState", "addCheckbox", "serialize");
-    for (var q = 0; q < extMethods.length; q++)this[extMethods[q]] = null;
+    for (var q = 0; q < extMethods.length; q++) this[extMethods[q]] = null;
     extMethods = null;
     this.extendedModule = null;
     this._unloaded = true;
@@ -18349,9 +18622,10 @@ dhtmlXMenuObject.prototype.unload = function () {
 };
 var dhtmlxMenuObjectLiveInstances = {};
 (function () {
-    dhtmlx.extend_api("dhtmlXMenuObject", {_init: function (obj) {
-        return [obj.parent, obj.skin]
-    },
+    dhtmlx.extend_api("dhtmlXMenuObject", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin]
+        },
         align: "setAlign",
         top_text: "setTopText",
         context: "renderAsContextMenu",
@@ -18363,21 +18637,23 @@ var dhtmlxMenuObjectLiveInstances = {};
         xml: "loadXML",
         items: "items",
         overflow: "setOverflowHeight"
-    }, {items: function (arr, parent) {
-        var pos = 100000;
-        var lastItemId = null;
-        for (var i = 0; i < arr.length; i++) {
-            var item = arr[i];
-            if (item.type == "separator") {
-                this.addNewSeparator(lastItemId, pos, item.id);
-                lastItemId = item.id
-            } else {
-                this.addNewChild(parent, pos, item.id, item.text, item.disabled, item.img, item.img_disabled);
-                lastItemId = item.id;
-                if (item.items)this.items(item.items, item.id)
+    }, {
+        items: function (arr, parent) {
+            var pos = 100000;
+            var lastItemId = null;
+            for (var i = 0; i < arr.length; i++) {
+                var item = arr[i];
+                if (item.type == "separator") {
+                    this.addNewSeparator(lastItemId, pos, item.id);
+                    lastItemId = item.id
+                } else {
+                    this.addNewChild(parent, pos, item.id, item.text, item.disabled, item.img, item.img_disabled);
+                    lastItemId = item.id;
+                    if (item.items) this.items(item.items, item.id)
+                }
             }
         }
-    }})
+    })
 })();
 dhtmlXMenuObject.prototype.extendedModule = "DHXMENUEXT";
 dhtmlXMenuObject.prototype.setItemEnabled = function (id) {
@@ -18460,12 +18736,12 @@ dhtmlXMenuObject.prototype.isItemHidden = function (id) {
 };
 dhtmlXMenuObject.prototype._changeItemVisible = function (id, visible) {
     itemId = this.idPrefix + id;
-    if (this.itemPull[itemId] == null)return;
+    if (this.itemPull[itemId] == null) return;
     if (this.itemPull[itemId]["type"] == "separator") {
         itemId = "separator_" + itemId
     }
     ;
-    if (this.idPull[itemId] == null)return;
+    if (this.idPull[itemId] == null) return;
     this.idPull[itemId].style.display = (visible ? "" : "none");
     if (this._getItemLevelType(id) == "TopLevel") {
         this._redistribTopLevelPositions()
@@ -18480,7 +18756,7 @@ dhtmlXMenuObject.prototype.getUserData = function (id, name) {
     return (this.userData[this.idPrefix + id + "_" + name] != null ? this.userData[this.idPrefix + id + "_" + name] : null)
 };
 dhtmlXMenuObject.prototype.setOpenMode = function (mode) {
-    if (mode == "win" || mode == "web")this.menuMode = mode; else this.menuMode == "web"
+    if (mode == "win" || mode == "web") this.menuMode = mode; else this.menuMode == "web"
 };
 dhtmlXMenuObject.prototype.setWebModeTimeout = function (tm) {
     this.menuTimeoutMsec = (!isNaN(tm) ? tm : 400)
@@ -18493,7 +18769,7 @@ dhtmlXMenuObject.prototype.enableDynamicLoading = function (url, icon) {
     this.init()
 };
 dhtmlXMenuObject.prototype._updateLoaderIcon = function (id, state) {
-    if (this.idPull[id] == null)return;
+    if (this.idPull[id] == null) return;
     for (var q = 0; q < this.idPull[id].childNodes.length; q++) {
         if (String(this.idPull[id].childNodes[q].tagName).toLowerCase() == "div") {
             if (this.idPull[id].childNodes[q].className == "dhtmlxMenu_SubLevelArea_Item_Arrow_Loading") {
@@ -18516,7 +18792,7 @@ dhtmlXMenuObject.prototype.getItemImage = function (id) {
     return imgs
 };
 dhtmlXMenuObject.prototype.setItemImage = function (id, img, imgDis) {
-    if (this.itemPull[this.idPrefix + id]["type"] != "item")return;
+    if (this.itemPull[this.idPrefix + id]["type"] != "item") return;
     this.itemPull[this.idPrefix + id]["imgen"] = img;
     this.itemPull[this.idPrefix + id]["imgdis"] = imgDis;
     this._updateItemImage(id, this._getItemLevelType(id));
@@ -18551,15 +18827,15 @@ dhtmlXMenuObject.prototype.setTooltip = function (id, tip) {
     this.itemPull[id]["tip"] = tip
 };
 dhtmlXMenuObject.prototype.getTooltip = function (id) {
-    if (this.itemPull[this.idPrefix + id] == null)return null;
+    if (this.itemPull[this.idPrefix + id] == null) return null;
     return this.itemPull[this.idPrefix + id]["tip"]
 };
 dhtmlXMenuObject.prototype.setHotKey = function (id, hkey) {
     id = this.idPrefix + id;
     if (!(this.itemPull[id] != null && this.idPull[id] != null)) return;
-    if (this.itemPull[id]["parent"] == this.idPrefix + this.topId && !this.context)return;
-    if (this.itemPull[id]["complex"])return;
-    if (this.itemPull[id]["type"] != "item")return;
+    if (this.itemPull[id]["parent"] == this.idPrefix + this.topId && !this.context) return;
+    if (this.itemPull[id]["complex"]) return;
+    if (this.itemPull[id]["type"] != "item") return;
     var hkObj = null;
     for (var q = 0; q < this.idPull[id].childNodes.length; q++) {
         if (this.idPull[id].childNodes[q].tagName == "DIV" && this.idPull[id].childNodes[q].className == "dhtmlxMenu_SubLevelArea_Item_HotKey") {
@@ -18586,14 +18862,14 @@ dhtmlXMenuObject.prototype.setHotKey = function (id, hkey) {
     }
 };
 dhtmlXMenuObject.prototype.getHotKey = function (id) {
-    if (this.itemPull[this.idPrefix + id] == null)return null;
+    if (this.itemPull[this.idPrefix + id] == null) return null;
     return this.itemPull[this.idPrefix + id]["hotkey"]
 };
 dhtmlXMenuObject.prototype.setItemSelected = function (id) {
-    if (this.itemPull[this.idPrefix + id] == null)return null
+    if (this.itemPull[this.idPrefix + id] == null) return null
 };
 dhtmlXMenuObject.prototype.setTopText = function (text) {
-    if (this.context)return;
+    if (this.context) return;
     if (this._topText == null) {
         this._topText = document.createElement("DIV");
         this._topText.className = "dhtmlxMenu_TopLevel_Text_" + (this._rtl ? "left" : (this._align == "left" ? "right" : "left"));
@@ -18603,7 +18879,7 @@ dhtmlXMenuObject.prototype.setTopText = function (text) {
     this._topText.innerHTML = text
 };
 dhtmlXMenuObject.prototype.setRTL = function (state) {
-    if (this._rtl == state)return;
+    if (this._rtl == state) return;
     this.setAlign("left");
     this._rtl = state;
     if (!this.context && this.base != null) {
@@ -18642,21 +18918,21 @@ dhtmlXMenuObject.prototype.setRTL = function (state) {
     this._redistribTopLevelPositions()
 };
 dhtmlXMenuObject.prototype.setAlign = function (align) {
-    if (this._align == align)return;
+    if (this._align == align) return;
     if (align == "left" || align == "right") {
         this.setRTL(false);
         this._align = align;
-        if (this._topText != null)this._topText.className = "dhtmlxMenu_TopLevel_Text_" + (this._align == "left" ? "right" : "left");
+        if (this._topText != null) this._topText.className = "dhtmlxMenu_TopLevel_Text_" + (this._align == "left" ? "right" : "left");
         this._redistribTopLevelPositions()
     }
 };
 dhtmlXMenuObject.prototype.setHref = function (itemId, href, target) {
-    if (this.itemPull[this.idPrefix + itemId] == null)return;
+    if (this.itemPull[this.idPrefix + itemId] == null) return;
     this.itemPull[this.idPrefix + itemId]["href_link"] = href;
-    if (target != null)this.itemPull[this.idPrefix + itemId]["href_target"] = target
+    if (target != null) this.itemPull[this.idPrefix + itemId]["href_target"] = target
 };
 dhtmlXMenuObject.prototype.clearHref = function (itemId) {
-    if (this.itemPull[this.idPrefix + itemId] == null)return;
+    if (this.itemPull[this.idPrefix + itemId] == null) return;
     delete this.itemPull[this.idPrefix + itemId]["href_link"];
     delete this.itemPull[this.idPrefix + itemId]["href_target"]
 };
@@ -18726,7 +19002,7 @@ dhtmlXMenuObject.prototype._addUpArrow = function (id) {
         }
         ;
         main_self._clearAllSelectedSubItemsInPolygon(this.pId);
-        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowUp_Disabled")return;
+        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowUp_Disabled") return;
         this.className = "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowUp_Over";
         this.over = true;
         main_self._canScrollUp = true;
@@ -18742,7 +19018,7 @@ dhtmlXMenuObject.prototype._addUpArrow = function (id) {
         ;
         this.over = false;
         main_self._canScrollUp = false;
-        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowUp_Disabled")return;
+        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowUp_Disabled") return;
         this.className = "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowUp";
         window.clearTimeout(main_self._scrollUpTM)
     };
@@ -18780,7 +19056,7 @@ dhtmlXMenuObject.prototype._addDownArrow = function (id) {
         }
         ;
         main_self._clearAllSelectedSubItemsInPolygon(this.pId);
-        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowDown_Disabled")return;
+        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowDown_Disabled") return;
         this.className = "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowDown_Over";
         this.over = true;
         main_self._canScrollDown = true;
@@ -18796,7 +19072,7 @@ dhtmlXMenuObject.prototype._addDownArrow = function (id) {
         ;
         this.over = false;
         main_self._canScrollDown = false;
-        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowDown_Disabled")return;
+        if (this.className == "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowDown_Disabled") return;
         this.className = "dhtmlxMenu_" + main_self.skin + "_SubLevelArea_ArrowDown";
         window.clearTimeout(main_self._scrollDownTM)
     };
@@ -18824,7 +19100,7 @@ dhtmlXMenuObject.prototype._removeArrow = function (fullId) {
     arrow.onmouseover = null;
     arrow.onmouseout = null;
     arrow.onclick = null;
-    if (arrow.parentNode)arrow.parentNode.removeChild(arrow);
+    if (arrow.parentNode) arrow.parentNode.removeChild(arrow);
     arrow = null;
     this.idPull[fullId] = null;
     try {
@@ -18833,7 +19109,7 @@ dhtmlXMenuObject.prototype._removeArrow = function (fullId) {
     }
 };
 dhtmlXMenuObject.prototype._isArrowExists = function (id) {
-    if (this.idPull["arrowup_" + id] != null && this.idPull["arrowdown_" + id] != null)return true;
+    if (this.idPull["arrowup_" + id] != null && this.idPull["arrowdown_" + id] != null) return true;
     return false
 };
 dhtmlXMenuObject.prototype._doScrollUp = function (id, checkArrows) {
@@ -18901,7 +19177,7 @@ dhtmlXMenuObject.prototype._countPolygonItems = function (id) {
     return count
 };
 dhtmlXMenuObject.prototype.setOverflowHeight = function (itemsNum) {
-    if (this.limit == 0 && itemsNum <= 0)return;
+    if (this.limit == 0 && itemsNum <= 0) return;
     this._clearAndHide();
     if (this.limit >= 0 && itemsNum > 0) {
         this.limit = itemsNum;
@@ -18926,7 +19202,7 @@ dhtmlXMenuObject.prototype._getRadioImgObj = function (id) {
     var imgObj = null;
     for (var q = 0; q < this.idPull[this.idPrefix + id].childNodes.length; q++) {
         var node = this.idPull[this.idPrefix + id].childNodes[q];
-        if (node.id != null)if (node.id == "image_" + this.idPrefix + id)imgObj = node
+        if (node.id != null) if (node.id == "image_" + this.idPrefix + id) imgObj = node
     }
     ;
     return imgObj
@@ -18961,14 +19237,14 @@ dhtmlXMenuObject.prototype.getRadioChecked = function (group) {
         var imgObj = this._getRadioImgObj(itemId);
         if (imgObj != null) {
             var checked = (imgObj.className).match(/rdbt_1$/gi);
-            if (checked != null)id = itemId
+            if (checked != null) id = itemId
         }
     }
     ;
     return id
 };
 dhtmlXMenuObject.prototype.setRadioChecked = function (group, id) {
-    if (this.radio[group] == null)return;
+    if (this.radio[group] == null) return;
     for (var q = 0; q < this.radio[group].length; q++) {
         var itemId = this.radio[group][q].replace(this.idPrefix, "");
         this._setRadioState(itemId, (itemId == id))
@@ -18977,8 +19253,8 @@ dhtmlXMenuObject.prototype.setRadioChecked = function (group, id) {
 dhtmlXMenuObject.prototype.addRadioButton = function (mode, nextToId, pos, itemId, itemText, group, state, disabled) {
     if (this.context && nextToId == this.topId) {
     } else {
-        if (this.itemPull[this.idPrefix + nextToId] == null)return;
-        if (mode == "child" && this.itemPull[this.idPrefix + nextToId]["type"] != "item")return
+        if (this.itemPull[this.idPrefix + nextToId] == null) return;
+        if (mode == "child" && this.itemPull[this.idPrefix + nextToId]["type"] != "item") return
     }
     ;
     var id = this.idPrefix + (itemId != null ? itemId : this._genStr(24));
@@ -19006,25 +19282,25 @@ dhtmlXMenuObject.prototype.addRadioButton = function (mode, nextToId, pos, itemI
     }
     ;
     this.radio[gr][this.radio[gr].length] = id;
-    if (state == true)this.setRadioChecked(gr, String(id).replace(this.idPrefix, ""))
+    if (state == true) this.setRadioChecked(gr, String(id).replace(this.idPrefix, ""))
 };
 dhtmlXMenuObject.prototype._getCheckboxState = function (id) {
-    if (this.itemPull[this.idPrefix + id] == null)return null;
+    if (this.itemPull[this.idPrefix + id] == null) return null;
     return this.itemPull[this.idPrefix + id]["checked"]
 };
 dhtmlXMenuObject.prototype._setCheckboxState = function (id, state) {
-    if (this.itemPull[this.idPrefix + id] == null)return;
+    if (this.itemPull[this.idPrefix + id] == null) return;
     this.itemPull[this.idPrefix + id]["checked"] = state
 };
 dhtmlXMenuObject.prototype._updateCheckboxImage = function (id) {
-    if (this.idPull[this.idPrefix + id] == null)return;
+    if (this.idPull[this.idPrefix + id] == null) return;
     this.itemPull[this.idPrefix + id]["imgen"] = "chbx_" + (this._getCheckboxState(id) ? "1" : "0");
     this.itemPull[this.idPrefix + id]["imgdis"] = "chbxdis_" + (this._getCheckboxState(id) ? "1" : "0");
     this.idPull[this.idPrefix + id].childNodes[0].className = "dhtmlxMenu_SubLevelArea_Item_Icon " + (this.itemPull[this.idPrefix + id]["state"] == "enabled" ? this.itemPull[this.idPrefix + id]["imgen"] : this.itemPull[this.idPrefix + id]["imgdis"])
 };
 dhtmlXMenuObject.prototype._checkboxOnClickHandler = function (id, type, casState) {
     if (type.charAt(1) == "d") return;
-    if (this.itemPull[this.idPrefix + id] == null)return;
+    if (this.itemPull[this.idPrefix + id] == null) return;
     var state = this._getCheckboxState(id);
     if (this.checkEvent("onCheckboxClick")) {
         if (this.callEvent("onCheckboxClick", [id, state, this.contextMenuZoneId, casState])) {
@@ -19046,8 +19322,8 @@ dhtmlXMenuObject.prototype.getCheckboxState = function (id) {
 dhtmlXMenuObject.prototype.addCheckbox = function (mode, nextToId, pos, itemId, itemText, state, disabled) {
     if (this.context && nextToId == this.topId) {
     } else {
-        if (this.itemPull[this.idPrefix + nextToId] == null)return;
-        if (mode == "child" && this.itemPull[this.idPrefix + nextToId]["type"] != "item")return
+        if (this.itemPull[this.idPrefix + nextToId] == null) return;
+        if (mode == "child" && this.itemPull[this.idPrefix + nextToId]["type"] != "item") return
     }
     ;
     var img = "chbx_" + (state ? "1" : "0");
@@ -19083,15 +19359,15 @@ dhtmlXMenuObject.prototype._readLevel = function (parentId) {
             var itemText = (this.itemPull[a]["title"] != "" ? ' text="' + this.itemPull[a]["title"] + '"' : "");
             var itemState = "";
             if (this.itemPull[a]["type"] == "item") {
-                if (this.itemPull[a]["imgen"] != "")imgEn = ' img="' + this.itemPull[a]["imgen"] + '"';
-                if (this.itemPull[a]["imgdis"] != "")imgDis = ' imgdis="' + this.itemPull[a]["imgdis"] + '"';
-                if (this.itemPull[a]["hotkey"] != "")hotKey = '<hotkey>' + this.itemPull[a]["hotkey"] + '</hotkey>'
+                if (this.itemPull[a]["imgen"] != "") imgEn = ' img="' + this.itemPull[a]["imgen"] + '"';
+                if (this.itemPull[a]["imgdis"] != "") imgDis = ' imgdis="' + this.itemPull[a]["imgdis"] + '"';
+                if (this.itemPull[a]["hotkey"] != "") hotKey = '<hotkey>' + this.itemPull[a]["hotkey"] + '</hotkey>'
             }
             ;
             if (this.itemPull[a]["type"] == "separator") {
                 itemType = ' type="separator"'
             } else {
-                if (this.itemPull[a]["state"] == "disabled")itemState = ' enabled="false"'
+                if (this.itemPull[a]["state"] == "disabled") itemState = ' enabled="false"'
             }
             ;
             if (this.itemPull[a]["type"] == "checkbox") {
@@ -19104,7 +19380,7 @@ dhtmlXMenuObject.prototype._readLevel = function (parentId) {
             ;
             xml += "<item id='" + itemId + "'" + itemText + itemType + imgEn + imgDis + itemState + ">";
             xml += hotKey;
-            if (this.itemPull[a]["complex"])xml += this._readLevel(a);
+            if (this.itemPull[a]["complex"]) xml += this._readLevel(a);
             xml += "</item>"
         }
     }
@@ -19115,8 +19391,9 @@ dhtmlXMenuObject.prototype.serialize = function () {
     var xml = "<menu>" + this._readLevel(this.idPrefix + this.topId) + "</menu>";
     return xml
 };
+
 function dhtmlxSlider(parentNod, size, skin, vertical, min, max, value, step) {
-    if (_isIE)try {
+    if (_isIE) try {
         document.execCommand("BackgroundImageCache", false, true)
     } catch (e) {
     }
@@ -19126,7 +19403,7 @@ function dhtmlxSlider(parentNod, size, skin, vertical, min, max, value, step) {
         var parentNod = document.createElement("div");
         parentNod.setAttribute("id", z);
         var child = document.body.lastChild;
-        while (child.lastChild && child.lastChild.nodeType == 1)child = child.lastChild;
+        while (child.lastChild && child.lastChild.nodeType == 1) child = child.lastChild;
         child.parentNode.insertBefore(parentNod, child)
     } else if (typeof(parentNod) != "object")
         parentNod = document.getElementById(parentNod);
@@ -19152,15 +19429,17 @@ function dhtmlxSlider(parentNod, size, skin, vertical, min, max, value, step) {
     this.stepping = false;
     this.imgURL = window.dhx_globalImgPath || dhtmlx.image_path || "";
     this._skinsImgs =
-    {"default": {ls: 1, lz: 1, rz: 1, rs: 1},
-        ball: {ls: 1, lz: 1, rz: 1, rs: 1},
-        zipper: {bg: 1, lz: 1, rz: 1},
-        arrow: {bg: 1, ls: 1, rs: 1},
-        arrowgreen: {bg: 1, ls: 1, rs: 1},
-        simplesilver: {lz: 1, ls: 1, rs: 1, rz: 1},
-        simplegray: {lz: 1, ls: 1, rs: 1, rz: 1},
-        bar: {bg: 1, ls: 1, rs: 1},
-        dhx_skyblue: {bg: 1, ls: 1, rs: 1}};
+        {
+            "default": {ls: 1, lz: 1, rz: 1, rs: 1},
+            ball: {ls: 1, lz: 1, rz: 1, rs: 1},
+            zipper: {bg: 1, lz: 1, rz: 1},
+            arrow: {bg: 1, ls: 1, rs: 1},
+            arrowgreen: {bg: 1, ls: 1, rs: 1},
+            simplesilver: {lz: 1, ls: 1, rs: 1, rz: 1},
+            simplegray: {lz: 1, ls: 1, rs: 1, rz: 1},
+            bar: {bg: 1, ls: 1, rs: 1},
+            dhx_skyblue: {bg: 1, ls: 1, rs: 1}
+        };
     this._def = [min, max, step, value, size];
     dhtmlxEventable(this);
     return this
@@ -19191,31 +19470,31 @@ dhtmlxSlider.prototype.createStructure = function () {
     };
     this.con._etype = "slider";
     this.con.className = "dhtmlxSlider" + (this.skin != 'default' ? "_" + this.skin : "");
-    if (this._skinsImgs[this.skin]['bg'])this.con.style.backgroundImage = "url(" + skinImgPath + "bg.gif)";
+    if (this._skinsImgs[this.skin]['bg']) this.con.style.backgroundImage = "url(" + skinImgPath + "bg.gif)";
     this.drag = document.createElement("DIV");
     this.drag._etype = "drag";
     this.drag.className = "selector";
     this.drag.style.backgroundImage = "url(" + skinImgPath + "selector.gif)";
     var leftSide = document.createElement("DIV");
     leftSide.className = "leftSide";
-    if (this._skinsImgs[this.skin]['ls'])leftSide.style.background = "url(" + skinImgPath + "leftside_bg.gif)";
+    if (this._skinsImgs[this.skin]['ls']) leftSide.style.background = "url(" + skinImgPath + "leftside_bg.gif)";
     this.leftZone = document.createElement("DIV");
     this.leftZone.className = "leftZone";
-    if (this._skinsImgs[this.skin]['lz'])this.leftZone.style.background = "url(" + skinImgPath + "leftzone_bg.gif)";
+    if (this._skinsImgs[this.skin]['lz']) this.leftZone.style.background = "url(" + skinImgPath + "leftzone_bg.gif)";
     this.leftZone.style.width = this.value + 'px';
     var rightSide = document.createElement("DIV");
     rightSide.className = "rightSide";
-    if (this._skinsImgs[this.skin]['rs'])rightSide.style.background = "url(" + skinImgPath + "rightside_bg.gif)";
+    if (this._skinsImgs[this.skin]['rs']) rightSide.style.background = "url(" + skinImgPath + "rightside_bg.gif)";
     this.rightZone = document.createElement("DIV");
     this.rightZone.className = "rightZone";
-    if (this._skinsImgs[this.skin]['rz'])this.rightZone.style.background = "url(" + skinImgPath + "rightzone_bg.gif)";
+    if (this._skinsImgs[this.skin]['rz']) this.rightZone.style.background = "url(" + skinImgPath + "rightzone_bg.gif)";
     this.con.appendChild(leftSide);
     this.con.appendChild(this.leftZone);
     this.con.appendChild(this.rightZone);
     this.con.appendChild(rightSide);
     this.con.appendChild(this.drag);
     this.parent.appendChild(this.con);
-    if (!this.parent.parentNode || !this.parent.parentNode.tagName)document.body.appendChild(this.parent);
+    if (!this.parent.parentNode || !this.parent.parentNode.tagName) document.body.appendChild(this.parent);
     if (this.vMode) {
         this._sW = "height";
         this._sH = "width";
@@ -19253,14 +19532,14 @@ dhtmlxSlider.prototype.createStructure = function () {
     this._aCalc(this._def)
 };
 dhtmlxSlider.prototype._aCalc = function (def) {
-    if (!this.isInit)return;
+    if (!this.isInit) return;
     this.shift = def[0] || 0;
     this.limit = (def[1] || 100) - this.shift;
     this._mod = (def[4] - this.dragLeft * 2 - this.dragWidth) / this.limit;
     this._step = (def[2] || 1);
     this.step = this._step * this._mod;
     this._xlimit = def[4] - this.dragLeft * 2 - this.dragWidth;
-    if (!this.posX)this.posX = this._xlimit * ((def[3] || 0) - this.shift) / this.limit;
+    if (!this.posX) this.posX = this._xlimit * ((def[3] || 0) - this.shift) / this.limit;
     this._applyPos(true);
     return this
 };
@@ -19277,14 +19556,14 @@ dhtmlxSlider.prototype.setStep = function (val) {
     this._aCalc(this._def)
 };
 dhtmlxSlider.prototype._applyPos = function (skip) {
-    if (!this.isInit)return;
-    if (this.step != 1)this.posX = Math.round(this.posX / this.step) * this.step;
-    if (this.posX < 0)this.posX = 0;
+    if (!this.isInit) return;
+    if (this.step != 1) this.posX = Math.round(this.posX / this.step) * this.step;
+    if (this.posX < 0) this.posX = 0;
     if (this.value < (this._def[0] || 0))
         this.value = this._def[0] || 0;
-    if (this.value < this._def[3])this.value = this._def[3];
-    if (this.value > this._def[1])this.value = this._def[1];
-    if (this.posX > this._xlimit)this.posX = this._xlimit;
+    if (this.value < this._def[3]) this.value = this._def[3];
+    if (this.value > this._def[1]) this.value = this._def[1];
+    if (this.posX > this._xlimit) this.posX = this._xlimit;
     var a_old = this.drag.style[this._sL];
     this.drag.style[this._sL] = this.posX + this.dragLeft * 1 + "px";
     this.leftZone.style[this._sW] = this.posX + this.dragLeft * 1 + "px";
@@ -19292,23 +19571,23 @@ dhtmlxSlider.prototype._applyPos = function (skip) {
     this.rightZone.style[this._sW] = this.zoneSize - (this.posX + this.dragLeft * 1) + "px";
     var nw = this.getValue();
     if (this._link) {
-        if (this._linkBoth)this._link.value = nw; else
+        if (this._linkBoth) this._link.value = nw; else
             this._link.innerHTML = nw
     }
     ;
-    if (!skip && a_old != this.drag.style[this._sL])this.callEvent("onChange", [nw, this]);
+    if (!skip && a_old != this.drag.style[this._sL]) this.callEvent("onChange", [nw, this]);
     this.value = this.getValue();
-    if (!this._dttp)this._setTooltip(nw)
+    if (!this._dttp) this._setTooltip(nw)
 };
 dhtmlxSlider.prototype._setTooltip = function (nw) {
     this.con.title = nw
 };
 dhtmlxSlider.prototype.setSkin = function (skin) {
     this.skin = skin || "default";
-    if (this.isInit)this.createStructure()
+    if (this.isInit) this.createStructure()
 };
 dhtmlxSlider.prototype.startDrag = function (e) {
-    if (this._busy)return;
+    if (this._busy) return;
     if ((e.button === 0) || (e.button === 1)) {
         this.drag_mx = e.clientX;
         this.drag_my = e.clientY;
@@ -19328,7 +19607,7 @@ dhtmlxSlider.prototype.startDrag = function (e) {
 };
 dhtmlxSlider.prototype.onDrag = function (e) {
     if (this._busy) {
-        if (!this.vMode)this.posX = this.drag_cx + e.clientX - this.drag_mx; else
+        if (!this.vMode) this.posX = this.drag_cx + e.clientX - this.drag_mx; else
             this.posX = this.drag_cx + e.clientY - this.drag_my;
         this._applyPos()
     }
@@ -19351,18 +19630,18 @@ dhtmlxSlider.prototype.setValue = function (val, skip) {
     this._applyPos(skip == null ? true : skip)
 };
 dhtmlxSlider.prototype._getActionElement = function (nod) {
-    if (nod._etype)return nod;
-    if (nod.parentNode)return this._getActionElement(nod.parentNode);
+    if (nod._etype) return nod;
+    if (nod.parentNode) return this._getActionElement(nod.parentNode);
     return null
 };
 dhtmlxSlider.prototype._onMouseDown = function (e) {
-    if (this.that.disabled)return;
+    if (this.that.disabled) return;
     e = e || event;
     var that = this.that;
     var nod = that._getActionElement(_isIE ? e.srcElement : e.target);
     switch (nod._etype) {
         case "slider":
-            if (that.vMode)var z = e.clientY - (getAbsoluteTop(that.con) - document.body.scrollTop); else
+            if (that.vMode) var z = e.clientY - (getAbsoluteTop(that.con) - document.body.scrollTop); else
                 var z = e.clientX - (getAbsoluteLeft(that.con) - document.body.scrollLeft);
             var posX = that.posX;
             that.posX = z - that.dragLeft - that.dragWidth / 2;
@@ -19391,7 +19670,7 @@ dhtmlxSlider.prototype.setOnChangeHandler = function (func) {
     this.attachEvent("onChange", func)
 };
 dhtmlxSlider.prototype._linkFrom = function () {
-    if (this.disabled)return;
+    if (this.disabled) return;
     this.setValue(parseFloat(this._link.value), false)
 };
 dhtmlxSlider.prototype.linkTo = function (obj) {
@@ -19402,7 +19681,7 @@ dhtmlxSlider.prototype.linkTo = function (obj) {
     if (this._linkBoth) {
         var self = this;
         var f = function () {
-            if (this._nextSlider)window.clearTimeout(this._nextSlider);
+            if (this._nextSlider) window.clearTimeout(this._nextSlider);
             this._nextSlider = window.setTimeout(function () {
                 self._linkFrom()
             }, 500)
@@ -19433,12 +19712,14 @@ dhtmlxSlider.prototype.disable = function (mode) {
     this.disabled = mode
 };
 (function () {
-    dhtmlx.extend_api("dhtmlxSlider", {_init: function (obj) {
-        return [ obj.parent, obj.size, obj.skin, obj.vertical, obj.min, obj.max, obj.value, obj.step ]
-    },
+    dhtmlx.extend_api("dhtmlxSlider", {
+        _init: function (obj) {
+            return [obj.parent, obj.size, obj.skin, obj.vertical, obj.min, obj.max, obj.value, obj.step]
+        },
         link: "linkTo"
     }, {})
 })();
+
 function dhtmlXTabBar(parentObject, mode, height) {
     mode = mode || "top"
     dhtmlxEventable(this);
@@ -19483,61 +19764,109 @@ function dhtmlXTabBar(parentObject, mode, height) {
     this._href = {};
     this._rows = [];
     this._s._tabSize = 150;
-    this._styles = {"default": {left: 3, right: 3, select_shift: 3, select_top: 2, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
+    this._styles = {
+        "default": {
+            left: 3,
+            right: 3,
+            select_shift: 3,
+            select_top: 2,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
         "winbiscarf": {left: 18, right: 18, select_shift: 3, select_top: 2, margin: 1, offset: 5},
         "winscarf": {left: 18, right: 4, select_shift: 3, select_top: 2, margin: 5, offset: 5},
-        "modern": {left: 5, right: 5, select_shift: 3, select_top: 2, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "silver": {left: 7, right: 7, select_shift: 3, select_top: 2, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "dark_blue": {left: 2, right: 2, select_shift: 3, select_top: 2, margin: 1, offset: 5 },
-        "glassy_blue": {left: 2, right: 3, select_shift: 3, select_top: 2, margin: 1, offset: 5 },
+        "modern": {
+            left: 5,
+            right: 5,
+            select_shift: 3,
+            select_top: 2,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "silver": {
+            left: 7,
+            right: 7,
+            select_shift: 3,
+            select_top: 2,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "dark_blue": {left: 2, right: 2, select_shift: 3, select_top: 2, margin: 1, offset: 5},
+        "glassy_blue": {left: 2, right: 3, select_shift: 3, select_top: 2, margin: 1, offset: 5},
 
         "dhx_black": {left: 2, right: 2, select_shift: 3, select_top: 0, margin: 1, offset: 5},
-        "dhx_blue": {left: 2, right: 2, select_shift: 3, select_top: 0, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "dhx_skyblue": {left: 3, right: 3, select_shift: 1, select_top: 0, margin: -1, offset: 5, data_color: "white", hover: true }};
+        "dhx_blue": {
+            left: 2,
+            right: 2,
+            select_shift: 3,
+            select_top: 0,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "dhx_skyblue": {
+            left: 3,
+            right: 3,
+            select_shift: 1,
+            select_top: 0,
+            margin: -1,
+            offset: 5,
+            data_color: "white",
+            hover: true
+        }
+    };
     if (typeof(parentObject) != "object")
         parentObject = document.getElementById(parentObject);
     this.entBox = parentObject;
     this.entBox.className += " dhx_tabbar_zone_" + this._s.mode;
-    if (dhtmlx.image_path)this.setImagePath(dhtmlx.image_path);
+    if (dhtmlx.image_path) this.setImagePath(dhtmlx.image_path);
     this.setStyle("default");
     this._createSelf();
-    if (dhtmlx.skin)this.setSkin(dhtmlx.skin);
-    if (_isIE)this.preventIECashing(true);
+    if (dhtmlx.skin) this.setSkin(dhtmlx.skin);
+    if (_isIE) this.preventIECashing(true);
     return this
 };
-dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
-    var size = this.entBox.getAttribute(name) || this.entBox.style[name] || (window.getComputedStyle ? window.getComputedStyle(this.entBox, null)[name] : (this.entBox.currentStyle ? this.entBox.currentStyle[name] : 0))
-    if ((size || "").indexOf("%") != -1)
-        this.enableAutoReSize(true, true);
-    if (!size || size.indexOf("%") != -1 || size == "auto")
-        size = alter + "px";
-    return size
-},
+dhtmlXTabBar.prototype = {
+    _get_size: function (name, alter) {
+        var size = this.entBox.getAttribute(name) || this.entBox.style[name] || (window.getComputedStyle ? window.getComputedStyle(this.entBox, null)[name] : (this.entBox.currentStyle ? this.entBox.currentStyle[name] : 0))
+        if ((size || "").indexOf("%") != -1)
+            this.enableAutoReSize(true, true);
+        if (!size || size.indexOf("%") != -1 || size == "auto")
+            size = alter + "px";
+        return size
+    },
 
     setStyle: function (name) {
         this.setSkin(name)
     },
     _getSkin: function (tab) {
-        if (tab && tab.skin)return this._styles[tab.skin];
+        if (tab && tab.skin) return this._styles[tab.skin];
         return this._a
     },
 
     setSkin: function (name) {
         name = name.toLowerCase();
-        if (!this._styles[name])name = "default";
+        if (!this._styles[name]) name = "default";
         this._a = this._styles[name];
         this.skin = name;
-        if (this._tabAll)this._tabAll.className = 'dhx_tabbar_zone dhx_tabbar_zone_' + this.skin;
+        if (this._tabAll) this._tabAll.className = 'dhx_tabbar_zone dhx_tabbar_zone_' + this.skin;
         if (name.indexOf("dhx_") == 0)
             this._s.skin_line = 0;
         if (name.indexOf("dhx_sky") == 0) {
             this._s.line_height = 26;
             this._setRowSizes();
-            if (this._s.expand)this._s.tab_margin = -1;
+            if (this._s.expand) this._s.tab_margin = -1;
             this._s.skin_line_x = true;
             this._s.skin_line = -3;
             var r = this._s._rendered;
-            if (r)for (var i = 0; i < r.length; i++) {
+            if (r) for (var i = 0; i < r.length; i++) {
                 r[i].parentNode.removeChild(r[i])
             }
             ;
@@ -19562,7 +19891,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
                 d4.style.left = "0px";
                 d3.style.right = "0px";
                 d1.style.borderWidth = "0px 0px 0px 0px";
-                if (this._s.mode == "top")this._lineA.style.borderWidth = "1px 0px 0px 0px";
+                if (this._s.mode == "top") this._lineA.style.borderWidth = "1px 0px 0px 0px";
                 d2.style.left = "1px"
             }
             ;
@@ -19570,8 +19899,8 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
                 this._lineA.style[this._dx] = "1px";
                 var _quirks = (_isIE && document.compatMode == "BackCompat");
                 var w = this._tabAll[this._s._vMode ? "offsetHeight" : "offsetWidth"] + (_quirks ? 2 : 0);
-                if (this._lastActive)w = Math.max(w, this._lastActive.parentNode[this._s._vMode ? "scrollHeight" : "scrollWidth"]);
-                if (w < 6)return;
+                if (this._lastActive) w = Math.max(w, this._lastActive.parentNode[this._s._vMode ? "scrollHeight" : "scrollWidth"]);
+                if (w < 6) return;
                 d1.style[this._py] = parseInt(this._conZone.style[this._py]) - 3 + "px";
                 d1.style[this._dx] = w - 2 + "px";
                 d2.style[this._py] = parseInt(this._conZone.style[this._py]) - 3 + "px";
@@ -19586,7 +19915,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
             }
         }
         ;
-        if (this._a.data_color && this._conZone)this._conZone.style.backgroundColor = this._a.data_color
+        if (this._a.data_color && this._conZone) this._conZone.style.backgroundColor = this._a.data_color
     },
 
 
@@ -19604,11 +19933,11 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         this._tabAll.appendChild(this._tabZone);
         this._tabAll.appendChild(this._conZone);
         this._tabAll.className = 'dhx_tabbar_zone dhx_tabbar_zone_' + this.skin;
-        if (this._s._vMode)this._tabAll.className += 'V';
-        if (this._s._bMode)this._tabAll.className += 'B';
+        if (this._s._vMode) this._tabAll.className += 'V';
+        if (this._s._bMode) this._tabAll.className += 'B';
         this._tabZone.className = 'dhx_tablist_zone';
         this._conZone.className = 'dhx_tabcontent_zone';
-        if (this._a.data_color)this._conZone.style.backgroundColor = this._a.data_color;
+        if (this._a.data_color) this._conZone.style.backgroundColor = this._a.data_color;
         this._tabZone.onselectstart = function () {
             return false
         };
@@ -19629,12 +19958,12 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
     _removeRow: function (row) {
         row.parentNode.removeChild(row);
         var z = [];
-        for (var i = 0; i < this._rows.length; i++)if (this._rows[i] != row)z[z.length] = this._rows[i];
+        for (var i = 0; i < this._rows.length; i++) if (this._rows[i] != row) z[z.length] = this._rows[i];
         this._rows = z
     },
     _setSizes: function (x, y) {
         var dim = ["clientHeight", "clientWidth"];
-        if (this._dx != "width")dim.reverse();
+        if (this._dx != "width") dim.reverse();
         var _quirks = (_isIE && document.compatMode == "BackCompat");
         var outerBorder = (this._conZone.offsetWidth - this._conZone.clientWidth);
         var _h = y || (this.entBox[dim[0]] + (_quirks ? outerBorder : 0));
@@ -19647,15 +19976,15 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         this._conZone.style[this._py] = _t + this._s.tab_margin - this._s.skin_line + "px";
         this._checkScroll();
         var id = this.getActiveTab();
-        if (id)this.cells(id).activate()
+        if (id) this.cells(id).activate()
     },
     _checkScroll: function () {
-        if (this._s._vMode || !this._s.scrolls)return;
-        for (var i = 0; i < this._rows.length; i++)if ((this._rows[i].scrollWidth - this._rows[i].offsetWidth) > 2)
+        if (this._s._vMode || !this._s.scrolls) return;
+        for (var i = 0; i < this._rows.length; i++) if ((this._rows[i].scrollWidth - this._rows[i].offsetWidth) > 2)
             this._showScroll(i); else this._hideScroll(i)
     },
     _showScroll: function (i) {
-        if (this._rows[i]._scroll)return;
+        if (this._rows[i]._scroll) return;
         var a = this._rows[i]._scroll = [];
         var top = Math.max(0, this._s.line_height - 23);
         a[0] = document.createElement("DIV");
@@ -19668,7 +19997,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         this._rows[i].appendChild(a[1])
     },
     _hideScroll: function (i) {
-        if (!this._rows[i]._scroll)return;
+        if (!this._rows[i]._scroll) return;
         this._rows[i].removeChild(this._rows[i]._scroll[0])
         this._rows[i].removeChild(this._rows[i]._scroll[1])
         this._rows[i]._scroll = null
@@ -19687,7 +20016,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         var px = this._vMode ? this._pxc : this._px;
         for (var i = 0; i < row.tabCount; i++) {
             var tab = row.childNodes[i];
-            if (tab.style.display == "none")continue;
+            if (tab.style.display == "none") continue;
             tab.style[px] = pos - (this._lastActive == tab ? this._a.select_shift : 0) + "px";
             pos += tab._size + this._a.margin
         }
@@ -19696,7 +20025,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
 
     addTab: function (id, text, size, position, row) {
         row = row || 0;
-        for (var i = this._rows.length; i <= row; i++)this._createRow();
+        for (var i = this._rows.length; i <= row; i++) this._createRow();
         var z = this._rows[row].tabCount;
         if ((!position) && (position !== 0)) position = z;
         var tab = this._createTab(id, text, (size == "*" ? 10 : size || this._s._tabSize));
@@ -19709,7 +20038,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
 
     removeTab: function (id, mode) {
         var tab = this._tabs[id];
-        if (!tab)return;
+        if (!tab) return;
         this.cells(id)._dhxContDestruct();
         this._content[id].parentNode.removeChild(this._content[id]);
         this._content[id] = null;
@@ -19722,18 +20051,18 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
             this._setTabSizes(row);
         delete this._tabs[id];
         this._setRowSizes();
-        if (this._lastActive == tab)this._lastActive = null
+        if (this._lastActive == tab) this._lastActive = null
     },
     _goToAny: function (tab, mode) {
         if (this._lastActive == tab) {
-            if (mode)this.goToNextTab(); else this._lastActive = null
+            if (mode) this.goToNextTab(); else this._lastActive = null
         }
     },
     _createTab: function (id, text, size) {
         var tab = document.createElement("DIV");
         tab.className = 'dhx_tab_element dhx_tab_element_inactive';
         var thml = "<span>" + text + "</span><div></div><div></div><div></div>";
-        if (this._close)thml += "<IMG style='" + this._pxc + ":4px;" + this._py + ":4px;position:absolute;' src='" + this.imgUrl + this.skin + "/close.png' >"
+        if (this._close) thml += "<IMG style='" + this._pxc + ":4px;" + this._py + ":4px;position:absolute;' src='" + this.imgUrl + this.skin + "/close.png' >"
         tab.innerHTML = thml;
         tab.setAttribute("tab_id", id);
         tab._size = parseInt(size);
@@ -19741,8 +20070,8 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         tab.style[this._dy] = this._s.line_height + "px";
         tab.style[this._py] = this._a.select_top + "px";
         tab.skin = this.skin;
-        if (this._a.tab_color)tab.style.backgroundColor = this._a.tab_color;
-        if (this._c[id])tab.childNodes[0].style.cssText = this._c[id].color;
+        if (this._a.tab_color) tab.style.backgroundColor = this._a.tab_color;
+        if (this._c[id]) tab.childNodes[0].style.cssText = this._c[id].color;
         this._img_all(tab);
         if (this._close) {
             var self = this;
@@ -19763,9 +20092,9 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         this._img(tab.childNodes[3], pf + 1, this._px, parseInt(tab.style[this._dx]) - (a.left + a.right), a.left)
     },
     _get_img_pos: function (ind) {
-        if (this._s._bMode && ind < 7)ind = Math.abs(ind - 6);
+        if (this._s._bMode && ind < 7) ind = Math.abs(ind - 6);
         ind = -5 - ind * 45;
-        if (this._s._vMode)return ind + "px 0px"; else return "0px " + ind + "px"
+        if (this._s._vMode) return ind + "px 0px"; else return "0px " + ind + "px"
     },
     _img: function (tag, y, pos, a, b) {
         tag.style.backgroundImage = "url(" + this.imgUrl + this.skin + "/" + tag.parentNode.skin + "_" + this._s.mode + ".gif)";
@@ -19784,7 +20113,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         }
         ;
         var next = row.childNodes[position];
-        if (next)row.insertBefore(tab, next)
+        if (next) row.insertBefore(tab, next)
         else
             row.appendChild(tab);
         row.tabCount++;
@@ -19794,7 +20123,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         }
         ;
         tab.style[this._s.align ? this._pxc : this._px] = pos + "px";
-        if (position != row.tabCount - 1)this._setTabSizes(row)
+        if (position != row.tabCount - 1) this._setTabSizes(row)
     },
     adjustTabSize: function (tab, size) {
         var a = this._getSkin(a);
@@ -19811,16 +20140,16 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         this.tabbar._showHover()
     },
     _showHover: function (tab) {
-        if (tab == this._lastHower)return;
+        if (tab == this._lastHower) return;
         if (this._lastHower && this._lastHower != this._lastActive) {
             var a = this._getSkin(this._lastHower);
             this._lastHower.className = this._lastHower.className.replace(/[ ]*dhx_tab_hover/gi, "");
-            if (a.hover)this._img_all(this._lastHower); else
+            if (a.hover) this._img_all(this._lastHower); else
                 this._img(this._lastHower.childNodes[3], 5, this._px, parseInt(this._lastHower.style[this._dx]) - (a.left + a.right), a.left);
             this._lastHower = null
         }
         ;
-        if (tab && ( tab == this._lastActive || tab._disabled)) return;
+        if (tab && (tab == this._lastActive || tab._disabled)) return;
         this._lastHower = tab;
         if (tab) {
             var a = this._getSkin(tab);
@@ -19834,11 +20163,11 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         }
     },
     _getTabTarget: function (t) {
-        if (!t)return null;
+        if (!t) return null;
         while ((!t.className) || (t.className.indexOf("dhx_tab_element") == -1)) {
             if ((t.className) && (t.className.indexOf("dhx_tabbar_zone") != -1)) return null;
             t = t.parentNode;
-            if (!t)return null
+            if (!t) return null
         }
         ;
         return t
@@ -19846,7 +20175,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
     _onClickHandler: function (e) {
         var src = e ? e.target : event.srcElement;
         var target = this.tabbar._getTabTarget(src);
-        if (target && !target._disabled)this.tabbar._setTabActive(target); else {
+        if (target && !target._disabled) this.tabbar._setTabActive(target); else {
             var tag = null;
             if (src.className == "dhx_tab_scroll_left") {
                 src.parentNode.scrollLeft = Math.max(0, src.parentNode.scrollLeft - src.parentNode.offsetWidth / 2);
@@ -19870,7 +20199,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         this._lastActive = null
     },
     _setTabInActive: function (tab, mode) {
-        if (!tab || tab != this._lastActive)return true;
+        if (!tab || tab != this._lastActive) return true;
         var a = this._getSkin(tab);
         var id = tab.getAttribute("tab_id");
         var px = this._s.align ? this._pxc : this._px;
@@ -19879,17 +20208,17 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         tab.style[px] = parseInt(tab.style[px]) + a.select_shift + "px";
         tab.style[this._dx] = tab._size + "px";
         tab._active = false;
-        if (a.tab_color)tab.style.backgroundColor = a.tab_color;
-        if (this._c[id])tab.childNodes[0].style.cssText = this._c[id].color;
+        if (a.tab_color) tab.style.backgroundColor = a.tab_color;
+        if (this._c[id]) tab.childNodes[0].style.cssText = this._c[id].color;
         this._img_all(tab);
         this.cells(id).hide()
     },
     _setTabActive: function (tab, mode) {
-        if (!tab || tab == this._lastActive)return true;
+        if (!tab || tab == this._lastActive) return true;
         var id = tab.getAttribute("tab_id");
         var last_id = this._lastActive ? this._lastActive.getAttribute("tab_id") : null;
         var a = this._getSkin(tab);
-        if (!mode)if (!this.callEvent("onSelect", [id, last_id])) return;
+        if (!mode) if (!this.callEvent("onSelect", [id, last_id])) return;
         var px = this._s.align ? this._pxc : this._px;
         this._setTabInActive(this._lastActive);
         tab.className = tab.className.replace("_inactive", "_active");
@@ -19897,8 +20226,8 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         tab.style[px] = parseInt(tab.style[px]) - a.select_shift + "px";
         tab.style[this._dx] = tab._size + a.select_shift * 2 + "px";
         tab._active = true;
-        if (a.data_color)tab.style.backgroundColor = a.data_color;
-        if (this._c[id])tab.childNodes[0].style.cssText = this._c[id].scolor;
+        if (a.data_color) tab.style.backgroundColor = a.data_color;
+        if (this._c[id]) tab.childNodes[0].style.cssText = this._c[id].scolor;
         this._img_all(tab);
         this._setTabTop(tab);
         this._lastActive = tab;
@@ -19907,7 +20236,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
     },
     _setTabTop: function (tab) {
         var t = this._rows.length - 1;
-        for (var i = 0; i < this._rows.length; i++)if (this._rows[i] == tab.parentNode) {
+        for (var i = 0; i < this._rows.length; i++) if (this._rows[i] == tab.parentNode) {
             var row = this._rows[i];
             if (i != t) {
                 this._rows[i] = this._rows[t]
@@ -19918,7 +20247,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
             row.appendChild(line);
             line.style[this._dx] = "1px";
             var wh = (this._s._vMode ? Math.max(this._tabZone.offsetHeight, row.scrollHeight) : Math.max(this._tabZone.offsetWidth, row.scrollWidth));
-            if (wh > 0)line.style[this._dx] = wh + "px";
+            if (wh > 0) line.style[this._dx] = wh + "px";
             tab.style.zIndex = (line._index++);
             break
         }
@@ -19938,7 +20267,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         return this._lineA
     },
     cells: function (id) {
-        if (!this._tabs[id])return null;
+        if (!this._tabs[id]) return null;
         if (!this._content[id]) {
             var d = document.createElement("DIV");
             d.style.cssText = "width:100%;height:100%;visibility:hidden;overflow:hidden;position:absolute;top:0px;left:0px;";
@@ -19949,13 +20278,13 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
             this._content[id] = d;
             var self = this;
             d.show = function () {
-                if (self._s.hide)this.style.display = "";
+                if (self._s.hide) this.style.display = "";
                 this.style.visibility = "visible";
                 this.style.zIndex = "1";
                 if (self._awdj || self._ahdj) {
                     var dim = this._getContentDim();
-                    if (self._awdj)self.entBox.style.width = dim[0] + 2 + "px";
-                    if (self._ahdj)self.entBox.style.height = dim[1] + self._rows.length * (self._s.line_height - 2) + 2 + "px";
+                    if (self._awdj) self.entBox.style.width = dim[0] + 2 + "px";
+                    if (self._ahdj) self.entBox.style.height = dim[1] + self._rows.length * (self._s.line_height - 2) + 2 + "px";
                     self._setSizes();
                     self._setTabTop(self._lastActive)
                 }
@@ -19969,13 +20298,13 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
                 } else
                     this.style.visibility = "hidden";
                 this.style.zIndex = -1;
-                if (this._hrfmode == "iframe")this.attachURL("javascript:false")
+                if (this._hrfmode == "iframe") this.attachURL("javascript:false")
             };
             d.activate = function () {
-                if (this._delay)this._attachContent.apply(this, this._delay);
+                if (this._delay) this._attachContent.apply(this, this._delay);
                 this.adjustContent(this.parentNode, 0, 0, false, 0);
                 d.updateNestedObjects();
-                if (this._hrfmode != "iframe")this._delay = null
+                if (this._hrfmode != "iframe") this._delay = null
             };
             d._doOnAttachStatusBar = d.activate;
             d._doOnAttachMenu = d.activate;
@@ -19997,7 +20326,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
 
 
     forceLoad: function (id, href) {
-        if (href)this.setContentHref(id, href);
+        if (href) this.setContentHref(id, href);
         this.cells(id).activate()
     },
 
@@ -20009,9 +20338,9 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
 
 
     clearAll: function () {
-        for (var id in this._tabs)this.removeTab(id, false);
+        for (var id in this._tabs) this.removeTab(id, false);
         var line = this._getCoverLine();
-        if (line.parentNode)line.parentNode.removeChild(line)
+        if (line.parentNode) line.parentNode.removeChild(line)
     },
 
 
@@ -20022,7 +20351,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
 
     preventIECashing: function (mode) {
         this.no_cashe = convertStringToBoolean(mode);
-        if (this.XMLLoader)this.XMLLoader.rSeed = this.no_cashe
+        if (this.XMLLoader) this.XMLLoader.rSeed = this.no_cashe
     },
 
 
@@ -20047,18 +20376,18 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
     _parseXML: function (that, a, b, c, obj) {
         that.clearAll();
         var selected = "";
-        if (!obj)obj = that.XMLLoader;
+        if (!obj) obj = that.XMLLoader;
         var atop = obj.getXMLTopNode("tabbar");
         var arows = obj.doXPath("//row", atop);
         var acs = atop.getAttribute("tabstyle");
-        if (acs)that.setStyle(acs);
+        if (acs) that.setStyle(acs);
         that._hrfmode = atop.getAttribute("hrefmode") || that._hrfmode;
         that._a.margin = parseInt((atop.getAttribute("margin") || that._a.margin), 10);
         acs = atop.getAttribute("align");
-        if (acs)that._s.align = (acs == "right" || acs == "bottom");
+        if (acs) that._s.align = (acs == "right" || acs == "bottom");
         that._a.offset = parseInt((atop.getAttribute("offset") || that._a.offset), 10);
         acs = atop.getAttribute("skinColors");
-        if (acs)that.setSkinColors(acs.split(",")[0], acs.split(",")[1]);
+        if (acs) that.setSkinColors(acs.split(",")[0], acs.split(",")[1]);
         for (var i = 0; i < arows.length; i++) {
             var atabs = obj.doXPath("./tab", arows[i]);
             for (var j = 0; j < atabs.length; j++) {
@@ -20067,7 +20396,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
                 var id = atabs[j].getAttribute("id");
                 that.addTab(id, name, width, "", i);
                 if (atabs[j].getAttribute("selected")) selected = id;
-                if (that._hrfmode)that.setContentHref(id, atabs[j].getAttribute("href")); else
+                if (that._hrfmode) that.setContentHref(id, atabs[j].getAttribute("href")); else
                     for (var k = 0; k < atabs[j].childNodes.length; k++) {
                         var cont = atabs[j].childNodes[k];
                         if (cont.tagName == "content") {
@@ -20079,7 +20408,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
             }
         }
         ;
-        if (selected)that.setTabActive(selected);
+        if (selected) that.setTabActive(selected);
         that.callEvent("onXLE", [])
     },
     adjustOuterSize: function () {
@@ -20114,18 +20443,19 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
 
 
     setSkinColors: function (a, b) {
-        if (a)this._a.tab_color = a;
-        if (b)this._a.data_color = b;
+        if (a) this._a.tab_color = a;
+        if (b) this._a.data_color = b;
         this._conZone.style.backgroundColor = b
     },
 
 
     setCustomStyle: function (id, color, scolor, style) {
         var str = "";
-        this._c[id] = {color: (";" + (color ? ("color:" + color + ";") : "") + (style || "")),
+        this._c[id] = {
+            color: (";" + (color ? ("color:" + color + ";") : "") + (style || "")),
             scolor: (";" + (scolor ? ("color:" + scolor + ";") : "") + (style || ""))
         };
-        if (this._tabs[id])this._tabs[id].childNodes[0].style.cssText = ((this._tabs[id] == this._lastActive) ? this._c[id].scolor : this._c[id].color)
+        if (this._tabs[id]) this._tabs[id].childNodes[0].style.cssText = ((this._tabs[id] == this._lastActive) ? this._c[id].scolor : this._c[id].color)
     },
 
 
@@ -20136,7 +20466,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         alt = alt || "nextSibling";
         var next = tab[alt];
         if (next && next.className.indexOf("dhx_tab_element") == -1) next = null;
-        if (!next && tab.parentNode[alt])next = tab.parentNode[alt].childNodes[0];
+        if (!next && tab.parentNode[alt]) next = tab.parentNode[alt].childNodes[0];
         return next || tab
     },
 
@@ -20177,13 +20507,13 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
     hideTab: function (id) {
         var tab = this._tabs[id];
         tab.style.display = "none";
-        if (tab == this._lastActive)this.goToNextTab();
+        if (tab == this._lastActive) this.goToNextTab();
         this._setTabSizes(tab.parentNode)
     },
 
 
     getActiveTab: function () {
-        if (!this._lastActive)return null;
+        if (!this._lastActive) return null;
         return this._lastActive.getAttribute("tab_id")
     },
 
@@ -20251,7 +20581,7 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
                 cell._delay = ["urlajax", href, true];
                 cell.attachHTMLStringA = cell.attachHTMLString;
                 cell.attachHTMLString = function (str, xml) {
-                    if (xml)str = that._getXMLContent(xml.doXPath("//content")[0]);
+                    if (xml) str = that._getXMLContent(xml.doXPath("//content")[0]);
                     return this.attachHTMLStringA(str)
                 };
                 break;
@@ -20260,18 +20590,19 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
                 break
         }
         ;
-        if (this._tabs[id] == this._lastActive)this.cells(id).show(true)
+        if (this._tabs[id] == this._lastActive) this.cells(id).show(true)
     },
 
 
     normalize: function (limit, full) {
         limit = limit || this._tabZone.offsetWidth;
+
         function correct_size(tab, i) {
             tabs[i]._size = tabs[i]._size + prev_size - size;
             tab.adjustTabSize(tabs[i], tabs[i]._size)
         };
         var tabs = [];
-        for (var j = 0; j < this._rows.length; j++)for (var i = 0; i < this._rows[j].tabCount; i++)tabs.push(this._rows[j].removeChild(this._rows[j].childNodes[0]));
+        for (var j = 0; j < this._rows.length; j++) for (var i = 0; i < this._rows[j].tabCount; i++) tabs.push(this._rows[j].removeChild(this._rows[j].childNodes[0]));
         this._tabZone.innerHTML = "";
         this._rows = [];
         var t = this._lastActive;
@@ -20282,12 +20613,12 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
         var prev_size = Infinity;
         var last_tab = null;
         var i = 0;
-        for (i; i < tabs.length; i++)if ((size + tabs[i]._size + this._a.margin) < limit) {
+        for (i; i < tabs.length; i++) if ((size + tabs[i]._size + this._a.margin) < limit) {
             this._rows[row].appendChild(tabs[i]);
             this._rows[row].tabCount++;
             size += tabs[i]._size + this._a.margin
         } else {
-            if (full && size < prev_size)correct_size(this, i - 1);
+            if (full && size < prev_size) correct_size(this, i - 1);
             this._createRow();
             i--;
             row++;
@@ -20296,18 +20627,19 @@ dhtmlXTabBar.prototype = {_get_size: function (name, alter) {
             continue
         }
         ;
-        if (full && size < prev_size)correct_size(this, i - 1);
-        for (var j = 0; j < this._rows.length; j++)this._setTabSizes(this._rows[j]);
+        if (full && size < prev_size) correct_size(this, i - 1);
+        for (var j = 0; j < this._rows.length; j++) this._setTabSizes(this._rows[j]);
         this._setSizes();
-        if (this._lastActive = t)this._setTabTop(this._lastActive)
+        if (this._lastActive = t) this._setTabTop(this._lastActive)
     },
 
 
     getNumberOfTabs: function () {
         var tc = 0;
-        for (var i = 0; i < this._rows.length; i++)tc += this._rows[i].tabCount;
+        for (var i = 0; i < this._rows.length; i++) tc += this._rows[i].tabCount;
         return tc
-    }};
+    }
+};
 if (!window.dhtmlXContainer) {
     window.dhtmlXContainer = function (obj) {
         var that = this;
@@ -20424,7 +20756,7 @@ if (!window.dhtmlXContainer) {
             var z = str.match(/<script[^>]*>[^\f]*?<\/script>/g) || [];
             for (var i = 0; i < z.length; i++) {
                 var s = z[i].replace(/<([\/]{0,1})script[^>]*>/g, "")
-                if (window.execScript)window.execScript(s); else window.eval(s)
+                if (window.execScript) window.execScript(s); else window.eval(s)
             }
         };
         this.obj.attachURL = function (url, ajax) {
@@ -20446,17 +20778,17 @@ if (!window.dhtmlXContainer) {
                 that.dhxcont.mainCont.appendChild(fr);
                 fr.src = obj;
                 this._frame = fr;
-                if (this._doOnAttachURL)this._doOnAttachURL(true)
+                if (this._doOnAttachURL) this._doOnAttachURL(true)
             } else if (type == "urlajax") {
                 var t = this;
                 var xmlParser = function () {
                     t.attachHTMLString(this.xmlDoc.responseText, this);
-                    if (t._doOnAttachURL)t._doOnAttachURL(false);
+                    if (t._doOnAttachURL) t._doOnAttachURL(false);
                     this.destructor()
                 };
                 var xmlLoader = new dtmlXMLLoaderObject(xmlParser, window);
                 xmlLoader.loadXML(obj);
-                if (t._doOnBeforeAttachURL)t._doOnBeforeAttachURL(false)
+                if (t._doOnBeforeAttachURL) t._doOnBeforeAttachURL(false)
             } else if (type == "obj") {
                 that.dhxcont._frame = null;
                 that.dhxcont.mainCont.appendChild(obj);
@@ -20473,9 +20805,10 @@ if (!window.dhtmlXContainer) {
 }
 ;
 (function () {
-    dhtmlx.extend_api("dhtmlXTabBar", {_init: function (obj) {
-        return [obj.parent, obj.mode, obj.height]
-    },
+    dhtmlx.extend_api("dhtmlXTabBar", {
+        _init: function (obj) {
+            return [obj.parent, obj.mode, obj.height]
+        },
         tabs: "tabs",
         skin: "setSkin",
         offset: "setOffset",
@@ -20490,61 +20823,65 @@ if (!window.dhtmlXContainer) {
         content_zone: "enableContentZone",
         size_by_content: "enableAutoSize",
         auto_size: "enableAutoReSize"
-    }, {tabs: function (arr) {
-        for (var i = 0; i < arr.length; i++) {
-            var t = arr[i];
-            this.addTab(t.id, t.label, t.width, t.index, t.row);
-            if (t.active)this.setTabActive(t.id)
+    }, {
+        tabs: function (arr) {
+            for (var i = 0; i < arr.length; i++) {
+                var t = arr[i];
+                this.addTab(t.id, t.label, t.width, t.index, t.row);
+                if (t.active) this.setTabActive(t.id)
+            }
         }
-    }})
+    })
 })();
+
 function dhx_init_tabbars() {
     var z = document.getElementsByTagName("div");
-    for (var i = 0; i < z.length; i++)if (z[i].className.indexOf("dhtmlxTabBar") != -1) {
+    for (var i = 0; i < z.length; i++) if (z[i].className.indexOf("dhtmlxTabBar") != -1) {
         var n = z[i];
         var id = n.id;
         n.className = "";
         var k = new Array();
-        for (var j = 0; j < n.childNodes.length; j++)if (n.childNodes[j].tagName && n.childNodes[j].tagName != "!")k[k.length] = n.childNodes[j];
+        for (var j = 0; j < n.childNodes.length; j++) if (n.childNodes[j].tagName && n.childNodes[j].tagName != "!") k[k.length] = n.childNodes[j];
         var w = new dhtmlXTabBar(id, n.getAttribute("mode") || "top", n.getAttribute("tabheight") || 20);
         window[id] = w;
         acs = n.getAttribute("onbeforeinit");
-        if (acs)eval(acs);
+        if (acs) eval(acs);
         if (n.getAttribute("enableForceHiding")) w.enableForceHiding(true);
         w.setImagePath(n.getAttribute("imgpath"));
         var acs = n.getAttribute("margin");
-        if (acs != null)w._margin = acs;
+        if (acs != null) w._margin = acs;
         acs = n.getAttribute("align");
-        if (acs)w._align = acs;
+        if (acs) w._align = acs;
         acs = n.getAttribute("hrefmode");
-        if (acs)w.setHrefMode(acs);
+        if (acs) w.setHrefMode(acs);
         acs = n.getAttribute("offset");
-        if (acs != null)w._offset = acs;
+        if (acs != null) w._offset = acs;
         acs = n.getAttribute("tabstyle");
-        if (acs != null)w.setStyle(acs);
+        if (acs != null) w.setStyle(acs);
         acs = n.getAttribute("select");
         var clrs = n.getAttribute("skinColors");
-        if (clrs)w.setSkinColors(clrs.split(",")[0], clrs.split(",")[1]);
+        if (clrs) w.setSkinColors(clrs.split(",")[0], clrs.split(",")[1]);
         for (var j = 0; j < k.length; j++) {
             var m = k[j];
             m.parentNode.removeChild(m)
             w.addTab(m.id, m.getAttribute("name"), m.getAttribute("width"), null, m.getAttribute("row"));
             var href = m.getAttribute("href");
-            if (href)w.setContentHref(m.id, href); else w.setContent(m.id, m);
+            if (href) w.setContentHref(m.id, href); else w.setContent(m.id, m);
             if ((!w._dspN) && (m.style.display == "none"))
                 m.style.display = ""
         }
         ;
-        if (k.length)w.setTabActive(acs || k[0].id);
+        if (k.length) w.setTabActive(acs || k[0].id);
         acs = n.getAttribute("oninit");
-        if (acs)eval(acs)
+        if (acs) eval(acs)
     }
 };
 dhtmlxEvent(window, "load", dhx_init_tabbars);
+
 function dhtmlXToolbarObject(baseId, skin) {
     var main_self = this;
     this.cont = (typeof(baseId) != "object") ? document.getElementById(baseId) : baseId;
-    while (this.cont.childNodes.length > 0)this.cont.removeChild(this.cont.childNodes[0]);
+    while (this.cont.childNodes.length > 0) this.cont.removeChild(this.cont.childNodes[0]);
     this.cont.innerHTML += "<div class='dhxtoolbar_hdrline_ll'></div><div class='dhxtoolbar_hdrline_rr'></div>" +
         "<div class='dhxtoolbar_hdrline_l'></div><div class='dhxtoolbar_hdrline_r'></div>";
     this.base = document.createElement("DIV");
@@ -20555,15 +20892,15 @@ function dhtmlXToolbarObject(baseId, skin) {
         this.base.className = (this.rtl ? "float_right" : "float_left");
         for (var a in this.objPull) {
             var item = this.objPull[a];
-            if (item["type"] == "buttonSelect")item.polygon.className = "dhx_toolbar_poly_" + this.skin + (this.rtl ? " rtl" : "");
-            if (item["type"] == "slider")item.label.className = className = "dhx_toolbar_slider_label_" + this.skin + (this.rtl ? " rtl" : "")
+            if (item["type"] == "buttonSelect") item.polygon.className = "dhx_toolbar_poly_" + this.skin + (this.rtl ? " rtl" : "");
+            if (item["type"] == "slider") item.label.className = className = "dhx_toolbar_slider_label_" + this.skin + (this.rtl ? " rtl" : "")
         }
     };
     this.setAlign = function (align) {
         this.base.className = (align == "right" ? "float_right" : "float_left")
     };
     this._isIE6 = false;
-    if (_isIE)this._isIE6 = (window.XMLHttpRequest == null ? true : false);
+    if (_isIE) this._isIE6 = (window.XMLHttpRequest == null ? true : false);
     this.selectPolygonOffsetTop = 0;
     this.selectPolygonOffsetLeft = 0;
     this.setSkin = function (skin) {
@@ -20598,7 +20935,7 @@ function dhtmlXToolbarObject(baseId, skin) {
     this._doOnLoad = function () {
     };
     this.loadXML = function (xmlFile, onLoadFunction) {
-        if (onLoadFunction != null)this._doOnLoad = function () {
+        if (onLoadFunction != null) this._doOnLoad = function () {
             onLoadFunction()
         };
         this.callEvent("onXLS", []);
@@ -20617,7 +20954,7 @@ function dhtmlXToolbarObject(baseId, skin) {
     };
     this._xmlParser = function () {
         var root = this.getXMLTopNode("toolbar");
-        for (var q = 0; q < root.childNodes.length; q++)if (root.childNodes[q].tagName == "item")main_self._addItemToStorage(root.childNodes[q]);
+        for (var q = 0; q < root.childNodes.length; q++) if (root.childNodes[q].tagName == "item") main_self._addItemToStorage(root.childNodes[q]);
         main_self.callEvent("onXLE", []);
         main_self._doOnLoad();
         this.destructor()
@@ -20657,26 +20994,26 @@ function dhtmlXToolbarObject(baseId, skin) {
     };
     this._addImgObj = function (obj) {
         var imgObj = document.createElement("IMG");
-        if (obj.childNodes.length > 0)obj.insertBefore(imgObj, obj.childNodes[0]); else obj.appendChild(imgObj);
+        if (obj.childNodes.length > 0) obj.insertBefore(imgObj, obj.childNodes[0]); else obj.appendChild(imgObj);
         return imgObj
     };
     this._setItemImage = function (item, url, dis) {
-        if (dis == true)item.imgEn = url; else item.imgDis = url;
+        if (dis == true) item.imgEn = url; else item.imgDis = url;
         if ((!item.state && dis == true) || (item.state && dis == false)) return;
         var imgObj = this._getObj(item.obj, "img");
-        if (imgObj == null)imgObj = this._addImgObj(item.obj);
+        if (imgObj == null) imgObj = this._addImgObj(item.obj);
         imgObj.src = this.imagePath + url
     };
     this._clearItemImage = function (item, dis) {
-        if (dis == true)item.imgEn = ""; else item.imgDis = "";
+        if (dis == true) item.imgEn = ""; else item.imgDis = "";
         if ((!item.state && dis == true) || (item.state && dis == false)) return;
         var imgObj = this._getObj(item.obj, "img");
-        if (imgObj != null)imgObj.parentNode.removeChild(imgObj)
+        if (imgObj != null) imgObj.parentNode.removeChild(imgObj)
     };
     this._setItemText = function (item, text) {
         var txtObj = this._getObj(item.obj, "div");
         if (text == null || text.length == 0) {
-            if (txtObj != null)txtObj.parentNode.removeChild(txtObj);
+            if (txtObj != null) txtObj.parentNode.removeChild(txtObj);
             return
         }
         ;
@@ -20689,11 +21026,11 @@ function dhtmlXToolbarObject(baseId, skin) {
     };
     this._getItemText = function (item) {
         var txtObj = this._getObj(item.obj, "div");
-        if (txtObj != null)return txtObj.innerHTML;
+        if (txtObj != null) return txtObj.innerHTML;
         return ""
     };
     this._enableItem = function (item) {
-        if (item.state)return;
+        if (item.state) return;
         item.state = true;
         if (this.objPull[item.id]["type"] == "buttonTwoState" && this.objPull[item.id]["obj"]["pressed"] == true) {
             item.obj.className = "dhx_toolbar_btn pres";
@@ -20703,44 +21040,44 @@ function dhtmlXToolbarObject(baseId, skin) {
             item.obj.renderAs = item.obj.className
         }
         ;
-        if (item.arw)item.arw.className = String(item.obj.className).replace("btn", "arw");
+        if (item.arw) item.arw.className = String(item.obj.className).replace("btn", "arw");
         var imgObj = this._getObj(item.obj, "img");
         if (item.imgEn != "") {
-            if (imgObj == null)imgObj = this._addImgObj(item.obj);
+            if (imgObj == null) imgObj = this._addImgObj(item.obj);
             imgObj.src = this.imagePath + item.imgEn
         } else {
-            if (imgObj != null)imgObj.parentNode.removeChild(imgObj)
+            if (imgObj != null) imgObj.parentNode.removeChild(imgObj)
         }
     };
     this._disableItem = function (item) {
-        if (!item.state)return;
+        if (!item.state) return;
         item.state = false;
         item.obj.className = "dhx_toolbar_btn dis";
         item.obj.renderAs = "dhx_toolbar_btn def";
-        if (item.arw)item.arw.className = String(item.obj.className).replace("btn", "arw");
+        if (item.arw) item.arw.className = String(item.obj.className).replace("btn", "arw");
         var imgObj = this._getObj(item.obj, "img");
         if (item.imgDis != "") {
-            if (imgObj == null)imgObj = this._addImgObj(item.obj);
+            if (imgObj == null) imgObj = this._addImgObj(item.obj);
             imgObj.src = this.imagePath + item.imgDis
         } else {
-            if (imgObj != null)imgObj.parentNode.removeChild(imgObj)
+            if (imgObj != null) imgObj.parentNode.removeChild(imgObj)
         }
         ;
         if (item.polygon != null) {
             if (item.polygon.style.display != "none") {
                 item.polygon.style.display = "none";
-                if (item.polygon._ie6cover)item.polygon._ie6cover.style.display = "none"
+                if (item.polygon._ie6cover) item.polygon._ie6cover.style.display = "none"
             }
         }
         ;
         this.anyUsed = "none"
     };
     this.clearAll = function () {
-        for (var a in this.objPull)this.removeItem(String(a).replace(this.idPrefix, ""))
+        for (var a in this.objPull) this.removeItem(String(a).replace(this.idPrefix, ""))
     };
     this._isWebToolbar = true;
     dhtmlxEvent(document.body, "click", function (e) {
-        if (!main_self.base)return;
+        if (!main_self.base) return;
         main_self.forEachItem(function (itemId) {
             if (main_self.objPull[main_self.idPrefix + itemId]["type"] == "buttonSelect") {
                 var item = main_self.objPull[main_self.idPrefix + itemId];
@@ -20750,7 +21087,7 @@ function dhtmlXToolbarObject(baseId, skin) {
                     item.arw.className = String(item.obj.renderAs).replace("btn", "arw");
                     main_self.anyUsed = "none";
                     item.polygon.style.display = "none";
-                    if (item.polygon._ie6cover)item.polygon._ie6cover.style.display = "none"
+                    if (item.polygon._ie6cover) item.polygon._ie6cover.style.display = "none"
                 }
             }
         })
@@ -20773,7 +21110,7 @@ dhtmlXToolbarObject.prototype.getTypeExt = function (itemId) {
 };
 dhtmlXToolbarObject.prototype.inArray = function (array, value) {
     for (var q = 0; q < array.length; q++) {
-        if (array[q] == value)return true
+        if (array[q] == value) return true
     }
     ;
     return false
@@ -20857,7 +21194,7 @@ dhtmlXToolbarObject.prototype.forEachItem = function (handler) {
     var functor = function (name, res) {
         return function (itemId, a, b) {
             itemId = this.idPrefix + itemId;
-            if (this.objPull[itemId][name] != null)return this.objPull[itemId][name].call(this.objPull[itemId], a, b)
+            if (this.objPull[itemId][name] != null) return this.objPull[itemId][name].call(this.objPull[itemId], a, b)
             else
                 return res
         }
@@ -20877,34 +21214,34 @@ dhtmlXToolbarObject.prototype.getPosition = function (itemId) {
     return this._getPosition(itemId)
 };
 dhtmlXToolbarObject.prototype._setPosition = function (id, pos) {
-    if (this.objPull[this.idPrefix + id] == null)return;
+    if (this.objPull[this.idPrefix + id] == null) return;
     if (isNaN(pos)) pos = this.base.childNodes.length;
-    if (pos < 0)pos = 0;
+    if (pos < 0) pos = 0;
     var item = this.objPull[this.idPrefix + id];
     this.base.removeChild(item.obj);
-    if (item.arw)this.base.removeChild(item.arw);
+    if (item.arw) this.base.removeChild(item.arw);
     var newPos = this._getIdByPosition(pos, true);
     if (newPos[0] == null) {
         this.base.appendChild(item.obj);
-        if (item.arw)this.base.appendChild(item.arw)
+        if (item.arw) this.base.appendChild(item.arw)
     } else {
         this.base.insertBefore(item.obj, this.base.childNodes[newPos[1]]);
-        if (item.arw)this.base.insertBefore(item.arw, this.base.childNodes[newPos[1] + 1])
+        if (item.arw) this.base.insertBefore(item.arw, this.base.childNodes[newPos[1] + 1])
     }
 };
 dhtmlXToolbarObject.prototype._getPosition = function (id, retRealPos) {
-    if (this.objPull[this.idPrefix + id] == null)return null;
+    if (this.objPull[this.idPrefix + id] == null) return null;
     var pos = 0;
     var posFound = false;
     var realPos = 0;
     var realPosFound = false;
     for (var q = 0; q < this.base.childNodes.length; q++) {
         if (!posFound && this.base.childNodes[q]["idd"] != null) {
-            if (this.base.childNodes[q]["idd"] == id)posFound = true; else pos++
+            if (this.base.childNodes[q]["idd"] == id) posFound = true; else pos++
         }
         ;
         if (!realPosFound) {
-            if (this.base.childNodes[q]["idd"] == id)realPosFound = true; else realPos++
+            if (this.base.childNodes[q]["idd"] == id) realPosFound = true; else realPos++
         }
     }
     ;
@@ -20921,14 +21258,14 @@ dhtmlXToolbarObject.prototype._getIdByPosition = function (pos, retRealPos) {
             if ((w++) == pos) id = this.base.childNodes[q]["idd"]
         }
         ;
-        if (id == null)realPos++
+        if (id == null) realPos++
     }
     ;
     realPos = (id == null ? null : realPos);
     return (retRealPos == true ? new Array(id, realPos) : id)
 };
 dhtmlXToolbarObject.prototype.removeItem = function (itemId) {
-    if (this.objPull[this.idPrefix + itemId] == null)return;
+    if (this.objPull[this.idPrefix + itemId] == null) return;
     var t = this.getType(itemId);
     var obj = this.objPull[this.idPrefix + itemId].obj;
     obj.parentNode.removeChild(obj);
@@ -20960,8 +21297,8 @@ dhtmlXToolbarObject.prototype.removeItem = function (itemId) {
     var functor = function (name) {
         return function (parentId, a, b, c, d, e) {
             parentId = this.idPrefix + parentId;
-            if (this.objPull[parentId] == null)return;
-            if (this.objPull[parentId]["type"] != "buttonSelect")return;
+            if (this.objPull[parentId] == null) return;
+            if (this.objPull[parentId]["type"] != "buttonSelect") return;
             return this.objPull[parentId][name].call(this.objPull[parentId], a, b, c, d, e)
         }
     };
@@ -21054,27 +21391,27 @@ dhtmlXToolbarObject.prototype._buttonObject = function (that, id, data) {
     };
     this.obj._doOnMouseOver = function () {
         this.allowClick = true;
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         this.className = "dhx_toolbar_btn over";
         this.renderAs = this.className
     };
     this.obj._doOnMouseOut = function () {
         this.allowClick = false;
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         this.className = "dhx_toolbar_btn def";
         this.renderAs = this.renderAs
     };
     this.obj.onclick = function (e) {
-        if (obj.state == false)return;
-        if (this.allowClick == false)return;
+        if (obj.state == false) return;
+        if (this.allowClick == false) return;
         e = e || event;
         that.callEvent("onClick", [this.idd.replace(that.idPrefix, "")])
     };
     this.obj.onmousedown = function (e) {
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         that.anyUsed = this.idd;
         this.className = "dhx_toolbar_btn pres";
         this.pressed = true;
@@ -21088,9 +21425,9 @@ dhtmlXToolbarObject.prototype._buttonObject = function (that, id, data) {
         return false
     };
     this.obj.onmouseup = function (e) {
-        if (obj.state == false)return;
+        if (obj.state == false) return;
         if (that.anyUsed != "none") {
-            if (that.anyUsed != this.idd)return
+            if (that.anyUsed != this.idd) return
         }
         ;
         this._doOnMouseUp()
@@ -21187,16 +21524,16 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     var self = this;
     this.obj.onmouseover = function (e) {
         e = e || event;
-        if (that.anyUsed != "none")return;
-        if (!self.state)return;
+        if (that.anyUsed != "none") return;
+        if (!self.state) return;
         self.obj.renderAs = "dhx_toolbar_btn over";
         self.obj.className = self.obj.renderAs;
         self.arw.className = String(self.obj.renderAs).replace("btn", "arw")
     };
     this.obj.onmouseout = function () {
         self.obj.allowClick = false;
-        if (that.anyUsed != "none")return;
-        if (!self.state)return;
+        if (that.anyUsed != "none") return;
+        if (!self.state) return;
         self.obj.renderAs = "dhx_toolbar_btn def";
         self.obj.className = self.obj.renderAs;
         self.arw.className = String(self.obj.renderAs).replace("btn", "arw")
@@ -21205,15 +21542,15 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     this.arw.onmouseout = this.obj.onmouseout;
     this.obj.onclick = function (e) {
         e = e || event;
-        if (!self.obj.allowClick)return;
-        if (!self.state)return;
-        if (that.anyUsed != "none")return;
+        if (!self.obj.allowClick) return;
+        if (!self.state) return;
+        if (that.anyUsed != "none") return;
         that.callEvent("onClick", [self.obj.idd.replace(that.idPrefix, "")])
     };
     this.obj.onmousedown = function (e) {
         e = e || event;
-        if (that.anyUsed != "none")return;
-        if (!self.state)return;
+        if (that.anyUsed != "none") return;
+        if (!self.state) return;
         self.obj.allowClick = true;
         self.obj.className = "dhx_toolbar_btn pres";
         self.arw.className = "dhx_toolbar_arw pres"
@@ -21221,20 +21558,20 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     this.obj.onmouseup = function (e) {
         e = e || event;
         e.cancelBubble = true;
-        if (that.anyUsed != "none")return;
-        if (!self.state)return;
+        if (that.anyUsed != "none") return;
+        if (!self.state) return;
         self.obj.className = self.obj.renderAs;
         self.arw.className = String(self.obj.renderAs).replace("btn", "arw")
     };
     this.arw.onmousedown = function (e) {
         e = e || event;
-        if (!self.state)return;
+        if (!self.state) return;
         if (that.anyUsed == self.obj.idd) {
             self.obj.className = self.obj.renderAs;
             self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
             that.anyUsed = "none";
             self.polygon.style.display = "none";
-            if (self.polygon._ie6cover)self.polygon._ie6cover.style.display = "none"
+            if (self.polygon._ie6cover) self.polygon._ie6cover.style.display = "none"
         } else {
             if (that.anyUsed != "none") {
                 if (that.objPull[that.idPrefix + that.anyUsed]["type"] == "buttonSelect") {
@@ -21244,7 +21581,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
                         item.obj.className = item.obj.renderAs;
                         item.arw.className = String(self.obj.renderAs).replace("btn", "arw");
                         item.polygon.style.display = "none";
-                        if (item.polygon._ie6cover)item.polygon._ie6cover.style.display = "none"
+                        if (item.polygon._ie6cover) item.polygon._ie6cover.style.display = "none"
                     }
                 }
             }
@@ -21299,7 +21636,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         if (isNaN(pos)) {
             self.polygon.appendChild(this.obj)
         } else {
-            if (pos < 1)pos = 1;
+            if (pos < 1) pos = 1;
             if (pos > self.polygon.childNodes.length) {
                 self.polygon.appendChild(this.obj)
             } else {
@@ -21328,24 +21665,24 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         this.obj.innerHTML = (data.getAttribute("img") != null ? "<img src='" + that.imagePath + data.getAttribute("img") + "' border='0'>" : "") +
             "<span>" + itemText + "</span>";
         this.obj.onmouseover = function (e) {
-            if (!this.en)return;
+            if (!this.en) return;
             this.className = "btn_item over"
         };
         this.obj.onmouseout = function (e) {
-            if (!this.en)return;
+            if (!this.en) return;
             this.className = "btn_item" + (this._selected && self.renderSelect ? " sel" : "")
         };
         this.obj.idd = String(id);
         this.obj.onclick = function (e) {
             e = e || event;
             e.cancelBubble = true;
-            if (!this.en)return;
+            if (!this.en) return;
             self.setListOptionSelected(this.idd.replace(that.idPrefix, ""));
             self.obj.renderAs = "dhx_toolbar_btn def";
             self.obj.className = self.obj.renderAs;
             self.arw.className = String(self.obj.renderAs).replace("btn", "arw");
             self.polygon.style.display = "none";
-            if (self.polygon._ie6cover)self.polygon._ie6cover.style.display = "none";
+            if (self.polygon._ie6cover) self.polygon._ie6cover.style.display = "none";
             that.anyUsed = "none";
             that.callEvent("onClick", [this.idd.replace(that.idPrefix, "")])
         };
@@ -21457,7 +21794,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         that.objPull[that.idPrefix + id]["typeext"] = type
     };
     this.removeListOption = function (id) {
-        if (that.objPull[that.idPrefix + id] == null)return;
+        if (that.objPull[that.idPrefix + id] == null) return;
         var obj = that.objPull[that.idPrefix + id].obj;
         obj.onmouseover = null;
         obj.onmouseout = null;
@@ -21465,7 +21802,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
         obj.onclick = null;
         obj.className = null;
         obj.en = null;
-        while (obj.childNodes.length > 0)obj.removeChild(obj.childNodes[0]);
+        while (obj.childNodes.length > 0) obj.removeChild(obj.childNodes[0]);
         obj.parentNode.removeChild(obj);
         obj = null;
         try {
@@ -21478,43 +21815,43 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.showListOption = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
+        if (that.objPull[id] == null) return;
         that.objPull[id].obj.style.display = ""
     };
     this.hideListOption = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
+        if (that.objPull[id] == null) return;
         that.objPull[id].obj.style.display = "none"
     };
     this.isListOptionVisible = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
+        if (that.objPull[id] == null) return;
         return (that.objPull[id].obj.style.display != "none")
     };
     this.enableListOption = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         that.objPull[id].obj.en = true;
         that.objPull[id].obj.className = "btn_item"
     };
     this.disableListOption = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         that.objPull[id].obj.en = false;
         that.objPull[id].obj.className = "btn_item dis"
     };
     this.isListOptionEnabled = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         return that.objPull[id].obj.en
     };
     this.setListOptionPosition = function (id, pos) {
         if (this.getListOptionPosition(id) == pos) return;
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
+        if (that.objPull[id] == null) return;
         if (pos < 1) {
             pos = 1
         }
@@ -21529,14 +21866,14 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     this.getListOptionPosition = function (id) {
         id = that.idPrefix + id;
         var pos = -1;
-        if (that.objPull[id] == null)return pos;
-        for (var q = 0; q < this.polygon.childNodes.length; q++)if (this.polygon.childNodes[q] == that.objPull[id].obj)pos = q + 1;
+        if (that.objPull[id] == null) return pos;
+        for (var q = 0; q < this.polygon.childNodes.length; q++) if (this.polygon.childNodes[q] == that.objPull[id].obj) pos = q + 1;
         return pos
     };
     this.setListOptionImage = function (id, img) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         var imgObj = null;
         if ((that.objPull[id].obj.childNodes[0].tagName).toLowerCase() == "img") {
             imgObj = that.objPull[id].obj.childNodes[0]
@@ -21551,8 +21888,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.getListOptionImage = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         var img = null;
         if ((that.objPull[id].obj.childNodes[0].tagName).toLowerCase() == "img") {
             img = that.objPull[id].obj.childNodes[0].src
@@ -21562,8 +21899,8 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.clearListOptionImage = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         if ((that.objPull[id].obj.childNodes[0].tagName).toLowerCase() == "img") {
             var imgObj = that.objPull[id].obj.childNodes[0];
             that.objPull[id].obj.removeChild(imgObj);
@@ -21572,38 +21909,38 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.setListOptionText = function (id, text) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         var obj = that.objPull[id].obj;
-        for (var q = 0; q < obj.childNodes.length; q++)if (String(obj.childNodes[q].tagName).toLowerCase() == "span") obj.childNodes[q].innerHTML = text
+        for (var q = 0; q < obj.childNodes.length; q++) if (String(obj.childNodes[q].tagName).toLowerCase() == "span") obj.childNodes[q].innerHTML = text
     };
     this.getListOptionText = function (id) {
         var text = "";
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         var obj = that.objPull[id].obj;
-        for (var q = 0; q < obj.childNodes.length; q++)if (String(obj.childNodes[q].tagName).toLowerCase() == "span") text = obj.childNodes[q].innerHTML;
+        for (var q = 0; q < obj.childNodes.length; q++) if (String(obj.childNodes[q].tagName).toLowerCase() == "span") text = obj.childNodes[q].innerHTML;
         return text
     };
     this.setListOptionToolTip = function (id, tip) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         that.objPull[id].obj.title = tip
     };
     this.getListOptionToolTip = function (id) {
         id = that.idPrefix + id;
-        if (that.objPull[id] == null)return;
-        if (that.objPull[id].obj.className == "btn_sep")return;
+        if (that.objPull[id] == null) return;
+        if (that.objPull[id].obj.className == "btn_sep") return;
         return that.objPull[id].obj.title
     };
     this.forEachListOption = function (handler) {
-        for (var a in this._listOptions)handler(a)
+        for (var a in this._listOptions) handler(a)
     };
     this.getAllListOptions = function () {
         var listData = new Array();
-        for (var a in this._listOptions)listData[listData.length] = a;
+        for (var a in this._listOptions) listData[listData.length] = a;
         return listData
     };
     this.setListOptionSelected = function (id) {
@@ -21611,7 +21948,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
             var item = this._listOptions[a];
             if (a == id) {
                 item._selected = true;
-                if (item.className == "btn_item")item.className = "btn_item" + (this.renderSelect ? " sel" : "")
+                if (item.className == "btn_item") item.className = "btn_item" + (this.renderSelect ? " sel" : "")
             } else {
                 item._selected = false;
                 if (String(item.className).search("sel") != -1) item.className = "btn_item"
@@ -21622,7 +21959,7 @@ dhtmlXToolbarObject.prototype._buttonSelectObject = function (that, id, data) {
     };
     this.getListOptionSelected = function () {
         var id = null;
-        for (var a in this._listOptions)if (this._listOptions[a]._selected == true)id = a;
+        for (var a in this._listOptions) if (this._listOptions[a]._selected == true) id = a;
         return id
     };
     return this
@@ -21714,23 +22051,23 @@ dhtmlXToolbarObject.prototype._buttonTwoStateObject = function (that, id, data) 
         this._doOnMouseOut()
     };
     this.obj._doOnMouseOver = function () {
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
-        if (this.pressed)return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
+        if (this.pressed) return;
         this.className = "dhx_toolbar_btn over";
         this.renderAs = this.className
     };
     this.obj._doOnMouseOut = function () {
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
-        if (this.pressed)return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
+        if (this.pressed) return;
         this.className = "dhx_toolbar_btn def";
         this.renderAs = this.className
     };
     this.obj.onmousedown = function (e) {
         if (that.checkEvent("onBeforeStateChange")) if (!that.callEvent("onBeforeStateChange", [this.idd.replace(that.idPrefix, ""), this.pressed])) return;
-        if (obj.state == false)return;
-        if (that.anyUsed != "none")return;
+        if (obj.state == false) return;
+        if (that.anyUsed != "none") return;
         this.pressed = !this.pressed;
         this.className = (this.pressed ? "dhx_toolbar_btn pres" : this.renderAs);
         that.callEvent("onStateChange", [this.idd.replace(that.idPrefix, ""), this.pressed]);
@@ -21748,7 +22085,7 @@ dhtmlXToolbarObject.prototype._buttonTwoStateObject = function (that, id, data) 
                 this.obj.renderAs = this.obj.className
             }
             ;
-            if (callEvent == true)that.callEvent("onStateChange", [this.obj.idd.replace(that.idPrefix, ""), this.obj.pressed])
+            if (callEvent == true) that.callEvent("onStateChange", [this.obj.idd.replace(that.idPrefix, ""), this.obj.pressed])
         }
     };
     this.getItemState = function () {
@@ -21828,10 +22165,10 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     var label = this.label;
     this.pen.valueMin = (data.getAttribute("valueMin") != null ? Number(data.getAttribute("valueMin")) : 0);
     this.pen.valueMax = (data.getAttribute("valueMax") != null ? Number(data.getAttribute("valueMax")) : 100);
-    if (this.pen.valueMin > this.pen.valueMax)this.pen.valueMin = this.pen.valueMax;
+    if (this.pen.valueMin > this.pen.valueMax) this.pen.valueMin = this.pen.valueMax;
     this.pen.valueNow = (data.getAttribute("valueNow") != null ? Number(data.getAttribute("valueNow")) : this.pen.valueMax);
-    if (this.pen.valueNow > this.pen.valueMax)this.pen.valueNow = this.pen.valueMax;
-    if (this.pen.valueNow < this.pen.valueMin)this.pen.valueNow = this.pen.valueMin;
+    if (this.pen.valueNow > this.pen.valueMax) this.pen.valueNow = this.pen.valueMax;
+    if (this.pen.valueNow < this.pen.valueMin) this.pen.valueNow = this.pen.valueMin;
     this.pen._detectLimits = function () {
         this.minX = self.obj.childNodes[1].offsetLeft - 4;
         this.maxX = self.obj.childNodes[3].offsetLeft - this.offsetWidth + 1
@@ -21846,7 +22183,7 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     this.pen.initXY = 0;
     this.pen.allowMove = false;
     this.pen.onmousedown = function (e) {
-        if (self.state == false)return;
+        if (self.state == false) return;
         e = e || event;
         this.initXY = e.clientX;
         this.newValueNow = this.valueNow;
@@ -21863,13 +22200,13 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     };
     this.pen._doOnMouseMoveStart = function (e) {
         e = e || event;
-        if (!pen.allowMove)return;
+        if (!pen.allowMove) return;
         var ofst = e.clientX - pen.initXY;
         if (e.clientX < getAbsoluteLeft(pen) + Math.round(pen.offsetWidth / 2) && pen.nowX == pen.minX) return;
         if (e.clientX > getAbsoluteLeft(pen) + Math.round(pen.offsetWidth / 2) && pen.nowX == pen.maxX) return;
         pen.newNowX = pen.nowX + ofst;
-        if (pen.newNowX < pen.minX)pen.newNowX = pen.minX;
-        if (pen.newNowX > pen.maxX)pen.newNowX = pen.maxX;
+        if (pen.newNowX < pen.minX) pen.newNowX = pen.minX;
+        if (pen.newNowX > pen.maxX) pen.newNowX = pen.maxX;
         pen.nowX = pen.newNowX;
         pen.style.left = pen.nowX + "px";
         pen.initXY = e.clientX;
@@ -21881,12 +22218,12 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
         }
     };
     this.pen._doOnMouseMoveEnd = function () {
-        if (!pen.allowMove)return;
+        if (!pen.allowMove) return;
         pen.className = "sl_pen";
         pen.allowMove = false;
         pen.nowX = pen.newNowX;
         pen.valueNow = pen.newValueNow;
-        if (label.tip != "")label.style.display = "none";
+        if (label.tip != "") label.style.display = "none";
         that.callEvent("onValueChange", [self.obj.idd.replace(that.idPrefix, ""), pen.valueNow])
     };
     if (_isIE) {
@@ -21898,12 +22235,12 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     }
     ;
     this.enableItem = function () {
-        if (this.state)return;
+        if (this.state) return;
         this.state = true;
         this.obj.className = "dhx_toolbar_btn def"
     };
     this.disableItem = function () {
-        if (!this.state)return;
+        if (!this.state) return;
         this.state = false;
         this.obj.className = "dhx_toolbar_btn dis"
     };
@@ -21921,32 +22258,32 @@ dhtmlXToolbarObject.prototype._sliderObject = function (that, id, data) {
     };
     this.setValue = function (value, callEvent) {
         value = Number(value);
-        if (value < this.pen.valueMin)value = this.pen.valueMin;
-        if (value > this.pen.valueMax)value = this.pen.valueMax;
+        if (value < this.pen.valueMin) value = this.pen.valueMin;
+        if (value > this.pen.valueMax) value = this.pen.valueMax;
         this.pen.valueNow = value;
         this.pen._definePos();
-        if (callEvent == true)that.callEvent("onValueChange", [this.idd.replace(that.idPrefix, ""), this.pen.valueNow])
+        if (callEvent == true) that.callEvent("onValueChange", [this.idd.replace(that.idPrefix, ""), this.pen.valueNow])
     };
     this.getValue = function () {
         return this.pen.valueNow
     };
     this.setMinValue = function (value, label) {
         value = Number(value);
-        if (value > this.pen.valueMax)return;
+        if (value > this.pen.valueMax) return;
         this.obj.childNodes[0].innerHTML = label;
         this.obj.childNodes[0].style.display = (label.length > 0 ? "" : "none");
         this.pen.valueMin = value;
-        if (this.pen.valueNow < this.pen.valueMin)this.pen.valueNow = this.pen.valueMin;
+        if (this.pen.valueNow < this.pen.valueMin) this.pen.valueNow = this.pen.valueMin;
         this.pen._detectLimits();
         this.pen._definePos()
     };
     this.setMaxValue = function (value, label) {
         value = Number(value);
-        if (value < this.pen.valueMin)return;
+        if (value < this.pen.valueMin) return;
         this.obj.childNodes[4].innerHTML = label;
         this.obj.childNodes[4].style.display = (label.length > 0 ? "" : "none");
         this.pen.valueMax = value;
-        if (this.pen.valueNow > this.pen.valueMax)this.pen.valueNow = this.pen.valueMax;
+        if (this.pen.valueNow > this.pen.valueMax) this.pen.valueNow = this.pen.valueMax;
         this.pen._detectLimits();
         this.pen._definePos()
     };
@@ -21977,7 +22314,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
             el.isVisible = null;
             el.showItem = null;
             el.obj.onselectstart = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null;
             el.tr = null
         }
@@ -22009,7 +22346,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
             el.obj.onmouseup = null;
             el.obj._doOnMouseUp = null;
             el.obj._doOnMouseUpOnceAnywhere = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null;
             el.tr = null
         }
@@ -22022,7 +22359,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
             el.setWidth = null;
             el.showItem = null;
             el.obj.onselectstart = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null;
             el.tr = null
         }
@@ -22072,7 +22409,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
                 op.onmouseout = null;
                 op.onclick = null;
                 op.onselectstart = null;
-                if (op.parentNode)op.parentNode.removeChild(op);
+                if (op.parentNode) op.parentNode.removeChild(op);
                 op = null;
                 try {
                     el._listOptions[k] = null;
@@ -22083,25 +22420,25 @@ dhtmlXToolbarObject.prototype.unload = function () {
             ;
             el._listOptions = null;
             if (el.polygon._ie6cover) {
-                if (el.polygon._ie6cover.parentNode)el.polygon._ie6cover.parentNode.removeChild(el.polygon._ie6cover);
+                if (el.polygon._ie6cover.parentNode) el.polygon._ie6cover.parentNode.removeChild(el.polygon._ie6cover);
                 el.polygon._ie6cover = null
             }
             ;
-            if (el.polygon.parentNode)el.polygon.parentNode.removeChild(el.polygon);
+            if (el.polygon.parentNode) el.polygon.parentNode.removeChild(el.polygon);
             el.polygon = null;
             el.obj.onmouseover = null;
             el.obj.onmouseout = null;
             el.obj.onclick = null;
             el.obj.onmousedown = null;
             el.obj.onmouseup = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null;
             el.arw.onmouseover = null;
             el.arw.onmouseout = null;
             el.arw.onclick = null;
             el.arw.onmousedown = null;
             el.arw.onmouseup = null;
-            if (el.arw.parentNode)el.arw.parentNode.removeChild(el.arw);
+            if (el.arw.parentNode) el.arw.parentNode.removeChild(el.arw);
             el.arw = null
         }
         ;
@@ -22119,7 +22456,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
             el.setWidth = null;
             el.showItem = null;
             el.obj.childNodes[0].onkeydown = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null;
             el.tr = null
         }
@@ -22149,7 +22486,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
             el.obj.onmouseup = null;
             el.obj._doOnMouseOver = null;
             el.obj._doOnMouseOut = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null;
             el.tr = null
         }
@@ -22190,11 +22527,11 @@ dhtmlXToolbarObject.prototype.unload = function () {
             el.pen.valueMax = null;
             el.pen.valueNow = null;
             el.label.tip = null;
-            if (el.pen.parentNode)el.pen.parentNode.removeChild(el.pen);
+            if (el.pen.parentNode) el.pen.parentNode.removeChild(el.pen);
             el.pen = null;
-            if (el.label.parentNode)el.label.parentNode.removeChild(el.label);
+            if (el.label.parentNode) el.label.parentNode.removeChild(el.label);
             el.label = null;
-            if (el.obj.parentNode)el.obj.parentNode.removeChild(el.obj);
+            if (el.obj.parentNode) el.obj.parentNode.removeChild(el.obj);
             el.obj = null
         }
         ;
@@ -22225,7 +22562,7 @@ dhtmlXToolbarObject.prototype.unload = function () {
         "getListOptionPosition", "getListOptionSelected", "getListOptionText", "getListOptionToolTip", "getPosition", "hideListOption", "isListOptionEnabled", "_getIdByPosition",
         "isListOptionVisible", "loadXML", "loadXMLString", "removeItem", "removeListOption", "setIconPath", "setIconsPath", "setListOptionImage", "setListOptionPosition", "setListOptionSelected",
         "setListOptionText", "setListOptionToolTip", "setPosition", "showListOption", "dhx_Event");
-    for (var q = 0; q < list.length; q++)this[list[q]] = null;
+    for (var q = 0; q < list.length; q++) this[list[q]] = null;
     list = null;
     this.cont.innerHTML = "";
     this.cont.className = "";
@@ -22233,40 +22570,45 @@ dhtmlXToolbarObject.prototype.unload = function () {
     this.unload = null
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXToolbarObject", {_init: function (obj) {
-        return [obj.parent, obj.skin]
-    },
+    dhtmlx.extend_api("dhtmlXToolbarObject", {
+        _init: function (obj) {
+            return [obj.parent, obj.skin]
+        },
         icon_path: "setIconsPath",
         xml: "loadXML",
         items: "items",
         align: "setAlign",
         rtl: "setRTL",
         skin: "setSkin"
-    }, {items: function (arr) {
-        for (var i = 0; i < arr.length; i++) {
-            var item = arr[i];
-            if (item.type == "button")this.addButton(item.id, null, item.text, item.img, item.img_disabled);
-            if (item.type == "separator")this.addSeparator(item.id, null);
-            if (item.type == "text")this.addText(item.id, null, item.text);
-            if (item.type == "buttonSelect")this.addButtonSelect(item.id, null, item.text, item.options, item.img, item.img_disabled);
-            if (item.type == "buttonTwoState")this.addButtonTwoState(item.id, null, item.text, item.img, item.img_disabled);
-            if (item.type == "buttonInput")this.addInput(item.id, null, item.text);
-            if (item.type == "slider")this.addSlider(item.id, null, item.length, item.value_min, item.value_max, item.value_now, item.text_min, item.text_max, item.tip_template);
-            if (item.width)this.setWidth(item.id, item.width);
-            if (item.disabled)this.disableItem(item.id);
-            if (item.tooltip)this.setItemToolTip(item.id, item.tooltip);
-            if (item.pressed === true)this.setItemState(item.id, true)
+    }, {
+        items: function (arr) {
+            for (var i = 0; i < arr.length; i++) {
+                var item = arr[i];
+                if (item.type == "button") this.addButton(item.id, null, item.text, item.img, item.img_disabled);
+                if (item.type == "separator") this.addSeparator(item.id, null);
+                if (item.type == "text") this.addText(item.id, null, item.text);
+                if (item.type == "buttonSelect") this.addButtonSelect(item.id, null, item.text, item.options, item.img, item.img_disabled);
+                if (item.type == "buttonTwoState") this.addButtonTwoState(item.id, null, item.text, item.img, item.img_disabled);
+                if (item.type == "buttonInput") this.addInput(item.id, null, item.text);
+                if (item.type == "slider") this.addSlider(item.id, null, item.length, item.value_min, item.value_max, item.value_now, item.text_min, item.text_max, item.tip_template);
+                if (item.width) this.setWidth(item.id, item.width);
+                if (item.disabled) this.disableItem(item.id);
+                if (item.tooltip) this.setItemToolTip(item.id, item.tooltip);
+                if (item.pressed === true) this.setItemState(item.id, true)
+            }
         }
-    }})
+    })
 })();
+
 function xmlPointer(data) {
     this.d = data
 };
-xmlPointer.prototype = {text: function () {
-    if (!_isFF)return this.d.xml;
-    var x = new XMLSerializer();
-    return x.serializeToString(this.d)
-},
+xmlPointer.prototype = {
+    text: function () {
+        if (!_isFF) return this.d.xml;
+        var x = new XMLSerializer();
+        return x.serializeToString(this.d)
+    },
     get: function (name) {
         return this.d.getAttribute(name)
     },
@@ -22279,7 +22621,7 @@ xmlPointer.prototype = {text: function () {
     each: function (name, f, t, i) {
         var a = this.d.childNodes;
         var c = new xmlPointer();
-        if (a.length)for (i = i || 0; i < a.length; i++)if (a[i].tagName == name) {
+        if (a.length) for (i = i || 0; i < a.length; i++) if (a[i].tagName == name) {
             c.d = a[i];
             if (f.apply(t, [c, i]) == -1) return
         }
@@ -22287,13 +22629,13 @@ xmlPointer.prototype = {text: function () {
     get_all: function () {
         var a = {};
         var b = this.d.attributes;
-        for (var i = 0; i < b.length; i++)a[b[i].name] = b[i].value;
+        for (var i = 0; i < b.length; i++) a[b[i].name] = b[i].value;
         return a
     },
     sub: function (name) {
         var a = this.d.childNodes;
         var c = new xmlPointer();
-        if (a.length)for (var i = 0; i < a.length; i++)if (a[i].tagName == name) {
+        if (a.length) for (var i = 0; i < a.length; i++) if (a[i].tagName == name) {
             c.d = a[i];
             return c
         }
@@ -22309,13 +22651,13 @@ xmlPointer.prototype = {text: function () {
     },
     sub_exists: function (name) {
         var a = this.d.childNodes;
-        if (a.length)for (var i = 0; i < a.length; i++)if (a[i].tagName == name)return true;
+        if (a.length) for (var i = 0; i < a.length; i++) if (a[i].tagName == name) return true;
         return false
     },
     through: function (name, rule, v, f, t) {
         var a = this.d.childNodes;
-        if (a.length)for (var i = 0; i < a.length; i++) {
-            if (a[i].tagName == name && a[i].getAttribute(rule) != null && a[i].getAttribute(rule) != "" && (!v || a[i].getAttribute(rule) == v )) {
+        if (a.length) for (var i = 0; i < a.length; i++) {
+            if (a[i].tagName == name && a[i].getAttribute(rule) != null && a[i].getAttribute(rule) != "" && (!v || a[i].getAttribute(rule) == v)) {
                 var c = new xmlPointer(a[i]);
                 f.apply(t, [c, i])
             }
@@ -22325,9 +22667,11 @@ xmlPointer.prototype = {text: function () {
             this.through(name, rule, v, f, t);
             this.d = w
         }
-    }};
+    }
+};
+
 function dhtmlXTreeObject(htmlObject, width, height, rootId) {
-    if (_isIE)try {
+    if (_isIE) try {
         document.execCommand("BackgroundImageCache", false, true)
     } catch (e) {
     }
@@ -22354,7 +22698,7 @@ function dhtmlXTreeObject(htmlObject, width, height, rootId) {
     this._dragged = new Array();
     this._selected = new Array();
     this.style_pointer = "pointer";
-    if (_isIE)this.style_pointer = "hand";
+    if (_isIE) this.style_pointer = "hand";
     this._aimgs = true;
     this.htmlcA = " [";
     this.htmlcB = "]";
@@ -22400,21 +22744,21 @@ function dhtmlXTreeObject(htmlObject, width, height, rootId) {
     ;
     var self = this;
     this.allTree.onselectstart = new Function("return false;");
-    if (_isMacOS)this.allTree.oncontextmenu = function (e) {
+    if (_isMacOS) this.allTree.oncontextmenu = function (e) {
         return self._doContClick(e || window.event)
     };
     this.allTree.onmousedown = function (e) {
         return self._doContClick(e || window.event)
     };
     this.XMLLoader = new dtmlXMLLoaderObject(this._parseXMLTree, this, true, this.no_cashe);
-    if (_isIE)this.preventIECashing(true);
-    if (window.addEventListener)window.addEventListener("unload", function () {
+    if (_isIE) this.preventIECashing(true);
+    if (window.addEventListener) window.addEventListener("unload", function () {
         try {
             self.destructor()
         } catch (e) {
         }
     }, false);
-    if (window.attachEvent)window.attachEvent("onunload", function () {
+    if (window.attachEvent) window.attachEvent("onunload", function () {
         try {
             self.destructor()
         } catch (e) {
@@ -22422,8 +22766,8 @@ function dhtmlXTreeObject(htmlObject, width, height, rootId) {
     });
     this.setImagesPath = this.setImagePath;
     this.setIconsPath = this.setIconPath;
-    if (dhtmlx.image_path)this.setImagePath(dhtmlx.image_path);
-    if (dhtmlx.skin)this.setSkin(dhtmlx.skin);
+    if (dhtmlx.image_path) this.setImagePath(dhtmlx.image_path);
+    if (dhtmlx.skin) this.setSkin(dhtmlx.skin);
     return this
 };
 dhtmlXTreeObject.prototype.setDataMode = function (mode) {
@@ -22432,7 +22776,7 @@ dhtmlXTreeObject.prototype.setDataMode = function (mode) {
 dhtmlXTreeObject.prototype._doContClick = function (ev) {
     if (ev.button != 2) {
         if (this._acMenu) {
-            if (this._acMenu.hideContextMenu)this._acMenu.hideContextMenu()
+            if (this._acMenu.hideContextMenu) this._acMenu.hideContextMenu()
             else
                 this.cMenu._contextEnd()
         }
@@ -22442,7 +22786,7 @@ dhtmlXTreeObject.prototype._doContClick = function (ev) {
     ;
     var el = (_isIE ? ev.srcElement : ev.target);
     while ((el) && (el.tagName != "BODY")) {
-        if (el.parentObject)break;
+        if (el.parentObject) break;
         el = el.parentNode
     }
     ;
@@ -22510,7 +22854,7 @@ dhtmlXTreeObject.prototype.enableIEImageFix = function (mode) {
 dhtmlXTreeObject.prototype.destructor = function () {
     for (var a in this._idpull) {
         var z = this._idpull[a];
-        if (!z)continue;
+        if (!z) continue;
         z.parentObject = null;
         z.treeNod = null;
         z.childNodes = null;
@@ -22523,7 +22867,7 @@ dhtmlXTreeObject.prototype.destructor = function () {
     }
     ;
     this.parentObject.innerHTML = "";
-    if (this.XMLLoader)this.XMLLoader.destructor();
+    if (this.XMLLoader) this.XMLLoader.destructor();
     this.allTree.onselectstart = null;
     this.allTree.oncontextmenu = null;
     this.allTree.onmousedown = null;
@@ -22531,6 +22875,7 @@ dhtmlXTreeObject.prototype.destructor = function () {
         this[a] = null
     }
 };
+
 function cObject() {
     return this
 };
@@ -22541,6 +22886,7 @@ cObject.prototype.clone = function () {
     _dummy.prototype = this;
     return new _dummy()
 };
+
 function dhtmlXTreeItemObject(itemId, itemText, parentObject, treeObject, actionHandler, mode) {
     this.htmlNode = "";
     this.acolor = "";
@@ -22562,7 +22908,7 @@ function dhtmlXTreeItemObject(itemId, itemText, parentObject, treeObject, action
     this.actionHandler = actionHandler;
     this.images = new Array(treeObject.imageArray[0], treeObject.imageArray[1], treeObject.imageArray[2]);
     this.id = treeObject._globalIdStorageAdd(itemId, this);
-    if (this.treeNod.checkBoxOff)this.htmlNode = this.treeNod._createItem(1, this, mode); else this.htmlNode = this.treeNod._createItem(0, this, mode);
+    if (this.treeNod.checkBoxOff) this.htmlNode = this.treeNod._createItem(1, this, mode); else this.htmlNode = this.treeNod._createItem(0, this, mode);
     this.htmlNode.objBelong = this;
     return this
 };
@@ -22619,23 +22965,23 @@ dhtmlXTreeObject.prototype._drawNewTr = function (htmlObject, node) {
 };
 dhtmlXTreeObject.prototype.loadXMLString = function (xmlString, afterCall) {
     var that = this;
-    if (!this.parsCount)this.callEvent("onXLS", [that, null]);
+    if (!this.parsCount) this.callEvent("onXLS", [that, null]);
     this.xmlstate = 1;
-    if (afterCall)this.XMLLoader.waitCall = afterCall;
+    if (afterCall) this.XMLLoader.waitCall = afterCall;
     this.XMLLoader.loadXMLString(xmlString)
 };
 dhtmlXTreeObject.prototype.loadXML = function (file, afterCall) {
-    if (this._datamode && this._datamode != "xml")return this["load" + this._datamode.toUpperCase()](file, afterCall);
+    if (this._datamode && this._datamode != "xml") return this["load" + this._datamode.toUpperCase()](file, afterCall);
     var that = this;
-    if (!this.parsCount)this.callEvent("onXLS", [that, this._ld_id]);
+    if (!this.parsCount) this.callEvent("onXLS", [that, this._ld_id]);
     this._ld_id = null;
     this.xmlstate = 1;
     this.XMLLoader = new dtmlXMLLoaderObject(this._parseXMLTree, this, true, this.no_cashe);
-    if (afterCall)this.XMLLoader.waitCall = afterCall;
+    if (afterCall) this.XMLLoader.waitCall = afterCall;
     this.XMLLoader.loadXML(file)
 };
 dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, itemText, itemActionHandler, image1, image2, image3, optionStr, childs, beforeNode, afterNode) {
-    if (beforeNode && beforeNode.parentObject)parentObject = beforeNode.parentObject;
+    if (beforeNode && beforeNode.parentObject) parentObject = beforeNode.parentObject;
     if (((parentObject.XMLload == 0) && (this.XMLsource)) && (!this.XMLloadingWarning)) {
         parentObject.XMLload = 1;
         this._loadDynXML(parentObject.id)
@@ -22652,8 +22998,8 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
     ;
     if (beforeNode) {
         var ik, jk;
-        for (ik = 0; ik < Count; ik++)if (Nodes[ik] == beforeNode) {
-            for (jk = Count; jk != ik; jk--)Nodes[1 + jk] = Nodes[jk];
+        for (ik = 0; ik < Count; ik++) if (Nodes[ik] == beforeNode) {
+            for (jk = Count; jk != ik; jk--) Nodes[1 + jk] = Nodes[jk];
             break
         }
         ;
@@ -22672,7 +23018,7 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
                     }
                     ;
                     parentObject._has_top = true;
-                    for (ik = Count; ik > 0; ik--)Nodes[ik] = Nodes[ik - 1];
+                    for (ik = Count; ik > 0; ik--) Nodes[ik] = Nodes[ik - 1];
                     Count = 0;
                     break
             }
@@ -22692,9 +23038,9 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
         n.htmlNode.objBelong = n
     }
     ;
-    if (image1)n.images[0] = image1;
-    if (image2)n.images[1] = image2;
-    if (image3)n.images[2] = image3;
+    if (image1) n.images[0] = image1;
+    if (image2) n.images[1] = image2;
+    if (image3) n.images[2] = image3;
     var tr = this._drawNewTr(n.htmlNode);
     if ((this.XMLloadingWarning) || (this._hAdI))
         n.htmlNode.parentNode.parentNode.style.display = "none";
@@ -22704,10 +23050,10 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
     } else
         parentObject.htmlNode.childNodes[0].appendChild(tr);
     if ((beforeNode) && (!beforeNode.span)) beforeNode = null;
-    if (this.XMLsource)if ((childs) && (childs != 0)) n.XMLload = 0; else n.XMLload = 1;
+    if (this.XMLsource) if ((childs) && (childs != 0)) n.XMLload = 0; else n.XMLload = 1;
     n.tr = tr;
     tr.nodem = n;
-    if (parentObject.itemId == 0)tr.childNodes[0].className = "hiddenRow";
+    if (parentObject.itemId == 0) tr.childNodes[0].className = "hiddenRow";
     if ((parentObject._r_logic) || (this._frbtr))
         this._setSrc(n.htmlNode.childNodes[0].childNodes[0].childNodes[1].childNodes[0], this.imPath + this.radioArray[0]);
     if (optionStr) {
@@ -22724,7 +23070,7 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
                     n.XMLload = 0;
                     break;
                 case "CHECKED":
-                    if (this.XMLloadingWarning)this.setCheckList += this.dlmtr + itemId; else
+                    if (this.XMLloadingWarning) this.setCheckList += this.dlmtr + itemId; else
                         this.setCheck(itemId, 1);
                     break;
                 case "HCHECKED":
@@ -22752,14 +23098,14 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
             this._correctLine(Nodes[parentObject.childsCount - 2])
         }
         ;
-        if (parentObject.childsCount != 2)this._correctPlus(Nodes[0]);
-        if (this.tscheck)this._correctCheckStates(parentObject);
+        if (parentObject.childsCount != 2) this._correctPlus(Nodes[0]);
+        if (this.tscheck) this._correctCheckStates(parentObject);
         if (this._onradh) {
             if (this.xmlstate == 1) {
                 var old = this.onXLE;
                 this.onXLE = function (id) {
                     this._onradh(itemId);
-                    if (old)old(id)
+                    if (old) old(id)
                 }
             } else
                 this._onradh(itemId)
@@ -22770,7 +23116,7 @@ dhtmlXTreeObject.prototype._attachChildNode = function (parentObject, itemId, it
 };
 dhtmlXTreeObject.prototype.insertNewItem = function (parentId, itemId, itemText, itemActionHandler, image1, image2, image3, optionStr, children) {
     var parentObject = this._globalIdStorageFind(parentId);
-    if (!parentObject)return (-1);
+    if (!parentObject) return (-1);
     var nodez = this._attachChildNode(parentObject, itemId, itemText, itemActionHandler, image1, image2, image3, optionStr, children);
     return nodez
 };
@@ -22796,50 +23142,50 @@ dhtmlXTreeObject.prototype._parseItem = function (c, temp, preNode, befNode) {
     }
     ;
     var zST = [];
-    if (a.select)zST.push("SELECT");
-    if (a.top)zST.push("TOP");
-    if (a.call)this.nodeAskingCall = a.id;
-    if (a.checked == -1)zST.push("HCHECKED"); else if (a.checked)zST.push("CHECKED");
-    if (a.open)zST.push("OPEN");
+    if (a.select) zST.push("SELECT");
+    if (a.top) zST.push("TOP");
+    if (a.call) this.nodeAskingCall = a.id;
+    if (a.checked == -1) zST.push("HCHECKED"); else if (a.checked) zST.push("CHECKED");
+    if (a.open) zST.push("OPEN");
     if (this.waitUpdateXML) {
         if (this._globalIdStorageFind(a.id))
             var newNode = this.updateItem(a.id, a.text, a.im0, a.im1, a.im2, a.checked); else {
-            if (this.npl == 0)zST.push("TOP"); else preNode = temp.childNodes[this.npl];
+            if (this.npl == 0) zST.push("TOP"); else preNode = temp.childNodes[this.npl];
             var newNode = this._attachChildNode(temp, a.id, a.text, 0, a.im0, a.im1, a.im2, zST.join(","), a.child, 0, preNode);
             preNode = null
         }
     } else
         var newNode = this._attachChildNode(temp, a.id, a.text, 0, a.im0, a.im1, a.im2, zST.join(","), a.child, (befNode || 0), preNode);
-    if (a.tooltip)newNode.span.parentNode.parentNode.title = a.tooltip;
-    if (a.style)if (newNode.span.style.cssText)newNode.span.style.cssText += (";" + a.style); else
+    if (a.tooltip) newNode.span.parentNode.parentNode.title = a.tooltip;
+    if (a.style) if (newNode.span.style.cssText) newNode.span.style.cssText += (";" + a.style); else
         newNode.span.setAttribute("style", newNode.span.getAttribute("style") + ";" + a.style);
-    if (a.radio)newNode._r_logic = true;
+    if (a.radio) newNode._r_logic = true;
     if (a.nocheckbox) {
         var check_node = newNode.span.parentNode.previousSibling.previousSibling;
         check_node.childNodes[0].style.display = 'none';
-        if (window._KHTMLrv)check_node.style.display = "none";
+        if (window._KHTMLrv) check_node.style.display = "none";
         newNode.nocheckbox = true
     }
     ;
     if (a.disabled) {
-        if (a.checked != null)this._setCheck(newNode, a.checked);
+        if (a.checked != null) this._setCheck(newNode, a.checked);
         this.disableCheckbox(newNode, 1)
     }
     ;
     newNode._acc = a.child || 0;
-    if (this.parserExtension)this.parserExtension._parseExtension.call(this, c, a, (temp ? temp.id : 0));
+    if (this.parserExtension) this.parserExtension._parseExtension.call(this, c, a, (temp ? temp.id : 0));
     this.setItemColor(newNode, a.aCol, a.sCol);
-    if (a.locked == "1")this.lockItem(newNode.id, true, true);
+    if (a.locked == "1") this.lockItem(newNode.id, true, true);
     if ((a.imwidth) || (a.imheight)) this.setIconSize(a.imwidth, a.imheight, newNode);
     if ((a.closeable == "0") || (a.closeable == "1")) this.setItemCloseable(newNode, a.closeable);
     var zcall = "";
-    if (a.topoffset)this.setItemTopOffset(newNode, a.topoffset);
+    if (a.topoffset) this.setItemTopOffset(newNode, a.topoffset);
     if ((!this.slowParse) || (typeof(this.waitUpdateXML) == "object")) {
         if (c.sub_exists("item"))
             zcall = this._parse(c, a.id, 1)
     }
     ;
-    if (zcall != "")this.nodeAskingCall = zcall;
+    if (zcall != "") this.nodeAskingCall = zcall;
     c.each("userdata", function (u) {
         this.setUserData(c.get("id"), u.get("name"), u.content())
     }, this)
@@ -22867,7 +23213,7 @@ dhtmlXTreeObject.prototype._parse = function (p, parentId, level, start) {
     }
     ;
     var temp = this._globalIdStorageFind(parentId);
-    if (!temp)return dhtmlxError.throwError("DataStructure", "XML refers to not existing parent");
+    if (!temp) return dhtmlxError.throwError("DataStructure", "XML refers to not existing parent");
     this.parsCount = this.parsCount ? (this.parsCount + 1) : 1;
     this.XMLloadingWarning = 1;
     if ((temp.childsCount) && (!start) && (!this._edsbps) && (!temp._has_top))
@@ -22891,24 +23237,24 @@ dhtmlXTreeObject.prototype._parse = function (p, parentId, level, start) {
         temp.XMLload = 1;
         if (this.waitUpdateXML) {
             this.waitUpdateXML = false;
-            for (var i = temp.childsCount - 1; i >= 0; i--)if (temp.childNodes[i]._dmark)this.deleteItem(temp.childNodes[i].id)
+            for (var i = temp.childsCount - 1; i >= 0; i--) if (temp.childNodes[i]._dmark) this.deleteItem(temp.childNodes[i].id)
         }
         ;
         var parsedNodeTop = this._globalIdStorageFind(this.parsingOn);
-        for (var i = 0; i < this.parsedArray.length; i++)temp.htmlNode.childNodes[0].appendChild(this.parsedArray[i]);
+        for (var i = 0; i < this.parsedArray.length; i++) temp.htmlNode.childNodes[0].appendChild(this.parsedArray[i]);
         this.lastLoadedXMLId = parentId;
         this.XMLloadingWarning = 0;
         var chArr = this.setCheckList.split(this.dlmtr);
-        for (var n = 0; n < chArr.length; n++)if (chArr[n])this.setCheck(chArr[n], 1);
+        for (var n = 0; n < chArr.length; n++) if (chArr[n]) this.setCheck(chArr[n], 1);
         if ((this.XMLsource) && (this.tscheck) && (this.smcheck) && (temp.id != this.rootId)) {
-            if (temp.checkstate === 0)this._setSubChecked(0, temp); else if (temp.checkstate === 1)this._setSubChecked(1, temp)
+            if (temp.checkstate === 0) this._setSubChecked(0, temp); else if (temp.checkstate === 1) this._setSubChecked(1, temp)
         }
         ;
         this._redrawFrom(this, null, start)
         if (p.get("order") && p.get("order") != "none")
             this._reorderBranch(temp, p.get("order"), true);
-        if (this.nodeAskingCall != "")this.callEvent("onClick", [this.nodeAskingCall, this.getSelectedItemId()]);
-        if (this._branchUpdate)this._branchUpdateNext(p)
+        if (this.nodeAskingCall != "") this.callEvent("onClick", [this.nodeAskingCall, this.getSelectedItemId()]);
+        if (this._branchUpdate) this._branchUpdateNext(p)
     }
     ;
     if (this.parsCount == 1) {
@@ -22927,7 +23273,7 @@ dhtmlXTreeObject.prototype._parse = function (p, parentId, level, start) {
     this.parsCount--;
     if ((this._epgps) && (start))
         this._setPrevPageSign(temp, (start || 0), level, node);
-    if (!level && this.onXLE)this.onXLE(this, parentId);
+    if (!level && this.onXLE) this.onXLE(this, parentId);
     return this.nodeAskingCall
 };
 dhtmlXTreeObject.prototype._branchUpdateNext = function (p) {
@@ -22950,7 +23296,7 @@ dhtmlXTreeObject.prototype._redrawFrom = function (dhtmlObject, itemObject, star
     if (!itemObject) {
         var tempx = dhtmlObject._globalIdStorageFind(dhtmlObject.lastLoadedXMLId);
         dhtmlObject.lastLoadedXMLId = -1;
-        if (!tempx)return 0
+        if (!tempx) return 0
     } else tempx = itemObject;
     var acc = 0;
     for (var i = (start ? start - 1 : 0); i < tempx.childsCount; i++) {
@@ -22978,80 +23324,80 @@ dhtmlXTreeObject.prototype._createSelf = function () {
     return div
 };
 dhtmlXTreeObject.prototype._xcloseAll = function (itemObject) {
-    if (itemObject.unParsed)return;
+    if (itemObject.unParsed) return;
     if (this.rootId != itemObject.id) {
         var Nodes = itemObject.htmlNode.childNodes[0].childNodes;
         var Count = Nodes.length;
-        for (var i = 1; i < Count; i++)Nodes[i].style.display = "none";
+        for (var i = 1; i < Count; i++) Nodes[i].style.display = "none";
         this._correctPlus(itemObject)
     }
     ;
-    for (var i = 0; i < itemObject.childsCount; i++)if (itemObject.childNodes[i].childsCount)this._xcloseAll(itemObject.childNodes[i])
+    for (var i = 0; i < itemObject.childsCount; i++) if (itemObject.childNodes[i].childsCount) this._xcloseAll(itemObject.childNodes[i])
 };
 dhtmlXTreeObject.prototype._xopenAll = function (itemObject) {
     this._HideShow(itemObject, 2);
-    for (var i = 0; i < itemObject.childsCount; i++)this._xopenAll(itemObject.childNodes[i])
+    for (var i = 0; i < itemObject.childsCount; i++) this._xopenAll(itemObject.childNodes[i])
 };
 dhtmlXTreeObject.prototype._correctPlus = function (itemObject) {
-    if (!itemObject.htmlNode)return;
+    if (!itemObject.htmlNode) return;
     var imsrc = itemObject.htmlNode.childNodes[0].childNodes[0].childNodes[0].lastChild;
     var imsrc2 = itemObject.htmlNode.childNodes[0].childNodes[0].childNodes[2].childNodes[0];
     var workArray = this.lineArray;
     if ((this.XMLsource) && (!itemObject.XMLload)) {
         var workArray = this.plusArray;
         this._setSrc(imsrc2, this.iconURL + itemObject.images[2]);
-        if (this._txtimg)return (imsrc.innerHTML = "[+]")
+        if (this._txtimg) return (imsrc.innerHTML = "[+]")
     } else if ((itemObject.childsCount) || (itemObject.unParsed)) {
-        if ((itemObject.htmlNode.childNodes[0].childNodes[1]) && ( itemObject.htmlNode.childNodes[0].childNodes[1].style.display != "none" )) {
-            if (!itemObject.wsign)var workArray = this.minusArray;
+        if ((itemObject.htmlNode.childNodes[0].childNodes[1]) && (itemObject.htmlNode.childNodes[0].childNodes[1].style.display != "none")) {
+            if (!itemObject.wsign) var workArray = this.minusArray;
             this._setSrc(imsrc2, this.iconURL + itemObject.images[1]);
-            if (this._txtimg)return (imsrc.innerHTML = "[-]")
+            if (this._txtimg) return (imsrc.innerHTML = "[-]")
         } else {
-            if (!itemObject.wsign)var workArray = this.plusArray;
+            if (!itemObject.wsign) var workArray = this.plusArray;
             this._setSrc(imsrc2, this.iconURL + itemObject.images[2]);
-            if (this._txtimg)return (imsrc.innerHTML = "[+]")
+            if (this._txtimg) return (imsrc.innerHTML = "[+]")
         }
     } else {
         this._setSrc(imsrc2, this.iconURL + itemObject.images[0])
     }
     ;
     var tempNum = 2;
-    if (!itemObject.treeNod.treeLinesOn)this._setSrc(imsrc, this.imPath + workArray[3]); else {
-        if (itemObject.parentObject)tempNum = this._getCountStatus(itemObject.id, itemObject.parentObject);
+    if (!itemObject.treeNod.treeLinesOn) this._setSrc(imsrc, this.imPath + workArray[3]); else {
+        if (itemObject.parentObject) tempNum = this._getCountStatus(itemObject.id, itemObject.parentObject);
         this._setSrc(imsrc, this.imPath + workArray[tempNum])
     }
 };
 dhtmlXTreeObject.prototype._correctLine = function (itemObject) {
-    if (!itemObject.htmlNode)return;
+    if (!itemObject.htmlNode) return;
     var sNode = itemObject.parentObject;
-    if (sNode)if ((this._getLineStatus(itemObject.id, sNode) == 0) || (!this.treeLinesOn))
+    if (sNode) if ((this._getLineStatus(itemObject.id, sNode) == 0) || (!this.treeLinesOn))
         for (var i = 1; i <= itemObject.childsCount; i++) {
-            if (!itemObject.htmlNode.childNodes[0].childNodes[i])break;
+            if (!itemObject.htmlNode.childNodes[0].childNodes[i]) break;
             itemObject.htmlNode.childNodes[0].childNodes[i].childNodes[0].style.backgroundImage = "";
             itemObject.htmlNode.childNodes[0].childNodes[i].childNodes[0].style.backgroundRepeat = ""
         } else
         for (var i = 1; i <= itemObject.childsCount; i++) {
-            if (!itemObject.htmlNode.childNodes[0].childNodes[i])break;
+            if (!itemObject.htmlNode.childNodes[0].childNodes[i]) break;
             itemObject.htmlNode.childNodes[0].childNodes[i].childNodes[0].style.backgroundImage = "url(" + this.imPath + this.lineArray[5] + ")";
             itemObject.htmlNode.childNodes[0].childNodes[i].childNodes[0].style.backgroundRepeat = "repeat-y"
         }
 };
 dhtmlXTreeObject.prototype._getCountStatus = function (itemId, itemObject) {
     if (itemObject.childsCount <= 1) {
-        if (itemObject.id == this.rootId)return 4; else return 0
+        if (itemObject.id == this.rootId) return 4; else return 0
     }
     ;
-    if (itemObject.childNodes[0].id == itemId)if (itemObject.id == this.rootId)return 2; else return 1;
-    if (itemObject.childNodes[itemObject.childsCount - 1].id == itemId)return 0;
+    if (itemObject.childNodes[0].id == itemId) if (itemObject.id == this.rootId) return 2; else return 1;
+    if (itemObject.childNodes[itemObject.childsCount - 1].id == itemId) return 0;
     return 1
 };
 dhtmlXTreeObject.prototype._getLineStatus = function (itemId, itemObject) {
-    if (itemObject.childNodes[itemObject.childsCount - 1].id == itemId)return 0;
+    if (itemObject.childNodes[itemObject.childsCount - 1].id == itemId) return 0;
     return 1
 };
 dhtmlXTreeObject.prototype._HideShow = function (itemObject, mode) {
     if ((this.XMLsource) && (!itemObject.XMLload)) {
-        if (mode == 1)return;
+        if (mode == 1) return;
         itemObject.XMLload = 1;
         this._loadDynXML(itemObject.id);
         return
@@ -23060,20 +23406,20 @@ dhtmlXTreeObject.prototype._HideShow = function (itemObject, mode) {
     var Nodes = itemObject.htmlNode.childNodes[0].childNodes;
     var Count = Nodes.length;
     if (Count > 1) {
-        if (( (Nodes[1].style.display != "none") || (mode == 1) ) && (mode != 2)) {
+        if (((Nodes[1].style.display != "none") || (mode == 1)) && (mode != 2)) {
             this.allTree.childNodes[0].border = "1";
             this.allTree.childNodes[0].border = "0";
             nodestyle = "none"
         } else nodestyle = "";
-        for (var i = 1; i < Count; i++)Nodes[i].style.display = nodestyle
+        for (var i = 1; i < Count; i++) Nodes[i].style.display = nodestyle
     }
     ;
     this._correctPlus(itemObject)
 };
 dhtmlXTreeObject.prototype._getOpenState = function (itemObject) {
     var z = itemObject.htmlNode.childNodes[0].childNodes;
-    if (z.length <= 1)return 0;
-    if (z[1].style.display != "none")return 1; else return -1
+    if (z.length <= 1) return 0;
+    if (z[1].style.display != "none") return 1; else return -1
 };
 dhtmlXTreeObject.prototype.onRowClick2 = function () {
     var that = this.parentObject.treeNod;
@@ -23082,7 +23428,7 @@ dhtmlXTreeObject.prototype.onRowClick2 = function () {
         that._HideShow(this.parentObject); else
         that._HideShow(this.parentObject, 2);
     if (that.checkEvent("onOpenEnd"))
-        if (!that.xmlstate)that.callEvent("onOpenEnd", [this.parentObject.id, that._getOpenState(this.parentObject)]); else {
+        if (!that.xmlstate) that.callEvent("onOpenEnd", [this.parentObject.id, that._getOpenState(this.parentObject)]); else {
             that._oie_onXLE.push(that.onXLE);
             that.onXLE = that._epnFHe
         }
@@ -23096,15 +23442,15 @@ dhtmlXTreeObject.prototype.onRowClick = function () {
         that._HideShow(this.parentObject); else
         that._HideShow(this.parentObject, 2);
     if (that.checkEvent("onOpenEnd"))
-        if (!that.xmlstate)that.callEvent("onOpenEnd", [this.parentObject.id, that._getOpenState(this.parentObject)]); else {
+        if (!that.xmlstate) that.callEvent("onOpenEnd", [this.parentObject.id, that._getOpenState(this.parentObject)]); else {
             that._oie_onXLE.push(that.onXLE);
             that.onXLE = that._epnFHe
         }
 };
 dhtmlXTreeObject.prototype._epnFHe = function (that, id, flag) {
-    if (id != this.rootId)this.callEvent("onOpenEnd", [id, that.getOpenState(id)]);
+    if (id != this.rootId) this.callEvent("onOpenEnd", [id, that.getOpenState(id)]);
     that.onXLE = that._oie_onXLE.pop();
-    if (!flag && !that._oie_onXLE.length)if (that.onXLE)that.onXLE(that, id)
+    if (!flag && !that._oie_onXLE.length) if (that.onXLE) that.onXLE(that, id)
 };
 dhtmlXTreeObject.prototype.onRowClickDown = function (e) {
     e = e || window.event;
@@ -23113,7 +23459,7 @@ dhtmlXTreeObject.prototype.onRowClickDown = function (e) {
 };
 dhtmlXTreeObject.prototype.getSelectedItemId = function () {
     var str = new Array();
-    for (var i = 0; i < this._selected.length; i++)str[i] = this._selected[i].id;
+    for (var i = 0; i < this._selected.length; i++) str[i] = this._selected[i].id;
     return (str.join(this.dlmtr))
 };
 dhtmlXTreeObject.prototype._selectItem = function (node, e) {
@@ -23122,30 +23468,30 @@ dhtmlXTreeObject.prototype._selectItem = function (node, e) {
     this._markItem(node);
     if (this.checkEvent("onSelect")) {
         var z = this.getSelectedItemId();
-        if (z != this._onSSCFold)this.callEvent("onSelect", [z])
+        if (z != this._onSSCFold) this.callEvent("onSelect", [z])
     }
 };
 dhtmlXTreeObject.prototype._markItem = function (node) {
-    if (node.scolor)node.span.style.color = node.scolor;
+    if (node.scolor) node.span.style.color = node.scolor;
     node.span.className = "selectedTreeRow";
     node.i_sel = true;
     this._selected[this._selected.length] = node
 };
 dhtmlXTreeObject.prototype.getIndexById = function (itemId) {
     var z = this._globalIdStorageFind(itemId);
-    if (!z)return null;
+    if (!z) return null;
     return this._getIndex(z)
 };
 dhtmlXTreeObject.prototype._getIndex = function (w) {
     var z = w.parentObject;
-    for (var i = 0; i < z.childsCount; i++)if (z.childNodes[i] == w)return i
+    for (var i = 0; i < z.childsCount; i++) if (z.childNodes[i] == w) return i
 };
 dhtmlXTreeObject.prototype._unselectItem = function (node) {
     if ((node) && (node.i_sel)) {
         node.span.className = "standartTreeRow";
-        if (node.acolor)node.span.style.color = node.acolor;
+        if (node.acolor) node.span.style.color = node.acolor;
         node.i_sel = false;
-        for (var i = 0; i < this._selected.length; i++)if (!this._selected[i].i_sel) {
+        for (var i = 0; i < this._selected.length; i++) if (!this._selected[i].i_sel) {
             this._selected.splice(i, 1);
             break
         }
@@ -23155,7 +23501,7 @@ dhtmlXTreeObject.prototype._unselectItems = function () {
     for (var i = 0; i < this._selected.length; i++) {
         var node = this._selected[i];
         node.span.className = "standartTreeRow";
-        if (node.acolor)node.span.style.color = node.acolor;
+        if (node.acolor) node.span.style.color = node.acolor;
         node.i_sel = false
     }
     ;
@@ -23164,40 +23510,40 @@ dhtmlXTreeObject.prototype._unselectItems = function () {
 dhtmlXTreeObject.prototype.onRowSelect = function (e, htmlObject, mode) {
     e = e || window.event;
     var obj = this.parentObject;
-    if (htmlObject)obj = htmlObject.parentObject;
+    if (htmlObject) obj = htmlObject.parentObject;
     var that = obj.treeNod;
     var lastId = that.getSelectedItemId();
     if ((!e) || (!e.skipUnSel))
         that._selectItem(obj, e);
     if (!mode) {
-        if (obj.actionHandler)obj.actionHandler(obj.id, lastId); else that.callEvent("onClick", [obj.id, lastId])
+        if (obj.actionHandler) obj.actionHandler(obj.id, lastId); else that.callEvent("onClick", [obj.id, lastId])
     }
 };
 dhtmlXTreeObject.prototype._correctCheckStates = function (dhtmlObject) {
-    if (!this.tscheck)return;
-    if (!dhtmlObject)return;
-    if (dhtmlObject.id == this.rootId)return;
+    if (!this.tscheck) return;
+    if (!dhtmlObject) return;
+    if (dhtmlObject.id == this.rootId) return;
     var act = dhtmlObject.childNodes;
     var flag1 = 0;
     var flag2 = 0;
-    if (dhtmlObject.childsCount == 0)return;
+    if (dhtmlObject.childsCount == 0) return;
     for (var i = 0; i < dhtmlObject.childsCount; i++) {
-        if (act[i].dscheck)continue;
-        if (act[i].checkstate == 0)flag1 = 1; else if (act[i].checkstate == 1)flag2 = 1; else {
+        if (act[i].dscheck) continue;
+        if (act[i].checkstate == 0) flag1 = 1; else if (act[i].checkstate == 1) flag2 = 1; else {
             flag1 = 1;
             flag2 = 1;
             break
         }
     }
     ;
-    if ((flag1) && (flag2)) this._setCheck(dhtmlObject, "unsure"); else if (flag1)this._setCheck(dhtmlObject, false); else this._setCheck(dhtmlObject, true);
+    if ((flag1) && (flag2)) this._setCheck(dhtmlObject, "unsure"); else if (flag1) this._setCheck(dhtmlObject, false); else this._setCheck(dhtmlObject, true);
     this._correctCheckStates(dhtmlObject.parentObject)
 };
 dhtmlXTreeObject.prototype.onCheckBoxClick = function (e) {
     if (!this.treeNod.callEvent("onBeforeCheck", [this.parentObject.id, this.parentObject.checkstate]))
         return;
-    if (this.parentObject.dscheck)return true;
-    if (this.treeNod.tscheck)if (this.parentObject.checkstate == 1)this.treeNod._setSubChecked(false, this.parentObject); else this.treeNod._setSubChecked(true, this.parentObject); else if (this.parentObject.checkstate == 1)this.treeNod._setCheck(this.parentObject, false); else this.treeNod._setCheck(this.parentObject, true);
+    if (this.parentObject.dscheck) return true;
+    if (this.treeNod.tscheck) if (this.parentObject.checkstate == 1) this.treeNod._setSubChecked(false, this.parentObject); else this.treeNod._setSubChecked(true, this.parentObject); else if (this.parentObject.checkstate == 1) this.treeNod._setCheck(this.parentObject, false); else this.treeNod._setCheck(this.parentObject, true);
     this.treeNod._correctCheckStates(this.parentObject.parentObject);
     return this.treeNod.callEvent("onCheck", [this.parentObject.id, this.parentObject.checkstate])
 };
@@ -23206,7 +23552,7 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
     table.cellSpacing = 0;
     table.cellPadding = 0;
     table.border = 0;
-    if (this.hfMode)table.style.tableLayout = "fixed";
+    if (this.hfMode) table.style.tableLayout = "fixed";
     table.style.margin = 0;
     table.style.padding = 0;
     var tbody = document.createElement('tbody');
@@ -23220,7 +23566,7 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
     } else {
         var img0 = this._getImg(itemObject.id);
         img0.border = "0";
-        if (img0.tagName == "IMG")img0.align = "absmiddle";
+        if (img0.tagName == "IMG") img0.align = "absmiddle";
         td1.appendChild(img0);
         img0.style.padding = 0;
         img0.style.margin = 0;
@@ -23234,13 +23580,13 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
     this._setSrc(inp, this.imPath + this.checkArray[0]);
     inp.style.width = "16px";
     inp.style.height = "16px";
-    if (!acheck)((!_isIE) ? td11 : inp).style.display = "none";
+    if (!acheck) ((!_isIE) ? td11 : inp).style.display = "none";
     td11.appendChild(inp);
     if ((!this.cBROf) && (inp.tagName == "IMG")) inp.align = "absmiddle";
     inp.onclick = this.onCheckBoxClick;
     inp.treeNod = this;
     inp.parentObject = itemObject;
-    if (!window._KHTMLrv)td11.width = "20px"; else td11.width = "16px";
+    if (!window._KHTMLrv) td11.width = "20px"; else td11.width = "16px";
     var td12 = document.createElement('td');
     td12.className = "standartTreeImage";
     var img = this._getImg(this.timgen ? itemObject.id : this.rootId);
@@ -23249,11 +23595,11 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
     img.border = "0";
     if (this._aimgs) {
         img.parentObject = itemObject;
-        if (img.tagName == "IMG")img.align = "absmiddle";
+        if (img.tagName == "IMG") img.align = "absmiddle";
         img.onclick = this.onRowSelect
     }
     ;
-    if (!mode)this._setSrc(img, this.iconURL + this.imageArray[0]);
+    if (!mode) this._setSrc(img, this.iconURL + this.imageArray[0]);
     td12.appendChild(img);
     img.style.padding = 0;
     img.style.margin = 0;
@@ -23263,7 +23609,7 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
     } else {
         img.style.width = "0px";
         img.style.height = "0px";
-        if (_isOpera)td12.style.display = "none"
+        if (_isOpera) td12.style.display = "none"
     }
     ;
     var td2 = document.createElement('td');
@@ -23274,7 +23620,7 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
         itemObject.span.style.width = this.mlitems;
         itemObject.span.style.display = "block"
     } else td2.noWrap = true;
-    if (_isIE && _isIE > 7)td2.style.width = "999999px"; else if (!window._KHTMLrv)td2.style.width = "100%";
+    if (_isIE && _isIE > 7) td2.style.width = "999999px"; else if (!window._KHTMLrv) td2.style.width = "100%";
     itemObject.span.innerHTML = itemObject.label;
     td2.appendChild(itemObject.span);
     td2.parentObject = itemObject;
@@ -23282,7 +23628,7 @@ dhtmlXTreeObject.prototype._createItem = function (acheck, itemObject, mode) {
     td2.onclick = this.onRowSelect;
     td1.onclick = this.onRowClick;
     td2.ondblclick = this.onRowClick2;
-    if (this.ettip)tr.title = itemObject.label;
+    if (this.ettip) tr.title = itemObject.label;
     if (this.dragAndDropOff) {
         if (this._aimgs) {
             this.dragger.addDraggableItem(td12, this);
@@ -23346,64 +23692,64 @@ dhtmlXTreeObject.prototype.setOnDblClickHandler = function (func) {
 };
 dhtmlXTreeObject.prototype.openAllItems = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     this._xopenAll(temp)
 };
 dhtmlXTreeObject.prototype.getOpenState = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return "";
+    if (!temp) return "";
     return this._getOpenState(temp)
 };
 dhtmlXTreeObject.prototype.closeAllItems = function (itemId) {
-    if (itemId === window.undefined)itemId = this.rootId;
+    if (itemId === window.undefined) itemId = this.rootId;
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     this._xcloseAll(temp);
     this.allTree.childNodes[0].border = "1";
     this.allTree.childNodes[0].border = "0"
 };
 dhtmlXTreeObject.prototype.setUserData = function (itemId, name, value) {
     var sNode = this._globalIdStorageFind(itemId, 0, true);
-    if (!sNode)return;
-    if (name == "hint")sNode.htmlNode.childNodes[0].childNodes[0].title = value;
+    if (!sNode) return;
+    if (name == "hint") sNode.htmlNode.childNodes[0].childNodes[0].title = value;
     if (typeof(sNode.userData["t_" + name]) == "undefined") {
-        if (!sNode._userdatalist)sNode._userdatalist = name; else sNode._userdatalist += "," + name
+        if (!sNode._userdatalist) sNode._userdatalist = name; else sNode._userdatalist += "," + name
     }
     ;
     sNode.userData["t_" + name] = value
 };
 dhtmlXTreeObject.prototype.getUserData = function (itemId, name) {
     var sNode = this._globalIdStorageFind(itemId, 0, true);
-    if (!sNode)return;
+    if (!sNode) return;
     return sNode.userData["t_" + name]
 };
 dhtmlXTreeObject.prototype.getItemColor = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     var res = new Object();
-    if (temp.acolor)res.acolor = temp.acolor;
-    if (temp.scolor)res.scolor = temp.scolor;
+    if (temp.acolor) res.acolor = temp.acolor;
+    if (temp.scolor) res.scolor = temp.scolor;
     return res
 };
 dhtmlXTreeObject.prototype.setItemColor = function (itemId, defaultColor, selectedColor) {
     if ((itemId) && (itemId.span))
         var temp = itemId; else
         var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0; else {
+    if (!temp) return 0; else {
         if (temp.i_sel) {
-            if (selectedColor)temp.span.style.color = selectedColor
+            if (selectedColor) temp.span.style.color = selectedColor
         } else {
-            if (defaultColor)temp.span.style.color = defaultColor
+            if (defaultColor) temp.span.style.color = defaultColor
         }
         ;
-        if (selectedColor)temp.scolor = selectedColor;
-        if (defaultColor)temp.acolor = defaultColor
+        if (selectedColor) temp.scolor = selectedColor;
+        if (defaultColor) temp.acolor = defaultColor
     }
 };
 dhtmlXTreeObject.prototype.getItemText = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
-    return(temp.htmlNode.childNodes[0].childNodes[0].childNodes[3].childNodes[0].innerHTML)
+    if (!temp) return 0;
+    return (temp.htmlNode.childNodes[0].childNodes[0].childNodes[3].childNodes[0].innerHTML)
 };
 dhtmlXTreeObject.prototype.getParentId = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
@@ -23411,16 +23757,16 @@ dhtmlXTreeObject.prototype.getParentId = function (itemId) {
     return temp.parentObject.id
 };
 dhtmlXTreeObject.prototype.changeItemId = function (itemId, newItemId) {
-    if (itemId == newItemId)return;
+    if (itemId == newItemId) return;
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     temp.id = newItemId;
     temp.span.contextMenuId = newItemId;
     this._idpull[newItemId] = this._idpull[itemId];
     delete this._idpull[itemId]
 };
 dhtmlXTreeObject.prototype.doCut = function () {
-    if (this.nodeCut)this.clearCut();
+    if (this.nodeCut) this.clearCut();
     this.nodeCut = (new Array()).concat(this._selected);
     for (var i = 0; i < this.nodeCut.length; i++) {
         var tempa = this.nodeCut[i];
@@ -23434,7 +23780,7 @@ dhtmlXTreeObject.prototype.doCut = function () {
 };
 dhtmlXTreeObject.prototype.doPaste = function (itemId) {
     var tobj = this._globalIdStorageFind(itemId);
-    if (!tobj)return 0;
+    if (!tobj) return 0;
     for (var i = 0; i < this.nodeCut.length; i++) {
         if (this._checkPNodes(tobj, this.nodeCut[i])) continue;
         this._moveNode(this.nodeCut[i], tobj)
@@ -23461,8 +23807,8 @@ dhtmlXTreeObject.prototype._fixNodesCollection = function (target, zParent) {
     var icount = 0;
     var Nodes = target.childNodes;
     var Count = target.childsCount - 1;
-    if (zParent == Nodes[Count])return;
-    for (var i = 0; i < Count; i++)if (Nodes[i] == Nodes[Count]) {
+    if (zParent == Nodes[Count]) return;
+    for (var i = 0; i < Count; i++) if (Nodes[i] == Nodes[Count]) {
         Nodes[i] = Nodes[i + 1];
         Nodes[i + 1] = Nodes[Count]
     }
@@ -23482,8 +23828,8 @@ dhtmlXTreeObject.prototype._recreateBranch = function (itemObject, targetObject,
     var i;
     var st = "";
     if (beforeNode) {
-        for (i = 0; i < targetObject.childsCount; i++)if (targetObject.childNodes[i] == beforeNode)break;
-        if (i != 0)beforeNode = targetObject.childNodes[i - 1]; else {
+        for (i = 0; i < targetObject.childsCount; i++) if (targetObject.childNodes[i] == beforeNode) break;
+        if (i != 0) beforeNode = targetObject.childNodes[i - 1]; else {
             st = "TOP";
             beforeNode = ""
         }
@@ -23500,12 +23846,12 @@ dhtmlXTreeObject.prototype._recreateBranch = function (itemObject, targetObject,
         this._onradh(newNode.id)
     }
     ;
-    for (var i = 0; i < itemObject.childsCount; i++)this._recreateBranch(itemObject.childNodes[i], newNode, 0, 1);
+    for (var i = 0; i < itemObject.childsCount; i++) this._recreateBranch(itemObject.childNodes[i], newNode, 0, 1);
     return newNode
 };
 dhtmlXTreeObject.prototype._moveNodeTo = function (itemObject, targetObject, beforeNode) {
-    if (itemObject.treeNod._nonTrivialNode)return itemObject.treeNod._nonTrivialNode(this, targetObject, beforeNode, itemObject);
-    if (targetObject.mytype)var framesMove = (itemObject.treeNod.lWin != targetObject.lWin); else
+    if (itemObject.treeNod._nonTrivialNode) return itemObject.treeNod._nonTrivialNode(this, targetObject, beforeNode, itemObject);
+    if (targetObject.mytype) var framesMove = (itemObject.treeNod.lWin != targetObject.lWin); else
         var framesMove = (itemObject.treeNod.lWin != targetObject.treeNod.lWin);
     if (!this.callEvent("onDrag", [itemObject.id, targetObject.id, (beforeNode ? beforeNode.id : null), itemObject.treeNod, targetObject.treeNod])) return false;
     if ((targetObject.XMLload == 0) && (this.XMLsource)) {
@@ -23520,11 +23866,11 @@ dhtmlXTreeObject.prototype._moveNodeTo = function (itemObject, targetObject, bef
     if ((framesMove) || (oldTree.dpcpy)) {
         var _otiid = itemObject.id;
         itemObject = this._recreateBranch(itemObject, targetObject, beforeNode);
-        if (!oldTree.dpcpy)oldTree.deleteItem(_otiid)
+        if (!oldTree.dpcpy) oldTree.deleteItem(_otiid)
     } else {
         var Count = targetObject.childsCount;
         var Nodes = targetObject.childNodes;
-        if (Count == 0)targetObject._open = true;
+        if (Count == 0) targetObject._open = true;
         oldTree._unselectItem(itemObject);
         Nodes[Count] = itemObject;
         itemObject.treeNod = targetObject.treeNod;
@@ -23532,7 +23878,7 @@ dhtmlXTreeObject.prototype._moveNodeTo = function (itemObject, targetObject, bef
         var tr = this._drawNewTr(Nodes[Count].htmlNode);
         if (!beforeNode) {
             targetObject.htmlNode.childNodes[0].appendChild(tr);
-            if (this.dadmode == 1)this._fixNodesCollection(targetObject, beforeNode)
+            if (this.dadmode == 1) this._fixNodesCollection(targetObject, beforeNode)
         } else {
             targetObject.htmlNode.childNodes[0].insertBefore(tr, beforeNode.tr);
             this._fixNodesCollection(targetObject, beforeNode);
@@ -23583,8 +23929,8 @@ dhtmlXTreeObject.prototype._moveNodeTo = function (itemObject, targetObject, bef
         }
         ;
         this._correctPlus(Nodes[targetObject.childsCount - 1]);
-        if (this.tscheck)this._correctCheckStates(targetObject);
-        if (oldTree.tscheck)oldTree._correctCheckStates(z)
+        if (this.tscheck) this._correctCheckStates(targetObject);
+        if (oldTree.tscheck) oldTree._correctCheckStates(z)
     }
     ;
     if (c > 1) {
@@ -23598,12 +23944,12 @@ dhtmlXTreeObject.prototype._moveNodeTo = function (itemObject, targetObject, bef
     return itemObject.id
 };
 dhtmlXTreeObject.prototype._clearStyles = function (itemObject) {
-    if (!itemObject.htmlNode)return;
+    if (!itemObject.htmlNode) return;
     var td1 = itemObject.htmlNode.childNodes[0].childNodes[0].childNodes[1];
     var td3 = td1.nextSibling.nextSibling;
     itemObject.span.innerHTML = itemObject.label;
     itemObject.i_sel = false;
-    if (itemObject._aimgs)this.dragger.removeDraggableItem(td1.nextSibling);
+    if (itemObject._aimgs) this.dragger.removeDraggableItem(td1.nextSibling);
     if (this.checkBoxOff) {
         td1.childNodes[0].style.display = "";
         td1.childNodes[0].onclick = this.onCheckBoxClick;
@@ -23611,21 +23957,21 @@ dhtmlXTreeObject.prototype._clearStyles = function (itemObject) {
     } else td1.childNodes[0].style.display = "none";
     td1.childNodes[0].treeNod = this;
     this.dragger.removeDraggableItem(td3);
-    if (this.dragAndDropOff)this.dragger.addDraggableItem(td3, this);
-    if (this._aimgs)this.dragger.addDraggableItem(td1.nextSibling, this);
+    if (this.dragAndDropOff) this.dragger.addDraggableItem(td3, this);
+    if (this._aimgs) this.dragger.addDraggableItem(td1.nextSibling, this);
     td3.childNodes[0].className = "standartTreeRow";
     td3.onclick = this.onRowSelect;
     td3.ondblclick = this.onRowClick2;
     td1.previousSibling.onclick = this.onRowClick;
     this._correctLine(itemObject);
     this._correctPlus(itemObject);
-    for (var i = 0; i < itemObject.childsCount; i++)this._clearStyles(itemObject.childNodes[i])
+    for (var i = 0; i < itemObject.childsCount; i++) this._clearStyles(itemObject.childNodes[i])
 };
 dhtmlXTreeObject.prototype._registerBranch = function (itemObject, oldTree) {
-    if (oldTree)oldTree._globalIdStorageSub(itemObject.id);
+    if (oldTree) oldTree._globalIdStorageSub(itemObject.id);
     itemObject.id = this._globalIdStorageAdd(itemObject.id, itemObject);
     itemObject.treeNod = this;
-    for (var i = 0; i < itemObject.childsCount; i++)this._registerBranch(itemObject.childNodes[i], oldTree);
+    for (var i = 0; i < itemObject.childsCount; i++) this._registerBranch(itemObject.childNodes[i], oldTree);
     return 0
 };
 dhtmlXTreeObject.prototype.enableThreeStateCheckboxes = function (mode) {
@@ -23677,7 +24023,7 @@ dhtmlXTreeObject.prototype.setImageArrays = function (arrayName, image1, image2,
 };
 dhtmlXTreeObject.prototype.openItem = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0; else return this._openItem(temp)
+    if (!temp) return 0; else return this._openItem(temp)
 };
 dhtmlXTreeObject.prototype._openItem = function (item) {
     var state = this._getOpenState(item);
@@ -23685,24 +24031,24 @@ dhtmlXTreeObject.prototype._openItem = function (item) {
         if (!this.callEvent("onOpenStart", [item.id, state])) return 0;
         this._HideShow(item, 2);
         if (this.checkEvent("onOpenEnd")) {
-            if (this.onXLE == this._epnFHe)this._epnFHe(this, item.id, true);
-            if (!this.xmlstate || !this.XMLsource)this.callEvent("onOpenEnd", [item.id, this._getOpenState(item)]); else {
+            if (this.onXLE == this._epnFHe) this._epnFHe(this, item.id, true);
+            if (!this.xmlstate || !this.XMLsource) this.callEvent("onOpenEnd", [item.id, this._getOpenState(item)]); else {
                 this._oie_onXLE.push(this.onXLE);
                 this.onXLE = this._epnFHe
             }
         }
-    } else if (this._srnd)this._HideShow(item, 2);
-    if (item.parentObject && !this._skip_open_parent)this._openItem(item.parentObject)
+    } else if (this._srnd) this._HideShow(item, 2);
+    if (item.parentObject && !this._skip_open_parent) this._openItem(item.parentObject)
 };
 dhtmlXTreeObject.prototype.closeItem = function (itemId) {
-    if (this.rootId == itemId)return 0;
+    if (this.rootId == itemId) return 0;
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
-    if (temp.closeble)this._HideShow(temp, 1)
+    if (!temp) return 0;
+    if (temp.closeble) this._HideShow(temp, 1)
 };
 dhtmlXTreeObject.prototype.getLevel = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     return this._getNodeLevel(temp, 0)
 };
 dhtmlXTreeObject.prototype.setItemCloseable = function (itemId, flag) {
@@ -23710,46 +24056,46 @@ dhtmlXTreeObject.prototype.setItemCloseable = function (itemId, flag) {
     if ((itemId) && (itemId.span))
         var temp = itemId; else
         var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     temp.closeble = flag
 };
 dhtmlXTreeObject.prototype._getNodeLevel = function (itemObject, count) {
-    if (itemObject.parentObject)return this._getNodeLevel(itemObject.parentObject, count + 1);
-    return(count)
+    if (itemObject.parentObject) return this._getNodeLevel(itemObject.parentObject, count + 1);
+    return (count)
 };
 dhtmlXTreeObject.prototype.hasChildren = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0; else {
+    if (!temp) return 0; else {
         if ((this.XMLsource) && (!temp.XMLload)) return true; else
             return temp.childsCount
     }
 };
 dhtmlXTreeObject.prototype._getLeafCount = function (itemNode) {
     var a = 0;
-    for (var b = 0; b < itemNode.childsCount; b++)if (itemNode.childNodes[b].childsCount == 0)a++;
+    for (var b = 0; b < itemNode.childsCount; b++) if (itemNode.childNodes[b].childsCount == 0) a++;
     return a
 };
 dhtmlXTreeObject.prototype.setItemText = function (itemId, newLabel, newTooltip) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     temp.label = newLabel;
     temp.span.innerHTML = newLabel;
     temp.span.parentNode.parentNode.title = newTooltip || ""
 };
 dhtmlXTreeObject.prototype.getItemTooltip = function (itemId) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return "";
+    if (!temp) return "";
     return (temp.span.parentNode.parentNode._dhx_title || temp.span.parentNode.parentNode.title || "")
 };
 dhtmlXTreeObject.prototype.refreshItem = function (itemId) {
-    if (!itemId)itemId = this.rootId;
+    if (!itemId) itemId = this.rootId;
     var temp = this._globalIdStorageFind(itemId);
     this.deleteChildItems(itemId);
     this._loadDynXML(itemId)
 };
 dhtmlXTreeObject.prototype.setItemImage2 = function (itemId, image1, image2, image3) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     temp.images[1] = image2;
     temp.images[2] = image3;
     temp.images[0] = image1;
@@ -23757,7 +24103,7 @@ dhtmlXTreeObject.prototype.setItemImage2 = function (itemId, image1, image2, ima
 };
 dhtmlXTreeObject.prototype.setItemImage = function (itemId, image1, image2) {
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
+    if (!temp) return 0;
     if (image2) {
         temp.images[1] = image1;
         temp.images[2] = image2
@@ -23766,10 +24112,10 @@ dhtmlXTreeObject.prototype.setItemImage = function (itemId, image1, image2) {
 };
 dhtmlXTreeObject.prototype.getSubItems = function (itemId) {
     var temp = this._globalIdStorageFind(itemId, 0, 1);
-    if (!temp)return 0;
+    if (!temp) return 0;
     var z = "";
     for (i = 0; i < temp.childsCount; i++) {
-        if (!z)z = temp.childNodes[i].id; else z += this.dlmtr + temp.childNodes[i].id
+        if (!z) z = temp.childNodes[i].id; else z += this.dlmtr + temp.childNodes[i].id
     }
     ;
     return z
@@ -23778,11 +24124,11 @@ dhtmlXTreeObject.prototype._getAllScraggyItems = function (node) {
     var z = "";
     for (var i = 0; i < node.childsCount; i++) {
         if ((node.childNodes[i].unParsed) || (node.childNodes[i].childsCount > 0)) {
-            if (node.childNodes[i].unParsed)var zb = this._getAllScraggyItemsXML(node.childNodes[i].unParsed, 1); else
+            if (node.childNodes[i].unParsed) var zb = this._getAllScraggyItemsXML(node.childNodes[i].unParsed, 1); else
                 var zb = this._getAllScraggyItems(node.childNodes[i])
 
-            if (zb)if (z)z += this.dlmtr + zb; else z = zb
-        } else if (!z)z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id
+            if (zb) if (z) z += this.dlmtr + zb; else z = zb
+        } else if (!z) z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id
     }
     ;
     return z
@@ -23791,28 +24137,28 @@ dhtmlXTreeObject.prototype._getAllFatItems = function (node) {
     var z = "";
     for (var i = 0; i < node.childsCount; i++) {
         if ((node.childNodes[i].unParsed) || (node.childNodes[i].childsCount > 0)) {
-            if (!z)z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id;
-            if (node.childNodes[i].unParsed)var zb = this._getAllFatItemsXML(node.childNodes[i].unParsed, 1); else
+            if (!z) z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id;
+            if (node.childNodes[i].unParsed) var zb = this._getAllFatItemsXML(node.childNodes[i].unParsed, 1); else
                 var zb = this._getAllFatItems(node.childNodes[i])
 
-            if (zb)z += this.dlmtr + zb
+            if (zb) z += this.dlmtr + zb
         }
     }
     ;
     return z
 };
 dhtmlXTreeObject.prototype._getAllSubItems = function (itemId, z, node) {
-    if (node)temp = node; else {
+    if (node) temp = node; else {
         var temp = this._globalIdStorageFind(itemId)
     }
     ;
-    if (!temp)return 0;
+    if (!temp) return 0;
     z = "";
     for (var i = 0; i < temp.childsCount; i++) {
-        if (!z)z = temp.childNodes[i].id; else z += this.dlmtr + temp.childNodes[i].id;
+        if (!z) z = temp.childNodes[i].id; else z += this.dlmtr + temp.childNodes[i].id;
         var zb = this._getAllSubItems(0, z, temp.childNodes[i])
 
-        if (zb)z += this.dlmtr + zb
+        if (zb) z += this.dlmtr + zb
     }
     ;
     return z
@@ -23821,21 +24167,21 @@ dhtmlXTreeObject.prototype.selectItem = function (itemId, mode, preserve) {
     mode = convertStringToBoolean(mode);
     var temp = this._globalIdStorageFind(itemId);
     if ((!temp) || (!temp.parentObject)) return 0;
-    if (this.XMLloadingWarning)temp.parentObject.openMe = 1; else
+    if (this.XMLloadingWarning) temp.parentObject.openMe = 1; else
         this._openItem(temp.parentObject);
     var ze = null;
     if (preserve) {
         ze = new Object;
         ze.ctrlKey = true;
-        if (temp.i_sel)ze.skipUnSel = true
+        if (temp.i_sel) ze.skipUnSel = true
     }
     ;
-    if (mode)this.onRowSelect(ze, temp.htmlNode.childNodes[0].childNodes[0].childNodes[3], false); else
+    if (mode) this.onRowSelect(ze, temp.htmlNode.childNodes[0].childNodes[0].childNodes[3], false); else
         this.onRowSelect(ze, temp.htmlNode.childNodes[0].childNodes[0].childNodes[3], true)
 };
 dhtmlXTreeObject.prototype.getSelectedItemText = function () {
     var str = new Array();
-    for (var i = 0; i < this._selected.length; i++)str[i] = this._selected[i].span.innerHTML;
+    for (var i = 0; i < this._selected.length; i++) str[i] = this._selected[i].span.innerHTML;
     return (str.join(this.dlmtr))
 };
 dhtmlXTreeObject.prototype._compressChildList = function (Count, Nodes) {
@@ -23851,14 +24197,14 @@ dhtmlXTreeObject.prototype._deleteNode = function (itemId, htmlObject, skip) {
     if ((!htmlObject) || (!htmlObject.parentObject)) return 0;
     var tempos = 0;
     var tempos2 = 0;
-    if (htmlObject.tr.nextSibling)tempos = htmlObject.tr.nextSibling.nodem;
-    if (htmlObject.tr.previousSibling)tempos2 = htmlObject.tr.previousSibling.nodem;
+    if (htmlObject.tr.nextSibling) tempos = htmlObject.tr.nextSibling.nodem;
+    if (htmlObject.tr.previousSibling) tempos2 = htmlObject.tr.previousSibling.nodem;
     var sN = htmlObject.parentObject;
     var Count = sN.childsCount;
     var Nodes = sN.childNodes;
     for (var i = 0; i < Count; i++) {
         if (Nodes[i].id == itemId) {
-            if (!skip)sN.htmlNode.childNodes[0].removeChild(Nodes[i].tr);
+            if (!skip) sN.htmlNode.childNodes[0].removeChild(Nodes[i].tr);
             Nodes[i] = 0;
             break
         }
@@ -23879,32 +24225,32 @@ dhtmlXTreeObject.prototype._deleteNode = function (itemId, htmlObject, skip) {
         this._correctLine(tempos2)
     }
     ;
-    if (this.tscheck)this._correctCheckStates(sN);
+    if (this.tscheck) this._correctCheckStates(sN);
     if (!skip) {
         this._globalIdStorageRecSub(htmlObject)
     }
 };
 dhtmlXTreeObject.prototype.setCheck = function (itemId, state) {
     var sNode = this._globalIdStorageFind(itemId, 0, 1);
-    if (!sNode)return;
-    if (state === "unsure")this._setCheck(sNode, state); else {
+    if (!sNode) return;
+    if (state === "unsure") this._setCheck(sNode, state); else {
         state = convertStringToBoolean(state);
         if ((this.tscheck) && (this.smcheck)) this._setSubChecked(state, sNode); else this._setCheck(sNode, state)
     }
     ;
-    if (this.smcheck)this._correctCheckStates(sNode.parentObject)
+    if (this.smcheck) this._correctCheckStates(sNode.parentObject)
 };
 dhtmlXTreeObject.prototype._setCheck = function (sNode, state) {
-    if (!sNode)return;
+    if (!sNode) return;
     if (((sNode.parentObject._r_logic) || (this._frbtr)) && (state))
         if (this._frbtrs) {
-            if (this._frbtrL)this.setCheck(this._frbtrL.id, 0);
+            if (this._frbtrL) this.setCheck(this._frbtrL.id, 0);
             this._frbtrL = sNode
         } else
-            for (var i = 0; i < sNode.parentObject.childsCount; i++)this._setCheck(sNode.parentObject.childNodes[i], 0);
+            for (var i = 0; i < sNode.parentObject.childsCount; i++) this._setCheck(sNode.parentObject.childNodes[i], 0);
     var z = sNode.htmlNode.childNodes[0].childNodes[0].childNodes[1].childNodes[0];
-    if (state == "unsure")sNode.checkstate = 2; else if (state)sNode.checkstate = 1; else sNode.checkstate = 0;
-    if (sNode.dscheck)sNode.checkstate = sNode.dscheck;
+    if (state == "unsure") sNode.checkstate = 2; else if (state) sNode.checkstate = 1; else sNode.checkstate = 0;
+    if (sNode.dscheck) sNode.checkstate = sNode.dscheck;
     this._setSrc(z, this.imPath + ((sNode.parentObject._r_logic || this._frbtr) ? this.radioArray : this.checkArray)[sNode.checkstate])
 };
 dhtmlXTreeObject.prototype.setSubChecked = function (itemId, state) {
@@ -23914,27 +24260,27 @@ dhtmlXTreeObject.prototype.setSubChecked = function (itemId, state) {
 };
 dhtmlXTreeObject.prototype._setSubChecked = function (state, sNode) {
     state = convertStringToBoolean(state);
-    if (!sNode)return;
+    if (!sNode) return;
     if (((sNode.parentObject._r_logic) || (this._frbtr)) && (state))
-        for (var i = 0; i < sNode.parentObject.childsCount; i++)this._setSubChecked(0, sNode.parentObject.childNodes[i]);
-    if (sNode._r_logic || this._frbtr)this._setSubChecked(state, sNode.childNodes[0]); else
+        for (var i = 0; i < sNode.parentObject.childsCount; i++) this._setSubChecked(0, sNode.parentObject.childNodes[i]);
+    if (sNode._r_logic || this._frbtr) this._setSubChecked(state, sNode.childNodes[0]); else
         for (var i = 0; i < sNode.childsCount; i++) {
             this._setSubChecked(state, sNode.childNodes[i])
         }
     ;
     var z = sNode.htmlNode.childNodes[0].childNodes[0].childNodes[1].childNodes[0];
-    if (state)sNode.checkstate = 1; else sNode.checkstate = 0;
-    if (sNode.dscheck)sNode.checkstate = sNode.dscheck;
+    if (state) sNode.checkstate = 1; else sNode.checkstate = 0;
+    if (sNode.dscheck) sNode.checkstate = sNode.dscheck;
     this._setSrc(z, this.imPath + ((sNode.parentObject._r_logic || this._frbtr) ? this.radioArray : this.checkArray)[sNode.checkstate])
 };
 dhtmlXTreeObject.prototype.isItemChecked = function (itemId) {
     var sNode = this._globalIdStorageFind(itemId);
-    if (!sNode)return;
+    if (!sNode) return;
     return sNode.checkstate
 };
 dhtmlXTreeObject.prototype.deleteChildItems = function (itemId) {
     var sNode = this._globalIdStorageFind(itemId);
-    if (!sNode)return;
+    if (!sNode) return;
     var j = sNode.childsCount;
     for (var i = 0; i < j; i++) {
         this._deleteNode(sNode.childNodes[0].id, sNode.childNodes[0])
@@ -23951,7 +24297,7 @@ dhtmlXTreeObject.prototype.deleteItem = function (itemId, selectParent) {
 dhtmlXTreeObject.prototype._deleteItem = function (itemId, selectParent, skip) {
     selectParent = convertStringToBoolean(selectParent);
     var sNode = this._globalIdStorageFind(itemId);
-    if (!sNode)return;
+    if (!sNode) return;
     var pid = this.getParentId(itemId);
     var zTemp = sNode.parentObject;
     this._deleteNode(itemId, sNode, skip);
@@ -24007,8 +24353,8 @@ dhtmlXTreeObject.prototype.enableDragAndDrop = function (mode, rmode) {
     } else
         this.dADTempOff = true;
     this.dragAndDropOff = convertStringToBoolean(mode);
-    if (this.dragAndDropOff)this.dragger.addDragLanding(this.allTree, this);
-    if (arguments.length > 1)this._ddronr = (!convertStringToBoolean(rmode))
+    if (this.dragAndDropOff) this.dragger.addDragLanding(this.allTree, this);
+    if (arguments.length > 1) this._ddronr = (!convertStringToBoolean(rmode))
 };
 dhtmlXTreeObject.prototype._setMove = function (htmlNode, x, y) {
     if (htmlNode.parentObject.span) {
@@ -24036,13 +24382,13 @@ dhtmlXTreeObject.prototype._autoScroll = function (node, a1, a2) {
     }
 };
 dhtmlXTreeObject.prototype._createDragNode = function (htmlObject, e) {
-    if (!this.dADTempOff)return null;
+    if (!this.dADTempOff) return null;
     var obj = htmlObject.parentObject;
     if (!this.callEvent("onBeforeDrag", [obj.id])) return null;
-    if (!obj.i_sel)this._selectItem(obj, e);
+    if (!obj.i_sel) this._selectItem(obj, e);
     var dragSpan = document.createElement('div');
     var text = new Array();
-    if (this._itim_dg)for (var i = 0; i < this._selected.length; i++)text[i] = "<table cellspacing='0' cellpadding='0'><tr><td><img width='18px' height='18px' src='" + this._getSrc(this._selected[i].span.parentNode.previousSibling.childNodes[0]) + "'></td><td>" + this._selected[i].span.innerHTML + "</td></tr></table>"; else
+    if (this._itim_dg) for (var i = 0; i < this._selected.length; i++) text[i] = "<table cellspacing='0' cellpadding='0'><tr><td><img width='18px' height='18px' src='" + this._getSrc(this._selected[i].span.parentNode.previousSibling.childNodes[0]) + "'></td><td>" + this._selected[i].span.innerHTML + "</td></tr></table>"; else
         text = this.getSelectedItemText().split(this.dlmtr);
     dragSpan.innerHTML = text.join("");
     dragSpan.style.position = "absolute";
@@ -24064,7 +24410,7 @@ dhtmlXTreeObject.prototype._preventNsDrag = function (e) {
     return false
 };
 dhtmlXTreeObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targetHtmlObject) {
-    if (this._autoOpenTimer)clearTimeout(this._autoOpenTimer);
+    if (this._autoOpenTimer) clearTimeout(this._autoOpenTimer);
     if (!targetHtmlObject.parentObject) {
         targetHtmlObject = this.htmlNode.htmlNode.childNodes[0].childNodes[0].childNodes[1].childNodes[0];
         this.dadmodec = 0
@@ -24083,26 +24429,26 @@ dhtmlXTreeObject.prototype._drag = function (sourceHtmlObject, dhtmlObject, targ
         }
     }
     ;
-    if (z)z._dragged = new Array()
+    if (z) z._dragged = new Array()
 };
 dhtmlXTreeObject.prototype._dragIn = function (htmlObject, shtmlObject, x, y) {
-    if (!this.dADTempOff)return 0;
+    if (!this.dADTempOff) return 0;
     var fobj = shtmlObject.parentObject;
     var tobj = htmlObject.parentObject;
     if ((!tobj) && (this._ddronr)) return;
     if (!this.callEvent("onDragIn", [fobj.id, tobj ? tobj.id : null, fobj.treeNod, this])) {
-        if (tobj)this._autoScroll(htmlObject);
+        if (tobj) this._autoScroll(htmlObject);
         return 0
     }
     ;
-    if (!tobj)this.allTree.className += " selectionBox"; else {
+    if (!tobj) this.allTree.className += " selectionBox"; else {
         if (fobj.childNodes == null) {
             this._setMove(htmlObject, x, y);
             return htmlObject
         }
         ;
         var stree = fobj.treeNod;
-        for (var i = 0; i < stree._dragged.length; i++)if (this._checkPNodes(tobj, stree._dragged[i])) {
+        for (var i = 0; i < stree._dragged.length; i++) if (this._checkPNodes(tobj, stree._dragged[i])) {
             this._autoScroll(htmlObject);
             return 0
         }
@@ -24121,34 +24467,34 @@ dhtmlXTreeObject.prototype._autoOpenItem = function (e, treeObject) {
 };
 dhtmlXTreeObject.prototype._dragOut = function (htmlObject) {
     this._clearMove();
-    if (this._autoOpenTimer)clearTimeout(this._autoOpenTimer)
+    if (this._autoOpenTimer) clearTimeout(this._autoOpenTimer)
 };
 dhtmlXTreeObject.prototype.moveItem = function (itemId, mode, targetId, targetTree) {
     var sNode = this._globalIdStorageFind(itemId);
-    if (!sNode)return (0);
+    if (!sNode) return (0);
     switch (mode) {
         case "right":
             alert('Not supported yet');
             break;
         case "item_child":
             var tNode = (targetTree || this)._globalIdStorageFind(targetId);
-            if (!tNode)return (0);
+            if (!tNode) return (0);
             (targetTree || this)._moveNodeTo(sNode, tNode, 0);
             break;
         case "item_sibling":
             var tNode = (targetTree || this)._globalIdStorageFind(targetId);
-            if (!tNode)return (0);
+            if (!tNode) return (0);
             (targetTree || this)._moveNodeTo(sNode, tNode.parentObject, tNode);
             break;
         case "item_sibling_next":
             var tNode = (targetTree || this)._globalIdStorageFind(targetId);
-            if (!tNode)return (0);
+            if (!tNode) return (0);
             if ((tNode.tr) && (tNode.tr.nextSibling) && (tNode.tr.nextSibling.nodem))
                 (targetTree || this)._moveNodeTo(sNode, tNode.parentObject, tNode.tr.nextSibling.nodem); else
                 (targetTree || this)._moveNodeTo(sNode, tNode.parentObject);
             break;
         case "left":
-            if (sNode.parentObject.parentObject)this._moveNodeTo(sNode, sNode.parentObject.parentObject, sNode.parentObject);
+            if (sNode.parentObject.parentObject) this._moveNodeTo(sNode, sNode.parentObject.parentObject, sNode.parentObject);
             break;
         case "up":
             var z = this._getPrevNode(sNode);
@@ -24157,17 +24503,17 @@ dhtmlXTreeObject.prototype.moveItem = function (itemId, mode, targetId, targetTr
             break;
         case "up_strict":
             var z = this._getIndex(sNode);
-            if (z != 0)this._moveNodeTo(sNode, sNode.parentObject, sNode.parentObject.childNodes[z - 1]);
+            if (z != 0) this._moveNodeTo(sNode, sNode.parentObject, sNode.parentObject.childNodes[z - 1]);
             break;
         case "down_strict":
             var z = this._getIndex(sNode);
             var count = sNode.parentObject.childsCount - 2;
-            if (z == count)this._moveNodeTo(sNode, sNode.parentObject); else if (z < count)this._moveNodeTo(sNode, sNode.parentObject, sNode.parentObject.childNodes[z + 2]);
+            if (z == count) this._moveNodeTo(sNode, sNode.parentObject); else if (z < count) this._moveNodeTo(sNode, sNode.parentObject, sNode.parentObject.childNodes[z + 2]);
             break;
         case "down":
             var z = this._getNextNode(this._lastChild(sNode));
             if ((z == -1) || (!z.parentObject)) return;
-            if (z.parentObject == sNode.parentObject)var z = this._getNextNode(z);
+            if (z.parentObject == sNode.parentObject) var z = this._getNextNode(z);
             if (z == -1) {
                 this._moveNodeTo(sNode, sNode.parentObject)
             } else {
@@ -24185,8 +24531,8 @@ dhtmlXTreeObject.prototype._loadDynXML = function (id, src) {
     this.loadXML(src + getUrlSymbol(src) + "uid=" + sn + "&id=" + this._escape(id))
 };
 dhtmlXTreeObject.prototype._checkPNodes = function (item1, item2) {
-    if (item2 == item1)return 1
-    if (item1.parentObject)return this._checkPNodes(item1.parentObject, item2); else return 0
+    if (item2 == item1) return 1
+    if (item1.parentObject) return this._checkPNodes(item1.parentObject, item2); else return 0
 };
 dhtmlXTreeObject.prototype.preventIECaching = function (mode) {
     this.no_cashe = convertStringToBoolean(mode);
@@ -24197,10 +24543,10 @@ dhtmlXTreeObject.prototype.disableCheckbox = function (itemId, mode) {
     if (typeof(itemId) != "object")
         var sNode = this._globalIdStorageFind(itemId, 0, 1); else
         var sNode = itemId;
-    if (!sNode)return;
+    if (!sNode) return;
     sNode.dscheck = convertStringToBoolean(mode) ? (((sNode.checkstate || 0) % 3) + 3) : ((sNode.checkstate > 2) ? (sNode.checkstate - 3) : sNode.checkstate);
     this._setCheck(sNode);
-    if (sNode.dscheck < 3)sNode.dscheck = false
+    if (sNode.dscheck < 3) sNode.dscheck = false
 };
 dhtmlXTreeObject.prototype.setEscapingMode = function (mode) {
     this.utfesc = mode
@@ -24213,16 +24559,16 @@ dhtmlXTreeObject.prototype._itemMouseOut = function () {
     var that = this.childNodes[3].parentObject;
     var tree = that.treeNod;
     tree.callEvent("onMouseOut", [that.id]);
-    if (that.id == tree._l_onMSI)tree._l_onMSI = null;
-    if (!tree.ehlta)return;
+    if (that.id == tree._l_onMSI) tree._l_onMSI = null;
+    if (!tree.ehlta) return;
     that.span.className = that.span.className.replace("_lor", "")
 };
 dhtmlXTreeObject.prototype._itemMouseIn = function () {
     var that = this.childNodes[3].parentObject;
     var tree = that.treeNod;
-    if (tree._l_onMSI != that.id)tree.callEvent("onMouseIn", [that.id]);
+    if (tree._l_onMSI != that.id) tree.callEvent("onMouseIn", [that.id]);
     tree._l_onMSI = that.id;
-    if (!tree.ehlta)return;
+    if (!tree.ehlta) return;
     that.span.className = that.span.className.replace("_lor", "");
     that.span.className = that.span.className.replace(/((standart|selected)TreeRow)/, "$1_lor")
 };
@@ -24231,7 +24577,7 @@ dhtmlXTreeObject.prototype.enableActiveImages = function (mode) {
 };
 dhtmlXTreeObject.prototype.focusItem = function (itemId) {
     var sNode = this._globalIdStorageFind(itemId);
-    if (!sNode)return (0);
+    if (!sNode) return (0);
     this._focusNode(sNode)
 };
 dhtmlXTreeObject.prototype.getAllSubItems = function (itemId) {
@@ -24245,11 +24591,11 @@ dhtmlXTreeObject.prototype._getAllScraggyItems = function (node) {
     var z = "";
     for (var i = 0; i < node.childsCount; i++) {
         if ((node.childNodes[i].unParsed) || (node.childNodes[i].childsCount > 0)) {
-            if (node.childNodes[i].unParsed)var zb = this._getAllScraggyItemsXML(node.childNodes[i].unParsed, 1); else
+            if (node.childNodes[i].unParsed) var zb = this._getAllScraggyItemsXML(node.childNodes[i].unParsed, 1); else
                 var zb = this._getAllScraggyItems(node.childNodes[i])
 
-            if (zb)if (z)z += this.dlmtr + zb; else z = zb
-        } else if (!z)z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id
+            if (zb) if (z) z += this.dlmtr + zb; else z = zb
+        } else if (!z) z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id
     }
     ;
     return z
@@ -24258,11 +24604,11 @@ dhtmlXTreeObject.prototype._getAllFatItems = function (node) {
     var z = "";
     for (var i = 0; i < node.childsCount; i++) {
         if ((node.childNodes[i].unParsed) || (node.childNodes[i].childsCount > 0)) {
-            if (!z)z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id;
-            if (node.childNodes[i].unParsed)var zb = this._getAllFatItemsXML(node.childNodes[i].unParsed, 1); else
+            if (!z) z = node.childNodes[i].id; else z += this.dlmtr + node.childNodes[i].id;
+            if (node.childNodes[i].unParsed) var zb = this._getAllFatItemsXML(node.childNodes[i].unParsed, 1); else
                 var zb = this._getAllFatItems(node.childNodes[i])
 
-            if (zb)z += this.dlmtr + zb
+            if (zb) z += this.dlmtr + zb
         }
     }
     ;
@@ -24276,7 +24622,7 @@ dhtmlXTreeObject.prototype.getAllChecked = function () {
     return this._getAllChecked("", "", 1)
 };
 dhtmlXTreeObject.prototype.getAllUnchecked = function (itemId) {
-    if (itemId)itemId = this._globalIdStorageFind(itemId);
+    if (itemId) itemId = this._globalIdStorageFind(itemId);
     return this._getAllChecked(itemId, "", 0)
 };
 dhtmlXTreeObject.prototype.getAllPartiallyChecked = function () {
@@ -24284,13 +24630,13 @@ dhtmlXTreeObject.prototype.getAllPartiallyChecked = function () {
 };
 dhtmlXTreeObject.prototype.getAllCheckedBranches = function () {
     var temp = this._getAllChecked("", "", 1);
-    if (temp != "")temp += this.dlmtr;
+    if (temp != "") temp += this.dlmtr;
     return temp + this._getAllChecked("", "", 2)
 };
 dhtmlXTreeObject.prototype._getAllChecked = function (htmlNode, list, mode) {
-    if (!htmlNode)htmlNode = this.htmlNode;
-    if (htmlNode.checkstate == mode)if (!htmlNode.nocheckbox) {
-        if (list)list += this.dlmtr + htmlNode.id; else list = htmlNode.id
+    if (!htmlNode) htmlNode = this.htmlNode;
+    if (htmlNode.checkstate == mode) if (!htmlNode.nocheckbox) {
+        if (list) list += this.dlmtr + htmlNode.id; else list = htmlNode.id
     }
     ;
     var j = htmlNode.childsCount;
@@ -24298,13 +24644,13 @@ dhtmlXTreeObject.prototype._getAllChecked = function (htmlNode, list, mode) {
         list = this._getAllChecked(htmlNode.childNodes[i], list, mode)
     }
     ;
-    if (list)return list; else return ""
+    if (list) return list; else return ""
 };
 dhtmlXTreeObject.prototype.setItemStyle = function (itemId, style_string, resetCss) {
     var resetCss = resetCss || false;
     var temp = this._globalIdStorageFind(itemId);
-    if (!temp)return 0;
-    if (!temp.span.style.cssText)temp.span.setAttribute("style", temp.span.getAttribute("style") + ";" + style_string); else
+    if (!temp) return 0;
+    if (!temp.span.style.cssText) temp.span.setAttribute("style", temp.span.getAttribute("style") + ";" + style_string); else
         temp.span.style.cssText = resetCss ? style_string : temp.span.style.cssText + ";" + style_string
 };
 dhtmlXTreeObject.prototype.enableImageDrag = function (mode) {
@@ -24321,9 +24667,10 @@ dhtmlXTreeObject.prototype.setSkin = function (name) {
     this.parentObject.className = tmp + " dhxtree_" + name
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXTreeObject", {_init: function (obj) {
-        return [obj.parent, (obj.width || "100%"), (obj.height || "100%"), (obj.root_id || 0)]
-    },
+    dhtmlx.extend_api("dhtmlXTreeObject", {
+        _init: function (obj) {
+            return [obj.parent, (obj.width || "100%"), (obj.height || "100%"), (obj.root_id || 0)]
+        },
         auto_save_selection: "enableAutoSavingSelected",
         auto_tooltip: "enableAutoTooltips",
         checkbox: "enableCheckBoxes",
@@ -24373,9 +24720,10 @@ dhtmlXTreeObject.prototype.makeDraggable = function (obj, func) {
 dhtmlXTreeObject.prototype.makeDragable = dhtmlXTreeObject.prototype.makeDraggable;
 dhtmlXTreeObject.prototype.makeAllDraggable = function (func) {
     var z = document.getElementsByTagName("div");
-    for (var i = 0; i < z.length; i++)if (z[i].getAttribute("dragInDhtmlXTree"))
+    for (var i = 0; i < z.length; i++) if (z[i].getAttribute("dragInDhtmlXTree"))
         this.makeDragable(z[i], func)
 };
+
 function dhx_dragSomethingInTree() {
     this.lWin = window;
     this._createDragNode = function (node) {
@@ -24395,7 +24743,7 @@ function dhx_dragSomethingInTree() {
         return false
     };
     this._nonTrivialNode = function (tree, item, bitem, source) {
-        if (this._customDrop)return this._customDrop(tree, source.img.id, item.id, bitem ? bitem.id : null);
+        if (this._customDrop) return this._customDrop(tree, source.img.id, item.id, bitem ? bitem.id : null);
         var image = (source.img.getAttribute("image") || "");
         var id = source.img.id || "new";
         var text = (source.img.getAttribute("text") || (_isIE ? source.img.innerText : source.img.textContent));
@@ -24410,7 +24758,7 @@ dhtmlXTreeObject.prototype.enableItemEditor = function (mode) {
         this._ie_aFunc = this.aFunc;
         this._ie_dblclickFuncHandler = this.dblclickFuncHandler;
         this.setOnDblClickHandler(function (a, b) {
-            if (this._edn_dblclick)this._editItem(a, b);
+            if (this._edn_dblclick) this._editItem(a, b);
             return true
         });
         this.setOnClickHandler(function (a, b) {
@@ -24436,7 +24784,7 @@ dhtmlXTreeObject.prototype._stopEdit = function (a) {
         if (this._editCell.id != a) {
             var editText = true;
             editText = this.callEvent("onEdit", [2, this._editCell.id, this, this._editCell.span.childNodes[0].value]);
-            if (editText === true)editText = this._editCell.span.childNodes[0].value; else if (editText === false)editText = this._editCell._oldValue;
+            if (editText === true) editText = this._editCell.span.childNodes[0].value; else if (editText === false) editText = this._editCell._oldValue;
             var changed = (editText != this._editCell._oldValue);
             this._editCell.span.innerHTML = editText;
             this._editCell.label = this._editCell.span.innerHTML;
@@ -24447,7 +24795,7 @@ dhtmlXTreeObject.prototype._stopEdit = function (a) {
             this._editCell.span.onclick = function () {
             };
             var id = this._editCell.id;
-            if (this.childCalc)this._fixChildCountLabel(this._editCell);
+            if (this.childCalc) this._fixChildCountLabel(this._editCell);
             this._editCell = null;
             this.callEvent("onEdit", [3, id, this, changed]);
             if (this._enblkbrd) {
@@ -24461,7 +24809,7 @@ dhtmlXTreeObject.prototype._stopEditItem = function (id, tree) {
     this._stopEdit(id)
 };
 dhtmlXTreeObject.prototype.stopEdit = function () {
-    if (this._editCell)this._stopEdit(this._editCell.id + "_non")
+    if (this._editCell) this._stopEdit(this._editCell.id + "_non")
 };
 dhtmlXTreeObject.prototype.editItem = function (id) {
     this._editItem(id, this)
@@ -24470,9 +24818,9 @@ dhtmlXTreeObject.prototype._editItem = function (id, tree) {
     if (this._eItEd) {
         this._stopEdit();
         var temp = this._globalIdStorageFind(id);
-        if (!temp)return;
+        if (!temp) return;
         editText = this.callEvent("onEdit", [0, id, this, temp.span.innerHTML]);
-        if (editText === true)editText = temp.label; else if (editText === false)return;
+        if (editText === true) editText = temp.label; else if (editText === false) return;
         this.dADTempOffEd = this.dADTempOff;
         this.dADTempOff = false;
         this._editCell = temp;
@@ -24498,7 +24846,7 @@ dhtmlXTreeObject.prototype._editItem = function (id, tree) {
         temp.span.parentNode.className = "";
         var self = this;
         temp.span.childNodes[0].onkeydown = function (e) {
-            if (!e)e = window.event;
+            if (!e) e = window.event;
             if (e.keyCode == 13) {
                 e.cancelBubble = true;
                 self._stopEdit(-1)
@@ -24512,25 +24860,27 @@ dhtmlXTreeObject.prototype._editItem = function (id, tree) {
         this.callEvent("onEdit", [1, id, this])
     }
 };
+
 function jsonPointer(data, parent) {
     this.d = data;
     this.dp = parent
 };
-jsonPointer.prototype = {text: function () {
-    var afff = function (n) {
-        var p = [];
-        for (var i = 0; i < n.length; i++)p.push("{" + sfff(n[i]) + "}");
-        return p.join(",")
-    };
-    var sfff = function (n) {
-        var p = [];
-        for (var a in n)if (typeof(n[a]) == "object") {
-            if (a.length)p.push('"' + a + '":[' + afff(n[a]) + "]"); else p.push('"' + a + '":{' + sfff(n[a]) + "}")
-        } else p.push('"' + a + '":"' + n[a] + '"');
-        return p.join(",")
-    };
-    return "{" + sfff(this.d) + "}"
-},
+jsonPointer.prototype = {
+    text: function () {
+        var afff = function (n) {
+            var p = [];
+            for (var i = 0; i < n.length; i++) p.push("{" + sfff(n[i]) + "}");
+            return p.join(",")
+        };
+        var sfff = function (n) {
+            var p = [];
+            for (var a in n) if (typeof(n[a]) == "object") {
+                if (a.length) p.push('"' + a + '":[' + afff(n[a]) + "]"); else p.push('"' + a + '":{' + sfff(n[a]) + "}")
+            } else p.push('"' + a + '":"' + n[a] + '"');
+            return p.join(",")
+        };
+        return "{" + sfff(this.d) + "}"
+    },
     get: function (name) {
         return this.d[name]
     },
@@ -24543,7 +24893,7 @@ jsonPointer.prototype = {text: function () {
     each: function (name, f, t) {
         var a = this.d[name];
         var c = new jsonPointer();
-        if (a)for (var i = 0; i < a.length; i++) {
+        if (a) for (var i = 0; i < a.length; i++) {
             c.d = a[i];
             f.apply(t, [c, i])
         }
@@ -24560,7 +24910,7 @@ jsonPointer.prototype = {text: function () {
     each_x: function (name, rule, f, t, i) {
         var a = this.d[name];
         var c = new jsonPointer(0, this.d);
-        if (a)for (i = i || 0; i < a.length; i++)if (a[i][rule]) {
+        if (a) for (i = i || 0; i < a.length; i++) if (a[i][rule]) {
             c.d = a[i];
             if (f.apply(t, [c, i]) == -1) return
         }
@@ -24576,8 +24926,8 @@ jsonPointer.prototype = {text: function () {
     },
     through: function (name, rule, v, f, t) {
         var a = this.d[name];
-        if (a.length)for (var i = 0; i < a.length; i++) {
-            if (a[i][rule] != null && a[i][rule] != "" && (!v || a[i][rule] == v )) {
+        if (a.length) for (var i = 0; i < a.length; i++) {
+            if (a[i][rule] != null && a[i][rule] != "" && (!v || a[i][rule] == v)) {
                 var c = new jsonPointer(a[i], this.d);
                 f.apply(t, [c, i])
             }
@@ -24587,9 +24937,10 @@ jsonPointer.prototype = {text: function () {
             if (this.sub_exists(name)) this.through(name, rule, v, f, t);
             this.d = w
         }
-    }};
+    }
+};
 dhtmlXTreeObject.prototype.loadJSArrayFile = function (file, afterCall) {
-    if (!this.parsCount)this.callEvent("onXLS", [this, this._ld_id]);
+    if (!this.parsCount) this.callEvent("onXLS", [this, this._ld_id]);
     this._ld_id = null;
     this.xmlstate = 1;
     var that = this;
@@ -24597,24 +24948,24 @@ dhtmlXTreeObject.prototype.loadJSArrayFile = function (file, afterCall) {
         eval("var z=" + arguments[4].xmlDoc.responseText);
         that.loadJSArray(z)
     }, this, true, this.no_cashe);
-    if (afterCall)this.XMLLoader.waitCall = afterCall;
+    if (afterCall) this.XMLLoader.waitCall = afterCall;
     this.XMLLoader.loadXML(file)
 };
 dhtmlXTreeObject.prototype.loadCSV = function (file, afterCall) {
-    if (!this.parsCount)this.callEvent("onXLS", [this, this._ld_id]);
+    if (!this.parsCount) this.callEvent("onXLS", [this, this._ld_id]);
     this._ld_id = null;
     this.xmlstate = 1;
     var that = this;
     this.XMLLoader = new dtmlXMLLoaderObject(function () {
         that.loadCSVString(arguments[4].xmlDoc.responseText)
     }, this, true, this.no_cashe);
-    if (afterCall)this.XMLLoader.waitCall = afterCall;
+    if (afterCall) this.XMLLoader.waitCall = afterCall;
     this.XMLLoader.loadXML(file)
 };
 dhtmlXTreeObject.prototype.loadJSArray = function (ar, afterCall) {
     var z = [];
     for (var i = 0; i < ar.length; i++) {
-        if (!z[ar[i][1]])z[ar[i][1]] = [];
+        if (!z[ar[i][1]]) z[ar[i][1]] = [];
         z[ar[i][1]].push({id: ar[i][0], text: ar[i][2]})
     }
     ;
@@ -24622,7 +24973,7 @@ dhtmlXTreeObject.prototype.loadJSArray = function (ar, afterCall) {
     var f = function (top, f) {
         if (z[top.id]) {
             top.item = z[top.id];
-            for (var j = 0; j < top.item.length; j++)f(top.item[j], f)
+            for (var j = 0; j < top.item.length; j++) f(top.item[j], f)
         }
     };
     f(top, f);
@@ -24633,7 +24984,7 @@ dhtmlXTreeObject.prototype.loadCSVString = function (csv, afterCall) {
     var ar = csv.split("\n");
     for (var i = 0; i < ar.length; i++) {
         var t = ar[i].split(",");
-        if (!z[t[1]])z[t[1]] = [];
+        if (!z[t[1]]) z[t[1]] = [];
         z[t[1]].push({id: t[0], text: t[2]})
     }
     ;
@@ -24641,22 +24992,22 @@ dhtmlXTreeObject.prototype.loadCSVString = function (csv, afterCall) {
     var f = function (top, f) {
         if (z[top.id]) {
             top.item = z[top.id];
-            for (var j = 0; j < top.item.length; j++)f(top.item[j], f)
+            for (var j = 0; j < top.item.length; j++) f(top.item[j], f)
         }
     };
     f(top, f);
     this.loadJSONObject(top, afterCall)
 };
 dhtmlXTreeObject.prototype.loadJSONObject = function (json, afterCall) {
-    if (!this.parsCount)this.callEvent("onXLS", [this, null]);
+    if (!this.parsCount) this.callEvent("onXLS", [this, null]);
     this.xmlstate = 1;
     var p = new jsonPointer(json);
     this._parse(p);
     this._p = p;
-    if (afterCall)afterCall()
+    if (afterCall) afterCall()
 };
 dhtmlXTreeObject.prototype.loadJSON = function (file, afterCall) {
-    if (!this.parsCount)this.callEvent("onXLS", [this, this._ld_id]);
+    if (!this.parsCount) this.callEvent("onXLS", [this, this._ld_id]);
     this._ld_id = null;
     this.xmlstate = 1;
     var that = this;
@@ -24675,30 +25026,30 @@ dhtmlXTreeObject.prototype.loadJSON = function (file, afterCall) {
         that._parse(p);
         that._p = p
     }, this, true, this.no_cashe);
-    if (afterCall)this.XMLLoader.waitCall = afterCall;
+    if (afterCall) this.XMLLoader.waitCall = afterCall;
     this.XMLLoader.loadXML(file)
 };
 dhtmlXTreeObject.prototype.serializeTreeToJSON = function () {
     var out = ['{"id":"' + this.rootId + '", "item":['];
     var p = [];
-    for (var i = 0; i < this.htmlNode.childsCount; i++)p.push(this._serializeItemJSON(this.htmlNode.childNodes[i]));
+    for (var i = 0; i < this.htmlNode.childsCount; i++) p.push(this._serializeItemJSON(this.htmlNode.childNodes[i]));
     out.push(p.join(","));
     out.push("]}");
     return out.join("")
 };
 dhtmlXTreeObject.prototype._serializeItemJSON = function (itemNode) {
     var out = [];
-    if (itemNode.unParsed)return (itemNode.unParsed.text());
-    if (this._selected.length)var lid = this._selected[0].id; else lid = "";
+    if (itemNode.unParsed) return (itemNode.unParsed.text());
+    if (this._selected.length) var lid = this._selected[0].id; else lid = "";
     var text = itemNode.span.innerHTML;
-    if (this._xescapeEntities)for (var i = 0; i < this._serEnts.length; i++)text = text.replace(this._serEnts[i][2], this._serEnts[i][1]);
-    if (!this._xfullXML)out.push('{"id":"' + itemNode.id + '", ' + (this._getOpenState(itemNode) == 1 ? ' "open":"1", ' : '') + (lid == itemNode.id ? ' "select":"1",' : '') + ' "text":"' + text + '"' + ( ((this.XMLsource) && (itemNode.XMLload == 0)) ? ', "child":"1" ' : '')); else
+    if (this._xescapeEntities) for (var i = 0; i < this._serEnts.length; i++) text = text.replace(this._serEnts[i][2], this._serEnts[i][1]);
+    if (!this._xfullXML) out.push('{"id":"' + itemNode.id + '", ' + (this._getOpenState(itemNode) == 1 ? ' "open":"1", ' : '') + (lid == itemNode.id ? ' "select":"1",' : '') + ' "text":"' + text + '"' + (((this.XMLsource) && (itemNode.XMLload == 0)) ? ', "child":"1" ' : '')); else
         out.push('{"id":"' + itemNode.id + '", ' + (this._getOpenState(itemNode) == 1 ? ' "open":"1", ' : '') + (lid == itemNode.id ? ' "select":"1",' : '') + ' "text":"' + text + '", "im0":"' + itemNode.images[0] + '", "im1":"' + itemNode.images[1] + '", "im2":"' + itemNode.images[2] + '" ' + (itemNode.acolor ? (', "aCol":"' + itemNode.acolor + '" ') : '') + (itemNode.scolor ? (', "sCol":"' + itemNode.scolor + '" ') : '') + (itemNode.checkstate == 1 ? ', "checked":"1" ' : (itemNode.checkstate == 2 ? ', "checked":"-1"' : '')) + (itemNode.closeable ? ', "closeable":"1" ' : ''));
     if ((this._xuserData) && (itemNode._userdatalist)) {
         out.push(', "userdata":[');
         var names = itemNode._userdatalist.split(",");
         var p = [];
-        for (var i = 0; i < names.length; i++)p.push('{"name":"' + names[i] + '" , "content":"' + itemNode.userData["t_" + names[i]] + '" }');
+        for (var i = 0; i < names.length; i++) p.push('{"name":"' + names[i] + '" , "content":"' + itemNode.userData["t_" + names[i]] + '" }');
         out.push(p.join(","));
         out.push("]")
     }
@@ -24706,7 +25057,7 @@ dhtmlXTreeObject.prototype._serializeItemJSON = function (itemNode) {
     if (itemNode.childsCount) {
         out.push(', "item":[');
         var p = [];
-        for (var i = 0; i < itemNode.childsCount; i++)p.push(this._serializeItemJSON(itemNode.childNodes[i]));
+        for (var i = 0; i < itemNode.childsCount; i++) p.push(this._serializeItemJSON(itemNode.childNodes[i]));
         out.push(p.join(","));
         out.push("]\n")
     }
@@ -24714,16 +25065,17 @@ dhtmlXTreeObject.prototype._serializeItemJSON = function (itemNode) {
     out.push("}\n")
     return out.join("")
 };
+
 function dhtmlXTreeFromHTML(obj) {
     if (typeof(obj) != "object")
         obj = document.getElementById(obj);
     var n = obj;
     var id = n.id;
     var cont = "";
-    for (var j = 0; j < obj.childNodes.length; j++)if (obj.childNodes[j].nodeType == "1") {
+    for (var j = 0; j < obj.childNodes.length; j++) if (obj.childNodes[j].nodeType == "1") {
         if (obj.childNodes[j].tagName == "XMP") {
             var cHead = obj.childNodes[j];
-            for (var m = 0; m < cHead.childNodes.length; m++)cont += cHead.childNodes[m].data
+            for (var m = 0; m < cHead.childNodes.length; m++) cont += cHead.childNodes[m].data
         } else if (obj.childNodes[j].tagName.toLowerCase() == "ul")
             cont = dhx_li2trees(obj.childNodes[j], new Array(), 0);
         break
@@ -24732,11 +25084,11 @@ function dhtmlXTreeFromHTML(obj) {
     obj.innerHTML = "";
     var t = new dhtmlXTreeObject(obj, "100%", "100%", 0);
     var z_all = new Array();
-    for (b in t)z_all[b.toLowerCase()] = b;
+    for (b in t) z_all[b.toLowerCase()] = b;
     var atr = obj.attributes;
-    for (var a = 0; a < atr.length; a++)if ((atr[a].name.indexOf("set") == 0) || (atr[a].name.indexOf("enable") == 0)) {
+    for (var a = 0; a < atr.length; a++) if ((atr[a].name.indexOf("set") == 0) || (atr[a].name.indexOf("enable") == 0)) {
         var an = atr[a].name;
-        if (!t[an])an = z_all[atr[a].name];
+        if (!t[an]) an = z_all[atr[a].name];
         t[an].apply(t, atr[a].value.split(","))
     }
     ;
@@ -24744,7 +25096,7 @@ function dhtmlXTreeFromHTML(obj) {
         t.XMLloadingWarning = 1;
         for (var i = 0; i < cont.length; i++) {
             var n = t.insertNewItem(cont[i][0], cont[i][3], cont[i][1]);
-            if (cont[i][2])t._setCheck(n, cont[i][2])
+            if (cont[i][2]) t._setCheck(n, cont[i][2])
         }
         ;
         t.XMLloadingWarning = 0;
@@ -24755,10 +25107,12 @@ function dhtmlXTreeFromHTML(obj) {
     window[id] = t;
     return t
 };
+
 function dhx_init_trees() {
     var z = document.getElementsByTagName("div");
-    for (var i = 0; i < z.length; i++)if (z[i].className == "dhtmlxTree")dhtmlXTreeFromHTML(z[i])
+    for (var i = 0; i < z.length; i++) if (z[i].className == "dhtmlxTree") dhtmlXTreeFromHTML(z[i])
 };
+
 function dhx_li2trees(tag, data, ind) {
     for (var i = 0; i < tag.childNodes.length; i++) {
         var z = tag.childNodes[i];
@@ -24768,28 +25122,32 @@ function dhx_li2trees(tag, data, ind) {
             var check = z.getAttribute("checked");
             for (var j = 0; j < z.childNodes.length; j++) {
                 var zc = z.childNodes[j];
-                if (zc.nodeType == 3)c += zc.data; else if (zc.tagName.toLowerCase() != "ul") c += dhx_outer_html(zc); else ul = zc
+                if (zc.nodeType == 3) c += zc.data; else if (zc.tagName.toLowerCase() != "ul") c += dhx_outer_html(zc); else ul = zc
             }
             ;
             data[data.length] = [ind, c, check, (z.id || (data.length + 1))];
-            if (ul)data = dhx_li2trees(ul, data, (z.id || data.length))
+            if (ul) data = dhx_li2trees(ul, data, (z.id || data.length))
         }
     }
     ;
     return data
 };
+
 function dhx_outer_html(node) {
-    if (node.outerHTML)return node.outerHTML;
+    if (node.outerHTML) return node.outerHTML;
     var temp = document.createElement("DIV");
     temp.appendChild(node.cloneNode(true));
     temp = temp.innerHTML;
     return temp
 };
-if (window.addEventListener)window.addEventListener("load", dhx_init_trees, false); else if (window.attachEvent)window.attachEvent("onload", dhx_init_trees);
+if (window.addEventListener) window.addEventListener("load", dhx_init_trees, false); else if (window.attachEvent) window.attachEvent("onload", dhx_init_trees);
+
 function dhtmlXWindowsSngl() {
 };
+
 function dhtmlXWindowsBtn() {
 };
+
 function dhtmlXWindows() {
     if (!dhtmlXContainer) {
         alert("dhtmlxcontainer.js is missed on the page");
@@ -24812,35 +25170,97 @@ function dhtmlXWindows() {
         this.imagePath = path
     };
     this.skin = "dhx_skyblue";
-    this.skinParams = {"standard": {"header_height": 32, "border_left_width": 6, "border_right_width": 7, "border_bottom_height": 6 },
+    this.skinParams = {
+        "standard": {"header_height": 32, "border_left_width": 6, "border_right_width": 7, "border_bottom_height": 6},
 
-        "aqua_dark": {"header_height": 31, "border_left_width": 3, "border_right_width": 3, "border_bottom_height": 3 },
-        "aqua_orange": {"header_height": 31, "border_left_width": 3, "border_right_width": 3, "border_bottom_height": 3 },
-        "aqua_sky": {"header_height": 31, "border_left_width": 3, "border_right_width": 3, "border_bottom_height": 3 },
+        "aqua_dark": {"header_height": 31, "border_left_width": 3, "border_right_width": 3, "border_bottom_height": 3},
+        "aqua_orange": {
+            "header_height": 31,
+            "border_left_width": 3,
+            "border_right_width": 3,
+            "border_bottom_height": 3
+        },
+        "aqua_sky": {"header_height": 31, "border_left_width": 3, "border_right_width": 3, "border_bottom_height": 3},
 
-        "clear_blue": {"header_height": 32, "border_left_width": 6, "border_right_width": 6, "border_bottom_height": 6 },
-        "clear_green": {"header_height": 32, "border_left_width": 6, "border_right_width": 6, "border_bottom_height": 6 },
-        "clear_silver": {"header_height": 32, "border_left_width": 6, "border_right_width": 6, "border_bottom_height": 6 },
+        "clear_blue": {"header_height": 32, "border_left_width": 6, "border_right_width": 6, "border_bottom_height": 6},
+        "clear_green": {
+            "header_height": 32,
+            "border_left_width": 6,
+            "border_right_width": 6,
+            "border_bottom_height": 6
+        },
+        "clear_silver": {
+            "header_height": 32,
+            "border_left_width": 6,
+            "border_right_width": 6,
+            "border_bottom_height": 6
+        },
 
-        "glassy_blue": {"header_height": 26, "border_left_width": 4, "border_right_width": 4, "border_bottom_height": 4 },
-        "glassy_blue_light": {"header_height": 26, "border_left_width": 3, "border_right_width": 3, "border_bottom_height": 3 },
-        "glassy_caramel": {"header_height": 26, "border_left_width": 4, "border_right_width": 4, "border_bottom_height": 4 },
-        "glassy_greenapple": {"header_height": 26, "border_left_width": 4, "border_right_width": 4, "border_bottom_height": 4 },
-        "glassy_rainy": {"header_height": 26, "border_left_width": 4, "border_right_width": 4, "border_bottom_height": 4 },
-        "glassy_raspberries": {"header_height": 26, "border_left_width": 4, "border_right_width": 4, "border_bottom_height": 4 },
-        "glassy_yellow": {"header_height": 26, "border_left_width": 4, "border_right_width": 4, "border_bottom_height": 4 },
+        "glassy_blue": {
+            "header_height": 26,
+            "border_left_width": 4,
+            "border_right_width": 4,
+            "border_bottom_height": 4
+        },
+        "glassy_blue_light": {
+            "header_height": 26,
+            "border_left_width": 3,
+            "border_right_width": 3,
+            "border_bottom_height": 3
+        },
+        "glassy_caramel": {
+            "header_height": 26,
+            "border_left_width": 4,
+            "border_right_width": 4,
+            "border_bottom_height": 4
+        },
+        "glassy_greenapple": {
+            "header_height": 26,
+            "border_left_width": 4,
+            "border_right_width": 4,
+            "border_bottom_height": 4
+        },
+        "glassy_rainy": {
+            "header_height": 26,
+            "border_left_width": 4,
+            "border_right_width": 4,
+            "border_bottom_height": 4
+        },
+        "glassy_raspberries": {
+            "header_height": 26,
+            "border_left_width": 4,
+            "border_right_width": 4,
+            "border_bottom_height": 4
+        },
+        "glassy_yellow": {
+            "header_height": 26,
+            "border_left_width": 4,
+            "border_right_width": 4,
+            "border_bottom_height": 4
+        },
 
-        "modern_black": {"header_height": 39, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 },
-        "modern_blue": {"header_height": 39, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 },
-        "modern_red": {"header_height": 39, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 },
+        "modern_black": {
+            "header_height": 39,
+            "border_left_width": 2,
+            "border_right_width": 2,
+            "border_bottom_height": 2
+        },
+        "modern_blue": {
+            "header_height": 39,
+            "border_left_width": 2,
+            "border_right_width": 2,
+            "border_bottom_height": 2
+        },
+        "modern_red": {"header_height": 39, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2},
 
-        "web": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 },
+        "web": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2},
 
-        "vista_blue": {"header_height": 28, "border_left_width": 8, "border_right_width": 8, "border_bottom_height": 8 },
+        "vista_blue": {"header_height": 28, "border_left_width": 8, "border_right_width": 8, "border_bottom_height": 8},
 
-        "dhx_black": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 },
-        "dhx_blue": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 },
-        "dhx_skyblue": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2 }};
+        "dhx_black": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2},
+        "dhx_blue": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2},
+        "dhx_skyblue": {"header_height": 21, "border_left_width": 2, "border_right_width": 2, "border_bottom_height": 2}
+    };
     this.setSkin = function (skin) {
         this.skin = skin;
         this._engineRedrawSkin()
@@ -24899,7 +25319,7 @@ function dhtmlXWindows() {
         return (topmost.zi != 0 ? topmost : null)
     };
     this.wins = {};
-    for (var a in this.wins)delete this.wins[a];
+    for (var a in this.wins) delete this.wins[a];
     this.autoViewport = true;
     this._createViewport = function () {
         this.vp = document.body;
@@ -24962,8 +25382,8 @@ function dhtmlXWindows() {
             }
         }
         ;
-        if (this.vp == document.body)return;
-        if (this.autoViewport == false)return;
+        if (this.vp == document.body) return;
+        if (this.autoViewport == false) return;
         this.vp.style.width = (_isIE ? document.body.offsetWidth - 4 : window.innerWidth) + "px";
         this.vp.style.height = (_isIE ? document.body.offsetHeight - 4 : window.innerHeight) + "px";
         for (var a in this.wins) {
@@ -24987,7 +25407,7 @@ function dhtmlXWindows() {
         }
     };
     this.enableAutoViewport = function (state) {
-        if (this.vp != document.body)return;
+        if (this.vp != document.body) return;
         this.autoViewport = state;
         if (state == false) {
             document.body.className = this.vp._css;
@@ -25194,10 +25614,10 @@ function dhtmlXWindows() {
         };
         win.setModal = function (state) {
             if (state == true) {
-                if (that.modalWin != null || that.modalWin == this)return;
+                if (that.modalWin != null || that.modalWin == this) return;
                 that._setWindowModal(this, true)
             } else {
-                if (that.modalWin != this)return;
+                if (that.modalWin != this) return;
                 that._setWindowModal(this, false)
             }
         };
@@ -25404,9 +25824,9 @@ function dhtmlXWindows() {
                 return false
             }
             ;
-            if (that.resizingWin != null)return;
-            if (that.movingWin != null)return;
-            if (this._isParked)return;
+            if (that.resizingWin != null) return;
+            if (that.movingWin != null) return;
+            if (this._isParked) return;
             var px = (_isIE || _isOpera ? e.offsetX : e.layerX);
             var py = (_isIE || _isOpera ? e.offsetY : e.layerY);
             var resDir = that._engineAllowWindowResize(win, targetObj, px, py);
@@ -25737,7 +26157,7 @@ function dhtmlXWindows() {
             win.w = win.minW
         }
         ;
-        if (win._isParked)return;
+        if (win._isParked) return;
         if (win.h < win.minH) {
             win.h = win.minH
         }
@@ -25976,8 +26396,8 @@ function dhtmlXWindows() {
         dhtmlxEventable(btn)
     };
     this._parkWindow = function (win) {
-        if (!win._isParkedAllowed)return;
-        if (this.enableParkEffect && win.parkBusy)return;
+        if (!win._isParkedAllowed) return;
+        if (this.enableParkEffect && win.parkBusy) return;
         if (win._isParked) {
             if (this.enableParkEffect) {
                 win.parkBusy = true;
@@ -26099,13 +26519,13 @@ function dhtmlXWindows() {
     };
     this._enableButton = function (win, btn) {
         var button = this._engineGetWindowButton(win, btn);
-        if (!button)return;
+        if (!button) return;
         button._isEnabled = true;
         button.className = "dhtmlx_wins_btns_button dhtmlx_button_" + button.label + "_default"
     };
     this._disableButton = function (win, btn) {
         var button = this._engineGetWindowButton(win, btn);
-        if (!button)return;
+        if (!button) return;
         button._isEnabled = false;
         button.className = "dhtmlx_wins_btns_button dhtmlx_button_" + win.btns[btn].label + "_disabled"
     };
@@ -26176,14 +26596,14 @@ function dhtmlXWindows() {
     };
     this._showButton = function (win, btn) {
         var button = this._engineGetWindowButton(win, btn);
-        if (!button)return;
+        if (!button) return;
         button.isVisible = true;
         button.style.display = "";
         this._engineRedrawWindowTitle(win)
     };
     this._hideButton = function (win, btn) {
         var button = this._engineGetWindowButton(win, btn);
-        if (!button)return;
+        if (!button) return;
         button.isVisible = false;
         button.style.display = "none";
         this._engineRedrawWindowTitle(win)
@@ -26236,7 +26656,7 @@ function dhtmlXWindows() {
         }
         ;
         this._removeWindowGlobal(win);
-        var latest = {"zi": 0 };
+        var latest = {"zi": 0};
         for (var a in this.wins) {
             if (this.wins[a].zi > latest.zi) {
                 latest = this.wins[a]
@@ -26400,11 +26820,11 @@ function dhtmlXWindows() {
     ;
     this._createViewport();
     this._doOnMouseUp = function () {
-        if (that != null)that._stopMove()
+        if (that != null) that._stopMove()
     };
     this._doOnMoseMove = function (e) {
         e = e || event;
-        if (that != null)that._moveWindow(e)
+        if (that != null) that._moveWindow(e)
     };
     this._resizeTM = null;
     this._resizeTMTime = 200;
@@ -26419,7 +26839,7 @@ function dhtmlXWindows() {
     };
     this._doOnSelectStart = function (e) {
         e = e || event;
-        if (that.movingWin != null || that.resizingWin != null)e.returnValue = false
+        if (that.movingWin != null || that.resizingWin != null) e.returnValue = false
     };
     if (_isIE) {
         document.body.attachEvent("onselectstart", this._doOnSelectStart)
@@ -26473,7 +26893,7 @@ function dhtmlXWindows() {
         this._clearAll()
     };
     this._removeButtonGlobal = function (win, buttonId) {
-        if (!win.btns[buttonId])return;
+        if (!win.btns[buttonId]) return;
         var btn = win.btns[buttonId];
         btn.title = null;
         btn.isVisible = null;
@@ -26496,12 +26916,12 @@ function dhtmlXWindows() {
         btn.onmouseout = null;
         btn.onmouseover = null;
         btn.onmouseup = null;
-        if (btn.parentNode)btn.parentNode.removeChild(btn);
+        if (btn.parentNode) btn.parentNode.removeChild(btn);
         btn = null;
         win.btns[buttonId] = null
     };
     this._removeWindowGlobal = function (win) {
-        if (this.modalWin == win)this._setWindowModal(win, false);
+        if (this.modalWin == win) this._setWindowModal(win, false);
         var idd = win.idd;
         if (win._frame) {
             if (_isIE) {
@@ -26521,7 +26941,7 @@ function dhtmlXWindows() {
         this._engineGetWindowHeader(win).ondblclick = null;
         this.movingWin = null;
         this.resizingWin = null;
-        for (var a in win.btns)this._removeButtonGlobal(win, a);
+        for (var a in win.btns) this._removeButtonGlobal(win, a);
         win.btns = null;
         win._adjustToContent = null;
         win._doOnAttachMenu = null;
@@ -26596,7 +27016,7 @@ function dhtmlXWindows() {
         win.dhxContGlobal.dhxcont = null;
         win.dhxContGlobal = null;
         if (win._frame) {
-            while (win._frame.childNodes.length > 0)win._frame.removeChild(win._frame.childNodes[0]);
+            while (win._frame.childNodes.length > 0) win._frame.removeChild(win._frame.childNodes[0]);
             win._frame = null
         }
         ;
@@ -26634,10 +27054,10 @@ function dhtmlXWindows() {
     };
     this._clearAll = function () {
         this._clearDocumentEvents();
-        for (var a in this.wins)this._removeWindowGlobal(this.wins[a]);
+        for (var a in this.wins) this._removeWindowGlobal(this.wins[a]);
         this.wins = null;
         this._parseNestedForEvents(this._carcass);
-        while (this._carcass.childNodes.length > 0)this._carcass.removeChild(this._carcass.childNodes[0]);
+        while (this._carcass.childNodes.length > 0) this._carcass.removeChild(this._carcass.childNodes[0]);
         this._carcass.onselectstart = null;
         this._carcass.parentNode.removeChild(this._carcass);
         this._carcass = null;
@@ -26650,7 +27070,7 @@ function dhtmlXWindows() {
         this._parseNestedForEvents(this.modalCoverI);
         this.modalCoverI.parentNode.removeChild(this.modalCoverI);
         this.modalCoverI = null;
-        if (this.vp.autocreated == true)this.vp.parentNode.removeChild(this.vp);
+        if (this.vp.autocreated == true) this.vp.parentNode.removeChild(this.vp);
         this.vp = null;
         for (var a in this.skinParams) {
             delete this.skinParams[a]
@@ -26806,9 +27226,47 @@ function dhtmlXWindows() {
 dhtmlXWindows.prototype._dhx_Engine = function () {
     this._engineEnabled = true;
     this._engineName = "dhx";
-    this._engineSkinParams = {"dhx_blue": {"hh": 21, "lbw": 2, "rbw": 2, "lch": 2, "lcw": 14, "rch": 14, "rcw": 14, "bbh": 2, "mnh": 23, "tbh": 25, "sbh": 20},
-        "dhx_black": {"hh": 21, "lbw": 2, "rbw": 2, "lch": 2, "lcw": 14, "rch": 14, "rcw": 14, "bbh": 2, "mnh": 23, "tbh": 25, "sbh": 20},
-        "dhx_skyblue": {"hh": 29, "lbw": 2, "rbw": 2, "lch": 2, "lcw": 14, "rch": 14, "rcw": 14, "bbh": 2, "mnh": 23, "tbh": 25, "sbh": 20}};
+    this._engineSkinParams = {
+        "dhx_blue": {
+            "hh": 21,
+            "lbw": 2,
+            "rbw": 2,
+            "lch": 2,
+            "lcw": 14,
+            "rch": 14,
+            "rcw": 14,
+            "bbh": 2,
+            "mnh": 23,
+            "tbh": 25,
+            "sbh": 20
+        },
+        "dhx_black": {
+            "hh": 21,
+            "lbw": 2,
+            "rbw": 2,
+            "lch": 2,
+            "lcw": 14,
+            "rch": 14,
+            "rcw": 14,
+            "bbh": 2,
+            "mnh": 23,
+            "tbh": 25,
+            "sbh": 20
+        },
+        "dhx_skyblue": {
+            "hh": 29,
+            "lbw": 2,
+            "rbw": 2,
+            "lch": 2,
+            "lcw": 14,
+            "rch": 14,
+            "rcw": 14,
+            "bbh": 2,
+            "mnh": 23,
+            "tbh": 25,
+            "sbh": 20
+        }
+    };
     this._engineSetWindowBody = function (win) {
         win.innerHTML = "<div iswin='1' class='dhtmlx_wins_body_outer'>" +
             (_isIE ? "<iframe frameborder='0' class='dhtmlx_wins_ie6_cover_fix' onload='this.contentWindow.document.body.style.overflow=\"hidden\";'></iframe>" : "") +
@@ -26882,7 +27340,7 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         ;
         if (body.offsetHeight > win.clientHeight) {
             var px = win.clientHeight * 2 - body.offsetHeight;
-            if (px < 0)px = 0;
+            if (px < 0) px = 0;
             body.style.height = px + "px"
         }
         ;
@@ -26891,7 +27349,7 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         win.adjustContent(body, hh)
     };
     this._engineRedrawWindowPos = function (win) {
-        if (win._isFullScreened)return;
+        if (win._isFullScreened) return;
         win.style.left = win.x + "px";
         win.style.top = win.y + "px"
     };
@@ -26960,7 +27418,7 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         button.className = "dhtmlx_wins_btns_button dhtmlx_button_" + buttonName + "_default";
         var buttonPoly = win.childNodes[0].childNodes[(_isIE ? 4 : 3)];
         buttonPos = buttonPoly.childNodes.length - buttonPos;
-        if (buttonPos < 0)buttonPos = 0;
+        if (buttonPos < 0) buttonPos = 0;
         if (buttonPos >= buttonPoly.childNodes.length) {
             buttonPoly.appendChild(button)
         } else {
@@ -26994,8 +27452,8 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         if (targetObj.getAttribute("winResL") != null) {
             if (targetObj.getAttribute("winResL") == "yes") {
                 if (mouseY >= hh) {
-                    if (mouseY >= win.h - sk["lch"])return "corner_left";
-                    if (mouseY <= sk["lch"] && win._noHeader == true)return "corner_up_left";
+                    if (mouseY >= win.h - sk["lch"]) return "corner_left";
+                    if (mouseY <= sk["lch"] && win._noHeader == true) return "corner_up_left";
                     return "border_left"
                 }
             }
@@ -27004,8 +27462,8 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         if (targetObj.getAttribute("winResR") != null) {
             if (targetObj.getAttribute("winResR") == "yes") {
                 if (mouseY >= hh) {
-                    if (mouseY >= win.h - sk["rch"])return "corner_right";
-                    if (mouseY <= sk["rch"] && win._noHeader == true)return "corner_up_right";
+                    if (mouseY >= win.h - sk["rch"]) return "corner_right";
+                    if (mouseY <= sk["rch"] && win._noHeader == true) return "corner_up_right";
                     return "border_right"
                 }
             }
@@ -27013,16 +27471,16 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         ;
         if (targetObj.getAttribute("winResT") != null) {
             if (targetObj.getAttribute("winResT") == "yes" && win._noHeader == true) {
-                if (mouseX <= sk["lcw"])return "corner_up_left";
-                if (mouseX >= win.w - sk["rcw"])return "corner_up_right";
+                if (mouseX <= sk["lcw"]) return "corner_up_left";
+                if (mouseX >= win.w - sk["rcw"]) return "corner_up_right";
                 return "border_top"
             }
         }
         ;
         if (targetObj.getAttribute("winResB") != null) {
             if (targetObj.getAttribute("winResB") == "yes") {
-                if (mouseX <= sk["lcw"])return "corner_left";
-                if (mouseX >= win.w - sk["rcw"])return "corner_right";
+                if (mouseX <= sk["lcw"]) return "corner_left";
+                if (mouseX >= win.w - sk["rcw"]) return "corner_right";
                 return "border_bottom"
             }
         }
@@ -27101,25 +27559,26 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
     }
 };
 (function () {
-    dhtmlx.extend_api("dhtmlXWindows", {_init: function (obj) {
-        return []
-    },
+    dhtmlx.extend_api("dhtmlXWindows", {
+        _init: function (obj) {
+            return []
+        },
         _patch: function (obj) {
             obj.old_createWindow = obj.createWindow;
             obj.createWindow = function (obj) {
-                if (arguments.length > 1)return this.old_createWindow.apply(this, arguments);
+                if (arguments.length > 1) return this.old_createWindow.apply(this, arguments);
                 var res = this.old_createWindow(obj.id, obj.x, obj.y, obj.width, obj.height);
                 res.allowMoveA = function (mode) {
-                    if (mode)this.allowMove(); else this.denyMove()
+                    if (mode) this.allowMove(); else this.denyMove()
                 };
                 res.allowParkA = function (mode) {
-                    if (mode)this.allowPark(); else this.denyPark()
+                    if (mode) this.allowPark(); else this.denyPark()
                 };
                 res.allowResizeA = function (mode) {
-                    if (mode)this.allowResize(); else this.denyResize()
+                    if (mode) this.allowResize(); else this.denyResize()
                 };
                 for (var a in obj) {
-                    if (map[a])res[map[a]](obj[a]); else if (a.indexOf("on") == 0) {
+                    if (map[a]) res[map[a]](obj[a]); else if (a.indexOf("on") == 0) {
                         res.attachEvent(a, obj[a])
                     }
                 }
@@ -27132,27 +27591,30 @@ dhtmlXWindows.prototype._dhx_Engine = function () {
         skin: "setSkin",
         viewport: "_viewport",
         wins: "_wins"
-    }, {_viewport: function (data) {
-        if (data.object) {
-            this.enableAutoViewport(false);
-            this.attachViewportTo(data.object)
-        } else {
-            this.enableAutoViewport(false);
-            this.setViewport(data.left, data.top, data.width, data.height, data.parent)
-        }
-    },
+    }, {
+        _viewport: function (data) {
+            if (data.object) {
+                this.enableAutoViewport(false);
+                this.attachViewportTo(data.object)
+            } else {
+                this.enableAutoViewport(false);
+                this.setViewport(data.left, data.top, data.width, data.height, data.parent)
+            }
+        },
         _wins: function (arr) {
             for (var q = 0; q < arr.length; q++) {
                 var win = arr[q];
                 this.createWindow(win.id, win.left, win.top, win.width, win.height);
-                if (win.text)this.window(win.id).setText(win.text);
-                if (win.keep_in_viewport)this.window(win.id).keepInViewport(true);
-                if (win.deny_resize)this.window(win.id).denyResize();
-                if (win.deny_park)this.window(win.id).denyPark();
-                if (win.deny_move)this.window(win.id).denyMove()
+                if (win.text) this.window(win.id).setText(win.text);
+                if (win.keep_in_viewport) this.window(win.id).keepInViewport(true);
+                if (win.deny_resize) this.window(win.id).denyResize();
+                if (win.deny_park) this.window(win.id).denyPark();
+                if (win.deny_move) this.window(win.id).denyMove()
             }
-        }});
-    var map = {move: "allowMoveA",
+        }
+    });
+    var map = {
+        move: "allowMoveA",
         park: "allowParkA",
         resize: "allowResizeA",
         center: "center",

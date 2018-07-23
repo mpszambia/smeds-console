@@ -44,7 +44,7 @@
     location = organization.getHeadOffice();
     location.setParentOrganizationId(id);
     locationResource.update(location);
-    output = output+id;
+    output = output + id;
     out.print(output);
 
 

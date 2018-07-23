@@ -69,18 +69,63 @@ function dhtmlXTabBar(parentObject, mode, height) {
     this._s._tabSize = 150;
 
     this._styles = {
-        "default": { left: 3, right: 3, select_shift: 3, select_top: 2, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "winbiscarf": { left: 18, right: 18, select_shift: 3, select_top: 2, margin: 1, offset: 5},
-        "winscarf": { left: 18, right: 4, select_shift: 3, select_top: 2, margin: 5, offset: 5},
-        "modern": { left: 5, right: 5, select_shift: 3, select_top: 2, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "silver": { left: 7, right: 7, select_shift: 3, select_top: 2, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "dark_blue": { left: 2, right: 2, select_shift: 3, select_top: 2, margin: 1, offset: 5 },
-        "glassy_blue": { left: 2, right: 3, select_shift: 3, select_top: 2, margin: 1, offset: 5 },
+        "default": {
+            left: 3,
+            right: 3,
+            select_shift: 3,
+            select_top: 2,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "winbiscarf": {left: 18, right: 18, select_shift: 3, select_top: 2, margin: 1, offset: 5},
+        "winscarf": {left: 18, right: 4, select_shift: 3, select_top: 2, margin: 5, offset: 5},
+        "modern": {
+            left: 5,
+            right: 5,
+            select_shift: 3,
+            select_top: 2,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "silver": {
+            left: 7,
+            right: 7,
+            select_shift: 3,
+            select_top: 2,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "dark_blue": {left: 2, right: 2, select_shift: 3, select_top: 2, margin: 1, offset: 5},
+        "glassy_blue": {left: 2, right: 3, select_shift: 3, select_top: 2, margin: 1, offset: 5},
 
-        "dhx_black": { left: 2, right: 2, select_shift: 3, select_top: 0, margin: 1, offset: 5},
-        "dhx_blue": { left: 2, right: 2, select_shift: 3, select_top: 0, margin: 1, offset: 5, tab_color: "#F4F3EE", data_color: "#F0F8FF" },
-        "dhx_skyblue": { left: 3, right: 3, select_shift: 0, select_top: 0, margin: -1, offset: 5, data_color: "white", hover: true },
-        "dhx_web": { left: 3, right: 3, select_shift: 1, select_top: 0, margin: 5, offset: 15, data_color: "white" }
+        "dhx_black": {left: 2, right: 2, select_shift: 3, select_top: 0, margin: 1, offset: 5},
+        "dhx_blue": {
+            left: 2,
+            right: 2,
+            select_shift: 3,
+            select_top: 0,
+            margin: 1,
+            offset: 5,
+            tab_color: "#F4F3EE",
+            data_color: "#F0F8FF"
+        },
+        "dhx_skyblue": {
+            left: 3,
+            right: 3,
+            select_shift: 0,
+            select_top: 0,
+            margin: -1,
+            offset: 5,
+            data_color: "white",
+            hover: true
+        },
+        "dhx_web": {left: 3, right: 3, select_shift: 1, select_top: 0, margin: 5, offset: 15, data_color: "white"}
     };
 
     if (typeof(parentObject) != "object")
@@ -301,7 +346,7 @@ dhtmlXTabBar.prototype = {
         this._checkScroll();
 
         var id = this.getActiveTab();
-        if (id)    this.cells(id).activate();
+        if (id) this.cells(id).activate();
         /*for (var id in this._content)
          if (this._content[id])
          this._content[id].adjustContent(this._content[id].parentNode,0,0,false,0);
@@ -502,7 +547,7 @@ dhtmlXTabBar.prototype = {
 
         }
 
-        if (tab && ( tab == this._lastActive || tab._disabled)) return;
+        if (tab && (tab == this._lastActive || tab._disabled)) return;
 
         this._lastHower = tab;
         if (tab) {

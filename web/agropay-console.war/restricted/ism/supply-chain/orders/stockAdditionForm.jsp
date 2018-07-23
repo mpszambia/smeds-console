@@ -123,7 +123,7 @@
                                         where l.parentOrganizationId = ?
                                         and o.organizationId = l.parentOrganizationId
                                         order by l.locationName
-                                        <sql:param value="${currentUser.organizationId}" />
+                                        <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="60%">
                                         <select id="destinationId" name="destinationId" size="1" tabindex="2"
@@ -131,7 +131,8 @@
                                             <option value="" selected></option>
                                             <c:forEach items="${transferToResultSet.rows}" var="locationsData">
                                                 <option
-                                                        value="${locationsData.locationId}">${locationsData.organizationCode} | ${locationsData.locationName}</option>
+                                                        value="${locationsData.locationId}">${locationsData.organizationCode}
+                                                    | ${locationsData.locationName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -149,7 +150,7 @@
                                                maxlength="5"
                                                onfocus="highlight(event);"
                                                onkeyup="showToolBarItem('btnSave');"
-                                                />
+                                        />
                                     </td>
                                 </tr>
                             </table>
@@ -164,12 +165,12 @@
 </body>
 <script>
 
-    function setTransferFromName(field){
+    function setTransferFromName(field) {
         var transferFromfield = document.getElementById("organizationId");
         transferFromfield.value = field.options[field.selectedIndex].text;
     }
 
-    function setTransferToName(field){
+    function setTransferToName(field) {
         /*var transferTofield = document.getElementById("destinationId");
         transferTofield.value = field.options[field.selectedIndex].text;*/
     }

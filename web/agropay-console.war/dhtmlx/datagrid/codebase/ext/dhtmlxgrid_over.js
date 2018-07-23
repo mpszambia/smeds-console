@@ -9,7 +9,7 @@ dhtmlXGridObject.prototype.mouseOverHeader = function (func) {
     dhtmlxEvent(this.hdr, "mousemove", function (e) {
         e = e || window.event;
         var el = e.target || e.srcElement;
-        if (el.tagName != "TD")el = self.getFirstParentOfType(el, "TD")
+        if (el.tagName != "TD") el = self.getFirstParentOfType(el, "TD")
         if (el && (typeof(el._cellIndex) != "undefined"))
             func(el.parentNode.rowIndex, el._cellIndex);
     });
@@ -19,7 +19,7 @@ dhtmlXGridObject.prototype.mouseOver = function (func) {
     dhtmlxEvent(this.obj, "mousemove", function (e) {
         e = e || window.event;
         var el = e.target || e.srcElement;
-        if (el.tagName != "TD")el = self.getFirstParentOfType(el, "TD")
+        if (el.tagName != "TD") el = self.getFirstParentOfType(el, "TD")
         if (el && (typeof(el._cellIndex) != "undefined"))
             func(el.parentNode.rowIndex, el._cellIndex);
     });

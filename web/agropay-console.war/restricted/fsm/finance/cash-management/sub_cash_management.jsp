@@ -46,6 +46,7 @@
         dhxModuleLayout.cells("a").attachURL("<c:url value="/restricted/modules/cashManagement/functionDisplay.jsp?module=${param.module}&locationId=${param.locationId}"/>");
         dhxModuleLayout.cells("b").attachURL("<c:url value="NoContext.jsp"/>");
     }
+
     function displayFunction(functionUrl) {
 
         dhxModuleLayout.cells("b").attachURL(functionUrl);

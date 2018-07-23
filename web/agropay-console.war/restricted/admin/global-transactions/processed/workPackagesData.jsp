@@ -63,11 +63,10 @@
         searchValue = (searchValue != null) ? searchValue.trim() : "";
 
 //            workPackagesQuery += " AND wp.state IN( " + WorkPackageStates.WP_ST_CREATED + "," + WorkPackageStates.WP_ST_SUBMITTED +","+ WorkPackageStates.WP_ST_APPROVED +","+ WorkPackageStates.WP_ST_DISAPPROVED + ") ";
-            workPackagesQuery += " AND wp.state IN( " + WorkPackageStates.WP_ST_AUTHORIZED +", "+ WorkPackageStates.WP_ST_PAYMENT_PROCESSING + ") ";
+        workPackagesQuery += " AND wp.state IN( " + WorkPackageStates.WP_ST_AUTHORIZED + ", " + WorkPackageStates.WP_ST_PAYMENT_PROCESSING + ") ";
 
-        workPackagesQuery += " AND (wp.packageName LIKE '%" + searchValue + "%' OR d.name LIKE '%"+ searchValue +"%' ) ";
+        workPackagesQuery += " AND (wp.packageName LIKE '%" + searchValue + "%' OR d.name LIKE '%" + searchValue + "%' ) ";
         workPackagesQuery += groupBy;
-
 
 
         // if this is the first query - get total number of records in the query result
@@ -93,8 +92,8 @@
         resultSet = statement.executeQuery(workPackagesQuery);
 
         int state;
-        long packageId,districtId, totalDays;
-        String packageName,districtName;
+        long packageId, districtId, totalDays;
+        String packageName, districtName;
         double totalAmount;
         Timestamp startDate, endDate;
 
@@ -147,11 +146,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

@@ -17,10 +17,13 @@
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxLayout/codebase/dhtmlxlayout.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/codebase/dhtmlx.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxLayout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxLayout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
 
 <script src="<c:url value="/dhtmlx/common/dhtmlxcommon.js"/>"></script>
@@ -32,162 +35,163 @@
 <script src="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.js"/>"></script>
 
 <%
-	User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-	pageContext.setAttribute("currentUser", currentUser);
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    pageContext.setAttribute("currentUser", currentUser);
 %>
 
 <script>
-	var dhxModuleLayout;
-	var dhxLayoutCenter;
-	var dhxToolbar;
-	var dhtmlxWin;
-	var dhxWins;
-	var searchField,mode;
-	var controlPanelButton = "controlPanelButton";
+    var dhxModuleLayout;
+    var dhxLayoutCenter;
+    var dhxToolbar;
+    var dhtmlxWin;
+    var dhxWins;
+    var searchField, mode;
+    var controlPanelButton = "controlPanelButton";
 
 
-	function setupLayout() {
-		setupInnerLayout();
-	}
+    function setupLayout() {
+        setupInnerLayout();
+    }
 
-	function remoteLoad(field, srchmode) {
-		searchField = field;
-		mode = srchmode;
+    function remoteLoad(field, srchmode) {
+        searchField = field;
+        mode = srchmode;
 
-		setupLayout();
-	}
+        setupLayout();
+    }
 
-	function refreshWindow(contextUrl) {
+    function refreshWindow(contextUrl) {
 
-		searchField = "";
-		loadLinkSettings();
-		loadNoContext(contextUrl);
+        searchField = "";
+        loadLinkSettings();
+        loadNoContext(contextUrl);
 
-		closeWindow();
-	}
+        closeWindow();
+    }
 
-	function reloadChannel(userId) {
-		searchField = "";
-		loadLinkSettings();
+    function reloadChannel(userId) {
+        searchField = "";
+        loadLinkSettings();
 
-		displayLinkLogs(userId);
-	}
+        displayLinkLogs(userId);
+    }
 
-	function loadNoContext(contextUrl) {
-		dhxLayoutCenter.cells("b").attachURL(contextUrl);
-	}
+    function loadNoContext(contextUrl) {
+        dhxLayoutCenter.cells("b").attachURL(contextUrl);
+    }
 
-	function closeWindow() {
-		dhtmlxWin.close();
-	}
+    function closeWindow() {
+        dhtmlxWin.close();
+    }
 
-	function setupInnerLayout() {
-		dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-		dhxModuleLayout.cells("a").hideHeader();
-		dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-		setupToolBar(dhxToolbar);
-		dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-		setupModuleContentPane(dhxLayoutCenter);
-		loadLinkSettings();
+    function setupInnerLayout() {
+        dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
+        dhxModuleLayout.cells("a").hideHeader();
+        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
+        setupToolBar(dhxToolbar);
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        setupModuleContentPane(dhxLayoutCenter);
+        loadLinkSettings();
 
-		return true;
-	}
+        return true;
+    }
 
-	function setupModuleContentPane(layout) {
-		layout.cells("a").hideHeader();
-		layout.cells("b").hideHeader();
-		layout.cells("a").setWidth(260);
-		var contextUrl = "<c:url value="NoContext.jsp"/>";
-		loadNoContext(contextUrl);
-	}
+    function setupModuleContentPane(layout) {
+        layout.cells("a").hideHeader();
+        layout.cells("b").hideHeader();
+        layout.cells("a").setWidth(260);
+        var contextUrl = "<c:url value="NoContext.jsp"/>";
+        loadNoContext(contextUrl);
+    }
 
-	function loadLinkSettings() {
-		searchField = (searchField != null) ? searchField : "";
-		mode = (mode != null) ? mode : "";
+    function loadLinkSettings() {
+        searchField = (searchField != null) ? searchField : "";
+        mode = (mode != null) ? mode : "";
 
-		dhxLayoutCenter.cells("a").showHeader();
-		dhxLayoutCenter.cells("a").setText("Synchronization Tasks");
+        dhxLayoutCenter.cells("a").showHeader();
+        dhxLayoutCenter.cells("a").setText("Synchronization Tasks");
 
-		var gridUrl = "<c:url value="activeJobsGridView.jsp"/>";
-		dhxLayoutCenter.cells("a").attachURL(gridUrl);
-	}
+        var gridUrl = "<c:url value="activeJobsGridView.jsp"/>";
+        dhxLayoutCenter.cells("a").attachURL(gridUrl);
+    }
 
-	/**
-	 *
-	 * @param jobName
-	 */
-	function displayJobSchedule(jobName) {
-		dhxLayoutCenter.cells("b").attachURL('<c:url value="/restricted/modules/controlPanel/synchronization/viewJobSchedule.jsp"/>?jobName='+jobName);
-	}
+    /**
+     *
+     * @param jobName
+     */
+    function displayJobSchedule(jobName) {
+        dhxLayoutCenter.cells("b").attachURL('<c:url value="/restricted/modules/controlPanel/synchronization/viewJobSchedule.jsp"/>?jobName=' + jobName);
+    }
 
-	/**
-	 *
-	 * @param toolbar
-	 */
-	function setupToolBar(toolbar) {
+    /**
+     *
+     * @param toolbar
+     */
+    function setupToolBar(toolbar) {
 
-		toolbar.setSkin("dhx_skyblue");
-		toolbar.setIconsPath("<c:url value="/dhtmlx/dhtmlxToolbar/codebase/imgs/"/>");
+        toolbar.setSkin("dhx_skyblue");
+        toolbar.setIconsPath("<c:url value="/dhtmlx/dhtmlxToolbar/codebase/imgs/"/>");
 
-		toolbar.addButton('btnRefresh', 1, "Refresh", "refresh.png", null);
-		toolbar.setItemToolTip('btnRefresh', 'Refresh');
-		toolbar.addSeparator("sep2", 2);
+        toolbar.addButton('btnRefresh', 1, "Refresh", "refresh.png", null);
+        toolbar.setItemToolTip('btnRefresh', 'Refresh');
+        toolbar.addSeparator("sep2", 2);
 
-		toolbar.addSeparator("sep3", 3);
-		toolbar.addButton(controlPanelButton, 4, "Close", "button_close.gif", "button_close.gif");
-		toolbar.addSeparator("sep4", 5);
-		toolbar.setItemToolTip(controlPanelButton, "Return to the Control Panel");
+        toolbar.addSeparator("sep3", 3);
+        toolbar.addButton(controlPanelButton, 4, "Close", "button_close.gif", "button_close.gif");
+        toolbar.addSeparator("sep4", 5);
+        toolbar.setItemToolTip(controlPanelButton, "Return to the Control Panel");
 
-		toolbar.attachEvent("onClick", onButtonClick);
+        toolbar.attachEvent("onClick", onButtonClick);
 
-		return true;
-	}
-
-
-	/**
-	 *
-	 * @param searchValue
-	 */
-	function searchChannels(searchValue){
-		// calling function from rolesGridView.jsp
-		if(dhxLayoutCenter){
-			var frame = dhxLayoutCenter.cells("a").getFrame();
-			if(frame){
-				frame.contentWindow.filterGridData(searchValue);
-			}
-		}
-	}
-
-	function refreshUserList(){
-		// calling function from rolesGridView.jsp
-		if(dhxLayoutCenter){
-			var frame = dhxLayoutCenter.cells("a").getFrame();
-			if(frame){
-				frame.contentWindow.refreshGridData();
-			}
-		}
-	}
+        return true;
+    }
 
 
+    /**
+     *
+     * @param searchValue
+     */
+    function searchChannels(searchValue) {
+        // calling function from rolesGridView.jsp
+        if (dhxLayoutCenter) {
+            var frame = dhxLayoutCenter.cells("a").getFrame();
+            if (frame) {
+                frame.contentWindow.filterGridData(searchValue);
+            }
+        }
+    }
 
-	/**
-	 *
-	 * @param buttonId
-	 */
-	function onButtonClick(buttonId) {
+    function refreshUserList() {
+        // calling function from rolesGridView.jsp
+        if (dhxLayoutCenter) {
+            var frame = dhxLayoutCenter.cells("a").getFrame();
+            if (frame) {
+                frame.contentWindow.refreshGridData();
+            }
+        }
+    }
 
-			switch(buttonId){
-			case "btnRefresh":{
-				refreshUserList();
-			} break;
-			
 
-			case controlPanelButton :{
-				parent.navigateToPanel();
-			} break;
-		}
-		return true;				
-	}	
+    /**
+     *
+     * @param buttonId
+     */
+    function onButtonClick(buttonId) {
+
+        switch (buttonId) {
+            case "btnRefresh": {
+                refreshUserList();
+            }
+                break;
+
+
+            case controlPanelButton : {
+                parent.navigateToPanel();
+            }
+                break;
+        }
+        return true;
+    }
 
 </script>
 <body onload="setupLayout();">

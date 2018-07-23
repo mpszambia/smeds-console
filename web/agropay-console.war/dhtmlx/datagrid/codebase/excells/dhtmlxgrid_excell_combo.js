@@ -7,7 +7,7 @@
 
 dhtmlXGridObject.prototype._init_point_bcg = dhtmlXGridObject.prototype._init_point;
 dhtmlXGridObject.prototype._init_point = function () {
-    if (!window.dhx_globalImgPath)window.dhx_globalImgPath = this.imgURL;
+    if (!window.dhx_globalImgPath) window.dhx_globalImgPath = this.imgURL;
     this._col_combos = [];
     for (var i = 0; i < this._cCount; i++) {
         if (this.cellType[i].indexOf("combo") == 0)
@@ -22,20 +22,21 @@ dhtmlXGridObject.prototype._init_point = function () {
     }
     ;
     this._init_point = this._init_point_bcg;
-    if (this._init_point)this._init_point();
+    if (this._init_point) this._init_point();
 };
+
 function eXcell_combo(cell) {
-    if (!cell)return;
+    if (!cell) return;
     this.cell = cell;
     this.grid = cell.parentNode.grid;
     this._combo_pre = "";
     this.edit = function () {
-        if (!window.dhx_globalImgPath)window.dhx_globalImgPath = this.grid.imgURL;
+        if (!window.dhx_globalImgPath) window.dhx_globalImgPath = this.grid.imgURL;
         this.val = this.getValue();
         var val = this.getText();
-        if (this.cell._clearCell)val = "";
+        if (this.cell._clearCell) val = "";
         this.cell.innerHTML = "";
-        if (!this.cell._brval)this.combo = (this.grid._realfake ? this.grid._fake : this.grid)._col_combos[this.cell._cellIndex]; else
+        if (!this.cell._brval) this.combo = (this.grid._realfake ? this.grid._fake : this.grid)._col_combos[this.cell._cellIndex]; else
             this.combo = this.cell._brval;
         this.cell.appendChild(this.combo.DOMParent);
         this.combo.DOMParent.style.margin = "0";
@@ -79,7 +80,7 @@ function eXcell_combo(cell) {
             ;
             if ((val || "").toString()._dhx_trim() == "")
                 val = null;
-            if (val !== null)this.setCValue(this._combo_pre + val); else {
+            if (val !== null) this.setCValue(this._combo_pre + val); else {
                 this.setCValue(this._combo_pre + "&nbsp;", val);
                 this.cell._clearCell = true;
             }
@@ -124,19 +125,19 @@ eXcell_combo.prototype.initCombo = function (index) {
     combo.attachEvent("onKeyPressed", function (ev) {
         if (ev == 13 || ev == 27) {
             grid.editStop();
-            if (grid._fake)grid._fake.editStop()
+            if (grid._fake) grid._fake.editStop()
         }
     })
     dhtmlxEvent(combo.DOMlist, "click", function () {
         grid.editStop();
-        if (grid._fake)grid._fake.editStop()
+        if (grid._fake) grid._fake.editStop()
     });
     combo.DOMelem.style.border = "0px";
     combo.DOMelem.style.height = "18px";
     return combo;
 };
 eXcell_combo.prototype.fillColumnCombos = function (grid, xml) {
-    if (!xml)return;
+    if (!xml) return;
     grid.combo_columns = grid.combo_columns || [];
     columns = grid.xmlLoader.doXPath("//column", xml);
     for (var i = 0; i < columns.length; i++) {
@@ -163,7 +164,7 @@ eXcell_combo.prototype.setComboOptions = function (combo, obj, grid, index, idd)
                 grid.forEachRow(function (id) {
                     var c = grid.cells(id, index);
                     if (!c.cell._brval && !c.cell._cellType && (c.cell._cellIndex == index)) {
-                        if (c.cell.combo_value == "")c.setCValue(c._combo_pre + "&nbsp;"); else {
+                        if (c.cell.combo_value == "") c.setCValue(c._combo_pre + "&nbsp;"); else {
                             if (!combo.getOption(c.cell.combo_value))
                                 c.setCValue(c._combo_pre + c.cell.combo_value); else c.setCValue(c._combo_pre + combo.getOption(c.cell.combo_value).text);
                         }
@@ -232,14 +233,14 @@ eXcell_combo.prototype.setComboOptions = function (combo, obj, grid, index, idd)
     }
 };
 eXcell_combo.prototype.getCellCombo = function () {
-    if (this.cell._brval)return this.cell._brval; else {
+    if (this.cell._brval) return this.cell._brval; else {
         this.cell._brval = this.initCombo();
         return this.cell._brval;
     }
 };
 dhtmlXGridObject.prototype.getColumnCombo = function (index) {
-    if (this._col_combos && this._col_combos[index])return this._col_combos[index]; else {
-        if (!this._col_combos)this._col_combos = [];
+    if (this._col_combos && this._col_combos[index]) return this._col_combos[index]; else {
+        if (!this._col_combos) this._col_combos = [];
         this._col_combos[index] = eXcell_combo.prototype.initCombo.call({grid: this}, index);
         return this._col_combos[index];
     }

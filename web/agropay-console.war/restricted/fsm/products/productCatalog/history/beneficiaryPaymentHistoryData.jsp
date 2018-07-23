@@ -23,7 +23,7 @@
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -62,7 +62,7 @@
                 " AND pr.prcnId = prp.prcnId " +
                 " AND ba.beneficiaryId = prp.beneficiaryId " +
                 " AND bmn.beneficiaryId = prp.beneficiaryId " +
-                " AND prp.beneficiaryId =  " + beneficiaryId +" ";
+                " AND prp.beneficiaryId =  " + beneficiaryId + " ";
         String orderBy = "ORDER BY prp.creationTime DESC ";
 
         // if this is the first query - get total number of records in the query result
@@ -86,10 +86,10 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(historyQuery);
 
-        long paymentId,daysWorked;
-        String img,phoneNumber,paymentNumber,accountNumber,prcnNumber;
-        double disbursalAmount,unitCost;
-        Timestamp startDate,endDate,creationTime;
+        long paymentId, daysWorked;
+        String img, phoneNumber, paymentNumber, accountNumber, prcnNumber;
+        double disbursalAmount, unitCost;
+        Timestamp startDate, endDate, creationTime;
         ProduceReceiptPaymentStatus state = null;
         SimpleDateFormat sdf = new SimpleDateFormat("MMM, d yyyy");
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("MMM, d yyyy HH:mm");
@@ -106,7 +106,7 @@
             disbursalAmount = resultSet.getDouble("disbursalAmount");
             creationTime = resultSet.getTimestamp("prp.creationTime");
             state = ProduceReceiptPaymentStatus.resolve(resultSet.getString("paymentStatus"));
-            if (state==ProduceReceiptPaymentStatus.DISBURSED) {
+            if (state == ProduceReceiptPaymentStatus.DISBURSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -136,7 +136,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println("K"+numberFormat.format(disbursalAmount));
+            out.println("K" + numberFormat.format(disbursalAmount));
             out.println("</cell>");
 
             out.println("<cell>");
@@ -151,11 +151,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

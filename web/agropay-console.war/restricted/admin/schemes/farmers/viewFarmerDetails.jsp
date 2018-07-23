@@ -14,7 +14,7 @@
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = false;
     try {
-        if(beneficiary.getBankAccountReferenceId()>0) {
+        if (beneficiary.getBankAccountReferenceId() > 0) {
             BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
             BankAccount bankAccount = beneficiary.getBankAccount();
             if (bankAccount.objectValid()) {
@@ -98,7 +98,8 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/icons/people_recipient.png"/>" width="24"
+                    <td valign="top" width="24"><img src="<c:url value="/images/icons/people_recipient.png"/>"
+                                                     width="24"
                                                      height="24"></td>
                     <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Account.</b></td>
                 </tr>
@@ -143,7 +144,8 @@
                                 <b>Transaction History:</b>
                                 <hr/>
                                 <c:forEach items="${transactions}" var="transaction">
-                                    <li>&nbsp;&nbsp;${transaction.date} - ${transaction.transactionType.value} - ${transaction.transfer.transferDescription} - ${transaction.amount}</li>
+                                    <li>&nbsp;&nbsp;${transaction.date} - ${transaction.transactionType.value}
+                                        - ${transaction.transfer.transferDescription} - ${transaction.amount}</li>
                                 </c:forEach>
 
                             </ul>
@@ -176,14 +178,14 @@
     function onButtonClick(buttonId) {
         if (buttonId === 'btnSearch') {
 
-        }else if (buttonId === 'btnRegister') {
+        } else if (buttonId === 'btnRegister') {
             registerOnScheme()
         } else if (buttonId === 'btnCancel') {
             parent.loadNoContext();
         }
     }
 
-    function registerOnScheme(){
+    function registerOnScheme() {
         var url = '<c:url value="../actions/actionRegisterFarmerOnScheme.jsp?schemeId=${param.schemeId}&beneficiaryId=${beneficiaryId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -196,9 +198,9 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var messageBoard = document.getElementById("MessageBoard");
-                    if(code==0) {
+                    if (code == 0) {
                         messageBoard.style.color = "green";
-                    }else{
+                    } else {
                         messageBoard.style.color = "red";
                     }
                     messageBoard.innerHTML = resultList[1];

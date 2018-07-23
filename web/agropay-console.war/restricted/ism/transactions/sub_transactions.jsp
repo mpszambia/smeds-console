@@ -21,8 +21,8 @@
     }
 
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
-    pageContext.setAttribute("agroCash",RetailTransactionType.E_MONEY.getType());
-    pageContext.setAttribute("scheme",RetailTransactionType.SCHEME.getType());
+    pageContext.setAttribute("agroCash", RetailTransactionType.E_MONEY.getType());
+    pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());
 
 %>
 
@@ -46,7 +46,8 @@
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
@@ -83,8 +84,8 @@
         var mode = true;
         var displayRows = 100;
         var brickCount = 30;
-        var dhxModuleLayout,dhxLayoutCenter,dhxCashTabLayout,dhxLayoutDashboard,dhxLayoutHistory;
-        var dhxAgroCashTabLayout,dhxSchemeTabLayout;
+        var dhxModuleLayout, dhxLayoutCenter, dhxCashTabLayout, dhxLayoutDashboard, dhxLayoutHistory;
+        var dhxAgroCashTabLayout, dhxSchemeTabLayout;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -192,7 +193,7 @@
             dhxCashTransactionDataGridView.attachEvent("onRowSelect", doOnCashRowSelected);
             dhxCashTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
             dhxCashTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
-            dhxCashTransactionDataGridView.loadXML(transactionDataUrl+"?type=${cash}");
+            dhxCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${cash}");
 
         }
 
@@ -209,7 +210,7 @@
             dhxAgroCashTransactionDataGridView.attachEvent("onRowSelect", doOnAgroCashRowSelected);
             dhxAgroCashTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
             dhxAgroCashTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
-            dhxAgroCashTransactionDataGridView.loadXML(transactionDataUrl+"?type=${agroCash}");
+            dhxAgroCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${agroCash}");
 
         }
 
@@ -226,7 +227,7 @@
             dhxSchemeTransactionDataGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);
             dhxSchemeTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
             dhxSchemeTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
-            dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl+"?type=${scheme}");
+            dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl + "?type=${scheme}");
 
         }
 
@@ -280,7 +281,7 @@
 
         function cashDataLoadingEnded(grid_obj) {
             dhxCashTransactionDataGridView.groupBy(groupByLocation);
-            if(dhxCashTransactionDataGridView.getRowsNum()> 20) {
+            if (dhxCashTransactionDataGridView.getRowsNum() > 20) {
                 dhxCashTransactionDataGridView.collapseAllGroups();
             }
 
@@ -288,7 +289,7 @@
 
         function agroCashDataLoadingEnded(grid_obj) {
             dhxAgroCashTransactionDataGridView.groupBy(groupByLocation);
-            if(dhxAgroCashTransactionDataGridView.getRowsNum()> 20) {
+            if (dhxAgroCashTransactionDataGridView.getRowsNum() > 20) {
                 dhxAgroCashTransactionDataGridView.collapseAllGroups();
             }
 
@@ -296,7 +297,7 @@
 
         function schemeDataLoadingEnded(grid_obj) {
             dhxSchemeTransactionDataGridView.groupBy(groupByLocation);
-            if(dhxSchemeTransactionDataGridView.getRowsNum()> 20) {
+            if (dhxSchemeTransactionDataGridView.getRowsNum() > 20) {
                 dhxSchemeTransactionDataGridView.collapseAllGroups();
             }
 
@@ -307,24 +308,24 @@
         }
 
         function doOnCashRowSelected(rowID, cellInd) {
-            var url = transactionLineItemsDataUrl+"?transactionId="+rowID;
+            var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
             dhxCashTransactionLineItemsDataGridView.clearAll();
             dhxCashTransactionLineItemsDataGridView.loadXML(url);
         }
 
         function doOnAgroCashRowSelected(rowID, cellInd) {
-            var url = transactionLineItemsDataUrl+"?transactionId="+rowID;
+            var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
             dhxAgroCashTransactionLineItemsDataGridView.clearAll();
             dhxAgroCashTransactionLineItemsDataGridView.loadXML(url);
         }
 
         function doOnSchemeRowSelected(rowID, cellInd) {
-            var url = transactionLineItemsDataUrl+"?transactionId="+rowID;
+            var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
             dhxSchemeTransactionLineItemsDataGridView.clearAll();
             dhxSchemeTransactionLineItemsDataGridView.loadXML(url);
         }
 
-        function refreshTransactionGrids(){
+        function refreshTransactionGrids() {
             /*clear all grids*/
             dhxCashTransactionDataGridView.clearAll();
             dhxAgroCashTransactionDataGridView.clearAll();
@@ -334,9 +335,9 @@
             dhxAgroCashTransactionLineItemsDataGridView.clearAll();
             dhxSchemeTransactionLineItemsDataGridView.clearAll();
             /*now reload*/
-            dhxCashTransactionDataGridView.loadXML(transactionDataUrl+"?type=${cash}");
-            dhxAgroCashTransactionDataGridView.loadXML(transactionDataUrl+"?type=${agroCash}");
-            dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl+"?type=${scheme}");
+            dhxCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${cash}");
+            dhxAgroCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${agroCash}");
+            dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl + "?type=${scheme}");
 
         }
 
@@ -361,10 +362,10 @@
             stateMap["AVAILABILITY"] = "Available Stock";
 
             var opts = new Array(
-                    new Array('*', 'obj', 'ALL'),
-                    new Array('PROVINCE', 'obj', 'Provincial'),
-                    new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-                    new Array('AVAILABILITY', 'obj', 'Available Stock')
+                new Array('*', 'obj', 'ALL'),
+                new Array('PROVINCE', 'obj', 'Provincial'),
+                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+                new Array('AVAILABILITY', 'obj', 'Available Stock')
             );
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -398,20 +399,16 @@
             switch (buttonId) {
 
 
-
-                case 'btnRefresh' :
-                {
+                case 'btnRefresh' : {
                     refreshTransactionGrids();
                 }
                     break;
 
-                case 'btnClose' :
-                {
+                case 'btnClose' : {
                     loadNoContext();
                 }
                     break;
-                default:
-                {
+                default: {
                     filterText = buttonId;
                     var searchValue = dhxToolbar.getValue("searchText");
                     searchSchemes(searchValue);

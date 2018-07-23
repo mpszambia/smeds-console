@@ -17,7 +17,7 @@ function eXcell_acheck(cell) {
         if ((!this.grid.isEditable) || (this.cell.parentNode._locked) || (this.isDisabled())) return;
         if (this.grid.callEvent("onEditCell", [0, this.cell.parentNode.idd, this.cell._cellIndex]) != false) {
             this.val = this.getValue()
-            if (this.val == "1")this.setValue("<checkbox state='false'>")
+            if (this.val == "1") this.setValue("<checkbox state='false'>")
             else
                 this.setValue("<checkbox state='true'>")
 
@@ -50,7 +50,7 @@ function eXcell_acheck(cell) {
         return this.val != this.getValue();
     };
     this.drawCurrentState = function () {
-        if (this.cell.chstate == 1)return "<div onclick='(new eXcell_acheck(this.parentNode)).changeState();(arguments[0]||event).cancelBubble=true;' style='cursor:pointer;font-weight:bold;text-align:center;'><img height='13px' src='" + this.grid.imgURL + "green.gif'>&nbsp;Yes</div>"; else
+        if (this.cell.chstate == 1) return "<div onclick='(new eXcell_acheck(this.parentNode)).changeState();(arguments[0]||event).cancelBubble=true;' style='cursor:pointer;font-weight:bold;text-align:center;'><img height='13px' src='" + this.grid.imgURL + "green.gif'>&nbsp;Yes</div>"; else
             return "<div onclick='(new eXcell_acheck(this.parentNode)).changeState();(arguments[0]||event).cancelBubble=true;' style='cursor:pointer;text-align:center;'><img height='13px' src='" + this.grid.imgURL + "red.gif'>&nbsp;No</div>";
     }
 };

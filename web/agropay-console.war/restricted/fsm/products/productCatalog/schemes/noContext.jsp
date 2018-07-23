@@ -46,7 +46,8 @@
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view and manage scheme loan products offered by a financial service provider.</b></td>
+                    <td width="100%"><b>Use to view and manage scheme loan products offered by a financial service
+                        provider.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">

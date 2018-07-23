@@ -7,7 +7,6 @@
  */
 
 
-
 /* DHX DEPEND FROM FILE 'assert.js'*/
 
 
@@ -16,7 +15,7 @@ if (!window.dhtmlx)
 
 //check some rule, show message as error if rule is not correct
 dhtmlx.assert = function (test, message) {
-    if (!test)    dhtmlx.error(message);
+    if (!test) dhtmlx.error(message);
 };
 dhtmlx.assert_enabled = function () {
     return true;
@@ -207,7 +206,7 @@ if (dhtmlx.assert_enabled()) {
             var opts = [];
             for (var key in obj)
                 opts.push(key);
-            return  "{String} can take one of next values: " + opts.join(", ");
+            return "{String} can take one of next values: " + opts.join(", ");
         };
         return t;
     };
@@ -499,7 +498,7 @@ dhtmlx.EventSystem = {
         //save new event handler
         event_stack.push(functor);
         this._events[type] = event_stack;
-        this._handlers[id] = { f: functor, t: type };
+        this._handlers[id] = {f: functor, t: type};
 
         return id;
     },
@@ -569,7 +568,7 @@ else {
 
 
 //store maximum used z-index
-dhtmlx.zIndex = { drag: 10000 };
+dhtmlx.zIndex = {drag: 10000};
 
 //html helpers
 dhtmlx.html = {
@@ -635,7 +634,7 @@ dhtmlx.html = {
             var clientLeft = docElem.clientLeft || body.clientLeft || 0;
             var top = box.top + scrollTop - clientTop;
             var left = box.left + scrollLeft - clientLeft;
-            return { y: Math.round(top), x: Math.round(left) };
+            return {y: Math.round(top), x: Math.round(left)};
         } else { //fallback to naive approach
             var top = 0, left = 0;
             while (elem) {
@@ -1609,8 +1608,7 @@ dhtmlx.chart.pie = {
 /*DHX:Depend dhtmlx.js*/
 
 dhtmlx.Template = {
-    _cache: {
-    },
+    _cache: {},
     empty: function () {
         return "";
     },
@@ -1804,7 +1802,7 @@ dhtmlx.ui.Tooltip = function (container) {
     if (dhtmlx.assert_enabled()) this._assert();
 
     if (typeof container == "string") {
-        container = { template: container };
+        container = {template: container};
     }
 
     dhtmlx.extend(this, dhtmlx.Settings);
@@ -1849,8 +1847,8 @@ dhtmlx.ui.Tooltip.prototype = {
 if (dhtmlx.assert_enabled()) {
     dhtmlx.ui.Tooltip.prototype._assert = function () {
         dhtmlx.assert_property(this, {
-            dx: ["x correction for tooltip position", dhtmlx.assert_rule_number ],
-            dy: ["y correction for tooltip position", dhtmlx.assert_rule_number ]
+            dx: ["x correction for tooltip position", dhtmlx.assert_rule_number],
+            dy: ["y correction for tooltip position", dhtmlx.assert_rule_number]
         });
     };
 }
@@ -1884,8 +1882,8 @@ if (dhtmlx.assert_enabled()) {
     dhtmlx.AutoTooltip._assert = function () {
         dhtmlx.assert_property(this, {
             tooltip: [
-                [ "Template for tooltip", dhtmlx.assert_rule_template ],
-                [ "Tooltip's configuration", dhtmlx.assert_rule_object ]
+                ["Template for tooltip", dhtmlx.assert_rule_template],
+                ["Tooltip's configuration", dhtmlx.assert_rule_object]
             ]
         });
     };
@@ -2348,17 +2346,21 @@ if (dhtmlx.assert_enabled()) {
                 descr: "sort data",
                 min: 1,
                 args: [
-                    ["sortBy", "sorting key", dhtmlx.assert_rule_any ],
+                    ["sortBy", "sorting key", dhtmlx.assert_rule_any],
                     ["direction", "sorting direction", dhtmlx.assert_rule_key({asc: true, desc: true}), true],
                     ["sortAs", "type of data sorting", dhtmlx.assert_rule_mix(
-                        dhtmlx.assert_rule_key({"string": true, "string_strict": true, "int": true}), dhtmlx.assert_rule_function), true ]
+                        dhtmlx.assert_rule_key({
+                            "string": true,
+                            "string_strict": true,
+                            "int": true
+                        }), dhtmlx.assert_rule_function), true]
                 ]
             },
             add: {
                 descr: "add new item",
                 min: 1,
                 args: [
-                    ["obj", "data object", dhtmlx.assert_rule_object ],
+                    ["obj", "data object", dhtmlx.assert_rule_object],
                     ["index", "position, at which item need to be added", dhtmlx.assert_rule_dimension, true]
                 ]
             },
@@ -2438,7 +2440,7 @@ if (dhtmlx.assert_enabled()) {
                 descr: "sort data",
                 min: 1,
                 args: [
-                    ["filter", "filter by  key", dhtmlx.assert_rule_mix(dhtmlx.assert_rule_template, dhtmlx.assert_rule_object) ],
+                    ["filter", "filter by  key", dhtmlx.assert_rule_mix(dhtmlx.assert_rule_template, dhtmlx.assert_rule_object)],
                     ["value", "filter by value", dhtmlx.assert_rule_any, true]
                 ]
             }
@@ -2566,7 +2568,7 @@ dhtmlx.Group = {
     //need to be moved to more appropriate object
     sort_setter: function (name, config) {
         if (typeof config != "object")
-            config = { by: config };
+            config = {by: config};
 
         this._mergeSettings(config, {
             as: "string",
@@ -2579,20 +2581,20 @@ if (dhtmlx.assert_enabled()) {
     dhtmlx.Group._assert = function () {
 
         dhtmlx.assert_property(this, {
-            group: [ "Group configuration", dhtmlx.assert_rule_object , {
-                by: ["Template for group-by value", dhtmlx.assert_rule_template ],
-                map: ["Mapping of fields after group", dhtmlx.assert_rule_object ] //TODO:add custom assert
+            group: ["Group configuration", dhtmlx.assert_rule_object, {
+                by: ["Template for group-by value", dhtmlx.assert_rule_template],
+                map: ["Mapping of fields after group", dhtmlx.assert_rule_object] //TODO:add custom assert
             }],
             sort: [
-                ["Sort configuration", dhtmlx.assert_rule_object , {
+                ["Sort configuration", dhtmlx.assert_rule_object, {
                     by: ["Sort-by template", dhtmlx.assert_rule_template],
                     as: [
                         ["Sorting type", dhtmlx.assert_rule_key({"string": true, "integer": true})],
                         ["Custom sorting type", dhtmlx.assert_rule_function]
                     ],
-                    dir: ["Sorting direction", dhtmlx.assert_rule_key({ asc: true, desc: true})]
+                    dir: ["Sorting direction", dhtmlx.assert_rule_key({asc: true, desc: true})]
                 }],
-                ["Sort-by template", dhtmlx.assert_rule_template ]
+                ["Sort-by template", dhtmlx.assert_rule_template]
             ]
         });
 
@@ -2604,31 +2606,31 @@ if (dhtmlx.assert_enabled()) {
             group: {
                 descr: "group data",
                 args: [
-                    ["config", "grouping configuration", dhtmlx.assert_rule_object ]
+                    ["config", "grouping configuration", dhtmlx.assert_rule_object]
                 ]
             },
             sum: {
                 descr: "return sum of some property across all items",
                 min: 1,
                 args: [
-                    ["property", "template of property", dhtmlx.assert_rule_template ],
-                    ["collection", "iterable collection", dhtmlx.assert_rule_object, true ]
+                    ["property", "template of property", dhtmlx.assert_rule_template],
+                    ["collection", "iterable collection", dhtmlx.assert_rule_object, true]
                 ]
             },
             max: {
                 descr: "return max value of some property across all items",
                 min: 1,
                 args: [
-                    ["property", "template of property", dhtmlx.assert_rule_template ],
-                    ["collection", "iterable collection", dhtmlx.assert_rule_object, true ]
+                    ["property", "template of property", dhtmlx.assert_rule_template],
+                    ["collection", "iterable collection", dhtmlx.assert_rule_object, true]
                 ]
             },
             min: {
                 descr: "return min value of some property across all items",
                 min: 1,
                 args: [
-                    ["property", "template of property", dhtmlx.assert_rule_template ],
-                    ["collection", "iterable collection", dhtmlx.assert_rule_object, true ]
+                    ["property", "template of property", dhtmlx.assert_rule_template],
+                    ["collection", "iterable collection", dhtmlx.assert_rule_object, true]
                 ]
             }
         });
@@ -2942,12 +2944,12 @@ if (dhtmlx.assert_enabled()) {
     dhtmlx.Settings._assert = function () {
         dhtmlx.assert_property(this, {
             type: [
-                [ "Name of object's type", dhtmlx.assert_rule_string ],
-                [ "Configuration of object type", dhtmlx.assert_rule_object ]
+                ["Name of object's type", dhtmlx.assert_rule_string],
+                ["Configuration of object type", dhtmlx.assert_rule_object]
             ],
-            template: ["Default template", dhtmlx.assert_rule_template ],
-            css: ["Css-class for top level container", dhtmlx.assert_rule_string ],
-            container: ["Container for the component", dhtmlx.assert_rule_htmlpt ]
+            template: ["Default template", dhtmlx.assert_rule_template],
+            css: ["Css-class for top level container", dhtmlx.assert_rule_string],
+            container: ["Container for the component", dhtmlx.assert_rule_htmlpt]
         });
 
         dhtmlx.assert_method(this, {
@@ -2993,7 +2995,7 @@ dhtmlx.compat = function (name, obj) {
         //create fake error tracker for connectors
         var dummy = function () {
         };
-        window.dhtmlxError = { catchError: dummy, throwError: dummy };
+        window.dhtmlxError = {catchError: dummy, throwError: dummy};
         //helpers instead of ones from dhtmlxcommon
         window.convertStringToBoolean = function (value) {
             return !!value;
@@ -3491,7 +3493,7 @@ dhtmlx.DataDriver.xml = {
     },
     //check is XML correct and try to reparse it if its invalid
     checkResponse: function (text, xml) {
-        if (xml && ( xml.firstChild && xml.firstChild.tagName != "parsererror"))
+        if (xml && (xml.firstChild && xml.firstChild.tagName != "parsererror"))
             return xml;
         //parsing as string resolves incorrect content type
         //regexp removes whitespaces before xml declaration, which is vital for FF
@@ -3586,7 +3588,7 @@ dhtmlx.Canvas = {
     },
     _prepareCanvas: function (container) {
         //canvas has the same size as master object
-        this._canvas = dhtmlx.html.create("canvas", { width: container.offsetWidth, height: container.offsetHeight });
+        this._canvas = dhtmlx.html.create("canvas", {width: container.offsetWidth, height: container.offsetHeight});
         container.appendChild(this._canvas);
         //use excanvas in IE
         if (!this._canvas.getContext) {
@@ -3766,12 +3768,9 @@ dhtmlXChart = function (container) {
 };
 dhtmlXChart.prototype = {
     _id: "dhx_area_id",
-    on_click: {
-    },
-    on_dblclick: {
-    },
-    on_mouse_move: {
-    },
+    on_click: {},
+    on_dblclick: {},
+    on_mouse_move: {},
     resize: function () {
         this._resizeCanvas();
         this.render();
@@ -3866,7 +3865,7 @@ dhtmlXChart.prototype = {
     xAxis_setter: function (name, config) {
         if (!config) return false;
         if (typeof(config) != "object")
-            config = { template: config };
+            config = {template: config};
 
         this._mergeSettings(config, {
             title: "",
@@ -3904,7 +3903,7 @@ dhtmlXChart.prototype = {
         this.renderTextAt(true, false, x0, y - 2,
             this._settings.xAxis.title,
             "dhx_axis_title_x",
-                x - x0 - parseInt(this._settings.padding.right, 10) - 2
+            x - x0 - parseInt(this._settings.padding.right, 10) - 2
         );
         /*the right border in lines in scale are enabled*/
         if (!this._settings.xAxis || !this._settings.xAxis.lines) return;
@@ -3939,7 +3938,7 @@ dhtmlXChart.prototype = {
         var stepHeight = (y0 - y1) * step / (end - start);
         var c = 0;
         for (var i = start; i <= end; i += step) {
-            if (scaleParam.fixNum)  i = parseFloat((new Number(i)).toFixed(scaleParam.fixNum));
+            if (scaleParam.fixNum) i = parseFloat((new Number(i)).toFixed(scaleParam.fixNum));
             var yi = Math.floor(y0 - c * stepHeight) + 0.5;
             /*canvas line fix*/
             if (i != start && this._settings.yAxis.lines)
@@ -3948,7 +3947,7 @@ dhtmlXChart.prototype = {
             this.renderText(0, yi - 5,
                 this._settings.yAxis.template(i.toString()),
                 "dhx_axis_item_y",
-                    parseInt(this._settings.padding.left, 10) - 5
+                parseInt(this._settings.padding.left, 10) - 5
             );
 
             c++;
@@ -3987,7 +3986,7 @@ dhtmlXChart.prototype = {
     _drawXAxisLabel: function (x, obj) {
         if (!this._settings.xAxis) return;
         var elem = this.renderTextAt(false, true, x,
-                this._obj.offsetHeight - parseInt(this._settings.padding.bottom, 10),
+            this._obj.offsetHeight - parseInt(this._settings.padding.bottom, 10),
             this._settings.xAxis.template(obj));
     },
     _drawXAxisLine: function (ctx, x, y1, y2) {
@@ -4056,79 +4055,83 @@ if (dhtmlx.assert_enabled()) {
                 bar: true,
                 line: true
             })],
-            value: ["data value that chart represents", dhtmlx.assert_rule_template ],
-            width: ["bar width in barChart", dhtmlx.assert_rule_dimension ],
+            value: ["data value that chart represents", dhtmlx.assert_rule_template],
+            width: ["bar width in barChart", dhtmlx.assert_rule_dimension],
             color: [
-                ["item color", dhtmlx.assert_rule_color ],
-                ["color template", dhtmlx.assert_rule_template ]
+                ["item color", dhtmlx.assert_rule_color],
+                ["color template", dhtmlx.assert_rule_template]
             ],
             lineColor: [
-                ["line color in graphic", dhtmlx.assert_rule_color ],
-                ["template for line color in graphic", dhtmlx.assert_rule_template ]
+                ["line color in graphic", dhtmlx.assert_rule_color],
+                ["template for line color in graphic", dhtmlx.assert_rule_template]
             ],
             label: [
-                ["item label", dhtmlx.assert_rule_boolean ],
-                ["item label", dhtmlx.assert_rule_template ]
+                ["item label", dhtmlx.assert_rule_boolean],
+                ["item label", dhtmlx.assert_rule_template]
             ],
             gradient: [
-                ["gradient visibility", dhtmlx.assert_rule_boolean ],
-                ["color gradient in bar chart", dhtmlx.assert_rule_function ]
+                ["gradient visibility", dhtmlx.assert_rule_boolean],
+                ["color gradient in bar chart", dhtmlx.assert_rule_function]
             ],
-            padding: ["chart padding", dhtmlx.assert_rule_object , {
-                top: ["top padding", dhtmlx.assert_rule_number ],
-                bottom: ["bottom padding", dhtmlx.assert_rule_number ],
-                left: ["left padding", dhtmlx.assert_rule_number ],
-                right: ["right padding", dhtmlx.assert_rule_number ]
+            padding: ["chart padding", dhtmlx.assert_rule_object, {
+                top: ["top padding", dhtmlx.assert_rule_number],
+                bottom: ["bottom padding", dhtmlx.assert_rule_number],
+                left: ["left padding", dhtmlx.assert_rule_number],
+                right: ["right padding", dhtmlx.assert_rule_number]
             }],
-            x: ["the horizontal position of pie center", dhtmlx.assert_rule_dimension ],
-            y: ["the vertical position of pie center", dhtmlx.assert_rule_dimension ],
-            radius: ["pie radius", dhtmlx.assert_rule_dimension ],
-            cant: ["the cant of 3d pie", dhtmlx.assert_rule_dimension ],
+            x: ["the horizontal position of pie center", dhtmlx.assert_rule_dimension],
+            y: ["the vertical position of pie center", dhtmlx.assert_rule_dimension],
+            radius: ["pie radius", dhtmlx.assert_rule_dimension],
+            cant: ["the cant of 3d pie", dhtmlx.assert_rule_dimension],
             height: [
-                ["height of 3D pie", dhtmlx.assert_rule_dimension ]
+                ["height of 3D pie", dhtmlx.assert_rule_dimension]
             ],
             shadow: [
-                ["enables/disables shadow in 2d pie chart", dhtmlx.assert_rule_boolean ]
+                ["enables/disables shadow in 2d pie chart", dhtmlx.assert_rule_boolean]
             ],
-            labelWidth: ["the width of item label", dhtmlx.assert_rule_dimension ], //was a "string" ?
+            labelWidth: ["the width of item label", dhtmlx.assert_rule_dimension], //was a "string" ?
             pieInnerText: [
-                ["inner text visility", dhtmlx.assert_rule_boolean ],
-                ["inner label in pie chart", dhtmlx.assert_rule_template ]
+                ["inner text visility", dhtmlx.assert_rule_boolean],
+                ["inner label in pie chart", dhtmlx.assert_rule_template]
             ],
-            border: ["visibility of bar border", dhtmlx.assert_rule_boolean ],
+            border: ["visibility of bar border", dhtmlx.assert_rule_boolean],
             alpha: [
-                ["transparency template", dhtmlx.assert_rule_template ],
-                ["bar transparency", dhtmlx.assert_rule_number ]
+                ["transparency template", dhtmlx.assert_rule_template],
+                ["bar transparency", dhtmlx.assert_rule_number]
             ],
-            labelOffset: ["offset of item label", dhtmlx.assert_rule_dimension ]
+            labelOffset: ["offset of item label", dhtmlx.assert_rule_dimension]
         });
 
         //settings of elements
         dhtmlx.assert_property(this, {
             legend: [
-                ["the template for text elemenent in legend block", dhtmlx.assert_rule_template ],
-                ["legend settings", dhtmlx.assert_rule_object , {
-                    width: ["block width", dhtmlx.assert_rule_dimension ],
-                    height: ["block height", dhtmlx.assert_rule_dimension ],
-                    align: ["the horizontal align of the block ", dhtmlx.assert_rule_key({left: true, right: true}) ],
-                    valign: ["the vertical align of the block ", dhtmlx.assert_rule_key({top: true, bottom: true, middle: true}) ],
-                    template: ["the template for elemenent text in details block", dhtmlx.assert_rule_template ],
-                    marker: ["item marker in detail block", dhtmlx.assert_rule_object , {
-                        type: ["marker type", dhtmlx.assert_rule_key({square: true, "round": true}) ],
-                        width: ["marker width", dhtmlx.assert_rule_dimension ],
-                        height: ["marker height", dhtmlx.assert_rule_dimension ]
+                ["the template for text elemenent in legend block", dhtmlx.assert_rule_template],
+                ["legend settings", dhtmlx.assert_rule_object, {
+                    width: ["block width", dhtmlx.assert_rule_dimension],
+                    height: ["block height", dhtmlx.assert_rule_dimension],
+                    align: ["the horizontal align of the block ", dhtmlx.assert_rule_key({left: true, right: true})],
+                    valign: ["the vertical align of the block ", dhtmlx.assert_rule_key({
+                        top: true,
+                        bottom: true,
+                        middle: true
+                    })],
+                    template: ["the template for elemenent text in details block", dhtmlx.assert_rule_template],
+                    marker: ["item marker in detail block", dhtmlx.assert_rule_object, {
+                        type: ["marker type", dhtmlx.assert_rule_key({square: true, "round": true})],
+                        width: ["marker width", dhtmlx.assert_rule_dimension],
+                        height: ["marker height", dhtmlx.assert_rule_dimension]
                     }]
                 }]
             ],
-            line: ["graphic line", dhtmlx.assert_rule_object , {
-                width: ["line width", dhtmlx.assert_rule_dimension ],
-                color: ["line color", dhtmlx.assert_rule_color ]
+            line: ["graphic line", dhtmlx.assert_rule_object, {
+                width: ["line width", dhtmlx.assert_rule_dimension],
+                color: ["line color", dhtmlx.assert_rule_color]
             }],
-            item: ["graphic item", dhtmlx.assert_rule_object , {
-                radius: ["item radius", dhtmlx.assert_rule_dimension ],
-                color: ["item color", dhtmlx.assert_rule_color ],
-                borderColor: ["the border color of an item", dhtmlx.assert_rule_color ],
-                borderWidth: ["the border width of an item", dhtmlx.assert_rule_dimension ]
+            item: ["graphic item", dhtmlx.assert_rule_object, {
+                radius: ["item radius", dhtmlx.assert_rule_dimension],
+                color: ["item color", dhtmlx.assert_rule_color],
+                borderColor: ["the border color of an item", dhtmlx.assert_rule_color],
+                borderWidth: ["the border width of an item", dhtmlx.assert_rule_dimension]
             }]
         });
 
@@ -4136,23 +4139,23 @@ if (dhtmlx.assert_enabled()) {
         dhtmlx.assert_property(this, {
             xAxis: [
                 ["the configuration of the horizontal scale", dhtmlx.assert_rule_object, {
-                    title: [ "the title of x-axis", dhtmlx.assert_rule_string ],
-                    color: [ "the color of x-axis", dhtmlx.assert_rule_color ],
-                    template: [ "the template for x-axis labels", dhtmlx.assert_rule_template ],
-                    lines: [ "enables/disables vertical lines for each x-axis unit", dhtmlx.assert_rule_boolean ]
+                    title: ["the title of x-axis", dhtmlx.assert_rule_string],
+                    color: ["the color of x-axis", dhtmlx.assert_rule_color],
+                    template: ["the template for x-axis labels", dhtmlx.assert_rule_template],
+                    lines: ["enables/disables vertical lines for each x-axis unit", dhtmlx.assert_rule_boolean]
                 }],
-                [ "Template for x-axis labels"    , dhtmlx.assert_rule_template],
-                [ "Enable or disable x-axis"    , dhtmlx.assert_rule_boolean    ]
+                ["Template for x-axis labels", dhtmlx.assert_rule_template],
+                ["Enable or disable x-axis", dhtmlx.assert_rule_boolean]
             ],
             yAxis: [
-                ["the configuration of the vertical scale ", dhtmlx.assert_rule_object , {
-                    title: [ "the title of y-axis", dhtmlx.assert_rule_string ],
-                    color: [ "the color of y-axis", dhtmlx.assert_rule_color ],
-                    start: [ "the mininum value of y scale", dhtmlx.assert_rule_number ],
-                    end: [ "the maximum value of y scale", dhtmlx.assert_rule_number ],
-                    step: [ "scale step", dhtmlx.assert_rule_number ],
-                    template: [ "the template of scale labels", dhtmlx.assert_rule_template ],
-                    lines: [ "enables/disables horizontal lines for y-scale units", dhtmlx.assert_rule_boolean ]
+                ["the configuration of the vertical scale ", dhtmlx.assert_rule_object, {
+                    title: ["the title of y-axis", dhtmlx.assert_rule_string],
+                    color: ["the color of y-axis", dhtmlx.assert_rule_color],
+                    start: ["the mininum value of y scale", dhtmlx.assert_rule_number],
+                    end: ["the maximum value of y scale", dhtmlx.assert_rule_number],
+                    step: ["scale step", dhtmlx.assert_rule_number],
+                    template: ["the template of scale labels", dhtmlx.assert_rule_template],
+                    lines: ["enables/disables horizontal lines for y-scale units", dhtmlx.assert_rule_boolean]
                 }]
             ]
         });

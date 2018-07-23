@@ -112,6 +112,7 @@
             }
             return el;
         }
+
         /******************************************/
         function pick(el) {
             if (lastel != null) {
@@ -127,9 +128,11 @@
 
             <%-- parent.frames["iframe2"].document.location.replace('../ViewActionStatus.jsp?id='+contactID);--%>
         }
+
         /******************************************/
 
         var loadedfully = false;
+
         /******************************************/
         function fResize() {
             if (loadedfully) {
@@ -153,6 +156,7 @@
         function btnnext() {
             window.location.replace('${me}?locationId=${param.locationId}&position=${position+limit}');
         }
+
         /******************************************/
         function btnprevious() {
             window.location.replace('${me}?locationId=${param.locationId}&position=${position-limit}');

@@ -15,51 +15,51 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
 
-	//	out.println("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    //	out.println("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
 
-	String jobName = request.getParameter("jobName");
-	System.out.println("jobName = " + jobName);
-	Trigger trigger = null;
-	String description = "Task executed by ";
-	String dateFormat = "yyyy-MM-dd HH:mm:ss";
-
-
-	Date lastFired =  null;
-	Date nextFire = null;
-
-	InitialContext ctx = null;
-	out.println("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
-	out.println("<data>");
-	try{
-		ctx = new InitialContext();
-		StdScheduler scheduler = (StdScheduler) ctx.lookup("Quartz");
-
-		Trigger[] triggers = scheduler.getTriggersOfJob(jobName,LWSCWorker.TRIGGER_GROUP_NAME);
-		int i = triggers.length;
-		if(triggers.length>0){
-			trigger = triggers[0];						
-			nextFire = trigger.getNextFireTime();
-		}
-
-		out.println("<event id='"+i+"'>");
-		out.println("<start_date>");
-		out.println("<![CDATA["+CalendarUtility.formatDate(nextFire,dateFormat)+"]]>");
-			out.println("</start_date>");
-			out.println("<end_date>");
-			out.println("<![CDATA["+CalendarUtility.formatDate(nextFire,dateFormat)+"]]>");
-			out.println("</end_date>");
-			out.println("<text>");
-			out.println("<![CDATA["+jobName+"]]>");
-			out.println("</text>");
-			out.println("<details>");
-			out.println("<![CDATA["+description+" "+jobName+"]]>");
-			out.println("</details>");
-			out.println("</event>");
+    String jobName = request.getParameter("jobName");
+    System.out.println("jobName = " + jobName);
+    Trigger trigger = null;
+    String description = "Task executed by ";
+    String dateFormat = "yyyy-MM-dd HH:mm:ss";
 
 
-	}catch(Exception ex){
-	ex.printStackTrace();
-}finally{
-	out.write("</data>");
-}
+    Date lastFired = null;
+    Date nextFire = null;
+
+    InitialContext ctx = null;
+    out.println("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    out.println("<data>");
+    try {
+        ctx = new InitialContext();
+        StdScheduler scheduler = (StdScheduler) ctx.lookup("Quartz");
+
+        Trigger[] triggers = scheduler.getTriggersOfJob(jobName, LWSCWorker.TRIGGER_GROUP_NAME);
+        int i = triggers.length;
+        if (triggers.length > 0) {
+            trigger = triggers[0];
+            nextFire = trigger.getNextFireTime();
+        }
+
+        out.println("<event id='" + i + "'>");
+        out.println("<start_date>");
+        out.println("<![CDATA[" + CalendarUtility.formatDate(nextFire, dateFormat) + "]]>");
+        out.println("</start_date>");
+        out.println("<end_date>");
+        out.println("<![CDATA[" + CalendarUtility.formatDate(nextFire, dateFormat) + "]]>");
+        out.println("</end_date>");
+        out.println("<text>");
+        out.println("<![CDATA[" + jobName + "]]>");
+        out.println("</text>");
+        out.println("<details>");
+        out.println("<![CDATA[" + description + " " + jobName + "]]>");
+        out.println("</details>");
+        out.println("</event>");
+
+
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    } finally {
+        out.write("</data>");
+    }
 %>

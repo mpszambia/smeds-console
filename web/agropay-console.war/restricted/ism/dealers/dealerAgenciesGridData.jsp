@@ -17,8 +17,8 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -35,7 +35,7 @@
     if (count == null) {
         count = "100";
     }
-    try{
+    try {
 
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
@@ -43,16 +43,15 @@
         String agencyQuery = "SELECT bl.businessLinkId, l.locationName,b.organizationName, bl.ServicesType,bl.active " +
                 " FROM locations l, organizations b, business_links bl " +
                 " WHERE (bl.providerId = " + agroDealerId +
-                " OR bl.recipientId = " +agroDealerId +")"+
+                " OR bl.recipientId = " + agroDealerId + ")" +
                 " AND b.organizationId = l.parentOrganizationId ";
         String userConstraint = "";
         agencyQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = " SELECT COUNT(*) as cnt " +
-                            " FROM (" + agencyQuery + ") AS tbl";
+                " FROM (" + agencyQuery + ") AS tbl";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -79,7 +78,7 @@
         statement = connection.createStatement();
         System.out.println("agencyQuery = " + agencyQuery);
         resultSet = statement.executeQuery(agencyQuery);
-        String img = null,branchName = null, locationName = null,organizationName = null,type=null;
+        String img = null, branchName = null, locationName = null, organizationName = null, type = null;
         boolean active = false;
         int number = 1;
         long businessLinkId = 0;

@@ -3,14 +3,14 @@
         <exclusions>
             <module name="org.hibernate"/>
             <module name="org.springframework"/>
-            <module name="org.apache.commons.lang3" />
-            <module name="org.hibernate" />
+            <module name="org.apache.commons.lang3"/>
+            <module name="org.hibernate"/>
         </exclusions>
         <dependencies>
-            <module name="com.sun.xml.bind" />
-            <module name="org.apache.httpcomponents" />
-            <module name="org.jboss.resteasy.resteasy-jaxrs" />
-            <module name="org.jboss.resteasy.resteasy-jaxb-provider" />
+            <module name="com.sun.xml.bind"/>
+            <module name="org.apache.httpcomponents"/>
+            <module name="org.jboss.resteasy.resteasy-jaxrs"/>
+            <module name="org.jboss.resteasy.resteasy-jaxb-provider"/>
         </dependencies>
     </deployment>
 </jboss-deployment-structure>

@@ -17,8 +17,8 @@
 
 
 <%
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -46,7 +46,7 @@
                         " WHERE d.provinceId = p.provinceId " +
                         " AND t.districtId = d.districtId " +
                         " AND l.townId = t.townId " +
-                        " AND l.parentOrganizationId = "+organizationId;
+                        " AND l.parentOrganizationId = " + organizationId;
 
         System.out.println("locationsQuery = " + locationsQuery);
 
@@ -55,13 +55,13 @@
 
         //the count query should match the where clause above for discrimination only
         String sqlCount =
-                " SELECT COUNT(*) as cnt FROM ("+locationsQuery+") as tbl ";
+                " SELECT COUNT(*) as cnt FROM (" + locationsQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%"+fieldValue+"%' ";
+            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%" + fieldValue + "%' ";
             locationsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -82,10 +82,10 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationsQuery);
         String locationId = null;
-        String locationName,locationCode, city,province,longitude,latitude;
+        String locationName, locationCode, city, province, longitude, latitude;
         long loadId;
         boolean active = false;
-        int qty,capacity, minimum, maximum;
+        int qty, capacity, minimum, maximum;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");

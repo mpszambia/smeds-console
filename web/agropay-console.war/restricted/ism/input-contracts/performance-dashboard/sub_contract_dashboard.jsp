@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Calendar" %>
 <%--
@@ -14,9 +13,9 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
 <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
@@ -32,15 +31,15 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
-    pageContext.setAttribute("productOwner",currentUser.getOrganizationId());
+    pageContext.setAttribute("pageColor", pageColor);
+    pageContext.setAttribute("productOwner", currentUser.getOrganizationId());
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -56,7 +55,7 @@
          src="<c:url value="/images/icons/refresh.png"/>"
          alt="refresh the charts"
          width="24"
-         height="24" >
+         height="24">
 </div>
 
 
@@ -80,16 +79,16 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
+    var volumeChart, completedPercentageChart, fulfilledChart, overSpillChart, regDisChart, cicoChart, wiwoChart;
     var locationVolumeChart, salesVolumesChart, yearVolumeChart, orderVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
-    var salesVolumesPieChart,orderVolumesPieChart;
+    var salesVolumesPieChart, orderVolumesPieChart;
 
-    function changeBackColor(element,state){
-        if(state){
+    function changeBackColor(element, state) {
+        if (state) {
             element.style.backgroundColor = '#fff2a6';
-        }else{
+        } else {
             element.style.backgroundColor = '${pageColor}';
 
         }
@@ -98,80 +97,80 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     /**
      *
      */
-    function loadCharts(){
+    function loadCharts() {
         loadSalesVolumePieChart();
         loadOrderVolumePieChart();
         loadMonthlyPurchaseVolumeChart()
     }
 
-   function loadSalesVolumePieChart(){
-       if(salesVolumesPieChart){
-           salesVolumesPieChart.destructor();
-       }
+    function loadSalesVolumePieChart() {
+        if (salesVolumesPieChart) {
+            salesVolumesPieChart.destructor();
+        }
         salesVolumesPieChart = new dhtmlXChart({
-            view:"pie",
-            container:"chart1",
-            value:"#qty#",
-            color:"#color#",
-            label:"#classification#",
-            pieInnerText:"#qty#",
-            shadow:0
+            view: "pie",
+            container: "chart1",
+            value: "#qty#",
+            color: "#color#",
+            label: "#classification#",
+            pieInnerText: "#qty#",
+            shadow: 0
         });
-       salesVolumesPieChart.load(salesVolumesDataUrl,"xml");
+        salesVolumesPieChart.load(salesVolumesDataUrl, "xml");
     }
 
-    function loadOrderVolumePieChart(){
-        if(orderVolumesPieChart){
+    function loadOrderVolumePieChart() {
+        if (orderVolumesPieChart) {
             orderVolumesPieChart.destructor();
         }
         orderVolumesPieChart = new dhtmlXChart({
-            view:"pie",
-            container:"chart2",
-            value:"#qty#",
-            color:"#color#",
-            label:"#classification#",
-            pieInnerText:"#qty#",
-            shadow:0
+            view: "pie",
+            container: "chart2",
+            value: "#qty#",
+            color: "#color#",
+            label: "#classification#",
+            pieInnerText: "#qty#",
+            shadow: 0
         });
-        orderVolumesPieChart.load(orderVolumesDataUrl,"xml");
+        orderVolumesPieChart.load(orderVolumesDataUrl, "xml");
     }
 
-    function loadMonthlyPurchaseVolumeChart(){
-        if(yearVolumeChart){
+    function loadMonthlyPurchaseVolumeChart() {
+        if (yearVolumeChart) {
             yearVolumeChart.destructor();
         }
-        yearVolumeChart =  new dhtmlXChart({
-            view:"line",
-            width:60,
-            container:"monthly_volume_chart_container",
-            value:"#totalYearVolume#",
-            label:"#totalYearVolume#",
+        yearVolumeChart = new dhtmlXChart({
+            view: "line",
+            width: 60,
+            container: "monthly_volume_chart_container",
+            value: "#totalYearVolume#",
+            label: "#totalYearVolume#",
             tooltip: "#totalYearVolume#",
 
-            item:{
+            item: {
                 borderColor: "#1293f8",
                 color: "#ffffff"
             },
-            line:{
-                color:"#1293f8",
-                width:3
+            line: {
+                color: "#1293f8",
+                width: 3
             },
-            xAxis:{
+            xAxis: {
                 title: "Monthly Purchases",
                 template: "#purchaseMonth#",
                 lines: true
             },
 
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Items",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 1000,
+                step: 100,
+                title: "&nbsp;&nbsp;Items",
+                lines: true
             }
         });
 
-        yearVolumeChart.load("<c:url value="data/monthly_purchase_volumes_data.jsp?productOwner=${productOwner}&productId=${param.productId}" />","xml");
+        yearVolumeChart.load("<c:url value="data/monthly_purchase_volumes_data.jsp?productOwner=${productOwner}&productId=${param.productId}" />", "xml");
     }
 
 

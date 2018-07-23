@@ -58,16 +58,16 @@
     </script>
 </head>
 <sql:query var="users">
-    select roleName, firstName, lastName, phoneNumber from roles r, users u,
-    (select userId, roleId from user_roles) ur
-    where r.roleId = ur.roleId
-    and u.userId = ur.userId
-    and u.locationId = ?
-    and u.latest = true
-    order by lastName
-    <sql:param>
-        <c:out value="${param.id}"/>
-    </sql:param>
+select roleName, firstName, lastName, phoneNumber from roles r, users u,
+(select userId, roleId from user_roles) ur
+where r.roleId = ur.roleId
+and u.userId = ur.userId
+and u.locationId = ?
+and u.latest = true
+order by lastName
+<sql:param>
+    <c:out value="${param.id}"/>
+</sql:param>
 </sql:query>
 
 <body bgcolor="#FFFFFF" text="#000000" background="<c:out value="${iconBase}"/>/body_fill.gif" leftmargin="0"

@@ -48,7 +48,7 @@
     Customer customer = null;
     String customerName = "-";
     User createdBy = null;
-    String img,orderNumber,loadingNumber = null,product = null;
+    String img, orderNumber, loadingNumber = null, product = null;
     long hoursOnSite = 0;
     Vehicle vehicle = null;
     Load load = null;
@@ -119,9 +119,9 @@
             lfrId = resultSet.getLong("lfr.lfrId");
             loadFulfillmentRecord = ConsoleApplicationCore.getInstance().getLoadFulfillmentRecordResource().getLoadFulfillment(String.valueOf(lfrId)).getPayload();
             List<LoadFulfillmentRecord> all = ConsoleApplicationCore.getInstance().getLoadFulfillmentRecordResource().getFullLFRLifecycle(loadFulfillmentRecord.getLfrNumber()).getPayload().getValues();
-            if(all.size()>0){
+            if (all.size() > 0) {
                 firstRecord = all.get(0);
-                lastRecord = all.get(all.size()-1);
+                lastRecord = all.get(all.size() - 1);
             }
             vehicle = loadFulfillmentRecord.getVehicle();
             load = loadFulfillmentRecord.getLoad();
@@ -130,11 +130,11 @@
             double time = ConsoleApplicationCore.getInstance().getStatisticsResource().getTurnAroundTime(loadFulfillmentRecord.getLfrNumber()).getPayload();
             String turnAroundTime = "";
             int minutes = 0;
-            if(time < 1){
+            if (time < 1) {
                 minutes = (int) (time * 60);
-                turnAroundTime = NumberFormat.getInstance().format(minutes)+" mins.";
-            }else{
-                turnAroundTime = NumberFormat.getInstance().format(time)+" hrs.";
+                turnAroundTime = NumberFormat.getInstance().format(minutes) + " mins.";
+            } else {
+                turnAroundTime = NumberFormat.getInstance().format(time) + " hrs.";
             }
 
             if (vehicle != null) {
@@ -144,22 +144,22 @@
                 orderNumber = load.getOrder().getOrderNumber();
                 loadingNumber = load.getLoadNumber();
                 product = load.getOrder().getProduct().getProductName();
-                if(product==null || product.length()<1){
+                if (product == null || product.length() < 1) {
                     product = "-";
                 }
-                if(loadingNumber==null || loadingNumber.length()<1){
+                if (loadingNumber == null || loadingNumber.length() < 1) {
                     loadingNumber = "-";
                 }
             } else {
                 orderNumber = "-";
             }
-            if (loadFulfillmentRecord.getLfrStatus()==LFRStatus.CLOSED) {
+            if (loadFulfillmentRecord.getLfrStatus() == LFRStatus.CLOSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
 
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            if(customer!=null){
+            if (customer != null) {
                 customerName = customer.getCustomerName();
             }
             out.println("<row id='" + lfrId + "'>");
@@ -224,7 +224,6 @@
         }
 
     }
-
 
 
 %>

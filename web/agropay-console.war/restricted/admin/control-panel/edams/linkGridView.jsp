@@ -11,8 +11,10 @@
 <head><title>Simple jsp page</title></head>
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/dhtmlxgrid.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/dhtmlxGrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
 
 <script src="<c:url value="/dhtmlx/common/dhtmlxcommon.js"/>"></script>
@@ -25,56 +27,55 @@
 
 <script>
 
-	var dhxDataGridView;
-	var searchField;
-	var searchMode;
-	var dataURL = "<c:url value="data/getDBLinkSettings.jsp"/>";
+    var dhxDataGridView;
+    var searchField;
+    var searchMode;
+    var dataURL = "<c:url value="data/getDBLinkSettings.jsp"/>";
 
-	function setupLinkGrid() {
-
-
-		dhxDataGridView = new dhtmlXGridObject('gridbox');
-
-		dhxDataGridView.setHeader("");
-		dhxDataGridView.setImagePath("<c:url value="/dhtmlx/dhtmlxGrid/codebase/imgs/" />");
-		dhxDataGridView.setSkin("dhx_skyblue");
-		dhxDataGridView.setColTypes("ro");
-		dhxDataGridView.setInitWidths("*");
-		dhxDataGridView.setColAlign("left");
-		dhxDataGridView.setColSorting("str");
-		dhxDataGridView.setColSorting("str");
-		dhxDataGridView.enableMultiline(true);
-		dhxDataGridView.enablePaging(true, 5, 4, "pagingArea", true, "infoArea");
-		dhxDataGridView.setPagingSkin("bricks");
-
-		dhxDataGridView.init();
-		dhxDataGridView.loadXML(dataURL);
-
-		dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+    function setupLinkGrid() {
 
 
-	}
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+
+        dhxDataGridView.setHeader("");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/dhtmlxGrid/codebase/imgs/" />");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("ro");
+        dhxDataGridView.setInitWidths("*");
+        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.setColSorting("str");
+        dhxDataGridView.setColSorting("str");
+        dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.enablePaging(true, 5, 4, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
+
+        dhxDataGridView.init();
+        dhxDataGridView.loadXML(dataURL);
+
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
 
 
-	function refreshGridData(){
-		if(dhxDataGridView){
-			dhxDataGridView.clearAndLoad(dataURL);
-		}
-	}
+    }
 
 
+    function refreshGridData() {
+        if (dhxDataGridView) {
+            dhxDataGridView.clearAndLoad(dataURL);
+        }
+    }
 
-	function doOnRowSelected(rowID, celInd) {
-		displayLinkLogs(rowID);
-	}
 
-	/**
-	 * Calls displayEDAMSLink.jsp
-	 * @param dbURL
-	 */
-	function displayLinkLogs(dbURL) {
-		parent.displayLinkLogs(dbURL);
-	}
+    function doOnRowSelected(rowID, celInd) {
+        displayLinkLogs(rowID);
+    }
+
+    /**
+     * Calls displayEDAMSLink.jsp
+     * @param dbURL
+     */
+    function displayLinkLogs(dbURL) {
+        parent.displayLinkLogs(dbURL);
+    }
 
 </script>
 
@@ -84,7 +85,7 @@
 <div id="pagingArea"></div>
 
 <script>
-	setupLinkGrid();
+    setupLinkGrid();
 </script>
 
 </body>

@@ -10,7 +10,8 @@
 <util:noCache/>
 <html>
 <head>
-    <title><%=application.getInitParameter("applicationName")%> - Create Location<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title><%=application.getInitParameter("applicationName")%> - Create Location<c:forEach begin="1"
+                                                                                            end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -39,6 +40,7 @@
             }
 
         }
+
         function setupToolBar(toolbar) {
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
             toolbar.addButton('btnSave', 0, "Save", "save.png", null);
@@ -62,18 +64,18 @@
         }
     </script>
     <%
-        pageContext.setAttribute("district","district");
-        pageContext.setAttribute("town","town");
+        pageContext.setAttribute("district", "district");
+        pageContext.setAttribute("town", "town");
         List<OrganizationType> organizationTypes = new ArrayList<OrganizationType>();
         Collections.addAll(organizationTypes, OrganizationType.values());
-        pageContext.setAttribute("organizationTypes",organizationTypes);
+        pageContext.setAttribute("organizationTypes", organizationTypes);
     %>
 </head>
 <body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>"
       leftmargin="0"
       topmargin="0"
       marginwidth="0" marginheight="0">
-<form action="<c:url value="actionSaveOrganization.jsp"/>" method="post"id="form1" name="form1">
+<form action="<c:url value="actionSaveOrganization.jsp"/>" method="post" id="form1" name="form1">
     <sql:setDataSource dataSource="jdbc/ads"/>
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
@@ -87,7 +89,8 @@
                         <tr>
                             <td width="32%" align="right">
                                 <label for="organizationName"><font size="1"
-                                                                    face="Tahoma"><b>Organization Name:&nbsp;&nbsp;</b><em><font
+                                                                    face="Tahoma"><b>Organization
+                                    Name:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -105,7 +108,8 @@
                         <tr>
                             <td width="32%" align="right">
                                 <label for="organizationCode"><font size="1"
-                                                                    face="Tahoma"><b>Organization Code:&nbsp;&nbsp;</b><em><font
+                                                                    face="Tahoma"><b>Organization
+                                    Code:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -122,7 +126,8 @@
                         <tr>
                             <td width="32%" align="right">
                                 <label for="contactNumber"><font size="1"
-                                                                    face="Tahoma"><b>Contact Number:&nbsp;&nbsp;</b><em><font
+                                                                 face="Tahoma"><b>Contact
+                                    Number:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -139,7 +144,7 @@
                         <tr>
                             <td width="32%" align="right">
                                 <label for="description"><font size="1"
-                                                                    face="Tahoma"><b>Description:&nbsp;&nbsp;</b><em><font
+                                                               face="Tahoma"><b>Description:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
                             <td width="68%">
@@ -156,7 +161,8 @@
                         </tr>
                         <tr>
                             <td width="32%" align="right">
-                                <label for="organizationType"><font size="1" face="Tahoma"><b>Type:&nbsp;&nbsp;</b><em><font
+                                <label for="organizationType"><font size="1"
+                                                                    face="Tahoma"><b>Type:&nbsp;&nbsp;</b><em><font
                                         color="red">*</font></em></font></label>
                             </td>
 

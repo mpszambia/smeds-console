@@ -60,6 +60,7 @@
     function closeWindow() {
         dhtmlxWin.close();
     }
+
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").hideHeader();

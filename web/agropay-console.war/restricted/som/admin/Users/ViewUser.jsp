@@ -82,7 +82,7 @@
     User createdBy = ConsoleApplicationCore.getInstance().getUser(user.getCreatedBy());
     Role role = null;
     try {
-        role = user.getRole()();
+        role = user.getRole() ();
         pageContext.setAttribute("user", user);
         pageContext.setAttribute("role", role);
         pageContext.setAttribute("currentUser", currentUser);
@@ -97,175 +97,220 @@
 %>
 <script type="text/javascript">
 
-/**
- * displays the module within the page
- * @param w
- * @param h
- * @param srcURL
- * @param title
- */
-function displayTaskModule(w, h, srcURL, title) {
-    //progressOn();
-    var moduleWindow = document.getElementById('divModuleWindow');
-    var moduleFrame = document.getElementById('moduleFrame');
-    var divViewUser = document.getElementById('divViewUser');
-    var oFilterDIV = document.getElementById('oFilterDIV');
+    /**
+     * displays the module within the page
+     * @param w
+     * @param h
+     * @param srcURL
+     * @param title
+     */
+    function displayTaskModule(w, h, srcURL, title) {
+        //progressOn();
+        var moduleWindow = document.getElementById('divModuleWindow');
+        var moduleFrame = document.getElementById('moduleFrame');
+        var divViewUser = document.getElementById('divViewUser');
+        var oFilterDIV = document.getElementById('oFilterDIV');
 
-    moduleFrame.src = srcURL;
-    oFilterDIV.innerHTML = title;
+        moduleFrame.src = srcURL;
+        oFilterDIV.innerHTML = title;
 
-    moduleFrame.style.width = w;
-    moduleFrame.style.height = h;
+        moduleFrame.style.width = w;
+        moduleFrame.style.height = h;
 
-    if (moduleWindow) {
-        moduleWindow.style.width = w;
-        moduleWindow.style.height = h;
-        if (moduleWindow.style.display == 'none') {
-            divViewUser.style.display = 'none';
-            moduleWindow.style.display = 'block';
-        }
-    }
-}
-
-function closeTaskModule() {
-    //progressOn();
-    var moduleWindow = document.getElementById('divModuleWindow');
-    var divViewUser = document.getElementById('divViewUser');
-    var oFilterDIV = document.getElementById('oFilterDIV');
-
-    if (moduleWindow) {
-        moduleWindow.style.display = 'none';
-        divViewUser.style.display = 'block';
-        oFilterDIV.innerHTML = 'User Information';
-    }
-    reloadUser(${user.userName});
-
-}
-
-function resetUserAccount(accountId) {
-    progressOn();
-    userAccountId = accountId;
-    var targetUrl = "ActionResetUserAccount.jsp?id=" + accountId;
-    makeServerCall(targetUrl);
-
-    resetUserAccount = blockIt;
-    return false;
-}
-
-function makeServerCall(url) {
-    var tempParent = parent;
-    var ajaxRequest = GetBrowserXMLHttpRequest();
-    // Create a function that will receive data sent from the server
-    ajaxRequest.onreadystatechange = function () {
-
-        if (ajaxRequest.readyState === 4) {
-            tempParent.reloadUser(userAccountId);
-            tempParent.modulePaneProgressOff();
-        }
-    };
-    ajaxRequest.open("GET", url, true);
-    ajaxRequest.send(null);
-}
-
-function quickServerCall(url) {
-    var ajaxRequest = GetBrowserXMLHttpRequest();
-    // Create a function that will receive data sent from the server
-    ajaxRequest.onreadystatechange = function () {
-
-        if (ajaxRequest.readyState === 4) {
-            var response = ajaxRequest.responseText;
-            response = response.trimAll();
-
-            if (response == "true") {
-                document.getElementById("showLocationChange").style.display = "block";
-                document.getElementById("hideLocationChange").style.display = "none";
-            }
-            else {
-                document.getElementById("showLocationChange").style.display = "none";
-                document.getElementById("hideLocationChange").style.display = "block";
+        if (moduleWindow) {
+            moduleWindow.style.width = w;
+            moduleWindow.style.height = h;
+            if (moduleWindow.style.display == 'none') {
+                divViewUser.style.display = 'none';
+                moduleWindow.style.display = 'block';
             }
         }
-    };
-    ajaxRequest.open("GET", url, true);
-    ajaxRequest.send(null);
-}
-
-
-/**
- *
- * @param userName
- */
-function reloadUser(userName) {
-    //parent is users.jsp
-    parent.reloadUser(userName);
-}
-
-/**
- *
- */
-function progressOn() {
-    parent.modulePaneProgressOn();
-}
-
-/**
- *
- */
-function progressOff() {
-    parent.modulePaneProgressOff();
-}
-
-function closeOtherMenuItems(menuId) {
-    if (menuId == 'userServiceNumber') {
-        document.getElementById('showLocationChange').style.display = 'none';
-        return;
     }
-    if (menuId == 'showLocationChange') {
 
-        var serviceNumberRow = document.getElementById('userServiceNumber');
-        if (serviceNumberRow != null) {
-            serviceNumberRow.style.display = 'none';
+    function closeTaskModule() {
+        //progressOn();
+        var moduleWindow = document.getElementById('divModuleWindow');
+        var divViewUser = document.getElementById('divViewUser');
+        var oFilterDIV = document.getElementById('oFilterDIV');
+
+        if (moduleWindow) {
+            moduleWindow.style.display = 'none';
+            divViewUser.style.display = 'block';
+            oFilterDIV.innerHTML = 'User Information';
         }
+        reloadUser(${user.userName});
 
-
-        return;
     }
-}
 
+    function resetUserAccount(accountId) {
+        progressOn();
+        userAccountId = accountId;
+        var targetUrl = "ActionResetUserAccount.jsp?id=" + accountId;
+        makeServerCall(targetUrl);
 
-function displayServiceNumberChangeForm() {
-    var showForm = document.getElementById("userServiceNumber");
-
-    if (showForm.style.display == "block") {
-        showForm.style.display = "none";
+        resetUserAccount = blockIt;
+        return false;
     }
-    else if (showForm.style.display == "none") {
-        showForm.style.display = "block";
-        document.getElementById('serviceNumberUpdateMessage').style.display = 'none';
-        document.getElementById('serviceNumberReassignment').style.display = 'none';
+
+    function makeServerCall(url) {
+        var tempParent = parent;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+
+            if (ajaxRequest.readyState === 4) {
+                tempParent.reloadUser(userAccountId);
+                tempParent.modulePaneProgressOff();
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
     }
-}
 
-function verifyServiceNumber() {
-    var txtServiceNumber = document.getElementById('serviceNumber');
-    var newServiceNumber = txtServiceNumber.value;
-    newServiceNumber = newServiceNumber.trimAll();
+    function quickServerCall(url) {
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
 
-    txtServiceNumber.style.background = '';
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trimAll();
 
-    /*var internationalCode = '
-    ${internationalCode}';
+                if (response == "true") {
+                    document.getElementById("showLocationChange").style.display = "block";
+                    document.getElementById("hideLocationChange").style.display = "none";
+                }
+                else {
+                    document.getElementById("showLocationChange").style.display = "none";
+                    document.getElementById("hideLocationChange").style.display = "block";
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+
+    /**
+     *
+     * @param userName
+     */
+    function reloadUser(userName) {
+        //parent is users.jsp
+        parent.reloadUser(userName);
+    }
+
+    /**
+     *
+     */
+    function progressOn() {
+        parent.modulePaneProgressOn();
+    }
+
+    /**
+     *
+     */
+    function progressOff() {
+        parent.modulePaneProgressOff();
+    }
+
+    function closeOtherMenuItems(menuId) {
+        if (menuId == 'userServiceNumber') {
+            document.getElementById('showLocationChange').style.display = 'none';
+            return;
+        }
+        if (menuId == 'showLocationChange') {
+
+            var serviceNumberRow = document.getElementById('userServiceNumber');
+            if (serviceNumberRow != null) {
+                serviceNumberRow.style.display = 'none';
+            }
+
+
+            return;
+        }
+    }
+
+
+    function displayServiceNumberChangeForm() {
+        var showForm = document.getElementById("userServiceNumber");
+
+        if (showForm.style.display == "block") {
+            showForm.style.display = "none";
+        }
+        else if (showForm.style.display == "none") {
+            showForm.style.display = "block";
+            document.getElementById('serviceNumberUpdateMessage').style.display = 'none';
+            document.getElementById('serviceNumberReassignment').style.display = 'none';
+        }
+    }
+
+    function verifyServiceNumber() {
+        var txtServiceNumber = document.getElementById('serviceNumber');
+        var newServiceNumber = txtServiceNumber.value;
+        newServiceNumber = newServiceNumber.trimAll();
+
+        txtServiceNumber.style.background = '';
+
+        /*var internationalCode = '
+
+        ${internationalCode}';
      internationalCode = internationalCode.replace('+','');*/
 
 
-    if (isEmpty(newServiceNumber)) {
+        if (isEmpty(newServiceNumber)) {
 
-        txtServiceNumber.style.background = 'yellow';
-        txtServiceNumber.value = '${serviceNumberFiller}';
+            txtServiceNumber.style.background = 'yellow';
+            txtServiceNumber.value = '${serviceNumberFiller}';
 
-        return;
+            return;
+        }
+        if ((newServiceNumber.length == 10 && newServiceNumber.indexOf('+') == -1 && newServiceNumber.indexOf('${internationalCode}') != 0) || (newServiceNumber.length == 12 && newServiceNumber.indexOf('+') == -1) || (newServiceNumber.length == 13 && newServiceNumber.indexOf('${fullInternationalCode}') == 0)) {
+            var url = '<c:url value="ActionVerifyServiceNumber.jsp"/>?userId=${user.userName}&serviceNumber=' + newServiceNumber;
+
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+
+                if (ajaxRequest.readyState === 4) {
+
+                    var response = ajaxRequest.responseText;
+                    response = response.trimAll();
+
+                    var columns = response.split('|');
+                    if (columns.length > 1) {
+                        var result = columns[0];
+                        var message = columns[1];
+
+                        if (result === '0') {
+                            //Phone number is not assigned. Process assignment.
+                            processServiceNumberChange();
+                        }
+                        else if (result === 1) {
+                            //Phone number is already assigned to client.
+                            showServiceNumberUpdateMessage(message);
+                        }
+                        else if (result == 2) {
+                            showServiceNumberReassignmentForm(message);
+                        }
+                    }
+
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
+        else {
+            txtServiceNumber.style.background = 'yellow';
+            return;
+        }
     }
-    if ((newServiceNumber.length == 10 && newServiceNumber.indexOf('+') == -1 && newServiceNumber.indexOf('${internationalCode}') != 0) || (newServiceNumber.length == 12 && newServiceNumber.indexOf('+') == -1 ) || (newServiceNumber.length == 13 && newServiceNumber.indexOf('${fullInternationalCode}') == 0)) {
-        var url = '<c:url value="ActionVerifyServiceNumber.jsp"/>?userId=${user.userName}&serviceNumber=' + newServiceNumber;
+
+    function processServiceNumberChange() {
+        var txtNewServiceNumber = document.getElementById('serviceNumber');
+        var newServiceNumber = txtNewServiceNumber.value;
+
+        var url = '<c:url value="ActionUpdateServiceNumber.jsp"/>?userId=${user.userName}&serviceNumber=' + newServiceNumber;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -274,58 +319,14 @@ function verifyServiceNumber() {
             if (ajaxRequest.readyState === 4) {
 
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
 
-                var columns = response.split('|');
-                if (columns.length > 1) {
-                    var result = columns[0];
-                    var message = columns[1];
-
-                    if (result === '0') {
-                        //Phone number is not assigned. Process assignment.
-                        processServiceNumberChange();
-                    }
-                    else if (result === 1) {
-                        //Phone number is already assigned to client.
-                        showServiceNumberUpdateMessage(message);
-                    }
-                    else if (result == 2) {
-                        showServiceNumberReassignmentForm(message);
-                    }
-                }
-
+                showServiceNumberUpdateMessage(response.trimAll());
             }
         };
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
+
     }
-    else {
-        txtServiceNumber.style.background = 'yellow';
-        return;
-    }
-}
-
-function processServiceNumberChange() {
-    var txtNewServiceNumber = document.getElementById('serviceNumber');
-    var newServiceNumber = txtNewServiceNumber.value;
-
-    var url = '<c:url value="ActionUpdateServiceNumber.jsp"/>?userId=${user.userName}&serviceNumber=' + newServiceNumber;
-
-    var ajaxRequest = GetBrowserXMLHttpRequest();
-    // Create a function that will receive data sent from the server
-    ajaxRequest.onreadystatechange = function () {
-
-        if (ajaxRequest.readyState === 4) {
-
-            var response = ajaxRequest.responseText;
-
-            showServiceNumberUpdateMessage(response.trimAll());
-        }
-    };
-    ajaxRequest.open("GET", url, true);
-    ajaxRequest.send(null);
-
-}
 
 
 </script>
@@ -401,10 +402,10 @@ function processServiceNumberChange() {
                                     <td>Assigned Role:&nbsp;</td>
                                     <td>${role.roleName}&nbsp;</td>
                                 </tr>
-                              <%--  <tr>
-                                    <td valign="top">Location:</td>
-                                    <td>${user.organizationUnit}, ${user.stationCode}</td>
-                                </tr>--%>
+                                <%--  <tr>
+                                      <td valign="top">Location:</td>
+                                      <td>${user.organizationUnit}, ${user.stationCode}</td>
+                                  </tr>--%>
                                 <tr>
 
                                     <td valign="top">Last modified by:</td>

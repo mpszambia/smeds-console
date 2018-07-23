@@ -85,89 +85,89 @@ else{
 
 <script type="text/javascript">
 
-var dhxModuleLayout, dhxLayoutCenter;
-var dhxToolbar, dhxFilterToolbar;
-var dhtmlxWin;
-var searchField, agentSearch = false;
-var filterText = "*";
-var stateMap;
-var gridUrl = '<c:url value="sub_lifecycle_grid.jsp"/>';
+    var dhxModuleLayout, dhxLayoutCenter;
+    var dhxToolbar, dhxFilterToolbar;
+    var dhtmlxWin;
+    var searchField, agentSearch = false;
+    var filterText = "*";
+    var stateMap;
+    var gridUrl = '<c:url value="sub_lifecycle_grid.jsp"/>';
 
 
-function setupLayout() {
-    setupInnerLayout();
-}
+    function setupLayout() {
+        setupInnerLayout();
+    }
 
-function remoteLoad(field) {
-    searchField = field;
+    function remoteLoad(field) {
+        searchField = field;
 
-    setupLayout();
-}
+        setupLayout();
+    }
 
-function closeWindow() {
-    dhtmlxWin.close();
-}
+    function closeWindow() {
+        dhtmlxWin.close();
+    }
 
-function setupInnerLayout() {
-    dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-    dhxModuleLayout.cells("a").hideHeader();
-    dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-    setupToolBar(dhxToolbar);
-    dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3U");
-    setupModuleContentPane(dhxLayoutCenter);
+    function setupInnerLayout() {
+        dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
+        dhxModuleLayout.cells("a").hideHeader();
+        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
+        setupToolBar(dhxToolbar);
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3U");
+        setupModuleContentPane(dhxLayoutCenter);
 
-    /**
-     * Filter toolbar
-     */
-    loadSubLifeCycleGrid();
-    return true;
-}
+        /**
+         * Filter toolbar
+         */
+        loadSubLifeCycleGrid();
+        return true;
+    }
 
-function setupModuleContentPane(layout) {
-    layout.cells("a").hideHeader();
-    layout.cells("b").hideHeader();
-    layout.cells("c").hideHeader();
-    layout.cells("a").setWidth(636);
-    layout.cells("c").setHeight(250);
-    layout.cells("b").attachURL("<c:url value="NoContext.jsp"/>");
-    layout.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/>");
+    function setupModuleContentPane(layout) {
+        layout.cells("a").hideHeader();
+        layout.cells("b").hideHeader();
+        layout.cells("c").hideHeader();
+        layout.cells("a").setWidth(636);
+        layout.cells("c").setHeight(250);
+        layout.cells("b").attachURL("<c:url value="NoContext.jsp"/>");
+        layout.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/>");
 
-}
+    }
 
-function loadNoContext() {
+    function loadNoContext() {
 
-    dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/>");
-    dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/>");
-}
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/>");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/>");
+    }
 
-function loadSubLifeCycleGrid() {
-    searchField = (searchField != null) ? searchField : "";
-    dhxLayoutCenter.cells("a").showHeader();
-    dhxLayoutCenter.cells("a").setText("Transfer Lifecycle");
+    function loadSubLifeCycleGrid() {
+        searchField = (searchField != null) ? searchField : "";
+        dhxLayoutCenter.cells("a").showHeader();
+        dhxLayoutCenter.cells("a").setText("Transfer Lifecycle");
 
 
-    var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
 
-    dhxLayoutCenter.cells("a").attachURL(url);
-}
+        dhxLayoutCenter.cells("a").attachURL(url);
+    }
 
-function setupToolBar(toolbar) {
+    function setupToolBar(toolbar) {
 
-    stateMap = new Array();
+        stateMap = new Array();
 
-    stateMap["*"] = "ALL";
-    stateMap["${ST_CREATED}"] = "Created";
-    stateMap["${ST_PENDING_DISPATCH}"] = "In Outbox";
-    stateMap["${ST_PENDING_RECIPIENT_RCPT_PRINT}"] = "Pending Pick-up";
-    stateMap["${ST_PENDING_DISBURSAL}"] = "Pending Disbursal";
-    stateMap["${ST_DISBURSED}"] = "Disbursed";
-    stateMap["${ST_REVERSED}"] = "Reversed";
-    stateMap["${ST_CANCELLED}"] = "Cancelled";
-    stateMap["${ST_RE_DIRECTED}"] = "Re-Directed";
-    stateMap["${ST_ADJUSTED}"] = "Adjusted";
-    stateMap["${ST_CANCELLATION}"] = "Rolled back";
+        stateMap["*"] = "ALL";
+        stateMap["${ST_CREATED}"] = "Created";
+        stateMap["${ST_PENDING_DISPATCH}"] = "In Outbox";
+        stateMap["${ST_PENDING_RECIPIENT_RCPT_PRINT}"] = "Pending Pick-up";
+        stateMap["${ST_PENDING_DISBURSAL}"] = "Pending Disbursal";
+        stateMap["${ST_DISBURSED}"] = "Disbursed";
+        stateMap["${ST_REVERSED}"] = "Reversed";
+        stateMap["${ST_CANCELLED}"] = "Cancelled";
+        stateMap["${ST_RE_DIRECTED}"] = "Re-Directed";
+        stateMap["${ST_ADJUSTED}"] = "Adjusted";
+        stateMap["${ST_CANCELLATION}"] = "Rolled back";
 
-    var opts = new Array(
+        var opts = new Array(
             new Array('*', 'obj', 'ALL'),
             new Array('${ST_CREATED}', 'obj', 'Created'),
             new Array('${ST_PENDING_DISPATCH}', 'obj', 'In Outbox'),
@@ -179,167 +179,164 @@ function setupToolBar(toolbar) {
             new Array('${ST_RE_DIRECTED}', 'obj', 'Re-Directed'),
             new Array('${ST_ADJUSTED}', 'obj', 'Adjusted'),
             new Array('${ST_CANCELLATION}', 'obj', 'Rolled back')
-    );
+        );
 
-    if (${currentUser.currentRole.manager}) {
-        opts = new Array(
+        if (${currentUser.currentRole.manager}) {
+            opts = new Array(
                 new Array('*', 'obj', 'ALL'));
 
+        }
+
+        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.setSkin('dhx_skyblue');
+        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        toolbar.disableItem("btnSearch");
+
+        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
+        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
+        toolbar.disableItem('btnLabel');
+
+        toolbar.addInput("searchText", 4, "", 200);
+        toolbar.setItemToolTip('btnSearch', 'Search for a transfer');
+        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        toolbar.addSeparator("sep", 5);
+
+        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+
+        toolbar.addSeparator("sep3", 7);
+        toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.setItemToolTip('btnClose', 'Close');
+
+        toolbar.attachEvent("onClick", onButtonClick);
+        toolbar.attachEvent("onEnter", handleEnter);
+
+
+        return true;
     }
 
-    toolbar.setIconsPath("<c:url value="/images/icons/" />");
-    toolbar.setSkin('dhx_skyblue');
-    toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
-    toolbar.disableItem("btnSearch");
-
-    toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-    toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-    toolbar.disableItem('btnLabel');
-
-    toolbar.addInput("searchText", 4, "", 200);
-    toolbar.setItemToolTip('btnSearch', 'Search for a transfer');
-    toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-    toolbar.addSeparator("sep", 5);
-
-    toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
-    toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
-    toolbar.addSeparator("sep3", 7);
-    toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
-    toolbar.setItemToolTip('btnClose', 'Close');
-
-    toolbar.attachEvent("onClick", onButtonClick);
-    toolbar.attachEvent("onEnter", handleEnter);
-
-
-    return true;
-}
-
-/**
- *
- * @param itemId
- */
-function handleEnter(itemId) {
-    if (itemId == 'searchText') {
-        var searchValue = dhxToolbar.getValue(itemId);
-        agentSearch = true;
-        searchLifecycle(searchValue);
-    }
-}
-
-/**
- *
- * @param searchValue
- */
-function searchLifecycle(searchValue) {
-    searchValue = (searchValue != null) ? searchValue : "";
-
-    var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText + "&agentSearch=" + agentSearch;
-
-    dhxLayoutCenter.cells("a").attachURL(url);
-}
-
-
-function onButtonClick(buttonId) {
-
-    switch (buttonId) {
-        case 'btnRefresh' :
-        {
-            loadSubLifeCycleGrid();
-        }
-            break;
-
-        case 'btnClose' :
-        {
-            dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/> ");
-            dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/>");
-        }
-            break;
-        default:
-        {
-            filterText = buttonId;
-
-
-            var searchValue = dhxToolbar.getValue("searchText");
-            searchLifecycle(searchValue);
-
-            setFilterMode(stateMap[buttonId]);
-        }
-            break;
-    }
-}
-
-function showTransferHistory(params, ignoreDetails) {
-    var parameters = params.split("@");
-
-    if (parameters.length > 1) {
-        var transferId = parameters[0];
-        var transferNumber = parameters[1];
-        var collected = parameters[3];
-        if (${currentUser.currentRole.manager}) {
-            //Display the transfer as the current user does not need to view the entire life cycle of this transfer
-
-            dhxLayoutCenter.cells("b").attachURL("<c:url value="../transfers/viewTransfersFinancialMovement.jsp"/>?transferId=" + transferId + "&transferNumber=" + transferNumber + "&module=loading&collected=" + collected);
-        }
-        else {
-            //Show the transfer's loading
-            dhxLayoutCenter.cells("b").attachURL("<c:url value="display_transfer_lifecycle.jsp"/>?params=" + params);
-        }
-        if (ignoreDetails == 'false') {
-            <%--dhxLayoutCenter.cells("c").attachURL("<c:url value="../transfers/viewStaticTransferSummary.jsp"/>?transferId=" + transferId);--%>
-            dhxLayoutCenter.cells("c").attachURL("<c:url value="sub_lifecycle_operations.jsp"/>?transferId=" + transferId);
-        }
-
-    }
-}
-
-function setFilterMode(filterMode) {
-    dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
-}
-
-function moduleProgressOn() {
-    dhxLayoutCenter.cells("a").progressOn();
-    dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/> ");
-    dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/> ");
-    dhxLayoutCenter.cells("b").progressOn();
-    dhxLayoutCenter.cells("c").progressOn();
-}
-
-function childProgressOn() {
-    dhxLayoutCenter.cells("b").progressOn();
-    dhxLayoutCenter.cells("c").progressOn();
-}
-
-function moduleProgressOff() {
-    dhxLayoutCenter.cells("a").progressOff();
-    dhxLayoutCenter.cells("b").progressOff();
-    dhxLayoutCenter.cells("c").progressOff();
-
-}
-
-function childProgressOff() {
-    dhxLayoutCenter.cells("b").progressOff();
-    dhxLayoutCenter.cells("c").progressOff();
-
-}
-
-function reloadTransferGrid(params) {
-
-
-    /* var transfersGridFrame = dhxLayoutCenter.cells("a").getFrame();
-     */
     /**
-     * execute setupSubLifeCycleGrid() off sub_loading_grid.jsp.
+     *
+     * @param itemId
      */
-    /*
-     transfersGridFrame.contentWindow.setupSubLifeCycleGrid();*/
+    function handleEnter(itemId) {
+        if (itemId == 'searchText') {
+            var searchValue = dhxToolbar.getValue(itemId);
+            agentSearch = true;
+            searchLifecycle(searchValue);
+        }
+    }
 
-    //loadSubLifeCycleGrid();
+    /**
+     *
+     * @param searchValue
+     */
+    function searchLifecycle(searchValue) {
+        searchValue = (searchValue != null) ? searchValue : "";
 
-    showTransferHistory(params, 'true');
+        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText + "&agentSearch=" + agentSearch;
+
+        dhxLayoutCenter.cells("a").attachURL(url);
+    }
 
 
-}
+    function onButtonClick(buttonId) {
+
+        switch (buttonId) {
+            case 'btnRefresh' : {
+                loadSubLifeCycleGrid();
+            }
+                break;
+
+            case 'btnClose' : {
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/> ");
+                dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/>");
+            }
+                break;
+            default: {
+                filterText = buttonId;
+
+
+                var searchValue = dhxToolbar.getValue("searchText");
+                searchLifecycle(searchValue);
+
+                setFilterMode(stateMap[buttonId]);
+            }
+                break;
+        }
+    }
+
+    function showTransferHistory(params, ignoreDetails) {
+        var parameters = params.split("@");
+
+        if (parameters.length > 1) {
+            var transferId = parameters[0];
+            var transferNumber = parameters[1];
+            var collected = parameters[3];
+            if (${currentUser.currentRole.manager}) {
+                //Display the transfer as the current user does not need to view the entire life cycle of this transfer
+
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="../transfers/viewTransfersFinancialMovement.jsp"/>?transferId=" + transferId + "&transferNumber=" + transferNumber + "&module=loading&collected=" + collected);
+            }
+            else {
+                //Show the transfer's loading
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="display_transfer_lifecycle.jsp"/>?params=" + params);
+            }
+            if (ignoreDetails == 'false') {
+                <%--dhxLayoutCenter.cells("c").attachURL("<c:url value="../transfers/viewStaticTransferSummary.jsp"/>?transferId=" + transferId);--%>
+                dhxLayoutCenter.cells("c").attachURL("<c:url value="sub_lifecycle_operations.jsp"/>?transferId=" + transferId);
+            }
+
+        }
+    }
+
+    function setFilterMode(filterMode) {
+        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+    }
+
+    function moduleProgressOn() {
+        dhxLayoutCenter.cells("a").progressOn();
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/> ");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContextTransferDetails.jsp"/> ");
+        dhxLayoutCenter.cells("b").progressOn();
+        dhxLayoutCenter.cells("c").progressOn();
+    }
+
+    function childProgressOn() {
+        dhxLayoutCenter.cells("b").progressOn();
+        dhxLayoutCenter.cells("c").progressOn();
+    }
+
+    function moduleProgressOff() {
+        dhxLayoutCenter.cells("a").progressOff();
+        dhxLayoutCenter.cells("b").progressOff();
+        dhxLayoutCenter.cells("c").progressOff();
+
+    }
+
+    function childProgressOff() {
+        dhxLayoutCenter.cells("b").progressOff();
+        dhxLayoutCenter.cells("c").progressOff();
+
+    }
+
+    function reloadTransferGrid(params) {
+
+
+        /* var transfersGridFrame = dhxLayoutCenter.cells("a").getFrame();
+         */
+        /**
+         * execute setupSubLifeCycleGrid() off sub_loading_grid.jsp.
+         */
+        /*
+         transfersGridFrame.contentWindow.setupSubLifeCycleGrid();*/
+
+        //loadSubLifeCycleGrid();
+
+        showTransferHistory(params, 'true');
+
+
+    }
 
 </script>
 

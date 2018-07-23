@@ -23,8 +23,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
@@ -47,18 +47,18 @@
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
     List<FinancialProductSubscription> financialProductSubscriptions = null;
     Long serviceProvider = null;
-    if(role.getRoleType()== RoleType.ADMIN){
+    if (role.getRoleType() == RoleType.ADMIN) {
         financialProductSubscriptions = financialProductResource.getActiveSubscriptions().getPayload().getValues();
-    }else{
+    } else {
         serviceProvider = currentUser.getOrganizationId();
         financialProductSubscriptions = financialProductResource.getActiveOrganizationSubscriptions(serviceProvider).getPayload().getValues();
     }
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        long id,serviceId, productId,createdBy, subscriberId;
-        int number = Integer.parseInt(posStart)+1;
+        long id, serviceId, productId, createdBy, subscriberId;
+        int number = Integer.parseInt(posStart) + 1;
         LegalForm legalForm = null;
-        String subscriberName = "-", entityType,status;
+        String subscriberName = "-", entityType, status;
         String contextPath = application.getContextPath();
         String img = null;
         Organization organization = null;
@@ -68,19 +68,19 @@
         FinancialProduct financialProduct = null;
         for (FinancialProductSubscription financialProductSubscription : financialProductSubscriptions) {
             financialProduct = financialProductSubscription.getFinancialProduct();
-            subscriberId =  financialProductSubscription.getSubscriberId();
+            subscriberId = financialProductSubscription.getSubscriberId();
             registrationLocation = financialProductSubscription.getSubscriptionLocation();
             legalForm = financialProductSubscription.getLegalForm();
             System.out.println("legalForm ==> " + legalForm);
             if (legalForm == LegalForm.ENTITY) {
                 RestResponse<Organization> restResponse = organizationResource.getOrganizationById(subscriberId);
-                if (restResponse.isSuccess()){
+                if (restResponse.isSuccess()) {
                     organization = restResponse.getPayload();
                     subscriberName = organization.getOrganizationName();
                 }
-            }else if (legalForm == LegalForm.PERSON) {
+            } else if (legalForm == LegalForm.PERSON) {
                 RestResponse<Beneficiary> restResponse = beneficiaryResource.getFarmerById(subscriberId);
-                if (restResponse.isSuccess()){
+                if (restResponse.isSuccess()) {
                     beneficiary = restResponse.getPayload();
                     subscriberName = beneficiary.getDisplayName();
                 }

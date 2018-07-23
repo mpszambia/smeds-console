@@ -24,13 +24,13 @@
         AgroDealerResource agroDealerResource = ConsoleApplicationCore.getInstance().getAgroDealerResource();
         Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
         AgroDealer agroDealer = agroDealerResource.getAgroDealerById(agroDealerId).getPayload();
-        String locationCode ="";
+        String locationCode = "";
         String street = "Unknown";
         String locationPhone = "Unknown";
 
         RetailOutlet location = new RetailOutlet();
 
-        location.setLocationName(agroDealer.getOrganizationName()+" Retail Outlet");
+        location.setLocationName(agroDealer.getOrganizationName() + " Retail Outlet");
         location.setLocationCode(locationCode);
         location.setLocationType(LocationType.RETAIL_OUTLET);
         location.setTownId(-1);
@@ -42,11 +42,11 @@
 
         RestResponse<Long> restResponse = locationResource.create(location);
         if (restResponse.isSuccess()) {
-            output = "0|"+restResponse.getMessage();
+            output = "0|" + restResponse.getMessage();
             //New location has been created. Initiate other artefacts that may go along with it for location
 
-        }else{
-            output = "1|"+restResponse.getMessage();
+        } else {
+            output = "1|" + restResponse.getMessage();
         }
     } catch (Exception ex) {
         ex.printStackTrace();

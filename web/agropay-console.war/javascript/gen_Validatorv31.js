@@ -61,6 +61,7 @@ function sfm_enable_show_msgs_together() {
     this.show_errors_together = true;
     this.formobj.show_errors_together = true;
 }
+
 function clear_all_validations() {
     for (var itr = 0; itr < this.formobj.elements.length; itr++) {
         this.formobj.elements[itr].validationset = null;
@@ -122,6 +123,7 @@ function add_validation(itemname, descriptor, errstr) {
     itemobj.validationset.add(descriptor, errstr, condition);
     itemobj.validatorobj = this;
 }
+
 function validator_enable_OPED() {
     document.error_disp_handler.EnableOnPageDisplay(false);
 }
@@ -129,6 +131,7 @@ function validator_enable_OPED() {
 function validator_enable_OPED_SB() {
     document.error_disp_handler.EnableOnPageDisplay(true);
 }
+
 function sfm_ErrorDisplayHandler() {
     this.msgdisplay = new AlertMsgDisplayer();
     this.EnableOnPageDisplay = edh_EnableOnPageDisplay;
@@ -137,13 +140,16 @@ function sfm_ErrorDisplayHandler() {
     this.all_msgs = new Array();
     this.clear_msgs = edh_clear_msgs;
 }
+
 function edh_clear_msgs() {
     this.msgdisplay.clearmsg(this.all_msgs);
     this.all_msgs = new Array();
 }
+
 function edh_FinalShowMsg() {
     this.msgdisplay.showmsg(this.all_msgs);
 }
+
 function edh_EnableOnPageDisplay(single_box) {
     if (true == single_box) {
         this.msgdisplay = new SingleBoxErrorDisplay();
@@ -152,6 +158,7 @@ function edh_EnableOnPageDisplay(single_box) {
         this.msgdisplay = new DivMsgDisplayer();
     }
 }
+
 function edh_ShowMsg(msg, input_element) {
 
     var objmsg = new Array();
@@ -159,13 +166,16 @@ function edh_ShowMsg(msg, input_element) {
     objmsg["msg"] = msg;
     this.all_msgs.push(objmsg);
 }
+
 function AlertMsgDisplayer() {
     this.showmsg = alert_showmsg;
     this.clearmsg = alert_clearmsg;
 }
+
 function alert_clearmsg(msgs) {
 
 }
+
 function alert_showmsg(msgs) {
     var whole_msg = "";
     var first_elmnt = null;
@@ -182,9 +192,11 @@ function alert_showmsg(msgs) {
         sfm_set_focus(first_elmnt);
     }
 }
+
 function sfm_show_error_msg(msg, input_elmt) {
     document.error_disp_handler.ShowMsg(msg, input_elmt);
 }
+
 function SingleBoxErrorDisplay() {
     this.showmsg = sb_div_showmsg;
     this.clearmsg = sb_div_clearmsg;
@@ -204,6 +216,7 @@ function sb_div_showmsg(msgs) {
     var divname = form_error_div_name(msgs);
     show_div_msg(divname, whole_msg);
 }
+
 function form_error_div_name(msgs) {
     var input_element = null;
 
@@ -221,16 +234,19 @@ function form_error_div_name(msgs) {
 
     return divname;
 }
+
 function DivMsgDisplayer() {
     this.showmsg = div_showmsg;
     this.clearmsg = div_clearmsg;
 }
+
 function div_clearmsg(msgs) {
     for (var m in msgs) {
         var divname = element_div_name(msgs[m]["input_element"]);
         show_div_msg(divname, "");
     }
 }
+
 function element_div_name(input_element) {
     var divname = input_element.form._sfm_form_name + "_" +
         input_element.name + "_errorloc";
@@ -239,6 +255,7 @@ function element_div_name(input_element) {
 
     return divname;
 }
+
 function div_showmsg(msgs) {
     var whole_msg;
     var first_elmnt = null;
@@ -253,6 +270,7 @@ function div_showmsg(msgs) {
         sfm_set_focus(first_elmnt);
     }
 }
+
 function show_div_msg(divname, msgstring) {
     if (divname.length <= 0) return false;
 
@@ -289,6 +307,7 @@ function ValidationDesc(inputitem, desc, error, condition) {
     this.condition = condition;
     this.validate = vdesc_validate;
 }
+
 function vdesc_validate() {
     if (this.condition != null) {
         if (!eval(this.condition)) {
@@ -304,6 +323,7 @@ function vdesc_validate() {
     }
     return true;
 }
+
 function ValidationSet(inputitem, msgs_together) {
     this.vSet = new Array();
     this.add = add_validationdesc;
@@ -311,10 +331,12 @@ function ValidationSet(inputitem, msgs_together) {
     this.itemobj = inputitem;
     this.msgs_together = msgs_together;
 }
+
 function add_validationdesc(desc, error, condition) {
     this.vSet[this.vSet.length] =
         new ValidationDesc(this.itemobj, desc, error, condition);
 }
+
 function vset_validate() {
     var bRet = true;
     for (var itr = 0; itr < this.vSet.length; itr++) {
@@ -325,6 +347,7 @@ function vset_validate() {
     }
     return bRet;
 }
+
 function validateEmail(email) {
     var splitted = email.match("^(.+)@(.+)$");
     if (splitted == null) return false;
@@ -368,6 +391,7 @@ function IsCheckSelected(objValue, chkValue) {
 
     return selected;
 }
+
 function TestDontSelectChk(objValue, chkValue, strError) {
     var pass = true;
     pass = IsCheckSelected(objValue, chkValue) ? false : true;
@@ -381,6 +405,7 @@ function TestDontSelectChk(objValue, chkValue, strError) {
     }
     return pass;
 }
+
 function TestShouldSelectChk(objValue, chkValue, strError) {
     var pass = true;
 
@@ -395,6 +420,7 @@ function TestShouldSelectChk(objValue, chkValue, strError) {
     }
     return pass;
 }
+
 function TestRequiredInput(objValue, strError) {
     var ret = true;
     var val = objValue.value;
@@ -408,6 +434,7 @@ function TestRequiredInput(objValue, strError) {
     }//if 
     return ret;
 }
+
 function TestMaxLen(objValue, strMaxLen, strError) {
     var ret = true;
     if (eval(objValue.value.length) > eval(strMaxLen)) {
@@ -419,6 +446,7 @@ function TestMaxLen(objValue, strMaxLen, strError) {
     }//if 
     return ret;
 }
+
 function TestMinLen(objValue, strMinLen, strError) {
     var ret = true;
     if (eval(objValue.value.length) < eval(strMinLen)) {
@@ -430,6 +458,7 @@ function TestMinLen(objValue, strMinLen, strError) {
     }//if 
     return ret;
 }
+
 function TestInputType(objValue, strRegExp, strError, strDefaultError) {
     var ret = true;
 
@@ -443,6 +472,7 @@ function TestInputType(objValue, strRegExp, strError, strDefaultError) {
     }//if 
     return ret;
 }
+
 function TestEmail(objValue, strError) {
     var ret = true;
     if (objValue.value.length > 0 && !validateEmail(objValue.value)) {
@@ -454,6 +484,7 @@ function TestEmail(objValue, strError) {
     }//if
     return ret;
 }
+
 function TestLessThan(objValue, strLessThan, strError) {
     var ret = true;
     if (isNaN(objValue.value)) {
@@ -469,6 +500,7 @@ function TestLessThan(objValue, strLessThan, strError) {
     }//if
     return ret;
 }
+
 function TestGreaterThan(objValue, strGreaterThan, strError) {
     var ret = true;
     if (isNaN(objValue.value)) {
@@ -484,6 +516,7 @@ function TestGreaterThan(objValue, strGreaterThan, strError) {
     }//if
     return ret;
 }
+
 function TestRegExp(objValue, strRegExp, strError) {
     var ret = true;
     if (objValue.value.length > 0 && !objValue.value.match(strRegExp)) {
@@ -495,6 +528,7 @@ function TestRegExp(objValue, strRegExp, strError) {
     }//if 
     return ret;
 }
+
 function TestDontSelect(objValue, dont_sel_index, strError) {
     var ret = true;
     if (objValue.selectedIndex == null) {
@@ -510,6 +544,7 @@ function TestDontSelect(objValue, dont_sel_index, strError) {
     }
     return ret;
 }
+
 function TestSelectOneRadio(objValue, strError) {
     var objradio = objValue.form.elements[objValue.name];
     var one_selected = false;
@@ -542,110 +577,94 @@ function validateInput(strValidateStr, objValue, strError) {
     }
     switch (command) {
         case "req":
-        case "required":
-        {
+        case "required": {
             ret = TestRequiredInput(objValue, strError)
             break;
         }//case required
         case "maxlength":
-        case "maxlen":
-        {
+        case "maxlen": {
             ret = TestMaxLen(objValue, cmdvalue, strError)
             break;
         }//case maxlen
         case "minlength":
-        case "minlen":
-        {
+        case "minlen": {
             ret = TestMinLen(objValue, cmdvalue, strError)
             break;
         }//case minlen
         case "alnum":
-        case "alphanumeric":
-        {
+        case "alphanumeric": {
             ret = TestInputType(objValue, "[^A-Za-z0-9]", strError,
-                    objValue.name + ": Only alpha-numeric characters allowed ");
+                objValue.name + ": Only alpha-numeric characters allowed ");
             break;
         }
         case "alnum_s":
-        case "alphanumeric_space":
-        {
+        case "alphanumeric_space": {
             ret = TestInputType(objValue, "[^A-Za-z0-9\\s]", strError,
-                    objValue.name + ": Only alpha-numeric characters and space allowed ");
+                objValue.name + ": Only alpha-numeric characters and space allowed ");
             break;
         }
         case "num":
-        case "numeric":
-        {
+        case "numeric": {
             ret = TestInputType(objValue, "[^0-9]", strError,
-                    objValue.name + ": Only digits allowed ");
+                objValue.name + ": Only digits allowed ");
             break;
         }
         case "dec":
-        case "decimal":
-        {
+        case "decimal": {
             ret = TestInputType(objValue, "[^0-9\.]", strError,
-                    objValue.name + ": Only numbers allowed ");
+                objValue.name + ": Only numbers allowed ");
             break;
         }
         case "alphabetic":
-        case "alpha":
-        {
+        case "alpha": {
             ret = TestInputType(objValue, "[^A-Za-z]", strError,
-                    objValue.name + ": Only alphabetic characters allowed ");
+                objValue.name + ": Only alphabetic characters allowed ");
             break;
         }
         case "alphabetic_space":
-        case "alpha_s":
-        {
+        case "alpha_s": {
             ret = TestInputType(objValue, "[^A-Za-z\\s]", strError,
-                    objValue.name + ": Only alphabetic characters and space allowed ");
+                objValue.name + ": Only alphabetic characters and space allowed ");
             break;
         }
-        case "email":
-        {
+        case "email": {
             ret = TestEmail(objValue, strError);
             break;
         }
         case "lt":
-        case "lessthan":
-        {
+        case "lessthan": {
             ret = TestLessThan(objValue, cmdvalue, strError);
             break;
         }
         case "gt":
-        case "greaterthan":
-        {
+        case "greaterthan": {
             ret = TestGreaterThan(objValue, cmdvalue, strError);
             break;
         }//case greaterthan
-        case "regexp":
-        {
+        case "regexp": {
             ret = TestRegExp(objValue, cmdvalue, strError);
             break;
         }
-        case "dontselect":
-        {
+        case "dontselect": {
             ret = TestDontSelect(objValue, cmdvalue, strError)
             break;
         }
-        case "dontselectchk":
-        {
+        case "dontselectchk": {
             ret = TestDontSelectChk(objValue, cmdvalue, strError)
             break;
         }
-        case "shouldselchk":
-        {
+        case "shouldselchk": {
             ret = TestShouldSelectChk(objValue, cmdvalue, strError)
             break;
         }
-        case "selone_radio":
-        {
+        case "selone_radio": {
             ret = TestSelectOneRadio(objValue, strError);
             break;
         }
     }//switch 
     return ret;
 }
+
 function VWZ_IsListItemSelected(listname, value) {
     for (var i = 0; i < listname.options.length; i++) {
         if (listname.options[i].selected == true &&
@@ -655,6 +674,7 @@ function VWZ_IsListItemSelected(listname, value) {
     }
     return false;
 }
+
 function VWZ_IsChecked(objcheck, value) {
     if (objcheck.length) {
         for (var c = 0; c < objcheck.length; c++) {
@@ -671,6 +691,7 @@ function VWZ_IsChecked(objcheck, value) {
     }
     return false;
 }
+
 /*
  Copyright (C) 2003-2009 JavaScript-Coder.com . All rights reserved.
  */

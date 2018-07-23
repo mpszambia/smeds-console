@@ -17,6 +17,7 @@
     <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
     <script Language="javascript">
         alertPath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
+
         function ProcessForm() {
             if (!top.opener) {
                 window.close();

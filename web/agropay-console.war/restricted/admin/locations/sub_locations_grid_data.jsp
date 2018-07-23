@@ -18,8 +18,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     // define variables from incoming columnValuesArray
@@ -50,12 +50,12 @@
     try {
         if (searching) {
             String searchValue = request.getParameter("searchValue");
-            if(locationType.equalsIgnoreCase("0")){
+            if (locationType.equalsIgnoreCase("0")) {
                 locations = ConsoleApplicationCore.getInstance().getLocationResource().getAllLocations().getPayload().getValues();
-            }else{
+            } else {
                 locations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(locationType).getPayload().getValues();
             }
-        }else{
+        } else {
             locations = ConsoleApplicationCore.getInstance().getLocationResource().getAllLocations().getPayload().getValues();
         }
 
@@ -80,7 +80,7 @@
             }
 
 
-            isActive = loc.isActive()?"Active":"Inactive";
+            isActive = loc.isActive() ? "Active" : "Inactive";
             out.println("<row id='" + locationId + "'>");
             out.println("<cell>");
             out.println(numbers);

@@ -37,7 +37,7 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         Role role = currentUser.getRole();
         Boolean global = false;
-        if(role.getRoleType()== RoleType.ADMIN){
+        if (role.getRoleType() == RoleType.ADMIN) {
             global = true;
         }
         pageContext.setAttribute("movementType", StockMovementType.ADDITION.getType());
@@ -54,7 +54,7 @@
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
     <form method="POST" action="#" name="stockAdditionForm" id="stockAdditionForm" class="mpsform">
         <input type="hidden" name="stockMovementType" id="stockMovementType" value="${movementType}"/>
-        <input type="hidden" name="organizationId"  id="organizationId" value="${currentUser.organizationId}"/>
+        <input type="hidden" name="organizationId" id="organizationId" value="${currentUser.organizationId}"/>
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <%--start form here--%>
         <%--place toolbar here--%>
@@ -115,7 +115,8 @@
                                             <option value="" selected></option>
                                             <c:forEach items="${productResultSet.rows}" var="inputsData">
                                                 <option
-                                                        value="${inputsData.inputId}">${inputsData.typeName} | ${inputsData.inputName}</option>
+                                                        value="${inputsData.inputId}">${inputsData.typeName}
+                                                    | ${inputsData.inputName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -150,7 +151,7 @@
                                         where l.parentOrganizationId = ?
                                         and o.organizationId = l.parentOrganizationId
                                         order by l.locationName
-                                        <sql:param value="${currentUser.organizationId}" />
+                                        <sql:param value="${currentUser.organizationId}"/>
                                     </sql:query>
                                     <td width="60%">
                                         <select id="destinationId" name="destinationId" size="1" tabindex="2"
@@ -158,7 +159,8 @@
                                             <option value="" selected></option>
                                             <c:forEach items="${transferToResultSet.rows}" var="locationsData">
                                                 <option
-                                                        value="${locationsData.locationId}">${locationsData.organizationCode} | ${locationsData.locationName}</option>
+                                                        value="${locationsData.locationId}">${locationsData.organizationCode}
+                                                    | ${locationsData.locationName}</option>
                                             </c:forEach>
                                         </select>
                                     </td>
@@ -176,7 +178,7 @@
                                                maxlength="9"
                                                onfocus="highlight(event);"
                                                onkeyup="showToolBarItem('btnSave');"
-                                                />
+                                        />
                                     </td>
                                 </tr>
                             </table>
@@ -191,12 +193,12 @@
 </body>
 <script>
 
-    function setUOM(){
+    function setUOM() {
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var productId;
         productId = document.getElementById("productId").value;
-        var url = "<c:url value="actions/retrieve_product_details_data.jsp"/>?&productId="+productId;
+        var url = "<c:url value="actions/retrieve_product_details_data.jsp"/>?&productId=" + productId;
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -211,15 +213,15 @@
                         //update successful, refresh satellite grid
                         var uoms = JSON.parse(json);
                         var arr = [];
-                        for(var x in uoms){
+                        for (var x in uoms) {
                             arr.push(uoms[x]);
                         }
                         var arrayLength = arr.length;
                         for (var i = 0; i < arrayLength; i++) {
                             var uomText = document.getElementById("uom");
-                            uomText.innerHTML = arr[i].uom+" Received:";
+                            uomText.innerHTML = arr[i].uom + " Received:";
                         }
-                    }else{
+                    } else {
                         //not successful with update, notify user
                     }
                 }
@@ -229,7 +231,7 @@
         ajaxRequest.send(null);
     }
 
-    function setTransferToName(field){
+    function setTransferToName(field) {
         /*var transferTofield = document.getElementById("destinationId");
         transferTofield.value = field.options[field.selectedIndex].text;*/
     }
@@ -372,10 +374,10 @@
     }
 
 
-    function submitFormAjax(){
+    function submitFormAjax() {
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
-        var a,b, productId, d, e, f;
+        var a, b, productId, d, e, f;
         a = document.getElementById("createdBy").value;
         b = document.getElementById("organizationId").value;
         productId = document.getElementById("productId").value;
@@ -384,7 +386,7 @@
         f = document.getElementById("destinationId").value;
         //productId also contains the uom
 
-        var url = "<c:url value="actions/actionSaveStockAddition.jsp"/>?a="+a+"&b=" + b+"&c="+productId+"&d="+d+"&e="+e+"&f="+f;
+        var url = "<c:url value="actions/actionSaveStockAddition.jsp"/>?a=" + a + "&b=" + b + "&c=" + productId + "&d=" + d + "&e=" + e + "&f=" + f;
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -459,7 +461,6 @@
         frmValidator = new Validator("stockAdditionForm");
         frmValidator.EnableMsgsTogether();
     }
-
 
 
     var frmValidator;

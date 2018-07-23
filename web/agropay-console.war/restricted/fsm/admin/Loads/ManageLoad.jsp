@@ -97,7 +97,7 @@
         String loadId = (request.getParameter("loadId"));
         Load load = ConsoleApplicationCore.getInstance().getLoadResource().getLoadById(loadId).getPayload();
         String loadNumber = load.getLoadNumber();
-        if(loadNumber==null|| loadNumber.length()<1){
+        if (loadNumber == null || loadNumber.length() < 1) {
             loadNumber = "Unassigned";
             addLoadNumber = true;
         }
@@ -131,7 +131,8 @@
             <table class="findercontexttable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr style="font: bold;" align="left">
                     <td rowspan="9" width="32" align="left" valign="top">
-                        <img src="<c:url value="/images/modIcons/package-check.png"/>" width="32" height="32" border="0"><br>
+                        <img src="<c:url value="/images/modIcons/package-check.png"/>" width="32" height="32"
+                             border="0"><br>
                     </td>
                     <td>Load Number:</td>
                     <td>
@@ -149,32 +150,32 @@
 
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Customer Name:</td>
+                    <td>&nbsp;&nbsp;Customer Name:</td>
                     <td>${load.order.customer.customerName}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Shipment Number:</td>
+                    <td>&nbsp;&nbsp;Shipment Number:</td>
                     <td>${load.shipmentNumber}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Order Number:</td>
+                    <td>&nbsp;&nbsp;Order Number:</td>
                     <td>${load.order.orderNumber}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Load Status:</td>
+                    <td>&nbsp;&nbsp;Load Status:</td>
                     <td>${load.loadStatus.status}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Delivery Type:</td>
+                    <td>&nbsp;&nbsp;Delivery Type:</td>
                     <td>${load.order.deliveryType.type}</td>
                     <td>&nbsp;</td>
                 </tr>
                 <tr align="left">
-                    <td >&nbsp;&nbsp;Region Of Delivery:</td>
+                    <td>&nbsp;&nbsp;Region Of Delivery:</td>
                     <td>${load.order.regionOfDelivery.regionName}</td>
                     <td>&nbsp;</td>
                 </tr>

@@ -20,13 +20,11 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long scheduleId = Long.valueOf(request.getParameter("scheduleId"));
         BankPaymentScheduleResource bankPaymentScheduleResource = ConsoleApplicationCore.getInstance().getBankPaymentScheduleResource();
-        RestResponse<Long> restResponse = bankPaymentScheduleResource.approvalGranted(scheduleId,currentUser.getUserId());
-        if(restResponse.isSuccess())
-        {
+        RestResponse<Long> restResponse = bankPaymentScheduleResource.approvalGranted(scheduleId, currentUser.getUserId());
+        if (restResponse.isSuccess()) {
             output = "0|Payment Schedule Authorized.";
-        }
-        else{
-            output = "4|"+restResponse.getMessage();
+        } else {
+            output = "4|" + restResponse.getMessage();
         }
 
     } catch (Exception ex) {

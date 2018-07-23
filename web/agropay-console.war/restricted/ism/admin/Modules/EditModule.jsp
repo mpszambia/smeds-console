@@ -39,6 +39,7 @@
                 parent.loadNoContext(contextUrl);
             }
         }
+
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");

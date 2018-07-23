@@ -23,7 +23,7 @@
     String output = "-4|Unknown error.";
 
     try {
-        Map<String,String> map = null;
+        Map<String, String> map = null;
         List<Map> jsonData = new ArrayList<Map>();
 
         Long organizationId = Long.valueOf(request.getParameter("organizationId"));
@@ -33,20 +33,20 @@
         //check service catalog
         AgroServicesResource agroServicesResource = ConsoleApplicationCore.getInstance().getAgroServicesResource();
         List<Service> agroServices = agroServicesResource.getAllAgroServicesByProvider(organizationId).getPayload().getValues();
-        for(Service agroService: agroServices){
-            if(agroService.getServicesType()==servicesType){
-                map = new HashMap<String,String>();
-                map.put("id",agroService.getAgroServiceId().toString());
-                map.put("name",agroService.getServiceName());
+        for (Service agroService : agroServices) {
+            if (agroService.getServicesType() == servicesType) {
+                map = new HashMap<String, String>();
+                map.put("id", agroService.getAgroServiceId().toString());
+                map.put("name", agroService.getServiceName());
                 jsonData.add(map);
             }
         }
 
         output = new Gson().toJson(jsonData);
-        output= "0|"+output;
+        output = "0|" + output;
 
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     System.out.println("output = " + output);

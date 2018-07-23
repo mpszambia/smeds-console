@@ -51,6 +51,7 @@
         dhxDataGridView.loadXML(qString);
 
     }
+
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }
@@ -58,6 +59,7 @@
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
     }
+
     function doOnRowSelected(rowID, celInd) {
         displayRegionOfDelivery(rowID);
     }

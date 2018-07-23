@@ -146,6 +146,7 @@
             }
             return el;
         }
+
         /******************************************/
         function pick(selected) {
             var el = document.getElementById(selected);
@@ -164,6 +165,7 @@
 
 
         var loadedfully = false;
+
         /******************************************/
         function fResize() {
             if (loadedfully) {
@@ -299,301 +301,301 @@ and eod_date = '${runDate}'
     ${locationConstraint}
 </sql:query>
 <form action="" name="form1">
-<table class="tblHeader" width="100%" id="ListHeader" border="0" cellspacing="0" cellpadding="0">
-    <tr class="tblHeader">
-        <td align="left"><b>${location} Summary</td>
-    </tr>
-</table>
-<div id="divBody" style="position:static; overflow:auto; height:0; width:100%; border: 0; margin: 0;">
-<c:forEach items="${openingBalanceQuery.rows}" var="openingBalanceData">
-    <c:set var="OpeningBalance" value="${openingBalanceData.OpeningBalance}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty OpeningBalance || OpeningBalance<1}">
-    <c:set var="OpeningBalance" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="OPENING-BALANCE" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('OPENING-BALANCE','${OpeningBalance}');">
-                    <td width="100%" colspan="2">
-                        <b>Opening Balance</b>
-                    </td>
-                </tr>
-                <tr style="background:#ffffff;">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
-                    </td>
-                    <td align="right" width="50%">
-                        &nbsp;<fmt:formatNumber
-                            type="currency"
-                            currencySymbol="K" value="${OpeningBalance}"/>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<c:forEach items="${transferInQuery.rows}" var="vaultInData">
-    <c:set var="VaultIn" value="${vaultInData.vaultIn}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty VaultIn}">
-    <c:set var="VaultIn" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<br>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="TRANSFERS-IN" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('TRANSFERS-IN','${VaultIn}');">
-                    <td width="90%" colspan="2">
-                        <b>Transfers-In</b>
-                    </td>
-                </tr>
-                <tr style="background:#ffffff;">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
-                    </td>
-                    <td align="right" width="50%">
-                        &nbsp;<fmt:formatNumber type="currency"
-                                                currencySymbol="K"
-                                                value="${VaultIn}"/>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<c:forEach items="${cashInQuery.rows}" var="cashInData">
-    <c:set var="CashInTotal" value="${cashInData.CashInTotal}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty CashInTotal}">
-    <c:set var="CashInTotal" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<br>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="CASH-IN" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('CASH-IN','${CashInTotal}');">
-                    <td width="90%" colspan="2">
-                        <b>Client Cash-In</b>
-                    </td>
-                </tr>
-                <tr style="background:#ffffff;">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
-                    </td>
-                    <td align="right" width="50%">
-                        &nbsp;K<fmt:formatNumber minFractionDigits="${fractions}" value="${CashInTotal}"/>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<c:forEach items="${cashOutQuery.rows}" var="cashOutData">
-    <c:set var="CashOutTotal" value="${cashOutData.CashOutTotal}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty CashOutTotal}">
-    <c:set var="CashOutTotal" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<br>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="CASH-OUT" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('CASH-OUT','${CashOutTotal}');">
-                    <td width="90%" colspan="2">
-                        <b>Client Cash-Out</b>
-                    </td>
-                </tr>
-                <tr style="background:#ffffff;">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
-                    </td>
-                    <td align="left" width="50%">
-                        &nbsp;-K<fmt:formatNumber minFractionDigits="${fractions}" value="${CashOutTotal}"/>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<c:forEach items="${reversalsQuery.rows}" var="reversalsData">
-    <c:set var="ReversalsTotal" value="${reversalsData.reversals}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty ReversalsTotal}">
-    <c:set var="ReversalsTotal" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<br>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="REVERSALS" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('REVERSALS','${ReversalsTotal}');">
-                    <td width="90%" colspan="2">
-                        <b>Reversals</b>
-                    </td>
-                </tr>
-                <tr style="background:#ffffff;">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
-                    </td>
-                    <td align="left" width="50%">
-                        &nbsp;-K<fmt:formatNumber minFractionDigits="${fractions}" value="${ReversalsTotal}"/>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<c:forEach items="${transferOutQuery.rows}" var="vaultOutData">
-    <c:set var="VaultOut" value="${vaultOutData.vaultOut}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty VaultOut}">
-    <c:set var="VaultOut" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<br>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="TRANSFERS-OUT" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('TRANSFERS-OUT','${VaultOut}');">
-                    <td width="90%" colspan="2">
-                        <b>Transfers-Out</b>
-                    </td>
-                </tr>
-                <tr style="background:#ffffff;">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
-                    </td>
-                    <td width="50%">
-                        &nbsp;-K<fmt:formatNumber minFractionDigits="${fractions}" value="${VaultOut}"/>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<c:forEach items="${closingBalanceQuery.rows}" var="closingBalanceData">
-    <c:set var="ClosingBalance" value="${closingBalanceData.ClosingBalance}"/>
-    <c:set var="closingDifference" value="${closingBalanceData.adjustmentAmount}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:forEach items="${closingBalanceEODQuery.rows}" var="closingBalanceEODData">
-    <c:set var="confirmedAmount" value="${closingBalanceEODData.cash_actual_amount}"/>
-    <c:set var="eodAmount" value="${closingBalanceEODData.eod_total_amount}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:forEach items="${availableCashQuery.rows}" var="availableCashData">
-    <c:set var="AvailableCash" value="${availableCashData.AvailableCash}"/>
-    <c:set var="fractions" value="0"/>
-</c:forEach>
-<c:if test="${empty AvailableCash || AvailableCash<1}">
-    <c:set var="AvailableCash" value="0.00"/>
-    <c:set var="fractions" value="2"/>
-</c:if>
-<br>
-<table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
-    <tr>
-        <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                <tr id="CLOSING-BALANCE" title="click to view this figure" align="left" class="nameoff"
-                    onclick="displayTotals('CLOSING-BALANCE','${AvailableCash}');">
-                    <td width="90%" colspan="2">
-                        <b>Closing Balance</b>
-                    </td>
-                </tr>
-                <tr bgcolor="#FFFFFF">
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Expected:
-                    </td>
-                    <c:choose>
-                        <c:when test="${empty eodAmount}">
-                            <c:set var="eodAmount" value="${AvailableCash}"/>
-                        </c:when>
-                    </c:choose>
-                    <td align="right" width="50%">
-                        &nbsp;K<fmt:formatNumber minFractionDigits="${fractions}" value="${eodAmount}"/>
-                    </td>
-                </tr>
-                <c:if test="${! empty confirmedAmount }">
-                    <tr bgcolor="#FFFFFF">
-                        <td width="50%">
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Confirmed:
-                        </td>
-                        <td align="right" width="50%">
-                            &nbsp;K<fmt:formatNumber value="${confirmedAmount}"/>
-                        </td>
-                    </tr>
-                </c:if>
-                <c:if test="${! empty confirmedAmount }">
-                    <c:choose>
-                        <c:when test="${closingDifference<0}">
-                            <tr style="background-color:#ffabab;">
-                        </c:when>
-                        <c:when test="${closingDifference>0}">
-                            <tr style="background-color:#c7fab3;">
-                        </c:when>
-                        <c:otherwise>
-                            <tr style="background-color:#ffffff;">
-                        </c:otherwise>
-                    </c:choose>
-                    <td width="50%">
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Adjustment:
-                    </td>
-                    <c:set var="digits" value="0"/>
-                    <c:if test="${closingDifference==0}">
-                        <c:set var="digits" value="2"/>
-                    </c:if>
-                    <td align="right" width="50%">
-                        &nbsp;K<fmt:formatNumber minFractionDigits="${digits}" value="${closingDifference}"/>
-                    </td>
-                    </tr>
-                </c:if>
-            </table>
-        </td>
-    </tr>
-</table>
-</div>
-<div id="divFooter" height="25" style="display:none;width:100%">
-    <table width="100%" height="1" border="0" cellspacing="0" cellpadding="0" style="border-top:1px gray solid">
-        <tr>
-            <td>
-                <table id=toolbar cellspacing="0" width="100%">
-                    <tr>
-                        <td align="center">
-                            <table cellspacing="0" width="100%">
-                                <tr>
-                                    <td width="8" height="25" class="ToolBarButtons"></td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </td>
+    <table class="tblHeader" width="100%" id="ListHeader" border="0" cellspacing="0" cellpadding="0">
+        <tr class="tblHeader">
+            <td align="left"><b>${location} Summary</td>
         </tr>
     </table>
-</div>
+    <div id="divBody" style="position:static; overflow:auto; height:0; width:100%; border: 0; margin: 0;">
+        <c:forEach items="${openingBalanceQuery.rows}" var="openingBalanceData">
+            <c:set var="OpeningBalance" value="${openingBalanceData.OpeningBalance}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty OpeningBalance || OpeningBalance<1}">
+            <c:set var="OpeningBalance" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="OPENING-BALANCE" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('OPENING-BALANCE','${OpeningBalance}');">
+                            <td width="100%" colspan="2">
+                                <b>Opening Balance</b>
+                            </td>
+                        </tr>
+                        <tr style="background:#ffffff;">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
+                            </td>
+                            <td align="right" width="50%">
+                                &nbsp;<fmt:formatNumber
+                                    type="currency"
+                                    currencySymbol="K" value="${OpeningBalance}"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <c:forEach items="${transferInQuery.rows}" var="vaultInData">
+            <c:set var="VaultIn" value="${vaultInData.vaultIn}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty VaultIn}">
+            <c:set var="VaultIn" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <br>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="TRANSFERS-IN" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('TRANSFERS-IN','${VaultIn}');">
+                            <td width="90%" colspan="2">
+                                <b>Transfers-In</b>
+                            </td>
+                        </tr>
+                        <tr style="background:#ffffff;">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
+                            </td>
+                            <td align="right" width="50%">
+                                &nbsp;<fmt:formatNumber type="currency"
+                                                        currencySymbol="K"
+                                                        value="${VaultIn}"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <c:forEach items="${cashInQuery.rows}" var="cashInData">
+            <c:set var="CashInTotal" value="${cashInData.CashInTotal}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty CashInTotal}">
+            <c:set var="CashInTotal" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <br>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="CASH-IN" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('CASH-IN','${CashInTotal}');">
+                            <td width="90%" colspan="2">
+                                <b>Client Cash-In</b>
+                            </td>
+                        </tr>
+                        <tr style="background:#ffffff;">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
+                            </td>
+                            <td align="right" width="50%">
+                                &nbsp;K<fmt:formatNumber minFractionDigits="${fractions}" value="${CashInTotal}"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <c:forEach items="${cashOutQuery.rows}" var="cashOutData">
+            <c:set var="CashOutTotal" value="${cashOutData.CashOutTotal}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty CashOutTotal}">
+            <c:set var="CashOutTotal" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <br>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="CASH-OUT" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('CASH-OUT','${CashOutTotal}');">
+                            <td width="90%" colspan="2">
+                                <b>Client Cash-Out</b>
+                            </td>
+                        </tr>
+                        <tr style="background:#ffffff;">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
+                            </td>
+                            <td align="left" width="50%">
+                                &nbsp;-K<fmt:formatNumber minFractionDigits="${fractions}" value="${CashOutTotal}"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <c:forEach items="${reversalsQuery.rows}" var="reversalsData">
+            <c:set var="ReversalsTotal" value="${reversalsData.reversals}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty ReversalsTotal}">
+            <c:set var="ReversalsTotal" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <br>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="REVERSALS" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('REVERSALS','${ReversalsTotal}');">
+                            <td width="90%" colspan="2">
+                                <b>Reversals</b>
+                            </td>
+                        </tr>
+                        <tr style="background:#ffffff;">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
+                            </td>
+                            <td align="left" width="50%">
+                                &nbsp;-K<fmt:formatNumber minFractionDigits="${fractions}" value="${ReversalsTotal}"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <c:forEach items="${transferOutQuery.rows}" var="vaultOutData">
+            <c:set var="VaultOut" value="${vaultOutData.vaultOut}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty VaultOut}">
+            <c:set var="VaultOut" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <br>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="TRANSFERS-OUT" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('TRANSFERS-OUT','${VaultOut}');">
+                            <td width="90%" colspan="2">
+                                <b>Transfers-Out</b>
+                            </td>
+                        </tr>
+                        <tr style="background:#ffffff;">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Amount:
+                            </td>
+                            <td width="50%">
+                                &nbsp;-K<fmt:formatNumber minFractionDigits="${fractions}" value="${VaultOut}"/>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <c:forEach items="${closingBalanceQuery.rows}" var="closingBalanceData">
+            <c:set var="ClosingBalance" value="${closingBalanceData.ClosingBalance}"/>
+            <c:set var="closingDifference" value="${closingBalanceData.adjustmentAmount}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:forEach items="${closingBalanceEODQuery.rows}" var="closingBalanceEODData">
+            <c:set var="confirmedAmount" value="${closingBalanceEODData.cash_actual_amount}"/>
+            <c:set var="eodAmount" value="${closingBalanceEODData.eod_total_amount}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:forEach items="${availableCashQuery.rows}" var="availableCashData">
+            <c:set var="AvailableCash" value="${availableCashData.AvailableCash}"/>
+            <c:set var="fractions" value="0"/>
+        </c:forEach>
+        <c:if test="${empty AvailableCash || AvailableCash<1}">
+            <c:set var="AvailableCash" value="0.00"/>
+            <c:set var="fractions" value="2"/>
+        </c:if>
+        <br>
+        <table class="tableoff" align="center" width="100%" cellspacing="1" cellpadding="0" border="0">
+            <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr id="CLOSING-BALANCE" title="click to view this figure" align="left" class="nameoff"
+                            onclick="displayTotals('CLOSING-BALANCE','${AvailableCash}');">
+                            <td width="90%" colspan="2">
+                                <b>Closing Balance</b>
+                            </td>
+                        </tr>
+                        <tr bgcolor="#FFFFFF">
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Expected:
+                            </td>
+                            <c:choose>
+                                <c:when test="${empty eodAmount}">
+                                    <c:set var="eodAmount" value="${AvailableCash}"/>
+                                </c:when>
+                            </c:choose>
+                            <td align="right" width="50%">
+                                &nbsp;K<fmt:formatNumber minFractionDigits="${fractions}" value="${eodAmount}"/>
+                            </td>
+                        </tr>
+                        <c:if test="${! empty confirmedAmount }">
+                            <tr bgcolor="#FFFFFF">
+                                <td width="50%">
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Confirmed:
+                                </td>
+                                <td align="right" width="50%">
+                                    &nbsp;K<fmt:formatNumber value="${confirmedAmount}"/>
+                                </td>
+                            </tr>
+                        </c:if>
+                        <c:if test="${! empty confirmedAmount }">
+                            <c:choose>
+                                <c:when test="${closingDifference<0}">
+                                    <tr style="background-color:#ffabab;">
+                                </c:when>
+                                <c:when test="${closingDifference>0}">
+                                    <tr style="background-color:#c7fab3;">
+                                </c:when>
+                                <c:otherwise>
+                                    <tr style="background-color:#ffffff;">
+                                </c:otherwise>
+                            </c:choose>
+                            <td width="50%">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Adjustment:
+                            </td>
+                            <c:set var="digits" value="0"/>
+                            <c:if test="${closingDifference==0}">
+                                <c:set var="digits" value="2"/>
+                            </c:if>
+                            <td align="right" width="50%">
+                                &nbsp;K<fmt:formatNumber minFractionDigits="${digits}" value="${closingDifference}"/>
+                            </td>
+                            </tr>
+                        </c:if>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div id="divFooter" height="25" style="display:none;width:100%">
+        <table width="100%" height="1" border="0" cellspacing="0" cellpadding="0" style="border-top:1px gray solid">
+            <tr>
+                <td>
+                    <table id=toolbar cellspacing="0" width="100%">
+                        <tr>
+                            <td align="center">
+                                <table cellspacing="0" width="100%">
+                                    <tr>
+                                        <td width="8" height="25" class="ToolBarButtons"></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
 </form>
 
 <script>
@@ -637,6 +639,7 @@ and eod_date = '${runDate}'
         parent.document.getElementById("searchCriteria").value = selectedText;
         document.getElementById('frmSearch').submit();
     }
+
     <c:if test="${searching}">
     var select = document.getElementById("filterList");
     if (select) {

@@ -19,8 +19,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -56,15 +56,15 @@
                         " LEFT JOIN  contracts s " +
                         " ON s.contractId = rti.contractId " +
                         " LEFT JOIN  locations l " +
-                        " ON l.locationId = tt.locationId "+
-                        " WHERE rti.contractId = '"+ contractId+"'"+
+                        " ON l.locationId = tt.locationId " +
+                        " WHERE rti.contractId = '" + contractId + "'" +
                         " AND rti.transactionId = tt.transactionId ";
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt " +
-                " from ("+transactionsQuery+") as tbl ";
+                " from (" + transactionsQuery + ") as tbl ";
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -91,7 +91,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
         int quantity = 0;
         long transactionId, qty;
-        String ulast,ufirst,first, last, saleType,receiptNumber, locationName, terminalId, contractNumber;
+        String ulast, ufirst, first, last, saleType, receiptNumber, locationName, terminalId, contractNumber;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -140,7 +140,7 @@
             out.println(quantity);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(ufirst+" "+ulast);
+            out.println(ufirst + " " + ulast);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));

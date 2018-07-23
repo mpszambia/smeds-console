@@ -21,7 +21,7 @@
     try {
         UserResource userResource = ConsoleApplicationCore.getInstance().getUserResource();
         String compositeIdentifier = request.getParameter("moduleCode");
-        if(compositeIdentifier!=null && compositeIdentifier.contains("_")) {
+        if (compositeIdentifier != null && compositeIdentifier.contains("_")) {
             String[] values = compositeIdentifier.split("_");
             String moduleCode = values[0];
             Long moduleId = Long.valueOf(values[1]);
@@ -30,17 +30,17 @@
             Boolean register = Boolean.valueOf(request.getParameter("state"));
             RestResponse<Long> creationResponse = null;
             //register this provider on the scheme
-            boolean completed = userResource.updateUserPermission(moduleCode,moduleId, applicationCode,applicationId,targetUser.getUserId(),register, currentUser.getUserId());
-            if(completed) {
+            boolean completed = userResource.updateUserPermission(moduleCode, moduleId, applicationCode, applicationId, targetUser.getUserId(), register, currentUser.getUserId());
+            if (completed) {
                 output = "0|Success";
             } else {
                 //some disaster at the db end
-                output = "4|Failed to update permission" ;
+                output = "4|Failed to update permission";
             }
         }
 
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     out.print(output);

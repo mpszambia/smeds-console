@@ -24,6 +24,7 @@
         function showObject(obj) {
             obj.visibility = "visible";
         }
+
         function hideObject(obj) {
             obj.visibility = "hidden";
         }
@@ -65,6 +66,7 @@
         }
 
         function window
+
         .onload()
         {
             document.getElementById("divList").onscroll = new Function("ListHeader.style.marginLeft = -divList.scrollLeft");

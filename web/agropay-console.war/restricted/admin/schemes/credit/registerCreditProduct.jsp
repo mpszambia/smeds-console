@@ -91,7 +91,8 @@
                         Default Interest Rate:
                     </td>
                     <td align="left">
-                        <fmt:formatNumber type="percent" groupingUsed="#,##.##" value="${financialProduct.interestRate}"/>
+                        <fmt:formatNumber type="percent" groupingUsed="#,##.##"
+                                          value="${financialProduct.interestRate}"/>
                     </td>
                 </tr>
                 <tr>
@@ -136,17 +137,17 @@
     function onButtonClick(buttonId) {
         if (buttonId == 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
+        } else if (buttonId == 'btnRegister') {
             registerCreditOnScheme()
         } else if (buttonId == 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerCreditOnScheme(){
+    function registerCreditOnScheme() {
         var autoSubscribe = document.getElementById("autoSubscribe").checked;
         var schemeRate = document.getElementById("schemeRate").value;
-        var url = '<c:url value="actions/actionRegisterCreditOnScheme.jsp?contractId=${param.contractId}&productId=${param.productId}&autoSubscribe="/>'+autoSubscribe+'&schemeRate='+schemeRate;
+        var url = '<c:url value="actions/actionRegisterCreditOnScheme.jsp?contractId=${param.contractId}&productId=${param.productId}&autoSubscribe="/>' + autoSubscribe + '&schemeRate=' + schemeRate;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -155,13 +156,13 @@
                 response = response.trimAll();
                 var resultList = response.split('|');
                 parent.moduleProgressOff();
-               /* parent.refreshGrids();
-                parent.setupSchemeInputsGrid(true);*/
+                /* parent.refreshGrids();
+                 parent.setupSchemeInputsGrid(true);*/
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code==0) {
+                    if (code == 0) {
 
-                    }else{
+                    } else {
                         alert(resultList[1]);
                     }
                 }

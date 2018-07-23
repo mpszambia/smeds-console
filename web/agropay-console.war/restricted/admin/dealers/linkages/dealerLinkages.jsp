@@ -53,7 +53,8 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript"
+            src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
     <link rel="stylesheet" type="text/css"
@@ -66,8 +67,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_form.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+    <script type="text/javascript"
+            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
@@ -77,7 +80,7 @@
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxOrganizationsDataGridView, dhxLayout;
+        var dhxTabbar, applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -93,7 +96,7 @@
             setupAgentLinkagesDendogram(${param.agroDealerId});
         }
 
-        function setupAgentLinkagesDendogram(){
+        function setupAgentLinkagesDendogram() {
             dhxLayout = applicationLayout.cells("b").attachLayout("1C");
             var graphUrl = "<c:url value="dealerBusinessLinkagesDendogram.jsp?agroDealerId=${param.agroDealerId}"/>";
             dhxLayout.setSkin("dhx_skyblue");
@@ -103,12 +106,12 @@
 
         }
 
-        function setupOrganizationsGrid(agroDealerId){
-            var qString = "<c:url value="dealerPartnersGridData.jsp"/>?agroDealerId="+agroDealerId;
-            if(dhxOrganizationsDataGridView){
+        function setupOrganizationsGrid(agroDealerId) {
+            var qString = "<c:url value="dealerPartnersGridData.jsp"/>?agroDealerId=" + agroDealerId;
+            if (dhxOrganizationsDataGridView) {
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();
-            }else{
+            } else {
                 applicationLayout.cells("a").hideHeader();
                 applicationLayout.cells("a").setHeight(200);
                 //attach a grid to the layout
@@ -125,7 +128,7 @@
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(agroDealerId!=0) {
+            if (agroDealerId !== 0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
                 dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
                 dhxOrganizationsDataGridView.collapseAllGroups();
@@ -134,13 +137,13 @@
         }
 
         function dataLoadingEnded(grid_obj) {
-            if(dhxOrganizationsDataGridView.getRowsNum()>0) {
+            if (dhxOrganizationsDataGridView.getRowsNum() > 0) {
                 //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
             moduleProgressOff();
         }
 
-        function setupGridToolbar(){
+        function setupGridToolbar() {
 
             dhxToolbar = applicationLayout.cells("a").attachToolbar();
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -161,13 +164,13 @@
             }
         }
 
-        function displayAgentFarmers(agroDealerId){
+        function displayAgentFarmers(agroDealerId) {
 
-            var qString = "<c:url value="../dealerFarmersGridData.jsp"/>?agroDealerId="+agroDealerId;
-            if(dhxSatelliteDataGridView){
+            var qString = "<c:url value="../dealerFarmersGridData.jsp"/>?agroDealerId=" + agroDealerId;
+            if (dhxSatelliteDataGridView) {
                 //do nothing
                 dhxSatelliteDataGridView.clearAll();
-            }else{
+            } else {
                 dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
                 dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSatelliteDataGridView.setSkin("dhx_skyblue");
@@ -183,7 +186,7 @@
                  dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
                  dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
             }
-            if(agroDealerId!=0) {
+            if (agroDealerId != 0) {
                 dhxSatelliteDataGridView.loadXML(qString);
             }
         }
@@ -193,13 +196,13 @@
             displayLocationFSPGrid(${param.locationId})
         }
 
-        function displayLocationFSPGrid(locationId){
+        function displayLocationFSPGrid(locationId) {
 
-            var qString = "<c:url value="../locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-            if(dhxOrganizationsDataGridView){
+            var qString = "<c:url value="../locationServiceProvidersGridData.jsp"/>?locationId=" + locationId;
+            if (dhxOrganizationsDataGridView) {
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();
-            }else{
+            } else {
                 dhxOrganizationsDataGridView = new dhtmlXGridObject('fspGrid');
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
@@ -217,19 +220,19 @@
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(locationId!=0) {
+            if (locationId != 0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
             }
         }
 
 
-        function updateDealerBusinessLink(recipientId, columnId,state){
+        function updateDealerBusinessLink(recipientId, columnId, state) {
 
-            var url = "<c:url value="../actions/actionUpdateDealerBusinessLink.jsp"/>?agroDealerId=${param.agroDealerId}&recipientId="+recipientId+"&state="+state;
+            var url = "<c:url value="../actions/actionUpdateDealerBusinessLink.jsp"/>?agroDealerId=${param.agroDealerId}&recipientId=" + recipientId + "&state=" + state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function() {
+            ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trimAll();
@@ -240,7 +243,7 @@
                             //update successful, refresh satellite grid
                             moduleProgressOff();
                             reloadMe(${param.agroDealerId});
-                        }else{
+                        } else {
                             //not successful with update, notify user
                         }
                     }
@@ -251,21 +254,22 @@
         }
 
 
-        function clearSatelliteCheckBoxes(state){
-            dhxSatelliteDataGridView.forEachRow(function(id){
-                var cell = dhxSatelliteDataGridView.cells(id,5);
-                if (cell.isCheckbox()){
+        function clearSatelliteCheckBoxes(state) {
+            dhxSatelliteDataGridView.forEachRow(function (id) {
+                var cell = dhxSatelliteDataGridView.cells(id, 5);
+                if (cell.isCheckbox()) {
                     cell.setValue(state);
                 }
             });
         }
+
         /**
          *
          * @param rowID
          * @param cInd
          * @param state
          */
-        function doOnSatelliteCheck(rowID,cInd,state){
+        function doOnSatelliteCheck(rowID, cInd, state) {
 
         }
 
@@ -273,8 +277,8 @@
             dhtmlxWin.close();
         }
 
-        function createNewLocation(agroDealerId){
-            if(agroDealerId>0){
+        function createNewLocation(agroDealerId) {
+            if (agroDealerId > 0) {
                 //save this field
                 var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
                 var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -291,7 +295,7 @@
                             if (code == 0) {
                                 //update successful, refresh satellite grid
                                 reloadMe(agroDealerId);
-                            }else{
+                            } else {
                                 //not successful with update, notify user
                             }
                         }
@@ -302,24 +306,24 @@
                 ajaxRequest.send(null);
                 moduleProgressOn();
 
-            }else{
+            } else {
                 alert("Enter a value for this field.");
             }
         }
 
-        function reloadMe(agroDealerId){
+        function reloadMe(agroDealerId) {
             parent.displayDealerDetails(agroDealerId);
         }
 
-        function saveFieldValue(field){
+        function saveFieldValue(field) {
             var fieldValue = field.value;
             var fieldName = field.id;
-            if(fieldValue.length>0){
+            if (fieldValue.length > 0) {
                 disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
+                if (ifFieldValueChanged(field, "tempField")) {
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -333,9 +337,9 @@
                                 if (code == 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
+                                    updateHtmlField(field, newValue, "Html");
                                     //moduleProgressOff();
-                                }else{
+                                } else {
                                     //not successful with update, notify user
                                 }
                             }
@@ -343,7 +347,7 @@
                     };
                     ajaxRequest.open("GET", submitUrl, true);
                     ajaxRequest.send(null);
-                }else{
+                } else {
                     alert("Enter a value for this field.");
                 }
             }

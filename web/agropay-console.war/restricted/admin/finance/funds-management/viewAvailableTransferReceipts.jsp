@@ -124,7 +124,8 @@
                                         </tr>
                                         <tr>
                                             <td colspan="3" height="3" align="center" class="specialBottomLine">
-                                                &nbsp;</td>
+                                                &nbsp;
+                                            </td>
                                         </tr>
                                         <c:forEach items="${transferReceipts}" var="transferReceipt">
 
@@ -145,7 +146,8 @@
                                             <tr>
                                                     <%--<td colspan = "2" height="3" align="center"><img style="position:relative; top:-5px;" src="<c:url value="/images/PrintPreviewBlock.gif"/>" width="100%" height="3"></td>--%>
                                                 <td colspan="3" height="3" align="center" class="specialBottomLine">
-                                                    &nbsp;</td>
+                                                    &nbsp;
+                                                </td>
                                             </tr>
 
                                         </c:forEach>

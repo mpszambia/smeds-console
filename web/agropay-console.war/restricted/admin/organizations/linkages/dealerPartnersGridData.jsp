@@ -15,8 +15,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -36,11 +36,11 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String organizationsQuery = "SELECT * from organizations o where o.organizationType <> '"+OrganizationType.AGRO_DEALER.getType()+"'";
+        String organizationsQuery = "SELECT * from organizations o where o.organizationType <> '" + OrganizationType.AGRO_DEALER.getType() + "'";
         String userConstraint = "";
         organizationsQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
+        String sqlCount = "SELECT count(*) as cnt  FROM (" + organizationsQuery + ") as tbl";
 
         /*query for number of linkages this organization has*/
         String businessLinkQuery = "SELECT COUNT(*) as businessLinkCnt FROM contracts c " +
@@ -52,9 +52,9 @@
                 " WHERE c.contractorId = ? " +
                 " OR c.clientId = ? ";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
+        /*query for number of linkages that the agro-dealer is providing to an organization*/
         String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM contracts c " +
-                " WHERE c.contractorId = ? "+
+                " WHERE c.contractorId = ? " +
                 " AND c.clientId = ? ";
 
 
@@ -76,9 +76,9 @@
         organizationsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(organizationsQuery);
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         int businessLinkCnt = 0, contractCnt = 0, myLinkageCnt = 0;
-        String organizationName,creationTime;
+        String organizationName, creationTime;
         long organizationId = 0;
         OrganizationType type = null;
         String contextPath = application.getContextPath();
@@ -95,20 +95,20 @@
             businessLinkPreparedStatement.setLong(1, organizationId);
             businessLinkPreparedStatement.setLong(2, organizationId);
             countsResultSet = businessLinkPreparedStatement.executeQuery();
-            while(countsResultSet.next()){
+            while (countsResultSet.next()) {
                 businessLinkCnt = countsResultSet.getInt("businessLinkCnt");
             }
             contractPreparedStatement.setLong(1, organizationId);
             contractPreparedStatement.setLong(2, organizationId);
             countsResultSet = contractPreparedStatement.executeQuery();
-            while(countsResultSet.next()){
+            while (countsResultSet.next()) {
                 contractCnt = countsResultSet.getInt("contractCnt");
             }
 
             myLinkagePreparedStatement.setLong(1, myId);
-            myLinkagePreparedStatement.setLong(2,organizationId);
-            myLinkageResult =  myLinkagePreparedStatement.executeQuery();
-            while(myLinkageResult.next()){
+            myLinkagePreparedStatement.setLong(2, organizationId);
+            myLinkageResult = myLinkagePreparedStatement.executeQuery();
+            while (myLinkageResult.next()) {
                 myLinkageCnt = myLinkageResult.getInt("myLinkageCnt");
             }
 

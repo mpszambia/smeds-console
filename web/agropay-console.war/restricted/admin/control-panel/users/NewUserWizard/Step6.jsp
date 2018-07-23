@@ -9,7 +9,8 @@
 </c:if>
 
 <head>
-    <title>UtiliPay Payment Gateway - New User Registration Wizard <c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>UtiliPay Payment Gateway - New User Registration Wizard <c:forEach begin="1"
+                                                                              end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>BODY {
         border: 0;
@@ -22,8 +23,12 @@
         var alertpath = '<c:url value="/Dialogs/SystemDialog.jsp"/>';
 
         var assignedRoles = new Array();
+
         //      self.resizeTo(550,470);
-        function document.onkeydown() {
+        function document
+
+        .onkeydown()
+        {
             var ev = window.event;
             var key = ev.keyCode;
             var tag = ev.srcElement.tagName.toLowerCase();
@@ -35,9 +40,9 @@
         }
 
         function handleRole(element) {
-        <%--use an associative array to store selected roles--%>
+            <%--use an associative array to store selected roles--%>
             var id = element.value;
-	        assignedRoles = new Array();
+            assignedRoles = new Array();
             if (element.checked) {
                 assignedRoles["" + id + ""] = id;
             } else {
@@ -46,8 +51,8 @@
         }
 
         function next() {
-        <%--a=document.getElementById("profile").value;--%>
-        <%--clean up the empty values from assignedroles--%>
+            <%--a=document.getElementById("profile").value;--%>
+            <%--clean up the empty values from assignedroles--%>
 
             var roleId = null;
             var userRoles = "";
@@ -68,6 +73,7 @@
             var email = '<c:out value="${param.email}"/>';
             document.location.replace("Step6_defaultRole.jsp?profile=" + userRoles + "&email=" + email);
         }
+
         function closeWindow() {
             parent.closeWindow();
         }

@@ -17,8 +17,8 @@
 <%
     // set content type and xml tag
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Connection connection = null;
@@ -47,13 +47,13 @@
                 " AND ip.inputId = si.inputId " +
                 " AND it.typeId = ip.inputType " +
                 " AND o.organizationId = s.schemeOwnerId " +
-                " AND si.inputId = "+ productId;
+                " AND si.inputId = " + productId;
 
         String userConstraint = "";
         catalogQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+catalogQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + catalogQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -79,7 +79,7 @@
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(catalogQuery);
-        String inputName,schemeName, productType,uom, unitPrice="0",schemePrice = "0",allocationQty="0", schemeOwner;
+        String inputName, schemeName, productType, uom, unitPrice = "0", schemePrice = "0", allocationQty = "0", schemeOwner;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -122,7 +122,7 @@
             out.println(schemePrice);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(allocationQty+" "+uom);
+            out.println(allocationQty + " " + uom);
             out.println("</cell>");
             out.println("</row>");
         }

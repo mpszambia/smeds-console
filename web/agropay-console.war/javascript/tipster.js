@@ -1,5 +1,6 @@
 if (!document.layers && !document.all && !document.getElementById)
     event = "test"
+
 function showtip(current, e, text) {
 
     if (document.all || document.getElementById) {
@@ -22,6 +23,7 @@ function showtip(current, e, text) {
         document.tooltip.visibility = "show"
     }
 }
+
 function hidetip() {
     if (document.layers)
         document.tooltip.visibility = "hidden"

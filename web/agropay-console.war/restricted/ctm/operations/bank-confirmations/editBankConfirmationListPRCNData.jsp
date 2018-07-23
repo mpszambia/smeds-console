@@ -25,8 +25,8 @@
 <%
 
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Long bclId = Long.valueOf(request.getParameter("bclId"));
@@ -53,7 +53,7 @@
 
         RestResponse<DataTransferList<ProduceReceipt>> restResponse = produceReceiptResource.getBCLPrcns(bclId);
         List<ProduceReceipt> produceReceiptList = restResponse.getPayload().getValues();
-        if(restResponse.isSuccess()){
+        if (restResponse.isSuccess()) {
             produceReceiptList = restResponse.getPayload().getValues();
         }
 
@@ -96,8 +96,7 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
     }
 

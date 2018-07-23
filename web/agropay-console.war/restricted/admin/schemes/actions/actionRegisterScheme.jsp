@@ -25,8 +25,8 @@
         Double schemeCapital = Double.valueOf(request.getParameter("schemeCapital"));
         Long commodityId = Long.valueOf(request.getParameter("commodityId"));
 
-        RestResponse<Long> creationResponse =  schemeResource.create(schemeName,commodityId,schemeType,schemeCapital,schemeOwnerId,currentUser.getUserId());
-        if(creationResponse.isSuccess()) {
+        RestResponse<Long> creationResponse = schemeResource.create(schemeName, commodityId, schemeType, schemeCapital, schemeOwnerId, currentUser.getUserId());
+        if (creationResponse.isSuccess()) {
             //create a new entry business link entry
             output = "0|Success";
         } else {
@@ -34,8 +34,8 @@
             output = "4|" + creationResponse.getMessage();
         }
 
-    }catch (Exception ex) {
-        output = "-4|Internal server error. "+ex.getMessage()+".";
+    } catch (Exception ex) {
+        output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
     out.print(output);

@@ -18,12 +18,12 @@
 --%>
 
 <%
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/json");
     try {
         Long productId = Long.valueOf(request.getParameter("productId"));
-        Input input =  ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+        Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
         List<Location> inputLocations = ConsoleApplicationCore.getInstance().getInputsResource().getInputLocationsByInputId(productId).getPayload().getValues();
         Map<String, Object> properties = new HashMap<String, Object>(1);
         properties.put(JsonGenerator.PRETTY_PRINTING, true);
@@ -32,9 +32,9 @@
         generator.writeStartObject()
                 .write("name", input.getInputName())
                 .writeStartArray("children")
-               /*Add the holding depots*/
+                /*Add the holding depots*/
                 .writeStartObject()
-                .write("name", LocationType.REGIONAL_OFFICE.getName()+"s")
+                .write("name", LocationType.REGIONAL_OFFICE.getName() + "s")
                 .writeStartArray("children");
 
         for (Location location : inputLocations) {
@@ -47,10 +47,10 @@
         }
         generator.writeEnd()//close holding depot children array
                 .writeEnd();//close holding depot
-            /*End the holding depot*/
-            /*Add the retail outlets*/
+        /*End the holding depot*/
+        /*Add the retail outlets*/
         generator.writeStartObject()
-                .write("name", LocationType.HOLDING_DEPOT.getName()+"s")
+                .write("name", LocationType.HOLDING_DEPOT.getName() + "s")
                 .writeStartArray("children");
         for (Location location : inputLocations) {
             if (location.getLocationType() == LocationType.HOLDING_DEPOT) {
@@ -62,10 +62,10 @@
         }
         generator.writeEnd()//close the retail outlet array
                 .writeEnd();//close the retail outlet object
-            /*End the retail outlets*/
-            /*Add the regional offices*/
+        /*End the retail outlets*/
+        /*Add the regional offices*/
         generator.writeStartObject()
-                .write("name",LocationType.RETAIL_OUTLET.getName()+"s")
+                .write("name", LocationType.RETAIL_OUTLET.getName() + "s")
                 .writeStartArray("children");
         for (Location location : inputLocations) {
             if (location.getLocationType() == LocationType.RETAIL_OUTLET) {
@@ -77,13 +77,13 @@
         }
         generator.writeEnd()//close the regional offices array
                 .writeEnd();//close the regional offices object
-            /*End the regional offices*/
+        /*End the regional offices*/
         generator.writeEnd()//close the children array
                 .writeEnd();//close the input object
         System.out.println("agroDealerId = " + productId);
         generator.close();
 
-    }catch(Throwable throwable){
+    } catch (Throwable throwable) {
         throwable.printStackTrace();
     }
 %>

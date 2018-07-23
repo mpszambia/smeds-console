@@ -1,4 +1,3 @@
-
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.Calendar" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -7,8 +6,8 @@
 <head>
     <%
 
-        response.addHeader("Expires","-1");
-        response.addHeader("Pragma","no-cache");
+        response.addHeader("Expires", "-1");
+        response.addHeader("Pragma", "no-cache");
         response.setContentType("text/html");
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
@@ -19,10 +18,10 @@
 
         Calendar cal = Calendar.getInstance();
         String month = monthName[cal.get(Calendar.MONTH)];
-        pageContext.setAttribute("month",month);
+        pageContext.setAttribute("month", month);
         String pageColor = "#e6f5fb";
-        pageContext.setAttribute("pageColor",pageColor);
-        pageContext.setAttribute("productOwner",currentUser.getOrganizationId());
+        pageContext.setAttribute("pageColor", pageColor);
+        pageContext.setAttribute("productOwner", currentUser.getOrganizationId());
 
     %>
     <script src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
@@ -32,8 +31,8 @@
     <script src="<c:url value="/javascript/scripts.js" />"></script>
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <style>
-        .dhx_chart_title{
-            padding-left:3px
+        .dhx_chart_title {
+            padding-left: 3px
         }
     </style>
 </head>
@@ -48,11 +47,13 @@
          src="<c:url value="/images/icons/refresh.png"/>"
          alt="refresh the charts"
          width="24"
-         height="24" >
+         height="24">
 </div>
 <%--first row of charts here--%>
-<div id="volume_chart_container" style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
-<div id="monthly_volume_chart_container" style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
+<div id="volume_chart_container"
+     style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
+<div id="monthly_volume_chart_container"
+     style="width:45%;height:45%;background-color:#fff6ac; border:1px solid #A4BED4;float:left;margin-right:20px;margin-bottom: 20px;"></div>
 <div id="province_volume_chart_container" style="width:90%;height:45%;background-color:#fff6ac;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 
@@ -64,10 +65,11 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var receiptVolumeChart, provinceVolumeChart, yearVolumeChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
-    function changeBackColor(element,state){
-        if(state){
+
+    function changeBackColor(element, state) {
+        if (state) {
             element.style.backgroundColor = '#fff2a6';
-        }else{
+        } else {
             element.style.backgroundColor = '${pageColor}';
 
         }
@@ -76,127 +78,127 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     /**
      *
      */
-    function loadCharts(){
+    function loadCharts() {
         loadCurrentMonthPurchasesChart();
         loadProvinceVolumeChart();
         loadMonthlyPurchaseVolumeChart();
     }
 
     /*New Chart for receipt volume*/
-    function loadCurrentMonthPurchasesChart(){
-        if(receiptVolumeChart){
+    function loadCurrentMonthPurchasesChart() {
+        if (receiptVolumeChart) {
             receiptVolumeChart.destructor();
         }
-        receiptVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"volume_chart_container",
-            value:"#totalVolume#",
-            label:"#totalVolume#",
+        receiptVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "volume_chart_container",
+            value: "#totalVolume#",
+            label: "#totalVolume#",
             tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
-            xAxis:{
-                title: month+" Purchases",
+            xAxis: {
+                title: month + " Purchases",
                 template: "#purchaseDate#",
                 lines: true
             },
 
-            yAxis:{
-                start:0,
-                end:500,
-                step:50,
-                title:"&nbsp;&nbsp;Items",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 500,
+                step: 50,
+                title: "&nbsp;&nbsp;Items",
+                lines: true
             }
         });
 
-        receiptVolumeChart.load("<c:url value="data/current_month_purchases_volumes_data.jsp?productOwner=${productOwner}" />","xml");
+        receiptVolumeChart.load("<c:url value="data/current_month_purchases_volumes_data.jsp?productOwner=${productOwner}" />", "xml");
     }
 
-    function loadProvinceVolumeChart(){
-        if(provinceVolumeChart){
+    function loadProvinceVolumeChart() {
+        if (provinceVolumeChart) {
             provinceVolumeChart.destructor();
         }
-        provinceVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:50,
-            container:"province_volume_chart_container",
-            value:"#volume#",
-            label:"#volume#",
-            color:"#336E3D",
+        provinceVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 50,
+            container: "province_volume_chart_container",
+            value: "#volume#",
+            label: "#volume#",
+            color: "#336E3D",
             tooltip: "#volume#",
 
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
 
 
-            xAxis:{
-                title: month+" National Purchases",
+            xAxis: {
+                title: month + " National Purchases",
                 template: "#province#",
                 lines: true
 
             },
 
-            yAxis:{
-                start:0,
-                end:20000,
-                step:5000,
-                title:"&nbsp;&nbsp;Volume",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 20000,
+                step: 5000,
+                title: "&nbsp;&nbsp;Volume",
+                lines: true
             }
         });
 
-        provinceVolumeChart.load("<c:url value="data/provinces_volume_data.jsp" />","xml");
+        provinceVolumeChart.load("<c:url value="data/provinces_volume_data.jsp" />", "xml");
     }
 
-    function loadMonthlyPurchaseVolumeChart(){
-        if(yearVolumeChart){
+    function loadMonthlyPurchaseVolumeChart() {
+        if (yearVolumeChart) {
             yearVolumeChart.destructor();
         }
-        yearVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"monthly_volume_chart_container",
-            value:"#totalYearVolume#",
-            label:"#totalYearVolume#",
+        yearVolumeChart = new dhtmlXChart({
+            view: "bar",
+            width: 60,
+            container: "monthly_volume_chart_container",
+            value: "#totalYearVolume#",
+            label: "#totalYearVolume#",
             tooltip: "#totalYearVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
             },
-            line:{
-                color:"#ff9900",
-                width:3
+            line: {
+                color: "#ff9900",
+                width: 3
             },
-            xAxis:{
+            xAxis: {
                 title: "Monthly Purchases",
                 template: "#purchaseMonth#",
                 lines: true
             },
 
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Items",
-                lines:true
+            yAxis: {
+                start: 0,
+                end: 1000,
+                step: 100,
+                title: "&nbsp;&nbsp;Items",
+                lines: true
             }
         });
 
-        yearVolumeChart.load("<c:url value="data/monthly_purchase_volumes_data.jsp?productOwner=${productOwner}" />","xml");
+        yearVolumeChart.load("<c:url value="data/monthly_purchase_volumes_data.jsp?productOwner=${productOwner}" />", "xml");
     }
 
     function setupInnerLayout() {

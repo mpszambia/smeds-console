@@ -6,36 +6,37 @@
  To use it on other terms or get Professional edition of the component please contact us at sales@dhtmlx.com
  */
 dhtmlx = function (obj) {
-    for (var a in obj)dhtmlx[a] = obj[a];
+    for (var a in obj) dhtmlx[a] = obj[a];
     return dhtmlx
 };
 dhtmlx.extend_api = function (name, map, ext) {
     var t = window[name];
-    if (!t)return;
+    if (!t) return;
     window[name] = function (obj) {
         if (obj && typeof obj == "object" && !obj.tagName) {
             var that = t.apply(this, (map._init ? map._init(obj) : arguments));
-            for (var a in dhtmlx)if (map[a])this[map[a]](dhtmlx[a]);
+            for (var a in dhtmlx) if (map[a]) this[map[a]](dhtmlx[a]);
             for (var a in obj) {
-                if (map[a])this[map[a]](obj[a]); else if (a.indexOf("on") == 0) {
+                if (map[a]) this[map[a]](obj[a]); else if (a.indexOf("on") == 0) {
                     this.attachEvent(a, obj[a])
                 }
             }
         } else
             var that = t.apply(this, arguments);
-        if (map._patch)map._patch(this);
+        if (map._patch) map._patch(this);
         return that || this
     };
     window[name].prototype = t.prototype;
-    if (ext)dhtmlXHeir(window[name].prototype, ext)
+    if (ext) dhtmlXHeir(window[name].prototype, ext)
 };
-dhtmlxAjax = {get: function (url, callback) {
-    var t = new dtmlXMLLoaderObject(true);
-    t.async = (arguments.length < 3);
-    t.waitCall = callback;
-    t.loadXML(url)
-    return t
-},
+dhtmlxAjax = {
+    get: function (url, callback) {
+        var t = new dtmlXMLLoaderObject(true);
+        t.async = (arguments.length < 3);
+        t.waitCall = callback;
+        t.loadXML(url)
+        return t
+    },
     post: function (url, post, callback) {
         var t = new dtmlXMLLoaderObject(true);
         t.async = (arguments.length < 4);
@@ -48,7 +49,9 @@ dhtmlxAjax = {get: function (url, callback) {
     },
     postSync: function (url, post) {
         return this.post(url, post, null, true)
-    }};
+    }
+};
+
 function dtmlXMLLoaderObject(funcObject, dhtmlObject, async, rSeed) {
     this.xmlDoc = "";
     if (typeof (async) != "undefined")
@@ -65,9 +68,9 @@ dtmlXMLLoaderObject.prototype.waitLoadFunction = function (dhtmlObject) {
     this.check = function () {
         if ((dhtmlObject) && (dhtmlObject.onloadAction != null)) {
             if ((!dhtmlObject.xmlDoc.readyState) || (dhtmlObject.xmlDoc.readyState == 4)) {
-                if (!once)return;
+                if (!once) return;
                 once = false;
-                if (typeof dhtmlObject.onloadAction == "function")dhtmlObject.onloadAction(dhtmlObject.mainObject, null, null, null, dhtmlObject);
+                if (typeof dhtmlObject.onloadAction == "function") dhtmlObject.onloadAction(dhtmlObject.mainObject, null, null, null, dhtmlObject);
                 if (dhtmlObject.waitCall) {
                     dhtmlObject.waitCall.call(this, dhtmlObject);
                     dhtmlObject.waitCall = null
@@ -125,7 +128,7 @@ dtmlXMLLoaderObject.prototype.loadXMLString = function (xmlString) {
     }
 };
 dtmlXMLLoaderObject.prototype.loadXML = function (filePath, postMode, postVars, rpc) {
-    if (this.rSeed)filePath += ((filePath.indexOf("?") != -1) ? "&" : "?") + "a_dhx_rSeed=" + (new Date()).valueOf();
+    if (this.rSeed) filePath += ((filePath.indexOf("?") != -1) ? "&" : "?") + "a_dhx_rSeed=" + (new Date()).valueOf();
     this.filePath = filePath;
     if ((!_isIE) && (window.XMLHttpRequest))
         this.xmlDoc = new XMLHttpRequest(); else {
@@ -138,15 +141,15 @@ dtmlXMLLoaderObject.prototype.loadXML = function (filePath, postMode, postVars, 
             this.xmlDoc = new ActiveXObject("Microsoft.XMLHTTP")
     }
     ;
-    if (this.async)this.xmlDoc.onreadystatechange = new this.waitLoadFunction(this);
+    if (this.async) this.xmlDoc.onreadystatechange = new this.waitLoadFunction(this);
     this.xmlDoc.open(postMode ? "POST" : "GET", filePath, this.async);
     if (rpc) {
         this.xmlDoc.setRequestHeader("User-Agent", "dhtmlxRPC v0.1 (" + navigator.userAgent + ")");
         this.xmlDoc.setRequestHeader("Content-type", "text/xml")
-    } else if (postMode)this.xmlDoc.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    } else if (postMode) this.xmlDoc.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
     this.xmlDoc.setRequestHeader("X-Requested-With", "XMLHttpRequest");
     this.xmlDoc.send(null || postVars);
-    if (!this.async)(new this.waitLoadFunction(this))()
+    if (!this.async) (new this.waitLoadFunction(this))()
 };
 dtmlXMLLoaderObject.prototype.destructor = function () {
     this.onloadAction = null;
@@ -156,32 +159,36 @@ dtmlXMLLoaderObject.prototype.destructor = function () {
 };
 dtmlXMLLoaderObject.prototype.xmlNodeToJSON = function (node) {
     var t = {};
-    for (var i = 0; i < node.attributes.length; i++)t[node.attributes[i].name] = node.attributes[i].value;
+    for (var i = 0; i < node.attributes.length; i++) t[node.attributes[i].name] = node.attributes[i].value;
     t["_tagvalue"] = node.firstChild ? node.firstChild.nodeValue : "";
     for (var i = 0; i < node.childNodes.length; i++) {
         var name = node.childNodes[i].tagName;
         if (name) {
-            if (!t[name])t[name] = [];
+            if (!t[name]) t[name] = [];
             t[name].push(this.xmlNodeToJSON(node.childNodes[i]))
         }
     }
     ;
     return t
 };
+
 function callerFunction(funcObject, dhtmlObject) {
     this.handler = function (e) {
-        if (!e)e = window.event;
+        if (!e) e = window.event;
         funcObject(e, dhtmlObject);
         return true
     };
     return this.handler
 };
+
 function getAbsoluteLeft(htmlObject) {
     return getOffset(htmlObject).left
 };
+
 function getAbsoluteTop(htmlObject) {
     return getOffset(htmlObject).top
 };
+
 function getOffsetSum(elem) {
     var top = 0, left = 0;
     while (elem) {
@@ -192,6 +199,7 @@ function getOffsetSum(elem) {
     ;
     return {top: top, left: left}
 };
+
 function getOffsetRect(elem) {
     var box = elem.getBoundingClientRect();
     var body = document.body;
@@ -202,8 +210,9 @@ function getOffsetRect(elem) {
     var clientLeft = docElem.clientLeft || body.clientLeft || 0;
     var top = box.top + scrollTop - clientTop;
     var left = box.left + scrollLeft - clientLeft;
-    return {top: Math.round(top), left: Math.round(left) }
+    return {top: Math.round(top), left: Math.round(left)}
 };
+
 function getOffset(elem) {
     if (elem.getBoundingClientRect && !_isChrome) {
         return getOffsetRect(elem)
@@ -211,6 +220,7 @@ function getOffset(elem) {
         return getOffsetSum(elem)
     }
 };
+
 function convertStringToBoolean(inputString) {
     if (typeof (inputString) == "string")
         inputString = inputString.toLowerCase();
@@ -227,14 +237,16 @@ function convertStringToBoolean(inputString) {
             return false
     }
 };
+
 function getUrlSymbol(str) {
     if (str.indexOf("?") != -1)
         return "&"
     else
         return "?"
 };
+
 function dhtmlDragAndDropObject() {
-    if (window.dhtmlDragAndDrop)return window.dhtmlDragAndDrop;
+    if (window.dhtmlDragAndDrop) return window.dhtmlDragAndDrop;
     this.lastLanding = 0;
     this.dragNode = 0;
     this.dragStartNode = 0;
@@ -283,13 +295,13 @@ dhtmlDragAndDropObject.prototype.preCreateDragCopy = function (e) {
     return false
 };
 dhtmlDragAndDropObject.prototype.callDrag = function (e) {
-    if (!e)e = window.event;
+    if (!e) e = window.event;
     dragger = window.dhtmlDragAndDrop;
     if ((e.button == 0) && (_isIE))
         return dragger.stopDrag();
     if (!dragger.dragNode && dragger.waitDrag) {
         dragger.dragNode = dragger.dragStartObject._createDragNode(dragger.dragStartNode, e);
-        if (!dragger.dragNode)return dragger.stopDrag();
+        if (!dragger.dragNode) return dragger.stopDrag();
         dragger.dragNode.onselectstart = function () {
             return false
         };
@@ -303,7 +315,7 @@ dhtmlDragAndDropObject.prototype.callDrag = function (e) {
     ;
     if (dragger.dragNode.parentNode != window.document.body) {
         var grd = dragger.gldragNode;
-        if (dragger.gldragNode.old)grd = dragger.gldragNode.old;
+        if (dragger.gldragNode.old) grd = dragger.gldragNode.old;
         grd.parentNode.removeChild(grd);
         var oldBody = dragger.dragNode.pWindow;
         if (_isIE) {
@@ -326,7 +338,7 @@ dhtmlDragAndDropObject.prototype.callDrag = function (e) {
         ? dragger.fy * (-1)
         : 0)
         + (document.body.scrollTop || document.documentElement.scrollTop) + "px";
-    if (!e.srcElement)var z = e.target; else
+    if (!e.srcElement) var z = e.target; else
         z = e.srcElement;
     dragger.checkLanding(z, e)
 };
@@ -347,7 +359,7 @@ dhtmlDragAndDropObject.prototype.calculateFramePosition = function (n) {
             fy += ls.split('_')[1] * 1
         }
         ;
-        if (n)return fx + "_" + fy; else
+        if (n) return fx + "_" + fy; else
             this.fx = fx;
         this.fy = fy
     }
@@ -356,7 +368,7 @@ dhtmlDragAndDropObject.prototype.calculateFramePosition = function (n) {
 };
 dhtmlDragAndDropObject.prototype.checkLanding = function (htmlObject, e) {
     if ((htmlObject) && (htmlObject.dragLanding)) {
-        if (this.lastLanding)this.lastLanding.dragLanding._dragOut(this.lastLanding);
+        if (this.lastLanding) this.lastLanding.dragLanding._dragOut(this.lastLanding);
         this.lastLanding = htmlObject;
         this.lastLanding = this.lastLanding.dragLanding._dragIn(this.lastLanding, this.dragStartNode, e.clientX,
             e.clientY, e);
@@ -364,9 +376,9 @@ dhtmlDragAndDropObject.prototype.checkLanding = function (htmlObject, e) {
     } else {
         if ((htmlObject) && (htmlObject.tagName != "BODY"))
             this.checkLanding(htmlObject.parentNode, e); else {
-            if (this.lastLanding)this.lastLanding.dragLanding._dragOut(this.lastLanding, e.clientX, e.clientY, e);
+            if (this.lastLanding) this.lastLanding.dragLanding._dragOut(this.lastLanding, e.clientX, e.clientY, e);
             this.lastLanding = 0;
-            if (this._onNotFound)this._onNotFound()
+            if (this._onNotFound) this._onNotFound()
         }
     }
 };
@@ -376,7 +388,7 @@ dhtmlDragAndDropObject.prototype.stopDrag = function (e, mode) {
         dragger.stopFrameRoute();
         var temp = dragger.lastLanding;
         dragger.lastLanding = null;
-        if (temp)temp.dragLanding._drag(dragger.dragStartNode, dragger.dragStartObject, temp, (_isIE
+        if (temp) temp.dragLanding._drag(dragger.dragStartNode, dragger.dragStartObject, temp, (_isIE
             ? event.srcElement
             : e.target))
     }
@@ -397,7 +409,7 @@ dhtmlDragAndDropObject.prototype.stopDrag = function (e, mode) {
     dragger.waitDrag = 0
 };
 dhtmlDragAndDropObject.prototype.stopFrameRoute = function (win) {
-    if (win)window.dhtmlDragAndDrop.stopDrag(1, 1);
+    if (win) window.dhtmlDragAndDrop.stopDrag(1, 1);
     for (var i = 0; i < window.frames.length; i++) {
         try {
             if ((window.frames[i] != win) && (window.frames[i].dhtmlDragAndDrop))
@@ -471,14 +483,14 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
     if (_isKHTML || (!_isIE && !window.XPathResult))
         return this.doXPathOpera(xpathExp, docObj);
     if (_isIE) {
-        if (!docObj)if (!this.xmlDoc.nodeName)docObj = this.xmlDoc.responseXML
+        if (!docObj) if (!this.xmlDoc.nodeName) docObj = this.xmlDoc.responseXML
         else
             docObj = this.xmlDoc;
-        if (!docObj)dhtmlxError.throwError("LoadXML", "Incorrect XML", [
+        if (!docObj) dhtmlxError.throwError("LoadXML", "Incorrect XML", [
             (docObj || this.xmlDoc),
             this.mainObject
         ]);
-        if (namespace != null)docObj.setProperty("SelectionNamespaces", "xmlns:xsl='" + namespace + "'");
+        if (namespace != null) docObj.setProperty("SelectionNamespaces", "xmlns:xsl='" + namespace + "'");
         if (result_type == 'single') {
             return docObj.selectSingleNode(xpathExp)
         } else {
@@ -494,7 +506,7 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
             }
         }
         ;
-        if (!docObj)dhtmlxError.throwError("LoadXML", "Incorrect XML", [
+        if (!docObj) dhtmlxError.throwError("LoadXML", "Incorrect XML", [
             (docObj || this.xmlDoc),
             this.mainObject
         ]);
@@ -506,7 +518,7 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
         }
         ;
         var retType = XPathResult.ANY_TYPE;
-        if (result_type == 'single')retType = XPathResult.FIRST_ORDERED_NODE_TYPE
+        if (result_type == 'single') retType = XPathResult.FIRST_ORDERED_NODE_TYPE
         var rowsCol = new Array();
         var col = docObj.evaluate(xpathExp, nodeObj, function (pref) {
             return namespace
@@ -524,16 +536,17 @@ dtmlXMLLoaderObject.prototype.doXPath = function (xpathExp, docObj, namespace, r
         return rowsCol
     }
 };
+
 function _dhtmlxError(type, name, params) {
-    if (!this.catches)this.catches = new Array();
+    if (!this.catches) this.catches = new Array();
     return this
 };
 _dhtmlxError.prototype.catchError = function (type, func_name) {
     this.catches[type] = func_name
 };
 _dhtmlxError.prototype.throwError = function (type, name, params) {
-    if (this.catches[type])return this.catches[type](type, name, params);
-    if (this.catches["ALL"])return this.catches["ALL"](type, name, params);
+    if (this.catches[type]) return this.catches[type](type, name, params);
+    if (this.catches["ALL"]) return this.catches["ALL"](type, name, params);
     alert("Error type: " + arguments[0] + "\nDescription: " + arguments[1]);
     return null
 };
@@ -542,13 +555,13 @@ dtmlXMLLoaderObject.prototype.doXPathOpera = function (xpathExp, docObj) {
     var z = xpathExp.replace(/[\/]+/gi, "/").split('/');
     var obj = null;
     var i = 1;
-    if (!z.length)return [];
-    if (z[0] == ".")obj = [docObj]; else if (z[0] == "") {
+    if (!z.length) return [];
+    if (z[0] == ".") obj = [docObj]; else if (z[0] == "") {
         obj = (this.xmlDoc.responseXML || this.xmlDoc).getElementsByTagName(z[i].replace(/\[[^\]]*\]/g, ""));
         i++
     } else
         return [];
-    for (i; i < z.length; i++)obj = this._getAllNamedChilds(obj, z[i]);
+    for (i; i < z.length; i++) obj = this._getAllNamedChilds(obj, z[i]);
     if (z[i - 1].indexOf("[") != -1)
         obj = this._filterXPath(obj, z[i - 1]);
     return obj
@@ -556,46 +569,48 @@ dtmlXMLLoaderObject.prototype.doXPathOpera = function (xpathExp, docObj) {
 dtmlXMLLoaderObject.prototype._filterXPath = function (a, b) {
     var c = new Array();
     var b = b.replace(/[^\[]*\[\@/g, "").replace(/[\[\]\@]*/g, "");
-    for (var i = 0; i < a.length; i++)if (a[i].getAttribute(b))
+    for (var i = 0; i < a.length; i++) if (a[i].getAttribute(b))
         c[c.length] = a[i];
     return c
 };
 dtmlXMLLoaderObject.prototype._getAllNamedChilds = function (a, b) {
     var c = new Array();
-    if (_isKHTML)b = b.toUpperCase();
-    for (var i = 0; i < a.length; i++)for (var j = 0; j < a[i].childNodes.length; j++) {
+    if (_isKHTML) b = b.toUpperCase();
+    for (var i = 0; i < a.length; i++) for (var j = 0; j < a[i].childNodes.length; j++) {
         if (_isKHTML) {
             if (a[i].childNodes[j].tagName && a[i].childNodes[j].tagName.toUpperCase() == b)
                 c[c.length] = a[i].childNodes[j]
-        } else if (a[i].childNodes[j].tagName == b)c[c.length] = a[i].childNodes[j]
+        } else if (a[i].childNodes[j].tagName == b) c[c.length] = a[i].childNodes[j]
     }
     ;
     return c
 };
+
 function dhtmlXHeir(a, b) {
-    for (var c in b)if (typeof (b[c]) == "function")
+    for (var c in b) if (typeof (b[c]) == "function")
         a[c] = b[c];
     return a
 };
+
 function dhtmlxEvent(el, event, handler) {
-    if (el.addEventListener)el.addEventListener(event, handler, false); else if (el.attachEvent)el.attachEvent("on" + event, handler)
+    if (el.addEventListener) el.addEventListener(event, handler, false); else if (el.attachEvent) el.attachEvent("on" + event, handler)
 };
 dtmlXMLLoaderObject.prototype.xslDoc = null;
 dtmlXMLLoaderObject.prototype.setXSLParamValue = function (paramName, paramValue, xslDoc) {
-    if (!xslDoc)xslDoc = this.xslDoc
+    if (!xslDoc) xslDoc = this.xslDoc
 
-    if (xslDoc.responseXML)xslDoc = xslDoc.responseXML;
+    if (xslDoc.responseXML) xslDoc = xslDoc.responseXML;
     var item =
         this.doXPath("/xsl:stylesheet/xsl:variable[@name='" + paramName + "']", xslDoc,
             "http:/\/www.w3.org/1999/XSL/Transform", "single");
-    if (item != null)item.firstChild.nodeValue = paramValue
+    if (item != null) item.firstChild.nodeValue = paramValue
 };
 dtmlXMLLoaderObject.prototype.doXSLTransToObject = function (xslDoc, xmlDoc) {
-    if (!xslDoc)xslDoc = this.xslDoc;
-    if (xslDoc.responseXML)xslDoc = xslDoc.responseXML
+    if (!xslDoc) xslDoc = this.xslDoc;
+    if (xslDoc.responseXML) xslDoc = xslDoc.responseXML
 
-    if (!xmlDoc)xmlDoc = this.xmlDoc;
-    if (xmlDoc.responseXML)xmlDoc = xmlDoc.responseXML
+    if (!xmlDoc) xmlDoc = this.xmlDoc;
+    if (xmlDoc.responseXML) xmlDoc = xmlDoc.responseXML
 
 
     if (!_isIE) {
@@ -623,8 +638,8 @@ dtmlXMLLoaderObject.prototype.doXSLTransToString = function (xslDoc, xmlDoc) {
     return this.doSerialization(res)
 };
 dtmlXMLLoaderObject.prototype.doSerialization = function (xmlDoc) {
-    if (!xmlDoc)xmlDoc = this.xmlDoc;
-    if (xmlDoc.responseXML)xmlDoc = xmlDoc.responseXML
+    if (!xmlDoc) xmlDoc = this.xmlDoc;
+    if (xmlDoc.responseXML) xmlDoc = xmlDoc.responseXML
     if (!_isIE) {
         var xmlSerializer = new XMLSerializer();
         return xmlSerializer.serializeToString(xmlDoc)
@@ -635,12 +650,12 @@ dhtmlxEventable = function (obj) {
     obj.dhx_SeverCatcherPath = "";
     obj.attachEvent = function (name, catcher, callObj) {
         name = 'ev_' + name.toLowerCase();
-        if (!this[name])this[name] = new this.eventCatcher(callObj || this);
-        return(name + ':' + this[name].addEvent(catcher))
+        if (!this[name]) this[name] = new this.eventCatcher(callObj || this);
+        return (name + ':' + this[name].addEvent(catcher))
     };
     obj.callEvent = function (name, arg0) {
         name = 'ev_' + name.toLowerCase();
-        if (this[name])return this[name].apply(this, arg0);
+        if (this[name]) return this[name].apply(this, arg0);
         return true
     };
     obj.checkEvent = function (name) {
@@ -662,7 +677,7 @@ dhtmlxEventable = function (obj) {
         z.addEvent = function (ev) {
             if (typeof (ev) != "function")
                 ev = eval(ev);
-            if (ev)return dhx_catch.push(ev) - 1;
+            if (ev) return dhx_catch.push(ev) - 1;
             return false
         };
         z.removeEvent = function (id) {

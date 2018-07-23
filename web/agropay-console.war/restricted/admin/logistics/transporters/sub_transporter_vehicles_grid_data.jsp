@@ -7,7 +7,6 @@
 --%>
 
 
-
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
@@ -16,8 +15,8 @@
 
 <%
     // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -44,14 +43,14 @@
 
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String vehicleQuery = " SELECT * from vehicles vc where parentOrganizationId =  "+transporterId;
+        String vehicleQuery = " SELECT * from vehicles vc where parentOrganizationId =  " + transporterId;
         String userConstraint = "";
         vehicleQuery += userConstraint;
         String vehicleOwner = null;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM ("+vehicleQuery+") as tbl ";
+                " FROM (" + vehicleQuery + ") as tbl ";
         sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -90,7 +89,7 @@
         String contextPath = application.getContextPath();
         String img = null;
         boolean committed = true;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             vehicleId = resultSet.getLong("vc.vehicleId");
@@ -110,16 +109,16 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
-            if(tareWeight==null || tareWeight.length()<1){
+            if (tareWeight == null || tareWeight.length() < 1) {
                 tareWeight = "-";
             }
 
-            if(grossWeight==null || grossWeight.length()<1){
+            if (grossWeight == null || grossWeight.length() < 1) {
                 grossWeight = "-";
             }
 
             licensePlateNumber = (licensePlateNumber == null) ? "" : licensePlateNumber;
-            out.println("<row id='" + vehicleId +"'>");
+            out.println("<row id='" + vehicleId + "'>");
             out.println("<cell>");
             out.println(number);
             out.println("</cell>");

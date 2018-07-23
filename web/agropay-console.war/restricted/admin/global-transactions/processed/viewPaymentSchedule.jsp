@@ -100,7 +100,7 @@
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
                 searchWorkPackages(searchValue);
-            }else if (buttonId == 'btnPrint'){
+            } else if (buttonId == 'btnPrint') {
                 printWorkPackage();
             }
         }

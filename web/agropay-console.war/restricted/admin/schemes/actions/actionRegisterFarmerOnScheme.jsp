@@ -20,25 +20,25 @@
         Boolean state = Boolean.valueOf(request.getParameter("state"));
         RestResponse<Long> restResponse = null;
         RestResponse<Boolean> deregisterResponse = null;
-        if(state){
+        if (state) {
             restResponse = schemeResource.registerFarmer(beneficiaryId, schemeId, currentUser.getUserId());
             if (restResponse.isSuccess()) {
-                output = "0|"+restResponse.getMessage();
-            }else{
-                output = "1|"+restResponse.getMessage();
+                output = "0|" + restResponse.getMessage();
+            } else {
+                output = "1|" + restResponse.getMessage();
             }
-        }else {
+        } else {
             deregisterResponse = schemeResource.deRegisterFarmer(beneficiaryId, schemeId);
             if (deregisterResponse.isSuccess()) {
-                output = "0|"+deregisterResponse.getMessage();
-            }else{
-                output = "1|"+deregisterResponse.getMessage();
+                output = "0|" + deregisterResponse.getMessage();
+            } else {
+                output = "1|" + deregisterResponse.getMessage();
             }
         }
 
     } catch (Exception ex) {
         ex.printStackTrace();
-        output = "-1|"+ex.getMessage();
+        output = "-1|" + ex.getMessage();
     }
     System.out.println("output ==> " + output);
     out.print(output);

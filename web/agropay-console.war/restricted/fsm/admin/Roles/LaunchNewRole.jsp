@@ -12,7 +12,9 @@
     <script language="javascript">
         var barr = new Array("newuserwizard");
         window.onunload = new Function("closeWins();");
+
         function window
+
         .onload()
         {
             <%--         launchWin(550,400,"NewUserWizard/Step1.jsp",0, window);--%>

@@ -18,9 +18,9 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <%
-   // set content type and xml tag
-    response.addHeader("Expires","-1");
-    response.addHeader("Pragma","no-cache");
+    // set content type and xml tag
+    response.addHeader("Expires", "-1");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
     Connection connection = null;
     Statement statement = null;
@@ -35,12 +35,12 @@
     StringBuilder myContracts = new StringBuilder();
     //look for this company contract
     for (Contract contract : contracts) {
-        if(!contract.isInternal()){
+        if (!contract.isInternal()) {
             long contractorId = contract.getContractorId();
-            long clientId  = contract.getClientId();
-            if(locationParentOrganizationId==contractorId){
+            long clientId = contract.getClientId();
+            if (locationParentOrganizationId == contractorId) {
                 //this is one of the contracts we want
-                myContracts.append(contract.getContractId()+",");
+                myContracts.append(contract.getContractId() + ",");
             }
 
         }
@@ -58,8 +58,8 @@
     if (count == null) {
         count = "100";
     }
-    try{
-        
+    try {
+
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
@@ -73,7 +73,7 @@
 
         String locationProductQuery = "SELECT li.locationInputId, inp.inputName, c.contractNumber, si.schemeCost, li.creationTime, li.active " +
                 " FROM location_inputs li, contracts c, inputs inp, scheme_inputs si " +
-                " WHERE li.locationId = " +locationId+
+                " WHERE li.locationId = " + locationId +
                 " AND li.contractId = c.contractId " +
                 " AND c.contractId = si.contractId " +
                 " AND si.inputId = inp.inputId " +
@@ -83,9 +83,8 @@
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt " +
-                " FROM ("+locationProductQuery+") as tbl ";
+                " FROM (" + locationProductQuery + ") as tbl ";
         sqlCount += userConstraint;
-
 
 
         String searchValue = request.getParameter("searchValue");
@@ -113,7 +112,7 @@
         System.out.println("locationProductQuery ==> " + locationProductQuery);
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationProductQuery);
-        String img = null,inputName = null, contractNumber = null,typeName = null,organizationName=null;
+        String img = null, inputName = null, contractNumber = null, typeName = null, organizationName = null;
         Timestamp creationTime = null;
         int number = 1;
         long locationInputId = 0;
@@ -122,7 +121,7 @@
 
         for (SchemeInput schemeInput : schemeInputList) {
             locationInputId = schemeInput.getInputId();
-            
+
         }
 
         // Execute the query

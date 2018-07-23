@@ -12,13 +12,13 @@
 (function () {
 
     var
-    // Will speed up references to window, and allows munging its name.
+        // Will speed up references to window, and allows munging its name.
         window = this,
-    // Will speed up references to undefined, and allows munging its name.
+        // Will speed up references to undefined, and allows munging its name.
         undefined,
-    // Map over jQuery in case of overwrite
+        // Map over jQuery in case of overwrite
         _jQuery = window.jQuery,
-    // Map over the $ in case of overwrite
+        // Map over the $ in case of overwrite
         _$ = window.$,
 
         jQuery = window.jQuery = window.$ = function (selector, context) {
@@ -26,10 +26,10 @@
             return new jQuery.fn.init(selector, context);
         },
 
-    // A simple way to check for HTML strings or ID strings
-    // (both of which we optimize for)
+        // A simple way to check for HTML strings or ID strings
+        // (both of which we optimize for)
         quickExpr = /^[^<]*(<(.|\s)+>)[^>]*$|^#([\w-]+)$/,
-    // Is it a simple selector
+        // Is it a simple selector
         isSimple = /^.[^:#\[\.,]*$/;
 
     jQuery.fn = jQuery.prototype = {
@@ -54,7 +54,7 @@
 
                     // HANDLE: $(html) -> $(array)
                     if (match[1])
-                        selector = jQuery.clean([ match[1] ], context);
+                        selector = jQuery.clean([match[1]], context);
 
                     // HANDLE: $("#id")
                     else {
@@ -113,7 +113,7 @@
                 Array.prototype.slice.call(this) :
 
                 // Return just the object
-                this[ num ];
+                this[num];
         },
 
         // Take an array of elements and push it onto the stack
@@ -161,7 +161,7 @@
             // Locate the position of the desired element
             return jQuery.inArray(
                 // If it receives a jQuery object, the first element is used
-                    elem && elem.jquery ? elem[0] : elem
+                elem && elem.jquery ? elem[0] : elem
                 , this);
         },
 
@@ -171,11 +171,11 @@
             // Look for the case where we're accessing a style value
             if (typeof name === "string")
                 if (value === undefined)
-                    return this[0] && jQuery[ type || "attr" ](this[0], name);
+                    return this[0] && jQuery[type || "attr"](this[0], name);
 
                 else {
                     options = {};
-                    options[ name ] = value;
+                    options[name] = value;
                 }
 
             // Check to see if we're setting style values
@@ -186,7 +186,7 @@
                         type ?
                             this.style :
                             this,
-                        name, jQuery.prop(this, options[ name ], type, i, name)
+                        name, jQuery.prop(this, options[name], type, i, name)
                     );
             });
         },
@@ -209,7 +209,7 @@
                     if (this.nodeType != 8)
                         ret += this.nodeType != 1 ?
                             this.nodeValue :
-                            jQuery.fn.text([ this ]);
+                            jQuery.fn.text([this]);
                 });
             });
 
@@ -333,8 +333,8 @@
                     var events = jQuery.data(orig[i], "events");
 
                     for (var type in events) {
-                        for (var handler in events[ type ]) {
-                            jQuery.event.add(this, type, events[ type ][ handler ], events[ type ][ handler ].data);
+                        for (var handler in events[type]) {
+                            jQuery.event.add(this, type, events[type][handler], events[type][handler].data);
                         }
                     }
 
@@ -348,14 +348,14 @@
 
         filter: function (selector) {
             return this.pushStack(
-                    jQuery.isFunction(selector) &&
-                    jQuery.grep(this, function (elem, i) {
-                        return selector.call(elem, i);
-                    }) ||
+                jQuery.isFunction(selector) &&
+                jQuery.grep(this, function (elem, i) {
+                    return selector.call(elem, i);
+                }) ||
 
-                    jQuery.multiFilter(selector, jQuery.grep(this, function (elem) {
-                        return elem.nodeType === 1;
-                    })), "filter", selector);
+                jQuery.multiFilter(selector, jQuery.grep(this, function (elem) {
+                    return elem.nodeType === 1;
+                })), "filter", selector);
         },
 
         closest: function (selector) {
@@ -392,7 +392,7 @@
         add: function (selector) {
             return this.pushStack(jQuery.unique(jQuery.merge(
                 this.get(),
-                    typeof selector === "string" ?
+                typeof selector === "string" ?
                     jQuery(selector) :
                     jQuery.makeArray(selector)
             )));
@@ -427,7 +427,7 @@
 
                         // Loop through all the selected options
                         for (var i = one ? index : 0, max = one ? index + 1 : options.length; i < max; i++) {
-                            var option = options[ i ];
+                            var option = options[i];
 
                             if (option.selected) {
                                 // Get the specifc value for the option
@@ -583,10 +583,10 @@
 
         for (; i < length; i++)
             // Only deal with non-null/undefined values
-            if ((options = arguments[ i ]) != null)
+            if ((options = arguments[i]) != null)
             // Extend the base object
                 for (var name in options) {
-                    var src = target[ name ], copy = options[ name ];
+                    var src = target[name], copy = options[name];
 
                     // Prevent never-ending loop
                     if (target === copy)
@@ -594,14 +594,14 @@
 
                     // Recurse if we're merging object values
                     if (deep && copy && typeof copy === "object" && !copy.nodeType)
-                        target[ name ] = jQuery.extend(deep,
+                        target[name] = jQuery.extend(deep,
                             // Never move original objects, clone them
-                                src || ( copy.length != null ? [ ] : { } )
+                            src || (copy.length != null ? [] : {})
                             , copy);
 
                     // Don't bring in undefined values
                     else if (copy !== undefined)
-                        target[ name ] = copy;
+                        target[name] = copy;
 
                 }
 
@@ -611,7 +611,7 @@
 
 // exclude the following css properties to add px
     var exclude = /z-?index|font-?weight|opacity|zoom|line-?height/i,
-    // cache defaultView
+        // cache defaultView
         defaultView = document.defaultView || {},
         toString = Object.prototype.toString;
 
@@ -674,18 +674,18 @@
             if (args) {
                 if (length === undefined) {
                     for (name in object)
-                        if (callback.apply(object[ name ], args) === false)
+                        if (callback.apply(object[name], args) === false)
                             break;
                 } else
                     for (; i < length;)
-                        if (callback.apply(object[ i++ ], args) === false)
+                        if (callback.apply(object[i++], args) === false)
                             break;
 
                 // A special, fast, case for the most common use of each
             } else {
                 if (length === undefined) {
                     for (name in object)
-                        if (callback.call(object[ name ], name, object[ name ]) === false)
+                        if (callback.call(object[name], name, object[name]) === false)
                             break;
                 } else
                     for (var value = object[0];
@@ -737,20 +737,21 @@
             var old = {};
             // Remember the old values, and insert the new ones
             for (var name in options) {
-                old[ name ] = elem.style[ name ];
-                elem.style[ name ] = options[ name ];
+                old[name] = elem.style[name];
+                elem.style[name] = options[name];
             }
 
             callback.call(elem);
 
             // Revert the old values
             for (var name in options)
-                elem.style[ name ] = old[ name ];
+                elem.style[name] = old[name];
         },
 
         css: function (elem, name, force, extra) {
             if (name == "width" || name == "height") {
-                var val, props = { position: "absolute", visibility: "hidden", display: "block" }, which = name == "width" ? [ "Left", "Right" ] : [ "Top", "Bottom" ];
+                var val, props = {position: "absolute", visibility: "hidden", display: "block"},
+                    which = name == "width" ? ["Left", "Right"] : ["Top", "Bottom"];
 
                 function getWH() {
                     val = name == "width" ? elem.offsetWidth : elem.offsetHeight;
@@ -795,8 +796,8 @@
             if (name.match(/float/i))
                 name = styleFloat;
 
-            if (!force && style && style[ name ])
-                ret = style[ name ];
+            if (!force && style && style[name])
+                ret = style[name];
 
             else if (defaultView.getComputedStyle) {
 
@@ -820,7 +821,7 @@
                     return letter.toUpperCase();
                 });
 
-                ret = elem.currentStyle[ name ] || elem.currentStyle[ camelCase ];
+                ret = elem.currentStyle[name] || elem.currentStyle[camelCase];
 
                 // From the awesome hack by Dean Edwards
                 // http://erik.eae.net/archives/2007/07/27/18.54.15/#comment-102291
@@ -857,7 +858,7 @@
             if (!fragment && elems.length === 1 && typeof elems[0] === "string") {
                 var match = /^<(\w+)\s*\/?>$/.exec(elems[0]);
                 if (match)
-                    return [ context.createElement(match[1]) ];
+                    return [context.createElement(match[1])];
             }
 
             var ret = [], scripts = [], div = context.createElement("div");
@@ -884,29 +885,29 @@
                     var wrap =
                         // option or optgroup
                         !tags.indexOf("<opt") &&
-                        [ 1, "<select multiple='multiple'>", "</select>" ] ||
+                        [1, "<select multiple='multiple'>", "</select>"] ||
 
                         !tags.indexOf("<leg") &&
-                        [ 1, "<fieldset>", "</fieldset>" ] ||
+                        [1, "<fieldset>", "</fieldset>"] ||
 
                         tags.match(/^<(thead|tbody|tfoot|colg|cap)/) &&
-                        [ 1, "<table>", "</table>" ] ||
+                        [1, "<table>", "</table>"] ||
 
                         !tags.indexOf("<tr") &&
-                        [ 2, "<table><tbody>", "</tbody></table>" ] ||
+                        [2, "<table><tbody>", "</tbody></table>"] ||
 
                         // <thead> matched above
                         (!tags.indexOf("<td") || !tags.indexOf("<th")) &&
-                        [ 3, "<table><tbody><tr>", "</tr></tbody></table>" ] ||
+                        [3, "<table><tbody><tr>", "</tr></tbody></table>"] ||
 
                         !tags.indexOf("<col") &&
-                        [ 2, "<table><tbody></tbody><colgroup>", "</colgroup></table>" ] ||
+                        [2, "<table><tbody></tbody><colgroup>", "</colgroup></table>"] ||
 
                         // IE can't serialize <link> and <script> com.ads.web.tags normally
                         !jQuery.support.htmlSerialize &&
-                        [ 1, "div<div>", "</div>" ] ||
+                        [1, "div<div>", "</div>"] ||
 
-                        [ 0, "", "" ];
+                        [0, "", ""];
 
                     // Go to html and back, then peel off extra wrappers
                     div.innerHTML = wrap[1] + elem + wrap[2];
@@ -924,13 +925,13 @@
                                 div.firstChild && div.firstChild.childNodes :
 
                                 // String was a bare <thead> or <tfoot>
-                                    wrap[1] == "<table>" && !hasBody ?
-                                div.childNodes :
-                                [];
+                                wrap[1] == "<table>" && !hasBody ?
+                                    div.childNodes :
+                                    [];
 
                         for (var j = tbody.length - 1; j >= 0; --j)
-                            if (jQuery.nodeName(tbody[ j ], "tbody") && !tbody[ j ].childNodes.length)
-                                tbody[ j ].parentNode.removeChild(tbody[ j ]);
+                            if (jQuery.nodeName(tbody[j], "tbody") && !tbody[j].childNodes.length)
+                                tbody[j].parentNode.removeChild(tbody[j]);
 
                     }
 
@@ -971,11 +972,11 @@
                 return undefined;
 
             var notxml = !jQuery.isXMLDoc(elem),
-            // Whether we are setting (or getting)
+                // Whether we are setting (or getting)
                 set = value !== undefined;
 
             // Try to normalize/fix the name
-            name = notxml && jQuery.props[ name ] || name;
+            name = notxml && jQuery.props[name] || name;
 
             // Only do all the following if this is a node (faster for style)
             // IE elem.getAttribute passes even for style
@@ -996,7 +997,7 @@
                         if (name == "type" && jQuery.nodeName(elem, "input") && elem.parentNode)
                             throw "type property can't be changed";
 
-                        elem[ name ] = value;
+                        elem[name] = value;
                     }
 
                     // browsers index elements by id/name on forms, give priority to attributes.
@@ -1010,13 +1011,13 @@
                         return attributeNode && attributeNode.specified
                             ? attributeNode.value
                             : elem.nodeName.match(/(button|input|object|select|textarea)/i)
-                            ? 0
-                            : elem.nodeName.match(/^(a|area)$/i) && elem.href
-                            ? 0
-                            : undefined;
+                                ? 0
+                                : elem.nodeName.match(/^(a|area)$/i) && elem.href
+                                    ? 0
+                                    : undefined;
                     }
 
-                    return elem[ name ];
+                    return elem[name];
                 }
 
                 if (!jQuery.support.style && notxml && name == "style")
@@ -1059,9 +1060,9 @@
             });
 
             if (set)
-                elem[ name ] = value;
+                elem[name] = value;
 
-            return elem[ name ];
+            return elem[name];
         },
 
         trim: function (text) {
@@ -1087,7 +1088,7 @@
         inArray: function (elem, array) {
             for (var i = 0, length = array.length; i < length; i++)
                 // Use === because on IE, window == document
-                if (array[ i ] === elem)
+                if (array[i] === elem)
                     return i;
 
             return -1;
@@ -1100,13 +1101,13 @@
             // Also, we need to make sure that the correct elements are being returned
             // (IE returns comment nodes in a '*' query)
             if (!jQuery.support.getAll) {
-                while ((elem = second[ i++ ]) != null)
+                while ((elem = second[i++]) != null)
                     if (elem.nodeType != 8)
-                        first[ pos++ ] = elem;
+                        first[pos++] = elem;
 
             } else
-                while ((elem = second[ i++ ]) != null)
-                    first[ pos++ ] = elem;
+                while ((elem = second[i++]) != null)
+                    first[pos++] = elem;
 
             return first;
         },
@@ -1117,11 +1118,11 @@
             try {
 
                 for (var i = 0, length = array.length; i < length; i++) {
-                    var id = jQuery.data(array[ i ]);
+                    var id = jQuery.data(array[i]);
 
-                    if (!done[ id ]) {
-                        done[ id ] = true;
-                        ret.push(array[ i ]);
+                    if (!done[id]) {
+                        done[id] = true;
+                        ret.push(array[i]);
                     }
                 }
 
@@ -1138,8 +1139,8 @@
             // Go through the array, only saving the items
             // that pass the validator function
             for (var i = 0, length = elems.length; i < length; i++)
-                if (!inv != !callback(elems[ i ], i))
-                    ret.push(elems[ i ]);
+                if (!inv != !callback(elems[i], i))
+                    ret.push(elems[i]);
 
             return ret;
         },
@@ -1150,10 +1151,10 @@
             // Go through the array, translating each of the items to their
             // new value (or values).
             for (var i = 0, length = elems.length; i < length; i++) {
-                var value = callback(elems[ i ], i);
+                var value = callback(elems[i], i);
 
                 if (value != null)
-                    ret[ ret.length ] = value;
+                    ret[ret.length] = value;
             }
 
             return ret.concat.apply([], ret);
@@ -1204,7 +1205,7 @@
             return jQuery.nodeName(elem, "iframe") ? elem.contentDocument || elem.contentWindow.document : jQuery.makeArray(elem.childNodes);
         }
     }, function (name, fn) {
-        jQuery.fn[ name ] = function (selector) {
+        jQuery.fn[name] = function (selector) {
             var ret = jQuery.map(this, fn);
 
             if (selector && typeof selector == "string")
@@ -1221,12 +1222,12 @@
         insertAfter: "after",
         replaceAll: "replaceWith"
     }, function (name, original) {
-        jQuery.fn[ name ] = function (selector) {
+        jQuery.fn[name] = function (selector) {
             var ret = [], insert = jQuery(selector);
 
             for (var i = 0, l = insert.length; i < l; i++) {
                 var elems = (i > 0 ? this.clone(true) : this).get();
-                jQuery.fn[ original ].apply(jQuery(insert[i]), elems);
+                jQuery.fn[original].apply(jQuery(insert[i]), elems);
                 ret = ret.concat(elems);
             }
 
@@ -1252,11 +1253,11 @@
         toggleClass: function (classNames, state) {
             if (typeof state !== "boolean")
                 state = !jQuery.className.has(this, classNames);
-            jQuery.className[ state ? "add" : "remove" ](this, classNames);
+            jQuery.className[state ? "add" : "remove"](this, classNames);
         },
 
         remove: function (selector) {
-            if (!selector || jQuery.filter(selector, [ this ]).length) {
+            if (!selector || jQuery.filter(selector, [this]).length) {
                 // Prevent memory leaks
                 jQuery("*", this).add([this]).each(function () {
                     jQuery.event.remove(this);
@@ -1276,7 +1277,7 @@
                 this.removeChild(this.firstChild);
         }
     }, function (name, fn) {
-        jQuery.fn[ name ] = function () {
+        jQuery.fn[name] = function () {
             return this.each(fn, arguments);
         };
     });
@@ -1296,24 +1297,24 @@
                 windowData :
                 elem;
 
-            var id = elem[ expando ];
+            var id = elem[expando];
 
             // Compute a unique ID for the element
             if (!id)
-                id = elem[ expando ] = ++uuid;
+                id = elem[expando] = ++uuid;
 
             // Only generate the data cache if we're
             // trying to access or manipulate it
-            if (name && !jQuery.cache[ id ])
-                jQuery.cache[ id ] = {};
+            if (name && !jQuery.cache[id])
+                jQuery.cache[id] = {};
 
             // Prevent overriding the named cache with undefined values
             if (data !== undefined)
-                jQuery.cache[ id ][ name ] = data;
+                jQuery.cache[id][name] = data;
 
             // Return the named cache data, or the ID for the element
             return name ?
-                jQuery.cache[ id ][ name ] :
+                jQuery.cache[id][name] :
                 id;
         },
 
@@ -1322,18 +1323,18 @@
                 windowData :
                 elem;
 
-            var id = elem[ expando ];
+            var id = elem[expando];
 
             // If we want to remove a specific section of the element's data
             if (name) {
-                if (jQuery.cache[ id ]) {
+                if (jQuery.cache[id]) {
                     // Remove the section of cache data
-                    delete jQuery.cache[ id ][ name ];
+                    delete jQuery.cache[id][name];
 
                     // If we've removed all the data, remove the element's cache
                     name = "";
 
-                    for (name in jQuery.cache[ id ])
+                    for (name in jQuery.cache[id])
                         break;
 
                     if (!name)
@@ -1344,7 +1345,7 @@
             } else {
                 // Clean up the element expando
                 try {
-                    delete elem[ expando ];
+                    delete elem[expando];
                 } catch (e) {
                     // IE has trouble directly removing the expando
                     // but it's ok with using removeAttribute
@@ -1353,7 +1354,7 @@
                 }
 
                 // Completely remove the data cache
-                delete jQuery.cache[ id ];
+                delete jQuery.cache[id];
             }
         },
         queue: function (elem, type, data) {
@@ -1469,17 +1470,17 @@
             }
 
             if (parts.length > 1 && origPOS.exec(selector)) {
-                if (parts.length === 2 && Expr.relative[ parts[0] ]) {
+                if (parts.length === 2 && Expr.relative[parts[0]]) {
                     set = posProcess(parts[0] + parts[1], context);
                 } else {
-                    set = Expr.relative[ parts[0] ] ?
-                        [ context ] :
+                    set = Expr.relative[parts[0]] ?
+                        [context] :
                         Sizzle(parts.shift(), context);
 
                     while (parts.length) {
                         selector = parts.shift();
 
-                        if (Expr.relative[ selector ])
+                        if (Expr.relative[selector])
                             selector += parts.shift();
 
                         set = posProcess(selector, set);
@@ -1487,7 +1488,7 @@
                 }
             } else {
                 var ret = seed ?
-                { expr: parts.pop(), set: makeArray(seed) } :
+                    {expr: parts.pop(), set: makeArray(seed)} :
                     Sizzle.find(parts.pop(), parts.length === 1 && context.parentNode ? context.parentNode : context, isXML(context));
                 set = Sizzle.filter(ret.expr, ret.set);
 
@@ -1500,7 +1501,7 @@
                 while (parts.length) {
                     var cur = parts.pop(), pop = cur;
 
-                    if (!Expr.relative[ cur ]) {
+                    if (!Expr.relative[cur]) {
                         cur = "";
                     } else {
                         pop = parts.pop();
@@ -1510,7 +1511,7 @@
                         pop = context;
                     }
 
-                    Expr.relative[ cur ](checkSet, pop, isXML(context));
+                    Expr.relative[cur](checkSet, pop, isXML(context));
                 }
             }
 
@@ -1576,14 +1577,14 @@
             for (var i = 0, l = Expr.order.length; i < l; i++) {
                 var type = Expr.order[i], match;
 
-                if ((match = Expr.match[ type ].exec(expr))) {
+                if ((match = Expr.match[type].exec(expr))) {
                     var left = RegExp.leftContext;
 
                     if (left.substr(left.length - 1) !== "\\") {
                         match[1] = (match[1] || "").replace(/\\/g, "");
-                        set = Expr.find[ type ](match, context, isXML);
+                        set = Expr.find[type](match, context, isXML);
                         if (set != null) {
-                            expr = expr.replace(Expr.match[ type ], "");
+                            expr = expr.replace(Expr.match[type], "");
                             break;
                         }
                     }
@@ -1603,16 +1604,16 @@
 
             while (expr && set.length) {
                 for (var type in Expr.filter) {
-                    if ((match = Expr.match[ type ].exec(expr)) != null) {
-                        var filter = Expr.filter[ type ], found, item;
+                    if ((match = Expr.match[type].exec(expr)) != null) {
+                        var filter = Expr.filter[type], found, item;
                         anyFound = false;
 
                         if (curLoop == result) {
                             result = [];
                         }
 
-                        if (Expr.preFilter[ type ]) {
-                            match = Expr.preFilter[ type ](match, curLoop, inplace, result, not, isXMLFilter);
+                        if (Expr.preFilter[type]) {
+                            match = Expr.preFilter[type](match, curLoop, inplace, result, not, isXMLFilter);
 
                             if (!match) {
                                 anyFound = found = true;
@@ -1646,7 +1647,7 @@
                                 curLoop = result;
                             }
 
-                            expr = expr.replace(Expr.match[ type ], "");
+                            expr = expr.replace(Expr.match[type], "");
 
                             if (!anyFound) {
                                 return [];
@@ -1673,7 +1674,7 @@
         };
 
         var Expr = Sizzle.selectors = {
-            order: [ "ID", "NAME", "TAG" ],
+            order: ["ID", "NAME", "TAG"],
             match: {
                 ID: /#((?:[\w\u00c0-\uFFFF_-]|\\.)+)/,
                 CLASS: /\.((?:[\w\u00c0-\uFFFF_-]|\\.)+)/,
@@ -1824,8 +1825,8 @@
                     if (match[1] == "nth") {
                         // parse equations like 'even', 'odd', '5', '2n', '3n+2', '4n-1', '-n+6'
                         var test = /(-?)(\d*)n((?:\+|-)?\d*)/.exec(
-                                match[2] == "even" && "2n" || match[2] == "odd" && "2n+1" ||
-                                !/\D/.test(match[2]) && "0n+" + match[2] || match[2]);
+                            match[2] == "even" && "2n" || match[2] == "odd" && "2n+1" ||
+                            !/\D/.test(match[2]) && "0n+" + match[2] || match[2]);
 
                         // calculate the numbers (first)n+(last) including if they are negative
                         match[2] = (test[1] + (test[2] || 1)) - 0;
@@ -1960,7 +1961,7 @@
             },
             filter: {
                 PSEUDO: function (elem, match, i, array) {
-                    var name = match[1], filter = Expr.filters[ name ];
+                    var name = match[1], filter = Expr.filters[name];
 
                     if (filter) {
                         return filter(elem, i, match, array);
@@ -2017,7 +2018,7 @@
                             if (first == 0) {
                                 return diff == 0;
                             } else {
-                                return ( diff % first == 0 && diff / first >= 0 );
+                                return (diff % first == 0 && diff / first >= 0);
                             }
                     }
                 },
@@ -2033,37 +2034,37 @@
                 },
                 ATTR: function (elem, match) {
                     var name = match[1],
-                        result = Expr.attrHandle[ name ] ?
-                            Expr.attrHandle[ name ](elem) :
-                                elem[ name ] != null ?
-                            elem[ name ] :
-                            elem.getAttribute(name),
+                        result = Expr.attrHandle[name] ?
+                            Expr.attrHandle[name](elem) :
+                            elem[name] != null ?
+                                elem[name] :
+                                elem.getAttribute(name),
                         value = result + "",
                         type = match[2],
                         check = match[4];
 
                     return result == null ?
                         type === "!=" :
-                            type === "=" ?
-                        value === check :
+                        type === "=" ?
+                            value === check :
                             type === "*=" ?
-                        value.indexOf(check) >= 0 :
-                            type === "~=" ?
-                        (" " + value + " ").indexOf(check) >= 0 :
-                        !check ?
-                            value && result !== false :
-                                type === "!=" ?
-                            value != check :
-                                type === "^=" ?
-                            value.indexOf(check) === 0 :
-                                type === "$=" ?
-                            value.substr(value.length - check.length) === check :
-                                type === "|=" ?
-                            value === check || value.substr(0, check.length + 1) === check + "-" :
-                            false;
+                                value.indexOf(check) >= 0 :
+                                type === "~=" ?
+                                    (" " + value + " ").indexOf(check) >= 0 :
+                                    !check ?
+                                        value && result !== false :
+                                        type === "!=" ?
+                                            value != check :
+                                            type === "^=" ?
+                                                value.indexOf(check) === 0 :
+                                                type === "$=" ?
+                                                    value.substr(value.length - check.length) === check :
+                                                    type === "|=" ?
+                                                        value === check || value.substr(0, check.length + 1) === check + "-" :
+                                                        false;
                 },
                 POS: function (elem, match, i, array) {
-                    var name = match[2], filter = Expr.setFilters[ name ];
+                    var name = match[2], filter = Expr.setFilters[name];
 
                     if (filter) {
                         return filter(elem, i, match, array);
@@ -2075,7 +2076,7 @@
         var origPOS = Expr.match.POS;
 
         for (var type in Expr.match) {
-            Expr.match[ type ] = RegExp(Expr.match[ type ].source + /(?![^\[]*\])(?![^\(]*\))/.source);
+            Expr.match[type] = RegExp(Expr.match[type].source + /(?![^\[]*\])(?![^\(]*\))/.source);
         }
 
         var makeArray = function (array, results) {
@@ -2672,7 +2673,7 @@
             if (!bubbling && elem[type] && !event.isDefaultPrevented() && !(jQuery.nodeName(elem, 'a') && type == "click")) {
                 this.triggered = true;
                 try {
-                    elem[ type ]();
+                    elem[type]();
                     // prevent IE from throwing an error for some hidden elements
                 } catch (e) {
                 }
@@ -2703,7 +2704,7 @@
 
             var namespace = RegExp("(^|\\.)" + namespaces.slice().sort().join(".*\\.") + "(\\.|$)");
 
-            handlers = ( jQuery.data(this, "events") || {} )[event.type];
+            handlers = (jQuery.data(this, "events") || {})[event.type];
 
             for (var j in handlers) {
                 var handler = handlers[j];
@@ -2744,8 +2745,8 @@
             event = jQuery.Event(originalEvent);
 
             for (var i = this.props.length, prop; i;) {
-                prop = this.props[ --i ];
-                event[ prop ] = originalEvent[ prop ];
+                prop = this.props[--i];
+                event[prop] = originalEvent[prop];
             }
 
             // Fix target property, if necessary
@@ -2778,7 +2779,7 @@
             // Add which for click: 1 == left; 2 == middle; 3 == right
             // Note: button is not normalized, so don't use it
             if (!event.which && event.button)
-                event.which = (event.button & 1 ? 1 : ( event.button & 2 ? 3 : ( event.button & 4 ? 2 : 0 ) ));
+                event.which = (event.button & 1 ? 1 : (event.button & 2 ? 3 : (event.button & 4 ? 2 : 0)));
 
             return event;
         },
@@ -2914,7 +2915,7 @@
         mouseover: 'mouseenter',
         mouseout: 'mouseleave'
     }, function (orig, fix) {
-        jQuery.event.special[ fix ] = {
+        jQuery.event.special[fix] = {
             setup: function () {
                 jQuery.event.add(this, orig, withinElement, fix);
             },
@@ -2973,13 +2974,13 @@
 
             return this.click(jQuery.event.proxy(fn, function (event) {
                 // Figure out which function to execute
-                this.lastToggle = ( this.lastToggle || 0 ) % i;
+                this.lastToggle = (this.lastToggle || 0) % i;
 
                 // Make sure that clicks stop
                 event.preventDefault();
 
                 // and execute the function
-                return args[ this.lastToggle++ ].apply(this, arguments) || false;
+                return args[this.lastToggle++].apply(this, arguments) || false;
             }));
         },
 
@@ -3014,7 +3015,7 @@
         },
 
         die: function (type, fn) {
-            jQuery(document).unbind(liveConvert(type, this.selector), fn ? { guid: fn.guid + this.selector + type } : null);
+            jQuery(document).unbind(liveConvert(type, this.selector), fn ? {guid: fn.guid + this.selector + type} : null);
             return this;
         }
     });
@@ -3028,7 +3029,7 @@
             if (check.test(fn.type)) {
                 var elem = jQuery(event.target).closest(fn.data)[0];
                 if (elem)
-                    elems.push({ elem: elem, fn: fn });
+                    elems.push({elem: elem, fn: fn});
             }
         });
 
@@ -3139,8 +3140,8 @@
     jQuery(window).bind('unload', function () {
         for (var id in jQuery.cache)
             // Skip the window
-            if (id != 1 && jQuery.cache[ id ].handle)
-                jQuery.event.remove(jQuery.cache[ id ].handle.elem);
+            if (id != 1 && jQuery.cache[id].handle)
+                jQuery.event.remove(jQuery.cache[id].handle.elem);
     });
     (function () {
 
@@ -3212,9 +3213,9 @@
         // Make sure that the execution of code works by injecting a script
         // tag with appendChild/createTextNode
         // (IE doesn't support this, fails, and uses .text instead)
-        if (window[ id ]) {
+        if (window[id]) {
             jQuery.support.scriptEval = true;
-            delete window[ id ];
+            delete window[id];
         }
 
         root.removeChild(script);
@@ -3301,8 +3302,8 @@
                         self.html(selector ?
                             // Create a dummy div to hold the results
                             jQuery("<div/>")
-                                // inject the contents of the document in, removing the scripts
-                                // to avoid any 'Permission Denied' errors in IE
+                            // inject the contents of the document in, removing the scripts
+                            // to avoid any 'Permission Denied' errors in IE
                                 .append(res.responseText.replace(/<script(.|\s)*?\/script>/g, ""))
 
                                 // Locate the specified elements
@@ -3337,7 +3338,7 @@
                             jQuery.map(val, function (val, i) {
                                 return {name: elem.name, value: val};
                             }) :
-                        {name: elem.name, value: val};
+                            {name: elem.name, value: val};
                 }).get();
         }
     });
@@ -3464,14 +3465,14 @@
                 s.dataType = "script";
 
                 // Handle JSONP-style loading
-                window[ jsonp ] = function (tmp) {
+                window[jsonp] = function (tmp) {
                     data = tmp;
                     success();
                     complete();
                     // Garbage collect
-                    window[ jsonp ] = undefined;
+                    window[jsonp] = undefined;
                     try {
-                        delete window[ jsonp ];
+                        delete window[jsonp];
                     } catch (e) {
                     }
                     if (head)
@@ -3508,7 +3509,7 @@
             // If we're requesting a remote document
             // and trying to load JSON or Script with a GET
             if (s.dataType == "script" && type == "GET" && parts
-                && ( parts[1] && parts[1] != location.protocol || parts[2] != location.host )) {
+                && (parts[1] && parts[1] != location.protocol || parts[2] != location.host)) {
 
                 var head = document.getElementsByTagName("head")[0];
                 var script = document.createElement("script");
@@ -3562,14 +3563,14 @@
                 // Set the If-Modified-Since header, if ifModified mode.
                 if (s.ifModified)
                     xhr.setRequestHeader("If-Modified-Since",
-                            jQuery.lastModified[s.url] || "Thu, 01 Jan 1970 00:00:00 GMT");
+                        jQuery.lastModified[s.url] || "Thu, 01 Jan 1970 00:00:00 GMT");
 
                 // Set header so the called script knows that it's an XMLHttpRequest
                 xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
 
                 // Set the Accepts header for the server, depending on the dataType
-                xhr.setRequestHeader("Accept", s.dataType && s.accepts[ s.dataType ] ?
-                    s.accepts[ s.dataType ] + ", */*" :
+                xhr.setRequestHeader("Accept", s.dataType && s.accepts[s.dataType] ?
+                    s.accepts[s.dataType] + ", */*" :
                     s.accepts._default);
             } catch (e) {
             }
@@ -3611,8 +3612,8 @@
 
                     status = isTimeout == "timeout" ? "timeout" :
                         !jQuery.httpSuccess(xhr) ? "error" :
-                                s.ifModified && jQuery.httpNotModified(xhr, s.url) ? "notmodified" :
-                            "success";
+                            s.ifModified && jQuery.httpNotModified(xhr, s.url) ? "notmodified" :
+                                "success";
 
                     if (status == "success") {
                         // Watch for, and catch, XML document parse errors
@@ -3723,7 +3724,7 @@
             try {
                 // IE error sometimes returns 1223 when it should be 204 so treat it as success, see #1450
                 return !xhr.status && location.protocol == "file:" ||
-                    ( xhr.status >= 200 && xhr.status < 300 ) || xhr.status == 304 || xhr.status == 1223;
+                    (xhr.status >= 200 && xhr.status < 300) || xhr.status == 304 || xhr.status == 1223;
             } catch (e) {
             }
             return false;
@@ -3772,10 +3773,10 @@
         // Serialize an array of form elements or a set of
         // key/values into a query string
         param: function (a) {
-            var s = [ ];
+            var s = [];
 
             function add(key, value) {
-                s[ s.length ] = encodeURIComponent(key) + '=' + encodeURIComponent(value);
+                s[s.length] = encodeURIComponent(key) + '=' + encodeURIComponent(value);
             };
 
             // If an array was passed in, assume that it is an array
@@ -3807,17 +3808,17 @@
         timerId,
         fxAttrs = [
             // height animations
-            [ "height", "marginTop", "marginBottom", "paddingTop", "paddingBottom" ],
+            ["height", "marginTop", "marginBottom", "paddingTop", "paddingBottom"],
             // width animations
-            [ "width", "marginLeft", "marginRight", "paddingLeft", "paddingRight" ],
+            ["width", "marginLeft", "marginRight", "paddingLeft", "paddingRight"],
             // opacity animations
-            [ "opacity" ]
+            ["opacity"]
         ];
 
     function genFx(type, num) {
         var obj = {};
         jQuery.each(fxAttrs.concat.apply([], fxAttrs.slice(0, num)), function () {
-            obj[ this ] = type;
+            obj[this] = type;
         });
         return obj;
     }
@@ -3835,8 +3836,8 @@
                     if (jQuery.css(this[i], "display") === "none") {
                         var tagName = this[i].tagName, display;
 
-                        if (elemdisplay[ tagName ]) {
-                            display = elemdisplay[ tagName ];
+                        if (elemdisplay[tagName]) {
+                            display = elemdisplay[tagName];
                         } else {
                             var elem = jQuery("<" + tagName + " />").appendTo("body");
 
@@ -3846,7 +3847,7 @@
 
                             elem.remove();
 
-                            elemdisplay[ tagName ] = display;
+                            elemdisplay[tagName] = display;
                         }
 
                         jQuery.data(this[i], "olddisplay", display);
@@ -3891,12 +3892,12 @@
 
             return jQuery.isFunction(fn) && jQuery.isFunction(fn2) ?
                 this._toggle.apply(this, arguments) :
-                    fn == null || bool ?
-                this.each(function () {
-                    var state = bool ? fn : jQuery(this).is(":hidden");
-                    jQuery(this)[ state ? "show" : "hide" ]();
-                }) :
-                this.animate(genFx("toggle", 3), fn, fn2);
+                fn == null || bool ?
+                    this.each(function () {
+                        var state = bool ? fn : jQuery(this).is(":hidden");
+                        jQuery(this)[state ? "show" : "hide"]();
+                    }) :
+                    this.animate(genFx("toggle", 3), fn, fn2);
         },
 
         fadeTo: function (speed, to, callback) {
@@ -3906,7 +3907,7 @@
         animate: function (prop, speed, easing, callback) {
             var optall = jQuery.speed(speed, easing, callback);
 
-            return this[ optall.queue === false ? "each" : "queue" ](function () {
+            return this[optall.queue === false ? "each" : "queue"](function () {
 
                 var opt = jQuery.extend({}, optall), p,
                     hidden = this.nodeType == 1 && jQuery(this).is(":hidden"),
@@ -3916,7 +3917,7 @@
                     if (prop[p] == "hide" && hidden || prop[p] == "show" && !hidden)
                         return opt.complete.call(this);
 
-                    if (( p == "height" || p == "width" ) && this.style) {
+                    if ((p == "height" || p == "width") && this.style) {
                         // Store display property
                         opt.display = jQuery.css(this, "display");
 
@@ -3934,7 +3935,7 @@
                     var e = new jQuery.fx(self, opt, name);
 
                     if (/toggle|show|hide/.test(val))
-                        e[ val == "toggle" ? hidden ? "show" : "hide" : val ](prop);
+                        e[val == "toggle" ? hidden ? "show" : "hide" : val](prop);
                     else {
                         var parts = val.toString().match(/^([+-]=)?([\d+-.]+)(.*)$/),
                             start = e.cur(true) || 0;
@@ -3945,9 +3946,9 @@
 
                             // We need to compute starting value
                             if (unit != "px") {
-                                self.style[ name ] = (end || 1) + unit;
+                                self.style[name] = (end || 1) + unit;
                                 start = ((end || 1) / e.cur(true)) * start;
-                                self.style[ name ] = start + unit;
+                                self.style[name] = start + unit;
                             }
 
                             // If a +=/-= token was provided, we're doing a relative animation
@@ -3996,10 +3997,10 @@
         slideDown: genFx("show", 1),
         slideUp: genFx("hide", 1),
         slideToggle: genFx("toggle", 1),
-        fadeIn: { opacity: "show" },
-        fadeOut: { opacity: "hide" }
+        fadeIn: {opacity: "show"},
+        fadeOut: {opacity: "hide"}
     }, function (name, props) {
-        jQuery.fn[ name ] = function (speed, callback) {
+        jQuery.fn[name] = function (speed, callback) {
             return this.animate(props, speed, callback);
         };
     });
@@ -4009,7 +4010,7 @@
         speed: function (speed, easing, fn) {
             var opt = typeof speed === "object" ? speed : {
                 complete: fn || !fn && easing ||
-                    jQuery.isFunction(speed) && speed,
+                jQuery.isFunction(speed) && speed,
                 duration: speed,
                 easing: fn && easing || easing && !jQuery.isFunction(easing) && easing
             };
@@ -4061,14 +4062,14 @@
             (jQuery.fx.step[this.prop] || jQuery.fx.step._default)(this);
 
             // Set display property to block for height/width animations
-            if (( this.prop == "height" || this.prop == "width" ) && this.elem.style)
+            if ((this.prop == "height" || this.prop == "width") && this.elem.style)
                 this.elem.style.display = "block";
         },
 
         // Get the current size
         cur: function (force) {
             if (this.elem[this.prop] != null && (!this.elem.style || this.elem.style[this.prop] == null))
-                return this.elem[ this.prop ];
+                return this.elem[this.prop];
 
             var r = parseFloat(jQuery.css(this.elem, this.prop, force));
             return r && r > -10000 ? r : parseFloat(jQuery.curCSS(this.elem, this.prop)) || 0;
@@ -4141,7 +4142,7 @@
                 this.pos = this.state = 1;
                 this.update();
 
-                this.options.curAnim[ this.prop ] = true;
+                this.options.curAnim[this.prop] = true;
 
                 var done = true;
                 for (var i in this.options.curAnim)
@@ -4204,26 +4205,28 @@
             },
 
             _default: function (fx) {
-                if (fx.elem.style && fx.elem.style[ fx.prop ] != null)
-                    fx.elem.style[ fx.prop ] = fx.now + fx.unit;
+                if (fx.elem.style && fx.elem.style[fx.prop] != null)
+                    fx.elem.style[fx.prop] = fx.now + fx.unit;
                 else
-                    fx.elem[ fx.prop ] = fx.now;
+                    fx.elem[fx.prop] = fx.now;
             }
         }
     });
     if (document.documentElement["getBoundingClientRect"])
         jQuery.fn.offset = function () {
-            if (!this[0]) return { top: 0, left: 0 };
+            if (!this[0]) return {top: 0, left: 0};
             if (this[0] === this[0].ownerDocument.body) return jQuery.offset.bodyOffset(this[0]);
-            var box = this[0].getBoundingClientRect(), doc = this[0].ownerDocument, body = doc.body, docElem = doc.documentElement,
-                clientTop = docElem.clientTop || body.clientTop || 0, clientLeft = docElem.clientLeft || body.clientLeft || 0,
-                top = box.top + (self.pageYOffset || jQuery.boxModel && docElem.scrollTop || body.scrollTop ) - clientTop,
+            var box = this[0].getBoundingClientRect(), doc = this[0].ownerDocument, body = doc.body,
+                docElem = doc.documentElement,
+                clientTop = docElem.clientTop || body.clientTop || 0,
+                clientLeft = docElem.clientLeft || body.clientLeft || 0,
+                top = box.top + (self.pageYOffset || jQuery.boxModel && docElem.scrollTop || body.scrollTop) - clientTop,
                 left = box.left + (self.pageXOffset || jQuery.boxModel && docElem.scrollLeft || body.scrollLeft) - clientLeft;
-            return { top: top, left: left };
+            return {top: top, left: left};
         };
     else
         jQuery.fn.offset = function () {
-            if (!this[0]) return { top: 0, left: 0 };
+            if (!this[0]) return {top: 0, left: 0};
             if (this[0] === this[0].ownerDocument.body) return jQuery.offset.bodyOffset(this[0]);
             jQuery.offset.initialized || jQuery.offset.initialize();
 
@@ -4257,16 +4260,26 @@
                 top += Math.max(docElem.scrollTop, body.scrollTop),
                     left += Math.max(docElem.scrollLeft, body.scrollLeft);
 
-            return { top: top, left: left };
+            return {top: top, left: left};
         };
 
     jQuery.offset = {
         initialize: function () {
             if (this.initialized) return;
-            var body = document.body, container = document.createElement('div'), innerDiv, checkDiv, table, td, rules, prop, bodyMarginTop = body.style.marginTop,
+            var body = document.body, container = document.createElement('div'), innerDiv, checkDiv, table, td, rules,
+                prop, bodyMarginTop = body.style.marginTop,
                 html = '<div style="position:absolute;top:0;left:0;margin:0;border:5px solid #000;padding:0;width:1px;height:1px;"><div></div></div><table style="position:absolute;top:0;left:0;margin:0;border:5px solid #000;padding:0;width:1px;height:1px;" cellpadding="0" cellspacing="0"><tr><td></td></tr></table>';
 
-            rules = { position: 'absolute', top: 0, left: 0, margin: 0, border: 0, width: '1px', height: '1px', visibility: 'hidden' };
+            rules = {
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                margin: 0,
+                border: 0,
+                width: '1px',
+                height: '1px',
+                visibility: 'hidden'
+            };
             for (prop in rules) container.style[prop] = rules[prop];
 
             container.innerHTML = html;
@@ -4293,7 +4306,7 @@
             if (jQuery.offset.doesNotIncludeMarginInBodyOffset)
                 top += parseInt(jQuery.curCSS(body, 'marginTop', true), 10) || 0,
                     left += parseInt(jQuery.curCSS(body, 'marginLeft', true), 10) || 0;
-            return { top: top, left: left };
+            return {top: top, left: left};
         }
     };
 
@@ -4306,9 +4319,12 @@
                 // Get *real* offsetParent
                 var offsetParent = this.offsetParent(),
 
-                // Get correct offsets
+                    // Get correct offsets
                     offset = this.offset(),
-                    parentOffset = /^body|html$/i.test(offsetParent[0].tagName) ? { top: 0, left: 0 } : offsetParent.offset();
+                    parentOffset = /^body|html$/i.test(offsetParent[0].tagName) ? {
+                        top: 0,
+                        left: 0
+                    } : offsetParent.offset();
 
                 // Subtract element margins
                 // note: when an element has margin: auto the offsetLeft and marginLeft
@@ -4343,7 +4359,7 @@
     jQuery.each(['Left', 'Top'], function (i, name) {
         var method = 'scroll' + name;
 
-        jQuery.fn[ method ] = function (val) {
+        jQuery.fn[method] = function (val) {
             if (!this[0]) return null;
 
             return val !== undefined ?
@@ -4355,19 +4371,19 @@
                             !i ? val : jQuery(window).scrollLeft(),
                             i ? val : jQuery(window).scrollTop()
                         ) :
-                        this[ method ] = val;
+                        this[method] = val;
                 }) :
 
                 // Return the scroll offset
-                    this[0] == window || this[0] == document ?
-                self[ i ? 'pageYOffset' : 'pageXOffset' ] ||
-                jQuery.boxModel && document.documentElement[ method ] ||
-                document.body[ method ] :
-                this[0][ method ];
+                this[0] == window || this[0] == document ?
+                    self[i ? 'pageYOffset' : 'pageXOffset'] ||
+                    jQuery.boxModel && document.documentElement[method] ||
+                    document.body[method] :
+                    this[0][method];
         };
     });
 // Create innerHeight, innerWidth, outerHeight and outerWidth methods
-    jQuery.each([ "Height", "Width" ], function (i, name) {
+    jQuery.each(["Height", "Width"], function (i, name) {
 
         var tl = i ? "Left" : "Top",  // top or left
             br = i ? "Right" : "Bottom", // bottom or right
@@ -4389,29 +4405,29 @@
 
         var type = name.toLowerCase();
 
-        jQuery.fn[ type ] = function (size) {
+        jQuery.fn[type] = function (size) {
             // Get window width or height
             return this[0] == window ?
                 // Everyone else use document.documentElement or document.body depending on Quirks vs Standards mode
-                document.compatMode == "CSS1Compat" && document.documentElement[ "client" + name ] ||
-                document.body[ "client" + name ] :
+                document.compatMode == "CSS1Compat" && document.documentElement["client" + name] ||
+                document.body["client" + name] :
 
                 // Get document width or height
-                    this[0] == document ?
-                // Either scroll[Width/Height] or offset[Width/Height], whichever is greater
-                Math.max(
-                    document.documentElement["client" + name],
-                    document.body["scroll" + name], document.documentElement["scroll" + name],
-                    document.body["offset" + name], document.documentElement["offset" + name]
-                ) :
+                this[0] == document ?
+                    // Either scroll[Width/Height] or offset[Width/Height], whichever is greater
+                    Math.max(
+                        document.documentElement["client" + name],
+                        document.body["scroll" + name], document.documentElement["scroll" + name],
+                        document.body["offset" + name], document.documentElement["offset" + name]
+                    ) :
 
-                // Get or set width or height on the element
+                    // Get or set width or height on the element
                     size === undefined ?
-                // Get width or height on the element
-                (this.length ? jQuery.css(this[0], type) : null) :
+                        // Get width or height on the element
+                        (this.length ? jQuery.css(this[0], type) : null) :
 
-                // Set the width or height on the element (default to pixels if value is unitless)
-                this.css(type, typeof size === "string" ? size : size + "px");
+                        // Set the width or height on the element (default to pixels if value is unitless)
+                        this.css(type, typeof size === "string" ? size : size + "px");
         };
 
     });

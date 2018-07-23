@@ -46,18 +46,18 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String ordersQuery = " SELECT * FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.customerId = "+customerId+"";
+        String ordersQuery = " SELECT * FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.customerId = " + customerId + "";
         String userConstraint = "";
         ordersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.customerId = "+customerId+"";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM loads ld, orders ordr WHERE ld.orderId = ordr.orderId AND ordr.customerId = " + customerId + "";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND ld.loadNumber like '%" + fieldValue + "%' OR ordr.orderNumber like '%"+fieldValue+"%'";
+            String fieldConstraint = " AND ld.loadNumber like '%" + fieldValue + "%' OR ordr.orderNumber like '%" + fieldValue + "%'";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -78,9 +78,9 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(ordersQuery);
         String orderNumber;
-        String shipmentNumber,loadNumber;
+        String shipmentNumber, loadNumber;
         long loadId;
-        int number = Integer.parseInt(posStart)+1;
+        int number = Integer.parseInt(posStart) + 1;
         Timestamp creationTime;
         String contextPath = application.getContextPath();
         String img = null;
@@ -103,13 +103,13 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            if(orderNumber==null|| orderNumber.length()<1){
+            if (orderNumber == null || orderNumber.length() < 1) {
                 orderNumber = "-";
             }
-            if(shipmentNumber==null|| shipmentNumber.length()<1l){
+            if (shipmentNumber == null || shipmentNumber.length() < 1l) {
                 shipmentNumber = "-";
             }
-            if(loadNumber==null || loadNumber.length()<1){
+            if (loadNumber == null || loadNumber.length() < 1) {
                 loadNumber = "-";
             }
 

@@ -1,4 +1,3 @@
-
 <%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
@@ -13,9 +12,9 @@
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <head>
-    <meta http-equiv="cache-control" content="no-store" />
-    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-store"/>
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 </head>
 <link rel="shortcut icon" href="<c:url value="/images/icons/favicon.ico"/>">
 <link rel="icon" type="image/gif" href="<c:url value="/images/icons/favicon.ico"/>">
@@ -60,15 +59,15 @@
             "December"};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
+    pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
+    pageContext.setAttribute("pageColor", pageColor);
 
 
 %>
 <style>
-    .dhx_chart_title{
-        padding-left:3px
+    .dhx_chart_title {
+        padding-left: 3px
     }
 
 </style>
@@ -80,12 +79,12 @@
 <script type="text/javascript">
 
     var dhxTabbar;
-    var dhxDashboardTab, dhxPaymentProcessingTab,dhxBeneficiariesTab,dhxFundsManagementTab,dhxPurchasesTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            registeredVehicleLayout, applicationLayout, dashboardCell,
-            paymentProcessingCell, foldersCell, fundsManagementCell,beneficiariesCell,purchasesCell,
-            titleCell,loadedStockSubModules;
+    var dhxDashboardTab, dhxPaymentProcessingTab, dhxBeneficiariesTab, dhxFundsManagementTab, dhxPurchasesTab;
+    var registeredOwnersGrid, registeredDriversGrid,
+        registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+        registeredVehicleLayout, applicationLayout, dashboardCell,
+        paymentProcessingCell, foldersCell, fundsManagementCell, beneficiariesCell, purchasesCell,
+        titleCell, loadedStockSubModules;
 
     var topCellHeight = 50;
     var ribbonCellHeight = 70;
@@ -116,10 +115,10 @@
         dhxTabbar.addTab("purchasesTab", "Commodity Purchases", "200px");
         dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
 
-        setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpPurchasesTab('purchasesTab',dhxTabbar);
-        setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
-        setUpPaymentsTab('paymentsTab',dhxTabbar);
+        setUpDashboardTab('dashboardTab', dhxTabbar);
+        setUpPurchasesTab('purchasesTab', dhxTabbar);
+        setUpBeneficiariesTab('beneficiariesTab', dhxTabbar);
+        setUpPaymentsTab('paymentsTab', dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
@@ -127,26 +126,27 @@
         dhxTabbar.setTabActive('beneficiariesTab');
         dhxTabbar.setTabActive('paymentsTab');
         setActiveTab(dhxTabbar);
-        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
 
     }
 
-    function setUpDashboardTab(name,tabbar) {
+    function setUpDashboardTab(name, tabbar) {
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
         dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleIcon=people_recipient.png"/>");
     }
 
-    function setUpPaymentsTab(name,tabbar) {
+    function setUpPaymentsTab(name, tabbar) {
         dhxPaymentProcessingTab = tabbar.cells(name).attachLayout("1C");
         paymentProcessingCell = dhxPaymentProcessingTab.cells('a');
         paymentProcessingCell.hideHeader();
         paymentProcessingCell.attachURL("<c:url value="payments/sub_payments.jsp?moduleIcon=money2.gif"/>");
 
     }
-    function setUpBeneficiariesTab(name,tabbar) {
+
+    function setUpBeneficiariesTab(name, tabbar) {
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
@@ -154,41 +154,41 @@
 
     }
 
-    function setUpPurchasesTab(name,tabbar) {
+    function setUpPurchasesTab(name, tabbar) {
         dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
         purchasesCell = dhxPurchasesTab.cells('a');
         purchasesCell.hideHeader();
         purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=cashier.png"/>");
     }
 
-    function setUpFundsManagementTab(name,tabbar) {
+    function setUpFundsManagementTab(name, tabbar) {
         dhxFundsManagementTab = tabbar.cells(name).attachLayout("1C");
         fundsManagementCell = dhxFundsManagementTab.cells('a');
         fundsManagementCell.hideHeader();
         fundsManagementCell.attachURL("<c:url value="funds-management/sub_funds_management.jsp?moduleIcon=cashier.png"/>");
     }
 
-    function setActiveTab(tabbar){
+    function setActiveTab(tabbar) {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedFinanceTab.value}';
-        if(activeTab){
-            if(activeTab.indexOf('paymentsTab')>-1){
+        var activeTab = '${cookie.LastViewedFinanceTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('paymentsTab') > -1) {
                 tabbar.setTabActive('paymentsTab');
-            }else if(activeTab.indexOf('purchasesTab')>-1){
+            } else if (activeTab.indexOf('purchasesTab') > -1) {
                 tabbar.setTabActive('purchasesTab');
-            }else if(activeTab.indexOf('beneficiariesTab')>-1){
+            } else if (activeTab.indexOf('beneficiariesTab') > -1) {
                 tabbar.setTabActive('beneficiariesTab');
-            }else{
+            } else {
                 tabbar.setTabActive('dashboardTab');
             }
-        }else{
+        } else {
             tabbar.setTabActive('dashboardTab');
         }
         return true;
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedFinanceTab='+tabId+'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedFinanceTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }

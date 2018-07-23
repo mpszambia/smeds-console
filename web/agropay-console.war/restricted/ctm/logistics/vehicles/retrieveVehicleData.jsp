@@ -14,7 +14,7 @@
     try {
         if (vehicleRegistration != null) {
             vehicleRegistration = vehicleRegistration.trim();
-            vehicle = ConsoleApplicationCore.getInstance().getRegisteredVehicle(vehicleRegistration,false);
+            vehicle = ConsoleApplicationCore.getInstance().getRegisteredVehicle(vehicleRegistration, false);
             if (vehicle == null || !vehicle.objectValid()) {
                 vehicle = new Vehicle();
             }

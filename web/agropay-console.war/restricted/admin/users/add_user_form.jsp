@@ -5,12 +5,14 @@
 <html>
 <%
     List<Module> modules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getAllModules().getPayload().getValues();
-    session.setAttribute("modules",modules);
+    session.setAttribute("modules", modules);
 %>
 <head>
     <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>" type="text/css">
-    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/material/dhtmlx.css"/>" type="text/css">
-    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/skyblue/dhtmlx.css"/>" type="text/css">
+    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/material/dhtmlx.css"/>"
+          type="text/css">
+    <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/skyblue/dhtmlx.css"/>"
+          type="text/css">
     <script language="javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
@@ -26,8 +28,7 @@
     <script>
 
         var checkOK = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        var myLayout,contactForm,toolbar, organizationsCombo,locationsCombo;
-
+        var myLayout, contactForm, toolbar, organizationsCombo, locationsCombo;
 
 
         function doOnLoad() {
@@ -42,7 +43,7 @@
             setupToolBar(toolbar);
 
             contactForm = myLayout.cells("a").attachForm();
-            contactForm.loadStruct('<c:url value="data/generateUserCreationForm.jsp"/>',doOnUserFormGenerated);
+            contactForm.loadStruct('<c:url value="data/generateUserCreationForm.jsp"/>', doOnUserFormGenerated);
             contactForm.setSkin("dhx_skyblue");
 
         }
@@ -50,9 +51,9 @@
         function checkAlphaNum(checkStr) {
             var allValid = true;
             var ch;
-            for (i = 0;  i < checkStr.length;  i++) {
+            for (i = 0; i < checkStr.length; i++) {
                 ch = checkStr.charAt(i);
-                for (j = 0;  j < checkOK.length;  j++)
+                for (j = 0; j < checkOK.length; j++)
                     if (ch === checkOK.charAt(j))
                         break;
                 if (j === checkOK.length) {
@@ -64,31 +65,31 @@
         }
 
 
-       function generateUserName(){
-           var fname = contactForm.getItemValue("fname");
-           var lname = contactForm.getItemValue("lname");
-           var url = "<c:url value="./actions/ActionGeneratePassword.jsp"/>?fname=" + fname + "&lname=" + lname;
-           var ajaxRequest = GetBrowserXMLHttpRequest();
-           // Create a function that will receive data sent from the server
-           ajaxRequest.onreadystatechange = function () {
-               if (ajaxRequest.readyState === 4) {
-                   var response = ajaxRequest.responseText;
-                   response = response.trimAll();
-                   var resultList = response.split('|');
-                   if (resultList.length > 1) {
-                       var code = resultList[0];
-                       if (code === 0) {
-                           contactForm.setItemValue("uname",resultList[1]);
-                       } else {
-                           //not successful with update, notify user
-                           alert(resultList[1]);
-                       }
-                   }
-               }
-           };
-           ajaxRequest.open("GET", url, true);
-           ajaxRequest.send(null);
-       }
+        function generateUserName() {
+            var fname = contactForm.getItemValue("fname");
+            var lname = contactForm.getItemValue("lname");
+            var url = "<c:url value="./actions/ActionGeneratePassword.jsp"/>?fname=" + fname + "&lname=" + lname;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trimAll();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === 0) {
+                            contactForm.setItemValue("uname", resultList[1]);
+                        } else {
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                        }
+                    }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
 
 
         function doOnUnload() {
@@ -97,25 +98,25 @@
             parent.closeUserCreationWindow();
         }
 
-        function doOnUserFormGenerated(){
+        function doOnUserFormGenerated() {
             organizationsCombo = contactForm.getCombo("organizations");
-            if(organizationsCombo) {
+            if (organizationsCombo) {
                 organizationsCombo.attachEvent("onChange", organizationSelected);
             }
         }
 
-        function organizationSelected(){
+        function organizationSelected() {
             var organizationId = organizationsCombo.getSelectedValue();
             var organizationName = organizationsCombo.getSelectedText();
-            loadOrganizationLocations(organizationId,organizationName);
+            loadOrganizationLocations(organizationId, organizationName);
         }
 
 
-        function loadOrganizationLocations(organizationId,organizationName) {
+        function loadOrganizationLocations(organizationId, organizationName) {
             locationsCombo = contactForm.getCombo("locations");
             if (locationsCombo != null) {
                 locationsCombo.clearAll();
-                locationsCombo.load('<c:url value="data/getOrganizationLocations.jsp"/>?organizationId='+organizationId);
+                locationsCombo.load('<c:url value="data/getOrganizationLocations.jsp"/>?organizationId=' + organizationId);
             }
         }
 
@@ -132,7 +133,7 @@
             return true;
         }
 
-        function saveUser(){
+        function saveUser() {
 
             var fname = contactForm.getItemValue("fname");
             var lname = contactForm.getItemValue("lname");
@@ -141,7 +142,7 @@
             var email = contactForm.getItemValue("email");
             var organizationId = organizationsCombo.getSelectedValue();
             var locationId = locationsCombo.getSelectedValue();
-            var url = "<c:url value="./actions/ActionSavePersonalInfo.jsp"/>?fname=" + fname + "&lname=" + lname + "&uname="+uname+"&cellphone=" + cellphone + "&email=" + email + "&organizationId=" + organizationId + "&locationId=" + locationId + "&update=false";
+            var url = "<c:url value="./actions/ActionSavePersonalInfo.jsp"/>?fname=" + fname + "&lname=" + lname + "&uname=" + uname + "&cellphone=" + cellphone + "&email=" + email + "&organizationId=" + organizationId + "&locationId=" + locationId + "&update=false";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -165,14 +166,14 @@
             ajaxRequest.send(null);
         }
 
-        function refreshGrid(){
-           parent.loadNoContext();
+        function refreshGrid() {
+            parent.loadNoContext();
         }
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnSave') {
-                    saveUser();
-            }else if (buttonId === 'btnCancel') {
+                saveUser();
+            } else if (buttonId === 'btnCancel') {
                 doOnUnload();
             }
         }

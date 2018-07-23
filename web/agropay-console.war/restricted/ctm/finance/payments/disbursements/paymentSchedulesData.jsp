@@ -21,7 +21,7 @@
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -52,7 +52,7 @@
                 " FROM bank_payment_schedules bps, bank_confirmation_lists bcl, organizations o, locations l " +
                 " WHERE bps.sourceBclId = bcl.bclId " +
                 " AND l.parentOrganizationId = o.organizationId " +
-                " AND bps.paymentScheduleStatus <> '" +DualControlStatus.PROCESSED.getStatus()+"'"+
+                " AND bps.paymentScheduleStatus <> '" + DualControlStatus.PROCESSED.getStatus() + "'" +
                 " AND l.locationId = bps.disbursementBranchId ";
         String orderBy = "ORDER BY scheduleCode DESC ";
 
@@ -81,7 +81,7 @@
         resultSet = statement.executeQuery(paymentScheduleQuery);
         int state;
         long scheduleId;
-        String scheduleCode,bankName,branchName,bclCode,img;
+        String scheduleCode, bankName, branchName, bclCode, img;
         DualControlStatus paymentScheduleStatus;
         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy HH:mm");
         Timestamp creationDate;
@@ -98,7 +98,7 @@
             branchName = resultSet.getString("locationName");
             creationDate = resultSet.getTimestamp("bps.creationTime");
 
-            if (paymentScheduleStatus==DualControlStatus.PROCESSED) {
+            if (paymentScheduleStatus == DualControlStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -139,11 +139,9 @@
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)

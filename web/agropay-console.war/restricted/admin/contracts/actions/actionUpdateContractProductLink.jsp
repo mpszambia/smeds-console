@@ -3,6 +3,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommissionType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%--
  Created by IntelliJ IDEA.
@@ -22,8 +23,11 @@
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
     Long productId = Long.valueOf(request.getParameter("productId"));
+    Double commissionValue = Double.valueOf(0);
+    Double inputPrice = Double.valueOf(0);
+    CommissionType commissionType = CommissionType.FIXED;
     ProductType productType = contract.getProductType();
-    System.out.println("productType.getType() = " + productType.getType());
+    System.out.println("productType.getType() ==> " + productType.getType());
     try {
         Boolean state = Boolean.valueOf(request.getParameter("state"));
 
@@ -33,7 +37,7 @@
             if(productType==ProductType.FINANCIAL_PRODUCT || productType==ProductType.SERVICE) {
                 restResponse = contractResource.registerContractFinancialProduct(productId, contract.getContractId(), currentUser.getUserId());
             }else if(productType==ProductType.INPUT){
-                restResponse = contractResource.registerContractInput(productId, contract.getContractId(), currentUser.getUserId());
+                restResponse = contractResource.registerContractInput(productId,inputPrice ,commissionValue,commissionType.getType(), contract.getContractId(), currentUser.getUserId());
             }else if(productType==ProductType.COMMODITY){
                 restResponse = contractResource.registerContractCommodity(productId, contract.getContractId(), currentUser.getUserId());
             }
@@ -42,6 +46,7 @@
                 output = "0|Success";
             }else{
                 //some disaster at the db end
+                output = "-4|Internal server error. "+restResponse.getMessage()+".";
             }
 
         }else{
@@ -59,6 +64,7 @@
                 output = "0|Success";
             }else{
                 //some disaster at the db end
+                output = "-4|Internal server error. "+restResponse.getMessage()+".";
             }
         }
     }catch (Exception ex) {

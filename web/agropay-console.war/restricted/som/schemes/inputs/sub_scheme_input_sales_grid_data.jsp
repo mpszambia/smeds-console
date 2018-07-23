@@ -94,7 +94,6 @@
                 out.println("<row id='" + inputId + "'>");
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-
                 out.println("<row id='" + inputId + "@" + contractId + "'>");
             }
             out.println("<cell>");

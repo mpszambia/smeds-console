@@ -400,7 +400,7 @@
 
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 document.getElementById('responseMessage').innerHTML = response;
 
@@ -434,7 +434,7 @@
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var items = response.split("*");
                 if (items.length > 7) {
@@ -480,7 +480,7 @@
 
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var row = response.split("*");
 
@@ -512,7 +512,7 @@
 
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 document.getElementById('responseMessage').innerHTML = response;
 
@@ -540,7 +540,7 @@
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var table = document.getElementById(target);
 

@@ -214,7 +214,7 @@
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var items = response.split("*");
                 if (items.length > 7) {
@@ -250,7 +250,7 @@
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var responseColumns = response.split("|");
                 if (responseColumns.length > 4) {
@@ -293,7 +293,7 @@
             ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
-                    response = response.trimAll();
+                    response = response.trim();
 
                     document.getElementById('agentId').value = agentId;
                     document.getElementById('transferReceiptReconciliation').style.display = 'block';
@@ -457,7 +457,7 @@
                 ajaxRequest.onreadystatechange = function () {
                     if (ajaxRequest.readyState == 4) {
                         var response = ajaxRequest.responseText;
-                        response = response.trimAll();
+                        response = response.trim();
 
                         var responseColumns = response.split("|");
                         if (responseColumns.length > 1) {
@@ -513,7 +513,7 @@
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var responseColumns = response.split('|');
 

@@ -389,7 +389,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 if (ajaxRequest.readyState == 4) {
                     moduleProgressOff();
                     var response = ajaxRequest.responseText;
-                    response = response.trimAll();
+                    response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
@@ -431,7 +431,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 ajaxRequest.onreadystatechange = function () {
                     if (ajaxRequest.readyState == 4) {
                         var response = ajaxRequest.responseText;
-                        response = response.trimAll();
+                        response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];

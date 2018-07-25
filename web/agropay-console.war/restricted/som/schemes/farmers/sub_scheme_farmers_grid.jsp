@@ -109,7 +109,7 @@
             var state = ajaxRequest.readyState;
             if (state == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
                 alert(response);
                 var resultList = response.split('|');
                 if (resultList.length > 1) {

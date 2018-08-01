@@ -7,8 +7,8 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.enumerations.Gender" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -26,7 +26,7 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Boolean purchased = Boolean.valueOf(request.getParameter("purchased"));
+    Boolean subscribed = Boolean.valueOf(request.getParameter("subscribed"));
     Long serviceId = Long.valueOf(request.getParameter("serviceId"));
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -43,12 +43,13 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery = "";
 
-        if (purchased) {
+        if (subscribed) {
             farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
-                    " FROM  beneficiaries b, inputs ip,towns t, beneficiary_mobile_numbers bmn " +
+                    " FROM retail_transactions tt, retail_transaction_items tti, beneficiaries b, services ip,towns t, beneficiary_mobile_numbers bmn " +
                     " WHERE tt.transactionId = tti.transactionId " +
                     " AND b.beneficiaryId = tt.payeeId " +
-                    " AND tti.productId = ip.inputId " +
+                    " AND tti.productId = ip.serviceId " +
+                    " AND tti.productType = '" + ProductType.SERVICE.getType()+"' "+
                     " AND b.town = t.townId " +
                     " AND bmn.beneficiaryId = b.beneficiaryId" +
                     " AND tti.productId = " + serviceId;
@@ -88,6 +89,7 @@
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("farmersQuery ==> " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
         String lastName, firstName, qty, phoneNumber, town, gender;
@@ -126,10 +128,10 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(fullName));
+            out.println(fullName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(phoneNumber));
+            out.println(phoneNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(gender);

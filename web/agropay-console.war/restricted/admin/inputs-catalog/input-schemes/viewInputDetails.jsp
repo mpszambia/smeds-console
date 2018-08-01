@@ -159,7 +159,7 @@
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
                 var resultList = response.split('|');
                 parent.moduleProgressOff();
                 parent.refreshGrids();

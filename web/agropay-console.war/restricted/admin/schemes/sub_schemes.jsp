@@ -28,7 +28,7 @@
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
-    var dhxToolbar, dhxFilterToolbar;
+    var dhxToolbar;
     var dhtmlxWin;
     var searchField;
     var filterText = "*";
@@ -85,28 +85,12 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
 
-        stateMap["*"] = "ALL";
-        stateMap["PROVINCE"] = "Provincial";
-        stateMap["LOCATION_TYPE"] = "Location Type";
-        stateMap["AVAILABILITY"] = "Available Stock";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PROVINCE', 'obj', 'Provincial'),
-            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-            new Array('AVAILABILITY', 'obj', 'Available Stock')
-        );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
-
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for an load');
@@ -136,7 +120,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchSchemes(searchValue);
         }
@@ -215,10 +199,6 @@
 
     }
 
-    function reloadOrderGrid(params) {
-
-
-    }
 
 </script>
 

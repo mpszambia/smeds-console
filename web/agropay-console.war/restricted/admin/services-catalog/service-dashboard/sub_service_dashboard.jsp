@@ -68,8 +68,8 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
-    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp/province_stock_levels_data.jsp"/>';
-    var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp/location_stock_levels_data.jsp"/>';
+    var provinceDataUrl = '<c:url value="data/province_subscription_data.jsp"/>';
+    var locationDataUrl = '<c:url value="data/location_subscription_data.jsp"/>';
 
     var searchProvince = 5;
     var searchLocation = 1;
@@ -143,7 +143,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
         });
 
-        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp?productId=${param.productId}" />", "xml");
+        nationalVolumeChart.load("<c:url value="data/national_subscription_data.jsp?serviceId=${param.serviceId}" />", "xml");
     }
 
 

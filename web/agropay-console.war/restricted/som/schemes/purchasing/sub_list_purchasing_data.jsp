@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -76,7 +77,8 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(purchasesQuery);
 
-        long purchaseId, qty;
+        long purchaseId = 0;
+        double qty = 0;
         int number = Integer.parseInt(posStart) + 1;
         String purchaseNumber, commodityName, satellite, districtName, nrc, beneficiaryName;
         CommodityPurchaseStatus purchaseStatus = null;
@@ -87,7 +89,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
-            qty = resultSet.getLong("qtyReceived");
+            qty = resultSet.getDouble("qtyReceived");
             commodityName = resultSet.getString("commodityName");
             satellite = resultSet.getString("locationName");
             districtName = resultSet.getString("districtName");
@@ -117,13 +119,10 @@
             out.println(commodityName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(CurrencyFormatter.format(qty,true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(satellite);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(districtName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(beneficiaryName);

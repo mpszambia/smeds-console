@@ -339,7 +339,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="farmers/sub_service_farmers.jsp?inputName=${service.serviceName}&serviceId=${param.serviceId}&moduleIcon=${param.moduleIcon}"/>");
+        beneficiariesCell.attachURL("<c:url value="farmers/sub_service_farmers.jsp?serviceName=${service.serviceName}&serviceId=${param.serviceId}&moduleIcon=${param.moduleIcon}"/>");
     }
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {

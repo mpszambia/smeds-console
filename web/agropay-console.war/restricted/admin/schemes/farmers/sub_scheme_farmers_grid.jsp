@@ -112,13 +112,11 @@
             var state = ajaxRequest.readyState;
             if (state === 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
-                alert(response);
+                response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    alert(code);
-                    if(code===0) {
+                    if(code==='0') {
                         parent.loadAgroPayFarmersGrid();
                         parent.loadSchemeFarmersGrid();
                     }else{

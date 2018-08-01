@@ -167,6 +167,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
+
         if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchUsers(searchValue);
@@ -178,13 +179,9 @@
      * @param searchValue
      */
     function searchUsers(searchValue) {
-        // calling function from rolesGridView.jsp
-        if (dhxLayoutCenter) {
-            var frame = dhxLayoutCenter.cells("a").getFrame();
-            if (frame) {
-                frame.contentWindow.filterGridData(searchValue);
-            }
-        }
+
+        var gridUrl = "<c:url value="usersGridView.jsp?filterValue="/>"+searchValue;
+        dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }
 
     function refreshUserList() {

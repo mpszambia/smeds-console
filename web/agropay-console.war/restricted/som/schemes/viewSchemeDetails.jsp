@@ -95,7 +95,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var commoditiesTab = "commoditiesTab";
     var creditTab = "creditTab";
     var inputAllocationsTab = "inputAllocationsTab";
-    var configurationTab = "configurationTab";
 
     var locationVolumeChart;
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
@@ -166,7 +165,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab(commoditiesTab, "Commodities", "100px");
         dhxTabbar.addTab(creditTab, "Credit", "100px");
         dhxTabbar.addTab(inputAllocationsTab, "Disbursements", "120px");
-        dhxTabbar.addTab(configurationTab, "Configurations", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab(detailsTab,dhxTabbar);
@@ -178,7 +176,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpCreditTab(creditTab,dhxTabbar);
         setUpInputAllocationsTab(inputAllocationsTab,dhxTabbar);
         setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
-        setUpConfigurationsTab(configurationTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive(detailsTab);
@@ -190,8 +187,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive(creditTab);
         dhxTabbar.setTabActive(inputAllocationsTab);
         dhxTabbar.setTabActive(beneficiariesTab);
-        dhxTabbar.setTabActive(configurationTab);
-
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
 
@@ -218,10 +213,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive(inputAllocationsTab);
             }else if(activeTab.indexOf(locationsTab)>-1){
                 tabbar.setTabActive(locationsTab);
-            }else if(activeTab.indexOf(beneficiariesTab)>-1){
+            }else if(activeTab.indexOf(beneficiariesTab)>-1) {
                 tabbar.setTabActive(beneficiariesTab);
-            }else if(activeTab.indexOf(configurationTab)>-1){
-                tabbar.setTabActive(configurationTab);
             }else{
                 tabbar.setTabActive(detailsTab);
             }
@@ -314,32 +307,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         configurationsCell.attachURL(query);
     }
 
-    function displayAgentFarmers(schemeId){
-
-        var qString = "<c:url value="schemeFarmersGridData.jsp"/>?schemeId="+schemeId;
-        if(dhxSatelliteDataGridView){
-            //do nothing
-            dhxSatelliteDataGridView.clearAll();
-        }else{
-            dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
-            dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-            dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-            dhxSatelliteDataGridView.setHeader("<b>${scheme.schemeName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-            dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
-            dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
-            dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
-            dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
-            dhxSatelliteDataGridView.init();
-            /*dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-             dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
-             dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-             dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
-        }
-        if(schemeId!==0) {
-            dhxSatelliteDataGridView.loadXML(qString);
-        }
-    }
 
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {
@@ -389,7 +356,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 if (ajaxRequest.readyState === 4) {
                     moduleProgressOff();
                     var response = ajaxRequest.responseText;
-                    response = response.trimAll();
+                    response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
@@ -431,7 +398,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 ajaxRequest.onreadystatechange = function () {
                     if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
-                        response = response.trimAll();
+                        response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];

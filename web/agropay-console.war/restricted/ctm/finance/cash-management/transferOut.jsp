@@ -538,7 +538,7 @@ function loadBookAssignments(agentId) {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
 
             var table = document.getElementById('bookAssignments');
@@ -607,7 +607,7 @@ function revokeAssignment(assignmentId) {
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var responseColumns = response.split('|');
 
@@ -655,7 +655,7 @@ function viewActionOptions(bookSerialNumber) {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var responseColumns = response.split('|');
 
@@ -687,7 +687,7 @@ function loadTransferReceipts(bookSerialNumber) {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var table = document.getElementById('transferReceipts');
             deleteRequestRows('transferReceipts');
@@ -742,7 +742,7 @@ function loadAvailableBooks() {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var availableBooks = document.getElementById('availableBooks');
             availableBooks.options.length = 0;
@@ -778,7 +778,7 @@ function displayBookInfo() {
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var responseColumns = response.split('|');
                 if (responseColumns.length > 1) {
@@ -832,7 +832,7 @@ function assignReceiptBook() {
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 var responseColumns = response.split('|');
                 if (responseColumns.length > 1) {
@@ -870,7 +870,7 @@ function checkAvailableReceipts(agentId) {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var responseColumns = response.split('|');
 
@@ -983,7 +983,7 @@ function makeServerCall(url, cashBoxId) {
 
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var row = response.split("*");
 
@@ -1018,7 +1018,7 @@ function makeServerCall2(url, cashBox, targetLogTable) {
 
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             document.getElementById('responseMessage').innerHTML = response;
 
@@ -1047,7 +1047,7 @@ function loadPendingRequests(cashBoxId, target) {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
 
-            response = response.trimAll();
+            response = response.trim();
             var table = document.getElementById(target);
             deleteRequestRows(target);
             //create the headers first
@@ -1157,7 +1157,7 @@ function onRecall(e, obj) {
 
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             document.getElementById('responseMessage').innerHTML = response;
 

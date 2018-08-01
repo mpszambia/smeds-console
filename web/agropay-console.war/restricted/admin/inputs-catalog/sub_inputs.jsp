@@ -34,7 +34,6 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_inputs_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_inputs_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -68,7 +67,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth * 0.55;
+        var width = screen.availWidth * 0.6;
         layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -88,28 +87,11 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PROVINCE"] = "Provincial";
-        stateMap["LOCATION_TYPE"] = "Location Type";
-        stateMap["AVAILABILITY"] = "Available Stock";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PROVINCE', 'obj', 'Provincial'),
-            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-            new Array('AVAILABILITY', 'obj', 'Available Stock')
-        );
-
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for an input');
@@ -166,8 +148,7 @@
                 break;
 
             case 'btnRefresh' : {
-                loadInputCatalogGrid();
-                loadNoContext();
+              refresh();
             }
                 break;
 
@@ -183,6 +164,11 @@
             }
                 break;
         }
+    }
+
+    function refresh(){
+        loadInputCatalogGrid();
+        loadNoContext();
     }
 
     function displayInputCatalogDetails(inputCatalogId) {

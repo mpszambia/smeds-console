@@ -28,7 +28,7 @@
     var dhxDataGridView;
     var searchField;
     var searchMode;
-    var dataURL = "<c:url value="/restricted/admin/users/data/getUsersData.jsp"/>";
+    var dataURL = "<c:url value="/restricted/admin/users/data/getUsersData.jsp?filterValue=${param.filterValue}"/>";
 
     function setupUsersGrid() {
         dhxDataGridView = new dhtmlXGridObject('gridbox');

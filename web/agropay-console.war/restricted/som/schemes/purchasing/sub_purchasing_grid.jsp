@@ -67,12 +67,12 @@
         qString = dataUrl + "&searchField=${filterText}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Product,Qty,Location,District,Farmer, NRC, Date & Time");
+        dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Product,Qty,Location,Farmer, NRC, Date & Time");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,int,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("20,140,100,100,45,160,90,180,80,*");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,int,str,str,str,date");
+        dhxDataGridView.setInitWidths("20,140,100,100,60,220,180,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
@@ -94,8 +94,11 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
-        //dhxDataGridView.collapseAllGroups();
+        dhxDataGridView.groupBy(locationColumn,["","","","","#stat_total","#title","","","",""]);
+        //dhxDataGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
+        if(dhxDataGridView.rows()>25) {
+            dhxDataGridView.collapseAllGroups();
+        }
 
     }
 

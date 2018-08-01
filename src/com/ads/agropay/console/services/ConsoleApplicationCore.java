@@ -283,15 +283,6 @@ public class ConsoleApplicationCore {
         }
     }
 
-    public Role getRoleByCode(String roleCode) {
-        RestResponse<Role> restResponse = roleResource.getRoleByCode(roleCode);
-        if(restResponse.isSuccess()){
-            return restResponse.getPayload();
-        }else{
-            return new Role();
-        }
-    }
-
     public long createUser(User user) {
         System.out.println("ConsoleApplicationCore.createUser");
         return userResource.createUser(user);

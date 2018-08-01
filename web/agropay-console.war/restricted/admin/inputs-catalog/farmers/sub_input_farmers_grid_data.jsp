@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -48,6 +49,7 @@
                     " WHERE tt.transactionId = tti.transactionId " +
                     " AND b.beneficiaryId = tt.payeeId " +
                     " AND tti.productId = ip.inputId " +
+                    " AND tti.productType = '" + ProductType.INPUT.getType()+"' "+
                     " AND b.town = t.townId " +
                     " AND bmn.beneficiaryId = b.beneficiaryId" +
                     " AND tti.productId = " + productId;

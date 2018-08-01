@@ -23,6 +23,7 @@
     pageContext.setAttribute("formattedReceiptDate", dateFormat.format(receiptDate.toDate()));
     pageContext.setAttribute("purchaseNumber", purchaseNumber);
     pageContext.setAttribute("commodityPurchase", commodityPurchase);
+    pageContext.setAttribute("qtyReceived", CurrencyFormatter.format(commodityPurchase.getQtyReceived(),true));
     pageContext.setAttribute("cropValue", CurrencyFormatter.format(commodityPurchase.getCropValue(),true));
 
 %>
@@ -127,19 +128,19 @@
                         <ul>
                             <b> #: ${commodityPurchase.purchaseNumber}</b>
                             <hr/>
+                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.issuedTo.firstName}
+                                ${commodityPurchase.issuedTo.lastName}</li>
+                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.issuedTo.NRC}</li>
+                            <hr/>
                             <li>&nbsp;&nbsp;Location: ${commodityPurchase.issuedFrom.locationName},
                                 ${commodityPurchase.issuedFrom.townName}</li>
                             <li>&nbsp;&nbsp;Product: ${commodityPurchase.commodity.commodityName}</li>
-                            <li>&nbsp;&nbsp;Qty Received: ${commodityPurchase.qtyReceived}</li>
+                            <li>&nbsp;&nbsp;Qty Received: ${qtyReceived}</li>
                             <li>&nbsp;&nbsp;Crop Value: K${cropValue}</li>
                             <li>&nbsp;&nbsp;Receipt Date: ${formattedReceiptDate}</li>
 
                             <hr/>
-                            <li>&nbsp;&nbsp;Status: ${commodityPurchase.purchaseStatus.value}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.issuedTo.firstName}
-                                ${commodityPurchase.issuedTo.lastName}</li>
-                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.issuedTo.NRC}</li>
+                            <li>&nbsp;&nbsp;Status: ${commodityPurchase.purchaseStatus.readableValue}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Qty Inspected: ${commodityPurchase.qtyInspected}</li>
                             <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>

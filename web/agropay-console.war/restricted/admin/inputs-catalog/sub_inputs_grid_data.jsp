@@ -40,7 +40,7 @@
 
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = "SELECT inp.*,ic.catalogPrice,ic.inputCatalogId, it.typeName as productTypeName, o.organizationName, o2.organizationName as supplier" +
+        String catalogQuery = "SELECT inp.*,ic.catalogPrice,ic.inputCatalogId, it.typeName as productTypeName, o.organizationName, o2.organizationName as supplier, ic.active as distributing " +
                 "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o, organizations o2 " +
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId " +
@@ -77,12 +77,14 @@
         resultSet = statement.executeQuery(catalogQuery);
         String productName, productType, schemeAccountId, distributor, supplier;
         long productId, inputCatalogId;
-        boolean active = false;
+        boolean distributing = false;
         double catalogPrice, unitPrice = 0;
-        int stockTotal = 0, capacity, minimum, maximum;
+        int capacity, minimum, maximum;
+        double stockTotal = 0;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
+        int checked = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
@@ -95,10 +97,16 @@
             unitPrice = resultSet.getDouble("unitPrice");
             catalogPrice = resultSet.getDouble("catalogPrice");
             creationTime = resultSet.getTimestamp("creationTime");
+            distributing = resultSet.getBoolean("distributing");
+            if(distributing){
+                checked = 1;
+            }else{
+                checked = 0;
+            }
             schemeFarmerCntStatement.setLong(1, productId);
             schemeFarmerSet = schemeFarmerCntStatement.executeQuery();
             while (schemeFarmerSet.next()) {
-                stockTotal = schemeFarmerSet.getInt("stockTotal");
+                stockTotal = schemeFarmerSet.getDouble("stockTotal");
             }
             if (stockTotal > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -130,6 +138,7 @@
             out.println("<cell>");
             out.println(CurrencyFormatter.format(stockTotal, false));
             out.println("</cell>");
+            out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
         }
 

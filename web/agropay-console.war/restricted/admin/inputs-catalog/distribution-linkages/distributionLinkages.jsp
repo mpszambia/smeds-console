@@ -127,7 +127,7 @@
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if (productId != 0) {
+            if (productId !== 0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
 
 
@@ -167,18 +167,18 @@
 
         function updateInputDistributionLink(recipientId, columnId, state) {
 
-            var url = "<c:url value="../actions/actionRegisterOrganizationOnScheme.jsp/actions/actionRegisterOrganizationOnScheme.jsp"/>?productId=${param.productId}&providerId=" + recipientId + "&state=" + state;
+            var url = "<c:url value="../actions/actionRegisterOrganizationOnScheme.jsp"/>?productId=${param.productId}&providerId=" + recipientId + "&state=" + state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
-                    response = response.trimAll();
+                    response = response.trimA();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === 0) {
                             //update successful, refresh satellite grid
 
                         } else {
@@ -228,7 +228,7 @@
                     if (ajaxRequest.readyState == 4) {
                         moduleProgressOff();
                         var response = ajaxRequest.responseText;
-                        response = response.trimAll();
+                        response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];
@@ -270,7 +270,7 @@
                     ajaxRequest.onreadystatechange = function () {
                         if (ajaxRequest.readyState == 4) {
                             var response = ajaxRequest.responseText;
-                            response = response.trimAll();
+                            response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];

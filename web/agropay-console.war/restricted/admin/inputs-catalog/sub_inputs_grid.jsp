@@ -24,6 +24,8 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+
 
 
 <%
@@ -69,23 +71,52 @@
         qString = dataUrl + "&searchField=${searchField}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Product Name,Type,Manufacturer, MSRP,Distributor,Distributor Price,Global Stock");
+        dhxDataGridView.setHeader("&nbsp;,Product Name,Type,Manufacturer, MSRP,Distributor,Distributor Price,Global Stock,Active");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,150,150,220,80,220,100,*");
-        dhxDataGridView.setColAlign("left,left,left,left,right,left,right,center");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ch");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,150,150,220,80,220,100,100,*");
+        dhxDataGridView.setColAlign("left,left,left,left,right,left,right,right,center");
 
         dhxDataGridView.init();
+        dhxDataGridView.attachEvent("onCheck", updateInputCatalogEntry);
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
 
         dhxDataGridView.loadXML(qString);
 
-
     }
+
+
+    function updateInputCatalogEntry(rowId, columnId, state) {
+        var url = "<c:url value="./actions/actionUpdateInputCatalogActivation.jsp"/>?inputCatalogId="+rowId+"&state=" + state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        parent.moduleProgressOn();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        parent.moduleProgressOff();
+                        parent.refresh();
+                    } else {
+                        //not successful with update, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
 
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();

@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
@@ -32,9 +33,11 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 
 <%
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     String persistenceUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
     persistenceUrl = persistenceUrl + "/resources/report/prcn/id/";
     pageContext.setAttribute("persistenceUrl", persistenceUrl);
+    pageContext.setAttribute("scheme", scheme);
 %>
 <script type="text/javascript">
 
@@ -45,7 +48,6 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_purchasing_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_purchasing_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -69,7 +71,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-        loadSubOrderGrid();
+        loadPurchasesGrid();
         return true;
     }
 
@@ -86,51 +88,29 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function loadSubOrderGrid() {
+    function loadPurchasesGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Credit Applications");
+        dhxLayoutCenter.cells("a").setText("Scheme Commodity Purchases");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PENDING', 'obj', 'Pending'),
-            new Array('COMMITTED', 'obj', 'Committed'),
-            new Array('FULFILLED', 'obj', 'Fulfilled')
-        );
-
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for an load');
+        toolbar.setItemToolTip('btnSearch', 'Search for a purchase');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep", 5);
 
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
-        toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
-            "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');
 
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
@@ -148,21 +128,24 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchOrders(searchValue);
+            searchPurchases(searchValue);
         }
+    }
+
+    function displayNoContext(){
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+
     }
 
     /**
      *
      * @param searchValue
      */
-    function searchOrders(searchValue) {
+    function searchPurchases(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -170,37 +153,26 @@
 
         switch (buttonId) {
             case 'btnRefresh' : {
-                loadSubOrderGrid();
-            }
-                break;
-
-            case 'btnCreateReceipt' : {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="purchasingReceiptForm.jsp"/> ");
+                loadPurchasesGrid();
             }
                 break;
 
             case 'btnClose' : {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+                displayNoContext();
             }
                 break;
             default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchOrders(searchValue);
+                searchPurchases(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;
         }
     }
 
-    function displayPrcnDetails(prcnId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?prcnId=" + prcnId);
-    }
-
-    function displayPrcnPDF(prcnId) {
-        var url = "${persistenceUrl}" + prcnId;
-
-        dhxLayoutCenter.cells("b").attachURL(url);
+    function displayPurchaseDetails(purchaseId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?moduleIcon=${param.moduleIcon}&purchaseId=" + purchaseId);
     }
 
     function setFilterMode(filterMode) {

@@ -36,8 +36,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var virginGridUrl = '<c:url value="sub_service_farmers_grid.jsp?serviceId=${param.serviceId}&purchased=false"/>';
-    var previouslyPurchasedGridUrl = '<c:url value="sub_service_farmers_grid.jsp?serviceId=${param.serviceId}&purchased=true"/>';
+    var gridUrl = '<c:url value="sub_service_farmers_grid.jsp?serviceId=${param.serviceId}&subscribed=true"/>';
 
 
     function setupLayout() {
@@ -59,9 +58,8 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        loadAgroPayFarmersGrid();
-        loadPreviousPurchasesFarmersGrid();
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
+        loadServiceSubscribedGrid();
         return true;
     }
 
@@ -69,46 +67,21 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function loadAgroPayFarmersGrid() {
+    function loadServiceSubscribedGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Agropay Registered Farmers");
-        var url = virginGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("a").setText("${param.serviceName} Subscribed Farmers");
+        var url = gridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function loadPreviousPurchasesFarmersGrid() {
-        searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("Previous Purchasers of ${param.inputName}");
-        var url = previouslyPurchasedGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("b").attachURL(url);
-    }
 
     function setupToolBar(toolbar) {
-
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PENDING', 'obj', 'Pending'),
-            new Array('COMMITTED', 'obj', 'Committed'),
-            new Array('FULFILLED', 'obj', 'Fulfilled')
-        );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
-
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for a farmer');
@@ -123,7 +96,6 @@
         toolbar.attachEvent("onClick", onButtonClick);
         toolbar.attachEvent("onEnter", handleEnter);
 
-
         return true;
     }
 
@@ -132,7 +104,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchFarmers(searchValue);
         }
@@ -145,7 +117,7 @@
     function searchFarmers(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
 
-        var url = virginGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
+        var url = gridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -155,7 +127,7 @@
 
         switch (buttonId) {
             case 'btnRefresh' : {
-                loadAgroPayFarmersGrid();
+                loadServiceSubscribedGrid();
             }
                 break;
 

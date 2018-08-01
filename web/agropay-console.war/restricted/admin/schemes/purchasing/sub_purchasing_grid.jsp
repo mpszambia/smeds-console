@@ -22,6 +22,7 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 
 <%
     String searchField;
@@ -54,34 +55,36 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 30;
+    var locationColumn = 5;
 
     var dataUrl = '<c:url value="sub_list_purchasing_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-    function setupApplicationsGrid() {
+    function setupPurchasesGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
 
-        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
+        qString = dataUrl + "&searchField=${filterText}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("#,&nbsp;,PRCN#,Product,Qty,Satellite,District, Name, NRC, Date");
+        dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Product,Qty,Location,District,Farmer, NRC, Date & Time");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("int,na,str,str,int,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("45,20,70,70,45,160,160,110,80,*");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,int,str,str,str,str,date");
+        dhxDataGridView.setInitWidths("20,140,100,100,45,160,90,180,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
-
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
+
+
 
     }
 
@@ -91,17 +94,20 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
+        dhxDataGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
+        //dhxDataGridView.collapseAllGroups();
+
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showPrcnDetails(rowID);
+        displayPurchaseDetails(rowID);
     }
 
-    function showPrcnDetails(rowId) {
+    function displayPurchaseDetails(rowId) {
         /**
          * parent is sub_orders.jsp
          */
-        parent.displayPrcnDetails(rowId);
+        parent.displayPurchaseDetails(rowId);
     }
 
 </script>
@@ -111,7 +117,7 @@
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupApplicationsGrid();
+    setupPurchasesGrid();
 </script>
 </body>
 </html>

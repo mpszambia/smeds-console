@@ -51,20 +51,15 @@
 
     var dhxDataGridView;
     var searchField;
-    var filterOn;
     var filterText;
-    var mode = true;
     var displayRows = 100;
-    var brickCount = 20;
-    var townColumn = 4;
 
-    var dataUrl = '<c:url value="sub_service_farmers_grid_data.jsp"/>?serviceId=${param.serviceId}&purchased=${param.purchased}&count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_service_farmers_grid_data.jsp"/>?serviceId=${param.serviceId}&subscribed=${param.subscribed}&count=' + displayRows + '&searching=${param.agentSearch}';
 
     function setupFarmersGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
-
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         if (!dhxDataGridView) {
             dhxDataGridView = new dhtmlXGridObject('gridbox');
@@ -81,8 +76,8 @@
             dhxDataGridView.setColAlign("center,left,left");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            //dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            //dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
 
@@ -95,8 +90,6 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(townColumn);
-        dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {

@@ -213,7 +213,7 @@ function quickServerCall(url) {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var items = response.split("*");
             if (items.length > 7) {
@@ -249,7 +249,7 @@ function loadAgentReconSummary(agentId) {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var responseColumns = response.split("|");
             if (responseColumns.length > 4) {
@@ -292,7 +292,7 @@ function loadTransferReceipts(agentName, agentId) {
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState == 4) {
                 var response = ajaxRequest.responseText;
-                response = response.trimAll();
+                response = response.trim();
 
                 document.getElementById('agentId').value = agentId;
                 document.getElementById('transferReceiptReconciliation').style.display = 'block';
@@ -456,7 +456,7 @@ function drpOptionChange() {
             ajaxRequest.onreadystatechange = function () {
                 if (ajaxRequest.readyState == 4) {
                     var response = ajaxRequest.responseText;
-                    response = response.trimAll();
+                    response = response.trim();
 
                     var responseColumns = response.split("|");
                     if (responseColumns.length > 1) {
@@ -512,7 +512,7 @@ function confirmAgentReconciliation() {
     ajaxRequest.onreadystatechange = function () {
         if (ajaxRequest.readyState == 4) {
             var response = ajaxRequest.responseText;
-            response = response.trimAll();
+            response = response.trim();
 
             var responseColumns = response.split('|');
 

@@ -17,7 +17,6 @@
         Boolean create = Boolean.valueOf(request.getParameter("create"));
         Double catalogPrice = Double.valueOf(request.getParameter("catalogPrice"));
         if (create) {
-
             Long inputId = Long.valueOf(request.getParameter("productId"));
             String inputDistributor = request.getParameter("inputDistributor");
             InputCatalog inputCatalog = new InputCatalog();

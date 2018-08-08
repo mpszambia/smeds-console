@@ -128,21 +128,6 @@
             out.println("<cell>");
             out.println(province);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(capacity);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(minimum);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(maximum);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(latitude);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(longitude);
-            out.println("</cell>");
             out.println("</row>");
         }
 

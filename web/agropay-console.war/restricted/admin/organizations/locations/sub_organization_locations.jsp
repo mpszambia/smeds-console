@@ -67,13 +67,13 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(1000);
+        var width = screen.availWidth * 0.325;
+        layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 
     function loadNoContext() {
-
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
@@ -87,28 +87,11 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PROVINCE"] = "Provincial";
-        stateMap["LOCATION_TYPE"] = "Location Type";
-        stateMap["AVAILABILITY"] = "Available Stock";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PROVINCE', 'obj', 'Provincial'),
-            new Array('LOCATION_TYPE', 'obj', 'Location Type'),
-            new Array('AVAILABILITY', 'obj', 'Available Stock')
-        );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
-
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for an load');
@@ -137,7 +120,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }
@@ -149,9 +132,7 @@
      */
     function searchOrders(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -202,7 +183,7 @@
     }
 
     function displayLocationDetails(locationId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLocationDetails.jsp"/>?locationId=" + locationId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLocationProfile.jsp"/>?locationId=" + locationId);
     }
 
     function setFilterMode(filterMode) {

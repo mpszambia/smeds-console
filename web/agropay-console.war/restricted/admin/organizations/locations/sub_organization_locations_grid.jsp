@@ -69,13 +69,13 @@
         var qString;
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Location,Code,Type,Town,Province,Available,Min., Max.,Long.,Lat.");
+        dhxDataGridView.setHeader("&nbsp;,Location,Code,Type,Town,Province");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,int,int,int,str,str");
-        dhxDataGridView.setInitWidths("20,175,70,100,100,150,80,70,70,70,*");
-        dhxDataGridView.setColAlign("left,left,left,left,left,left,right,right,right,right,right");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,175,70,100,100,150");
+        dhxDataGridView.setColAlign("left,left,left,left,left,left");
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);

@@ -185,14 +185,6 @@
                                     Edit ${input.inputName}</a></td>
                                 <td>&nbsp;</td>
                             </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(450, 250, '<c:url
-                                        value="deleteInputCatalogDialog.jsp"/>', 0, 'Delete ${input.inputName}');"
-                                       title="Delete ${input.inputName} Entry">
-                                    Delete ${input.inputName} Entry</a></td>
-                                <td>&nbsp;</td>
-                            </tr>
                         </table>
                     </td>
                 </tr>

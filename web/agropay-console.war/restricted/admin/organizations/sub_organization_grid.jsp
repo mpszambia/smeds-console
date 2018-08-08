@@ -30,13 +30,15 @@
     var dhxDataGridView;
     var organizationName, searchValue;
     var typeColumn = 4;
+    var displayRows = 100;
+    var brickCount = 20;
 
     function setupOrganizationsGrid() {
         var qString;
         organizationName = "${param.organizationName}";
         searchValue = "${param.searchValue}";
 
-        if (searchValue == null || searchValue == "") {
+        if (searchValue == null || searchValue === "") {
             qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=false";
         } else {
             qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationName=" + organizationName;
@@ -50,6 +52,8 @@
         dhxDataGridView.setInitWidths("30,20,270,130,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str");
+        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);

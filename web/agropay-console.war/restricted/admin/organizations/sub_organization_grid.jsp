@@ -52,8 +52,6 @@
         dhxDataGridView.setInitWidths("30,20,270,130,*");
         dhxDataGridView.setColAlign("left,center,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str");
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -83,8 +81,6 @@
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0;"></div>
-<div id="recinfoArea"></div>
-<div id="pagingArea"></div>
 <script type="text/javascript">
     setupOrganizationsGrid();
 </script>

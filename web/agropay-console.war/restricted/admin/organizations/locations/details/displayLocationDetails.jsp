@@ -196,7 +196,7 @@
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         moduleProgressOff();
                         var response = ajaxRequest.responseText;
                         response = response.trim();
@@ -204,7 +204,7 @@
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === '0') {
                                 //update successful, refresh satellite grid
                                 reloadMe(organizationId);
                             }else{
@@ -275,67 +275,6 @@
             //clearSatelliteCheckBoxes(0);
             //parent is sub_confirmations.jsp
             moduleProgressOff();
-        }
-
-
-        function setupToolBar(toolbar) {
-
-            toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-            toolbar.addButton('btnRegister', 0, "Open Agrofin Account", "credit_card-add.png", "credit_card-add-disabled.png");
-            toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
-            toolbar.addSeparator("sep", 1);
-            toolbar.disableItem("btnRegister");
-            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", "button_close.gif");
-            toolbar.setItemToolTip('btnCancel', 'Cancel search');
-            toolbar.addSeparator("sep", 3);
-            toolbar.attachEvent("onClick", onButtonClick);
-            <%
-                if(!isRegisteredWithBank){
-            %>
-            toolbar.enableItem("btnRegister");
-            <%
-             }
-            %>
-
-        }
-
-        function onButtonClick(buttonId) {
-            if (buttonId == 'btnSearch') {
-
-            }else if (buttonId == 'btnRegister') {
-                registerBankAccount()
-            } else if (buttonId == 'btnCancel') {
-                parent.closeWindow();
-            }
-        }
-
-        function registerBankAccount(){
-            var url = '<c:url value="../empower-account/ActionCreateOrganizationMPowerAccount.jsp?organizationId=${organization.organizationId}"/>';
-
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
-                    var response = ajaxRequest.responseText;
-                    response = response.trim();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        var messageBoard = document.getElementById("MessageBoard");
-                        if(code==0) {
-                            messageBoard.style.color = "green";
-                        }else{
-                            messageBoard.style.color = "red";
-                        }
-                        messageBoard.innerHTML = resultList[1];
-                        parent.moduleProgressOff();
-                        parent.loadFarmersGrid();
-                    }
-                }
-            };
-            parent.moduleProgressOn();
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
         }
 
 
@@ -451,30 +390,6 @@
                     </td>
                     <td style="width: 20px;"></td>
                 </tr>
-               <%-- <tr style="vertical-align: top;">
-                    <td style="width: 40%; vertical-align: top;">
-                        <a style="cursor:hand;"
-                           onclick="enableFieldEditing('organizationHeadOffice')"
-                           title="Click here to select the organization office">Head Office:</a></td>
-                    <td id="organizationHeadOfficeHtml">${organization.headOffice.locationName},<br>${organization.headOffice.street},<br>${organization.headOffice.townName}</td>
-                    <td>
-                        <select style="display: none; vertical-align: top;"
-                                onblur="saveFieldValue(this);"
-                                onkeypress="saveFieldOnEnter(event);"
-                                name="organizationHeadOffice"
-                                id="organizationHeadOffice">
-                            <option value="-1">Select Location</option>
-                            <c:forEach items="${availableLocations}" var="location">
-                                <c:set var="selected" value=""/>
-                                <c:if test="${location.locationId==organization.headOffice.locationId}">
-                                    <c:set var="selected" value="SELECTED"/>
-                                </c:if>
-                                <option value="${location.locationId}" ${selected}>${location.locationName}</option>
-                            </c:forEach>
-                        </select>
-                    </td>
-                    <td style="width: 20px;"></td>
-                </tr>--%>
                 <tr style="vertical-align: top;">
                     <td style="width: 40%;vertical-align: top;"><a style="cursor:hand;" onclick="enableFieldEditing('organizationStatus')"
                                                                    title="Click here to edit the organization status capacity">Active:</a></td>
@@ -637,8 +552,5 @@
 </div>
 <script type="text/javascript">
     doOnLoad();
-
-    var toolbar = new dhtmlXToolbarObject("toolBarObj");
-    setupToolBar(toolbar);
 </script>
 </body>

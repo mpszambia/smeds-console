@@ -205,7 +205,7 @@
             dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            dhxTabbar.addTab(detailsTab, "${location.locationName} Details", "200px");
+            dhxTabbar.addTab(detailsTab, "${location.locationName} Summary", "200px");
             /*dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");*/
             dhxTabbar.addTab(inputsTab, "Inputs", "120px");
            /* dhxTabbar.addTab(commoditiesTab, "Commodities", "120px");
@@ -268,14 +268,6 @@
             detailsCell = dhxDetailsTab.cells('a');
             detailsCell.hideHeader();
             detailsCell.attachURL("<c:url value="details/displayLocationDetails.jsp?organizationId=${param.organizationId}"/>");
-        }
-
-
-        function setUpDashboardTab(name, tabbar) {
-            dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
-            dashboardCell = dhxDashboardTab.cells('a');
-            dashboardCell.hideHeader();
-            dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?organizationId=${param.organizationId}"/>");
         }
 
         function setUpInputsTab(name, tabbar) {

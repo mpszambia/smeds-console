@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
@@ -41,7 +42,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
-                "select purchaseId, purchaseNumber, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
+                "select purchaseId, purchaseNumber,uom, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
                         "from commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d " +
                         "where cp.commodityId = c.commodityId " +
                         "AND cp.deliveredTo = l.locationId " +
@@ -80,6 +81,7 @@
         long purchaseId = 0;
         double qty = 0;
         int number = Integer.parseInt(posStart) + 1;
+        ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
         String purchaseNumber, commodityName, satellite, districtName, nrc, beneficiaryName;
         CommodityPurchaseStatus purchaseStatus = null;
         Timestamp receiptDate;
@@ -91,6 +93,7 @@
             purchaseId = resultSet.getLong("purchaseId");
             qty = resultSet.getDouble("qtyReceived");
             commodityName = resultSet.getString("commodityName");
+            uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
             satellite = resultSet.getString("locationName");
             districtName = resultSet.getString("districtName");
             nrc = resultSet.getString("NRC");

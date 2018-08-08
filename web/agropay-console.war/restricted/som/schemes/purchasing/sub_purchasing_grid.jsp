@@ -72,11 +72,9 @@
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,int,str,str,str,date");
-        dhxDataGridView.setInitWidths("20,140,100,100,60,220,180,80,*");
+        dhxDataGridView.setInitWidths("20,140,100,100,90,220,180,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -107,9 +105,6 @@
     }
 
     function displayPurchaseDetails(rowId) {
-        /**
-         * parent is sub_orders.jsp
-         */
         parent.displayPurchaseDetails(rowId);
     }
 
@@ -117,8 +112,6 @@
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
-<div id="recinfoArea"></div>
-<div id="pagingArea"></div>
 <script type="text/javascript">
     setupPurchasesGrid();
 </script>

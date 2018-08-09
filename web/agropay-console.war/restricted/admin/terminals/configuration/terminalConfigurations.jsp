@@ -74,31 +74,14 @@
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
     <script type="text/javascript">
 
-        var dhxTabbar, applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxLayout;
-        var satelliteRecordsPerPage = 200;
-        var satellitePagesToDisplay = 10;
-
-        var branchRecordsPerPage = 200;
-        var branchPagesToDisplay = 10;
-        var createLinkageCheckboxColumn = 3;
-        var selectedOrganizations = 0;
+        var applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxLayout;
 
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
-            setupPartnerToolbar();
+            setupTerminalToolbar();
             setupConfigurationsGrid();
-            //setupConfigurationsDendogram();
         }
 
-        function setupConfigurationsDendogram() {
-            dhxLayout = applicationLayout.cells("b").attachLayout("1C");
-            var graphUrl = "<c:url value="terminalServicesDendogram.jsp?terminalId=${param.terminalId}"/>";
-            dhxLayout.setSkin("dhx_skyblue");
-            dhxLayout.cells("a").showHeader();
-            dhxLayout.cells("a").setText("${scheme.schemeName} Business Linkage Graph");
-            dhxLayout.cells("a").attachURL(graphUrl);
-
-        }
 
         function setupConfigurationsGrid() {
             var qString = "<c:url value="terminalConfigurationsGridData.jsp"/>?terminalId=${param.terminalId}";
@@ -131,7 +114,7 @@
             moduleProgressOff();
         }
 
-        function setupPartnerToolbar() {
+        function setupTerminalToolbar() {
 
             dhxToolbar = applicationLayout.cells("a").attachToolbar();
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -160,9 +143,9 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
+            if (buttonId === 'btnRefresh') {
                 refreshGrids();
-            } else if (buttonId == 'btnAddContract') {
+            } else if (buttonId === 'btnAddContract') {
                 var targetURL;
                 var windowTitle;
                 targetURL = '<c:url value="registerParticipantContract.jsp?global=${global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}"/>';
@@ -178,13 +161,13 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
                         } else {
                             //not successful with update, notify user
@@ -207,64 +190,12 @@
             });
         }
 
-        /**
-         *
-         * @param rowID
-         * @param cInd
-         * @param state
-         */
-        function doOnSatelliteCheck(rowID, cInd, state) {
-
-        }
-
-        function closeWindow() {
-            dhtmlxWin.close();
-
-        }
 
         function refreshGrids() {
             setupConfigurationsGrid();
-            setupConfigurationsDendogram();
         }
 
 
-        function saveFieldValue(field) {
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if (fieldValue.length > 0) {
-                disableFieldEditing(field);
-                if (ifFieldValueChanged(field, "tempField")) {
-                    //moduleProgressOn();
-                    //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?schemeId=${param.schemeId}&fieldName=" + fieldName + "&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trim();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code == 0) {
-                                    //update successful, refresh satellite grid
-                                    field.style.display = "none";
-                                    updateHtmlField(field, newValue, "Html");
-                                    //moduleProgressOff();
-                                } else {
-                                    //not successful with update, notify user
-                                }
-                            }
-                        }
-                    };
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                } else {
-                    alert("Enter a value for this field.");
-                }
-            }
-        }
 
         function dataLoadingStarted(grid_obj) {
             //parent is sub_confirmations.jsp

@@ -4,6 +4,7 @@
 <%@ page import="com.ads.agropay.agrofin.connector.util.io.DateHelper" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
+<%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -13,39 +14,50 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
+    System.out.println("farmerId = " + farmerId);
     Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = false;
-    SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
+    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
     Date activationDate = null;
-
+    Integer bankClientId = 0;
+    RestResponse<Boolean> registeredResponse = new RestResponse<>();
     try {
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
-        RestResponse<Boolean> registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
+        registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
         if (registeredResponse.isSuccess()) {
             isRegisteredWithBank = registeredResponse.getPayload();
             if (isRegisteredWithBank) {
-                RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(beneficiary.getBankAccount().getBankClientId());
-                if (completeAccountTransactions.isSuccess()) {
-                    if (completeAccountTransactions.getPayload() != null) {
-                        savingsAccountTransactions = completeAccountTransactions.getPayload();
+                BankAccount bankAccount =  beneficiary.getBankAccount();
+                if(bankAccount!=null) {
+                    bankClientId = bankAccount.getBankClientId();
+                    if(bankClientId>0) {
+                        RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(bankClientId);
+                        if (completeAccountTransactions.isSuccess()) {
+                            if (completeAccountTransactions.getPayload() != null) {
+                                savingsAccountTransactions = completeAccountTransactions.getPayload();
+                            }
+                            if (savingsAccountTransactions != null) {
+                                Timeline timeLine = savingsAccountTransactions.getTimeline();
+                                if (timeLine != null) {
+                                    activationDate = DateHelper.toDate(timeLine.getActivatedOnDate());
+                                    pageContext.setAttribute("activationDate", sdf.format(activationDate));
+                                    session.setAttribute("farmerTransactions", savingsAccountTransactions);
+                                    pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
+                                    pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
+                                    pageContext.setAttribute("account", savingsAccountTransactions);
+                                }
+                            }
+                        } else {
+                            System.err.println("restResponse ==> " + completeAccountTransactions.getMessage());
+                        }
                     }
-                    Timeline timeLine = savingsAccountTransactions.getTimeline();
-                    if (timeLine != null) {
-                        activationDate = DateHelper.toDate(timeLine.getActivatedOnDate());
-                        pageContext.setAttribute("activationDate", sdf.format(activationDate));
-                        session.setAttribute("farmerTransactions", savingsAccountTransactions);
-                        pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
-                        pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
-                        pageContext.setAttribute("account", savingsAccountTransactions);
-                    }
-                } else {
-                    System.err.println("restResponse ==> " + completeAccountTransactions.getMessage());
                 }
             }
         } else {
-            System.err.println("registeredResponse.getMessage() ==> " + registeredResponse.getMessage());
+            String message =  registeredResponse.getMessage();
+            System.err.println("registeredResponse.getMessage() ==> " +message);
         }
 
     } catch (Throwable exception) {
@@ -54,7 +66,6 @@
 
 
     //change the format for transactions now
-    sdf = new SimpleDateFormat("dd/MM/yyyy");
     String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
     String nrcImageUrl = serverUrl + "/resources/files/download/image/" + farmerId + "/NRC";
     String farmerImageUrl = serverUrl + "/resources/files/download/image/" + farmerId + "/FARMER";

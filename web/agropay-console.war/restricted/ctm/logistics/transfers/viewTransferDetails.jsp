@@ -168,8 +168,6 @@
                                 ${stockMovement.destination.townName}</li>
                             <li>&nbsp;&nbsp;Volume: ${stockMovement.qty}</li>
                             <li>&nbsp;&nbsp;Status: ${stockMovement.stockMovementStatus.readableValue}</li>
-                            <li>&nbsp;&nbsp;Requested by: ${stockMovement.reviewedBy.firstName}
-                                ${stockMovement.reviewedBy.lastName}</li>
                             <li>&nbsp;&nbsp;Date: ${formattedRequestDate}</li>
                         </ul>
                     </td>

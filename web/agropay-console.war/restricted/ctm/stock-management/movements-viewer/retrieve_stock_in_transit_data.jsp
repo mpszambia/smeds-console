@@ -52,7 +52,7 @@
             String stockMovementNumber = stockMovement.getStockMovementNumber();
             owner = stockMovement.getStockOwner();
             productName = stockMovement.getProductName();
-            long qty = stockMovement.getQty();
+            Double qty = stockMovement.getQty();
             Location origin = stockMovement.getOrigin();
             Location destination = stockMovement.getDestination();
             User approvedBy = stockMovement.getApprovedBy();

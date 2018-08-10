@@ -22,7 +22,7 @@
         Long createdBy = Long.valueOf(request.getParameter("a"));
         Long organizationId = Long.valueOf(request.getParameter("b"));
         Long productId = Long.valueOf(request.getParameter("c"));
-        Integer qty = Integer.valueOf(request.getParameter("d"));
+        Double qty = Double.valueOf(request.getParameter("d"));
         String stockMovementType = request.getParameter("e");
         Long destinationId = Long.valueOf(request.getParameter("f"));
 

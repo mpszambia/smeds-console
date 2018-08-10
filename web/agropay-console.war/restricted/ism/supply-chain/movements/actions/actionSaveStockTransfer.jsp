@@ -26,7 +26,7 @@
         Long supplyContractId = Long.valueOf(request.getParameter("b"));
         Long transferFrom = Long.valueOf(request.getParameter("c"));
         Long transferTo = Long.valueOf(request.getParameter("d"));
-        Integer qty = Integer.valueOf(request.getParameter("e"));
+        Double qty = Double.valueOf(request.getParameter("e"));
         String stockMovementType = request.getParameter("f");
         String agropayModule = request.getParameter("g");
         Long productId = Long.valueOf(request.getParameter("h"));

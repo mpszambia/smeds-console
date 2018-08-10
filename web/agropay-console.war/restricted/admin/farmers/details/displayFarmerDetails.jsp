@@ -4,6 +4,7 @@
 <%@ page import="com.ads.agropay.agrofin.connector.util.io.DateHelper" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
+<%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
@@ -14,8 +15,10 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
-    System.out.println("farmerId = " + farmerId);
+
     Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
+    Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(beneficiary.getRegistrationLocationId()).getPayload();
+    session.setAttribute(Beneficiary.class.getName(),beneficiary);
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
     SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
     Boolean isRegisteredWithBank = false;
@@ -73,6 +76,7 @@
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
+    pageContext.setAttribute("location", location);
     pageContext.setAttribute("registrationDate", sdf.format(beneficiary.getCreationTime()));
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
@@ -152,12 +156,18 @@
                             <hr/>
                             <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
                             <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
+                            <li>&nbsp;&nbsp;Coop#: ${beneficiary.coopId}</li>
                             <li>
                                 &nbsp;&nbsp;Gender: <%=((Beneficiary) pageContext.getAttribute("beneficiary")).getGender()%>
                             </li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
-                            <li>&nbsp;&nbsp;Town: ${beneficiary.town.townName}</li>
+                            <li>&nbsp;&nbsp;Location: ${location.locationName}</li>
                             <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
+                            <hr/>
+                            <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
+                                    value="EditFarmer.jsp"/>', 0, 'Edit User');"
+                                               title="Edit/view the personal information for this farmer.">Edit
+                                User Information</a></li>
 
                         </ul>
                     </td>
@@ -226,6 +236,8 @@
 <script type="text/javascript">
 
 
+    var dhxWins,dhtmlxWin;
+
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -247,12 +259,35 @@
 
     }
 
-    function onButtonClick(buttonId) {
-        if (buttonId == 'btnSearch') {
+    function launchDHXWindow(w, h, srcURL, resizable, title) {
 
-        } else if (buttonId == 'btnRegister') {
+        dhxWins = new dhtmlXWindows();
+        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+        dhtmlxWin.attachURL(srcURL);
+        dhtmlxWin.setText(title);
+        dhtmlxWin.button("park").hide();
+        dhtmlxWin.centerOnScreen();
+        if (resizable)
+            dhtmlxWin.allowResize();
+        else
+            dhtmlxWin.denyResize();
+    }
+
+
+    function reloadFarmer(userId) {
+        parent.reloadFarmer(userId);
+    }
+
+    function closeWindow() {
+        dhtmlxWin.close();
+    }
+
+    function onButtonClick(buttonId) {
+        if (buttonId === 'btnSearch') {
+
+        } else if (buttonId === 'btnRegister') {
             registerBankAccount()
-        } else if (buttonId == 'btnCancel') {
+        } else if (buttonId === 'btnCancel') {
             parent.closeWindow();
         }
     }
@@ -263,14 +298,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var messageBoard = document.getElementById("MessageBoard");
-                    if (code == 0) {
+                    if (code === '0') {
                         messageBoard.style.color = "green";
                     } else {
                         messageBoard.style.color = "red";

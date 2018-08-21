@@ -74,12 +74,13 @@
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
     <script type="text/javascript">
 
-        var applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxLayout;
+        var applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxTerminalSettingsTabBar;
 
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupTerminalToolbar();
             setupConfigurationsGrid();
+            setupSettingsForm();
         }
 
 
@@ -89,7 +90,7 @@
                 //do nothing
                 dhxOrganizationsDataGridView.clearAll();
             } else {
-                var height = screen.availHeight * 0.4;
+                var height = screen.availHeight * 0.3;
                 applicationLayout.cells("a").hideHeader();
                 applicationLayout.cells("a").setHeight(height);
                 //attach a grid to the layout
@@ -107,6 +108,12 @@
 
             }
             dhxOrganizationsDataGridView.loadXML(qString);
+
+        }
+
+        function setupSettingsForm() {
+            applicationLayout.cells("b").hideHeader();
+            applicationLayout.cells("b").attachURL('<c:url value="set_terminal_settings_form.jsp"/>');
 
         }
 

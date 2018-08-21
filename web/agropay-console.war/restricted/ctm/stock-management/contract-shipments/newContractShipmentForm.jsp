@@ -1,5 +1,4 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
@@ -38,10 +37,8 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
 
-        final String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.CREATE_CONTRACT_FULFILLMENT_REQUEST_URI;
         pageContext.setAttribute("transferTypeText", StockMovementType.CONTRACT_FULFILLMENT.getReadableValue());
         pageContext.setAttribute("transferType", StockMovementType.CONTRACT_FULFILLMENT.getType());
-        pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("purchasing", ServicesType.COMMODITY_PURCHASING);
         pageContext.setAttribute("supply", ServicesType.COMMODITY_SUPPLY);
@@ -87,7 +84,7 @@
                                         WHERE (c.contractorId = ? or c.clientId = ?)
                                         AND c.contractType IN ('${purchasing}','${supply}')
                                         AND c.contractId = cc.contractId
-                                        AND cc.commodityCatalogId = cct.commodityCatalogId
+                                        AND cc.commodityId = cct.commodityId
                                         AND cm.commodityId = cct.commodityId
                                         ORDER BY c.contractId
                                         <sql:param value="${currentUser.organizationId}"/>
@@ -323,14 +320,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         try {
                             document.getElementById("contractDetails").style.display = 'block';
@@ -376,14 +373,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -425,14 +422,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         transferToField.disabled = false;
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
@@ -475,14 +472,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var virtualStock = JSON.parse(json);
                         var actualQty = virtualStock[0].actualQty;
@@ -546,9 +543,9 @@
     }
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             closeForm();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             submitFormAjax();
         }
     }
@@ -569,13 +566,13 @@
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code == 0) {
+                    if (code === '0') {
                         parent.refreshAll();
                     } else {
                         //not successful with create, notify user

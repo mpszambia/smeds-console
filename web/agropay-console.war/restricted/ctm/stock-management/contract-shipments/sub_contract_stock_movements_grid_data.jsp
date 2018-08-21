@@ -9,7 +9,6 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
@@ -54,7 +53,7 @@
                         " AND lt.locationId = t.destinationId  " +
                         " AND c.contractId = t.contractId  " +
                         " AND cm.commodityId = cct.commodityId " +
-                        " AND cct.commodityCatalogId = cc.commodityCatalogId " +
+                        " AND cct.commodityId = cc.commodityId " +
                         " AND cc.contractId = c.contractId ";
         String userConstraint = "";
         transfersQuery += userConstraint;
@@ -140,10 +139,10 @@
             out.println(qty);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(transferFrom));
+            out.println(transferFrom);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(transferTo));
+            out.println(transferTo);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dualControlStatus.getReadableValue());

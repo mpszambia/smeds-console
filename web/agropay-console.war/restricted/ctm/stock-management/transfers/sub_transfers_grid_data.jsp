@@ -9,7 +9,6 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
-<%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
@@ -128,10 +127,10 @@
             out.println(qty);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(transferFrom));
+            out.println(transferFrom);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(transferTo));
+            out.println(transferTo);
             out.println("</cell>");
             out.println("<cell>");
             out.println(currentStatus.getReadableValue());

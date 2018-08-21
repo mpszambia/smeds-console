@@ -107,13 +107,13 @@
         function registerOrganization(){
 
             if (document.form1.onsubmit()) {
-
+                var code = '';
                 var name = document.getElementById("organizationName").value;
                 var desc = document.getElementById("description").value;
                 var number = document.getElementById("contactNumber").value;
                 var pointOfContact = document.getElementById("pointOfContact").value;
                 var pocEmail = document.getElementById("pocEmail").value;
-                var code = document.getElementById("organizationCode").value;
+                //var code = document.getElementById("organizationCode").value;
                 var street = document.getElementById("street").value;
                 var typeField = document.getElementById("organizationType");
                 var type = typeField.options[typeField.selectedIndex].value;
@@ -124,13 +124,13 @@
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];
-                            if (code == 0) {
+                            if (code === '0') {
                                 //update successful, refresh satellite grid
                                 closeWindow();
                             } else {
@@ -196,7 +196,7 @@
                             </td>
                             <td width="68%">
                                 <input onfocus="highlight(event);"
-                                       onblur="capitalize(this);checkCodeAvailable(generateOrganizationAcronym(this.value),'organizationCode');"
+                                       onblur="capitalize(this);"
                                        tabindex="2"
                                        type="text"
                                        value=""
@@ -206,7 +206,7 @@
                                        maxlength="200">
                             </td>
                         </tr>
-                        <tr>
+                        <%--<tr>
                             <td width="32%" align="right">
                                 <label for="organizationCode"><font size="1"
                                                                     face="Tahoma"><b>Organization Code:&nbsp;&nbsp;</b><em><font
@@ -224,7 +224,7 @@
                                         value=""
                                         maxlength="10">
                             </td>
-                        </tr>
+                        </tr>--%>
                         <tr>
                             <td valign="top" width="32%" align="right">
                                 <label for="description"><font size="1"
@@ -338,7 +338,7 @@
 <script>
     var validator = new Validator("form1");
     validator.EnableMsgsTogether();
-    validator.addValidation("organizationCode", "req", "Please enter a code");
+    //validator.addValidation("organizationCode", "req", "Please enter a code");
     validator.addValidation("organizationName", "req", "Please enter an Organization Name");
     validator.addValidation("organizationType", "req", "Please select Organization Type");
     validator.addValidation("description", "req", "Please enter a description");

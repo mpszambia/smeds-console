@@ -72,7 +72,8 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(1000);
+        var width = screen.availWidth*0.75;
+        layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
@@ -93,19 +94,6 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
-
-        var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
-        );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.setSkin('dhx_skyblue');
@@ -116,10 +104,6 @@
         toolbar.addButton('btnSearch', 2, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 3, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 4, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
-
         toolbar.addInput("searchText", 5, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for an load');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
@@ -128,12 +112,6 @@
         toolbar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-     /*
-        toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
-                "label_shipment-add.png");
-        toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
-*/
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
@@ -171,10 +149,10 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
-        }else if (itemId == 'btnNew') {
+        }else if (itemId === 'btnNew') {
             createNewBankConfirmationList();
         }
     }
@@ -240,8 +218,9 @@
         }
     }
 
-    function displayTransferDetails(loadingOrderId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewDeliveryNoteDetails.jsp"/>?loadingOrderId=" + loadingOrderId);
+    function showDeliveryNoteTransactions(deliveryNoteId) {
+        var url = "<c:url value="viewDeliveryNoteDetails.jsp"/>?deliveryNoteId=" + deliveryNoteId;
+        dhxLayoutCenter.cells("b").attachURL(url);
     }
 
     function setFilterMode(filterMode) {

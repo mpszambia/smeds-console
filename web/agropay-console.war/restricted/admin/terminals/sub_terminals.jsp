@@ -92,28 +92,11 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL')
-            /* ,new Array('PENDING', 'obj', 'Pending'),
-             new Array('COMMITTED', 'obj', 'Committed'),
-             new Array('FULFILLED', 'obj', 'Fulfilled')*/
-        );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
-
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for a terminal');
@@ -127,9 +110,6 @@
         toolbar.setItemToolTip('btnRegisterTerminal', 'Register new terminal');
         toolbar.addSeparator("sep", 8);
 
-        /*  toolbar.addButton('btnUploadApk', 9, "Software update", "button_upload.gif", "button_upload.gif");
-          toolbar.setItemToolTip('btnUploadApk', 'Upload new terminal software');
-  */
         toolbar.addSeparator("sep", 10);
         toolbar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
@@ -146,7 +126,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }

@@ -77,7 +77,6 @@
         int checked = 0;
         boolean active;
 
-        System.out.println("configQuery ==> " + configQuery);
         configurationResultSet = statement.executeQuery(configQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (configurationResultSet.next()) {

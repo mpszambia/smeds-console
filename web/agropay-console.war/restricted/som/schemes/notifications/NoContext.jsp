@@ -1,14 +1,8 @@
 <%@ page contentType="text/html" %>
-
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
-
 <head>
     <title>No Context</title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-    <script language="javascript" src="<c:url value="/javascript/ToolsGlobalInclude.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
-
     <style>
         .infotable {
             border-right: 5px #F7F7FF solid;
@@ -29,11 +23,6 @@
             border-right: 1px #9CBEE7 solid;
         }
     </style>
-    <script type="text/javascript">
-        function displayNewGroupForm() {
-            window.location.replace('EditReportGroup.jsp?action=new');
-        }
-    </script>
 </head>
 <c:url var="iconBase" value="/images"/>
 <body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
@@ -43,20 +32,19 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/modIcons/farmer-icon.png"/>"
+                    <td valign="top" width="40"><img src="<c:url value="/images/modIcons/mailbox_full.gif"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a farmer.</b></td>
+                    <td width="100%"><b>Use to view messages sent to Agropay stakeholders.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows beneficiaries registered.</li>
-                            <li> You can sort the beneficiaries using the column header.</li>
-                            <li> A green icon shows you the beneficiary is active.</li>
-                            <li> Select a farmer you would like to view in detail.</li>
-                            <li> Or search for a specific beneficiary using the search field.</li>
+                            <li> The grid shows SMS messages sent out to registered stakeholders.</li>
+                            <li> You can sort the messages using the column header.</li>
+                            <li> A green icon indicates the messages has been delivered to the recipient.</li>
+                            <li> Select a message to view all messages sent to that particular stakeholder.</li>
                             <br><br>
                             <br><br>
                         </ul>

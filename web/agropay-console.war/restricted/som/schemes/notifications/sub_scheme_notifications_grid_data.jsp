@@ -43,7 +43,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YY HH:mm");
         String farmersQuery = "";
 
             farmersQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) as names,deliveryAttempts,l.locationName,delivered, ns.id, phoneNumber,messageBody, ns.deliveryTime "+

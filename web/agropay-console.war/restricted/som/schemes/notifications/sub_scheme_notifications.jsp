@@ -79,17 +79,15 @@
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Scheme Notification Messages");
+        dhxLayoutCenter.cells("b").showHeader();
+        dhxLayoutCenter.cells("b").setText("Farmer Notification Messages");
         var url = registeredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp"/>");
     }
 
     function loadFarmerMessages(notificationId) {
-        dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("Farmer Message List");
-        var url = "<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>";
-        if(notificationId>0) {
-             url = "<c:url value="dashboard/sub_farmer_notifications_list.jsp"/>?notificationId="+notificationId;
-        }
+        url = "<c:url value="dashboard/sub_farmer_notifications_list.jsp"/>?notificationId="+notificationId;
         dhxLayoutCenter.cells("b").attachURL(url);
     }
 

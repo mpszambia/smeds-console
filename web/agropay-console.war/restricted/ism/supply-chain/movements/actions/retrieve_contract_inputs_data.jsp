@@ -32,7 +32,7 @@
             " WHERE ci.contractId = ? "+
             " AND ci.inputId = inp.inputId ";
     PreparedStatement stockPreparedStatement = null;
-    Integer qty = 0;
+    Double qty = Double.valueOf(0);
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();

@@ -69,24 +69,11 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupModuleContentPane(dhxLayoutCenter);
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
         loadPurchasesGrid();
         return true;
     }
 
-    function setupModuleContentPane(layout) {
-        var width = screen.availWidth * 0.55;
-        layout.cells("a").hideHeader();
-        layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(width);
-        loadNoContext();
-
-    }
-
-    function loadNoContext() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-    }
 
     function loadPurchasesGrid() {
         searchField = (searchField != null) ? searchField : "";
@@ -135,7 +122,7 @@
     }
 
     function displayNoContext(){
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
 
     }
 
@@ -172,7 +159,7 @@
     }
 
     function displayPurchaseDetails(purchaseId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?moduleIcon=${param.moduleIcon}&purchaseId=" + purchaseId);
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?moduleIcon=${param.moduleIcon}&purchaseId=" + purchaseId);
     }
 
     function setFilterMode(filterMode) {
@@ -181,22 +168,19 @@
 
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
-        dhxLayoutCenter.cells("b").progressOn();
     }
 
     function childProgressOn() {
-        dhxLayoutCenter.cells("b").progressOn();
+        dhxLayoutCenter.cells("a").progressOn();
     }
 
     function moduleProgressOff() {
         dhxLayoutCenter.cells("a").progressOff();
-        dhxLayoutCenter.cells("b").progressOff();
 
     }
 
     function childProgressOff() {
-        dhxLayoutCenter.cells("b").progressOff();
+        dhxLayoutCenter.cells("a").progressOff();
 
     }
 

@@ -37,7 +37,7 @@
             " AND l.locationId = cl.locationId "+
             " AND cl.contractId = ci.contractId ";
     PreparedStatement stockPreparedStatement = null;
-    Integer qty = 0;
+    Double qty = Double.valueOf(0);
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();

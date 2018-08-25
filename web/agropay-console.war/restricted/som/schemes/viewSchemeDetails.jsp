@@ -91,6 +91,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var linkagesTab = "linkagesTab";
     var locationsTab = "locationsTab";
     var beneficiariesTab = "beneficiariesTab";
+    var notificationsTab = "notificationsTab";
     var inputsTab = "inputsTab";
     var commoditiesTab = "commoditiesTab";
     var creditTab = "creditTab";
@@ -100,9 +101,9 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
         dhxSatelliteDataGridView,
         dhxDetailsTab;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
+    var dhxDashboardTab,dhxNotificationsTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var  detailsCell, dashboardCell,disbursementsCell,
-        purchasingCell, creditCell,beneficiariesCell,configurationsCell;
+        purchasingCell, creditCell,beneficiariesCell,configurationsCell,notificationsCell;
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -165,6 +166,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab(commoditiesTab, "Commodities", "100px");
         dhxTabbar.addTab(creditTab, "Credit", "100px");
         dhxTabbar.addTab(inputAllocationsTab, "Disbursements", "120px");
+        dhxTabbar.addTab(notificationsTab, "Notifications", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab(detailsTab,dhxTabbar);
@@ -176,6 +178,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpCreditTab(creditTab,dhxTabbar);
         setUpInputAllocationsTab(inputAllocationsTab,dhxTabbar);
         setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
+        setUpNotificationsTab(notificationsTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive(detailsTab);
@@ -187,6 +190,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive(creditTab);
         dhxTabbar.setTabActive(inputAllocationsTab);
         dhxTabbar.setTabActive(beneficiariesTab);
+        dhxTabbar.setTabActive(notificationsTab);
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
 
@@ -215,6 +219,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive(locationsTab);
             }else if(activeTab.indexOf(beneficiariesTab)>-1) {
                 tabbar.setTabActive(beneficiariesTab);
+            }else if(activeTab.indexOf(notificationsTab)>-1) {
+                tabbar.setTabActive(notificationsTab);
             }else{
                 tabbar.setTabActive(detailsTab);
             }
@@ -296,9 +302,18 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         beneficiariesCell.hideHeader();
         var query = "<c:url value="farmers/sub_scheme_farmers.jsp?moduleIcon=${param.moduleIcon}"/>";
         beneficiariesCell.attachURL(query);
-
-
     }
+
+    function setUpNotificationsTab(name,tabbar) {
+
+        dhxNotificationsTab = tabbar.cells(name).attachLayout("1C");
+        notificationsCell = dhxNotificationsTab.cells('a');
+        notificationsCell.hideHeader();
+        var query = "<c:url value="notifications/sub_scheme_notifications.jsp?moduleIcon=${param.moduleIcon}"/>";
+        notificationsCell.attachURL(query);
+    }
+
+
     function setUpConfigurationsTab(name,tabbar) {
         dhxConfigurationsTab = tabbar.cells(name).attachLayout("1C");
         configurationsCell = dhxConfigurationsTab.cells('a');

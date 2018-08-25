@@ -64,13 +64,13 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Scheme,Owner,Farmers");
+        dhxDataGridView.setHeader("&nbsp;,Scheme,Owner,Farmers,Commodity,Volume,Value");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
         dhxDataGridView.setInitWidths("20,120,180,*");
-        dhxDataGridView.setColAlign("left,left,left,center");
+        dhxDataGridView.setColAlign("left,left,left,center, left,left,left");
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
 

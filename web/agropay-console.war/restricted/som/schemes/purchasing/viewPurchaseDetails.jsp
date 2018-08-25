@@ -128,12 +128,12 @@
                         <ul>
                             <b> #: ${commodityPurchase.purchaseNumber}</b>
                             <hr/>
-                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.issuedTo.firstName}
-                                ${commodityPurchase.issuedTo.lastName}</li>
-                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.issuedTo.NRC}</li>
+                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.deliveredBy.firstName}
+                                ${commodityPurchase.deliveredBy.lastName}</li>
+                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.deliveredBy.NRC}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Location: ${commodityPurchase.issuedFrom.locationName},
-                                ${commodityPurchase.issuedFrom.townName}</li>
+                            <li>&nbsp;&nbsp;Location: ${commodityPurchase.deliveredTo.locationName},
+                                ${commodityPurchase.deliveredTo.townName}</li>
                             <li>&nbsp;&nbsp;Product: ${commodityPurchase.commodity.commodityName}</li>
                             <li>&nbsp;&nbsp;Qty Received: ${qtyReceived}</li>
                             <li>&nbsp;&nbsp;Crop Value: K${cropValue}</li>
@@ -142,8 +142,11 @@
                             <hr/>
                             <li>&nbsp;&nbsp;Status: ${commodityPurchase.purchaseStatus.readableValue}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Qty Inspected: ${commodityPurchase.qtyInspected}</li>
                             <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>
+                            <li>&nbsp;&nbsp;Qty Inspected: ${commodityPurchase.qtyInspected}</li>
+                            <li>&nbsp;&nbsp;Day total: ${commodityPurchase.dailyPurchaseTotal}</li>
+                            <li>&nbsp;&nbsp;Cycle Total: ${commodityPurchase.cyclePurchaseTotal}</li>
+
                             <hr/>
 
                         </ul>

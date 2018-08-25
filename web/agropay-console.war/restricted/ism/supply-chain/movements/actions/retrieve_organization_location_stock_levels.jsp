@@ -40,7 +40,7 @@
 
 
     PreparedStatement stockPreparedStatement = null;
-    Integer qty = 0;
+    Double qty = Double.valueOf(0);
     try{
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
@@ -52,7 +52,7 @@
         while(resultSet.next()){
             String locationId = resultSet.getString("locationId");
             String locationName = resultSet.getString("locationName");
-            Integer quantity = Integer.valueOf(resultSet.getString("qty"));
+            Double quantity = Double.valueOf(resultSet.getString("qty"));
             if(quantity>0) {
                 map = new HashMap<String, String>();
                 map.put("id", locationId);

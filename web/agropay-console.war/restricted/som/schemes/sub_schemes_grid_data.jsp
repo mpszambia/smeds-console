@@ -132,6 +132,18 @@
             out.println(farmerCnt);
             out.println("</cell>");
 
+            out.println("<cell>");
+            out.println(farmerCnt);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(farmerCnt);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(farmerCnt);
+            out.println("</cell>");
+
             out.println("</row>");
         }
 

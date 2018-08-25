@@ -57,7 +57,6 @@
 
     function remoteLoad(field) {
         searchField = field;
-
         setupLayout();
     }
 
@@ -69,17 +68,17 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2E");
         setupModuleContentPane(dhxLayoutCenter);
         loadSubSchemeGrid();
         return true;
     }
 
     function setupModuleContentPane(layout) {
-        var width = screen.availWidth * 0.2;
+        var height = screen.availHeight * 0.15;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(width);
+        layout.cells("a").setHeight(height);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
@@ -201,8 +200,6 @@
 
 
     }
-
 </script>
-
 <body onload="setupLayout();"></body>
 </html>

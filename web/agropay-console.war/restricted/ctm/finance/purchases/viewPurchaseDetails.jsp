@@ -135,14 +135,14 @@
                             <b>PRCN #: ${commodityPurchase.purchaseNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Receipt Date: ${formattedReceiptDate}</li>
-                            <li>&nbsp;&nbsp;Location: ${commodityPurchase.issuedFrom.locationName},
-                                ${commodityPurchase.issuedFrom.townName}</li>
+                            <li>&nbsp;&nbsp;Location: ${commodityPurchase.deliveredTo.locationName},
+                                ${commodityPurchase.deliveredTo.townName}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Status: ${commodityPurchase.purchaseStatus.status}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.issuedTo.firstName}
-                                ${commodityPurchase.issuedTo.lastName}</li>
-                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.issuedTo.NRC}</li>
+                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.deliveredBy.firstName}
+                                ${commodityPurchase.deliveredBy.lastName}</li>
+                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.deliveredBy.NRC}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;Qty Inspected: ${commodityPurchase.qtyInspected}</li>
                             <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>

@@ -31,7 +31,7 @@
             " and sl.productId = ? ";
 
     PreparedStatement stockPreparedStatement = null;
-    Integer qty = 0;
+    Double qty = Double.valueOf(0);
     try{
         System.out.println("stockLevelQuery ==> " + stockLevelQuery);
         stockPreparedStatement = connection.prepareStatement(stockLevelQuery);
@@ -40,7 +40,7 @@
         resultSet = stockPreparedStatement.executeQuery();
         output = "0|";
         while(resultSet.next()){
-            qty = resultSet.getInt("qty");
+            qty = resultSet.getDouble("qty");
         }
     }catch (Exception ex) {
         output = "-4|Internal server error. "+ex.getMessage()+".";

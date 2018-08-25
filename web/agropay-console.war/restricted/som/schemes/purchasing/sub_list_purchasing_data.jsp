@@ -42,13 +42,14 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
-                "select purchaseId, purchaseNumber,uom, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
-                        "from commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d " +
-                        "where cp.commodityId = c.commodityId " +
-                        "AND cp.deliveredTo = l.locationId " +
-                        "AND l.townId = t.townId " +
-                        "AND t.districtId = d.districtId " +
-                        "AND cp.deliveredBy = b.beneficiaryId";
+                "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
+                        " from commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
+                        " where cp.commodityId = c.commodityId " +
+                        " AND cp.deliveredTo = l.locationId " +
+                        " AND l.townId = t.townId " +
+                        " AND t.districtId = d.districtId " +
+                        " AND cp.purchasingOrganizationId = o.organizationId " +
+                        " AND cp.deliveredBy = b.beneficiaryId";
         String userConstraint = "";
         purchasesQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -79,10 +80,10 @@
         resultSet = statement.executeQuery(purchasesQuery);
 
         long purchaseId = 0;
-        double qty = 0;
+        double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
-        String purchaseNumber, commodityName, satellite, districtName, nrc, beneficiaryName;
+        String purchaseNumber, organizationName,commodityName, satellite, districtName, nrc, beneficiaryName;
         CommodityPurchaseStatus purchaseStatus = null;
         Timestamp receiptDate;
         String contextPath = application.getContextPath();
@@ -92,10 +93,13 @@
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
             qty = resultSet.getDouble("qtyReceived");
+            cyclePurchaseTotal = resultSet.getDouble("cyclePurchaseTotal");
+            dailyPurchaseTotal = resultSet.getDouble("dailyPurchaseTotal");
             commodityName = resultSet.getString("commodityName");
             uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
             satellite = resultSet.getString("locationName");
             districtName = resultSet.getString("districtName");
+            organizationName = resultSet.getString("organizationName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
             purchaseNumber = resultSet.getString("purchaseNumber");
@@ -116,6 +120,9 @@
             out.println(purchaseNumber);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(organizationName);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(purchaseStatus.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
@@ -123,6 +130,12 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty,true));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(dailyPurchaseTotal,true));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(cyclePurchaseTotal,true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(satellite);

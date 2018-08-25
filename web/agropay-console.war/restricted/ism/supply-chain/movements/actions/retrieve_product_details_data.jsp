@@ -31,7 +31,7 @@
     String productQuery = "SELECT inputId,uom FROM inputs inp " +
             " WHERE inp.inputId = ? ";
     PreparedStatement stockPreparedStatement = null;
-    Integer qty = 0;
+    Double qty = Double.valueOf(0);
     try {
         Map map = null;
         List<Map> jsonData = new ArrayList<Map>();
@@ -50,7 +50,6 @@
         output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     } finally {
-
         try {
             if (resultSet != null) {
                 resultSet.close();

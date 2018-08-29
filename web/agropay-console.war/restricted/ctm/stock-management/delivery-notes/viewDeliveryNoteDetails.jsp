@@ -59,6 +59,10 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+
     <style>
         .infotable {
             border-right: 5px #F7F7FF solid;
@@ -81,6 +85,7 @@
     </style>
     <script type="text/javascript">
 
+        var dhtmlxWin, dhxWins;
         var myToolbar;
         function doOnLoad() {
             myToolbar = new dhtmlXToolbarObject({
@@ -125,7 +130,7 @@
                 }
                     break;
                 case 'btnInvoice' :{
-                    deliveryNoteInvoiced();
+                    generateSalesInvoice();
                 }
                     break;
                 case 'btnProcessed' :{
@@ -146,9 +151,23 @@
             submitForm();
         }
 
-        function deliveryNoteInvoiced(){
+        function generateSalesInvoice(){
+
             document.getElementById("action").value='${INVOICED}';
-            submitForm();
+        }
+
+        function launchDHXWindow(w, h, srcURL, resizable, title) {
+
+            dhxWins = new dhtmlXWindows();
+            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+            dhtmlxWin.attachURL(srcURL);
+            dhtmlxWin.setText(title);
+            dhtmlxWin.button("park").hide();
+            dhtmlxWin.centerOnScreen();
+            if (resizable)
+                dhtmlxWin.allowResize();
+            else
+                dhtmlxWin.denyResize();
         }
 
         function deliveryNotePaid(){
@@ -171,7 +190,6 @@
             };
             ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
-
         }
 
     </script>
@@ -203,12 +221,9 @@
                             <li>&nbsp;&nbsp;Status: ${deliveryNote.deliveryNoteStatus.readableValue}</li>
                             <li>&nbsp;&nbsp;From: ${deliveryNote.sourceLocationName},
                             <li>&nbsp;&nbsp;To: ${deliveryNote.deliveryLocationName}</li>
-
-
                         </ul>
                     </td>
                 </tr>
-
             </table>
         </td>
     </tr>

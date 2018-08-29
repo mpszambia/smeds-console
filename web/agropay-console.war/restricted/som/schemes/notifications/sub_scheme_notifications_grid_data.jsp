@@ -10,8 +10,8 @@
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.Timestamp" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -23,14 +23,10 @@
     response.setContentType("text/xml");
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
-
-
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
     Long schemeId = scheme.getSchemeId();
-
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -77,8 +73,8 @@
         farmersQuery += " ORDER BY id DESC  ";
         //and limit statements
         statement = connection.createStatement();
-
         resultSet = statement.executeQuery(farmersQuery);
+        Timestamp deliveryTime = null;
         long id;
         String names, phoneNumber,status,locationName,messageBody, creationTime;
         String contextPath = application.getContextPath();
@@ -94,7 +90,12 @@
             messageBody = resultSet.getString("messageBody");
             delivered = resultSet.getBoolean("delivered");
             deliveryAttempts = resultSet.getInt("deliveryAttempts");
-            creationTime = dateFormat.format(resultSet.getTimestamp("deliveryTime"));
+            deliveryTime = resultSet.getTimestamp("deliveryTime");
+            if(deliveryTime!=null) {
+                creationTime = dateFormat.format(deliveryTime);
+            }else{
+                creationTime = "-";
+            }
             if (delivered) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 status = "Delivered";
@@ -139,13 +140,8 @@
                 statement.close();
             if (connection != null)
                 connection.close();
-
-
-        } catch (SQLException sqe) {
+        } catch (Throwable sqe) {
             sqe.printStackTrace();
         }
-
     }
-
-
 %>

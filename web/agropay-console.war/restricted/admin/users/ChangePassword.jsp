@@ -1,5 +1,5 @@
-<%@ page import="com.mps.security.web.SessionManager" %>
-<%@ page import="com.mps.security.web.User" %>
+<%@ page import="com.ads.agropay.console.security.web.SessionManager" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -7,7 +7,7 @@
 <%
 	User currentUser = (User)session.getAttribute(User.SessionAttributeName);
 	pageContext.setAttribute("currentUser",currentUser);
-	String encrypted = currentUser.getPwd();
+	String encrypted = currentUser.getPassword();
 	String decrypted = SessionManager.decryptPassword(encrypted);
 	pageContext.setAttribute("decrypted",decrypted);
 %>

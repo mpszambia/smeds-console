@@ -69,12 +69,11 @@
     var displayRows = 100;
     var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_scheme_notifications_grid_data.jsp"/>?searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
+    var dataUrl = '<c:url value="sub_scheme_notifications_grid_data.jsp"/>?searchField=${param.searchField}&count=' + displayRows;
 
     function setupNotificationGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
-        var registered = ${registered};
         var qString;
 
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";

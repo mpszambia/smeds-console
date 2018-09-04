@@ -43,7 +43,7 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String notesQuery = "SELECT c.contractNumber, lo.deliveryId,lo.contractId, lo.deliveryNumber, volume, lf.locationName AS source, " +
+        String notesQuery = "SELECT c.contractNumber, lo.deliveryId,lo.contractId, lo.deliveryNumber, volume,assessedValue, lf.locationName AS source, " +
                 " lt.locationName AS destination, lo.creationTime, lo.deliveryNoteStatus " +
                 " FROM locations lf, locations lt, contract_delivery_notes lo , contracts c" +
                 " WHERE lf.locationId = lo.sourceLocationId " +
@@ -80,7 +80,8 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(notesQuery);
         long loadOrderId;
-        long transferVolume;
+        double transferVolume;
+        double assessedValue;
         String contractNumber, loadOrderNumber, source, destination, loadingOrderStatus;
         DateTime date;
         String contextPath = application.getContextPath();
@@ -95,12 +96,15 @@
             source = resultSet.getString("source");
             destination = resultSet.getString("destination");
             contractNumber = resultSet.getString("contractNumber");
-            transferVolume = resultSet.getLong("volume");
+            transferVolume = resultSet.getDouble("volume");
+            assessedValue = resultSet.getDouble("assessedValue");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
 
-            if (status != DeliveryNoteStatus.RECEIVED) {
+            if (status == DeliveryNoteStatus.INVOICE_PAID) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
+            } else if(status == DeliveryNoteStatus.ISSUED || status == DeliveryNoteStatus.RECEIVED ){
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+            }else{
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
@@ -112,19 +116,25 @@
             out.println(loadOrderNumber);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(status.toString());
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(contractNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(transferVolume));
+            out.println(CurrencyFormatter.format(transferVolume,true));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println("K"+CurrencyFormatter.format(assessedValue,true));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println("K"+CurrencyFormatter.format(assessedValue*transferVolume,true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(source);
             out.println("</cell>");
             out.println("<cell>");
             out.println(destination);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(status.toString());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

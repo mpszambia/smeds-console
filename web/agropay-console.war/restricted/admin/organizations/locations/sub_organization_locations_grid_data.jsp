@@ -48,8 +48,6 @@
                         " AND l.townId = t.townId " +
                         " AND l.parentOrganizationId = " + organizationId;
 
-        System.out.println("locationsQuery = " + locationsQuery);
-
         String userConstraint = "";
         locationsQuery += userConstraint;
 
@@ -82,7 +80,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationsQuery);
         String locationId = null;
-        String locationName, locationCode, city, province, longitude, latitude;
+        String locationName, city, province, longitude, latitude;
         long loadId;
         boolean active = false;
         int qty, capacity, minimum, maximum;
@@ -94,7 +92,6 @@
             locationId = resultSet.getString("locationId");
             locationName = resultSet.getString("locationName");
             locationName = StringCaseTag.title(locationName);
-            locationCode = resultSet.getString("locationCode");
             locationType = resultSet.getString("locationType");
             city = resultSet.getString("t.townName");
             province = resultSet.getString("p.provinceName");
@@ -117,7 +114,7 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationCode);
+            out.println(locationId);
             out.println("</cell>");
             out.println("<cell>");
             out.println(LocationType.resolve(locationType).getName());

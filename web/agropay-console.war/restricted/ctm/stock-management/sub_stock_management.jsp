@@ -109,9 +109,9 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("dashboardTab", "Stock Dashboard", "200px");
-        dhxTabbar.addTab("transferTab", "Warehouse Transfers", "200px");
-        dhxTabbar.addTab("fulfillmentTab", "Contract Shipments", "200px");
-        dhxTabbar.addTab("deliveryTab", "Contract Deliveries", "200px");
+        dhxTabbar.addTab("transferTab", "Stock Transfers", "200px");
+        dhxTabbar.addTab("fulfillmentTab", "Shipment", "200px");
+        dhxTabbar.addTab("deliveryTab", "Delivery Notes", "200px");
         dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
         dhxTabbar.addTab("transitTab", "Stock In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");

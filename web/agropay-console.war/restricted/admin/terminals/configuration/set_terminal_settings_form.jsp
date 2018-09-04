@@ -1,13 +1,5 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Module" %>
-<%@ page import="java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
-<%
-    List<Module> modules = ConsoleApplicationCore.getInstance().getServiceModulesResource().getAllModules().getPayload().getValues();
-    session.setAttribute("modules",modules);
-
-%>
 <head>
     <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>" type="text/css">
     <link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/material/dhtmlx.css"/>" type="text/css">
@@ -36,7 +28,7 @@
 
             pageLayout.cells("a").hideHeader();
             permissionsForm = pageLayout.cells("a").attachForm();
-            permissionsForm.loadStruct('<c:url value="../data/generateTerminalSettingsForm.jsp"/>',doOnPermissionFormGenerated);
+            permissionsForm.loadStruct('<c:url value="../data/generateTerminalSettingsForm.jsp"/>',doOnSettingFormGenerated);
             permissionsForm.setSkin("dhx_skyblue");
 
         }
@@ -46,35 +38,38 @@
             permissionsForm = null;
         }
 
-        function doOnPermissionFormGenerated(){
-            permissionsForm.attachEvent("onChange", updateModuleAccess);
+        function doOnSettingFormGenerated(){
+            permissionsForm.attachEvent("onChange", updateTerminalConfiguration);
         }
 
 
-        function updateModuleAccess(moduleCode,value,state){
+        function updateTerminalConfiguration(configId, value, state){
 
-            if(moduleCode.indexOf('_') !== -1) {
-                var url = "<c:url value="../actions/actionUpdateTerminalSettings.jsp"/>?moduleCode=" + moduleCode + "&state=" + state;
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState === 4) {
-                        var response = ajaxRequest.responseText;
-                        response = response.trim();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            if (code === 0) {
-                                //update successful, refresh grid
-                            } else {
-                                //not successful with update, notify user
+                if(configId.indexOf('_') !== -1) {
+
+                    var url = "<c:url value="../actions/actionUpdateConfigurationAttribute.jsp"/>?configId=" + configId + "&state=" + state;
+                    var ajaxRequest = GetBrowserXMLHttpRequest();
+                    // Create a function that will receive data sent from the server
+                    ajaxRequest.onreadystatechange = function () {
+                        if (ajaxRequest.readyState === 4) {
+                            var response = ajaxRequest.responseText;
+                            response = response.trim();
+                            var resultList = response.split('|');
+                            if (resultList.length > 1) {
+                                var code = resultList[0];
+                                if (code === '0') {
+                                    //update successful, refresh grid
+                                    parent.refreshGrids();
+                                } else {
+                                    //not successful with update, notify user
+                                    alert(resultList[1]);
+                                }
                             }
                         }
-                    }
-                };
-                ajaxRequest.open("GET", url, true);
-                ajaxRequest.send(null);
-            }
+                    };
+                    ajaxRequest.open("GET", url, true);
+                    ajaxRequest.send(null);
+                }
         }
 
         function setupToolBar(toolbar) {

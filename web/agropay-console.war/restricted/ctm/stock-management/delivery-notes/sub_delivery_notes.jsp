@@ -86,7 +86,7 @@
     function loadSubOrderGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Loading Orders");
+        dhxLayoutCenter.cells("a").setText("Delivery Notes");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);
@@ -98,8 +98,8 @@
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.setSkin('dhx_skyblue');
 
-        toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
-        toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');
+        /*toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
+        toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');*/
 
         toolbar.addButton('btnSearch', 2, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
@@ -121,27 +121,6 @@
 
 
         return true;
-    }
-
-
-    function setupModuleToolBar(toolbar) {
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
-
-        toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
-        toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');
-        toolbar.addSeparator("sep1", 2);
-        toolbar.addButton('btnSearch', 3, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
-        toolbar.addSeparator("sep2", 4);
-        toolbar.addInput("searchText", 5, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for a work package');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep3", 4);
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
-        toolbar.addSeparator("sep4", 7);
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
     }
 
     /**

@@ -68,7 +68,7 @@
         function generateUserName() {
             var fname = contactForm.getItemValue("fname");
             var lname = contactForm.getItemValue("lname");
-            var url = "<c:url value="./actions/ActionGeneratePassword.jsp"/>?fname=" + fname + "&lname=" + lname;
+            var url = "<c:url value="./actions/ActionGenerateUserName.jsp"/>?fname=" + fname + "&lname=" + lname;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {

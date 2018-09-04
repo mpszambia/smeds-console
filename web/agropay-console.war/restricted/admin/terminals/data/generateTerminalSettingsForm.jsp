@@ -7,11 +7,12 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.security.views.ModuleApplication" %>
-<%@ page import="com.ads.agropay.persistence.security.views.UserPermission" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.TerminalResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Terminal" %>
 <%@ page import="com.ads.agropay.persistence.views.TerminalConfiguration" %>
+<%@ page import="com.ads.agropay.persistence.views.TerminalConfigurationType" %>
 <%@ page import="com.ads.agropay.persistence.views.TerminalConfigurationXRef" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 <%@ taglib prefix="util" uri="mps-util" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -25,44 +26,40 @@
     response.addHeader("Pragma", "no-cache");
     // define variables from incoming values
     Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
-    List<TerminalConfiguration> terminalConfigurationList = ConsoleApplicationCore.getInstance().getTerminalResource().getAllTerminalConfigurations().getPayload().getValues();
-    List<TerminalConfigurationXRef> terminalConfigurationXRefs = terminal.getTerminalConfigurationXRefs();
+    List<TerminalConfiguration> currentTerminalConfigurations = new ArrayList<>();
+    List<Long> currentTerminalConfigurationTypes = new ArrayList<>();
+    List<TerminalConfigurationXRef> configurationXRefs = terminal.getTerminalConfigurationXRefs();
+    for (TerminalConfigurationXRef configurationXRef : configurationXRefs) {
+        currentTerminalConfigurations.add(configurationXRef.getTerminalConfiguration());
+        currentTerminalConfigurationTypes.add(configurationXRef.getTerminalConfiguration().getConfigTypeId());
+    }
+
+    TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
+    List<TerminalConfigurationType> terminalConfigurationTypes = terminalResource.getAllTerminalConfigurationTypes().getPayload().getValues();
+    List<TerminalConfiguration> typeConfigurations = null;
     boolean checked = false;
     try {
         out.println("<items>");
-        /*Start the terminalConfigurationList here*/
-        List<ModuleApplication> applications = null;
-        for (TerminalConfiguration terminalConfiguration : terminalConfigurationList) {
-            if (terminalConfiguration.isActive()) {
+        /*Start the terminalConfigurationTypes here*/
+        for (TerminalConfigurationType terminalConfigurationType : terminalConfigurationTypes) {
+            if (terminalConfigurationType.isActive()) {
                 checked = false;
-                for (TerminalConfigurationXRef terminalConfigurationXRef : terminalConfigurationXRefs) {
-                    //is this module in the terminalConfigurationXRefs already
-                    if (terminalConfigurationXRef.getTerminalConfiguration().getConfigId() == terminalConfiguration.getConfigId()) {
-                        checked = true;
-                        break;
-                    }
+                if(currentTerminalConfigurationTypes.contains(terminalConfigurationType.getTypeId())){
+                    checked = true;
                 }
-                out.println("<item type=\"block\" inputWidth=\"250\" >");
-                out.println("<item type=\"checkbox\" name=\"" + terminalConfiguration.getConfigId() + "\" labelWidth=\"auto\" position=\"label-right\" checked=\"" + checked + "\" label=\"" + terminalConfiguration.getConfigName() + "\" >");
-                applications = terminalConfiguration.getModuleApplications();
+                out.println("<item type=\"block\" inputWidth=\"200\" >");
+                out.println("<item type=\"checkbox\" name=\"" + terminalConfigurationType.getTypeId() + "\" labelWidth=\"auto\" position=\"label-right\" checked=\"" + checked + "\" label=\"" + terminalConfigurationType.getTypeName() + "\" >");
+                typeConfigurations = terminalConfigurationType.getTerminalConfigurations();
                 int rows = 0;
-                for (ModuleApplication moduleApplication : applications) {
-                    if (moduleApplication.isActive()) {
+                //now get the ones for this type
+                for (TerminalConfiguration typeConfiguration : typeConfigurations) {
+                    if (typeConfiguration.isActive()) {
                         checked = false;
-                        for (UserPermission permission : terminalConfigurationXRefs) {
-                            //is this module is in the terminalConfigurationXRefs already
-                            if (permission.getApplicationId() == moduleApplication.getApplicationId()) {
-                                checked = true;
-                                break;
-                            }
+                        if(currentTerminalConfigurations.contains(typeConfiguration)){
+                            checked = true;
                         }
-                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\"" + terminalConfiguration.getCode() + "_" + terminalConfiguration.getModuleId() + "_" + moduleApplication.getCode() + "_" + moduleApplication.getApplicationId() + "\" position=\"label-right\" labelWidth=\"auto\" label=\"" + moduleApplication.getName() + "\"/>");
+                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\"configId_" + typeConfiguration.getConfigId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + typeConfiguration.getConfigName() + "\"/>");
                         rows++;
-                        if (rows > 8) {
-                            /*New column*/
-                            out.println("<item type=\"newcolumn\" />");
-                            rows = 0;
-                        }
                     }
                 }
             }

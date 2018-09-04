@@ -97,11 +97,11 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled,Enabled By,Date");
-                dhxOrganizationsDataGridView.setColSorting("na,str,str,str,date,str");
-                dhxOrganizationsDataGridView.setInitWidths("20,225,225,90,225,*");
-                dhxOrganizationsDataGridView.setColAlign("left,left,left,center,left,left");
-                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ch,ro,ro");
+                dhxOrganizationsDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled By,Date");
+                dhxOrganizationsDataGridView.setColSorting("na,str,str,date,str");
+                dhxOrganizationsDataGridView.setInitWidths("20,225,225,225,*");
+                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left");
+                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro");
                 dhxOrganizationsDataGridView.init();
                 dhxOrganizationsDataGridView.attachEvent("onCheck", updateTerminalConfiguration);
                 //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
@@ -143,10 +143,11 @@
             dhtmlxWin.setText(title);
             dhtmlxWin.button("park").hide();
             dhtmlxWin.centerOnScreen();
-            if (resizable)
+            if (resizable) {
                 dhtmlxWin.allowResize();
-            else
+            }else {
                 dhtmlxWin.denyResize();
+            }
         }
 
         function onButtonClick(buttonId) {

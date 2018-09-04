@@ -68,12 +68,11 @@
             resultSet.close();
         }
         //add order by
-        terminalQuery += " ORDER BY imei DESC  ";
+        terminalQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         terminalQuery += " LIMIT " + posStart + "," + count;
 
         statement = connection.createStatement();
-        System.out.println("terminalQuery ==> " + terminalQuery);
         resultSet = statement.executeQuery(terminalQuery);
 
         String locationName;

@@ -143,25 +143,7 @@
         carrierNameField.value = field.options[field.selectedIndex].text;
     }
 
-    function retrieveVehicleDetails(field) {
-        var terminalRegistration = field.value;
-        if (!isBlank(terminalRegistration)) {
-            //alert('retrieveVehicleDetails[' + terminalRegistration + ']');
-            var url = '<c:url value="retrieveVehicleData.jsp"/>?registration=' + terminalRegistration + '&time=' +${time};
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
-                    var xml = ajaxRequest.responseText;
-                    xml = xml.trimAll();
-                    processVehicleSearchOutcome(xml, terminalRegistration)
-                }
-            };
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
-        }
 
-    }
 
     function processVehicleSearchOutcome(terminalData, licensePlate) {
         var terminalSearchForm = document.getElementById("terminalSearchForm");

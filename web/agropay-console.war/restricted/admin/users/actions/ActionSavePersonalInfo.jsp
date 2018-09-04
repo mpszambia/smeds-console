@@ -41,6 +41,7 @@
             Role clerk = ConsoleApplicationCore.getInstance().getRoleResource().getRoleByType(RoleType.CLERK.getType()).getPayload();
             user.setRoleId(clerk.getRoleId());
             user.setUserName(uname);
+            user.setUseDefaultPassword(true);
             result = ConsoleApplicationCore.getInstance().getUserResource().createUser(user);
         }
         System.out.println("result = " + result);

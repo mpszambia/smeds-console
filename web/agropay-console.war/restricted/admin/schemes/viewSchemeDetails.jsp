@@ -11,8 +11,17 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-        Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+        String value = request.getParameter("schemeId");
+        Scheme scheme = null;
+        if(value!=null) {
+            Long schemeId = Long.valueOf(value);
+            if(schemeId>0) {
+                scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
+            }
+        }else{
+            scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+        }
+
         pageContext.setAttribute("scheme",scheme);
         session.setAttribute(Scheme.class.getName(),scheme);
 

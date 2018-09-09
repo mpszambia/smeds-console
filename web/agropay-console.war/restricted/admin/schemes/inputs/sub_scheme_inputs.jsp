@@ -152,28 +152,11 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PENDING', 'obj', 'Pending'),
-            new Array('COMMITTED', 'obj', 'Committed'),
-            new Array('FULFILLED', 'obj', 'Fulfilled')
-        );
-
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for a farmer');
@@ -199,7 +182,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchInputs(searchValue);
         }

@@ -32,7 +32,7 @@
     ResultSet deliveredResultSet = null;
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
-    String searchValue = request.getParameter("searchValue");
+    final String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
     final Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
     if (posStart == null) {
@@ -43,13 +43,15 @@
         count = "100";
     }
 
+    System.out.println("searchValue ===> " + searchValue);
+
     int contractVolume = 0;
     int delivered = 0, transferCount = 0;
     ContractStatus contractStatus = null;
     Boolean syndicated, active;
     String contractNumber = null;
     String productName = null;
-    String clientName = "";
+    String clientOrganization = "";
     String contractorName = "";
     long contractId = 0;
     boolean globalQuery = false;
@@ -61,7 +63,7 @@
         String activeContractQuery = null;
 
         if (globalContracts) {
-            activeContractQuery = "SELECT c.*, clients.organizationName as clientName,  s.serviceName, " +
+            activeContractQuery = "SELECT c.*, clients.organizationName as clientOrganization,  s.serviceName, " +
                     " contractors.organizationName AS contractorName  " +
                     " FROM contracts c , organizations clients, organizations contractors, services s " +
                     " WHERE c.contractorId = contractors.organizationId " +
@@ -72,7 +74,7 @@
 
         } else {
 
-            activeContractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName   " +
+            activeContractQuery = "SELECT c.*, clients.organizationName AS clientOrganization,  contractors.organizationName AS contractorName, s.serviceName   " +
                     " FROM contracts c , organizations clients, organizations contractors,services s  " +
                     " WHERE (c.clientId =   " + organizationId +
                     " OR c.contractorId =    " + organizationId + ")" +
@@ -93,9 +95,8 @@
 
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
         String fieldConstraint = "";
-        searchValue = (searchValue != null) ? searchValue.trim() : "";
-        if (!searchValue.equals("")) {
-            fieldConstraint = " AND (clientName LIKE '%" + searchValue + "%' OR contractorName LIKE  '%" + searchValue + "%')";
+        if (searchValue!=null && !searchValue.equals("")) {
+            fieldConstraint = " AND ( clients.organizationName LIKE '%" + searchValue + "%' OR contractors.organizationName LIKE  '%" + searchValue + "%')";
             activeContractQuery += fieldConstraint;
         }
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + activeContractQuery + ") as tbl ";
@@ -122,7 +123,7 @@
         while (resultSet.next()) {
             contractId = resultSet.getLong("contractId");
             contractNumber = resultSet.getString("contractNumber");
-            clientName = resultSet.getString("clientName");
+            clientOrganization = resultSet.getString("clientOrganization");
             contractType = ServicesType.resolve(resultSet.getString("contractType"));
             contractorName = resultSet.getString("contractorName");
             effectiveDate = resultSet.getDate("effectiveDate");
@@ -162,7 +163,7 @@
             out.println(contractorName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(clientName);
+            out.println(clientOrganization);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(effectiveDate));

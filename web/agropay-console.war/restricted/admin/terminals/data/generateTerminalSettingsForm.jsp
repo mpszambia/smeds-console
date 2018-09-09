@@ -25,17 +25,27 @@
     response.addHeader("Expires", "-1");
     response.addHeader("Pragma", "no-cache");
     // define variables from incoming values
+    TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
     Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
     List<TerminalConfiguration> currentTerminalConfigurations = new ArrayList<>();
     List<Long> currentTerminalConfigurationTypes = new ArrayList<>();
+
+
+
+    List<TerminalConfigurationType> terminalConfigurationTypes = terminalResource.getAllTerminalConfigurationTypes().getPayload().getValues();
     List<TerminalConfigurationXRef> configurationXRefs = terminal.getTerminalConfigurationXRefs();
-    for (TerminalConfigurationXRef configurationXRef : configurationXRefs) {
-        currentTerminalConfigurations.add(configurationXRef.getTerminalConfiguration());
-        currentTerminalConfigurationTypes.add(configurationXRef.getTerminalConfiguration().getConfigTypeId());
+    if(configurationXRefs!=null && configurationXRefs.size()>0) {
+        for (TerminalConfigurationXRef configurationXRef : configurationXRefs) {
+            currentTerminalConfigurations.add(configurationXRef.getTerminalConfiguration());
+            currentTerminalConfigurationTypes.add(configurationXRef.getTerminalConfiguration().getConfigTypeId());
+        }
+    }else{
+        TerminalConfigurationXRef terminalConfigurationXRef = new TerminalConfigurationXRef();
+        terminalConfigurationXRef.setSettingId(1);//default
+        terminalConfigurationXRef.setTerminalId(terminal.getTerminalId());//default
+        terminalResource.setTerminalConfiguration(terminalConfigurationXRef);
     }
 
-    TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
-    List<TerminalConfigurationType> terminalConfigurationTypes = terminalResource.getAllTerminalConfigurationTypes().getPayload().getValues();
     List<TerminalConfiguration> typeConfigurations = null;
     boolean checked = false;
     try {

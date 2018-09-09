@@ -47,11 +47,12 @@
 
         if (schemeRegisteredInputs) {
 
-            schemeContractsInputsQuery = " SELECT inp.*, o.organizationCode,c.contractId,o.organizationName, it.typeName AS typeOfInput " +
-                    " FROM contract_inputs ci, scheme_contracts sc, inputs inp, input_types it, organizations o, contracts c " +
+            schemeContractsInputsQuery = " SELECT inp.*, si.schemeCost, o.organizationCode,c.contractId,c.contractNumber, o.organizationName, it.typeName AS typeOfInput " +
+                    " FROM contract_inputs ci, scheme_contracts sc,scheme_inputs si, inputs inp, input_types it, organizations o, contracts c " +
                     " WHERE ci.contractId = sc.contractId " +
                     " AND sc.contractId = ci.contractId " +
                     " AND inp.inputId = ci.inputId " +
+                    " AND si.schemeId = sc.schemeId " +
                     " AND o.organizationId = c.contractorId " +
                     " AND it.typeId = inp.inputType  " +
                     " AND c.contractId = sc.contractId " +
@@ -118,13 +119,11 @@
             organizationName = resultSet.getString("organizationName");
 
             if (schemeRegisteredInputs) {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                out.println("<row id='" + inputId + "'>");
                 unitPrice = resultSet.getString("unitPrice");
                 schemeCost = resultSet.getString("schemeCost");
                 contractNumber = resultSet.getString("contractNumber");
-            }
-            if (schemeRegisteredInputs) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                out.println("<row id='" + inputId + "'>");
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
 

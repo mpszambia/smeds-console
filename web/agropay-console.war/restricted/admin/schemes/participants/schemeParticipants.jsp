@@ -106,7 +106,7 @@
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupPartnerToolbar();
-            setupOrganizationsGrid(${param.schemeId});
+            setupParticipantsGrid(${param.schemeId});
             setupBusinessLinkagesDendogram();
         }
 
@@ -120,7 +120,7 @@
 
         }
 
-        function setupOrganizationsGrid(schemeId){
+        function setupParticipantsGrid(schemeId){
             var qString = "<c:url value="schemeParticipantContractsGridData.jsp"/>?schemeOwnerId=${schemeOwnerId}&schemeId="+schemeId;
             if(dhxOrganizationsDataGridView){
                 //do nothing
@@ -132,17 +132,17 @@
                 dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Service Provider,Client,Service,Contract#,Contract Date");
-                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,date");
-                dhxOrganizationsDataGridView.setInitWidths("45,20,225,225,200,150,120");
-                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,left");
-                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
+                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Service Provider,Client,Service,Contract#,Contract Date, Drop");
+                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,date, str");
+                dhxOrganizationsDataGridView.setInitWidths("45,20,225,225,200,150,120,50");
+                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,left,center");
+                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ch");
                 dhxOrganizationsDataGridView.init();
-                dhxOrganizationsDataGridView.attachEvent("onCheck", updateSchemeBusinessLink);
+                dhxOrganizationsDataGridView.attachEvent("onCheck", dropBusinessLinkageFromScheme);
                 dhxOrganizationsDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxOrganizationsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if(schemeId!=0) {
+            if(schemeId!==0) {
                 dhxOrganizationsDataGridView.loadXML(qString);
                 //dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
                 //dhxOrganizationsDataGridView.collapseAllGroups();
@@ -190,9 +190,9 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
+            if (buttonId === 'btnRefresh') {
                 refreshPartners();
-            }else if(buttonId == 'btnAddContract'){
+            }else if(buttonId === 'btnAddContract'){
                 var targetURL;
                 var windowTitle;
                 targetURL = '<c:url value="registerParticipantContractOnScheme.jsp?global=${global}&schemeId=${scheme.schemeId}&schemeOwnerId=${schemeOwnerId}"/>';
@@ -201,56 +201,27 @@
             }
         }
 
-        function displayAgentFarmers(schemeId){
-
-            var qString = "<c:url value="../schemeFarmersGridData.jsp"/>?schemeId="+schemeId;
-            if(dhxSatelliteDataGridView){
-                //do nothing
-                dhxSatelliteDataGridView.clearAll();
-            }else{
-                dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
-                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-                dhxSatelliteDataGridView.setHeader("<b>${scheme.schemeName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
-                dhxSatelliteDataGridView.init();
-                /*dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-                 dhxSatelliteDataGridView.attachEvent("onCheck", updateSchemeBusinessLink);
-                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
-            }
-            if(schemeId!=0) {
-                dhxSatelliteDataGridView.loadXML(qString);
-            }
-        }
-
-        function updateSchemeBusinessLink(recipientId, columnId,state){
-
-            var url = "<c:url value="../actions/actionRegisterOrganizationOnScheme.jsp"/>?schemeId=${param.schemeId}&providerId="+recipientId+"&state="+state;
+        function dropBusinessLinkageFromScheme(contractId, columnId, state){
+            var url = "<c:url value="../actions/actionDeregisterContractFromScheme.jsp"/>?schemeId=${scheme.schemeId}&contractId="+contractId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             moduleProgressOn();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
-
                         }else{
                             //not successful with update, notify user
                             alert(resultList[1]);
                         }
                     }
                     moduleProgressOff();
-                    reloadMe(${param.schemeId});
+                    reloadMe(${scheme.schemeId});
                 }
             };
             ajaxRequest.open("GET", url, true);
@@ -281,50 +252,12 @@
         }
 
         function refreshPartners(){
-            setupOrganizationsGrid(${param.schemeId});
+            setupParticipantsGrid(${param.schemeId});
             setupBusinessLinkagesDendogram();
         }
         
         function reloadMe(schemeId){
             parent.displaySchemeDetails(schemeId);
-        }
-
-        function saveFieldValue(field){
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if(fieldValue.length>0){
-                disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
-                    //moduleProgressOn();
-                    //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?schemeId=${param.schemeId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trim();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code == 0) {
-                                    //update successful, refresh satellite grid
-                                    field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
-                                    //moduleProgressOff();
-                                }else{
-                                    //not successful with update, notify user
-                                }
-                            }
-                        }
-                    };
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                }else{
-                    alert("Enter a value for this field.");
-                }
-            }
         }
 
         function dataLoadingStarted(grid_obj) {

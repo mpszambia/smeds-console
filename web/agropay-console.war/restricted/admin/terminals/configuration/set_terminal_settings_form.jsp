@@ -45,8 +45,7 @@
 
         function updateTerminalConfiguration(configId, value, state){
 
-                if(configId.indexOf('_') !== -1) {
-
+                if(configId.indexOf('_') > -1) {
                     var url = "<c:url value="../actions/actionUpdateConfigurationAttribute.jsp"/>?configId=" + configId + "&state=" + state;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server

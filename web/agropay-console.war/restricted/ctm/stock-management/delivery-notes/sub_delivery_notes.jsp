@@ -37,7 +37,6 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_delivery_note_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_delivery_note_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -57,15 +56,11 @@
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").hideHeader();
-        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-        setupToolBar(dhxToolbar);
+        //dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
+        //setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
-        loadSubOrderGrid();
+        loadDeliveryNoteGrid();
         return true;
     }
 
@@ -78,50 +73,19 @@
 
     }
 
-    function loadNoContext() {
 
+    function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function loadSubOrderGrid() {
+    function loadDeliveryNoteGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Delivery Notes");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function setupToolBar(toolbar) {
-
-
-        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
-        toolbar.setSkin('dhx_skyblue');
-
-        /*toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
-        toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');*/
-
-        toolbar.addButton('btnSearch', 2, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
-
-        toolbar.addInput("searchText", 5, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for an load');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 6);
-
-        toolbar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
-
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
-
-
-        return true;
-    }
 
     /**
      *
@@ -161,7 +125,6 @@
         searchValue = (searchValue != null) ? searchValue : "";
 
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -171,7 +134,7 @@
         switch (buttonId) {
             case 'btnRefresh' :
             {
-                loadSubOrderGrid();
+                loadDeliveryNoteGrid();
             }
                 break;
 

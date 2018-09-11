@@ -1,4 +1,3 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%--
   Created by IntelliJ IDEA.
@@ -34,9 +33,6 @@
 
 <%
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
-    String persistenceUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-    persistenceUrl = persistenceUrl + "/resources/report/prcn/id/";
-    pageContext.setAttribute("persistenceUrl", persistenceUrl);
     pageContext.setAttribute("scheme", scheme);
 %>
 <script type="text/javascript">
@@ -67,8 +63,6 @@
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").hideHeader();
-        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-        setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
         loadPurchasesGrid();
         return true;
@@ -83,84 +77,11 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function setupToolBar(toolbar) {
-
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.setSkin('dhx_skyblue');
-        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
-
-
-        toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for a purchase');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
-
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
-
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
-
-
-        return true;
-    }
-
-    /**
-     *
-     * @param itemId
-     */
-    function handleEnter(itemId) {
-        if (itemId === 'searchText') {
-            var searchValue = dhxToolbar.getValue(itemId);
-            searchPurchases(searchValue);
-        }
-    }
-
     function displayNoContext(){
         dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
 
     }
 
-    /**
-     *
-     * @param searchValue
-     */
-    function searchPurchases(searchValue) {
-        searchValue = (searchValue != null) ? searchValue : "";
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
-
-    function onButtonClick(buttonId) {
-
-        switch (buttonId) {
-            case 'btnRefresh' : {
-                loadPurchasesGrid();
-            }
-                break;
-
-            case 'btnClose' : {
-                displayNoContext();
-            }
-                break;
-            default: {
-                filterText = buttonId;
-                var searchValue = dhxToolbar.getValue("searchText");
-                searchPurchases(searchValue);
-                setFilterMode(stateMap[buttonId]);
-            }
-                break;
-        }
-    }
-
-    function displayPurchaseDetails(purchaseId) {
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?moduleIcon=${param.moduleIcon}&purchaseId=" + purchaseId);
-    }
 
     function setFilterMode(filterMode) {
         dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");

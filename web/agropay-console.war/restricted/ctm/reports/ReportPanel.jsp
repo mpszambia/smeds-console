@@ -172,7 +172,7 @@
         reportGrid = dhxLayout.cells("b").attachGrid();
         var qString = '';
 
-        if(reportGroupId=='${RG1}'){
+        if(reportGroupId==='${RG1}'){
 
             qString = '<c:url value="./data/detailedLFRReportData.jsp?status=${param.lfrStatus}"/>';
             reportGrid.preventIECaching(true);
@@ -184,10 +184,10 @@
             reportGrid.setInitWidths("20,150,150,150,70,300,100,100,100,100,80,60,*");
             reportGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,left");
 
-        }else  if(reportGroupId=='${RG2}'){
+        }else  if(reportGroupId==='${RG2}'){
             qString = '<c:url value="./data/detailedLFRReportData.jsp?status=${param.lfrStatus}"/>';
 
-        }else  if(reportGroupId=='${RG3}'){
+        }else  if(reportGroupId==='${RG3}'){
             qString = '<c:url value="./data/detailedLFRReportData.jsp?status=${param.lfrStatus}"/>';
 
         }else  if(reportGroupId=='${RG4}'){

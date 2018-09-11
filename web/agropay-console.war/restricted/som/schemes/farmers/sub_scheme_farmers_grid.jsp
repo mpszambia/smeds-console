@@ -16,7 +16,8 @@
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
-
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
@@ -24,6 +25,9 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
 <%
@@ -71,6 +75,89 @@
 
     var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
 
+    function onButtonClick(buttonId) {
+
+        switch (buttonId) {
+
+            case 'btnRefresh' : {
+                setupFarmersGrid();
+            }
+                break;
+
+            case 'btnExcel' : {
+                exportToExcel();
+            }
+                break;
+
+            case 'btnClose' : {
+                parent.loadNoContext();
+            }
+                break;
+            default: {
+                filterText = buttonId;
+                var searchValue = dhxToolbar.getValue("searchText");
+                searchFarmers(searchValue);
+            }
+                break;
+        }
+    }
+
+    /**
+     *
+     * @param itemId
+     */
+    function handleEnter(itemId) {
+        if (itemId === 'searchText') {
+            var searchValue = dhxToolbar.getValue(itemId);
+            searchFarmers(searchValue);
+        }
+    }
+
+    /**
+     *
+     * @param searchValue
+     */
+    function searchFarmers(searchValue) {
+        searchValue = (searchValue != null) ? searchValue : "";
+        var url = unregisteredGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("a").attachURL(url);
+    }
+
+    function setupToolBar(toolBar) {
+
+        toolBar.setIconsPath("<c:url value="/images/icons/"/>");
+        toolBar.setSkin('dhx_skyblue');
+
+
+        toolBar.addButton('btnSearch', 2, "", "view.png", "view.png");
+        toolBar.disableItem("btnSearch");
+
+        toolBar.addInput("searchText", 5, "", 200);
+        toolBar.setItemToolTip('btnSearch', 'Search for a farmer');
+        toolBar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        toolBar.addSeparator("sep", 6);
+
+        toolBar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
+        toolBar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+
+        toolBar.addSeparator("sep2", 8);
+        toolBar.addButton('btnExcel', 9, "Export", "query-download.png","query-download.png");
+        toolBar.setItemToolTip('btnExcel', 'Export to Excel');
+
+        toolBar.addSeparator("sep3", 10);
+        toolBar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
+        toolBar.setItemToolTip('btnClose', 'Close');
+
+        toolBar.attachEvent("onClick", onButtonClick);
+        toolBar.attachEvent("onEnter", handleEnter);
+
+        return true;
+    }
+
+    function exportToExcel() {
+        dhxDataGridView.toExcel('/XML2Excel/generate', 'color');
+    }
+
     function setupFarmersGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
@@ -94,40 +181,13 @@
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             //dhxDataGridView.attachEvent("onCheck", processSchemeSubscription);
-            //dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            //dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
 
     }
 
-    function processSchemeSubscription(beneficiaryId, columnId, state){
-
-        var url = '<c:url value="../actions/actionRegisterFarmerOnScheme.jsp?schemeId=${scheme.schemeId}&beneficiaryId="/>'+beneficiaryId+'&state='+state;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        ajaxRequest.onreadystatechange = function () {
-            var state = ajaxRequest.readyState;
-            if (state == 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trim();
-                alert(response);
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    alert(code);
-                    if(code===0) {
-                        parent.loadAgroPayFarmersGrid();
-                        parent.loadSchemeFarmersGrid();
-                    }else{
-                        alert(resultList[1]);
-                    }
-
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
 
     function dataLoadingStarted(grid_obj) {
         parent.childProgressOn();
@@ -151,10 +211,21 @@
 </script>
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
+<div id="toolBarObj" style="width:100%;"></div>
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
+
+    var dhxToolbar;
+    try {
+        dhxToolbar = new dhtmlXToolbarObject('toolBarObj');
+    }
+    catch(err) {
+        alert(err.message);
+    }
+
+    setupToolBar(dhxToolbar);
     setupFarmersGrid();
 </script>
 </body>

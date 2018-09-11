@@ -65,9 +65,8 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-        setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        loadSchemeFarmersGrid();
+        loadMessagesGrid();
         return true;
     }
 
@@ -75,7 +74,7 @@
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function loadSchemeFarmersGrid() {
+    function loadMessagesGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Scheme Notification Messages");
@@ -89,70 +88,6 @@
     function loadFarmerMessages(notificationId) {
         url = "<c:url value="dashboard/sub_farmer_notifications_list.jsp"/>?notificationId="+notificationId;
         dhxLayoutCenter.cells("b").attachURL(url);
-    }
-
-    function setupToolBar(toolbar) {
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.setSkin('dhx_skyblue');
-        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
-
-        toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for a farmer');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
-
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
-
-        toolbar.addSeparator("sep3", 7);
-
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
-
-
-        return true;
-    }
-
-    /**
-     *
-     * @param itemId
-     */
-    function handleEnter(itemId) {
-        if (itemId === 'searchText') {
-            var searchValue = dhxToolbar.getValue(itemId);
-            searchFarmers(searchValue);
-        }
-    }
-
-    /**
-     *
-     * @param searchValue
-     */
-    function searchFarmers(searchValue) {
-        searchValue = (searchValue != null) ? searchValue : "";
-        var url = unregisteredGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
-
-
-    function onButtonClick(buttonId) {
-
-        switch (buttonId) {
-            case 'btnRefresh' :
-            {
-                loadSchemeFarmersGrid();
-            }
-                break;
-            default:
-            {
-                filterText = buttonId;
-                var searchValue = dhxToolbar.getValue("searchText");
-                searchFarmers(searchValue);
-                setFilterMode(stateMap[buttonId]);
-            }
-                break;
-        }
     }
 
     function displayFarmerDetails(beneficiaryId) {

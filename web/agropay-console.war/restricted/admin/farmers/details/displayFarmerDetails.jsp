@@ -70,8 +70,8 @@
 
     //change the format for transactions now
     String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-    String nrcImageUrl = serverUrl + "/resources/files/download/image/" + farmerId + "/NRC";
-    String farmerImageUrl = serverUrl + "/resources/files/download/image/" + farmerId + "/FARMER";
+    String nrcImageUrl = serverUrl + "/resources/files/download/" + farmerId + "/image/NRC";
+    String farmerImageUrl = serverUrl + "/resources/files/download/" + farmerId + "/image/FARMER";
 
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);

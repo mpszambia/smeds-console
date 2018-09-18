@@ -67,9 +67,13 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth*0.75;
+        var width = screen.availWidth*0.6;
         layout.cells("a").setWidth(width);
+
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        layout.cells("b").setText("Delivery Purchases");
+
+
 
     }
 
@@ -163,10 +167,11 @@
     function showDeliveryNoteTransactions(deliveryNoteId) {
         var url = "<c:url value="viewDeliveryNoteDetails.jsp"/>?deliveryNoteId=" + deliveryNoteId;
         dhxLayoutCenter.cells("b").attachURL(url);
+        dhxLayoutCenter.cells("b").attachURL(url);
     }
 
     function setFilterMode(filterMode) {
-        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+        dhxToolbar.setItemText('btnLabel', "("+ filterMode +")");
     }
 
     function moduleProgressOn() {

@@ -54,10 +54,7 @@
     pageContext.setAttribute("filterText", filterText);
 
 %>
-
 <script type="text/javascript">
-
-
 </script>
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
@@ -168,7 +165,7 @@
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("20,150,150,200,70,70,90,200,200,*");
+        dhxDataGridView.setInitWidths("20,150,120,120,70,70,90,150,150");
         dhxDataGridView.setColAlign("left,left,left,left,right,right,right,left,left,left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");

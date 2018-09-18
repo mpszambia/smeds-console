@@ -46,15 +46,15 @@
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a Loading Order.</b></td>
+                    <td width="100%"><b>Use to view complete details of a Delivery Note.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows Transfer Requests</li>
-                            <li> Select a Transfer Request you would like to view in detail.</li>
-                            <li> Or search for a specific Transfer Request using the search dialog.</li>
+                            <li> The grid shows Delivery Notes Requests</li>
+                            <li> Select a Delivery Note you would like to view in detail.</li>
+                            <li> Or search for a specific Delivery Note using the search dialog.</li>
                             <br><br>
                             <br><br>
                         </ul>

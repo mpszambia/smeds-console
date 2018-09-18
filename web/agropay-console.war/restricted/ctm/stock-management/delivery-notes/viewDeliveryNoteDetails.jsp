@@ -52,6 +52,10 @@
           href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
@@ -59,6 +63,14 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
@@ -87,22 +99,24 @@
 
         var dhtmlxWin, dhxWins;
         var myToolbar;
+        var dhxDataGridView;
+        var displayRows = 25;
+        var recordsPerPage = 50;
+        var pagesToDisplay = 10;
+        var dataUrl = '<c:url value="sub_list_delivery_purchases_data.jsp"/>?count=' + displayRows;
         function doOnLoad() {
+            setupToolBar();
+            setupPurchasesGrid();
+        }
+
+        function setupToolBar(){
+
             myToolbar = new dhtmlXToolbarObject({
                 parent: "toolbarObj"
             });
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            <c:if test="${deliveryNote.deliveryNoteStatus==GENERATED}">
-            myToolbar.addButton("btnIssue", 0, "&nbsp;Issue Note", "delivery_fast-mail_24.png", "delivery_fast-mail_24.png");
-            myToolbar.setItemToolTip('btnIssue', 'Issue to processor');
-            </c:if>
-            <c:if test="${deliveryNote.deliveryNoteStatus==ISSUED}">
-            myToolbar.addButton("btnReceive", 0, "&nbsp;Receive Order", "delivery_fast-mail_24.png", "delivery_fast-mail_24.png");
-            myToolbar.addSeparator("sep1", 1);
-            myToolbar.setItemToolTip('btnReceive', 'Mark received');
-            </c:if>
             <c:if test="${deliveryNote.deliveryNoteStatus==RECEIVED}">
             myToolbar.addButton("btnInvoice", 0, "&nbsp;Invoice Delivery", "delivery_fast-mail_24.png", "delivery_fast-mail_24.png");
             myToolbar.addSeparator("sep1", 1);
@@ -113,22 +127,39 @@
             myToolbar.addSeparator("sep1", 1);
             myToolbar.setItemToolTip('btnProcessed', 'Mark paid');
             </c:if>
+            myToolbar.addSeparator("sep2", 8);
+            myToolbar.addButton('btnExcel', 9, "Export", "query-download.png","query-download.png");
+            myToolbar.setItemToolTip('btnExcel', 'Export to Excel');
+            myToolbar.addSeparator("sep3", 10);
+
 
             myToolbar.attachEvent("onClick", onButtonClick);
+
+        }
+
+        function setupPurchasesGrid() {
+            dhxDataGridView = new dhtmlXGridObject('gridbox');
+            dhxDataGridView.preventIECaching(true);
+            dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Qty,Farmer,NRC, Date & Time");
+            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDataGridView.setSkin("dhx_skyblue");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str,date");
+            dhxDataGridView.setInitWidths("20,140,150,60,100,100,*");
+            dhxDataGridView.setColAlign("left");
+
+            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            dhxDataGridView.setPagingSkin("bricks");
+
+            dhxDataGridView.init();
+            dhxDataGridView.loadXML(dataUrl);
         }
 
 
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnIssue' :{
-                    issueLoadingOrder();
-                }
-                    break;
-                case 'btnReceive' :{
-                    receiveLoadingOrder();
-                }
-                    break;
+
                 case 'btnInvoice' :{
                     generateSalesInvoice();
                 }
@@ -137,18 +168,18 @@
                     deliveryNotePaid();
                 }
                     break;
+                case 'btnExcel' : {
+                    exportToExcel();
+                }
+                    break;
 
             }
         }
 
-        function issueLoadingOrder(){
-            document.getElementById("action").value='${ISSUED}';
-            submitForm();
-        }
-
-        function receiveLoadingOrder(){
-            document.getElementById("action").value='${RECEIVED}';
-            submitForm();
+        function exportToExcel() {
+            if(dhxDataGridView) {
+                dhxDataGridView.toExcel('/XML2Excel/generate', 'color');
+            }
         }
 
         function generateSalesInvoice(){
@@ -156,19 +187,6 @@
             document.getElementById("action").value='${INVOICED}';
         }
 
-        function launchDHXWindow(w, h, srcURL, resizable, title) {
-
-            dhxWins = new dhtmlXWindows();
-            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
-            dhtmlxWin.attachURL(srcURL);
-            dhtmlxWin.setText(title);
-            dhtmlxWin.button("park").hide();
-            dhtmlxWin.centerOnScreen();
-            if (resizable)
-                dhtmlxWin.allowResize();
-            else
-                dhtmlxWin.denyResize();
-        }
 
         function deliveryNotePaid(){
             document.getElementById("action").value='${INVOICE_PAID}';
@@ -228,5 +246,9 @@
         </td>
     </tr>
 </table>
+<div id="gridbox" style="width:99%;height:60%;"></div>
+<div id="recinfoArea"></div>
+<div id="pagingArea"></div>
+
 <br>
 </body>

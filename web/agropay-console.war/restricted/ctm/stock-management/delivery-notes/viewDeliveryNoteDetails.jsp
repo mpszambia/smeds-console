@@ -68,6 +68,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
     <script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
@@ -103,6 +104,7 @@
         var displayRows = 25;
         var recordsPerPage = 50;
         var pagesToDisplay = 10;
+        var volumeColumn = 3;
         var dataUrl = '<c:url value="sub_list_delivery_purchases_data.jsp"/>?count=' + displayRows;
         function doOnLoad() {
             setupToolBar();
@@ -140,20 +142,27 @@
         function setupPurchasesGrid() {
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Qty,Farmer,NRC, Date & Time");
+            dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Qty,Farmer,NRC, Delivery Time");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxDataGridView.setColSorting("na,str,str,str,str,str,date");
-            dhxDataGridView.setInitWidths("20,140,150,60,100,100,*");
+            dhxDataGridView.setInitWidths("20,140,120,60,130,100,*");
             dhxDataGridView.setColAlign("left");
-
-            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            dhxDataGridView.setPagingSkin("bricks");
+            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
 
             dhxDataGridView.init();
             dhxDataGridView.loadXML(dataUrl);
         }
+
+        function dataLoadingEnded(grid_obj) {
+            grid_obj.groupBy(volumeColumn,["","","","#stat_total","#title","","","",""]);// the grid is grouped by the 4th column, qty
+           /* if(dhxDataGridView.rows()>25) {
+                dhxDataGridView.collapseAllGroups();
+            }*/
+
+        }
+
 
 
         function onButtonClick(buttonId) {

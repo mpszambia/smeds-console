@@ -40,25 +40,26 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YY HH:mm");
-        String farmersQuery = "";
+        String smsQuery = "";
 
-            farmersQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) as names,deliveryAttempts,l.locationName,delivered, ns.id, phoneNumber,messageBody, ns.deliveryTime "+
+            smsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) as names,deliveryAttempts,l.locationName,delivered, ns.id, phoneNumber,messageBody, ns.deliveryTime "+
             " FROM notifications_sms ns "+
             " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = ns.recipientId "+
             " LEFT JOIN beneficiaries b ON b.beneficiaryId = ns.recipientId "+
             " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
             " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
-            " WHERE sf.schemeId = "+schemeId;
+            " WHERE sf.schemeId = "+schemeId+
+            " AND DATE(ns.requestTime) >= NOW() - INTERVAL 10 DAY ";//greater than we week old
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
             String fieldConstraint = " AND (phoneNumber like '%" + fieldValue + "%')";
-            farmersQuery += fieldConstraint;
+            smsQuery += fieldConstraint;
         }
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+smsQuery+") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -70,10 +71,10 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY id DESC  ";
+        smsQuery += " ORDER BY id DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(farmersQuery);
+        resultSet = statement.executeQuery(smsQuery);
         Timestamp deliveryTime = null;
         long id;
         String names, phoneNumber,status,locationName,messageBody, creationTime;

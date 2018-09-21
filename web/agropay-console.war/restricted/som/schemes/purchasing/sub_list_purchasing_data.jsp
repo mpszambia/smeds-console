@@ -43,8 +43,9 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
                 "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
-                        " from commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
-                        " where cp.commodityId = c.commodityId " +
+                        " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
+                        " WHERE cp.commodityId = c.commodityId " +
+                        " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
                         " AND cp.deliveredTo = l.locationId " +
                         " AND l.townId = t.townId " +
                         " AND t.districtId = d.districtId " +

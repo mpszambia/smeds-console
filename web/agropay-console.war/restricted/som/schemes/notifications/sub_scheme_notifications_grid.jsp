@@ -185,6 +185,8 @@
 
     }
 
+
+
     function exportToExcel() {
         dhxDataGridView.toExcel('/XML2Excel/generate', 'color');
     }

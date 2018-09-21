@@ -21,7 +21,6 @@
     response.setContentType("text/xml");
 
     DeliveryNote deliveryNote = (DeliveryNote) session.getAttribute(DeliveryNote.class.getName());
-    System.out.println("deliveryNote.toXML() ==> " + deliveryNote.toXML());
 
     Connection connection = null;
     Statement statement = null;

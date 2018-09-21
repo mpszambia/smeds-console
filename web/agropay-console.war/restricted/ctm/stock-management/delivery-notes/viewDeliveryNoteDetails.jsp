@@ -104,7 +104,7 @@
         var displayRows = 25;
         var recordsPerPage = 50;
         var pagesToDisplay = 10;
-        var volumeColumn = 3;
+        var farmerColumn = 4;
         var dataUrl = '<c:url value="sub_list_delivery_purchases_data.jsp"/>?count=' + displayRows;
         function doOnLoad() {
             setupToolBar();
@@ -147,7 +147,7 @@
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxDataGridView.setColSorting("na,str,str,str,str,str,date");
-            dhxDataGridView.setInitWidths("20,140,120,60,130,100,*");
+            dhxDataGridView.setInitWidths("20,120,120,60,180,80,*");
             dhxDataGridView.setColAlign("left");
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
 
@@ -156,7 +156,7 @@
         }
 
         function dataLoadingEnded(grid_obj) {
-            grid_obj.groupBy(volumeColumn,["","","","#stat_total","#title","","","",""]);// the grid is grouped by the 4th column, qty
+            grid_obj.groupBy(farmerColumn,["","","","#stat_total","#title","","","",""]);// the grid is grouped by the 4th column, qty
            /* if(dhxDataGridView.rows()>25) {
                 dhxDataGridView.collapseAllGroups();
             }*/

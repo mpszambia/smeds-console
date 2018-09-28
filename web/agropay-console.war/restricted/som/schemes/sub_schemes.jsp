@@ -170,7 +170,7 @@
     }
 
     function displaySchemeDetails(schemeId) {
-        var query = "<c:url value="viewSchemeDetails.jsp"/>?moduleIcon=${param.moduleIcon}&schemeId=" + schemeId;
+        var query = "<c:url value="viewSchemeManagementDetails.jsp"/>?moduleIcon=${param.moduleIcon}&schemeId=" + schemeId;
         dhxLayoutCenter.cells("b").attachURL(query);
     }
 

@@ -62,7 +62,6 @@
                             var code = resultList[0];
                             if (code === '0') {
                                 //update successful, refresh satellite grid
-                                alert(resultList[1]);
                             } else {
                                 //not successful with update, notify user
                                 alert(resultList[1]);

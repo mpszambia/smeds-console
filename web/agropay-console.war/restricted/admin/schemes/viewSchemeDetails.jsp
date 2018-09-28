@@ -157,12 +157,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function doOnLoad() {
         applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
         moduleProgressOn();
-        setupTabBar(applicationLayout);
+        setupSchemeTabBar(applicationLayout);
         moduleProgressOff();
     }
 
 
-    function setupTabBar(dhxLayoutCenter) {
+    function setupSchemeTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("detailsTab", "Details", "90px");
@@ -170,9 +170,16 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("linkagesTab", "Participants", "90px");
         dhxTabbar.addTab("locationsTab", "Locations", "90px");
         dhxTabbar.addTab("beneficiariesTab", "Farmers", "90px");
-        dhxTabbar.addTab("inputsTab", "Inputs", "90px");
-        dhxTabbar.addTab("creditTab", "Credit", "90px");
-        dhxTabbar.addTab("inputAllocationsTab", "Disbursements", "120px");
+        if(${scheme.isInputPurchaseScheme()}){
+            dhxTabbar.addTab("inputsTab", "Inputs", "90px");
+        }
+        if(${scheme.isInputAllocationScheme()}){
+            dhxTabbar.addTab("inputAllocationsTab", "Input Allocations", "120px");
+        }
+        if(${scheme.isCreditScheme()}) {
+            dhxTabbar.addTab("creditTab", "Credit", "90px");
+        }
+
         dhxTabbar.addTab("configurationTab", "Configurations", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -180,9 +187,15 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpPartnersTab('linkagesTab',dhxTabbar);
         setUpLocationsTab('locationsTab',dhxTabbar);
-        setUpInputsTab('inputsTab',dhxTabbar);
-        setUpCreditTab('creditTab',dhxTabbar);
-        setUpInputAllocationsTab('inputAllocationsTab',dhxTabbar);
+        if(${scheme.isInputPurchaseScheme()}) {
+            setUpInputsTab('inputsTab', dhxTabbar);
+        }
+        if(${scheme.isCreditScheme()}) {
+            setUpCreditTab('creditTab', dhxTabbar);
+        }
+        if(${scheme.isInputAllocationScheme()}) {
+            setUpInputAllocationsTab('inputAllocationsTab', dhxTabbar);
+        }
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
         setUpConfigurationsTab('configurationTab',dhxTabbar);
 
@@ -191,9 +204,16 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
         dhxTabbar.setTabActive('locationsTab');
-        dhxTabbar.setTabActive('inputsTab');
-        dhxTabbar.setTabActive('creditTab');
-        dhxTabbar.setTabActive('inputAllocationsTab');
+
+        if(${scheme.isInputPurchaseScheme()}) {
+            dhxTabbar.setTabActive('inputsTab');
+        }
+        if(${scheme.isCreditScheme()}) {
+            dhxTabbar.setTabActive('creditTab');
+        }
+        if(${scheme.isInputAllocationScheme()}) {
+            dhxTabbar.setTabActive('inputAllocationsTab');
+        }
         dhxTabbar.setTabActive('beneficiariesTab');
         dhxTabbar.setTabActive('configurationTab');
 
@@ -320,47 +340,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         configurationsCell.attachURL(query);
     }
 
-    function displayAgentFarmers(schemeId){
-
-        var qString = "<c:url value="schemeFarmersGridData.jsp"/>?schemeId="+schemeId;
-        if(dhxSatelliteDataGridView){
-            //do nothing
-            dhxSatelliteDataGridView.clearAll();
-        }else{
-            dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
-            dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-            dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-            dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-            dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
-            dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
-            dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
-            dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
-            dhxSatelliteDataGridView.init();
-            /*dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-             dhxSatelliteDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
-             dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-             dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
-        }
-        if(schemeId!=0) {
-            dhxSatelliteDataGridView.loadXML(qString);
-        }
-    }
-
-
-    function launchDHXWindow(w, h, srcURL, resizable, title) {
-        dhxWins = new dhtmlXWindows();
-        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
-        dhtmlxWin.attachURL(srcURL);
-        dhtmlxWin.setText(title);
-        dhtmlxWin.button("park").hide();
-        dhtmlxWin.centerOnScreen();
-        //        dhtmlxWin.enableAutoViewport(true);
-        if (resizable)
-            dhtmlxWin.allowResize();
-        else
-            dhtmlxWin.denyResize();
-    }
 
 
     function clearSatelliteCheckBoxes(state){
@@ -392,7 +371,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     moduleProgressOff();
                     var response = ajaxRequest.responseText;
                     response = response.trim();
@@ -400,7 +379,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var newValue = resultList[1];
-                        if (code == 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
                             displayDealerDetails(schemeId);
                         }else{
@@ -435,14 +414,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === '0') {
                                 //update successful, refresh satellite grid
                                 field.style.display = "none";
                                 updateHtmlField(field,newValue,"Html");

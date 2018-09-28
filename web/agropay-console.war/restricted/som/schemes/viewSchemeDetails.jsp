@@ -14,6 +14,10 @@
         Long schemeId = Long.valueOf(request.getParameter("schemeId"));
         Scheme scheme = ConsoleApplicationCore.getInstance().getSchemeResource().getById(schemeId).getPayload();
         pageContext.setAttribute("scheme",scheme);
+        pageContext.setAttribute("inputScheme",scheme.isInputScheme());
+        pageContext.setAttribute("commodityScheme",scheme.isCommodityScheme());
+        pageContext.setAttribute("creditScheme",scheme.isCreditScheme());
+        pageContext.setAttribute("inputAllocationScheme",scheme.isInputAllocationScheme());
         session.setAttribute(Scheme.class.getName(),scheme);
 
     %>
@@ -162,10 +166,18 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab(linkagesTab, "Participants", "120px");
         dhxTabbar.addTab(locationsTab, "Locations", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
-        dhxTabbar.addTab(inputsTab, "Inputs", "100px");
-        dhxTabbar.addTab(commoditiesTab, "Commodities", "100px");
-        dhxTabbar.addTab(creditTab, "Credit", "100px");
-        dhxTabbar.addTab(inputAllocationsTab, "Disbursements", "120px");
+        if('${inputScheme}') {
+            dhxTabbar.addTab(inputsTab, "Inputs", "100px");
+        }
+        if('${commodityScheme}') {
+            dhxTabbar.addTab(commoditiesTab, "Commodities", "100px");
+        }
+        if('${creditScheme}') {
+            dhxTabbar.addTab(creditTab, "Credit", "100px");
+        }
+        if('${inputAllocationScheme}') {
+            dhxTabbar.addTab(inputAllocationsTab, "Disbursements", "120px");
+        }
         dhxTabbar.addTab(notificationsTab, "Notifications", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -173,10 +185,18 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDashboardTab(dashboardTab,dhxTabbar);
         setUpPartnersTab(linkagesTab,dhxTabbar);
         setUpLocationsTab(locationsTab,dhxTabbar);
-        setUpInputsTab(inputsTab,dhxTabbar);
-        setUpCommoditiesTab(commoditiesTab,dhxTabbar);
-        setUpCreditTab(creditTab,dhxTabbar);
-        setUpInputAllocationsTab(inputAllocationsTab,dhxTabbar);
+        if('${inputScheme}') {
+            setUpInputsTab(inputsTab, dhxTabbar);
+        }
+        if('${commodityScheme}') {
+            setUpCommoditiesTab(commoditiesTab, dhxTabbar);
+        }
+        if('${creditScheme}') {
+            setUpCreditTab(creditTab, dhxTabbar);
+        }
+        if('${inputAllocationScheme}') {
+            setUpInputAllocationsTab(inputAllocationsTab, dhxTabbar);
+        }
         setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
         setUpNotificationsTab(notificationsTab,dhxTabbar);
 
@@ -185,10 +205,18 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive(dashboardTab);
         dhxTabbar.setTabActive(linkagesTab);
         dhxTabbar.setTabActive(locationsTab);
-        dhxTabbar.setTabActive(inputsTab);
-        dhxTabbar.setTabActive(commoditiesTab);
-        dhxTabbar.setTabActive(creditTab);
-        dhxTabbar.setTabActive(inputAllocationsTab);
+        if('${inputScheme}') {
+            dhxTabbar.setTabActive(inputsTab);
+        }
+        if('${commodityScheme}') {
+            dhxTabbar.setTabActive(commoditiesTab);
+        }
+        if('${creditScheme}') {
+            dhxTabbar.setTabActive(creditTab);
+        }
+        if('${inputAllocationScheme}') {
+            dhxTabbar.setTabActive(inputAllocationsTab);
+        }
         dhxTabbar.setTabActive(beneficiariesTab);
         dhxTabbar.setTabActive(notificationsTab);
         setLastViewedTab(dhxTabbar);

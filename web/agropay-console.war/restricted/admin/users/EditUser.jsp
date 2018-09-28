@@ -78,16 +78,6 @@
 
         function saveUser(){
 
-            /*
-           var fname = contactForm.getItemValue("fname");
-            var lname = contactForm.getItemValue("lname");
-            var uname = contactForm.getItemValue("uname");
-            var cellphone = contactForm.getItemValue("cellphone");
-            var email = contactForm.getItemValue("email");
-            var organizationId = organizationsCombo.getSelectedValue();
-            var locationId = locationsCombo.getSelectedValue();
-            */
-
             var fname = document.getElementById("fname").value;
             var lname = document.getElementById("lname").value;
             var email = document.getElementById("email").value;
@@ -209,7 +199,11 @@
                                 <select class="textfield_effect" id="locationId" name="locationId">
                                     <sql:setDataSource dataSource="jdbc/ads"/>
                                     <sql:query var="locationData">
-                                        select * from locations where active = true order by locationName
+                                        select * from locations l
+                                        where l.active = true
+                                        and l.parentOrganizationId = ?
+                                        order by locationName
+                                        <sql:param value="${user.organizationId}"/>
                                     </sql:query>
                                     <option value="">Select Location</option>
                                     <c:forEach items="${locationData.rows}" var="location">

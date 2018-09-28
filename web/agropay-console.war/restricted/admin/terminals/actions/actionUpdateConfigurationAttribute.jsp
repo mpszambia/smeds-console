@@ -21,8 +21,8 @@
         String compositeIdentifier = request.getParameter("configId");
         if (compositeIdentifier != null && compositeIdentifier.contains("_")) {
             String[] values = compositeIdentifier.split("_");
-            if(values!=null && values.length>1) {
-                Long settingId = Long.valueOf(values[1]);
+            if(values.length > 1) {
+                long settingId = Long.parseLong(values[1]);
                 Boolean state = Boolean.valueOf(request.getParameter("state"));
                 boolean success = false;
                 String message = null;

@@ -84,21 +84,11 @@
         var selectedOrganizations = 0;
 
         function doOnLoad() {
-            applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
+            applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
             setupPartnerToolbar();
-            setupConfigurationsGrid();
-            //setupConfigurationsDendogram();
+            setupSettingsForm();
         }
 
-        function setupConfigurationsDendogram() {
-            dhxLayout = applicationLayout.cells("b").attachLayout("1C");
-            var graphUrl = "<c:url value="schemeServicesDendogram.jsp?schemeId=${scheme.schemeId}"/>";
-            dhxLayout.setSkin("dhx_skyblue");
-            dhxLayout.cells("a").showHeader();
-            dhxLayout.cells("a").setText("${scheme.schemeName} Business Linkage Graph");
-            dhxLayout.cells("a").attachURL(graphUrl);
-
-        }
 
         function setupConfigurationsGrid() {
             var qString = "<c:url value="schemeConfigurationsGridData.jsp"/>?schemeId=${scheme.schemeId}";
@@ -106,24 +96,29 @@
                 //do nothing
                 dhxSchemePropertiesDataGridView.clearAll();
             } else {
-                var height = screen.availHeight * 0.4;
+                var height = screen.availHeight * 0.2;
                 applicationLayout.cells("a").hideHeader();
                 applicationLayout.cells("a").setHeight(height);
                 //attach a grid to the layout
                 dhxSchemePropertiesDataGridView = applicationLayout.cells("a").attachGrid();
                 dhxSchemePropertiesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSchemePropertiesDataGridView.setSkin("dhx_skyblue");
-                dhxSchemePropertiesDataGridView.setHeader("&nbsp;,Configuration,Description,Enabled,Enabled By,Date");
-                dhxSchemePropertiesDataGridView.setColSorting("na,str,str,str,date,str");
-                dhxSchemePropertiesDataGridView.setInitWidths("20,300,300,90,180,*");
-                dhxSchemePropertiesDataGridView.setColAlign("left,left,left,center,left,left");
-                dhxSchemePropertiesDataGridView.setColTypes("img,ro,ro,ch,ro,ro");
+                dhxSchemePropertiesDataGridView.setHeader("&nbsp;,Configuration,Enabled By,Date");
+                dhxSchemePropertiesDataGridView.setColSorting("na,str,date,str");
+                dhxSchemePropertiesDataGridView.setInitWidths("20,300,180,*");
+                dhxSchemePropertiesDataGridView.setColAlign("left,left,left,left");
+                dhxSchemePropertiesDataGridView.setColTypes("img,ro,ro,ro");
                 dhxSchemePropertiesDataGridView.init();
-                dhxSchemePropertiesDataGridView.attachEvent("onCheck", updateSchemeConfiguration);
-                //dhxSchemePropertiesDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
-
             }
             dhxSchemePropertiesDataGridView.loadXML(qString);
+
+        }
+
+        function setupSettingsForm() {
+            applicationLayout.cells("a").progressOn();
+            applicationLayout.cells("a").hideHeader();
+            applicationLayout.cells("a").attachURL('<c:url value="set_scheme_configurations_form.jsp"/>');
+            applicationLayout.cells("a").progressOff();
 
         }
 
@@ -146,23 +141,10 @@
             return true;
         }
 
-        function launchDHXWindow(w, h, srcURL, resizable, title) {
-            dhxWins = new dhtmlXWindows();
-            dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
-            dhtmlxWin.attachURL(srcURL);
-            dhtmlxWin.setText(title);
-            dhtmlxWin.button("park").hide();
-            dhtmlxWin.centerOnScreen();
-            if (resizable)
-                dhtmlxWin.allowResize();
-            else
-                dhtmlxWin.denyResize();
-        }
-
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
+            if (buttonId === 'btnRefresh') {
                 refreshGrids();
-            } else if (buttonId == 'btnAddContract') {
+            } else if (buttonId === 'btnAddContract') {
                 var targetURL;
                 var windowTitle;
                 targetURL = '<c:url value="registerParticipantContract.jsp?global=${global}&schemeId=${param.schemeId}&schemeOwnerId=${param.schemeOwnerId}"/>';
@@ -171,31 +153,6 @@
             }
         }
 
-        function updateSchemeConfiguration(configId, columnId, state) {
-
-            var url = "<c:url value="../actions/actionUpdateSchemeConfiguration.jsp"/>?schemeId=${scheme.schemeId}&configId=" + configId + "&state=" + state;
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
-                    var response = ajaxRequest.responseText;
-                    response = response.trim();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        if (code == 0) {
-                            //update successful, refresh satellite grid
-                        } else {
-                            //not successful with update, notify user
-                            alert(resultList[1]);
-                        }
-                    }
-                    setupConfigurationsGrid();
-                }
-            };
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
-        }
 
         function displayConfigValueEntryBox(configId, columnId, state) {
             alert('displayConfigValueEntryBox');
@@ -208,48 +165,10 @@
         }
 
         function refreshGrids() {
-            setupConfigurationsGrid();
-            setupConfigurationsDendogram();
+            setupSettingsForm();
         }
 
 
-        function saveFieldValue(field) {
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if (fieldValue.length > 0) {
-                disableFieldEditing(field);
-                if (ifFieldValueChanged(field, "tempField")) {
-                    //moduleProgressOn();
-                    //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?fieldName=" + fieldName + "&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trim();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code == 0) {
-                                    //update successful, refresh satellite grid
-                                    field.style.display = "none";
-                                    updateHtmlField(field, newValue, "Html");
-                                    //moduleProgressOff();
-                                } else {
-                                    //not successful with update, notify user
-                                }
-                            }
-                        }
-                    };
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                } else {
-                    alert("Enter a value for this field.");
-                }
-            }
-        }
 
         function dataLoadingStarted(grid_obj) {
             //parent is sub_confirmations.jsp

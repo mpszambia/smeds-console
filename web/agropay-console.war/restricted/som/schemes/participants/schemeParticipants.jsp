@@ -90,11 +90,13 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxcommon.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxOrganizationsDataGridView, dhxLayout;
+        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxParticipantsDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -122,35 +124,35 @@
 
         function setupOrganizationsGrid(schemeId){
             var qString = "<c:url value="schemeParticipantContractsGridData.jsp"/>?schemeOwnerId=${schemeOwnerId}&schemeId="+schemeId;
-            if(dhxOrganizationsDataGridView){
+            if(dhxParticipantsDataGridView){
                 //do nothing
-                dhxOrganizationsDataGridView.clearAll();
+                dhxParticipantsDataGridView.clearAll();
             }else{
                 applicationLayout.cells("a").hideHeader();
                 applicationLayout.cells("a").setHeight(200);
                 //attach a grid to the layout
-                dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
-                dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("#,&nbsp;,Service Provider,Client,Service,Contract#,Contract Date");
-                dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str,date");
-                dhxOrganizationsDataGridView.setInitWidths("45,20,225,225,200,150,120");
-                dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left,left,left");
-                dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
-                dhxOrganizationsDataGridView.init();
-                dhxOrganizationsDataGridView.attachEvent("onCheck", updateSchemeBusinessLink);
+                dhxParticipantsDataGridView = applicationLayout.cells("a").attachGrid();
+                dhxParticipantsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxParticipantsDataGridView.setSkin("dhx_skyblue");
+                dhxParticipantsDataGridView.setHeader("#,&nbsp;,Service Provider,Client,Service,Contract#,Contract Date");
+                dhxParticipantsDataGridView.setColSorting("int,na,str,str,str,date");
+                dhxParticipantsDataGridView.setInitWidths("45,20,225,225,200,150,120");
+                dhxParticipantsDataGridView.setColAlign("right,left,left,left,left,left,left");
+                dhxParticipantsDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
+                dhxParticipantsDataGridView.init();
+                dhxParticipantsDataGridView.attachEvent("onCheck", updateSchemeBusinessLink);
             }
-            if(schemeId!=0) {
-                dhxOrganizationsDataGridView.loadXML(qString);
-                //dhxOrganizationsDataGridView.groupBy(3);// the grid is grouped by the 4th column
-                //dhxOrganizationsDataGridView.collapseAllGroups();
+            if(schemeId!==0) {
+                dhxParticipantsDataGridView.loadXML(qString);
+                //dhxParticipantsDataGridView.groupBy(3);// the grid is grouped by the 4th column
+                //dhxParticipantsDataGridView.collapseAllGroups();
 
             }
         }
 
         function dataLoadingEnded(grid_obj) {
-            if(dhxOrganizationsDataGridView.getRowsNum()>0) {
-                //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+            if(dhxParticipantsDataGridView.getRowsNum()>0) {
+                //dhxParticipantsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
             moduleProgressOff();
         }
@@ -161,13 +163,14 @@
             dhxToolbar.setIconsPath("<c:url value="/images/icons/" />");
             dhxToolbar.setSkin('dhx_skyblue');
 
-            dhxToolbar.addButton('btnAddContract', 1, "${addAction}", "add_button.png", "add_button_off.png");
-            dhxToolbar.setItemToolTip('btnAddContract', 'Add a new partner to this scheme');
-            dhxToolbar.addSeparator("sep",2);
+            dhxToolbar.addSeparator("sep1", 1);
+            dhxToolbar.addButton('btnExcel', 2, "Export", "query-download.png","query-download.png");
+            dhxToolbar.setItemToolTip('btnExcel', 'Export to Excel');
+            dhxToolbar.addSeparator("sep2", 3);
 
-            dhxToolbar.addButton('btnRefresh', 3, "Refresh", "refresh.png", "refresh.png");
+            dhxToolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
             dhxToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
-            dhxToolbar.addSeparator("sep", 4);
+            dhxToolbar.addSeparator("sep3", 5);
 
             dhxToolbar.attachEvent("onClick", onButtonClick);
 
@@ -188,43 +191,45 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
-                refreshPartners();
-            }else if(buttonId == 'btnAddContract'){
-                var targetURL;
-                var windowTitle;
-                targetURL = '<c:url value="registerParticipantContractOnScheme.jsp?global=${global}&schemeId=${scheme.schemeId}&schemeOwnerId=${schemeOwnerId}"/>';
-                windowTitle = 'Participant Contract Registration';
-                launchDHXWindow(500, 250, targetURL, 0, windowTitle);
+            switch (buttonId) {
+
+                case 'btnRefresh' : {
+                    setupDeliveryNoteGrid();
+                }
+                    break;
+
+                case 'btnExcel' : {
+                    exportToExcel();
+                }
+                    break;
+
+                case 'btnClose' : {
+                    parent.loadNoContext();
+                }
+                    break;
+                default: {
+                    filterText = buttonId;
+                    var searchValue = dhxToolbar.getValue("searchText");
+                    searchDeliveryNotes(searchValue);
+                }
+                    break;
             }
         }
 
-        function displayAgentFarmers(schemeId){
-
-            var qString = "<c:url value="../schemeFarmersGridData.jsp"/>?schemeId="+schemeId;
-            if(dhxSatelliteDataGridView){
-                //do nothing
-                dhxSatelliteDataGridView.clearAll();
-            }else{
-                dhxSatelliteDataGridView = new dhtmlXGridObject('availablePartnersGrid');
-                dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxSatelliteDataGridView.setSkin("dhx_skyblue");
-                dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-                dhxSatelliteDataGridView.setHeader("<b>${scheme.schemeName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
-                dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
-                dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
-                dhxSatelliteDataGridView.setColTypes("ro,img,ro,ro,ro,ch");
-                dhxSatelliteDataGridView.init();
-                /*dhxSatelliteDataGridView.attachEvent("onRowSelect", displaySatelliteSummary);
-                 dhxSatelliteDataGridView.attachEvent("onCheck", updateSchemeBusinessLink);
-                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
-            }
-            if(schemeId!=0) {
-                dhxSatelliteDataGridView.loadXML(qString);
-            }
+        function exportToExcel() {
+            dhxParticipantsDataGridView.toExcel('/XML2Excel/generate', 'color');
         }
+
+        /**
+         *
+         * @param searchValue
+         */
+        function searchDeliveryNotes(searchValue) {
+            searchValue = (searchValue != null) ? searchValue : "";
+            var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
+            dhxLayoutCenter.cells("a").attachURL(url);
+        }
+
 
         function updateSchemeBusinessLink(recipientId, columnId,state){
 
@@ -233,13 +238,13 @@
             moduleProgressOn();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
 
                         }else{
@@ -299,14 +304,14 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");

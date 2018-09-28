@@ -47,6 +47,8 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+
 
 
 <script type="text/javascript">
@@ -171,11 +173,15 @@
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep", 5);
 
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        toolbar.addSeparator("sep2", 6);
+        toolbar.addButton('btnExcel', 7, "Export", "query-download.png","query-download.png");
+        toolbar.setItemToolTip('btnExcel', 'Export to Excel');
+
+        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep3", 7);
-        toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addSeparator("sep3", 9);
+        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -196,9 +202,14 @@
         }
     }
 
+    function exportToExcel() {
+        dhxProductsDataGridView.toExcel('/XML2Excel/generate', 'color');
+    }
+
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
+
             case 'btnRefresh' : {
                 refreshGrids();
             }
@@ -208,6 +219,12 @@
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
+
+            case 'btnExcel' : {
+                exportToExcel();
+            }
+                break;
+
             default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");

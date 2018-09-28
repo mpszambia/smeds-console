@@ -69,7 +69,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY townName ASC  ";
+        farmersQuery += " ORDER BY b.beneficiaryId DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

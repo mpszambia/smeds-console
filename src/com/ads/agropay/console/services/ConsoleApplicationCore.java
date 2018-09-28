@@ -285,7 +285,7 @@ public class ConsoleApplicationCore {
 
     public long createUser(User user) {
         System.out.println("ConsoleApplicationCore.createUser");
-        return userResource.createUser(user,true);
+        return userResource.createUser(user);
     }
 
     public void createUserProfile(HttpServletRequest request, User creator, long userId) {

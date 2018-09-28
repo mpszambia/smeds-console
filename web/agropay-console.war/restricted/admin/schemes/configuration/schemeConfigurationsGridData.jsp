@@ -71,7 +71,7 @@
         statement = connection.createStatement();
         int number = Integer.parseInt(posStart) + 1;
         int myConfigurationsCnt = 0;
-        String configValue = "", configName = "", creationTime = "", contractNumber = "", createdBy = "";
+        String configName = "", creationTime = "", contractNumber = "", createdBy = "";
         long contractId = 0;
         long id = 0, configId = 0;
         String configDescription = null;
@@ -83,10 +83,8 @@
         configurationResultSet = statement.executeQuery(configQuery);
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (configurationResultSet.next()) {
-            configName = configurationResultSet.getString("configName");
-            configDescription = configurationResultSet.getString("configDescription");
+            configName = configurationResultSet.getString("configDescription");
             configId = configurationResultSet.getLong("configId");
-            configValue = configurationResultSet.getString("configValue");
             myConfigurationPreparedStatement.setLong(1, schemeId);
             myConfigurationPreparedStatement.setLong(2, configId);
             myConfigurationResult = myConfigurationPreparedStatement.executeQuery();
@@ -94,13 +92,11 @@
                 myConfigurationsCnt = myConfigurationResult.getInt("myConfigurationsCnt");
                 if (myConfigurationsCnt > 0) {
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                    checked = 1;
                     createdBy = myConfigurationResult.getString("u.firstName");
                     createdBy = createdBy + " " + myConfigurationResult.getString("u.lastName");
                     creationTime = dateFormat.format(myConfigurationResult.getTimestamp("tx.creationTime"));
                 } else {
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-                    checked = 0;
                     createdBy = "-";
                     creationTime = "-";
                 }
@@ -114,10 +110,6 @@
             out.println("<cell>");
             out.println(configName);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(configValue);
-            out.println("</cell>");
-            out.println("<cell>" + checked + "</cell>");
             out.println("<cell>");
             out.println(createdBy);
             out.println("</cell>");

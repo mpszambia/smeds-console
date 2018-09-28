@@ -7,6 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
@@ -25,6 +26,8 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    Scheme scheme  = (Scheme) session.getAttribute(Scheme.class.getName());
+    long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -48,6 +51,7 @@
                         " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
                         " AND cp.deliveredTo = l.locationId " +
                         " AND l.townId = t.townId " +
+                        " AND cp.schemeId = " +schemeId+
                         " AND t.districtId = d.districtId " +
                         " AND cp.purchasingOrganizationId = o.organizationId " +
                         " AND cp.deliveredBy = b.beneficiaryId";

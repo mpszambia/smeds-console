@@ -44,7 +44,6 @@
 
 
         function updateTerminalConfiguration(configId, value, state){
-
                 if(configId.indexOf('_') > -1) {
                     var url = "<c:url value="../actions/actionUpdateConfigurationAttribute.jsp"/>?configId=" + configId + "&state=" + state;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -58,7 +57,7 @@
                                 var code = resultList[0];
                                 if (code === '0') {
                                     //update successful, refresh grid
-                                    parent.refreshGrids();
+                                    parent.refreshPage();
                                 } else {
                                     //not successful with update, notify user
                                     alert(resultList[1]);

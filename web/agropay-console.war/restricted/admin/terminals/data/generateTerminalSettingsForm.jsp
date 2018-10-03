@@ -8,10 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.TerminalResource" %>
-<%@ page import="com.ads.agropay.persistence.views.Terminal" %>
-<%@ page import="com.ads.agropay.persistence.views.TerminalConfiguration" %>
-<%@ page import="com.ads.agropay.persistence.views.TerminalConfigurationType" %>
-<%@ page import="com.ads.agropay.persistence.views.TerminalConfigurationXRef" %>
+<%@ page import="com.ads.agropay.persistence.views.*" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 <%@ taglib prefix="util" uri="mps-util" %>
@@ -28,16 +25,24 @@
     TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
     Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
     List<TerminalConfiguration> currentTerminalConfigurations = new ArrayList<>();
+    List<TerminalSubConfiguration> currentTerminalSubConfigurations = new ArrayList<>();
     List<Long> currentTerminalConfigurationTypes = new ArrayList<>();
 
-
-
     List<TerminalConfigurationType> terminalConfigurationTypes = terminalResource.getAllTerminalConfigurationTypes().getPayload().getValues();
-    List<TerminalConfigurationXRef> configurationXRefs = terminal.getTerminalConfigurationXRefs();
-    if(configurationXRefs!=null && configurationXRefs.size()>0) {
-        for (TerminalConfigurationXRef configurationXRef : configurationXRefs) {
-            currentTerminalConfigurations.add(configurationXRef.getTerminalConfiguration());
-            currentTerminalConfigurationTypes.add(configurationXRef.getTerminalConfiguration().getConfigTypeId());
+    TerminalSubConfiguration terminalSubConfig = null;
+    final List<TerminalConfigurationXRef> currentTerminalConfigurationXRefs = terminal.getTerminalConfigurationXRefs();
+    if(currentTerminalConfigurationXRefs !=null && currentTerminalConfigurationXRefs.size()>0) {
+        for (TerminalConfigurationXRef configurationXRef : currentTerminalConfigurationXRefs) {
+            TerminalConfiguration terminalConfiguration = configurationXRef.getTerminalConfiguration();
+            currentTerminalConfigurations.add(terminalConfiguration);
+            currentTerminalConfigurationTypes.add(terminalConfiguration.getConfigTypeId());
+            if(configurationXRef.getTerminalSubConfiguration()!=null) {
+                terminalSubConfig = configurationXRef.getTerminalSubConfiguration();
+                if (terminalSubConfig != null) {
+                    currentTerminalSubConfigurations.add(terminalSubConfig);
+                }
+            }
+
         }
     }else{
         TerminalConfigurationXRef terminalConfigurationXRef = new TerminalConfigurationXRef();
@@ -47,7 +52,9 @@
     }
 
     List<TerminalConfiguration> typeConfigurations = null;
+    List<TerminalSubConfiguration> terminalSubConfigurations = null;
     boolean checked = false;
+    int rows = 0;
     try {
         out.println("<items>");
         /*Start the terminalConfigurationTypes here*/
@@ -60,16 +67,31 @@
                 out.println("<item type=\"block\" inputWidth=\"200\" >");
                 out.println("<item type=\"checkbox\" name=\"" + terminalConfigurationType.getTypeId() + "\" labelWidth=\"auto\" position=\"label-right\" checked=\"" + checked + "\" label=\"" + terminalConfigurationType.getTypeName() + "\" >");
                 typeConfigurations = terminalConfigurationType.getTerminalConfigurations();
-                int rows = 0;
                 //now get the ones for this type
-                for (TerminalConfiguration typeConfiguration : typeConfigurations) {
-                    if (typeConfiguration.isActive()) {
+                for (TerminalConfiguration terminalConfiguration : typeConfigurations) {
+                    if (terminalConfiguration.isActive()) {
                         checked = false;
-                        if(currentTerminalConfigurations.contains(typeConfiguration)){
+                        if(currentTerminalConfigurations.contains(terminalConfiguration)){
                             checked = true;
                         }
-                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\"configId_" + typeConfiguration.getConfigId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + typeConfiguration.getConfigName() + "\"/>");
+                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\" "+TerminalConfiguration.class.getName()+"_" + terminalConfiguration.getConfigId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalConfiguration.getConfigName() + "\"/>");
                         rows++;
+                    }
+                    terminalSubConfigurations = terminalConfiguration.getTerminalSubConfigurations();
+                    if(terminalSubConfigurations!=null && terminalSubConfigurations.size()>0){
+                        out.println("<item type=\"newcolumn\" />");
+                        out.println("<item type=\"block\" inputWidth=\"200\" >");
+                        for (TerminalSubConfiguration terminalSubConfiguration : terminalSubConfigurations) {
+                            if (terminalSubConfiguration.isActive()) {
+                                checked = false;
+                                if(currentTerminalSubConfigurations.contains(terminalSubConfiguration)){
+                                    checked = true;
+                                }
+                                out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\" "+TerminalSubConfiguration.class.getName()+"_" +terminalConfiguration.getConfigId()+"_"+ terminalSubConfiguration.getSubConfigId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalSubConfiguration.getConfigName() + "\"/>");
+                                rows++;
+                            }
+                        }
+                        out.println("</item>");
                     }
                 }
             }

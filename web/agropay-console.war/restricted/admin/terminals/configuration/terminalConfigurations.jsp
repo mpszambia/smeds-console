@@ -77,43 +77,15 @@
         var applicationLayout, dhxToolbar, dhtmlxWin, dhxWins, dhxOrganizationsDataGridView, dhxTerminalSettingsTabBar;
 
         function doOnLoad() {
-            applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
+            applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
             setupTerminalToolbar();
-            setupConfigurationsGrid();
             setupSettingsForm();
         }
 
 
-        function setupConfigurationsGrid() {
-            var qString = "<c:url value="terminalConfigurationsGridData.jsp"/>?terminalId=${param.terminalId}";
-            if (dhxOrganizationsDataGridView) {
-                //do nothing
-                dhxOrganizationsDataGridView.clearAll();
-            } else {
-                var height = screen.availHeight * 0.3;
-                applicationLayout.cells("a").hideHeader();
-                applicationLayout.cells("a").setHeight(height);
-                //attach a grid to the layout
-                dhxOrganizationsDataGridView = applicationLayout.cells("a").attachGrid();
-                dhxOrganizationsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxOrganizationsDataGridView.setSkin("dhx_skyblue");
-                dhxOrganizationsDataGridView.setHeader("&nbsp;,Configuration,Value,Enabled By,Date");
-                dhxOrganizationsDataGridView.setColSorting("na,str,str,date,str");
-                dhxOrganizationsDataGridView.setInitWidths("20,225,225,225,*");
-                dhxOrganizationsDataGridView.setColAlign("left,left,left,left,left");
-                dhxOrganizationsDataGridView.setColTypes("img,ro,ro,ro,ro");
-                dhxOrganizationsDataGridView.init();
-                dhxOrganizationsDataGridView.attachEvent("onCheck", updateTerminalConfiguration);
-                //dhxOrganizationsDataGridView.setColLabel(createLinkageCheckboxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
-
-            }
-            dhxOrganizationsDataGridView.loadXML(qString);
-
-        }
-
         function setupSettingsForm() {
-            applicationLayout.cells("b").hideHeader();
-            applicationLayout.cells("b").attachURL('<c:url value="set_terminal_settings_form.jsp"/>');
+            applicationLayout.cells("a").hideHeader();
+            applicationLayout.cells("a").attachURL('<c:url value="set_terminal_settings_form.jsp"/>');
 
         }
 
@@ -152,7 +124,7 @@
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnRefresh') {
-                refreshGrids();
+                refreshPage();
             } else if (buttonId === 'btnAddContract') {
                 var targetURL;
                 var windowTitle;
@@ -163,31 +135,6 @@
         }
 
 
-        function updateTerminalConfiguration(settingId, columnId, state) {
-
-            var url = "<c:url value="../actions/actionUpdateConfigurationAttribute.jsp"/>?terminalId=${param.terminalId}&settingId=" + settingId + "&state=" + state;
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState === 4) {
-                    var response = ajaxRequest.responseText;
-                    response = response.trim();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        if (code === '0') {
-                            //update successful, refresh satellite grid
-                        } else {
-                            //not successful with update, notify user
-                            alert(resultList[1]);
-                        }
-                    }
-                    setupConfigurationsGrid();
-                }
-            };
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
-        }
 
         function clearSatelliteCheckBoxes(state) {
             dhxSatelliteDataGridView.forEachRow(function (id) {
@@ -199,8 +146,8 @@
         }
 
 
-        function refreshGrids() {
-            setupConfigurationsGrid();
+        function refreshPage() {
+            location.reload(true);
         }
 
 

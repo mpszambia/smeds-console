@@ -127,47 +127,6 @@
             dashboardCell.attachURL("<c:url value="configuration/terminalConfigurations.jsp?terminalId=${param.terminalId}"/>");
         }
 
-
-        function saveFieldValue(field){
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if(fieldValue.length>0){
-                disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
-                    //save this field
-                    var submitUrl = "<c:url value="ActionUpdateTerminalAttribute.jsp"/>?terminalId=${param.terminalId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trim();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code == 0) {
-                                    //update successful, refresh satellite grid
-                                    updateHtmlField(field,newValue,"Html");
-                                    field.style.display = "none";
-
-                                }else{
-                                    //not successful with update, notify user
-                                    alert(resultList[1]);
-                                }
-                            }
-                        }
-                    };
-
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                }else{
-                    alert("Enter a value for this field.");
-                }
-            }
-        }
-
-
         function moduleProgressOn() {
             //parent is sub_confirmations.jsp
             parent.moduleProgressOn();

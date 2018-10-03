@@ -108,12 +108,12 @@
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.addTab("dashboardTab", "Transactions Dashboard", "160px");
             dhxTabbar.addTab("cashTab", "Cash Transactions", "130px");
-            dhxTabbar.addTab("agroCashTab", "AgroCash Transactions", "160px");
+            dhxTabbar.addTab("agroCashTab", "Card Transactions", "160px");
             dhxTabbar.addTab("schemeTab", "Scheme Transactions", "160px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupDashboardTab();
             setupCashTransactionsTab();
-            setupAgroCashTransactionsTab();
+            setupCardTransactionsTab();
             setupSchemeTransactionsTab();
 
             dhxTabbar.setTabActive('schemeTab');
@@ -125,7 +125,7 @@
         }
 
         function handleEnter(itemId) {
-            if (itemId == 'searchText') {
+            if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
                 searchSchemes(searchValue);
             }
@@ -160,7 +160,7 @@
             setupCashTransactionLineItemsGrid();
         }
 
-        function setupAgroCashTransactionsTab() {
+        function setupCardTransactionsTab() {
             dhxAgroCashTabLayout = dhxTabbar.cells('agroCashTab').attachLayout("2E");
             dhxAgroCashTabLayout.cells("a").hideHeader();
             dhxAgroCashTransactionDataGridView = dhxAgroCashTabLayout.cells("a").attachGrid();

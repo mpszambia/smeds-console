@@ -28,7 +28,6 @@ function saveFieldOnEnter(evt, saveFieldValue) {
 
 function updateHtmlField(field, newValue, suffix) {
     var fieldName = field.id;
-    alert(fieldName);
     var htmlField = document.getElementById(fieldName + suffix);
     //now update the html value that the user sees
     htmlField.innerHTML = newValue;
@@ -38,7 +37,7 @@ function updateHtmlField(field, newValue, suffix) {
 function ifFieldValueChanged(field, tempField) {
     var newValue = field.value;
     var currentValue = document.getElementById(tempField).value;
-    if (currentValue == newValue) {
+    if (currentValue === newValue) {
         return false;
     }
     return true;

@@ -40,6 +40,13 @@
                 terminal = terminalResource.getTerminal(terminalId).getPayload();
                 updateValue = String.valueOf(terminal.isSynchronize());
                 updated = true;
+            }else if(Objects.equals(fieldName, "downloadInterval")) {
+                int downloadInterval = Integer.parseInt(fieldValue);
+                terminal.setDownloadInterval(downloadInterval);
+                terminalResource.update(terminal);
+                terminal = terminalResource.getTerminal(terminalId).getPayload();
+                updateValue = String.valueOf(terminal.getDownloadInterval());
+                updated = true;
             }else if(Objects.equals(fieldName, "terminalCustodian")) {
                 Long organizationId = Long.valueOf(fieldValue);
                 terminal.setOrganizationId(organizationId);

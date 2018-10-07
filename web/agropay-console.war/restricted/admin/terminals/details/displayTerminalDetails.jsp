@@ -244,9 +244,30 @@
                 <tr>
                     <td style="width: 20px;"></td>
                     <td><a style="cursor:hand;" onclick="setTerminalSynchronization();"
-                           title="Click here to edit the location status capacity">Download configuration on login:</a></td>
+                           title="Click here to change the download of configurations">Download configuration on login:</a></td>
                     <td colspan="2">
                         <input type="checkbox" name="terminalSynchronization" id="terminalSynchronization" onclick="setTerminalSynchronization();" ><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td><a style="cursor:hand;" onclick="enableFieldEditing('downloadInterval')"
+                           title="Click here to edit the frequency of configuration downloads">Download new configuration every:</a></td>
+                    <td id="downloadIntervalHtml">${terminal.downloadInterval} minutes</td>
+                    <td>
+                        <select style="display: none;"
+                                onblur="saveFieldValue(this);"
+                                style="width:100px"
+                                id="downloadInterval"
+                                name="downloadInterval"
+                                size="1">
+                            <option value="10" >10 min</option>
+                            <option value="30" >30 min</option>
+                            <option value="60" >60 min</option>
+                            <option value="180" >3 hours</option>
+                            <option value="360" >6 hours</option>
+                            <option value="1440" >1 day</option>
+                        </select>
                     </td>
                 </tr>
 

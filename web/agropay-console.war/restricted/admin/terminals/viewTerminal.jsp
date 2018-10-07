@@ -129,12 +129,12 @@
 
         function moduleProgressOn() {
             //parent is sub_confirmations.jsp
-            parent.moduleProgressOn();
+            parent.childProgressOn();
         }
 
         function moduleProgressOff() {
             //parent is sub_confirmations.jsp
-            parent.moduleProgressOff();
+            parent.childProgressOff();
         }
 
         function setLastViewedTab(tabbar){

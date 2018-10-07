@@ -15,24 +15,30 @@
     String output = "-4|Unknown error.";
 
     try {
-
+        Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
+        long terminalId = terminal.getTerminalId();
         String fieldName = request.getParameter("fieldName");
         String fieldValue = request.getParameter("fieldValue");
         System.out.println("fieldValue = " + fieldValue);
         System.out.println("fieldName = " + fieldName);
-        Long terminalId = Long.valueOf(request.getParameter("terminalId"));
         TerminalResource terminalResource = ConsoleApplicationCore.getInstance().getTerminalResource();
         OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
-        Terminal terminal = terminalResource.getTerminal(terminalId).getPayload();
         String updateValue = "";
         boolean updated = false;
-        if(terminal!=null && terminal.objectValid()) {
+        if(terminal.objectValid()) {
             output = "4|No action taken, field not recognized.";
             if(Objects.equals(fieldName, "terminalStatus")) {
                 terminal.setActive(Boolean.parseBoolean(fieldValue));
                 terminalResource.update(terminal);
                 terminal = terminalResource.getTerminal(terminalId).getPayload();
                 updateValue = terminal.isActive()?"Yes":"No";
+                updated = true;
+            }else if(Objects.equals(fieldName, "synchronize")) {
+                boolean synchronize = Boolean.parseBoolean(fieldValue);
+                terminal.setSynchronize(synchronize);
+                terminalResource.update(terminal);
+                terminal = terminalResource.getTerminal(terminalId).getPayload();
+                updateValue = String.valueOf(terminal.isSynchronize());
                 updated = true;
             }else if(Objects.equals(fieldName, "terminalCustodian")) {
                 Long organizationId = Long.valueOf(fieldValue);

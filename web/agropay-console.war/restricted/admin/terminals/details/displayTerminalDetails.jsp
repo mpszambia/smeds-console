@@ -9,8 +9,7 @@
 
 <%
     Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
-  Long locationId = terminal.getLocationId();
-    System.out.println("locationId = " + locationId);
+    Long locationId = terminal.getLocationId();
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(terminal.getLocationId()).getPayload();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(terminal.getOrganizationId()).getPayload();
     List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
@@ -58,10 +57,10 @@
 
 
         function doOnLoad() {
-
-             if(${displayMap}) {
-             initializeTerminalLocationMap();
-             }
+            if(${displayMap}) {
+                initializeTerminalLocationMap();
+            }
+            document.getElementById("terminalSynchronization").checked = ${terminal.synchronize};
         }
 
         function initializeTerminalLocationMap(){
@@ -83,6 +82,43 @@
 
         }
 
+        function setTerminalSynchronization(){
+            moduleProgressOn();
+            var terminalSynchronization =  document.getElementById("terminalSynchronization");
+            var synchronizeTerminal = terminalSynchronization.checked;
+            //save this field
+            var submitUrl = "<c:url value="../ActionUpdateTerminalAttribute.jsp"/>?terminalId=${terminal.terminalId}&fieldName=synchronize&fieldValue=" + synchronizeTerminal;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        var newValue = resultList[1];
+                        if (code === '0') {
+                            if(synchronizeTerminal){
+                                terminalSynchronization.checked = true;
+                            }else{
+                                terminalSynchronization.checked = false;
+                            }
+                        }else{
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                        }
+                    }
+                    moduleProgressOff();
+                }
+            };
+
+            ajaxRequest.open("GET", submitUrl, true);
+            ajaxRequest.send(null);
+
+        }
+
+
 
         function saveFieldValue(field){
             var fieldValue = field.value;
@@ -95,14 +131,14 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === '0') {
                                     //update successful, refresh satellite grid
                                     updateHtmlField(field,newValue,"Html");
                                     field.style.display = "none";
@@ -203,6 +239,14 @@
                                 </c:otherwise>
                             </c:choose>
                         </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td><a style="cursor:hand;" onclick="setTerminalSynchronization();"
+                           title="Click here to edit the location status capacity">Download configuration on login:</a></td>
+                    <td colspan="2">
+                        <input type="checkbox" name="terminalSynchronization" id="terminalSynchronization" onclick="setTerminalSynchronization();" ><br>
                     </td>
                 </tr>
 

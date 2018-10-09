@@ -42,9 +42,10 @@
 
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("d MMM, yyyy HH:mm");
-        String terminalQuery = " SELECT t.*, o.organizationName, l.locationName " +
-                " FROM terminals t, organizations o, locations l " +
+        String terminalQuery = " SELECT t.*, o.organizationName, l.locationName,d.organizationName as deployedAt  " +
+                " FROM terminals t, organizations o, organizations d, locations l " +
                 " WHERE t.locationId = l.locationId " +
+                " AND d.organizationId = l.parentOrganizationId " +
                 " AND t.terminalOwnerId = o.organizationId ";
 
         //the count query should match the where clause above for discrimination only
@@ -76,6 +77,7 @@
         resultSet = statement.executeQuery(terminalQuery);
 
         String locationName;
+        String deployedAt;
         long terminalId;
         String imeiNumber;
         String simNumber;
@@ -95,6 +97,7 @@
             carrier = resultSet.getString("t.carrier");
             simNumber = resultSet.getString("t.simNumber");
             organizationName = resultSet.getString("organizationName");
+            deployedAt = resultSet.getString("deployedAt");
             creationTime = resultSet.getTimestamp("t.creationTime");
             active = resultSet.getBoolean("t.active");
             locationName = resultSet.getString("locationName");
@@ -112,13 +115,10 @@
             out.println((imeiNumber));
             out.println("</cell>");
             out.println("<cell>");
-            out.println((carrier));
-            out.println("</cell>");
-            out.println("<cell>");
             out.println((simNumber));
             out.println("</cell>");
             out.println("<cell>");
-            out.println((organizationName));
+            out.println((deployedAt));
             out.println("</cell>");
             out.println("<cell>");
             out.println(locationName);

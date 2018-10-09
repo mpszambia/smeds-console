@@ -58,6 +58,7 @@
             }
             if(updated) {
                 output = "0|"+updateValue;
+                session.setAttribute(Terminal.class.getName(),terminal);
             }
         }
 

@@ -139,7 +139,6 @@
                                 var code = resultList[0];
                                 var newValue = resultList[1];
                                 if (code === '0') {
-                                    //update successful, refresh satellite grid
                                     updateHtmlField(field,newValue,"Html");
                                     field.style.display = "none";
 
@@ -193,7 +192,7 @@
                     <td valign="top">
                         <b>Terminal Location:</b>
                     </td>
-                    <td colspan="2">${location.locationName}</td>
+                    <td colspan="2">${location.locationName}, ${location.parentOrganizationName},${location.districtName}</td>
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>

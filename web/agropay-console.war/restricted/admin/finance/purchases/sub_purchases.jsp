@@ -41,6 +41,11 @@
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
+    var dhxTabbar;
+    var dhxDashboardTab, dhxPaymentProcessingTab, dhxBeneficiariesTab, dhxFundsManagementTab, dhxPurchasesTab;
+    var  applicationLayout, dashboardCell,
+        paymentProcessingCell, fundsManagementCell, beneficiariesCell, purchasesCell;
+
     var dhxToolbar, dhxFilterToolbar;
     var dhtmlxWin;
     var searchField;
@@ -48,6 +53,107 @@
     var stateMap;
     var gridUrl = '<c:url value="sub_purchases_grid.jsp"/>';
     var harvestedGridUrl = '<c:url value="sub_purchases_grid.jsp"/>';
+
+    function setupTabBar(dhxLayoutCenter) {
+
+        dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
+        dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+
+        dhxTabbar.addTab("dashboardTab", "Finance Dashboard", "200px");
+        dhxTabbar.addTab("purchasesTab", "Commodity Purchases", "200px");
+        dhxTabbar.addTab("inputSalesTab", "Input Sales", "200px");
+        dhxTabbar.addTab("paymentsTab", "Payment Processing", "200px");
+        dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
+
+        setUpDashboardTab('dashboardTab', dhxTabbar);
+        setUpPurchasesTab('purchasesTab', dhxTabbar);
+        setupInputSalesTab('inputSalesTab', dhxTabbar);
+        setUpBeneficiariesTab('beneficiariesTab', dhxTabbar);
+        setUpPaymentsTab('paymentsTab', dhxTabbar);
+
+        /*run the following code to make the tabs look good*/
+        dhxTabbar.setTabActive('dashboardTab');
+        dhxTabbar.setTabActive('purchasesTab');
+        dhxTabbar.setTabActive('inputSalesTab');
+        dhxTabbar.setTabActive('beneficiariesTab');
+        dhxTabbar.setTabActive('paymentsTab');
+        setActiveTab(dhxTabbar);
+        dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
+
+
+    }
+
+    function setUpDashboardTab(name, tabbar) {
+        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+        dashboardCell = dhxDashboardTab.cells('a');
+        dashboardCell.hideHeader();
+        dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleIcon=people_recipient.png"/>");
+    }
+
+    function setUpPaymentsTab(name, tabbar) {
+        dhxPaymentProcessingTab = tabbar.cells(name).attachLayout("1C");
+        paymentProcessingCell = dhxPaymentProcessingTab.cells('a');
+        paymentProcessingCell.hideHeader();
+        paymentProcessingCell.attachURL("<c:url value="payments/sub_payments.jsp?moduleIcon=money2.gif"/>");
+
+    }
+
+    function setUpBeneficiariesTab(name, tabbar) {
+        dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
+        beneficiariesCell = dhxBeneficiariesTab.cells('a');
+        beneficiariesCell.hideHeader();
+        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleIcon=people_recipient.png"/>");
+
+    }
+
+    function setUpPurchasesTab(name, tabbar) {
+        dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
+        purchasesCell = dhxPurchasesTab.cells('a');
+        purchasesCell.hideHeader();
+        purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=cashier.png"/>");
+    }
+
+    function setupInputSalesTab(name, tabbar) {
+        dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
+        purchasesCell = dhxPurchasesTab.cells('a');
+        purchasesCell.hideHeader();
+        purchasesCell.attachURL("<c:url value="input-sales/sub_input_sales.jsp?moduleIcon=cashier.png"/>");
+    }
+
+    function setUpFundsManagementTab(name, tabbar) {
+        dhxFundsManagementTab = tabbar.cells(name).attachLayout("1C");
+        fundsManagementCell = dhxFundsManagementTab.cells('a');
+        fundsManagementCell.hideHeader();
+        fundsManagementCell.attachURL("<c:url value="funds-management/sub_funds_management.jsp?moduleIcon=cashier.png"/>");
+    }
+
+    function setActiveTab(tabbar) {
+        //now let's see what the user was looking at last before we set the active
+        var activeTab = '${cookie.LastViewedFinanceTab.value}';
+        if (activeTab) {
+            if (activeTab.indexOf('paymentsTab') > -1) {
+                tabbar.setTabActive('paymentsTab');
+            } else if (activeTab.indexOf('purchasesTab') > -1) {
+                tabbar.setTabActive('purchasesTab');
+            } else if (activeTab.indexOf('inputSalesTab') > -1) {
+                tabbar.setTabActive('inputSalesTab');
+            } else if (activeTab.indexOf('beneficiariesTab') > -1) {
+                tabbar.setTabActive('beneficiariesTab');
+            } else {
+                tabbar.setTabActive('dashboardTab');
+            }
+        } else {
+            tabbar.setTabActive('dashboardTab');
+        }
+        return true;
+    }
+
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedFinanceTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+        document.cookie = cookieEntry;
+        return true;
+    }
+
 
 
     function setupLayout() {

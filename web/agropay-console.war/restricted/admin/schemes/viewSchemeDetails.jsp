@@ -278,7 +278,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dashboardCell.hideHeader();
         //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_liquid_gauges_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
         //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_charts_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
-        dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
+        //dashboardCell.attachURL("<c:url value="dashboard/sub_operations_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/dashboard.jsp?schemeId=${scheme.schemeId}"/>");
     }
 
     function setUpPartnersTab(name,tabbar) {

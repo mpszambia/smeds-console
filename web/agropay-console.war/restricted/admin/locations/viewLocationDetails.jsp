@@ -1,4 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.InputsResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
@@ -115,9 +117,7 @@
                 dhxProductsDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
 
-            if (locationId != 0) {
-
-
+            if (locationId !== 0) {
                 dhxProductsDataGridView.loadXML(qString);
             }
         }
@@ -146,13 +146,13 @@
 
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
                             displayProductSalesGrid(locationId);
                             moduleProgressOff();
@@ -202,14 +202,14 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === '0') {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field, newValue, "Html");
@@ -259,13 +259,18 @@
     try {
 
         Long locationId = Long.valueOf((request.getParameter("locationId")));
-        Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(locationId).getPayload();
+        LocationResource locationResource = ConsoleApplicationCore.getInstance().getLocationResource();
+        Location location = locationResource.getLocation(locationId).getPayload();
+        InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
+        Integer locationInputCount =  inputsResource.getInputCountAtLocation(locationId).getPayload();
+        session.setAttribute(Location.class.getName(),location);
         List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
         List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
         long townId = location.getTownId();
         Town town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
         pageContext.setAttribute("currentTown", town);
         pageContext.setAttribute("location", location);
+        pageContext.setAttribute("locationInputCount", locationInputCount);
         pageContext.setAttribute("towns", towns);
         pageContext.setAttribute("organizations", organizationList);
         pageContext.setAttribute("widgetWidth", 100);
@@ -521,6 +526,14 @@
                                             </c:otherwise>
                                         </c:choose>
                                     </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px;"></td>
+                                <td style="width: 20%;">Input Count:</td>
+                                <td id="locationInputCount">${locationInputCount}</td>
+                                <td>
+                                    &nbsp;
                                 </td>
                             </tr>
                         </table>

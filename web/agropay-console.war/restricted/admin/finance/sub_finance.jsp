@@ -80,14 +80,9 @@
 
     var dhxTabbar;
     var dhxDashboardTab, dhxPaymentProcessingTab, dhxBeneficiariesTab, dhxFundsManagementTab, dhxPurchasesTab;
-    var registeredOwnersGrid, registeredDriversGrid,
-        registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-        registeredVehicleLayout, applicationLayout, dashboardCell,
-        paymentProcessingCell, foldersCell, fundsManagementCell, beneficiariesCell, purchasesCell,
-        titleCell, loadedStockSubModules;
+    var  applicationLayout, dashboardCell,
+        paymentProcessingCell, fundsManagementCell, beneficiariesCell, purchasesCell;
 
-    var topCellHeight = 50;
-    var ribbonCellHeight = 70;
 
     function moduleProgressOn() {
         parent.applicationProgressOn();
@@ -111,18 +106,21 @@
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         dhxTabbar.addTab("dashboardTab", "Finance Dashboard", "200px");
-        dhxTabbar.addTab("paymentsTab", "Payment Processing", "200px");
         dhxTabbar.addTab("purchasesTab", "Commodity Purchases", "200px");
+        dhxTabbar.addTab("inputSalesTab", "Input Sales", "200px");
+        dhxTabbar.addTab("paymentsTab", "Payment Processing", "200px");
         dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
 
         setUpDashboardTab('dashboardTab', dhxTabbar);
         setUpPurchasesTab('purchasesTab', dhxTabbar);
+        setupInputSalesTab('inputSalesTab', dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab', dhxTabbar);
         setUpPaymentsTab('paymentsTab', dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('purchasesTab');
+        dhxTabbar.setTabActive('inputSalesTab');
         dhxTabbar.setTabActive('beneficiariesTab');
         dhxTabbar.setTabActive('paymentsTab');
         setActiveTab(dhxTabbar);
@@ -161,6 +159,13 @@
         purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=cashier.png"/>");
     }
 
+    function setupInputSalesTab(name, tabbar) {
+        dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
+        purchasesCell = dhxPurchasesTab.cells('a');
+        purchasesCell.hideHeader();
+        purchasesCell.attachURL("<c:url value="input-sales/sub_input_sales.jsp?moduleIcon=cashier.png"/>");
+    }
+
     function setUpFundsManagementTab(name, tabbar) {
         dhxFundsManagementTab = tabbar.cells(name).attachLayout("1C");
         fundsManagementCell = dhxFundsManagementTab.cells('a');
@@ -176,6 +181,8 @@
                 tabbar.setTabActive('paymentsTab');
             } else if (activeTab.indexOf('purchasesTab') > -1) {
                 tabbar.setTabActive('purchasesTab');
+            } else if (activeTab.indexOf('inputSalesTab') > -1) {
+                tabbar.setTabActive('inputSalesTab');
             } else if (activeTab.indexOf('beneficiariesTab') > -1) {
                 tabbar.setTabActive('beneficiariesTab');
             } else {

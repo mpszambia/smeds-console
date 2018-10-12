@@ -260,6 +260,7 @@
                                 id="downloadInterval"
                                 name="downloadInterval"
                                 size="1">
+                            <option value="0" >0 min</option>
                             <option value="10" >10 min</option>
                             <option value="30" >30 min</option>
                             <option value="60" >60 min</option>

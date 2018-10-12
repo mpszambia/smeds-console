@@ -42,11 +42,10 @@
 
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("d MMM, yyyy HH:mm");
-        String terminalQuery = " SELECT t.*, o.organizationName, l.locationName,d.organizationName as deployedAt  " +
-                " FROM terminals t, organizations o, organizations d, locations l " +
+        String terminalQuery = " SELECT t.*,l.locationCode, l.locationName,d.organizationName as deployedAt  " +
+                " FROM terminals t,  organizations d, locations l " +
                 " WHERE t.locationId = l.locationId " +
-                " AND d.organizationId = l.parentOrganizationId " +
-                " AND t.terminalOwnerId = o.organizationId ";
+                " AND d.organizationId = l.parentOrganizationId ";
 
         //the count query should match the where clause above for discrimination only
 
@@ -54,7 +53,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            fieldConstraint = " AND imei like '%" + fieldValue + "%' ";
+            fieldConstraint = " AND (IMEI LIKE '%" + fieldValue + "%' OR d.organizationName LIKE '%"+fieldValue+"%' OR l.locationCode LIKE '%"+fieldValue+"%' ) ";
             terminalQuery += fieldConstraint;
         }
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + terminalQuery + ") as tbl ";
@@ -94,9 +93,7 @@
         while (resultSet.next()) {
             terminalId = resultSet.getLong("t.terminalId");
             imeiNumber = resultSet.getString("t.imei");
-            carrier = resultSet.getString("t.carrier");
             simNumber = resultSet.getString("t.simNumber");
-            organizationName = resultSet.getString("organizationName");
             deployedAt = resultSet.getString("deployedAt");
             creationTime = resultSet.getTimestamp("t.creationTime");
             active = resultSet.getBoolean("t.active");

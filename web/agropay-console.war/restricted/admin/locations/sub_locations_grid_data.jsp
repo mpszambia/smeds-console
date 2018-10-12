@@ -6,6 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.util.ArrayList" %>
@@ -46,17 +47,20 @@
 
     Boolean searching = Boolean.parseBoolean(request.getParameter("searching"));
     String locationType = request.getParameter("locationType");
+    LocationResource locationResource = ConsoleApplicationCore.getInstance().getLocationResource();
     List<Location> locations = new ArrayList<Location>();
     try {
         if (searching) {
             String searchValue = request.getParameter("searchValue");
-            if (locationType.equalsIgnoreCase("0")) {
-                locations = ConsoleApplicationCore.getInstance().getLocationResource().getAllLocations().getPayload().getValues();
+            if(searchValue!=null && searchValue.length()>0){
+                locations = locationResource.getLocationsWithNameLike(searchValue).getPayload().getValues();
+            }else if (locationType.equalsIgnoreCase("0")) {
+                locations = locationResource.getAllLocations().getPayload().getValues();
             } else {
-                locations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(locationType).getPayload().getValues();
+                locations = locationResource.getLocationsByType(locationType).getPayload().getValues();
             }
         } else {
-            locations = ConsoleApplicationCore.getInstance().getLocationResource().getAllLocations().getPayload().getValues();
+            locations = locationResource.getAllLocations().getPayload().getValues();
         }
 
         String town = "";

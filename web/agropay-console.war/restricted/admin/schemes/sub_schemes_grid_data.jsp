@@ -54,15 +54,12 @@
         if (globalQuery) {
             schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
                     " FROM schemes sc, organizations o " +
-                    " where sc.schemeOwnerId = o.organizationId " +
-                    " and sc.active = true ";
-        } else {
+                    " where sc.schemeOwnerId = o.organizationId ";
+        }else {
             schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
                     " FROM schemes sc, organizations  " +
                     " where sc.schemeOwnerId = o.organizationId " +
-                    " and o.organizationId = " + schemeOwnerId +
-                    " and sc.active = true ";
-
+                    " and o.organizationId = " + schemeOwnerId;
         }
         String userConstraint = "";
         schemeQuery += userConstraint;
@@ -106,6 +103,7 @@
         while (resultSet.next()) {
 
             schemeId = resultSet.getLong("schemeId");
+            active = resultSet.getBoolean("active");
             schemeName = resultSet.getString("schemeName");
             schemeCode = resultSet.getString("schemeCode");
             schemeOwner = resultSet.getString("o.organizationName");
@@ -116,7 +114,7 @@
             while (schemeFarmerSet.next()) {
                 farmerCnt = schemeFarmerSet.getInt("farmerCnt");
             }
-            if (farmerCnt > 0) {
+            if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -125,12 +123,15 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(schemeCode);
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(schemeName);
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(schemeCode);
+            out.println("</cell>");
+
 
             out.println("<cell>");
             out.println(schemeOwner);

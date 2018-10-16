@@ -268,7 +268,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        var query = "<c:url value="details/displaySchemeDetails.jsp"/>";
+        var query = "<c:url value="details/displaySchemeDetails.jsp"/>?moduleIcon=${param.moduleIcon}";
         detailsCell.attachURL(query);
     }
 
@@ -302,6 +302,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         purchasingCell.hideHeader();
         purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp"/>");
 
+    }
+
+    function refreshSchemeGrid(){
+        parent.loadSubSchemeGrid();
     }
 
     function setUpInputAllocationsTab(name,tabbar) {
@@ -365,81 +369,12 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhtmlxWin.close();
     }
 
-    function createNewLocation(schemeId){
-        if(schemeId>0){
-            //save this field
-            var submitUrl = "<c:url value="actions/actionCreateRetailOutlet.jsp"/>?schemeId=${scheme.schemeId}";
-            var ajaxRequest = GetBrowserXMLHttpRequest();
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState === 4) {
-                    moduleProgressOff();
-                    var response = ajaxRequest.responseText;
-                    response = response.trim();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        var newValue = resultList[1];
-                        if (code === '0') {
-                            //update successful, refresh satellite grid
-                            displayDealerDetails(schemeId);
-                        }else{
-                            //not successful with update, notify user
-                        }
-                    }
-
-                }
-            };
-            ajaxRequest.open("GET", submitUrl, true);
-            ajaxRequest.send(null);
-            moduleProgressOn();
-
-        }else{
-            alert("Enter a value for this field.");
-        }
-    }
 
     function displaySchemeDetails(schemeId){
         parent.displaySchemeDetails(schemeId);
     }
 
-    function saveFieldValue(field){
-        var fieldValue = field.value;
-        var fieldName = field.id;
-        if(fieldValue.length>0){
-            disableFieldEditing(field);
-            if(ifFieldValueChanged(field,"tempField")){
-                //moduleProgressOn();
-                //save this field
-                var submitUrl = "<c:url value="actions/actionUpdateAgroDealerAttribute.jsp"/>?schemeId=${scheme.schemeId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState === 4) {
-                        var response = ajaxRequest.responseText;
-                        response = response.trim();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            var newValue = resultList[1];
-                            if (code === '0') {
-                                //update successful, refresh satellite grid
-                                field.style.display = "none";
-                                updateHtmlField(field,newValue,"Html");
-                                //moduleProgressOff();
-                            }else{
-                                //not successful with update, notify user
-                            }
-                        }
-                    }
-                };
-                ajaxRequest.open("GET", submitUrl, true);
-                ajaxRequest.send(null);
-            }else{
-                alert("Enter a value for this field.");
-            }
-        }
-    }
+
 
     function dataLoadingStarted(grid_obj) {
         //parent is sub_confirmations.jsp

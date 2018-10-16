@@ -1,7 +1,10 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.*" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeFarmerVisibility" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeType" %>
 <%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.Arrays" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Set" %>
 <%@ page contentType="text/html" %>
@@ -30,11 +33,17 @@
         }
     }
 
+    List<SchemeFarmerVisibility> schemeFarmerVisibilities = Arrays.asList(SchemeFarmerVisibility.values());
+    List<SchemeType> schemeTypes = Arrays.asList(SchemeType.values());
+
+    pageContext.setAttribute("schemeTypes", schemeTypes);
+    pageContext.setAttribute("schemeFarmerVisibilities", schemeFarmerVisibilities);
     pageContext.setAttribute("banks", banks);
     pageContext.setAttribute("suppliers", suppliers);
     pageContext.setAttribute("traders", traders);
     pageContext.setAttribute("agroDealers", agroDealers);
     pageContext.setAttribute("schemeOwner", schemeOwner);
+    pageContext.setAttribute("active", scheme.isActive()?"Yes":"No");
     pageContext.setAttribute("farmers", scheme.getSchemeFarmers().size());
 
 
@@ -111,39 +120,7 @@
         }
 
 
-        function createNewLocation(agroDealerId){
-            if(agroDealerId>0){
-                //save this field
-                var submitUrl = "<c:url value="../actions/actionCreateRetailOutlet.jsp"/>?agroDealerId=${param.agroDealerId}";
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
-                        moduleProgressOff();
-                        var response = ajaxRequest.responseText;
-                        response = response.trim();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            var newValue = resultList[1];
-                            if (code == 0) {
-                                //update successful, refresh satellite grid
-                                reloadMe(agroDealerId);
-                            }else{
-                                //not successful with update, notify user
-                            }
-                        }
 
-                    }
-                };
-                ajaxRequest.open("GET", submitUrl, true);
-                ajaxRequest.send(null);
-                moduleProgressOn();
-
-            }else{
-                alert("Enter a value for this field.");
-            }
-        }
 
         function reloadMe(agroDealerId){
             parent.displayDealerDetails(agroDealerId);
@@ -157,22 +134,22 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../actions/actionUpdateSchemeAttribute.jsp"/>?fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code === 0) {
+                                if (code === '0') {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");
-                                    //moduleProgressOff();
+                                    parent.refreshSchemeGrid();
                                 }else{
                                     //not successful with update, notify user
                                 }
@@ -222,27 +199,101 @@
                     <td>
                         <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                             <tr>
-                                <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
-                                                                 height="22"></td>
+                                <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" ></td>
                                 <td colspan="5" width="100%"><b>${scheme.schemeName} details.</b></td>
                             </tr>
                             <tr>
-                                <td>&nbsp;</td>
-                                <td valign="top" colspan="5" >
-                                    <ul>
-                                        <li><b>Scheme Owner:</b> ${schemeOwner.organizationName}</li>
-                                        <li>Scheme Code: ${scheme.schemeCode}</li>
-                                        <li>Scheme Business Linkages: ${businessLinkCount} Organizations</li>
-                                    </ul>
+                                <td style="width: 20px;"></td>
+                                <td valign="top">
+                                    <b>Owner:</b>
                                 </td>
-                                <td>&nbsp;</td>
+                                <td colspan="2">${schemeOwner.organizationName}</td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px;"></td>
+                                <td valign="top">
+                                    <b>Linkages:</b>
+                                </td>
+                                <td colspan="2">${businessLinkCount} Businesses</td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 20px;"></td>
+                                <td><a style="cursor:hand;" onclick="enableFieldEditing('schemeType')"
+                                       title="Click here to edit the farmer visibility">Type:</a></td>
+                                <td id="schemeTypeHtml">${scheme.schemeType.readableValue}</td>
+                                <td>
+                                    <select style="display: none;"
+                                            onblur="saveFieldValue(this);"
+                                            style="width:100px"
+                                            id="schemeType"
+                                            name="schemeType"
+                                            size="1">
+                                        <option value="">Select Type</option>
+                                        <c:forEach items="${schemeTypes}" var="schemeType">
+                                            <option value="${schemeType.type}">${schemeType.readableValue}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 20px;"></td>
+                                <td><a style="cursor:hand;" onclick="enableFieldEditing('schemeFarmerVisibility')"
+                                       title="Click here to edit the farmer visibility">Farmer Visibility:</a></td>
+                                <td id="schemeFarmerVisibilityHtml">${scheme.schemeFarmerVisibility.readableValue}</td>
+                                <td>
+                                    <select style="display: none;"
+                                            onblur="saveFieldValue(this);"
+                                            style="width:100px"
+                                            id="schemeFarmerVisibility"
+                                            name="schemeFarmerVisibility"
+                                            size="1">
+                                        <option value="">Select Visibility</option>
+                                        <c:forEach items="${schemeFarmerVisibilities}" var="visibility">
+                                            <option value="${visibility.type}">${visibility.readableValue}</option>
+                                        </c:forEach>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 20px;"></td>
+                                <td><a style="cursor:hand;" onclick="enableFieldEditing('schemeStatus')"
+                                       title="Click here to edit the scheme status ">Active:</a></td>
+                                <td id="schemeStatusHtml">${active}</td>
+                                <td>
+                                    <select style="display: none;"
+                                            onblur="saveFieldValue(this);"
+                                            style="width:100px"
+                                            id="schemeStatus"
+                                            name="schemeStatus"
+                                            size="1">
+                                        <c:choose>
+                                            <c:when test="${scheme.active}">
+                                                <option value="true" SELECTED>Yes</option>
+                                                <option value="false">No</option>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <option value="false" SELECTED>No</option>
+                                                <option value="true" >Yes</option>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="6">
+                                    <hr>
+                                </td>
+
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
                                 <td valign="top" >
                                     <b>Scheme Participants:</b>
                                     <BR>
-                                    <b>Banks:</b>
+                                    <b>Financial Service Providers:</b>
                                     <ul>
                                         <c:forEach items="${banks}" var="bank">
                                             <li>${bank.organizationName}</li>
@@ -260,7 +311,7 @@
                                 </td>
                                 <td valign="top" >
                                     <BR>
-                                    <b>Traders:</b>
+                                    <b>Processors & Off-Takers:</b>
                                     <ul>
                                         <c:forEach items="${traders}" var="trader">
                                             <li>${trader.organizationName}</li>

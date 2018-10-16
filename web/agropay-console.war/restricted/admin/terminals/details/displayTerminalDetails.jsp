@@ -1,7 +1,12 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.Terminal" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.PreparedStatement" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 
@@ -13,7 +18,27 @@
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(terminal.getLocationId()).getPayload();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(terminal.getOrganizationId()).getPayload();
     List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
+    PreparedStatement deliveredPreparedStatement = null;
+    List<String> users = new ArrayList<>();
+    try {
+        Connection connection = DatabaseConnector.getConnection();
+        if (connection != null) {
+            String userQuery = "Select * from users u where u.locationId = " + locationId;
+            deliveredPreparedStatement = connection.prepareStatement(userQuery);
+            ResultSet resultSet = deliveredPreparedStatement.executeQuery();
+            while (resultSet.next()) {
+                String username = resultSet.getString("username");
+                users.add(username);
+            }
+            resultSet.close();
+            deliveredPreparedStatement.close();
+            connection.close();
+        }
+    }catch(Throwable throwable){
+
+    }
     pageContext.setAttribute("terminal", terminal);
+    pageContext.setAttribute("users", users);
     pageContext.setAttribute("location", location);
     pageContext.setAttribute("organization", organization);
     pageContext.setAttribute("longitude", terminal.getLongitude());
@@ -196,6 +221,19 @@
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>
+                    <td valign="top">
+                        <b>Terminal Users:</b>
+                    </td>
+                    <td colspan="2">
+                        <ul>
+                            <c:forEach var="user" items="${users}">
+                                <li>${user}</li>
+                            </c:forEach>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
                     <td><a style="cursor:hand;" onclick="enableFieldEditing('terminalCustodian')"
                            title="Click here to edit the terminal custodian">Terminal Custodian:</a></td>
                     <td align="left" id="terminalCustodianHtml">${organization.organizationName}</td>
@@ -218,7 +256,7 @@
                 <tr>
                     <td style="width: 20px;"></td>
                     <td><a style="cursor:hand;" onclick="enableFieldEditing('terminalStatus')"
-                           title="Click here to edit the location status capacity">Active:</a></td>
+                           title="Click here to edit the terminal status">Active:</a></td>
                     <td id="terminalStatusHtml">${active}</td>
                     <td>
                         <select style="display: none;"

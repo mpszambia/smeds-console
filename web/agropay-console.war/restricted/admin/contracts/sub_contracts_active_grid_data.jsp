@@ -43,7 +43,6 @@
         count = "100";
     }
 
-    System.out.println("searchValue ===> " + searchValue);
 
     int contractVolume = 0;
     int delivered = 0, transferCount = 0;

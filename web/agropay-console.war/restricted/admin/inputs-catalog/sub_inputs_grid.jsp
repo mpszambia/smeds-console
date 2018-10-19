@@ -56,12 +56,10 @@
     var searchField;
     var filterOn;
     var filterText;
-    var mode = true;
     var displayRows = 20;
-    var brickCount = 30;
-    var supplierColumn = 5;
+    var supplierColumn = 2;
 
-    var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&filterText=${param.filterText}';
+    var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?organizationId=${param.organizationId}&count=' + displayRows + '&filterText=${param.filterText}';
 
     function setupProductsGrid() {
         searchField = "${searchField}";
@@ -71,13 +69,13 @@
         qString = dataUrl + "&searchField=${searchField}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Product Name,Type,Manufacturer, MSRP,Distributor,Distributor Price,Global Stock,Active");
+        dhxDataGridView.setHeader("&nbsp;,Product,Retailer,Retail Price,Supplier, MSRP,Active");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ch");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,150,150,220,80,220,100,100,*");
-        dhxDataGridView.setColAlign("left,left,left,left,right,left,right,right,center");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,260,260,80,260,80,60");
+        dhxDataGridView.setColAlign("left,left,left,center,left,center,center");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onCheck", updateInputCatalogEntry);
@@ -105,7 +103,7 @@
                     if (code === '0') {
                         //update successful, refresh satellite grid
                         parent.moduleProgressOff();
-                        parent.refresh();
+                        parent.loadInputCatalogGrid(param.organizationId);
                     } else {
                         //not successful with update, notify user
                         alert(resultList[1]);
@@ -123,7 +121,7 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxDataGridView.groupBy(supplierColumn); //district
+        dhxDataGridView.groupBy(supplierColumn);
         //dhxDataGridView.collapseAllGroups();
         parent.moduleProgressOff();
     }

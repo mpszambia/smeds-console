@@ -33,7 +33,8 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_inputs_grid.jsp"/>';
+    var retailersGridUrl = '<c:url value="sub_retailers_grid.jsp"/>';
+    var inputsGridUrl = '<c:url value="sub_inputs_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -55,34 +56,43 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3U");
         setupModuleContentPane(dhxLayoutCenter);
-        /**
-         * Filter toolbar
-         */
-        loadInputCatalogGrid();
+        loadRetailersGrid();
+        loadInputCatalogGrid(-1);
         return true;
     }
 
     function setupModuleContentPane(layout) {
-        layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
+        layout.cells("c").hideHeader();
         var width = screen.availWidth * 0.6;
-        layout.cells("a").setWidth(width);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        layout.cells("b").setWidth(width);
+        layout.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 
     function loadNoContext() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function loadInputCatalogGrid() {
+    function loadRetailersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Registered Inputs");
-        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("a").setText("Retailers");
+        var url = retailersGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
+    }
+
+    function loadInputCatalogGrid(organizationId) {
+        if (organizationId > 0) {
+
+            searchField = (searchField != null) ? searchField : "";
+            dhxLayoutCenter.cells("b").showHeader();
+            dhxLayoutCenter.cells("b").setText("Registered Inputs");
+            var url = inputsGridUrl + "?organizationId=" + organizationId + "&searchField=" + searchField + "&filterText=" + filterText;
+            dhxLayoutCenter.cells("b").attachURL(url);
+        }
     }
 
     function setupToolBar(toolbar) {
@@ -134,7 +144,7 @@
     function searchInputCatalog(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
 
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + searchValue;
+        var url = inputsGridUrl + "?searchField=" + searchValue + "&filterText=" + searchValue;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -148,7 +158,7 @@
                 break;
 
             case 'btnRefresh' : {
-              refresh();
+                refresh();
             }
                 break;
 
@@ -167,12 +177,17 @@
     }
 
     function refresh(){
-        loadInputCatalogGrid();
+        loadInputCatalogGrid(-1);
         loadNoContext();
     }
 
+
+    function displayDistributorProducts(organizationId) {
+        loadInputCatalogGrid(organizationId);
+    }
+
     function displayInputCatalogDetails(inputCatalogId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayInputCatalogProfile.jsp"/>?inputCatalogId=" + inputCatalogId);
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="displayInputCatalogProfile.jsp"/>?inputCatalogId=" + inputCatalogId);
     }
 
     function loadAddInputForm() {

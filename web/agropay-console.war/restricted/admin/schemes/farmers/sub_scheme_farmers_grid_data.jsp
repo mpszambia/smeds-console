@@ -86,7 +86,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY lastName,NRC ASC  ";
+        farmersQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
         System.out.println("farmersQuery ==>> " + farmersQuery);

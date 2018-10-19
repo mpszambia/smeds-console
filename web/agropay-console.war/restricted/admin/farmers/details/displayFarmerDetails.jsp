@@ -3,6 +3,7 @@
 <%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.Transaction" %>
 <%@ page import="com.ads.agropay.agrofin.connector.util.io.DateHelper" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.BankResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
@@ -28,14 +29,18 @@
     RestResponse<Boolean> registeredResponse = new RestResponse<>();
     try {
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
+        BankResource bankResource = ConsoleApplicationCore.getInstance().getBankResource();
         registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
         if (registeredResponse.isSuccess()) {
             isRegisteredWithBank = registeredResponse.getPayload();
             if (isRegisteredWithBank) {
                 BankAccount bankAccount =  beneficiary.getBankAccount();
+                System.out.println("bankAccount.toXML() = " + bankAccount.toXML());
                 if(bankAccount!=null) {
+
                     bankClientId = bankAccount.getBankClientId();
-                    if(bankClientId>0) {
+                    pageContext.setAttribute("bankClientId", bankClientId);
+                    if(bankClientId > 0) {
                         RestResponse<SavingsAccountTransactions> completeAccountTransactions = beneficiaryResource.getCompleteAccountTransactionsByClientId(bankClientId);
                         if (completeAccountTransactions.isSuccess()) {
                             if (completeAccountTransactions.getPayload() != null) {
@@ -50,6 +55,7 @@
                                     pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
                                     pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
                                     pageContext.setAttribute("account", savingsAccountTransactions);
+
                                 }
                             }
                         } else {

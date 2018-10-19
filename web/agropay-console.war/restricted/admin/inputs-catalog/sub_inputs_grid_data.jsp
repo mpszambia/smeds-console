@@ -27,6 +27,7 @@
     ResultSet schemeFarmerSet = null;
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
     // define variables from incoming columnValuesArray
+    String organizationId = request.getParameter("organizationId");
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -45,7 +46,8 @@
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId " +
                 "  AND o2.organizationId = inp.productOwner " +
-                "  AND ic.inputId = inp.inputId ";
+                "  AND ic.inputId = inp.inputId "+
+                "  AND ic.distributorId = "+organizationId;
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
 
@@ -121,7 +123,10 @@
             out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productType);
+            out.println(distributor);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println("K" + CurrencyFormatter.format(catalogPrice, true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(supplier);
@@ -129,15 +134,7 @@
             out.println("<cell>");
             out.println("K" + CurrencyFormatter.format(unitPrice, true));
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(distributor);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println("K" + CurrencyFormatter.format(catalogPrice, true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(stockTotal, false));
-            out.println("</cell>");
+
             out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
         }

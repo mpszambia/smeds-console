@@ -247,7 +247,7 @@
 
         function setupSchemeTransactionsGrid() {
             dhxSchemeTransactionDataGridView.preventIECaching(true);
-            dhxSchemeTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Retailer,Location,Transaction Type,Scheme,Buyer,Total,Cashier,Time,Status");
+            dhxSchemeTransactionDataGridView.setHeader("&nbsp;,Receipt #,Terminal,Retailer,Location,Transaction Type,Scheme,Buyer,Total,Cashier,Time,Status");
             dhxSchemeTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeTransactionDataGridView.setSkin("dhx_skyblue");
             dhxSchemeTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
@@ -257,10 +257,36 @@
             dhxSchemeTransactionDataGridView.init();
             dhxSchemeTransactionDataGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);
             dhxSchemeTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
-            dhxSchemeTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
+            dhxSchemeTransactionDataGridView.attachEvent("onXLE", schemeDataLoadingEnded);
             dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl + "?type=${scheme}");
 
         }
+
+
+        function schemeDataLoadingEnded(grid_obj) {
+            var schemeColumn = 6;
+            dhxSchemeTransactionDataGridView.groupBy(schemeColumn,["","","","","","","","#title","","","",""]);
+            if (dhxSchemeTransactionDataGridView.getRowsNum() > 20) {
+                dhxSchemeTransactionDataGridView.collapseAllGroups();
+            }
+
+
+        }
+
+        function setupSchemeTransactionLineItemsGrid() {
+            dhxSchemeTransactionLineItemsDataGridView.preventIECaching(true);
+            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
+            dhxSchemeTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
+            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
+            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
+            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
+            dhxSchemeTransactionLineItemsDataGridView.init();
+            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
+            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        }
+
 
         function setupCashTransactionLineItemsGrid() {
             dhxCashTransactionLineItemsDataGridView.preventIECaching(true);
@@ -290,19 +316,6 @@
             dhxAgroCashTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
         }
 
-        function setupSchemeTransactionLineItemsGrid() {
-            dhxSchemeTransactionLineItemsDataGridView.preventIECaching(true);
-            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
-            dhxSchemeTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
-            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
-            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
-            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
-            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
-            dhxSchemeTransactionLineItemsDataGridView.init();
-            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
-            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
-        }
 
         function transactionDataLoadingStarted(grid_obj) {
         }
@@ -318,18 +331,11 @@
 
         }
 
+
         function agroCashDataLoadingEnded(grid_obj) {
             dhxAgroCashTransactionDataGridView.groupBy(groupByLocation);
             if (dhxAgroCashTransactionDataGridView.getRowsNum() > 20) {
                 dhxAgroCashTransactionDataGridView.collapseAllGroups();
-            }
-
-        }
-
-        function schemeDataLoadingEnded(grid_obj) {
-            dhxSchemeTransactionDataGridView.groupBy(groupByLocation);
-            if (dhxSchemeTransactionDataGridView.getRowsNum() > 20) {
-                dhxSchemeTransactionDataGridView.collapseAllGroups();
             }
 
         }

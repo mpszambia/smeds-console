@@ -153,7 +153,7 @@
         qString = dataUrl + "&searchField=${filterText}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Purchase #,Purchasing Org.,Status,Product,Qty,Daily,Cycle,Location,Farmer, NRC, Date & Time");
+        dhxDataGridView.setHeader("&nbsp;,Purchase #,Purchasing Org.,Status,Product,Qty,Day Total,Cycle Total,Location,Farmer, NRC, Date & Time");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");

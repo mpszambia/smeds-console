@@ -96,6 +96,11 @@
         var transactionLineItemsDataUrl = '<c:url value="retail/sub_retail_transaction_lines_grid_data.jsp"/>';
         var groupByLocation = 3;
 
+        var dashboardTab = "dashboardTab";
+        var cashTab = "cashTab";
+        var agroCashTab = "agroCashTab";
+        var schemeTab = "schemeTab";
+
 
         function setupLayout() {
 
@@ -106,22 +111,48 @@
             setupToolBar(dhxToolbar);
 
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
-            dhxTabbar.addTab("dashboardTab", "Transactions Dashboard", "160px");
-            dhxTabbar.addTab("cashTab", "Cash Transactions", "130px");
-            dhxTabbar.addTab("agroCashTab", "Card Transactions", "160px");
-            dhxTabbar.addTab("schemeTab", "Scheme Transactions", "160px");
+            dhxTabbar.addTab(dashboardTab, "Transactions Dashboard", "160px");
+            dhxTabbar.addTab(cashTab, "Cash Transactions", "130px");
+            dhxTabbar.addTab(agroCashTab, "Card Transactions", "160px");
+            dhxTabbar.addTab(schemeTab, "Scheme Transactions", "160px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupDashboardTab();
             setupCashTransactionsTab();
             setupCardTransactionsTab();
             setupSchemeTransactionsTab();
 
-            dhxTabbar.setTabActive('schemeTab');
-            dhxTabbar.setTabActive('agroCashTab');
-            dhxTabbar.setTabActive('cashTab');
-            dhxTabbar.setTabActive('dashboardTab');
+            dhxTabbar.setTabActive(schemeTab);
+            dhxTabbar.setTabActive(agroCashTab);
+            dhxTabbar.setTabActive(cashTab);
+            dhxTabbar.setTabActive(dashboardTab);
 
+            setLastViewedTab(dhxTabbar);
+            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        }
 
+        function setLastViewedTab(tabbar){
+            //now let's see what the user was looking at last before we set the active
+            var activeTab =  '${cookie.LastViewedTransactionProfileTab.value}';
+            if(activeTab){
+                if(activeTab.indexOf(dashboardTab)>-1){
+                    tabbar.setTabActive(dashboardTab);
+                }else if(activeTab.indexOf(cashTab)>-1){
+                    tabbar.setTabActive(cashTab);
+                }else if(activeTab.indexOf(agroCashTab)>-1){
+                    tabbar.setTabActive(agroCashTab);
+                }else if(activeTab.indexOf(schemeTab)>-1){
+                    tabbar.setTabActive(schemeTab);
+                }
+            }else{
+                tabbar.setTabActive(dashboardTab);
+            }
+            return true;
+        }
+
+        function setActiveTabCookie(tabId,lastId){
+            var cookieEntry = 'LastViewedTransactionProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+            document.cookie = cookieEntry;
+            return true;
         }
 
         function handleEnter(itemId) {
@@ -216,12 +247,12 @@
 
         function setupSchemeTransactionsGrid() {
             dhxSchemeTransactionDataGridView.preventIECaching(true);
-            dhxSchemeTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Location,Transaction Type,Scheme,Recipient,Total,Cashier,Time,Status");
+            dhxSchemeTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Retailer,Location,Transaction Type,Scheme,Buyer,Total,Cashier,Time,Status");
             dhxSchemeTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeTransactionDataGridView.setSkin("dhx_skyblue");
-            dhxSchemeTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxSchemeTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date,str,str");
-            dhxSchemeTransactionDataGridView.setInitWidths("20,180,180,200,110,180,160,80,160,120,*");
+            dhxSchemeTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxSchemeTransactionDataGridView.setColSorting("na,str,str,str,int,str,str,str,str,str,date,str,str");
+            dhxSchemeTransactionDataGridView.setInitWidths("20,180,180,250,200,110,180,160,80,160,120,*");
             dhxSchemeTransactionDataGridView.setColAlign("left");
             dhxSchemeTransactionDataGridView.init();
             dhxSchemeTransactionDataGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);

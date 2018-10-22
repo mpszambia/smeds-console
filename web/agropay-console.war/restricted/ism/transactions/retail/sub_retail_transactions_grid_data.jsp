@@ -58,7 +58,7 @@
         beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT tt.*, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName " +
+                "SELECT tt.*, o.organizationName, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName " +
                         " FROM retail_transactions tt " +
                         " LEFT JOIN  users u " +
                         " ON u.userId = tt.createdBy " +
@@ -66,7 +66,10 @@
                         " ON s.schemeId = tt.schemeId " +
                         " LEFT JOIN  locations l " +
                         " ON l.locationId = tt.locationId " +
+                        " LEFT JOIN  organizations o " +
+                        " ON o.organizationId = l.parentOrganizationId " +
                         " WHERE tt.saleType = '" + type + "'";
+
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
@@ -102,7 +105,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
         long transactionId, qty, payeeId;
-        String cashierLast, cashierFirst, first = null, last = null, card, receiptNumber, locationName, terminalId, schemeName;
+        String cashierLast, cashierFirst, first = null, last = null, card, receiptNumber, locationName, terminalId, schemeName,organizationName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -113,6 +116,7 @@
             transactionId = resultSet.getLong("transactionId");
             payeeId = resultSet.getLong("payeeId");
             receiptNumber = resultSet.getString("receiptNumber");
+            organizationName = resultSet.getString("organizationName");
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
             card = resultSet.getString("account");
@@ -163,6 +167,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(terminalId);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(locationName);

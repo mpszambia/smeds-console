@@ -32,7 +32,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -41,33 +41,27 @@
 
             dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
             dhxModuleLayout.cells("a").hideHeader();
-
             dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
             dhxToolbar.setSkin(appSkin);
-
             setupToolBar(dhxToolbar);
-
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            dhxLayoutCenter.cells("a").setWidth(800);
-
+            var width = screen.availWidth*0.25;
+            dhxLayoutCenter.cells("a").setWidth(width);
             setupPaymentScheduleGrid();
-
-
             loadNoContext();
 
         }
 
         function setupPaymentScheduleGrid() {
-            dhxLayoutCenter.cells("a").setText("Schedules Approved for Disbursal");
+            dhxLayoutCenter.cells("a").setText("Pending Retailers Sales");
             dhxLayoutCenter.cells("a").showHeader();
-            loadProcessedPaymentSchedules(searchValue);
-
+            loadPaymentSchedulesGrid(searchValue);
         }
 
         function loadNoContext() {
-            var contextUrl = '<c:url value="noContext.jsp"/> ';
+            var contextUrl = '<c:url value="noContext.jsp?moduleIcon=calc.png"/> ';
             dhxLayoutCenter.cells("b").attachURL(contextUrl);
         }
 
@@ -76,7 +70,7 @@
             toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
             toolbar.disableItem("btnSearch");
             toolbar.addInput("searchText", 2, "", 200);
-            toolbar.setItemToolTip('btnSearch', 'Search for a work package');
+            toolbar.setItemToolTip('btnSearch', 'Search for a retailer');
             toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
             toolbar.addSeparator("sep1", 3);
             toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
@@ -87,40 +81,39 @@
         }
 
         function handleEnter(itemId) {
-            if (itemId == 'searchText') {
-                 searchValue = dhxToolbar.getValue(itemId);
-                loadProcessedPaymentSchedules(searchValue);
-            }else  if (itemId == 'btnRefresh') {
-                 searchValue = dhxToolbar.getValue(itemId);
-                setupPaymentScheduleGrid(searchValue);
+            if (itemId === 'searchText') {
+                var searchValue = dhxToolbar.getValue(itemId);
+                loadPaymentSchedulesGrid(searchValue);
             }
         }
 
-
-        function loadProcessedPaymentSchedules(searchValue) {
-            var gridUrl = "<c:url value="paymentSchedulesGrid.jsp"/>?searchValue=" + searchValue;
+        function loadPaymentSchedulesGrid(searchValue) {
+            var gridUrl = "<c:url value="pendingRetailerPaymentsGrid.jsp"/>?searchValue=" + searchValue;
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
         }
+
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
+            if (buttonId === 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                loadProcessedPaymentSchedules(searchValue);
+                loadPaymentSchedulesGrid(searchValue);
+                loadNoContext();
             }
         }
 
         function moduleProgressOn() {
-            parent.moduleProgressOn();
+//            dhxLayoutCenter.cells("b").progressOn();
+            dhxModuleLayout.cells("a").progressOn();
         }
 
         function moduleProgressOff() {
-            parent.moduleProgressOff();
+//            dhxLayoutCenter.cells("b").progressOff();
+            dhxModuleLayout.cells("a").progressOff();
         }
 
-        function displayPaymentSchedule(rowId) {
-            moduleProgressOn();
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="produceReceiptPaymentsGrid.jsp"/>?scheduleId=' + rowId);
-            moduleProgressOff();
+        function displayRetailTransactionsGrid(rowId) {
+            var url = '<c:url value="displayRetailTransactionsGrid.jsp"/>?organizationId=' + rowId;
+            dhxLayoutCenter.cells("b").attachURL(url);
         }
 
     </script>

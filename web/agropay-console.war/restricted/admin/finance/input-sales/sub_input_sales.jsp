@@ -1,251 +1,464 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%--
   Created by IntelliJ IDEA.
-  User: marcus.achiume
-  Date: Jul 22, 2010
-  Time: 3:10:12 PM
+  User: david.mulenga
+  Date: Aug 10, 2012
+  Time: 4:45:55 PM
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
-
-<html>
-<head><title>Simple jsp page</title></head>
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_black.css"/>">
-
-<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-
-<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+<%@ taglib prefix="util" uri="mps-util" %>
 
 <%
-    String persistenceUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
+    User currentUser = new User();
 
-    persistenceUrl = persistenceUrl + "/resources/report/prcn/id/";
+    try {
+        currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
 
-    pageContext.setAttribute("persistenceUrl", persistenceUrl);
+    pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
+    pageContext.setAttribute("agroCash", RetailTransactionType.E_MONEY.getType());
+    pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());
+
 %>
-<script type="text/javascript">
 
-    var dhxModuleLayout, dhxLayoutCenter;
-    var dhxToolbar, dhxFilterToolbar;
-    var dhtmlxWin;
-    var searchField;
-    var filterText = "*";
-    var stateMap;
-    var gridUrl = '<c:url value="sub_inputs_sales_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_inputs_sales_grid.jsp"/>';
+<util:noCache/>
+<html>
+<head><title>Payment</title>
 
 
-    function setupLayout() {
-        setupInnerLayout();
-    }
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout_full.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
 
-    function remoteLoad(field) {
-        searchField = field;
 
-        setupLayout();
-    }
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
-    function closeWindow() {
-        dhtmlxWin.close();
-    }
 
-    function setupInnerLayout() {
-        dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
-        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-        setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupModuleContentPane(dhxLayoutCenter);
+    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout_full.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
+
+
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+
+    <script type="text/javascript">
+        var dhxTabbar;
+        var dhxCashTransactionDataGridView;
+        var dhxAgroCashTransactionDataGridView;
+        var dhxSchemeTransactionDataGridView;
+        var dhxCashTransactionLineItemsDataGridView;
+        var dhxAgroCashTransactionLineItemsDataGridView;
+        var dhxSchemeTransactionLineItemsDataGridView;
+        var filterOn;
+        var mode = true;
+        var displayRows = 100;
+        var brickCount = 30;
+        var dhxModuleLayout, dhxLayoutCenter, dhxCashTabLayout, dhxLayoutDashboard, dhxLayoutHistory;
+        var dhxAgroCashTabLayout, dhxSchemeTabLayout;
+        var dhxToolbar;
+        var appSkin = 'dhx_skyblue';
+        var searchValue = '';
+        var searchField;
+        var filterText = "*";
+        var stateMap;
+        var transactionDataUrl = '<c:url value="sub_inputs_sales_grid_data.jsp"/>';
+        var transactionLineItemsDataUrl = '<c:url value="sub_inputs_sales_lines_grid_data.jsp"/>';
+        var groupByLocation = 3;
+
+        var dashboardTab = "dashboardTab";
+        var cashTab = "cashTab";
+        var agroCashTab = "agroCashTab";
+        var schemeTab = "schemeTab";
+
+
+        function setupLayout() {
+
+            dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
+            dhxModuleLayout.cells("a").hideHeader();
+
+            dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
+            setupToolBar(dhxToolbar);
+
+            dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
+            dhxTabbar.addTab(dashboardTab, "Transactions Dashboard", "160px");
+            dhxTabbar.addTab(cashTab, "Cash Transactions", "130px");
+            dhxTabbar.addTab(agroCashTab, "Card Transactions", "160px");
+            dhxTabbar.addTab(schemeTab, "Scheme Transactions", "160px");
+            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+            setupDashboardTab();
+            setupCashTransactionsTab();
+            setupCardTransactionsTab();
+            setupSchemeTransactionsTab();
+
+            dhxTabbar.setTabActive(schemeTab);
+            dhxTabbar.setTabActive(agroCashTab);
+            dhxTabbar.setTabActive(cashTab);
+            dhxTabbar.setTabActive(dashboardTab);
+
+            setLastViewedTab(dhxTabbar);
+            dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+        }
+
+        function setLastViewedTab(tabbar){
+            //now let's see what the user was looking at last before we set the active
+            var activeTab =  '${cookie.LastViewedTransactionProfileTab.value}';
+            if(activeTab){
+                if(activeTab.indexOf(dashboardTab)>-1){
+                    tabbar.setTabActive(dashboardTab);
+                }else if(activeTab.indexOf(cashTab)>-1){
+                    tabbar.setTabActive(cashTab);
+                }else if(activeTab.indexOf(agroCashTab)>-1){
+                    tabbar.setTabActive(agroCashTab);
+                }else if(activeTab.indexOf(schemeTab)>-1){
+                    tabbar.setTabActive(schemeTab);
+                }
+            }else{
+                tabbar.setTabActive(dashboardTab);
+            }
+            return true;
+        }
+
+        function setActiveTabCookie(tabId,lastId){
+            var cookieEntry = 'LastViewedTransactionProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+            document.cookie = cookieEntry;
+            return true;
+        }
+
+        function handleEnter(itemId) {
+            if (itemId === 'searchText') {
+                var searchValue = dhxToolbar.getValue(itemId);
+                searchSchemes(searchValue);
+            }
+        }
 
         /**
-         * Filter toolbar
+         *
+         * @param searchValue
          */
-        loadSubOrderGrid();
-        return true;
-    }
+        function searchSchemes(searchValue) {
+            searchValue = (searchValue != null) ? searchValue : "";
 
-    function setupModuleContentPane(layout) {
-        layout.cells("a").hideHeader();
-        layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(900);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+            var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
 
-    }
+            dhxLayoutCenter.cells("a").attachURL(url);
+        }
 
-    function loadNoContext() {
+        function setupDashboardTab() {
+            dhxLayoutDashboard = dhxTabbar.cells('dashboardTab').attachLayout("1C");
+            dhxLayoutDashboard.cells("a").hideHeader();
+            dhxLayoutDashboard.cells("a").attachURL("<c:url value="sub_input_sales_dashboard.jsp"/>");
 
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-    }
+        }
 
-    function loadSubOrderGrid() {
-        searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Receipts");
-        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        function setupCashTransactionsTab() {
+            dhxCashTabLayout = dhxTabbar.cells('cashTab').attachLayout("2E");
+            dhxCashTabLayout.cells("a").hideHeader();
+            dhxCashTransactionDataGridView = dhxCashTabLayout.cells("a").attachGrid();
+            setupCashTransactionsGrid();
+            dhxCashTabLayout.cells("b").setText("");
+            dhxCashTransactionLineItemsDataGridView = dhxCashTabLayout.cells("b").attachGrid();
+            setupCashTransactionLineItemsGrid();
+        }
 
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
+        function setupCardTransactionsTab() {
+            dhxAgroCashTabLayout = dhxTabbar.cells('agroCashTab').attachLayout("2E");
+            dhxAgroCashTabLayout.cells("a").hideHeader();
+            dhxAgroCashTransactionDataGridView = dhxAgroCashTabLayout.cells("a").attachGrid();
+            setupAgroCashTransactionsGrid();
+            dhxAgroCashTabLayout.cells("b").setText("");
+            dhxAgroCashTransactionLineItemsDataGridView = dhxAgroCashTabLayout.cells("b").attachGrid();
+            setupAgroCashTransactionLineItemsGrid();
+        }
 
-    function setupToolBar(toolbar) {
+        function setupSchemeTransactionsTab() {
+            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
+            dhxSchemeTabLayout.cells("a").hideHeader();
+            dhxSchemeTransactionDataGridView = dhxSchemeTabLayout.cells("a").attachGrid();
+            setupSchemeTransactionsGrid();
+            dhxSchemeTabLayout.cells("b").setText("");
+            dhxSchemeTransactionLineItemsDataGridView = dhxSchemeTabLayout.cells("b").attachGrid();
+            setupSchemeTransactionLineItemsGrid();
+        }
 
-        stateMap = new Array();
+        function setupCashTransactionsGrid() {
+            dhxCashTransactionDataGridView.preventIECaching(true);
+            dhxCashTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Location,Transaction Type,Total,Cashier,Time,Status");
+            dhxCashTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxCashTransactionDataGridView.setSkin("dhx_skyblue");
+            dhxCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,date,str");
+            dhxCashTransactionDataGridView.setInitWidths("20,200,200,200,110,60,110,120,*");
+            dhxCashTransactionDataGridView.setColAlign("left");
+            dhxCashTransactionDataGridView.init();
+            dhxCashTransactionDataGridView.attachEvent("onRowSelect", doOnCashRowSelected);
+            dhxCashTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
+            dhxCashTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
+            dhxCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${cash}");
 
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
+        }
 
-        var opts = new Array(
+        function setupAgroCashTransactionsGrid() {
+            dhxAgroCashTransactionDataGridView.preventIECaching(true);
+            dhxAgroCashTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Transaction Location,Transaction Type,Payee,Card/Account/Mobile,Total,Cashier,Time,Status");
+            dhxAgroCashTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxAgroCashTransactionDataGridView.setSkin("dhx_skyblue");
+            dhxAgroCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxAgroCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date,str");
+            dhxAgroCashTransactionDataGridView.setInitWidths("20,200,200,200,110,110,150,110,110,120,*");
+            dhxAgroCashTransactionDataGridView.setColAlign("left");
+            dhxAgroCashTransactionDataGridView.init();
+            dhxAgroCashTransactionDataGridView.attachEvent("onRowSelect", doOnAgroCashRowSelected);
+            dhxAgroCashTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
+            dhxAgroCashTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
+            dhxAgroCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${agroCash}");
+
+        }
+
+        function setupSchemeTransactionsGrid() {
+            dhxSchemeTransactionDataGridView.preventIECaching(true);
+            dhxSchemeTransactionDataGridView.setHeader("&nbsp;,Receipt #,Terminal,Retailer,Location,Transaction Type,Scheme,Buyer,Total,Cashier,Time,Status");
+            dhxSchemeTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxSchemeTransactionDataGridView.setSkin("dhx_skyblue");
+            dhxSchemeTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxSchemeTransactionDataGridView.setColSorting("na,str,str,str,int,str,str,str,str,str,date,str,str");
+            dhxSchemeTransactionDataGridView.setInitWidths("20,180,180,250,200,110,180,160,80,160,120,*");
+            dhxSchemeTransactionDataGridView.setColAlign("left");
+            dhxSchemeTransactionDataGridView.init();
+            dhxSchemeTransactionDataGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);
+            dhxSchemeTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
+            dhxSchemeTransactionDataGridView.attachEvent("onXLE", schemeDataLoadingEnded);
+            dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl + "?type=${scheme}");
+
+        }
+
+
+        function schemeDataLoadingEnded(grid_obj) {
+            var schemeColumn = 6;
+            dhxSchemeTransactionDataGridView.groupBy(schemeColumn,["","","","","","","","#title","","","",""]);
+            if (dhxSchemeTransactionDataGridView.getRowsNum() > 20) {
+                dhxSchemeTransactionDataGridView.collapseAllGroups();
+            }
+
+
+        }
+
+        function setupSchemeTransactionLineItemsGrid() {
+            dhxSchemeTransactionLineItemsDataGridView.preventIECaching(true);
+            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
+            dhxSchemeTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
+            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
+            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
+            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
+            dhxSchemeTransactionLineItemsDataGridView.init();
+            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
+            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        }
+
+
+        function setupCashTransactionLineItemsGrid() {
+            dhxCashTransactionLineItemsDataGridView.preventIECaching(true);
+            dhxCashTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Quantity,Unit Price,Total");
+            dhxCashTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxCashTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
+            dhxCashTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro");
+            dhxCashTransactionLineItemsDataGridView.setColSorting("na,str,str,int,int");
+            dhxCashTransactionLineItemsDataGridView.setInitWidths("20,120,80,120,120");
+            dhxCashTransactionLineItemsDataGridView.setColAlign("left");
+            dhxCashTransactionLineItemsDataGridView.init();
+            dhxCashTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
+            dhxCashTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        }
+
+        function setupAgroCashTransactionLineItemsGrid() {
+            dhxAgroCashTransactionLineItemsDataGridView.preventIECaching(true);
+            dhxAgroCashTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Quantity,Unit Price,Total");
+            dhxAgroCashTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxAgroCashTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
+            dhxAgroCashTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro");
+            dhxAgroCashTransactionLineItemsDataGridView.setColSorting("na,str,str,int,int");
+            dhxAgroCashTransactionLineItemsDataGridView.setInitWidths("20,120,80,120,120");
+            dhxAgroCashTransactionLineItemsDataGridView.setColAlign("left");
+            dhxAgroCashTransactionLineItemsDataGridView.init();
+            dhxAgroCashTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
+            dhxAgroCashTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        }
+
+
+        function transactionDataLoadingStarted(grid_obj) {
+        }
+
+        function transactionLineItemDataLoadingStarted(grid_obj) {
+        }
+
+        function cashDataLoadingEnded(grid_obj) {
+            dhxCashTransactionDataGridView.groupBy(groupByLocation);
+            if (dhxCashTransactionDataGridView.getRowsNum() > 20) {
+                dhxCashTransactionDataGridView.collapseAllGroups();
+            }
+
+        }
+
+
+        function agroCashDataLoadingEnded(grid_obj) {
+            dhxAgroCashTransactionDataGridView.groupBy(groupByLocation);
+            if (dhxAgroCashTransactionDataGridView.getRowsNum() > 20) {
+                dhxAgroCashTransactionDataGridView.collapseAllGroups();
+            }
+
+        }
+
+        function transactionLineItemDataLoadingEnded(grid_obj) {
+
+        }
+
+        function doOnCashRowSelected(rowID, cellInd) {
+            var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
+            dhxCashTransactionLineItemsDataGridView.clearAll();
+            dhxCashTransactionLineItemsDataGridView.loadXML(url);
+        }
+
+        function doOnAgroCashRowSelected(rowID, cellInd) {
+            var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
+            dhxAgroCashTransactionLineItemsDataGridView.clearAll();
+            dhxAgroCashTransactionLineItemsDataGridView.loadXML(url);
+        }
+
+        function doOnSchemeRowSelected(rowID, cellInd) {
+            var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
+            dhxSchemeTransactionLineItemsDataGridView.clearAll();
+            dhxSchemeTransactionLineItemsDataGridView.loadXML(url);
+        }
+
+        function refreshTransactionGrids() {
+            /*clear all grids*/
+            dhxCashTransactionDataGridView.clearAll();
+            dhxAgroCashTransactionDataGridView.clearAll();
+            dhxSchemeTransactionDataGridView.clearAll();
+            /*clear all transaction lists*/
+            dhxCashTransactionLineItemsDataGridView.clearAll();
+            dhxAgroCashTransactionLineItemsDataGridView.clearAll();
+            dhxSchemeTransactionLineItemsDataGridView.clearAll();
+            /*now reload*/
+            dhxCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${cash}");
+            dhxAgroCashTransactionDataGridView.loadXML(transactionDataUrl + "?type=${agroCash}");
+            dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl + "?type=${scheme}");
+
+        }
+
+        function setupProcessedTransactionsLayout(layout) {
+            layout.cells("a").hideHeader();
+
+            layout.cells("a").attachURL("<c:url value="/restricted/ism/transactions/processed/sub_processed.jsp"/> ");
+        }
+
+        function setupTransactionHistoryLayout(layout) {
+            layout.cells("a").hideHeader();
+            layout.cells("a").attachURL("<c:url value="/restricted/ism/transactions/history/sub_history.jsp"/> ");
+        }
+
+        function setupToolBar(toolbar) {
+
+            stateMap = new Array();
+
+            stateMap["*"] = "ALL";
+            stateMap["PROVINCE"] = "Provincial";
+            stateMap["LOCATION_TYPE"] = "Location Type";
+            stateMap["AVAILABILITY"] = "Available Stock";
+
+            var opts = new Array(
                 new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
-        );
+                new Array('PROVINCE', 'obj', 'Provincial'),
+                new Array('LOCATION_TYPE', 'obj', 'Location Type'),
+                new Array('AVAILABILITY', 'obj', 'Available Stock')
+            );
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.setSkin('dhx_skyblue');
-        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
+            toolbar.setIconsPath("<c:url value="/images/icons/" />");
+            toolbar.setSkin('dhx_skyblue');
+            toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+            toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
+            toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
+            toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
+            toolbar.disableItem('btnLabel');
 
-        toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for an load');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
+            toolbar.addInput("searchText", 4, "", 200);
+            toolbar.setItemToolTip('btnSearch', 'Search for an load');
+            toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+            toolbar.addSeparator("sep", 5);
 
-        toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
-       /* toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
-                "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
-
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
-
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
+            toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
+            toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
 
-        return true;
-    }
+            toolbar.attachEvent("onClick", onButtonClick);
+            toolbar.attachEvent("onEnter", handleEnter);
 
-    /**
-     *
-     * @param itemId
-     */
-    function handleEnter(itemId) {
-        if (itemId == 'searchText') {
-            var searchValue = dhxToolbar.getValue(itemId);
-            searchOrders(searchValue);
+
+            return true;
         }
-    }
-
-    /**
-     *
-     * @param searchValue
-     */
-    function searchOrders(searchValue) {
-        searchValue = (searchValue != null) ? searchValue : "";
-
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
 
 
-    function onButtonClick(buttonId) {
+        function onButtonClick(buttonId) {
 
-        switch (buttonId) {
-            case 'btnRefresh' :
-            {
-                loadSubOrderGrid();
+            switch (buttonId) {
+
+
+                case 'btnRefresh' : {
+                    refreshTransactionGrids();
+                }
+                    break;
+
+                case 'btnClose' : {
+                    loadNoContext();
+                }
+                    break;
+                default: {
+                    filterText = buttonId;
+                    var searchValue = dhxToolbar.getValue("searchText");
+                    searchSchemes(searchValue);
+                    setFilterMode(stateMap[buttonId]);
+                }
+                    break;
             }
-                break;
-
-            case 'btnCreateReceipt' :
-            {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="purchasesReceiptForm.jsp"/> ");
-            }
-                break;
-
-            case 'btnClose' :
-            {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
-            }
-                break;
-            default:
-            {
-                filterText = buttonId;
-                var searchValue = dhxToolbar.getValue("searchText");
-                searchOrders(searchValue);
-                setFilterMode(stateMap[buttonId]);
-            }
-                break;
         }
-    }
 
-    function displayPrcnDetails(prcnId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewPurchaseDetails.jsp"/>?purchaseId=" + prcnId);
-    }
+    </script>
 
-    function displayPrcnPDF(prcnId){
-        var url = "${persistenceUrl}" + prcnId;
+</head>
+<body onload="setupLayout();">
 
-        dhxLayoutCenter.cells("b").attachURL(url);
-    }
-
-    function setFilterMode(filterMode) {
-        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
-    }
-
-    function moduleProgressOn() {
-        dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
-        dhxLayoutCenter.cells("b").progressOn();
-    }
-
-    function childProgressOn() {
-        dhxLayoutCenter.cells("b").progressOn();
-    }
-
-    function moduleProgressOff() {
-        dhxLayoutCenter.cells("a").progressOff();
-        dhxLayoutCenter.cells("b").progressOff();
-
-    }
-
-    function childProgressOff() {
-        dhxLayoutCenter.cells("b").progressOff();
-
-    }
-
-    function reloadOrderGrid(params) {
-
-
-    }
-
-</script>
-
-<body onload="setupLayout();"></body>
+</body>
 </html>

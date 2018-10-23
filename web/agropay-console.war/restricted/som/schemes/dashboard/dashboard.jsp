@@ -5,6 +5,13 @@
 <div id="chartContainerToday" style="height: 370px; max-width: 920px; margin: 0px auto;"></div>
 <div id="chartContainerWeek" style="height: 370px; max-width: 920px; margin: 0px auto;"></div>
 <div id="chartContainerMonth" style="height: 370px; max-width: 920px; margin: 0px auto;"></div>
+<%
+    String protocol = request.getProtocol();
+    String server = request.getServerName();
+    pageContext.setAttribute("server",server);
+    pageContext.setAttribute("protocol",protocol);
+    System.out.println("server = " + server);
+%>
 <script type="text/javascript">
     /*Today*/
     function loadTodaysData(){
@@ -35,7 +42,7 @@
 
             }
 
-            $.getJSON("http://localhost:8082/api/sales/daily/total",addData);
+            $.getJSON("${protocol}://${server}:8082/api/sales/daily/total",addData);
             /**/
             function onClickMcc(e){todaysMccs();}
             /**/

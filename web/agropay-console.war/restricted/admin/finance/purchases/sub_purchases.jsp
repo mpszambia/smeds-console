@@ -62,7 +62,8 @@
         dhxTabbar.addTab("dashboardTab", "Finance Dashboard", "200px");
         dhxTabbar.addTab("purchasesTab", "Commodity Purchases", "200px");
         dhxTabbar.addTab("inputSalesTab", "Input Sales", "200px");
-        dhxTabbar.addTab("paymentsTab", "Payment Processing", "200px");
+        dhxTabbar.addTab("paymentsTab", "" +
+            "Payment Processing", "200px");
         dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
 
         setUpDashboardTab('dashboardTab', dhxTabbar);

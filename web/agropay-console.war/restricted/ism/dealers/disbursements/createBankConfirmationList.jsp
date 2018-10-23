@@ -458,7 +458,7 @@
 
         function selectAllSatellitePRCNs(ind, obj) {
             if (ind == checkBoxColumn) {//checkBoxColumn
-                if (prcnMasterCheckBoxState) {
+                if (payAllMasterCheckBoxState) {
                     prcnMasterCheckBoxState = false;
                     dhxPRCNDataGridView.setColLabel(checkBoxColumn, "<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
                     updateSatellitePRCNCheckBoxes(0);

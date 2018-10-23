@@ -47,21 +47,24 @@
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            dhxLayoutCenter.cells("a").setWidth(800);
-            setupPaymentScheduleGrid();
+            var width = screen.availWidth*0.25;
+            dhxLayoutCenter.cells("a").setWidth(width);
+            setupPaymentScheduleGrid(-1);
             loadNoContext();
 
         }
 
-        function setupPaymentScheduleGrid() {
-            dhxLayoutCenter.cells("a").setText("Pending Payment Schedules");
+        function setupPaymentScheduleGrid(selectedRetailerId) {
+            dhxLayoutCenter.cells("a").setText("Pending Retailer Sales");
             dhxLayoutCenter.cells("a").showHeader();
-            loadPaymentSchedulesGrid(searchValue);
+            loadPaymentSchedulesGrid(selectedRetailerId,searchValue);
         }
+
 
         function loadNoContext() {
             var contextUrl = '<c:url value="noContext.jsp?moduleIcon=calc.png"/> ';
             dhxLayoutCenter.cells("b").attachURL(contextUrl);
+
         }
 
         function setupToolBar(toolbar) {
@@ -69,7 +72,7 @@
             toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
             toolbar.disableItem("btnSearch");
             toolbar.addInput("searchText", 2, "", 200);
-            toolbar.setItemToolTip('btnSearch', 'Search for a work package');
+            toolbar.setItemToolTip('btnSearch', 'Search for a retailer');
             toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
             toolbar.addSeparator("sep1", 3);
             toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
@@ -80,38 +83,37 @@
         }
 
         function handleEnter(itemId) {
-            if (itemId == 'searchText') {
+            if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
                 loadPaymentSchedulesGrid(searchValue);
             }
         }
 
-        function loadPaymentSchedulesGrid(searchValue) {
-            var gridUrl = "<c:url value="pendingPaymentSchedulesGrid.jsp"/>?searchValue=" + searchValue;
+        function loadPaymentSchedulesGrid(retailerId,searchValue) {
+            var gridUrl = "<c:url value="pendingRetailerPaymentsGrid.jsp"/>?retailerId="+retailerId+"&searchValue=" + searchValue;
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
+            if (buttonId === 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                loadPaymentSchedulesGrid(searchValue);
+                loadPaymentSchedulesGrid(-1,searchValue);
                 loadNoContext();
             }
         }
 
         function moduleProgressOn() {
-//            dhxLayoutCenter.cells("b").progressOn();
             dhxModuleLayout.cells("a").progressOn();
         }
 
         function moduleProgressOff() {
-//            dhxLayoutCenter.cells("b").progressOff();
             dhxModuleLayout.cells("a").progressOff();
         }
 
-        function displayPaymentSchedule(rowId) {
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="produceReceiptPaymentsGrid.jsp"/>?scheduleId=' + rowId);
+        function displayRetailTransactionsGrid(rowId) {
+            var url = '<c:url value="displayRetailTransactionsGrid.jsp"/>?organizationId=' + rowId;
+            dhxLayoutCenter.cells("b").attachURL(url);
         }
 
     </script>

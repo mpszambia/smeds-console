@@ -67,9 +67,10 @@
              */
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-            dhxTabbar.addTab("tab1", "Pending Payments", "130px");
-            dhxTabbar.addTab("tab2", "Disbursements", "130px");
-            dhxTabbar.addTab("tab3", "Payment History", "130px");
+            dhxTabbar.addTab("tab1", "Pending Retail Transactions", "250px");
+            dhxTabbar.addTab("tab2", "Open Payment Transactions", "250px");
+            dhxTabbar.addTab("tab3", "Payment Settlement", "250px");
+            dhxTabbar.addTab("tab4", "Payment History", "250px");
             /**
              * Setting layout for Pending Payment tab
              */
@@ -79,14 +80,19 @@
              * Setting out the payments tab
              */
             dhxProcessedTabLayout = dhxTabbar.cells("tab2").attachLayout("1C");
-            setupApprovedPaymentsTab(dhxProcessedTabLayout);
+            setupOpenPaymentsTab(dhxProcessedTabLayout);
             dhxTabbar.setTabActive('tab2');
+
+            dhxProcessedTabLayout = dhxTabbar.cells("tab3").attachLayout("1C");
+            setupSettlementTab(dhxProcessedTabLayout);
+            dhxTabbar.setTabActive('tab3');
             /**
              * Setting ut the payment history tab
              */
             dhxHistoryTabLayout = dhxTabbar.cells("tab3").attachLayout("1C");
             setupPaymentHistoryTab(dhxHistoryTabLayout);
             dhxTabbar.setTabActive('tab3');
+            dhxTabbar.setTabActive('tab2');
             dhxTabbar.setTabActive('tab1');
 
             setActiveTab(dhxTabbar);
@@ -100,10 +106,16 @@
             layout.cells("a").attachURL("<c:url value="pending/sub_pending.jsp"/> ");
         }
 
-        function setupApprovedPaymentsTab(layout) {
+        function setupOpenPaymentsTab(layout) {
             layout.cells("a").hideHeader();
-            layout.cells("a").attachURL("<c:url value="disbursements/sub_disbursements.jsp"/> ");
+            layout.cells("a").attachURL("<c:url value="open/sub_open.jsp"/> ");
         }
+
+        function setupSettlementTab(layout) {
+            layout.cells("a").hideHeader();
+            layout.cells("a").attachURL("<c:url value="settlement/sub_settlement.jsp"/> ");
+        }
+
 
         function setupPaymentHistoryTab(layout) {
             layout.cells("a").hideHeader();

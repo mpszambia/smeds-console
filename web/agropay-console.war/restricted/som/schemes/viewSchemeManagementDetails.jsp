@@ -159,7 +159,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab(detailsTab, "Details", "60px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "100px");
-        dhxTabbar.addTab(linkagesTab, "Participants", "120px");
+        //dhxTabbar.addTab(linkagesTab, "Participants", "120px");
         dhxTabbar.addTab(locationsTab, "Locations", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
         if(${scheme.isInputPurchaseScheme()}) {
@@ -179,7 +179,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         setUpDetailsTab(detailsTab,dhxTabbar);
         setUpDashboardTab(dashboardTab,dhxTabbar);
-        setUpPartnersTab(linkagesTab,dhxTabbar);
+        //setUpPartnersTab(linkagesTab,dhxTabbar);
         setUpLocationsTab(locationsTab,dhxTabbar);
         if(${scheme.isInputPurchaseScheme()}) {
             setUpInputsTab(inputsTab, dhxTabbar);
@@ -199,7 +199,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive(detailsTab);
         dhxTabbar.setTabActive(dashboardTab);
-        dhxTabbar.setTabActive(linkagesTab);
+        //dhxTabbar.setTabActive(linkagesTab);
         dhxTabbar.setTabActive(locationsTab);
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.setTabActive(inputsTab);

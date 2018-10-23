@@ -134,7 +134,6 @@
             myToolbar.setItemToolTip('btnExcel', 'Export to Excel');
             myToolbar.addSeparator("sep3", 10);
 
-
             myToolbar.attachEvent("onClick", onButtonClick);
 
         }

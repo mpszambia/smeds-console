@@ -47,22 +47,21 @@
             searchValue = "${searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue == "")
-                qString = "<c:url value="pendingPaymentSchedulesData.jsp"/>?searching=false";
-            else
-                qString = "<c:url value="pendingPaymentSchedulesData.jsp"/>?searching=true&searchValue=" + searchValue;
+            if (searchValue == null || searchValue === "") {
+                qString = "<c:url value="openRetailerPaymentsGridData.jsp"/>?searching=false";
+            }else {
+                qString = "<c:url value="openRetailerPaymentsGridData.jsp"/>?searching=true&searchValue=" + searchValue;
+            }
 
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Schedule#,BCL#,Bank,Branch,Approval Status,Date");
+            dhxDataGridView.setHeader("&nbsp;,Retailer,Trans. Count, Total Value");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,120,120,120,120,120,*");
-            dhxDataGridView.setColAlign("left");
-            dhxDataGridView.setColSorting("str");
-            dhxDataGridView.setColSorting("str");
-            dhxDataGridView.enableMultiline(true);
+            dhxDataGridView.setColTypes("img,ro,ro,ro");
+            dhxDataGridView.setInitWidths("20,250,100,100");
+            dhxDataGridView.setColAlign("left,left,center,center");
+            dhxDataGridView.setColSorting("str,str,str,str");
             dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
             dhxDataGridView.setPagingSkin("bricks");
 
@@ -75,22 +74,15 @@
 
 
         function dataLoadingStarted(grid_obj) {
-            //parent is sub_payments.jsp
             parent.moduleProgressOn();
         }
 
         function dataLoadingEnded(grid_obj) {
-            //parent is sub_payments.jsp
             parent.moduleProgressOff();
         }
 
         function doOnRowSelected(rowID, celInd) {
-            displayPaymentSchedule(rowID);
-        }
-
-        function displayPaymentSchedule(scheduleId) {
-            //parent is sub_payments.jsp
-            parent.displayPaymentSchedule(scheduleId);
+            parent.displayPaymentVoucherForm(rowID);
         }
     </script>
 

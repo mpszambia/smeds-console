@@ -56,6 +56,7 @@
                 " WHERE rt.`status` = '"+ GlobalTransactionStatus.PENDING.getStatus()+"' " +
                 " AND rt.`locationId` = l.`locationId` " +
                 " AND rt.saleType = 'SCHEME' " +
+                " AND DATE(rt.creationTime) < DATE(NOW()-INTERVAL 1 DAY) " +
                 " AND o.`organizationId` = l.`parentOrganizationId` " ;
 
 

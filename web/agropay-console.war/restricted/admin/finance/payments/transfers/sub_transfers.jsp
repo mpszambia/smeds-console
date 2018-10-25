@@ -57,6 +57,8 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+
 
     <script type="text/javascript">
         var dhxInputVouchersDataGrid;
@@ -79,7 +81,6 @@
             }
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
-            //dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Retailer,Total Value");
             dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
@@ -169,6 +170,11 @@
             toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
             toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
 
+            toolbar.addSeparator("sep2", 5);
+            toolbar.addButton('btnExcel', 6, "Export", "query-download.png","query-download.png");
+            toolbar.setItemToolTip('btnExcel', 'Export to Excel');
+            toolbar.addSeparator("sep3", 7);
+
             toolbar.attachEvent("onClick", onButtonClick);
             toolbar.attachEvent("onEnter", handleEnter);
         }
@@ -184,10 +190,41 @@
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnRefresh') {
-                searchValue = '';
-                dhxToolbar.setValue('searchText', '');
-                loadRetailersGrid(-1,searchValue);
-                loadNoContext();
+
+            }
+
+            switch (buttonId) {
+
+
+                case 'btnRefresh' : {
+                    searchValue = '';
+                    dhxToolbar.setValue('searchText', '');
+                    loadRetailersGrid(-1,searchValue);
+                    loadNoContext();
+                }
+                    break;
+
+                case 'btnExcel' : {
+                    exportToExcel(dhxInputVouchersDataGrid);
+                }
+                    break;
+
+                default: {
+                    filterText = buttonId;
+                    var searchValue = dhxToolbar.getValue("searchText");
+                    searchSchemes(searchValue);
+                    setFilterMode(stateMap[buttonId]);
+                }
+                    break;
+            }
+        }
+
+
+        function exportToExcel(grid) {
+            if(grid) {
+                var count = grid.getRowsNum();
+                if (count > 0)
+                    grid.toExcel('/XML2Excel/generate', 'color');
             }
         }
 

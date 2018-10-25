@@ -282,14 +282,13 @@
             //grid_obj.groupBy(schemeColumn,["","","","","","","#title","","","",""]);
             grid_obj.forEachRow(function(id){
                 var schemeAmount =   grid_obj.cells(id,available).getValue();
-                if(schemeAmount< 0) {
+                if(schemeAmount < 0) {
                     var cell = grid_obj.cells(id, checkBoxColumn);
                     cell.setDisabled(true);
                     grid_obj.cells(id,available).setTextColor('red');
-                    grid_obj.cells(id,spent).setTextColor('green');
+                    grid_obj.cells(id,spent).setTextColor('red');
                 }else{
                     grid_obj.cells(id,available).setTextColor('green');
-                    grid_obj.cells(id,spent).setTextColor('red');
                 }
             });
 

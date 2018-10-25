@@ -1,18 +1,20 @@
+<%@ page import="com.mps.security.data.views.User" %>
 <%--
-  Created by IntelliJ IDEA.
-  User: marcus.achiume
-  Date: Aug 21, 2012
-  Time: 2:59:35 PM
-  To change this template use File | Settings | File Templates.
- --%>
+ Created by IntelliJ IDEA.
+ User: marcus.achiume
+ Date: Aug 21, 2012
+ Time: 4:21:41 PM
+ To change this template use File | Settings | File Templates.
+--%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="util" uri="mps-util" %>
 
 <util:noCache/>
 
-
 <%
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
     String searchValue = "";
     searchValue = request.getParameter("searchValue");
     searchValue = (searchValue != null) ? searchValue : "";
@@ -21,7 +23,7 @@
 
 <html>
 <head>
-    <title>Submissions Grid</title>
+    <title>beneficiaries Grid</title>
 
     <link rel="stylesheet" type="text/css" href="<c:url value="/css/applicationStyle.css"/>">
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
@@ -43,23 +45,23 @@
         var recordsPerPage = 50;
         var pagesToDisplay = 10;
 
-        function setupPaymentSchedulesGrid() {
+        function setupSubmissionsGrid() {
             searchValue = "${searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue == "") {
-                qString = "<c:url value="paymentSchedulesData.jsp"/>?searching=false";
-            } else {
-                qString = "<c:url value="paymentSchedulesData.jsp"/>?searching=true&searchValue=" + searchValue;
-            }
+            if (searchValue == null || searchValue == "")
+                qString = "<c:url value="beneficiariesData.jsp"/>?packageId=${param.packageId}&districtId=${param.districtId}&searching=false";
+            else
+                qString = "<c:url value="beneficiariesData.jsp"/>?packageId=${param.packageId}&districtId=${param.districtId}&searching=true&searchValue=" + searchValue;
 
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Schedule#,BCL#,Bank,Branch,Status,Date");
+            dhxDataGridView.setHeader("Name,NRC,PhoneNumber,Total Amount");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,120,120,120,120,120,*");
+            dhxDataGridView.setColTypes("ro,ro,ro,ro");
+            dhxDataGridView.setInitWidths("*,*,*,*");
+
             dhxDataGridView.setColAlign("left");
             dhxDataGridView.setColSorting("str");
             dhxDataGridView.setColSorting("str");
@@ -71,37 +73,37 @@
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            dhxDataGridView.loadXML(qString);
+            //dhxDataGridView.loadXML(qString);
         }
 
 
         function dataLoadingStarted(grid_obj) {
-            //parent is sub_payments.jsp
+            //parent is viewSubmission.jsp
             parent.moduleProgressOn();
         }
 
         function dataLoadingEnded(grid_obj) {
-            //parent is sub_payments.jsp
+            //parent is viewSubmission.jsp
             parent.moduleProgressOff();
         }
 
         function doOnRowSelected(rowID, celInd) {
-            displayPaymentSchedule(rowID);
+            displayBeneficiary(rowID);
         }
 
-        function displayPaymentSchedule(packageId) {
-            //parent is sub_payments.jsp
-            parent.displayPaymentSchedule(packageId);
+        function displayBeneficiary(beneficiaryId) {
+            //parent is viewSubmission.jsp
+            //parent.displayBeneficiary(beneficiaryId);
         }
     </script>
 
 </head>
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
-<div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0;"></div>
+<div id="gridbox" style="width:100%;height:247px;background-color:white;margin:0;padding:0;"></div>
 <div id="recinfoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupPaymentSchedulesGrid();
+    setupSubmissionsGrid();
 </script>
 
 </body>

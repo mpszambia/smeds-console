@@ -10,7 +10,6 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.TransactionPlatform" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.CharacterMasker" %>
 <%@ page import="org.apache.commons.lang3.StringUtils" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -31,7 +30,7 @@
     PreparedStatement beneficiaryPreparedStatement = null;
     ResultSet customerResultSet = null;
     String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
-    String beneficiaryQuery = "Select firstName,lastName from beneficiaries where beneficiaryId = ? ";
+    String beneficiaryQuery = "Select firstName,lastName,nrc from beneficiaries where beneficiaryId = ? ";
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
@@ -44,7 +43,6 @@
     CharacterMasker characterMasker = new CharacterMasker();
 
     String status = request.getParameter("status");
-    System.out.println("status = " + status);
     String type = request.getParameter("type");
     String organizationId = request.getParameter("organizationId");
 
@@ -113,7 +111,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
         long transactionId, qty, payeeId;
-        String cashierLast, cashierFirst, first = null, last = null, card, receiptNumber, locationName, terminalId, schemeName;
+        String cashierLast, cashierFirst, first = null, last = null,nrc, card, receiptNumber, organizationName, terminalId, schemeName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -124,9 +122,10 @@
             transactionId = resultSet.getLong("transactionId");
             payeeId = resultSet.getLong("payeeId");
             receiptNumber = resultSet.getString("receiptNumber");
-            locationName = resultSet.getString("locationName");
+            organizationName = resultSet.getString("organizationName");
             terminalId = resultSet.getString("terminalId");
             card = resultSet.getString("account");
+            nrc = "-";
             if (terminalId.contains(TransactionPlatform.STORE.getType())) {
                 customerPreparedStatement.setLong(1, payeeId);
                 customerResultSet = customerPreparedStatement.executeQuery();
@@ -137,7 +136,7 @@
                 }
                 terminalId = TransactionPlatform.STORE.getReadableValue();
                 card = StringUtils.leftPad(card, 5, "0");
-                locationName = "Online Store";
+                organizationName = "Online Store";
             } else {
 
                 beneficiaryPreparedStatement.setLong(1, payeeId);
@@ -146,6 +145,7 @@
                     //the payeeId is not a beneficiary, but a web customer
                     first = customerResultSet.getString("firstName");
                     last = customerResultSet.getString("lastName");
+                    nrc = customerResultSet.getString("nrc");
                 }
                 if (!Objects.equals(card, "UNKNOWN")) {
                     card = characterMasker.maskString(4, card, 4, '*');
@@ -160,7 +160,7 @@
             currentStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
             int checked = 0;
-            if (globalTransactionStatus == GlobalTransactionStatus.PROCESSED) {
+            if (globalTransactionStatus == GlobalTransactionStatus.VOUCHERED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else if(globalTransactionStatus == GlobalTransactionStatus.OPEN){
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
@@ -179,7 +179,7 @@
             out.println(terminalId);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(retailTransactionType.getReadableValue());
@@ -202,9 +202,13 @@
                 out.println("<cell>");
                 out.println(first + " " + last);
                 out.println("</cell>");
+                out.println("<cell>");
+                out.println(nrc);
+                out.println("</cell>");
             }
             out.println("<cell>");
-            out.println("K"+CurrencyFormatter.format(transactionTotal, true));
+            //out.println("K"+CurrencyFormatter.format(transactionTotal, true));
+            out.println(transactionTotal);
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));

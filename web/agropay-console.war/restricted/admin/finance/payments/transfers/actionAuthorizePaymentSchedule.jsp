@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BankPaymentScheduleResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ taglib prefix="util" uri="mps-util" %>
 <%--
  Created by IntelliJ IDEA.
@@ -19,11 +20,14 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long scheduleId = Long.valueOf(request.getParameter("scheduleId"));
         BankPaymentScheduleResource bankPaymentScheduleResource = ConsoleApplicationCore.getInstance().getBankPaymentScheduleResource();
-        bankPaymentScheduleResource.scheduleForDisbursement(scheduleId, currentUser.getUserId());
-
-        output = "0|Payments scheduled for disbursement.";
-
-
+        RestResponse<Long> restResponse = bankPaymentScheduleResource.approvalGranted(scheduleId,currentUser.getUserId());
+        if(restResponse.isSuccess())
+        {
+            output = "0|Payment Schedule Authorized.";
+        }
+        else{
+            output = "4|"+restResponse.getMessage();
+        }
     } catch (Exception ex) {
         output = "-4|Internal server error.";
         ex.printStackTrace();

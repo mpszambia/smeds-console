@@ -256,16 +256,16 @@
         var  payAllMasterCheckBoxChecked;
         function setupSchemeTransactionsGrid() {
             dhxSchemeTransactionDataGrid.preventIECaching(true);
-            dhxSchemeTransactionDataGrid.setHeader("&nbsp;,Receipt #,Terminal,Location,Total,Buyer,NRC,Scheme,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>Pay All");
+            dhxSchemeTransactionDataGrid.setHeader("&nbsp;,Receipt #,Terminal,Location,Total,Buyer,NRC,Scheme,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxSchemeTransactionDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeTransactionDataGrid.setSkin("dhx_skyblue");
             dhxSchemeTransactionDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ch");
             dhxSchemeTransactionDataGrid.setColSorting("na,str,str,int,str,str,str,str,str,date,str");
-            dhxSchemeTransactionDataGrid.setInitWidths("20,120,120,180,80,200,110,160,120,80");
+            dhxSchemeTransactionDataGrid.setInitWidths("20,120,120,180,80,200,110,160,120,30");
             dhxSchemeTransactionDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,center");
             dhxSchemeTransactionDataGrid.init();
             dhxSchemeTransactionDataGrid.enableAlterCss("even","uneven");
-            dhxSchemeTransactionDataGrid.attachEvent("onHeaderClick", selectAllSchemeTransactions);
+            //dhxSchemeTransactionDataGrid.attachEvent("onHeaderClick", selectAllSchemeTransactions);
             dhxSchemeTransactionDataGrid.attachEvent("onCheck", doOnTransactionClick);
             dhxSchemeTransactionDataGrid.attachEvent("onRowSelect", doOnSchemeRowSelected);
             dhxSchemeTransactionDataGrid.attachEvent("onXLS", transactionDataLoadingStarted);
@@ -490,11 +490,11 @@
             toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
             toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-            toolbar.addSeparator("sep2", 7);
+           /* toolbar.addSeparator("sep2", 7);
             toolbar.addButton('btnExcel', 8, "Export", "query-download.png","query-download.png");
             toolbar.setItemToolTip('btnExcel', 'Export to Excel');
             toolbar.addSeparator("sep3", 9);
-
+*/
 
 
             toolbar.attachEvent("onClick", onButtonClick);
@@ -536,7 +536,7 @@
             }else{
                 status = '${pending}';
             }
-            var url = "<c:url value="../../actions/actionUpdateTransactionStatus.jsp"/>?transactionId="+transactionId+"&status="+status;
+            var url = "<c:url value="../../actions/actionUpdateRetailTransactionStatus.jsp"/>?transactionId="+transactionId+"&status="+status;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {

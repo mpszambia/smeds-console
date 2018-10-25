@@ -50,25 +50,26 @@
 
         connection = DatabaseConnector.getConnection();
 
-        String paymentScheduleQuery = "SELECT DISTINCT(l.locationId),o.organizationId, o.`organizationName` AS retailer," +
-                " COUNT(rt.`receiptNumber`) AS tranx, SUM(rt.`transactionTotal`) AS amt " +
-                " FROM retail_transactions rt, locations l, organizations o " +
-                " WHERE rt.`status` = '"+ GlobalTransactionStatus.OPEN.getStatus()+"' " +
-                " AND rt.`locationId` = l.`locationId` " +
-                " AND rt.saleType = 'SCHEME' " +
-                " AND o.`organizationId` = l.`parentOrganizationId` " ;
+
+        String voucherQuery = " SELECT pv.*, o.`organizationName` as retailer, o.organizationId " +
+                " FROM payment_vouchers pv, organizations o " +
+                " WHERE pv.`voucherType` = 'INPUT_PAYMENT_VOUCHER' " +
+                " AND pv.`payeeType` = 'ENTITY' " +
+                " AND pv.`voucherId` IN (SELECT rt.`paymentVoucherId` " +
+                " FROM retail_transactions rt WHERE rt.`status` = '"+GlobalTransactionStatus.VOUCHERED+"') " +
+                " AND o.`organizationId` = pv.`payeeId` " ;
 
 
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if(searchValue.length()>0) {
-            paymentScheduleQuery += " AND ( retailer LIKE '%" + searchValue + "%' ) ";
+            voucherQuery += " AND ( retailer LIKE '%" + searchValue + "%' ) ";
         }
-        paymentScheduleQuery +=    " GROUP BY retailer ORDER BY tranx DESC  ";
+        voucherQuery +=  " ORDER BY pv.voucherId ASC  ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
-            String sqlCount = "SELECT COUNT(*) AS cnt FROM (" + paymentScheduleQuery + ") AS tbl";
+            String sqlCount = "SELECT COUNT(*) AS cnt FROM (" + voucherQuery + ") AS tbl";
             statement = connection.createStatement();
             resultSet = statement.executeQuery(sqlCount);
             resultSet.next();
@@ -78,16 +79,16 @@
             totalCount = "";
         }
 
-        paymentScheduleQuery += " LIMIT " + posStart + "," + count;
+        voucherQuery += " LIMIT " + posStart + "," + count;
 
         // Execute the query
 
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(paymentScheduleQuery);
+        resultSet = statement.executeQuery(voucherQuery);
 
         int tranx;
-        long organizationId;
-        String organizationName;
+        long organizationId,voucherId;
+        String organizationName,voucherCode;
         double amt = 0;
 
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
@@ -95,22 +96,24 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
+            voucherId = resultSet.getLong("voucherId");
             organizationId = resultSet.getLong("organizationId");
             organizationName = resultSet.getString("retailer");
-            tranx = resultSet.getInt("tranx");
-            amt = resultSet.getDouble("amt");
+            voucherCode = resultSet.getString("voucherCode");
+            amt = resultSet.getDouble("totalValue");
 
-            img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            out.println("<row id='" + organizationId + "'>");
+            img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+            out.println("<row id='" + voucherId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
-            out.println(organizationName);
+            out.println(voucherCode);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(tranx);
+            out.println(organizationName);
             out.println("</cell>");
 
             out.println("<cell>");

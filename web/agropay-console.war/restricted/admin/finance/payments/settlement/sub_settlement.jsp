@@ -8,6 +8,21 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="util" uri="mps-util" %>
+<%
+    String searchValue = "";
+    String retailer = "";
+    Long retailerId = -1L;
+    searchValue = request.getParameter("searchValue");
+    retailer = request.getParameter("retailerId");
+    if(retailer==null){
+        retailer = "-1";
+    }else{
+        retailerId = Long.valueOf(retailer);
+    }
+    searchValue = (searchValue != null) ? searchValue : "";
+    pageContext.setAttribute("searchValue", searchValue);
+    pageContext.setAttribute("retailerId", retailerId);
+%>
 
 <util:noCache/>
 <html>
@@ -31,11 +46,88 @@
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+
     <script type="text/javascript">
-        var dhxModuleLayout,dhxLayoutCenter;
+        var dhxInputVouchersDataGrid;
+        var recordsPerPage = 50;
+        var pagesToDisplay = 10;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
+        var selectedRetailer = -1;
+
+        function setupPaymentSchedulesGrid() {
+            searchValue = "${searchValue}";
+            var qString;
+
+            if (searchValue == null || searchValue === "") {
+                qString = "<c:url value="sub_settlement_vouchered_data.jsp"/>?searching=false";
+            }else {
+                qString = "<c:url value="sub_settlement_vouchered_data.jsp"/>?searching=true&searchValue=" + searchValue;
+            }
+
+            dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
+            //dhxDataGridView = new dhtmlXGridObject('gridbox');
+            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Retailer,Total Value");
+            dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
+            dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro");
+            dhxInputVouchersDataGrid.setInitWidths("20,100,250,100");
+            dhxInputVouchersDataGrid.setColAlign("left,left,left,center");
+            dhxInputVouchersDataGrid.setColSorting("str,str,str,str");
+            dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            dhxInputVouchersDataGrid.setPagingSkin("bricks");
+
+            dhxInputVouchersDataGrid.init();
+            dhxInputVouchersDataGrid.attachEvent("onRowSelect", doOnRowSelected);
+            dhxInputVouchersDataGrid.attachEvent("onXLS", dataLoadingStarted);
+            dhxInputVouchersDataGrid.attachEvent("onXLE", dataLoadingEnded);
+            dhxInputVouchersDataGrid.loadXML(qString);
+        }
+
+
+        function dataLoadingStarted(grid_obj) {
+            parent.moduleProgressOn();
+        }
+
+        function dataLoadingEnded(grid_obj) {
+            parent.moduleProgressOff();
+            if(selectedRetailer > 0){
+                dhxInputVouchersDataGrid.selectRowById(selectedRetailer);
+            }
+
+        }
+
+        function doOnRowSelected(rowID, celInd) {
+            displayVoucherManagementPane(rowID);
+        }
+
+        function loadRetailersGrid(retailerId,searchValue){
+            selectedRetailer = retailerId;
+            var qString;
+            if (searchValue == null || searchValue === "") {
+                qString = "<c:url value="sub_settlement_vouchered_data.jsp"/>?searching=false";
+            }else {
+                qString = "<c:url value="sub_settlement_vouchered_data.jsp"/>?searching=true&searchValue=" + searchValue;
+            }
+            dhxInputVouchersDataGrid.clearAll();
+            dhxInputVouchersDataGrid.loadXML(qString);
+
+        }
+
+
 
         function setupLayout() {
 
@@ -47,17 +139,19 @@
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            dhxLayoutCenter.cells("a").setWidth(800);
+            var width = screen.availWidth*0.25;
+            dhxLayoutCenter.cells("a").setWidth(width);
             setupPaymentScheduleGrid();
             loadNoContext();
 
         }
 
         function setupPaymentScheduleGrid() {
-            dhxLayoutCenter.cells("a").setText("Pending Payment Schedules");
+            dhxLayoutCenter.cells("a").setText("Open Retailer Sales");
             dhxLayoutCenter.cells("a").showHeader();
-            loadPaymentSchedulesGrid(searchValue);
         }
+
+
 
         function loadNoContext() {
             var contextUrl = '<c:url value="noContext.jsp?moduleIcon=calc.png"/> ';
@@ -69,7 +163,7 @@
             toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
             toolbar.disableItem("btnSearch");
             toolbar.addInput("searchText", 2, "", 200);
-            toolbar.setItemToolTip('btnSearch', 'Search for a work package');
+            toolbar.setItemToolTip('btnSearch', 'Search for a retailer');
             toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
             toolbar.addSeparator("sep1", 3);
             toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
@@ -82,42 +176,46 @@
         function handleEnter(itemId) {
             if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
-                loadPaymentSchedulesGrid(searchValue);
+
             }
         }
 
-        function loadPaymentSchedulesGrid(searchValue) {
-            var gridUrl = "<c:url value="pendingPaymentSchedulesGrid.jsp"/>?searchValue=" + searchValue;
-            dhxLayoutCenter.cells("a").attachURL(gridUrl);
-        }
+
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                loadPaymentSchedulesGrid(searchValue);
+                loadRetailersGrid(-1,searchValue);
                 loadNoContext();
             }
         }
 
+
+
+
         function moduleProgressOn() {
-//            dhxLayoutCenter.cells("b").progressOn();
             dhxModuleLayout.cells("a").progressOn();
         }
 
         function moduleProgressOff() {
-//            dhxLayoutCenter.cells("b").progressOff();
             dhxModuleLayout.cells("a").progressOff();
         }
 
-        function displayPaymentSchedule(rowId) {
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="produceReceiptPaymentsGrid.jsp"/>?scheduleId=' + rowId);
+        function displayVoucherManagementPane(rowId) {
+            var url = '<c:url value="displayInputVoucherLayout.jsp"/>?voucherId=' + rowId;
+            dhxLayoutCenter.cells("b").attachURL(url);
         }
 
     </script>
 
 </head>
-<body onload="setupLayout();">
-
+<body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
+<div id="recinfoArea"></div>
+<div id="pagingArea"></div>
+<script type="text/javascript">
+    setupLayout();
+    setupPaymentSchedulesGrid();
+</script>
 </body>
 </html>

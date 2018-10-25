@@ -8,6 +8,21 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="util" uri="mps-util" %>
+<%
+    String searchValue = "";
+    String retailer = "";
+    Long retailerId = -1L;
+    searchValue = request.getParameter("searchValue");
+    retailer = request.getParameter("retailerId");
+    if(retailer==null){
+        retailer = "-1";
+    }else{
+        retailerId = Long.valueOf(retailer);
+    }
+    searchValue = (searchValue != null) ? searchValue : "";
+    pageContext.setAttribute("searchValue", searchValue);
+    pageContext.setAttribute("retailerId", retailerId);
+%>
 
 <util:noCache/>
 <html>
@@ -31,11 +46,88 @@
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+
     <script type="text/javascript">
+        var dhxDataGridView;
+        var recordsPerPage = 50;
+        var pagesToDisplay = 10;
         var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
+        var selectedRetailer = -1;
+
+        function setupPaymentSchedulesGrid() {
+            searchValue = "${searchValue}";
+            var qString;
+
+            if (searchValue == null || searchValue === "") {
+                qString = "<c:url value="retrieveOpenRetailTransactionsData.jsp"/>?searching=false";
+            }else {
+                qString = "<c:url value="retrieveOpenRetailTransactionsData.jsp"/>?searching=true&searchValue=" + searchValue;
+            }
+
+            dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
+            //dhxDataGridView = new dhtmlXGridObject('gridbox');
+            dhxDataGridView.setHeader("&nbsp;,Retailer,Trans. Count, Total Value");
+            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDataGridView.setSkin("dhx_skyblue");
+            dhxDataGridView.setColTypes("img,ro,ro,ro");
+            dhxDataGridView.setInitWidths("20,250,100,100");
+            dhxDataGridView.setColAlign("left,left,center,center");
+            dhxDataGridView.setColSorting("str,str,str,str");
+            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            dhxDataGridView.setPagingSkin("bricks");
+
+            dhxDataGridView.init();
+            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxDataGridView.loadXML(qString);
+        }
+
+
+        function dataLoadingStarted(grid_obj) {
+            parent.moduleProgressOn();
+        }
+
+        function dataLoadingEnded(grid_obj) {
+            parent.moduleProgressOff();
+            if(selectedRetailer > 0){
+                dhxDataGridView.selectRowById(selectedRetailer);
+            }
+
+        }
+
+        function doOnRowSelected(rowID, celInd) {
+            displayVoucherManagementPane(rowID);
+        }
+
+        function loadRetailersGrid(retailerId,searchValue){
+            selectedRetailer = retailerId;
+            var qString;
+            if (searchValue == null || searchValue === "") {
+                qString = "<c:url value="retrieveOpenRetailTransactionsData.jsp"/>?searching=false";
+            }else {
+                qString = "<c:url value="retrieveOpenRetailTransactionsData.jsp"/>?searching=true&searchValue=" + searchValue;
+            }
+            dhxDataGridView.clearAll();
+            dhxDataGridView.loadXML(qString);
+
+        }
+
+
 
         function setupLayout() {
 
@@ -57,8 +149,9 @@
         function setupPaymentScheduleGrid() {
             dhxLayoutCenter.cells("a").setText("Open Retailer Sales");
             dhxLayoutCenter.cells("a").showHeader();
-            loadPaymentSchedulesGrid(searchValue);
         }
+
+
 
         function loadNoContext() {
             var contextUrl = '<c:url value="noContext.jsp?moduleIcon=calc.png"/> ';
@@ -83,23 +176,23 @@
         function handleEnter(itemId) {
             if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
-                loadPaymentSchedulesGrid(searchValue);
+
             }
         }
 
-        function loadPaymentSchedulesGrid(searchValue) {
-            var gridUrl = "<c:url value="openRetailerPaymentsGrid.jsp"/>?searchValue=" + searchValue;
-            dhxLayoutCenter.cells("a").attachURL(gridUrl);
-        }
+
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                loadPaymentSchedulesGrid(searchValue);
+                loadRetailersGrid(-1,searchValue);
                 loadNoContext();
             }
         }
+
+
+
 
         function moduleProgressOn() {
             dhxModuleLayout.cells("a").progressOn();
@@ -109,15 +202,20 @@
             dhxModuleLayout.cells("a").progressOff();
         }
 
-        function displayPaymentVoucherForm(rowId) {
-            var url = '<c:url value="displayRetailTransactionsGrid.jsp"/>?organizationId=' + rowId;
+        function displayVoucherManagementPane(rowId) {
+            var url = '<c:url value="displayOpenTransactionsGrid.jsp"/>?organizationId=' + rowId;
             dhxLayoutCenter.cells("b").attachURL(url);
         }
 
     </script>
 
 </head>
-<body onload="setupLayout();">
-
+<body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
+<div id="recinfoArea"></div>
+<div id="pagingArea"></div>
+<script type="text/javascript">
+    setupLayout();
+    setupPaymentSchedulesGrid();
+</script>
 </body>
 </html>

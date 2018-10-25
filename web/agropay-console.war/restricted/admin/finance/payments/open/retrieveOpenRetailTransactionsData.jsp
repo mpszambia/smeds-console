@@ -1,12 +1,14 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="org.hibernate.Session" %>
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
-<%@ page import="java.text.SimpleDateFormat" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -21,7 +23,7 @@
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
-    response.addHeader("Pragma","no-cache");
+    response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
     Session hbmSession = null;
@@ -48,17 +50,21 @@
 
         connection = DatabaseConnector.getConnection();
 
-        String paymentScheduleQuery = "SELECT bps.scheduleId, bps.scheduleCode,bps.creationTime, bps.paymentScheduleStatus, bcl.bclCode, o.organizationCode, l.locationName " +
-                " FROM bank_payment_schedules bps, bank_confirmation_lists bcl, organizations o, locations l " +
-                " WHERE bps.sourceBclId = bcl.bclId " +
-                " AND l.parentOrganizationId = o.organizationId " +
-                " AND bps.paymentScheduleStatus <> '" +DualControlStatus.PROCESSED.getStatus()+"'"+
-                " AND l.locationId = bps.disbursementBranchId ";
-        String orderBy = "ORDER BY scheduleCode DESC ";
+        String paymentScheduleQuery = "SELECT DISTINCT(l.locationId),o.organizationId, o.`organizationName` AS retailer," +
+                " COUNT(rt.`receiptNumber`) AS tranx, SUM(rt.`transactionTotal`) AS amt " +
+                " FROM retail_transactions rt, locations l, organizations o " +
+                " WHERE rt.`status` IN ('"+ GlobalTransactionStatus.OPEN.getStatus()+"','"+GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus()+"') " +
+                " AND rt.`locationId` = l.`locationId` " +
+                " AND rt.saleType = 'SCHEME' " +
+                " AND o.`organizationId` = l.`parentOrganizationId` " ;
+
 
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
-        paymentScheduleQuery += " AND (bps.scheduleCode LIKE '%" + searchValue + "%' ) ";
+        if(searchValue.length()>0) {
+            paymentScheduleQuery += " AND ( retailer LIKE '%" + searchValue + "%' ) ";
+        }
+        paymentScheduleQuery +=    " GROUP BY retailer ORDER BY tranx DESC  ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -72,78 +78,51 @@
             totalCount = "";
         }
 
-        paymentScheduleQuery += orderBy;
         paymentScheduleQuery += " LIMIT " + posStart + "," + count;
 
         // Execute the query
 
         statement = connection.createStatement();
         resultSet = statement.executeQuery(paymentScheduleQuery);
-        int state;
-        long scheduleId;
-        String scheduleCode,bankName,branchName,bclCode,img;
-        DualControlStatus paymentScheduleStatus;
-        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy HH:mm");
-        Timestamp creationDate;
-        String contextPath = application.getContextPath();
-        NumberFormat numberFormat = new DecimalFormat("###,##0.##");
 
+        int tranx;
+        long organizationId;
+        String organizationName;
+        double amt = 0;
+
+        NumberFormat numberFormat = new DecimalFormat("###,##0.##");
+        String contextPath = application.getContextPath();
+        String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            scheduleId = resultSet.getLong("scheduleId");
-            scheduleCode = resultSet.getString("scheduleCode");
-            paymentScheduleStatus = DualControlStatus.resolve(resultSet.getString("paymentScheduleStatus"));
-            bclCode = resultSet.getString("bclCode");
-            bankName = resultSet.getString("organizationCode");
-            branchName = resultSet.getString("locationName");
-            creationDate = resultSet.getTimestamp("bps.creationTime");
+            organizationId = resultSet.getLong("organizationId");
+            organizationName = resultSet.getString("retailer");
+            tranx = resultSet.getInt("tranx");
+            amt = resultSet.getDouble("amt");
 
-            if (paymentScheduleStatus==DualControlStatus.PROCESSED) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-            }
-
-
-            out.println("<row id='" + scheduleId + "'>");
-
+            img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+            out.println("<row id='" + organizationId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
-
             out.println("<cell>");
-            out.println(scheduleCode);
+            out.println(organizationName);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(bclCode);
+            out.println(tranx);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(bankName);
+            out.println("K"+numberFormat.format(amt));
             out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(branchName);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(paymentScheduleStatus.getReadableValue());
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(sdf.format(creationDate));
-            out.println("</cell>");
-
             out.println("</row>");
         }
 
         out.write("</rows>");
-    }
-    catch (Exception ex) {
+    } catch (Exception ex) {
         ex.printStackTrace();
-    }
-    finally {
+    } finally {
 
         try {
             if (resultSet != null)
@@ -152,8 +131,6 @@
                 statement.close();
             if (connection != null)
                 connection.close();
-            if (hbmSession != null)
-                hbmSession.close();
         } catch (SQLException sqe) {
             sqe.printStackTrace();
         }

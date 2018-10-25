@@ -52,7 +52,8 @@
 
     <script type="text/javascript">
         var dhxTabbar;
-        var dhxModuleLayout, dhxLayoutCenter, dhxPendingTabLayout, dhxProcessedTabLayout, dhxHistoryTabLayout;
+        var dhxModuleLayout, dhxLayoutCenter,
+            dhxPendingTabLayout,dhxSettlementTabLayout,dhxVoucherTabLayout, dhxProcessedTabLayout, dhxHistoryTabLayout;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -67,10 +68,11 @@
              */
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-            dhxTabbar.addTab("tab1", "Pending Retail Transactions", "250px");
-            dhxTabbar.addTab("tab2", "Open Payment Transactions", "250px");
-            dhxTabbar.addTab("tab3", "Payment Settlement", "250px");
-            dhxTabbar.addTab("tab4", "Payment History", "250px");
+            dhxTabbar.addTab("tab1", "Pending Transactions", "250px");
+            dhxTabbar.addTab("tab2", "Open Transactions", "250px");
+            dhxTabbar.addTab("tab3", "Settlement Transactions", "250px");
+            dhxTabbar.addTab("tab4", "Bank Transfers", "250px");
+            dhxTabbar.addTab("tab5", "Payment History", "250px");
             /**
              * Setting layout for Pending Payment tab
              */
@@ -83,14 +85,22 @@
             setupOpenPaymentsTab(dhxProcessedTabLayout);
             dhxTabbar.setTabActive('tab2');
 
-            dhxProcessedTabLayout = dhxTabbar.cells("tab3").attachLayout("1C");
-            setupSettlementTab(dhxProcessedTabLayout);
+            dhxSettlementTabLayout = dhxTabbar.cells("tab3").attachLayout("1C");
+            setupSettlementTab(dhxSettlementTabLayout);
             dhxTabbar.setTabActive('tab3');
+
+            dhxVoucherTabLayout = dhxTabbar.cells("tab4").attachLayout("1C");
+            setupBankTransfersTab(dhxVoucherTabLayout);
+            dhxTabbar.setTabActive('tab4');
             /**
              * Setting ut the payment history tab
              */
-            dhxHistoryTabLayout = dhxTabbar.cells("tab3").attachLayout("1C");
+            dhxHistoryTabLayout = dhxTabbar.cells("tab5").attachLayout("1C");
             setupPaymentHistoryTab(dhxHistoryTabLayout);
+
+
+
+            dhxTabbar.setTabActive('tab4');
             dhxTabbar.setTabActive('tab3');
             dhxTabbar.setTabActive('tab2');
             dhxTabbar.setTabActive('tab1');
@@ -116,6 +126,13 @@
             layout.cells("a").attachURL("<c:url value="settlement/sub_settlement.jsp"/> ");
         }
 
+        function setupBankTransfersTab(layout) {
+            layout.cells("a").hideHeader();
+            layout.cells("a").attachURL("<c:url value="transfers/sub_transfers.jsp"/> ");
+        }
+
+
+
 
         function setupPaymentHistoryTab(layout) {
             layout.cells("a").hideHeader();
@@ -133,6 +150,8 @@
                     tabbar.setTabActive('tab2');
                 } else if (activeTab.indexOf('tab3') > -1) {
                     tabbar.setTabActive('tab3');
+                }else if (activeTab.indexOf('tab4') > -1) {
+                    tabbar.setTabActive('tab4');
                 }
             } else {
                 tabbar.setTabActive('tab1');

@@ -62,7 +62,7 @@
         beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
-                "SELECT tt.*, o.organizationName, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName " +
+                "SELECT tt.*, pv.voucherCode, o.organizationName, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName " +
                         " FROM retail_transactions tt " +
                         " LEFT JOIN  users u " +
                         " ON u.userId = tt.createdBy " +
@@ -72,6 +72,8 @@
                         " ON l.locationId = tt.locationId " +
                         " LEFT JOIN  organizations o " +
                         " ON o.organizationId = l.parentOrganizationId " +
+                        " LEFT JOIN  payment_vouchers pv " +
+                        " ON tt.paymentVoucherId = pv.voucherId " +
                         " WHERE tt.paymentVoucherId = "+voucherId+
                         " AND tt.status = '"+status+"'";
 
@@ -110,7 +112,7 @@
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
         long transactionId, qty, payeeId;
-        String cashierLast, cashierFirst, first = null, last = null,nrc, card, receiptNumber, organizationName, terminalId, schemeName;
+        String cashierLast, voucherCode, first = null, last = null,nrc, card, receiptNumber, organizationName, terminalId, schemeName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -121,6 +123,7 @@
             transactionId = resultSet.getLong("transactionId");
             payeeId = resultSet.getLong("payeeId");
             receiptNumber = resultSet.getString("receiptNumber");
+            voucherCode = resultSet.getString("voucherCode");
             organizationName = resultSet.getString("organizationName");
             terminalId = resultSet.getString("terminalId");
             card = resultSet.getString("account");
@@ -153,8 +156,6 @@
 
             schemeName = resultSet.getString("schemeName");
             transactionTotal = resultSet.getDouble("transactionTotal");
-            cashierFirst = resultSet.getString("cashierFirst");
-            cashierLast = resultSet.getString("cashierLast");
             globalTransactionStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             currentStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
@@ -170,6 +171,9 @@
             out.println("<row id='" + transactionId + "'>");
             out.println("<cell>");
             out.println(img);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(voucherCode);
             out.println("</cell>");
             out.println("<cell>");
             out.println(receiptNumber);

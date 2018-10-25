@@ -213,12 +213,12 @@
         }
 
         function setupVoucheredTransactionsTab() {
-            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
-            dhxSchemeTabLayout.cells("a").setText("Vouchered Transactions");
+            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("1C");
+            /*dhxSchemeTabLayout.cells("a").setText("Vouchered Transactions");
             dhxPendingPaymentTransactionsGrid = dhxSchemeTabLayout.cells("a").attachGrid();
-            setupPendingPaymentTransactionsGrid();
-            dhxSchemeTabLayout.cells("b").setText("Voucher Approved Transactions");
-            dhxPaymentInitiatedTransactionsGrid = dhxSchemeTabLayout.cells("b").attachGrid();
+            setupPendingPaymentTransactionsGrid();*/
+            dhxSchemeTabLayout.cells("a").setText("Payment Initiated Vouchers");
+            dhxPaymentInitiatedTransactionsGrid = dhxSchemeTabLayout.cells("a").attachGrid();
             setupPaymentInitiatedTransactionsGrid();
         }
 
@@ -260,13 +260,13 @@
         var  payAllMasterCheckBoxChecked;
         function setupPendingPaymentTransactionsGrid() {
             dhxPendingPaymentTransactionsGrid.preventIECaching(true);
-            dhxPendingPaymentTransactionsGrid.setHeader("&nbsp;,Receipt #,Organization,Status,Terminal,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxPendingPaymentTransactionsGrid.setHeader("&nbsp;,Voucher#,Receipt #,Organization,Status,Terminal,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxPendingPaymentTransactionsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxPendingPaymentTransactionsGrid.setSkin("dhx_skyblue");
-            dhxPendingPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxPendingPaymentTransactionsGrid.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
-            dhxPendingPaymentTransactionsGrid.setInitWidths("20,120,160,120,120,80,180,160,80,80,120,30");
-            dhxPendingPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxPendingPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxPendingPaymentTransactionsGrid.setColSorting("na,str.str,str,int,str,str,str,str,str,str,date,str");
+            dhxPendingPaymentTransactionsGrid.setInitWidths("20,120,120,160,120,120,80,180,160,80,80,120,30");
+            dhxPendingPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,center");
             dhxPendingPaymentTransactionsGrid.init();
             dhxPendingPaymentTransactionsGrid.enableAlterCss("even","uneven");
             //dhxPendingPaymentTransactionsGrid.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
@@ -281,13 +281,13 @@
 
         function setupPaymentInitiatedTransactionsGrid() {
             dhxPaymentInitiatedTransactionsGrid.preventIECaching(true);
-            dhxPaymentInitiatedTransactionsGrid.setHeader("&nbsp;,Receipt #,Organization,Status,Terminal,Type,Scheme,Buyer,NRC,Total,Time");
+            dhxPaymentInitiatedTransactionsGrid.setHeader("&nbsp;,Voucher#,Receipt #,Organization,Status,Terminal,Type,Scheme,Buyer,NRC,Total,Time");
             dhxPaymentInitiatedTransactionsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxPaymentInitiatedTransactionsGrid.setSkin("dhx_skyblue");
-            dhxPaymentInitiatedTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxPaymentInitiatedTransactionsGrid.setColSorting("na,str,str,int,str,str,str,str,str,str,date");
-            dhxPaymentInitiatedTransactionsGrid.setInitWidths("20,120,160,120,120,80,180,160,80,80,120");
-            dhxPaymentInitiatedTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left");
+            dhxPaymentInitiatedTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxPaymentInitiatedTransactionsGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date");
+            dhxPaymentInitiatedTransactionsGrid.setInitWidths("20,120,120,160,120,120,80,180,160,80,80,120");
+            dhxPaymentInitiatedTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left");
             dhxPaymentInitiatedTransactionsGrid.init();
             dhxPaymentInitiatedTransactionsGrid.enableAlterCss("even","uneven");
             //dhxPaymentInitiatedTransactionsGrid.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
@@ -301,8 +301,8 @@
 
 
         function schemeDataLoadingEnded(grid_obj) {
-            var schemeColumn = 6;
-            dhxPendingPaymentTransactionsGrid.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
+            var schemeColumn = 7;
+            dhxPendingPaymentTransactionsGrid.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total","",""]);
         }
 
         function voucheredDataLoadingStarted(grid_obj) {
@@ -310,11 +310,11 @@
 
 
         function voucheredDataLoadingEnded(grid_obj) {
-            var schemeColumn = 6;
-            dhxPaymentInitiatedTransactionsGrid.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
+            var schemeColumn = 7;
+            dhxPaymentInitiatedTransactionsGrid.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total","",""]);
         }
 
-        var checkBoxColumn = 10;
+        var checkBoxColumn = 11;
         function selectAllVoucheredTransactions(ind,obj){
             if(ind===checkBoxColumn){//checkBoxColumn
                 if(payAllMasterCheckBoxChecked){
@@ -495,11 +495,11 @@
             toolbar.setItemToolTip('btnExcel', 'Export to Excel');
             toolbar.addSeparator("sep3", 9);
 
-            toolbar.addSeparator("sep4", 10);
+       /*     toolbar.addSeparator("sep4", 10);
             toolbar.addButton('btnVoucher', 11, "Voucher", "agropay_receipt_add.png","agropay_receipt_add.png");
             toolbar.setItemToolTip('btnVoucher', 'Approve payment voucher');
             toolbar.addSeparator("sep5", 12);
-
+*/
 
             toolbar.attachEvent("onClick", onButtonClick);
             toolbar.attachEvent("onEnter", handleEnter);

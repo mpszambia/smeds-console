@@ -18,6 +18,7 @@
         RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
         Long transactionId = Long.valueOf(request.getParameter("transactionId"));
         String status = request.getParameter("status");
+        //check if within bounds
         RestResponse<Boolean> restResponse = null;
         //register this provider on the scheme
         restResponse = retailTransactionsResource.updateRetailTransactionStatus(transactionId,status);
@@ -31,7 +32,6 @@
         output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
-    System.out.println("output = " + output);
     out.print(output);
 
 %>

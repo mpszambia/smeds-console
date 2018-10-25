@@ -80,6 +80,7 @@
         var dhxCashTransactionLineItemsDataGridView;
         var dhxAgroCashTransactionLineItemsDataGridView;
         var dhxSchemeTransactionLineItemsDataGridView;
+        var dhxFarmerSchemeTransactionsDataGridView;
         var filterOn;
         var mode = true;
         var displayRows = 100;
@@ -202,13 +203,16 @@
         }
 
         function setupSchemeTransactionsTab() {
-            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
+            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("3T");
             dhxSchemeTabLayout.cells("a").hideHeader();
             dhxSchemeTransactionDataGridView = dhxSchemeTabLayout.cells("a").attachGrid();
             setupSchemeTransactionsGrid();
-            dhxSchemeTabLayout.cells("b").setText("");
+            dhxSchemeTabLayout.cells("b").setText("Purchased Items");
             dhxSchemeTransactionLineItemsDataGridView = dhxSchemeTabLayout.cells("b").attachGrid();
             setupSchemeTransactionLineItemsGrid();
+            dhxSchemeTabLayout.cells("c").setText("Farmer Scheme Transactions");
+            dhxFarmerSchemeTransactionsDataGridView = dhxSchemeTabLayout.cells("c").attachGrid();
+            setupFarmerSchemeTransactionsGrid(dhxFarmerSchemeTransactionsDataGridView);
         }
 
         function setupCashTransactionsGrid() {
@@ -264,13 +268,13 @@
 
 
         function schemeDataLoadingEnded(grid_obj) {
-            var schemeColumn = 6;
-            dhxSchemeTransactionDataGridView.groupBy(schemeColumn,["","","","","","","","#title","","","",""]);
+            /*
+            var schemeColumn = 10;
+            dhxSchemeTransactionDataGridView.groupBy(schemeColumn,["","","","","","","","","","","#title",""]);
             if (dhxSchemeTransactionDataGridView.getRowsNum() > 20) {
                 dhxSchemeTransactionDataGridView.collapseAllGroups();
             }
-
-
+            */
         }
 
         function setupSchemeTransactionLineItemsGrid() {
@@ -285,6 +289,20 @@
             dhxSchemeTransactionLineItemsDataGridView.init();
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        }
+
+        function setupFarmerSchemeTransactionsGrid(grid) {
+            grid.preventIECaching(true);
+            grid.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
+            grid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            grid.setSkin("dhx_skyblue");
+            grid.setColTypes("img,ro,ro,ro,ro,ro");
+            grid.setColSorting("na,str,str,str,int,int");
+            grid.setInitWidths("20,200,350,80,120,120");
+            grid.setColAlign("left,left,left,center,center,center");
+            grid.init();
+            grid.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
+            grid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
         }
 
 

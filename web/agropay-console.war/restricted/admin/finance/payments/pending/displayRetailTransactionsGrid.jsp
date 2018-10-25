@@ -256,13 +256,13 @@
         var  payAllMasterCheckBoxChecked;
         function setupSchemeTransactionsGrid() {
             dhxSchemeTransactionDataGrid.preventIECaching(true);
-            dhxSchemeTransactionDataGrid.setHeader("&nbsp;,Receipt #,Terminal,Location,Total,Buyer,NRC,Scheme,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxSchemeTransactionDataGrid.setHeader("&nbsp;,Receipt #,Terminal,Location,Total,Available,Buyer,NRC,Scheme,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxSchemeTransactionDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeTransactionDataGrid.setSkin("dhx_skyblue");
-            dhxSchemeTransactionDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxSchemeTransactionDataGrid.setColSorting("na,str,str,int,str,str,str,str,str,date,str");
-            dhxSchemeTransactionDataGrid.setInitWidths("20,120,120,180,80,200,110,160,120,30");
-            dhxSchemeTransactionDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,center");
+            dhxSchemeTransactionDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxSchemeTransactionDataGrid.setColSorting("na,str,str,int,int,str,str,str,str,str,date,str");
+            dhxSchemeTransactionDataGrid.setInitWidths("20,120,120,180,80,100,200,110,160,120,30");
+            dhxSchemeTransactionDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
             dhxSchemeTransactionDataGrid.init();
             dhxSchemeTransactionDataGrid.enableAlterCss("even","uneven");
             //dhxSchemeTransactionDataGrid.attachEvent("onHeaderClick", selectAllSchemeTransactions);
@@ -276,11 +276,26 @@
         }
 
         function schemeDataLoadingEnded(grid_obj) {
-            var schemeColumn = 7;
-            dhxSchemeTransactionDataGrid.groupBy(schemeColumn,["","","","","","#title","","","",""]);
+            var schemeColumn = 6;
+            var spent = 4;
+            var available = 5;
+            //grid_obj.groupBy(schemeColumn,["","","","","","","#title","","","",""]);
+            grid_obj.forEachRow(function(id){
+                var schemeAmount =   grid_obj.cells(id,available).getValue();
+                if(schemeAmount< 0) {
+                    var cell = grid_obj.cells(id, checkBoxColumn);
+                    cell.setDisabled(true);
+                    grid_obj.cells(id,available).setTextColor('red');
+                    grid_obj.cells(id,spent).setTextColor('green');
+                }else{
+                    grid_obj.cells(id,available).setTextColor('green');
+                    grid_obj.cells(id,spent).setTextColor('red');
+                }
+            });
+
         }
 
-        var checkBoxColumn = 9;
+        var checkBoxColumn = 10;
         function selectAllSchemeTransactions(ind,obj){
             if(ind===checkBoxColumn){//checkBoxColumn
                 if(payAllMasterCheckBoxChecked){

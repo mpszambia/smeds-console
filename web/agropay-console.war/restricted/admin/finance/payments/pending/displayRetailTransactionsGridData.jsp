@@ -27,12 +27,14 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement preparedStatement = null;
     PreparedStatement customerPreparedStatement = null;
     PreparedStatement beneficiaryPreparedStatement = null;
     ResultSet customerResultSet = null;
     String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
     String beneficiaryQuery = "Select firstName,lastName,nrc from beneficiaries where beneficiaryId = ? ";
     ResultSet resultSet = null;
+    ResultSet expenditureResultSet = null;
 
     // define variables from incoming columnValuesArray
 
@@ -58,6 +60,14 @@
     connection = DatabaseConnector.getConnection();
 
     try {
+
+
+        String farmerExpenditureQuery = "SELECT  (s.creditAmount - SUM(rt.transactionTotal)) as expenditure " +
+                "  FROM retail_transactions rt, schemes s " +
+                " WHERE rt.payeeId = ? " +
+                " AND rt.schemeId = ? "+
+                " AND rt.schemeId = s.schemeId ";
+        preparedStatement = connection.prepareStatement(farmerExpenditureQuery);
 
         customerPreparedStatement = connection.prepareStatement(customerQuery);
         beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
@@ -111,7 +121,8 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
-        long transactionId, qty, payeeId;
+        double expenditure = 0;
+        long transactionId, schemeId, payeeId;
         String cashierLast, cashierFirst, first = null,nrc=null, last = null, card, receiptNumber, locationName, terminalId, schemeName;
         DateTime receiptDate;
         String contextPath = application.getContextPath();
@@ -120,8 +131,21 @@
         GlobalTransactionStatus globalTransactionStatus = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            transactionId = resultSet.getLong("transactionId");
+
             payeeId = resultSet.getLong("payeeId");
+            schemeId = resultSet.getLong("schemeId");
+
+            preparedStatement.setLong(1,payeeId);
+            preparedStatement.setLong(2,schemeId);
+            expenditureResultSet =  preparedStatement.executeQuery();
+            while(expenditureResultSet.next()){
+                expenditure = expenditureResultSet.getDouble("expenditure");
+                expenditureResultSet.close();
+                break;
+            }
+
+            transactionId = resultSet.getLong("transactionId");
+
             receiptNumber = resultSet.getString("receiptNumber");
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
@@ -134,6 +158,8 @@
                     first = customerResultSet.getString("firstName");
                     last = customerResultSet.getString("lastName");
                     nrc = customerResultSet.getString("nrc");
+                    customerResultSet.close();
+                    break;
                 }
                 terminalId = TransactionPlatform.STORE.getReadableValue();
                 card = StringUtils.leftPad(card, 5, "0");
@@ -185,6 +211,9 @@
             out.println("<cell>");
             out.println("K"+CurrencyFormatter.format(transactionTotal, true));
             out.println("</cell>");
+            out.println("<cell>");
+            out.println(expenditure);
+            out.println("</cell>");
 
             if (retailTransactionType == RetailTransactionType.E_MONEY) {
                 out.println("<cell>");
@@ -210,7 +239,7 @@
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>" + checked + "</cell>");
             out.println("</row>");
         }
 
@@ -220,17 +249,26 @@
     } finally {
 
         try {
-            if (resultSet != null)
+            if (resultSet != null) {
                 resultSet.close();
-            if (statement != null)
+            }
+            if (expenditureResultSet != null) {
+                expenditureResultSet.close();
+            }
+            if (statement != null) {
                 statement.close();
-            if (connection != null)
+            }
+            if (connection != null) {
                 connection.close();
+            }
             if (customerResultSet != null) {
                 customerResultSet.close();
             }
             if (customerPreparedStatement != null) {
                 customerPreparedStatement.close();
+            }
+            if (preparedStatement != null) {
+                preparedStatement.close();
             }
 
 

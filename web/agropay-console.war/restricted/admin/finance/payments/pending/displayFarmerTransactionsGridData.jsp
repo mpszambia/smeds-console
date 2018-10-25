@@ -24,6 +24,8 @@
     Statement statement = null;
     PreparedStatement customerPreparedStatement = null;
     PreparedStatement beneficiaryPreparedStatement = null;
+    PreparedStatement preparedStatement = null;
+
     ResultSet customerResultSet = null;
     String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
     String beneficiaryQuery = "Select firstName,lastName from beneficiaries where beneficiaryId = ? ";
@@ -54,15 +56,17 @@
 
     try {
 
+
         customerPreparedStatement = connection.prepareStatement(customerQuery);
         beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
 
-        String transactionsQuery = "SELECT tt.payeeId, tt.`terminalId`, tt.`transactionId`, tt.transactionTotal AS expenditure, o.`organizationName`, l.`locationName`, tt.`creationTime`" +
-                " FROM retail_transactions tt, terminals t , organizations o , locations l " +
+        String transactionsQuery = "SELECT tt.payeeId, tt.`terminalId`,s.creditAmount, tt.`transactionId`, tt.transactionTotal AS expenditure, o.`organizationName`, l.`locationName`, tt.`creationTime`" +
+                " FROM retail_transactions tt, terminals t , organizations o , locations l, schemes s " +
                 " WHERE tt.saleType = '" + type + "'"+
                 " AND tt.`terminalId` = t.`imei`" +
                 " AND tt.`locationId` = l.`locationId` " +
+                " AND tt.schemeId = s.schemeId " +
                 " AND o.`organizationId` = l.`parentOrganizationId` " +
                 " AND tt.`payeeId` = (SELECT payeeId FROM retail_transactions rt2 WHERE rt2.`transactionId` = "+transactionId+" ) " +
                 " ORDER BY creationTime DESC ";
@@ -87,6 +91,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
+        double schemeCredit = 0;
         long payeeId, id;
         String terminalId, creationTime, organizationName = null,first=null,last=null, expenditure = null, card, receiptNumber, locationName, schemeName;
         DateTime receiptDate;
@@ -112,6 +117,7 @@
             terminalId = resultSet.getString("terminalId");
             locationName = resultSet.getString("locationName");
             transactionTotal =  resultSet.getDouble("expenditure");
+            schemeCredit =  resultSet.getDouble("creditAmount");
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if (globalTransactionStatus == GlobalTransactionStatus.PROCESSED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -130,6 +136,10 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(transactionTotal);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(schemeCredit);
             out.println("</cell>");
 
             out.println("<cell>");

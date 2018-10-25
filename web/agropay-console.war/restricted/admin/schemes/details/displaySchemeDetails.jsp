@@ -9,6 +9,7 @@
 <%@ page import="java.util.Set" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     Organization schemeOwner = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(scheme.getSchemeOwnerId()).getPayload();
@@ -38,6 +39,7 @@
 
     pageContext.setAttribute("schemeTypes", schemeTypes);
     pageContext.setAttribute("schemeFarmerVisibilities", schemeFarmerVisibilities);
+    pageContext.setAttribute("InputPurchase", SchemeType.INPUT_PURCHASE);
     pageContext.setAttribute("banks", banks);
     pageContext.setAttribute("suppliers", suppliers);
     pageContext.setAttribute("traders", traders);
@@ -219,24 +221,18 @@
 
                             <tr>
                                 <td style="width: 20px;"></td>
-                                <td><a style="cursor:hand;" onclick="enableFieldEditing('schemeType')"
-                                       title="Click here to edit the farmer visibility">Type:</a></td>
-                                <td id="schemeTypeHtml">${scheme.schemeType.readableValue}</td>
-                                <td>
-                                    <select style="display: none;"
-                                            onblur="saveFieldValue(this);"
-                                            style="width:100px"
-                                            id="schemeType"
-                                            name="schemeType"
-                                            size="1">
-                                        <option value="">Select Type</option>
-                                        <c:forEach items="${schemeTypes}" var="schemeType">
-                                            <option value="${schemeType.type}">${schemeType.readableValue}</option>
-                                        </c:forEach>
-                                    </select>
-                                </td>
+                                <td><b>Scheme Type:</b></td>
+                                <td colspan="2" >${scheme.schemeType.readableValue}</td>
                             </tr>
-
+                            <c:if test="${scheme.schemeType == InputPurchase}">
+                                <tr>
+                                    <td style="width: 20px;"></td>
+                                    <td valign="top">
+                                        <b>Funds Allocation:</b>
+                                    </td>
+                                    <td colspan="2"><fmt:formatNumber type="currency" minFractionDigits="2"  value="${scheme.creditAmount}"  currencySymbol="K" /></td>
+                                </tr>
+                            </c:if>
                             <tr>
                                 <td style="width: 20px;"></td>
                                 <td><a style="cursor:hand;" onclick="enableFieldEditing('schemeFarmerVisibility')"

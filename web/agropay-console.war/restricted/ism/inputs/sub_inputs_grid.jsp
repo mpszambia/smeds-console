@@ -86,6 +86,31 @@
 
     }
 
+    function setupSupplierGrid() {
+        searchField = "${searchField}";
+        filterText = "${filterText}";
+        var qString;
+
+        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+        dhxDataGridView.preventIECaching(true);
+        dhxDataGridView.setHeader("&nbsp;,Supplier,Product Count");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("img,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str");
+        dhxDataGridView.setInitWidths("20,320,150");
+        dhxDataGridView.setColAlign("left,left,left");
+
+        dhxDataGridView.init();
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxDataGridView.loadXML(qString);
+
+
+    }
+
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }
@@ -113,6 +138,7 @@
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
 <script type="text/javascript">
     setupProductsGrid();
+    //setupSupplierGrid();
 </script>
 </body>
 </html>

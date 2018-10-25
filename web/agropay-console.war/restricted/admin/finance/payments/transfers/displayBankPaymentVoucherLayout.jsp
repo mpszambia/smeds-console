@@ -212,6 +212,7 @@
             setupAgroCashTransactionLineItemsGrid();
         }
 
+
         function setupVoucheredTransactionsTab() {
             dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("1C");
             /*dhxSchemeTabLayout.cells("a").setText("Vouchered Transactions");

@@ -95,11 +95,10 @@
         <div id="mainToolBarObj" style="width: 100%"></div>
         <div id="toolBarObj"></div>
         <%--this section is displayed if the vehicle already exists within the system--%>
-            <legend>Voucher Approval Form</legend>
+            <legend>Voucher Payment Authorization Form</legend>
             <ul>
-                <li>This payment voucher wil be approved for payment when this form is submitted.</li>
+                <li>This payment voucher will be approved for payment when this form is submitted.</li>
                 <li>All selected transactions will be added to the voucher for <b>Payment Authorization</b>.</li>
-                <li>The rejected ones will be returned into a <b><font style="color: red" >PENDING</font></b> state for processing once again.</li>
                 <li>The voucher will be submitted to your supervisor for <b><font style="color: red" >Payment Authorization</font></b> and final payment.</li>
                 <li>Current voucher total is <b><font style="color: red" ><fmt:formatNumber value="${total}" type = "currency" currencyCode="ZMK" /></font></b>, issued for <b>${param.organizationName}</b></li>
             </ul>
@@ -150,7 +149,7 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
-        toolbar.setItemToolTip('btnSave', 'Submit new voucher data');
+        toolbar.setItemToolTip('btnSave', 'Submit for EFT generation');
         toolbar.addSeparator("sep", 1);
 
         toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
@@ -162,7 +161,7 @@
 
     function registerNewPaymentVoucher(totalValue){
         var urlParams = "&totalValue="+totalValue;
-        var url = '<c:url value="../../actions/actionCreateInputsPaymentVoucher.jsp?organizationId=${param.organizationId}"/>'+urlParams;
+        var url = '<c:url value="../../actions/actionAuthorizeInputsPaymentVoucher.jsp?organizationId=${param.organizationId}"/>'+urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

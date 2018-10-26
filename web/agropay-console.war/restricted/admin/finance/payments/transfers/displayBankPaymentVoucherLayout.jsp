@@ -214,12 +214,12 @@
 
 
         function setupVoucheredTransactionsTab() {
-            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("1C");
-            /*dhxSchemeTabLayout.cells("a").setText("Vouchered Transactions");
+            dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
+            dhxSchemeTabLayout.cells("a").setText("Vouchers Pending Payment");
             dhxPendingPaymentTransactionsGrid = dhxSchemeTabLayout.cells("a").attachGrid();
-            setupPendingPaymentTransactionsGrid();*/
-            dhxSchemeTabLayout.cells("a").setText("Payment Initiated Vouchers");
-            dhxPaymentInitiatedTransactionsGrid = dhxSchemeTabLayout.cells("a").attachGrid();
+            setupPendingPaymentTransactionsGrid();
+            dhxSchemeTabLayout.cells("b").setText("Payment Initiated Vouchers");
+            dhxPaymentInitiatedTransactionsGrid = dhxSchemeTabLayout.cells("b").attachGrid();
             setupPaymentInitiatedTransactionsGrid();
         }
 
@@ -496,11 +496,11 @@
             toolbar.setItemToolTip('btnExcel', 'Export to Excel');
             toolbar.addSeparator("sep3", 9);
 
-       /*     toolbar.addSeparator("sep4", 10);
-            toolbar.addButton('btnVoucher', 11, "Voucher", "agropay_receipt_add.png","agropay_receipt_add.png");
-            toolbar.setItemToolTip('btnVoucher', 'Approve payment voucher');
+            toolbar.addSeparator("sep4", 10);
+            toolbar.addButton('btnVoucher', 11, "Authorize Payment", "credit_card-add.png","credit_card-add-disabled.png");
+            toolbar.setItemToolTip('btnVoucher', 'Initiate EFT Transaction');
             toolbar.addSeparator("sep5", 12);
-*/
+
 
             toolbar.attachEvent("onClick", onButtonClick);
             toolbar.attachEvent("onEnter", handleEnter);
@@ -561,7 +561,7 @@
         function loadPaymentVoucherForm() {
             var width = screen.width * 0.3;
             var height = screen.height * 0.3;
-            launchDHXWindow(width, height, '<c:url value="initiateBankPaymentForVoucherForm.jsp?voucherId=${param.voucherId}&organizationId=${organizationId}&organizationName=${organizationName}"/>', 1, 'Approve Payment Voucher');
+            launchDHXWindow(width, height, '<c:url value="initiateBankPaymentForVoucherForm.jsp?voucherId=${param.voucherId}&organizationId=${organizationId}&organizationName=${organizationName}"/>', 1, 'Authorize Payment Voucher');
         }
 
         function launchDHXWindow(w, h, srcURL, resizable, title) {

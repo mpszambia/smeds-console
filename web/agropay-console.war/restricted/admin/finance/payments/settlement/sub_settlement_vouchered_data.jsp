@@ -56,7 +56,7 @@
                 " WHERE pv.`voucherType` = 'INPUT_PAYMENT_VOUCHER' " +
                 " AND pv.`payeeType` = 'ENTITY' " +
                 " AND pv.`voucherId` IN (SELECT rt.`paymentVoucherId` " +
-                " FROM retail_transactions rt WHERE rt.`status` IN ('"+GlobalTransactionStatus.VOUCHERED+"','"+GlobalTransactionStatus.VOUCHER_APPROVED+"') " +
+                " FROM retail_transactions rt WHERE rt.`status` IN ('"+GlobalTransactionStatus.VOUCHERED+"','"+GlobalTransactionStatus.VOUCHER_APPROVED+"')) " +
                 " AND o.`organizationId` = pv.`payeeId` " ;
 
 

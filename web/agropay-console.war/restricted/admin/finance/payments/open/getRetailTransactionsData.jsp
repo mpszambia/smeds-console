@@ -160,7 +160,7 @@
             currentStatus = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
             int checked = 0;
-            if (globalTransactionStatus == GlobalTransactionStatus.VOUCHERED) {
+            if (globalTransactionStatus == GlobalTransactionStatus.APPROVED_FOR_PAYMENT) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else if(globalTransactionStatus == GlobalTransactionStatus.OPEN){
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";

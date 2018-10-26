@@ -69,9 +69,9 @@
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             dhxTabbar.addTab("tab1", "Pending Transactions", "250px");
-            dhxTabbar.addTab("tab2", "Open Transactions", "250px");
-            dhxTabbar.addTab("tab3", "Settlement Transactions", "250px");
-            dhxTabbar.addTab("tab4", "Bank Transfers", "250px");
+            dhxTabbar.addTab("tab2", "Voucher Generation", "250px");
+            dhxTabbar.addTab("tab3", "Voucher Approval", "250px");
+            dhxTabbar.addTab("tab4", "Voucher Payments", "250px");
             dhxTabbar.addTab("tab5", "Payment History", "250px");
             /**
              * Setting layout for Pending Payment tab

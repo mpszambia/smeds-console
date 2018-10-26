@@ -262,7 +262,7 @@
             dhxSchemeTransactionDataGrid.setSkin("dhx_skyblue");
             dhxSchemeTransactionDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
             dhxSchemeTransactionDataGrid.setColSorting("na,str,str,int,int,str,str,str,str,str,date,str");
-            dhxSchemeTransactionDataGrid.setInitWidths("20,120,120,180,80,100,200,110,160,120,30");
+            dhxSchemeTransactionDataGrid.setInitWidths("20,120,120,220,80,100,200,110,140,120,30");
             dhxSchemeTransactionDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
             dhxSchemeTransactionDataGrid.init();
             dhxSchemeTransactionDataGrid.enableAlterCss("even","uneven");

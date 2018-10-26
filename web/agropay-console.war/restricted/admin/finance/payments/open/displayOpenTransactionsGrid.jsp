@@ -207,7 +207,7 @@
 
         function setupOpenTransactionsTab() {
             dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
-            dhxSchemeTabLayout.cells("a").setText("Open Transactions");
+            dhxSchemeTabLayout.cells("a").setText("Verified Transactions");
             dhxOpenTransactionsDataGrid = dhxSchemeTabLayout.cells("a").attachGrid();
             setupOpenTransactionsGrid();
             dhxSchemeTabLayout.cells("b").setText("Voucher Transactions");
@@ -299,12 +299,14 @@
         }
 
         function voucheredDataLoadingStarted(grid_obj) {
+            parent.moduleProgressOn();
         }
 
 
         function voucheredDataLoadingEnded(grid_obj) {
+            parent.moduleProgressOff();
             var schemeColumn = 5;
-            dhxApprovedForPaymentTransactionsGrid.groupBy(schemeColumn,["","","","","","#title","","","#stat_total","",""]);
+            grid_obj.groupBy(schemeColumn,["","","","","","#title","","","#stat_total","",""]);
         }
 
         var checkBoxColumn = 9;
@@ -493,8 +495,8 @@
             toolbar.addSeparator("sep3", 9);*/
 
             toolbar.addSeparator("sep4", 10);
-            toolbar.addButton('btnVoucher', 11, "Voucher", "agropay_receipt_add.png","agropay_receipt_add.png");
-            toolbar.setItemToolTip('btnVoucher', 'Raise payment voucher');
+            toolbar.addButton('btnVoucher', 11, "New Voucher", "agropay_receipt_add.png","agropay_receipt_add.png");
+            toolbar.setItemToolTip('btnVoucher', 'Create new payment voucher');
             toolbar.addSeparator("sep5", 12);
 
 

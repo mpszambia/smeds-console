@@ -192,8 +192,6 @@
         }
 
 
-
-
         function moduleProgressOn() {
             dhxModuleLayout.cells("a").progressOn();
         }

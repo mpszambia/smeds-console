@@ -103,7 +103,7 @@
             tranx = resultSet.getInt("tranx");
             amt = resultSet.getDouble("amt");
 
-            img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+            img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             out.println("<row id='" + organizationId + "'>");
             out.println("<cell>");
             out.println(img);

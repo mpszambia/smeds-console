@@ -73,6 +73,8 @@
             dhxDataGridView.setInitWidths("20,250,100,100");
             dhxDataGridView.setColAlign("left,left,center,center");
             dhxDataGridView.setColSorting("str,str,str,str");
+            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);

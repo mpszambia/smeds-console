@@ -24,12 +24,12 @@
         ex.printStackTrace();
     }
     Long voucherId = Long.valueOf(request.getParameter("voucherId"));
-    System.out.println("voucherId ===> " + voucherId);
     PaymentVoucher paymentVoucher = ConsoleApplicationCore.getInstance().getBankConfirmationListResource().getById(voucherId).getPayload();
     Long organizationId = paymentVoucher.getPayeeId();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
 
     String organizationName = organization.getOrganizationName();
+    pageContext.setAttribute("paymentVoucher", paymentVoucher);
     pageContext.setAttribute("organizationId", organizationId);
     pageContext.setAttribute("organizationName", organizationName);
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
@@ -103,7 +103,7 @@
         var dhxVoucheredTransactionDataGrid;
         var dhxCashTransactionLineItemsDataGridView;
         var dhxAgroCashTransactionLineItemsDataGrid;
-        var dhxApprovideVouchersGridView;
+        var dhxApprovedVouchersGridView;
         var dhxWins,dhtmlxWin;
         var filterOn;
         var mode = true;
@@ -213,11 +213,11 @@
 
         function setupVoucheredTransactionsTab() {
             dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
-            dhxSchemeTabLayout.cells("a").setText("Vouchered Transactions");
+            dhxSchemeTabLayout.cells("a").setText("${paymentVoucher.voucherCode} Nominated Transactions");
             dhxVoucheredTransactionDataGrid = dhxSchemeTabLayout.cells("a").attachGrid();
             setupVoucheredTransactionsGrid();
-            dhxSchemeTabLayout.cells("b").setText("Voucher Approved Transactions");
-            dhxApprovideVouchersGridView = dhxSchemeTabLayout.cells("b").attachGrid();
+            dhxSchemeTabLayout.cells("b").setText("${paymentVoucher.voucherCode} Approved Transactions");
+            dhxApprovedVouchersGridView = dhxSchemeTabLayout.cells("b").attachGrid();
             setupApprovedVouchersGrid();
         }
 
@@ -279,22 +279,22 @@
         }
 
         function setupApprovedVouchersGrid() {
-            dhxApprovideVouchersGridView.preventIECaching(true);
-            dhxApprovideVouchersGridView.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
-            dhxApprovideVouchersGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxApprovideVouchersGridView.setSkin("dhx_skyblue");
-            dhxApprovideVouchersGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxApprovideVouchersGridView.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
-            dhxApprovideVouchersGridView.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
-            dhxApprovideVouchersGridView.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
-            dhxApprovideVouchersGridView.init();
-            dhxApprovideVouchersGridView.enableAlterCss("even","uneven");
+            dhxApprovedVouchersGridView.preventIECaching(true);
+            dhxApprovedVouchersGridView.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxApprovedVouchersGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxApprovedVouchersGridView.setSkin("dhx_skyblue");
+            dhxApprovedVouchersGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxApprovedVouchersGridView.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
+            dhxApprovedVouchersGridView.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
+            dhxApprovedVouchersGridView.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxApprovedVouchersGridView.init();
+            dhxApprovedVouchersGridView.enableAlterCss("even","uneven");
             //dhxApprovideVouchersGridView.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
-            dhxApprovideVouchersGridView.attachEvent("onCheck", doOnScheduleTransactionClick);
-            dhxApprovideVouchersGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);
-            dhxApprovideVouchersGridView.attachEvent("onXLS", voucheredDataLoadingStarted);
-            dhxApprovideVouchersGridView.attachEvent("onXLE", voucheredDataLoadingEnded);
-            dhxApprovideVouchersGridView.loadXML(approvedVouchersTransactionsUrl + "&type=${scheme}");
+            dhxApprovedVouchersGridView.attachEvent("onCheck", doOnScheduleTransactionClick);
+            dhxApprovedVouchersGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);
+            dhxApprovedVouchersGridView.attachEvent("onXLS", voucheredDataLoadingStarted);
+            dhxApprovedVouchersGridView.attachEvent("onXLE", voucheredDataLoadingEnded);
+            dhxApprovedVouchersGridView.loadXML(approvedVouchersTransactionsUrl + "&type=${scheme}");
             payAllMasterCheckBoxChecked = false;
         }
 
@@ -305,12 +305,14 @@
         }
 
         function voucheredDataLoadingStarted(grid_obj) {
+            parent.moduleProgressOn();
         }
 
 
         function voucheredDataLoadingEnded(grid_obj) {
+            parent.moduleProgressOff();
             var schemeColumn = 6;
-            dhxApprovideVouchersGridView.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
+            dhxApprovedVouchersGridView.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
         }
 
         var checkBoxColumn = 10;
@@ -346,7 +348,7 @@
 
         function updateScheduleTransactionStatus(id,state){
             if(!state) {
-                dhxApprovideVouchersGridView.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+                dhxApprovedVouchersGridView.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
             updateOpenRetailTransactionStatus(id,!state);
             payAllMasterCheckBoxChecked = state;
@@ -425,8 +427,8 @@
 
         function doOnSchemeRowSelected(rowID, cellInd) {
             var url = approvedVouchersTransactionsUrl + "?transactionId=" + rowID;
-            dhxApprovideVouchersGridView.clearAll();
-            dhxApprovideVouchersGridView.loadXML(url);
+            dhxApprovedVouchersGridView.clearAll();
+            dhxApprovedVouchersGridView.loadXML(url);
         }
 
         function refreshTransactionGrids() {
@@ -437,7 +439,7 @@
             /*clear all transaction lists*/
             dhxCashTransactionLineItemsDataGridView.clearAll();
             dhxAgroCashTransactionLineItemsDataGrid.clearAll();
-            dhxApprovideVouchersGridView.clearAll();
+            dhxApprovedVouchersGridView.clearAll();
             /*now reload*/
             dhxCashTransactionDataGridView.loadXML(voucheredTransactionDataUrl + "?type=${cash}");
             dhxAgroCashTransactionDataGridView.loadXML(voucheredTransactionDataUrl + "?type=${agroCash}");
@@ -489,15 +491,9 @@
             toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
             toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-/*
-            toolbar.addSeparator("sep2", 7);
-            toolbar.addButton('btnExcel', 8, "Export", "query-download.png","query-download.png");
-            toolbar.setItemToolTip('btnExcel', 'Export to Excel');
-            toolbar.addSeparator("sep3", 9);
-*/
 
             toolbar.addSeparator("sep4", 10);
-            toolbar.addButton('btnVoucher', 11, "Voucher", "agropay_receipt_add.png","agropay_receipt_add.png");
+            toolbar.addButton('btnVoucher', 11, "Approve Voucher", "document_ok.gif","document_ok-inactive.gif");
             toolbar.setItemToolTip('btnVoucher', 'Approve payment voucher');
             toolbar.addSeparator("sep5", 12);
 
@@ -587,10 +583,10 @@
                             //update successful, refresh satellite grid
                             if(state) {
                                 dhxVoucheredTransactionDataGrid.deleteRow(transactionId);
-                                dhxApprovideVouchersGridView.clearAll();
-                                dhxApprovideVouchersGridView.loadXML(approvedVouchersTransactionsUrl + "&type=${scheme}");
+                                dhxApprovedVouchersGridView.clearAll();
+                                dhxApprovedVouchersGridView.loadXML(approvedVouchersTransactionsUrl + "&type=${scheme}");
                             }else{
-                                dhxApprovideVouchersGridView.deleteRow(transactionId);
+                                dhxApprovedVouchersGridView.deleteRow(transactionId);
                                 dhxVoucheredTransactionDataGrid.clearAll();
                                 dhxVoucheredTransactionDataGrid.loadXML(voucheredTransactionDataUrl + "&type=${scheme}");
 

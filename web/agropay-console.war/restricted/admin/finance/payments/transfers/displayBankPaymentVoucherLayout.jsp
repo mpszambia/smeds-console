@@ -24,12 +24,12 @@
         ex.printStackTrace();
     }
     Long voucherId = Long.valueOf(request.getParameter("voucherId"));
-    System.out.println("voucherId ===> " + voucherId);
     PaymentVoucher paymentVoucher = ConsoleApplicationCore.getInstance().getBankConfirmationListResource().getById(voucherId).getPayload();
     Long organizationId = paymentVoucher.getPayeeId();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
 
     String organizationName = organization.getOrganizationName();
+    pageContext.setAttribute("paymentVoucher", paymentVoucher);
     pageContext.setAttribute("organizationId", organizationId);
     pageContext.setAttribute("organizationName", organizationName);
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
@@ -215,10 +215,10 @@
 
         function setupVoucheredTransactionsTab() {
             dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
-            dhxSchemeTabLayout.cells("a").setText("Vouchers Pending Payment");
+            dhxSchemeTabLayout.cells("a").setText("${paymentVoucher.voucherCode} Transactions Pending Authorization");
             dhxPendingPaymentTransactionsGrid = dhxSchemeTabLayout.cells("a").attachGrid();
             setupPendingPaymentTransactionsGrid();
-            dhxSchemeTabLayout.cells("b").setText("Payment Initiated Vouchers");
+            dhxSchemeTabLayout.cells("b").setText("${paymentVoucher.voucherCode} Authorized Transaction");
             dhxPaymentInitiatedTransactionsGrid = dhxSchemeTabLayout.cells("b").attachGrid();
             setupPaymentInitiatedTransactionsGrid();
         }
@@ -266,7 +266,7 @@
             dhxPendingPaymentTransactionsGrid.setSkin("dhx_skyblue");
             dhxPendingPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
             dhxPendingPaymentTransactionsGrid.setColSorting("na,str.str,str,int,str,str,str,str,str,str,date,str");
-            dhxPendingPaymentTransactionsGrid.setInitWidths("20,120,120,160,120,120,80,180,160,80,80,120,30");
+            dhxPendingPaymentTransactionsGrid.setInitWidths("20,110,120,160,120,120,80,160,140,80,80,120,30");
             dhxPendingPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,center");
             dhxPendingPaymentTransactionsGrid.init();
             dhxPendingPaymentTransactionsGrid.enableAlterCss("even","uneven");
@@ -287,15 +287,15 @@
             dhxPaymentInitiatedTransactionsGrid.setSkin("dhx_skyblue");
             dhxPaymentInitiatedTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxPaymentInitiatedTransactionsGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date");
-            dhxPaymentInitiatedTransactionsGrid.setInitWidths("20,120,120,160,120,120,80,180,160,80,80,120");
+            dhxPaymentInitiatedTransactionsGrid.setInitWidths("20,110,120,160,120,120,80,160,140,80,80,120");
             dhxPaymentInitiatedTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left");
             dhxPaymentInitiatedTransactionsGrid.init();
             dhxPaymentInitiatedTransactionsGrid.enableAlterCss("even","uneven");
             //dhxPaymentInitiatedTransactionsGrid.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
             dhxPaymentInitiatedTransactionsGrid.attachEvent("onCheck", doOnScheduleTransactionClick);
             dhxPaymentInitiatedTransactionsGrid.attachEvent("onRowSelect", doOnSchemeRowSelected);
-            dhxPaymentInitiatedTransactionsGrid.attachEvent("onXLS", voucheredDataLoadingStarted);
-            dhxPaymentInitiatedTransactionsGrid.attachEvent("onXLE", voucheredDataLoadingEnded);
+            dhxPaymentInitiatedTransactionsGrid.attachEvent("onXLS", paymentInitiatedDataLoadingStarted);
+            dhxPaymentInitiatedTransactionsGrid.attachEvent("onXLE", paymentInitiatedDataLoadingEnded);
             dhxPaymentInitiatedTransactionsGrid.loadXML(paymentInitiatedTransactionsUrl + "&type=${scheme}");
             payAllMasterCheckBoxChecked = false;
         }
@@ -306,13 +306,15 @@
             dhxPendingPaymentTransactionsGrid.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total","",""]);
         }
 
-        function voucheredDataLoadingStarted(grid_obj) {
+        function paymentInitiatedDataLoadingStarted(grid_obj) {
+            parent.moduleProgressOn();
         }
 
 
-        function voucheredDataLoadingEnded(grid_obj) {
+        function paymentInitiatedDataLoadingEnded(grid_obj) {
+            parent.moduleProgressOff();
             var schemeColumn = 7;
-            dhxPaymentInitiatedTransactionsGrid.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total","",""]);
+            grid_obj.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total","",""]);
         }
 
         var checkBoxColumn = 11;

@@ -147,10 +147,6 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(locationName);
-            out.println("</cell>");
-
-            out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
             out.println("</row>");

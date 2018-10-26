@@ -44,6 +44,8 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 
     <script type="text/javascript">
@@ -71,9 +73,6 @@
             dhxDataGridView.setInitWidths("20,250,100,100");
             dhxDataGridView.setColAlign("left,left,center,center");
             dhxDataGridView.setColSorting("str,str,str,str");
-            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            dhxDataGridView.setPagingSkin("bricks");
-
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -90,10 +89,11 @@
         function dataLoadingEnded(grid_obj) {
             //parent is sub_payments.jsp
             parent.moduleProgressOff();
+            var retailerColumn = 1;
             <%
             if(retailerId > 0){
             %>
-            dhxDataGridView.selectRowById(${retailerId});
+            grid_obj.selectRowById(${retailerId});
             <%
             }
             %>

@@ -353,12 +353,12 @@
 
         function setupSchemeFarmerTransactionsGrid() {
             dhxSchemeFarmerTransactionsDataGridView.preventIECaching(true);
-            dhxSchemeFarmerTransactionsDataGridView.setHeader("&nbsp;,Farmer,Value,Retailer,Location,Time");
+            dhxSchemeFarmerTransactionsDataGridView.setHeader("&nbsp;,Farmer,Value,Limit,Retailer,Time");
             dhxSchemeFarmerTransactionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeFarmerTransactionsDataGridView.setSkin("dhx_skyblue");
             dhxSchemeFarmerTransactionsDataGridView.setColTypes("img,ro,edn,ro,ro,ro");
             dhxSchemeFarmerTransactionsDataGridView.setColSorting("na,str,str,str,date");
-            dhxSchemeFarmerTransactionsDataGridView.setInitWidths("20,180,60,200,100,80");
+            dhxSchemeFarmerTransactionsDataGridView.setInitWidths("20,220,60,60,180,80");
             dhxSchemeFarmerTransactionsDataGridView.setColAlign("left,left,center,left,left,left");
             dhxSchemeFarmerTransactionsDataGridView.enableAlterCss("even","uneven");
             dhxSchemeFarmerTransactionsDataGridView.init();
@@ -368,7 +368,7 @@
 
         function farmersSchemeDataLoadingEnded(grid_obj) {
             var farmerColumn = 1;
-            dhxSchemeFarmerTransactionsDataGridView.groupBy(farmerColumn,["","#title","#stat_total","","",""]);
+            dhxSchemeFarmerTransactionsDataGridView.groupBy(farmerColumn,["","#title","#stat_total","#stat_max","",""]);
         }
 
 

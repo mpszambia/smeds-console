@@ -68,11 +68,13 @@
         double total = 0;
         if(restResponse.isSuccess()){
             retailTransactions = restResponse.getPayload().getValues();
-            for (RetailTransaction retailTransaction : retailTransactions) {
-                currentStatus = retailTransaction.getStatus();
-                if(currentStatus==VOUCHER_APPROVED) {
-                    total = total + retailTransaction.getTransactionTotal();
-                    approveTransactions.add(retailTransaction);
+            if(retailTransactions!=null && retailTransactions.size()>0) {
+                for (RetailTransaction retailTransaction : retailTransactions) {
+                    currentStatus = retailTransaction.getStatus();
+                    if (currentStatus == VOUCHER_APPROVED) {
+                        total = total + retailTransaction.getTransactionTotal();
+                        approveTransactions.add(retailTransaction);
+                    }
                 }
             }
         }

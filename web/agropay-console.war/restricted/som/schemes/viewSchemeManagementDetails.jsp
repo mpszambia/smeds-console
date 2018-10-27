@@ -159,7 +159,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab(detailsTab, "Details", "60px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "100px");
-        //dhxTabbar.addTab(linkagesTab, "Participants", "120px");
         dhxTabbar.addTab(locationsTab, "Locations", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
         if(${scheme.isInputPurchaseScheme()}) {

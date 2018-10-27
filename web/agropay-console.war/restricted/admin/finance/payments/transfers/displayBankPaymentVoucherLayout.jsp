@@ -498,10 +498,12 @@
             toolbar.setItemToolTip('btnExcel', 'Export to Excel');
             toolbar.addSeparator("sep3", 9);
 
-            toolbar.addSeparator("sep4", 10);
+          /*
+           toolbar.addSeparator("sep4", 10);
             toolbar.addButton('btnVoucher', 11, "Authorize Payment", "credit_card-add.png","credit_card-add-disabled.png");
-            toolbar.setItemToolTip('btnVoucher', 'Initiate EFT Transaction');
+            toolbar.setItemToolTip('btnVoucher', 'Authorize EFT Payment');
             toolbar.addSeparator("sep5", 12);
+            */
 
 
             toolbar.attachEvent("onClick", onButtonClick);

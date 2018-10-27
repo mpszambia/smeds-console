@@ -71,13 +71,13 @@
         qString = dataUrl + "&searchField=${searchField}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Contract,Input,Price,Date,Active");
+        dhxDataGridView.setHeader("&nbsp;,Product,Supplier,Price,Active");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ch");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,150,150,80,100,80");
-        dhxDataGridView.setColAlign("left,left,left,left,left,center");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ch");
+        dhxDataGridView.setColSorting("na,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,150,250,80,80");
+        dhxDataGridView.setColAlign("left,left,left,left,center");
 
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
@@ -90,6 +90,34 @@
 
         dhxDataGridView.loadXML(qString);
 
+    }
+
+    function dataLoadingStarted(grid_obj) {
+        parent.moduleProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        var checkBoxColumn = 4;
+        grid_obj.forEachRow(function(id){
+            var activeCheckBox =   grid_obj.cells(id,checkBoxColumn);
+            activeCheckBox.setDisabled(true);
+        });
+
+        parent.moduleProgressOff();
+    }
+
+    function doOnRowSelected(rowID, cellInd) {
+        showInputCatalogDetails(rowID);
+    }
+
+    function updateSatelliteTransactionCheckBoxes(state){
+        dhxSchemeTransactionDataGrid.forEachRow(function(id){
+            var cell = dhxSchemeTransactionDataGrid.cells(id,checkBoxColumn);
+            if (cell.isCheckbox()){
+                cell.setValue(state);
+                updateTransactionStatus(id,state);
+            }
+        });
     }
 
 
@@ -121,19 +149,9 @@
     }
 
 
-    function dataLoadingStarted(grid_obj) {
-        parent.moduleProgressOn();
-    }
 
-    function dataLoadingEnded(grid_obj) {
-        //dhxDataGridView.groupBy(supplierColumn); //district
-        //dhxDataGridView.collapseAllGroups();
-        parent.moduleProgressOff();
-    }
 
-    function doOnRowSelected(rowID, cellInd) {
-        showInputCatalogDetails(rowID);
-    }
+
 
     function showInputCatalogDetails(rowId) {
         /**

@@ -176,6 +176,9 @@
             out.println(receiptNumber);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(globalTransactionStatus.getReadableValue());
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(terminalId);
             out.println("</cell>");
             out.println("<cell>");

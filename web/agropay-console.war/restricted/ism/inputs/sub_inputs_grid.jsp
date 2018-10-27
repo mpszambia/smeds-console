@@ -74,7 +74,7 @@
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,320,150,160,80,60,*");
+        dhxDataGridView.setInitWidths("20,220,150,160,80,60,*");
         dhxDataGridView.setColAlign("left,left,left,left,right,center,left");
 
         dhxDataGridView.init();
@@ -116,8 +116,8 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxDataGridView.groupBy(supplierColumn); //district
-        dhxDataGridView.collapseAllGroups();
+        /*dhxDataGridView.groupBy(supplierColumn); //district
+        dhxDataGridView.collapseAllGroups();*/
         parent.moduleProgressOff();
     }
 

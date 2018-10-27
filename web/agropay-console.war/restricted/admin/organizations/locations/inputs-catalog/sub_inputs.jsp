@@ -34,6 +34,7 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_inputs_grid.jsp"/>';
+    var inputDetails = '<c:url value="sub_inputs_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -55,7 +56,7 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2E");
         setupModuleContentPane(dhxLayoutCenter);
         /**
          * Filter toolbar
@@ -68,6 +69,7 @@
         layout.cells("a").hideHeader();
         var width = screen.availWidth * 0.6;
         layout.cells("a").setWidth(width);
+        layout.cells("b").hideHeader();
 
     }
 
@@ -156,8 +158,8 @@
         loadInputCatalogGrid();
     }
 
-    function displayInputCatalogDetails(inputCatalogId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayInputCatalogProfile.jsp"/>?inputCatalogId=" + inputCatalogId);
+    function displayInputCatalogDetails(locationInputId) {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="displayLocationInputDetails.jsp"/>?locationInputId=" + locationInputId);
     }
 
     function loadAddInputForm() {

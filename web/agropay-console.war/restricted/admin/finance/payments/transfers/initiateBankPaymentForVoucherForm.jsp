@@ -8,6 +8,7 @@
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page import="static com.ads.agropay.persistence.views.enums.GlobalTransactionStatus.VOUCHER_APPROVED" %>
+<%@ page import="static com.ads.agropay.persistence.views.enums.GlobalTransactionStatus.PAYMENT_INITIATED" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -65,10 +66,12 @@
         double total = 0;
         if(restResponse.isSuccess()){
             retailTransactions = restResponse.getPayload().getValues();
-            for (RetailTransaction retailTransaction : retailTransactions) {
-                if(retailTransaction.getStatus()==VOUCHER_APPROVED) {
-                    total = total + retailTransaction.getTransactionTotal();
-                    approveTransactions.add(retailTransaction);
+            if(retailTransactions!=null && retailTransactions.size()>0) {
+                for (RetailTransaction retailTransaction : retailTransactions) {
+                    if (retailTransaction.getStatus() == PAYMENT_INITIATED) {
+                        total = total + retailTransaction.getTransactionTotal();
+                        approveTransactions.add(retailTransaction);
+                    }
                 }
             }
         }

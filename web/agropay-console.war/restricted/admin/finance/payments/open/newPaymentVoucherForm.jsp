@@ -53,25 +53,31 @@
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
 
     <%
-        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        Long organizationId = Long.valueOf(request.getParameter("organizationId"));
-        List<RetailTransaction> retailTransactions = new ArrayList<>();
-        //now get all transactions that are going to be in this payment voucher for this organization
-        RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
-        RestResponse<DataTransferList<RetailTransaction>> restResponse = retailTransactionsResource.getRetailerTransactionsInState(GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus(),organizationId);
-        if(restResponse.isSuccess()){
-            retailTransactions = restResponse.getPayload().getValues();
-        }
-        double total = 0;
-        for (RetailTransaction retailTransaction : retailTransactions) {
-            total = total + retailTransaction.getTransactionTotal();
-        }
+        try {
+            User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+            Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+            List<RetailTransaction> retailTransactions = new ArrayList<>();
+            //now get all transactions that are going to be in this payment voucher for this organization
+            RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
+            RestResponse<DataTransferList<RetailTransaction>> restResponse = retailTransactionsResource.getRetailerTransactionsInState(GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus(), organizationId);
+            if (restResponse.isSuccess()) {
+                retailTransactions = restResponse.getPayload().getValues();
+            }
+            double total = 0;
+            if(retailTransactions!=null && retailTransactions.size()>0) {
+                for (RetailTransaction retailTransaction : retailTransactions) {
+                    total = total + retailTransaction.getTransactionTotal();
+                }
+            }else{
+                retailTransactions = new ArrayList<>();
+            }
 
-        session.setAttribute(RetailTransaction.class.getName(),retailTransactions);
-        pageContext.setAttribute("currentUser", currentUser);
-        pageContext.setAttribute("total", total);
-        pageContext.setAttribute("retailTransactions", retailTransactions);
-        pageContext.setAttribute("time", (new Date()).getTime());
+            session.setAttribute(RetailTransaction.class.getName(), retailTransactions);
+            pageContext.setAttribute("retailTransactions", retailTransactions);
+            pageContext.setAttribute("currentUser", currentUser);
+            pageContext.setAttribute("total", total);
+            pageContext.setAttribute("time", (new Date()).getTime());
+
 
     %>
 
@@ -177,9 +183,13 @@
     }
 
 
-    var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
 
 </script>
+<%
+    }catch (Throwable throwable){
+            throwable.printStackTrace();
+    }
+%>
 </html>

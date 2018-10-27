@@ -67,8 +67,6 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(typeColumn); //district
-        dhxDataGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(locationId) {

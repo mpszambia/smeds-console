@@ -41,10 +41,11 @@
 
     connection = DatabaseConnector.getConnection();
     try {
-        String locationQuery = " SELECT contractNumber,internal, locationInputId,inputName,locationPrice, li.active, li.creationTime " +
-                " FROM location_inputs li, inputs inp, contracts c " +
+        String locationQuery = " SELECT o.organizationName as supplier, contractNumber,internal, locationInputId,inputName,locationPrice, li.active, li.creationTime " +
+                " FROM location_inputs li, inputs inp, contracts c, organizations o " +
                 " WHERE li.locationId =  " +location.getLocationId()+
                 " AND inp.inputId = li.inputId "+
+                " AND o.organizationId = c.clientId "+
                 " AND c.contractId = li.contractId ";
 
 
@@ -72,7 +73,7 @@
         locationQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(locationQuery);
-        String inputName,contractNumber;
+        String inputName,supplier;
         long locationInputId;
         boolean active = false;
         boolean internal = false;
@@ -84,7 +85,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             locationInputId = resultSet.getLong("locationInputId");
-            contractNumber = resultSet.getString("contractNumber");
+            supplier = resultSet.getString("supplier");
             inputName = resultSet.getString("inputName");
             locationPrice = resultSet.getDouble("locationPrice");
             creationTime = resultSet.getTimestamp("creationTime");
@@ -106,17 +107,17 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(contractNumber);
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(inputName);
+            out.println(supplier);
             out.println("</cell>");
             out.println("<cell>");
             out.println("K" + CurrencyFormatter.format(locationPrice, true));
             out.println("</cell>");
-            out.println("<cell>");
+           /* out.println("<cell>");
             out.println(dateFormat.format(creationTime));
-            out.println("</cell>");
+            out.println("</cell>");*/
             out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
         }

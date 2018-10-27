@@ -111,8 +111,8 @@
         var searchField;
         var filterText = "*";
         var stateMap;
-        var openTransactionDataUrl = '<c:url value="getRetailTransactionsData.jsp?organizationId=${param.organizationId}&status=${open}"/>';
-        var scheduledTransactionsUrl = '<c:url value="getRetailTransactionsData.jsp?organizationId=${param.organizationId}&status=${scheduled}"/>';
+        var openTransactionDataUrl = '<c:url value="sub_open_transactions_data.jsp?organizationId=${param.organizationId}&status=${open}"/>';
+        var scheduledTransactionsUrl = '<c:url value="sub_open_transactions_data.jsp?organizationId=${param.organizationId}&status=${scheduled}"/>';
         var groupByLocation = 3;
 
         var cashTab = "cashTab";
@@ -253,13 +253,13 @@
         var  payAllMasterCheckBoxChecked;
         function setupOpenTransactionsGrid() {
             dhxOpenTransactionsDataGrid.preventIECaching(true);
-            dhxOpenTransactionsDataGrid.setHeader("&nbsp;,Receipt #,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxOpenTransactionsDataGrid.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxOpenTransactionsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxOpenTransactionsDataGrid.setSkin("dhx_skyblue");
-            dhxOpenTransactionsDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxOpenTransactionsDataGrid.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
-            dhxOpenTransactionsDataGrid.setInitWidths("20,120,120,160,80,180,160,80,80,120,30");
-            dhxOpenTransactionsDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxOpenTransactionsDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxOpenTransactionsDataGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date,str");
+            dhxOpenTransactionsDataGrid.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
+            dhxOpenTransactionsDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,center");
             dhxOpenTransactionsDataGrid.init();
             dhxOpenTransactionsDataGrid.enableAlterCss("even","uneven");
             //dhxOpenTransactionsDataGrid.attachEvent("onHeaderClick", selectAllOpenTransactions);
@@ -274,13 +274,13 @@
 
         function setupApprovedForPaymentTransactionsGrid() {
             dhxApprovedForPaymentTransactionsGrid.preventIECaching(true);
-            dhxApprovedForPaymentTransactionsGrid.setHeader("&nbsp;,Receipt #,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxApprovedForPaymentTransactionsGrid.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxApprovedForPaymentTransactionsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxApprovedForPaymentTransactionsGrid.setSkin("dhx_skyblue");
-            dhxApprovedForPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxApprovedForPaymentTransactionsGrid.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
-            dhxApprovedForPaymentTransactionsGrid.setInitWidths("20,120,120,160,80,180,160,80,80,120,30");
-            dhxApprovedForPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxApprovedForPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxApprovedForPaymentTransactionsGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date,str");
+            dhxApprovedForPaymentTransactionsGrid.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
+            dhxApprovedForPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,center");
             dhxApprovedForPaymentTransactionsGrid.init();
             dhxApprovedForPaymentTransactionsGrid.enableAlterCss("even","uneven");
             //dhxApprovedForPaymentTransactionsGrid.attachEvent("onHeaderClick", selectAllOpenTransactions);

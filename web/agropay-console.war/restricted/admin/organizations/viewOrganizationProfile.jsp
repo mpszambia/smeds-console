@@ -123,25 +123,35 @@
         var dhxTabbar, applicationLayout, dhtmlxWin, dhxWins,
             dhxSatelliteDataGridView, dhxBranchesDataGridView,
             dhxDetailsTab, dhxLayout;
-        var dhxDashboardTab, dhxBeneficiariesTab, dhxPurchasingTab, dhxLoadingOrdersTab;
+        var dhxDashboardTab, dhxBeneficiariesTab, dhxPurchasingTab, dhxServicesTab,dhxInputsTab,dhxCommoditiesTab;
         var registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
             detailsCell, dashboardCell,
-            purchasingCell, foldersCell, beneficiariesCell, loadingOrdersCell,
+            purchasingCell, servicesCell, beneficiariesCell, loadingOrdersCell,
             titleCell, loadedStockSubModules;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
+
+        var detailsTab = "detailsTab";
+        var locationsTab = "locationsTab";
+        var dashboardTab = "dashboardTab";
+        var servicesTab = "servicesTab";
+        var inputsTab = "inputsTab";
+        var commoditiesTab = "commoditiesTab";
+        var beneficiariesTab = "beneficiariesTab";
+        var inputSalesTab = "inputSalesTab";
+
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
 
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnSearch') {
+            if (buttonId === 'btnSearch') {
 
-            } else if (buttonId == 'btnRegister') {
+            } else if (buttonId === 'btnRegister') {
                 registerBankAccount()
-            } else if (buttonId == 'btnCancel') {
+            } else if (buttonId === 'btnCancel') {
                 parent.closeWindow();
             }
         }
@@ -237,7 +247,7 @@
                 dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if (organizationId != 0) {
+            if (organizationId !== 0) {
                 dhxBranchesDataGridView.loadXML(qString);
             }
         }
@@ -275,7 +285,7 @@
                 dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if (organizationId != 0) {
+            if (organizationId !== 0) {
                 dhxSatelliteDataGridView.loadXML(qString);
             }
         }
@@ -369,67 +379,77 @@
             dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            dhxTabbar.addTab("detailsTab", "${organization.organizationCode} Details", "200px");
-            dhxTabbar.addTab("locationsTab", "${organization.organizationCode} Locations", "200px");
-            dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
-            dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
-            dhxTabbar.addTab("beneficiariesTab", "Affiliated Farmers", "130px");
-            dhxTabbar.addTab("inputSalesTab", "Input Sales", "120px");
+            dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");
+            dhxTabbar.addTab(detailsTab, "${organization.organizationCode} Details", "200px");
 
-            setUpDetailsTab('detailsTab', dhxTabbar);
-            setUpLocationsTab('locationsTab', dhxTabbar);
-            setUpDashboardTab('dashboardTab', dhxTabbar);
-            setUpLinkagesTab('linkagesTab', dhxTabbar);
-            setupInputSalesTab('inputSalesTab', dhxTabbar);
-            setUpFarmersTab('beneficiariesTab', dhxTabbar);
+            dhxTabbar.addTab(locationsTab, "${organization.organizationCode} Locations", "200px");
+
+            dhxTabbar.addTab(servicesTab, "Services", "120px");
+            dhxTabbar.addTab(inputsTab, "Inputs", "120px");
+            dhxTabbar.addTab(commoditiesTab, "Commodities", "120px");
+            dhxTabbar.addTab(beneficiariesTab, "Affiliated Farmers", "130px");
+            dhxTabbar.addTab(inputSalesTab, "Input Sales", "120px");
+
+            setUpDetailsTab(detailsTab, dhxTabbar);
+            setUpLocationsTab(locationsTab, dhxTabbar);
+            setUpDashboardTab(dashboardTab, dhxTabbar);
+            setUpServicesTab(servicesTab, dhxTabbar);
+            setUpInputsTab(inputsTab, dhxTabbar);
+            setUpCommoditiesTab(commoditiesTab, dhxTabbar);
+            setupInputSalesTab(inputSalesTab, dhxTabbar);
+            setUpFarmersTab(beneficiariesTab, dhxTabbar);
 
             /*run the following code to make the tabs look good*/
-            dhxTabbar.setTabActive('detailsTab');
-            dhxTabbar.setTabActive('locationsTab');
-            dhxTabbar.setTabActive('dashboardTab');
-            dhxTabbar.setTabActive('linkagesTab');
-            dhxTabbar.setTabActive('inputSalesTab');
-            dhxTabbar.setTabActive('beneficiariesTab');
+            dhxTabbar.setTabActive(detailsTab);
+            dhxTabbar.setTabActive(locationsTab);
+            dhxTabbar.setTabActive(dashboardTab);
+            dhxTabbar.setTabActive(servicesTab);
+            dhxTabbar.setTabActive(inputsTab);
+            dhxTabbar.setTabActive(commoditiesTab);
+            dhxTabbar.setTabActive(inputSalesTab);
+            dhxTabbar.setTabActive(beneficiariesTab);
 
-
-            setLastViewedTab(dhxTabbar);
             dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
+            setLastViewedTab(dhxTabbar);
 
 
+        }
+
+        function setActiveTabCookie(tabId, lastId) {
+            document.cookie = 'LastViewedDealerProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+            return true;
         }
 
         function setLastViewedTab(tabbar) {
             //now let's see what the user was looking at last before we set the active
             var activeTab = '${cookie.LastViewedDealerProfileTab.value}';
             if (activeTab) {
-                if (activeTab.indexOf('detailsTab') > -1) {
-                    tabbar.setTabActive('detailsTab');
-                } else if (activeTab.indexOf('dashboardTab') > -1) {
-                    tabbar.setTabActive('dashboardTab');
-                } else if (activeTab.indexOf('linkagesTab') > -1) {
-                    tabbar.setTabActive('linkagesTab');
-                } else if (activeTab.indexOf('locationsTab') > -1) {
-                    tabbar.setTabActive('locationsTab');
-                } else if (activeTab.indexOf('inputSalesTab') > -1) {
-                    tabbar.setTabActive('inputSalesTab');
-                } else if (activeTab.indexOf('beneficiariesTab') > -1) {
-                    tabbar.setTabActive('beneficiariesTab');
-                } else if (activeTab.indexOf('purchasingTab') > -1) {
-                    tabbar.setTabActive('purchasingTab');
+                if (activeTab.indexOf(detailsTab) > -1) {
+                    tabbar.setTabActive(detailsTab);
+                } else if (activeTab.indexOf(dashboardTab) > -1) {
+                    tabbar.setTabActive(dashboardTab);
+                }  else if (activeTab.indexOf(locationsTab) > -1) {
+                    tabbar.setTabActive(locationsTab);
+                } else if (activeTab.indexOf(inputSalesTab) > -1) {
+                    tabbar.setTabActive(inputSalesTab);
+                } else if (activeTab.indexOf(beneficiariesTab) > -1) {
+                    tabbar.setTabActive(beneficiariesTab);
+                }else if (activeTab.indexOf(servicesTab) > -1) {
+                    tabbar.setTabActive(servicesTab);
+                }else if (activeTab.indexOf(inputsTab) > -1) {
+                    tabbar.setTabActive(inputsTab);
+                }else if (activeTab.indexOf(commoditiesTab) > -1) {
+                    tabbar.setTabActive(commoditiesTab);
                 } else {
-                    tabbar.setTabActive('detailsTab');
+                    tabbar.setTabActive(detailsTab);
                 }
             } else {
-                tabbar.setTabActive('detailsTab');
+                tabbar.setTabActive(detailsTab);
             }
             return true;
         }
 
-        function setActiveTabCookie(tabId, lastId) {
-            var cookieEntry = 'LastViewedDealerProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
-            document.cookie = cookieEntry;
-            return true;
-        }
+
 
         function setUpDetailsTab(name, tabbar) {
             dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
@@ -457,6 +477,27 @@
             dashboardCell = dhxDashboardTab.cells('a');
             dashboardCell.hideHeader();
             dashboardCell.attachURL("<c:url value="linkages/businessLinkages.jsp?organizationId=${param.organizationId}"/>");
+        }
+
+        function setUpInputsTab(name, tabbar) {
+            dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+            dashboardCell = dhxDashboardTab.cells('a');
+            dashboardCell.hideHeader();
+            dashboardCell.attachURL("<c:url value="inputs/inputs.jsp?organizationId=${param.organizationId}"/>");
+        }
+
+        function setUpCommoditiesTab(name, tabbar) {
+            dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
+            dashboardCell = dhxDashboardTab.cells('a');
+            dashboardCell.hideHeader();
+            dashboardCell.attachURL("<c:url value="commodities/commodities.jsp?organizationId=${param.organizationId}"/>");
+        }
+
+        function setUpServicesTab(name, tabbar) {
+            dhxServicesTab = tabbar.cells(name).attachLayout("1C");
+            servicesCell = dhxServicesTab.cells('a');
+            servicesCell.hideHeader();
+            servicesCell.attachURL("<c:url value="services/services.jsp?organizationId=${param.organizationId}"/>");
         }
 
         function setUpPurchasingTab(name, tabbar) {
@@ -503,7 +544,7 @@
                  dhxSatelliteDataGridView.attachEvent("onXLS", dataLoadingStarted);
                  dhxSatelliteDataGridView.attachEvent("onXLE", dataLoadingEnded);*/
             }
-            if (organizationId != 0) {
+            if (organizationId !== 0) {
                 dhxSatelliteDataGridView.loadXML(qString);
             }
         }

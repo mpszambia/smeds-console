@@ -180,25 +180,25 @@
     function onButtonClick(buttonId) {
         var targetURL = 'Search.jsp';
         var title = 'Location Search';
-        if (buttonId == 'btnRefresh') {
+        if (buttonId === 'btnRefresh') {
             //            searchField = "";
             loadOrganizationsGrid(mode);
         }
-        else if (buttonId == 'btnSearch') {
+        else if (buttonId === 'btnSearch') {
 
             targetURL = 'Search.jsp';
             title = 'Location Search';
             launchDHXWindow(400, 240, targetURL, 0, title);
         }
-        else if (buttonId == 'btnNewOrganization') {
+        else if (buttonId === 'btnNewOrganization') {
             targetURL = '<c:url value="createOrganizationForm.jsp"/>';
             title = 'New Organization';
             launchDHXWindow(580, 480, targetURL, 0, title);
         }
-        else if (buttonId == 'btnClose') {
+        else if (buttonId === 'btnClose') {
             loadNoContext();
             dhxToolbar.disableItem('btnClose');
-        }else if (buttonId != 'btnSelect') {
+        }else if (buttonId !== 'btnSelect') {
             mode = buttonId;
             searchValue = dhxToolbar.getValue('searchText');
             loadOrganizationsGrid(mode);

@@ -35,23 +35,23 @@
 
     function setupOrganizationsGrid() {
         var qString;
-        organizationName = "${param.organizationName}";
+
         searchValue = "${param.searchValue}";
 
         if (searchValue == null || searchValue === "") {
             qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=false";
         } else {
-            qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationName=" + organizationName;
+            qString = "<c:url value="sub_organization_grid_data.jsp"/>?searching=true&searchValue=" + searchValue;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.setHeader("");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setHeader("#,&nbsp;,Organization Name,Code,Type");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro");
-        dhxDataGridView.setInitWidths("30,20,270,130,*");
-        dhxDataGridView.setColAlign("left,center,left,left,left");
-        dhxDataGridView.setColSorting("str,str,str,str");
+        dhxDataGridView.setHeader("&nbsp;,Organization,Type");
+        dhxDataGridView.setColTypes("img,ro,ro");
+        dhxDataGridView.setInitWidths("20,250,150");
+        dhxDataGridView.setColAlign("center,left,left");
+        dhxDataGridView.setColSorting("str,str,str");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);

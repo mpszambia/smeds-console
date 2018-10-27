@@ -98,10 +98,11 @@
             dhtmlxWin.setText(title);
             dhtmlxWin.button("park").hide();
             dhtmlxWin.centerOnScreen();
-            if (resizable)
+            if (resizable) {
                 dhtmlxWin.allowResize();
-            else
+            }else{
                 dhtmlxWin.denyResize();
+            }
         }
 
 
@@ -158,7 +159,7 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(450, 250, '<c:url
+                                <td><a onclick="parent.launchInputPriceEditDialog(300, 180, '<c:url
                                         value="editLocationInputDialog.jsp"/>', 0, 'Edit ${locationInput.input.inputName}');"
                                        title="Edit ${locationInput.input.inputName} details">
                                     Edit ${locationInput.input.inputName}</a></td>

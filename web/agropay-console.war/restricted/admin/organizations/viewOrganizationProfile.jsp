@@ -168,7 +168,7 @@
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var messageBoard = document.getElementById("MessageBoard");
-                        if (code === 0) {
+                        if (code === '0') {
                             messageBoard.style.color = "green";
                         } else {
                             messageBoard.style.color = "red";
@@ -304,32 +304,7 @@
             parent.moduleProgressOff();
         }
 
-        function updateOrganizationServiceLink(providerId, columnId, state) {
-            moduleProgressOn();
-            var url = "<c:url value="actionUpdateOrganizationServiceLink.jsp"/>?organizationId=${param.organizationId}&providerId=" + providerId + "&state=" + state;
-            var ajaxRequest = GetBrowserXMLHttpRequest();
 
-            // Create a function that will receive data sent from the server
-            ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState === 4) {
-                    var response = ajaxRequest.responseText;
-                    response = response.trim();
-                    var resultList = response.split('|');
-                    if (resultList.length > 1) {
-                        var code = resultList[0];
-                        if (code === 0) {
-                            //update successful, refresh satellite grid
-                            displayOrganizationLocations(organizationId);
-                            moduleProgressOff();
-                        } else {
-                            //not successful with update, notify user
-                        }
-                    }
-                }
-            };
-            ajaxRequest.open("GET", url, true);
-            ajaxRequest.send(null);
-        }
 
         function dataLoadingStarted(grid_obj) {
             //parent is sub_confirmations.jsp
@@ -380,14 +355,14 @@
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
             dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");
-            dhxTabbar.addTab(detailsTab, "${organization.organizationCode} Details", "200px");
+            dhxTabbar.addTab(detailsTab, "Details", "120px");
 
-            dhxTabbar.addTab(locationsTab, "${organization.organizationCode} Locations", "200px");
+            dhxTabbar.addTab(locationsTab, "Locations", "100px");
 
-            dhxTabbar.addTab(servicesTab, "Services", "120px");
-            dhxTabbar.addTab(inputsTab, "Inputs", "120px");
-            dhxTabbar.addTab(commoditiesTab, "Commodities", "120px");
-            dhxTabbar.addTab(beneficiariesTab, "Affiliated Farmers", "130px");
+            dhxTabbar.addTab(servicesTab, "Services", "80px");
+            dhxTabbar.addTab(inputsTab, "Inputs", "80px");
+            dhxTabbar.addTab(commoditiesTab, "Commodities", "80px");
+            dhxTabbar.addTab(beneficiariesTab, "Affiliated Farmers", "120px");
             dhxTabbar.addTab(inputSalesTab, "Input Sales", "120px");
 
             setUpDetailsTab(detailsTab, dhxTabbar);

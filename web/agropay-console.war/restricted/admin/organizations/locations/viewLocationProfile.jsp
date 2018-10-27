@@ -205,9 +205,9 @@
             dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            dhxTabbar.addTab(detailsTab, "${location.locationName} Summary", "200px");
+            dhxTabbar.addTab(detailsTab, "Location Summary", "200px");
             /*dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");*/
-            dhxTabbar.addTab(inputsTab, "Inputs", "120px");
+            dhxTabbar.addTab(inputsTab, "Location Inputs", "120px");
            /* dhxTabbar.addTab(commoditiesTab, "Commodities", "120px");
             dhxTabbar.addTab(servicesTab, "Finance", "130px");*/
 

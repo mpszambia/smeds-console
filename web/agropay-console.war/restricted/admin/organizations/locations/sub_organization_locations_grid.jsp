@@ -59,7 +59,7 @@
     var mode = true;
     var displayRows = 40;
     var brickCount = 30;
-    var provinceColumn = 5;
+
 
     var dataUrl = '<c:url value="sub_organization_locations_grid_data.jsp"/>?organizationId=${param.organizationId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
@@ -69,13 +69,13 @@
         var qString;
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Location,Code,Type,Town,Province");
+        dhxDataGridView.setHeader("&nbsp;,Location,Town");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,175,70,100,100,150");
-        dhxDataGridView.setColAlign("left,left,left,left,left,left");
+        dhxDataGridView.setColTypes("img,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str");
+        dhxDataGridView.setInitWidths("20,175,100");
+        dhxDataGridView.setColAlign("left,left,left");
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
@@ -88,10 +88,11 @@
         parent.moduleProgressOn();
     }
 
+    var townColumn = 2;
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(provinceColumn,["","","","","","#title","#stat_total","","","",""]);
-        dhxDataGridView.collapseAllGroups();
+        //grid_obj.groupBy(townColumn,["","","","","","#title","#stat_total"]);
+        //grid_obj.collapseAllGroups();
     }
 
     function doOnRowSelected(rowID, cellInd) {

@@ -67,7 +67,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth * 0.325;
+        var width = screen.availWidth * 0.18;
         layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
@@ -80,7 +80,7 @@
     function loadSubLocationGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("${param.organizationName} Locations");
+        dhxLayoutCenter.cells("a").setText("Locations");
         var url = gridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }

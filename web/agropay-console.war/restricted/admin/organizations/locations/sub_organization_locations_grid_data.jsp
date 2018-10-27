@@ -9,7 +9,6 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -114,16 +113,7 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationId);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(LocationType.resolve(locationType).getName());
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(city);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(province);
             out.println("</cell>");
             out.println("</row>");
         }

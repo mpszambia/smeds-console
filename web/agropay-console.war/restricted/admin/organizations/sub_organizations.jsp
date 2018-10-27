@@ -54,14 +54,12 @@
     var stateMap, mode = "0", searchValue;
 
     function setupLayout() {
-
         setupInnerLayout();
     }
 
     function remoteLoad(field, srchmode) {
         //        searchField = field;
         mode = srchmode;
-
         setupLayout();
     }
 
@@ -97,16 +95,18 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth/3;
+        var width = screen.availWidth*0.25;
         layout.cells("a").setWidth(width);
         loadNoContext();
     }
 
     function loadOrganizationsGrid(organizationName) {
+        searchValue = organizationName;
         searchValue = (searchValue != null) ? searchValue : "";
         dhxLayoutCenter.cells("a").setText("Registered Organizations");
+
         dhxLayoutCenter.cells("a").showHeader();
-        var gridUrl = "<c:url value="sub_organization_grid.jsp"/>?searchValue=" + searchValue + "&organizationName=" + organizationName;
+        var gridUrl = "<c:url value="sub_organization_grid.jsp"/>?searchValue=" + searchValue;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }
 
@@ -174,15 +174,14 @@
     }
 
     function refreshOrganizationList(){
-        loadOrganizationsGrid(mode);
+        loadOrganizationsGrid("");
     }
 
     function onButtonClick(buttonId) {
         var targetURL = 'Search.jsp';
         var title = 'Location Search';
         if (buttonId === 'btnRefresh') {
-            //            searchField = "";
-            loadOrganizationsGrid(mode);
+            loadOrganizationsGrid("");
         }
         else if (buttonId === 'btnSearch') {
 
@@ -201,7 +200,7 @@
         }else if (buttonId !== 'btnSelect') {
             mode = buttonId;
             searchValue = dhxToolbar.getValue('searchText');
-            loadOrganizationsGrid(mode);
+            loadOrganizationsGrid(searchValue);
             setFilterMode(stateMap[buttonId]);
         }
     }
@@ -209,7 +208,7 @@
     function handleEnter(itemId) {
         if (itemId === 'searchText') {
             searchValue = dhxToolbar.getValue(itemId);
-            loadOrganizationsGrid(mode);
+            loadOrganizationsGrid(searchValue);
         }
     }
 

@@ -89,7 +89,6 @@
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupGridToolbar();
             setupOrganizationsGrid(${param.organizationId});
-            setupAgentLinkagesDendogram(${param.organizationId});
         }
 
         function setupAgentLinkagesDendogram(){

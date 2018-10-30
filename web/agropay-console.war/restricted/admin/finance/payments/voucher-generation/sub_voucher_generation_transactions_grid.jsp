@@ -405,13 +405,7 @@
 
         }
 
-        function displayProgressOn(){
-            parent.moduleProgressOn();
-        }
 
-        function displayProgressOff(){
-            parent.moduleProgressOff();
-        }
 
 
         function agroCashDataLoadingEnded(grid_obj) {
@@ -555,6 +549,14 @@
             var width = screen.width * 0.3;
             var height = screen.height * 0.3;
             launchDHXWindow(width, height, '<c:url value="newPaymentVoucherForm.jsp?organizationId=${param.organizationId}"/>', 1, 'Create Payment Voucher');
+        }
+
+        function displayProgressOn(){
+            parent.moduleProgressOn();
+        }
+
+        function displayProgressOff(){
+            parent.moduleProgressOff();
         }
 
 

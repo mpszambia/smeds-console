@@ -546,6 +546,14 @@
             launchDHXWindow(width, height, '<c:url value="approvePaymentVoucherForm.jsp?voucherId=${param.voucherId}&organizationId=${organizationId}&organizationName=${organizationName}"/>', 1, 'Approve Payment Voucher');
         }
 
+        function displayProgressOn(){
+            parent.moduleProgressOn();
+        }
+
+        function displayProgressOff(){
+            parent.moduleProgressOff();
+        }
+
         function launchDHXWindow(w, h, srcURL, resizable, title) {
 
             dhxWins = new dhtmlXWindows();

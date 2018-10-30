@@ -129,7 +129,7 @@
 
         function setupSettlementTab(layout) {
             layout.cells("a").hideHeader();
-            layout.cells("a").attachURL("<c:url value="settlement/sub_settlement.jsp"/> ");
+            layout.cells("a").attachURL("<c:url value="voucher-approval/sub_voucher_approval.jsp"/> ");
         }
 
         function setupBankTransfersTab(layout) {

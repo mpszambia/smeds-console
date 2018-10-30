@@ -26,7 +26,6 @@
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
     session.setAttribute(Organization.class.getName(),organization);
 
-    pageContext.setAttribute("organizationName", organization.getOrganizationName());
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
     pageContext.setAttribute("agroCash", RetailTransactionType.E_MONEY.getType());
     pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());

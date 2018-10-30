@@ -28,10 +28,8 @@
     Long organizationId = paymentVoucher.getPayeeId();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
 
-    String organizationName = organization.getOrganizationName();
     pageContext.setAttribute("paymentVoucher", paymentVoucher);
     pageContext.setAttribute("organizationId", organizationId);
-    pageContext.setAttribute("organizationName", organizationName);
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
     pageContext.setAttribute("agroCash", RetailTransactionType.E_MONEY.getType());
     pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());
@@ -565,7 +563,7 @@
         function loadPaymentVoucherForm() {
             var width = screen.width * 0.3;
             var height = screen.height * 0.3;
-            launchDHXWindow(width, height, '<c:url value="initiateBankPaymentForVoucherForm.jsp?voucherId=${param.voucherId}&organizationId=${organizationId}&organizationName=${organizationName}"/>', 1, 'Authorize Payment Voucher');
+            launchDHXWindow(width, height, '<c:url value="initiateBankPaymentForVoucherForm.jsp?voucherId=${param.voucherId}&organizationId=${organizationId}"/>', 1, 'Authorize Payment Voucher');
         }
 
         function launchDHXWindow(w, h, srcURL, resizable, title) {

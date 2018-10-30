@@ -81,6 +81,8 @@
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3W");
         var width = screen.availWidth * 0.3;
         dhxLayoutCenter.cells("a").setWidth(width);
+        width = screen.availWidth * 0.4;
+        dhxLayoutCenter.cells("b").setWidth(width);
         setupUnIssuedCardsRegisterGrid(true);
         setupIssuedCardsGrid(true);
         return true;
@@ -167,33 +169,7 @@
 
     }
 
-    function setupCardDetailsGrid(initialize) {
 
-        var dataUrl = '<c:url value="sub_farmer_cards_credits_data.jsp"/>?issued=true&count=' + displayRows + '&searching=${param.agentSearch}';
-        if(initialize){
-
-            dhxLayoutCenter.cells("c").setText("Card Transactions");
-            dhxCardsTransactionsGridView = dhxLayoutCenter.cells("c").attachGrid();
-            dhxCardsTransactionsGridView.preventIECaching(true);
-            dhxCardsTransactionsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxCardsTransactionsGridView.setSkin("dhx_skyblue");
-            dhxCardsTransactionsGridView.setHeader("&nbsp;,Card Number,Type,Amount,Date");
-            dhxCardsTransactionsGridView.setColTypes("img,ro,ro,ro,ro");
-            dhxCardsTransactionsGridView.setColSorting("na,str,str,str,str");
-            dhxCardsTransactionsGridView.setInitWidths("30,110,90,70,150");
-            /*dhxIssuedCardsGridView.setColAlign("center,left,left,left,left");
-            dhxIssuedCardsGridView.enablePaging(true, 1000, 200, "pagingArea", true, "infoArea");*/
-            dhxCardsTransactionsGridView.setPagingSkin("bricks");
-            dhxCardsTransactionsGridView.init();
-            dhxCardsTransactionsGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxCardsTransactionsGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxCardsTransactionsGridView.attachEvent("onXLE", dataLoadingEnded);
-        }
-
-        dhxCardsTransactionsGridView.clearAll();
-        dhxCardsTransactionsGridView.loadXML(dataUrl);
-
-    }
 
     function moduleProgressOn() {
         dhxModuleLayout.progressOn();
@@ -304,11 +280,12 @@
         displayCardDetails(rowID);
     }
 
-    function displayCardDetails(productId) {
-        dhxLayoutCenter.cells("b").detachObject(true);
+    function displayCardDetails(cardId) {
+
+        dhxLayoutCenter.cells("c").detachObject(true);
         dhxIssuedCardsGridView = null;
-        dhxLayoutCenter.cells("b").setText("Register Input on ${param.schemeName}");
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewInputDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&productId=" + productId+"&moduleIcon=${param.moduleIcon}");
+        dhxLayoutCenter.cells("c").setText("Card Details");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value='viewCardDetails.jsp?cardId='/>" + cardId);
     }
 
 

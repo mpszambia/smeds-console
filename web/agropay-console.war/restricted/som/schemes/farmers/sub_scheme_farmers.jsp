@@ -84,10 +84,10 @@
 
     function loadSchemeFarmerDashboard(farmerId) {
         dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("Farmer Dashboard");
+        dhxLayoutCenter.cells("b").setText("Farmer Transactions");
         var url = "<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>";
         if(farmerId > 0) {
-             url = "<c:url value="dashboard/sub_farmer_dashboard.jsp"/>";
+             url = "<c:url value="transactions/sub_transactions.jsp?farmerId="/>"+farmerId;
         }
         dhxLayoutCenter.cells("b").attachURL(url);
     }

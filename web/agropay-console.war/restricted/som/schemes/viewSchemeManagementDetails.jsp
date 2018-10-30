@@ -91,6 +91,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var linkagesTab = "linkagesTab";
     var locationsTab = "locationsTab";
     var beneficiariesTab = "beneficiariesTab";
+    var agroDealersTab = "agroDealersTab";
     var notificationsTab = "notificationsTab";
     var inputsTab = "inputsTab";
     var commoditiesTab = "commoditiesTab";
@@ -103,7 +104,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab;
     var dhxDashboardTab,dhxNotificationsTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var  detailsCell, dashboardCell,disbursementsCell,
-        purchasingCell, creditCell,beneficiariesCell,configurationsCell,notificationsCell;
+        purchasingCell, creditCell,beneficiariesCell,agroDealerCell,configurationsCell,notificationsCell;
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -161,6 +162,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab(dashboardTab, "Dashboard", "100px");
         dhxTabbar.addTab(locationsTab, "Locations", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
+        dhxTabbar.addTab(agroDealersTab, "Agro-Dealers", "100px");
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.addTab(inputsTab, "Inputs", "100px");
         }
@@ -193,6 +195,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             setUpInputAllocationsTab(inputAllocationsTab, dhxTabbar);
         }
         setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
+        setUpAgrodealersTab(agroDealersTab,dhxTabbar);
         setUpNotificationsTab(notificationsTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
@@ -213,6 +216,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             dhxTabbar.setTabActive(inputAllocationsTab);
         }
         dhxTabbar.setTabActive(beneficiariesTab);
+        dhxTabbar.setTabActive(agroDealersTab);
         dhxTabbar.setTabActive(notificationsTab);
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -244,6 +248,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive(beneficiariesTab);
             }else if(activeTab.indexOf(notificationsTab)>-1) {
                 tabbar.setTabActive(notificationsTab);
+            }else if(activeTab.indexOf(agroDealersTab)>-1) {
+                tabbar.setTabActive(agroDealersTab);
             }else{
                 tabbar.setTabActive(detailsTab);
             }
@@ -325,6 +331,15 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         beneficiariesCell.hideHeader();
         var query = "<c:url value="farmers/sub_scheme_farmers.jsp?moduleIcon=${param.moduleIcon}"/>";
         beneficiariesCell.attachURL(query);
+    }
+
+ function setUpAgrodealersTab(name,tabbar) {
+
+     setUpAgrodealersTab = tabbar.cells(name).attachLayout("1C");
+        agroDealerCell = setUpAgrodealersTab.cells('a');
+     agroDealerCell.hideHeader();
+        var query = "<c:url value="agro-dealer-sales/sub_pending.jsp?moduleIcon=${param.moduleIcon}"/>";
+     agroDealerCell.attachURL(query);
     }
 
     function setUpNotificationsTab(name,tabbar) {

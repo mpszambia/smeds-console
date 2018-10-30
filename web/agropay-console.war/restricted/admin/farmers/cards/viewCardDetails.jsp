@@ -1,11 +1,23 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.Input" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryCardResource" %>
+<%@ page import="com.ads.agropay.persistence.views.BeneficiaryCard" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jstl/fmt_rt" %>
 <%
-    Long productId = Long.valueOf(request.getParameter("productId"));
-    Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
-    pageContext.setAttribute("input", input);
+    String compoundCardId = request.getParameter("cardId");
+    String[] values = compoundCardId.split("@");
+    Long cardId = Long.valueOf(values[0]);
+    Boolean issued = Boolean.valueOf(values[1]);
+    BeneficiaryCardResource beneficiaryCardResource = ConsoleApplicationCore.getInstance().getBeneficiaryCardResource();
+    RestResponse<BeneficiaryCard> beneficiaryCardRestResponse = beneficiaryCardResource.getById(cardId);
+    BeneficiaryCard beneficiaryCard = null;
+    if(beneficiaryCardRestResponse.isSuccess()){
+        beneficiaryCard = beneficiaryCardRestResponse.getPayload();
+        pageContext.setAttribute("beneficiaryCard",beneficiaryCard);
+    }
+
 
 %>
 <html>
@@ -63,7 +75,7 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td colspan="2"><b>${productCatalog.productName} Details.</b></td>
+                    <td colspan="2"><b>${beneficiaryCard.cardNumber} Details.</b></td>
                 </tr>
                 <tr>
                     <td align="left" id="MessageBoard" valign="top" colspan="2"></td>
@@ -74,46 +86,11 @@
                         <ul>
                             <b>Details: </b>
                             <hr/>
-                            <li>&nbsp;&nbsp;Product Type: ${productCatalog.productType}</li>
-                            <li>&nbsp;&nbsp;Description: ${productCatalog.productDescription}</li>
-                            <li>&nbsp;&nbsp;Vendor/Supplier: ${productCatalog.productOwner}</li>
+                            <li>&nbsp;&nbsp;Card Number: ${beneficiaryCard.cardNumber}</li>
+                            <li>&nbsp;&nbsp;Card Description: ${beneficiaryCard.storageType.cardDescription}</li>
+                            <li>&nbsp;&nbsp;Storage Type: ${beneficiaryCard.storageType.readableValue}</li>
+                            <li>&nbsp;&nbsp;Created On: <fmt:formatDate value="${beneficiaryCard.creationTime}"/></li>
                         </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        Select Allocation:
-                    </td>
-                    <td>
-                        <select name="allocation" id="allocation">
-                            <option selected value="1">1 unit per farmer</option>
-                            <option value="2">2 units per farmer</option>
-                            <option value="3">3 units per farmer</option>
-                            <option value="4">4 units per farmer</option>
-                            <option value="5">5 units per farmer</option>
-                            <option value="6">6 units per farmer</option>
-                            <option value="7">7 units per farmer</option>
-                            <option value="8">8 units per farmer</option>
-                            <option value="9">9 units per farmer</option>
-                            <option value="9">10 units per farmer</option>
-                        </select>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        Unit Cost:
-                    </td>
-                    <td>
-                        ${productCatalog.unitPrice}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        Enter Scheme Cost:
-                    </td>
-                    <td>
-                        <input class="textfield_effect" type="text" name="schemeCost" id="schemeCost">
                     </td>
                 </tr>
             </table>
@@ -128,9 +105,9 @@
 
     function setupToolBar(toolbar) {
 
-        toolbar.setIconsPath("<c:url value="/images/icons"/>");
-        toolbar.addButton('btnRegister', 2, "Register", "credit_card-add.png", "credit_card-add-disabled.png");
-        toolbar.setItemToolTip('btnRegister', 'Register on ${param.schemeName}');
+        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
+        toolbar.addButton('btnCardCredit', 2, "Credit", "money2.png", "money2.png");
+        toolbar.setItemToolTip('btnCardCredit', 'Credit card ${beneficiaryCard.cardNumber}');
         toolbar.addSeparator("sep", 3);
         toolbar.addButton('btnCancel', 4, "Cancel", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnCancel', 'Cancel search');
@@ -140,16 +117,16 @@
     }
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnSearch') {
+        if (buttonId === 'btnSearch') {
 
-        }else if (buttonId == 'btnRegister') {
-            registerProductOnScheme()
-        } else if (buttonId == 'btnCancel') {
+        }else if (buttonId === 'btnCardCredit') {
+            creditBeneficiaryCard()
+        } else if (buttonId === 'btnCancel') {
             parent.closeWindow();
         }
     }
 
-    function registerProductOnScheme(){
+    function creditBeneficiaryCard(){
         var allocationField = document.getElementById("allocation");
         var schemeCost = document.getElementById("schemeCost").value;
         var allocation = allocationField.options[allocationField.selectedIndex].value;
@@ -157,7 +134,7 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
@@ -166,7 +143,7 @@
                 parent.setupSchemeInputsGrid(true);
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code==0) {
+                    if(code==='0') {
 
                     }else{
                         alert(resultList[1]);

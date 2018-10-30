@@ -115,7 +115,7 @@
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
                 }
             }
-            out.println("<row id='" + cardId + "'>");
+            out.println("<row id='" + cardId + "@"+issued+"'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

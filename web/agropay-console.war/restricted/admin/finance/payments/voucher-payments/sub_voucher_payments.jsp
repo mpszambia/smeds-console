@@ -140,7 +140,7 @@
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            var width = screen.availWidth*0.25;
+            var width = screen.availWidth*0.275;
             dhxLayoutCenter.cells("a").setWidth(width);
             setupPaymentScheduleGrid();
             loadNoContext();

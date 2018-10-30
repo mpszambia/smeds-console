@@ -134,7 +134,7 @@
 
         function setupBankTransfersTab(layout) {
             layout.cells("a").hideHeader();
-            layout.cells("a").attachURL("<c:url value="transfers/sub_transfers.jsp"/> ");
+            layout.cells("a").attachURL("<c:url value="voucher-payments/sub_voucher_payments.jsp"/> ");
         }
 
 

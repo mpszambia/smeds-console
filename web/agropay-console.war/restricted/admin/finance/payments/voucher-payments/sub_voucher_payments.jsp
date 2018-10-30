@@ -75,9 +75,9 @@
             var qString;
 
             if (searchValue == null || searchValue === "") {
-                qString = "<c:url value="sub_transfers_voucher_data.jsp"/>?searching=false";
+                qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=false";
             }else {
-                qString = "<c:url value="sub_transfers_voucher_data.jsp"/>?searching=true&searchValue=" + searchValue;
+                qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=true&searchValue=" + searchValue;
             }
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
@@ -119,9 +119,9 @@
             selectedRetailer = retailerId;
             var qString;
             if (searchValue == null || searchValue === "") {
-                qString = "<c:url value="sub_transfers_voucher_data.jsp"/>?searching=false";
+                qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=false";
             }else {
-                qString = "<c:url value="sub_transfers_voucher_data.jsp"/>?searching=true&searchValue=" + searchValue;
+                qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=true&searchValue=" + searchValue;
             }
             dhxInputVouchersDataGrid.clearAll();
             dhxInputVouchersDataGrid.loadXML(qString);

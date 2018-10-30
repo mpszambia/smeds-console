@@ -24,13 +24,14 @@
     }
     Long organizationId = Long.valueOf(request.getParameter("organizationId"));
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
+    session.setAttribute(Organization.class.getName(),organization);
 
     pageContext.setAttribute("organizationName", organization.getOrganizationName());
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
     pageContext.setAttribute("agroCash", RetailTransactionType.E_MONEY.getType());
     pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());
     pageContext.setAttribute("open", GlobalTransactionStatus.OPEN.getStatus());
-    pageContext.setAttribute("scheduled", GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus());
+    pageContext.setAttribute("approved_for_payment", GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus());
 
 %>
 
@@ -111,8 +112,8 @@
         var searchField;
         var filterText = "*";
         var stateMap;
-        var openTransactionDataUrl = '<c:url value="sub_open_transactions_data.jsp?organizationId=${param.organizationId}&status=${open}"/>';
-        var scheduledTransactionsUrl = '<c:url value="sub_open_transactions_data.jsp?organizationId=${param.organizationId}&status=${scheduled}"/>';
+        var openTransactionDataUrl = '<c:url value="sub_voucher_generation_transactions_data.jsp?organizationId=${param.organizationId}&status=${open}"/>';
+        var scheduledTransactionsUrl = '<c:url value="sub_voucher_generation_transactions_data.jsp?organizationId=${param.organizationId}&status=${approved_for_payment}"/>';
         var groupByLocation = 3;
 
         var cashTab = "cashTab";
@@ -206,10 +207,11 @@
         }
 
         function setupOpenTransactionsTab() {
+
             dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("2E");
             dhxSchemeTabLayout.cells("a").setText("Verified Transactions");
             dhxOpenTransactionsDataGrid = dhxSchemeTabLayout.cells("a").attachGrid();
-            setupOpenTransactionsGrid();
+            setupPendingOpenTransactionsGrid();
             dhxSchemeTabLayout.cells("b").setText("Voucher Transactions");
             dhxApprovedForPaymentTransactionsGrid = dhxSchemeTabLayout.cells("b").attachGrid();
             setupApprovedForPaymentTransactionsGrid();
@@ -250,8 +252,13 @@
 
         }
 
+
+        function transactionDataLoadingStarted(grid_obj) {
+        }
+
+
         var  payAllMasterCheckBoxChecked;
-        function setupOpenTransactionsGrid() {
+        function setupPendingOpenTransactionsGrid() {
             dhxOpenTransactionsDataGrid.preventIECaching(true);
             dhxOpenTransactionsDataGrid.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxOpenTransactionsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -294,19 +301,19 @@
 
 
         function schemeDataLoadingEnded(grid_obj) {
-            var schemeColumn = 5;
-            dhxOpenTransactionsDataGrid.groupBy(schemeColumn,["","","","","","#title","","","#stat_total","",""]);
+            var schemeColumn = 6;
+            dhxOpenTransactionsDataGrid.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
         }
 
         function voucheredDataLoadingStarted(grid_obj) {
-            parent.moduleProgressOn();
+            displayProgressOn();
         }
 
 
         function voucheredDataLoadingEnded(grid_obj) {
-            parent.moduleProgressOff();
-            var schemeColumn = 5;
-            grid_obj.groupBy(schemeColumn,["","","","","","#title","","","#stat_total","",""]);
+            displayProgressOff();
+            var schemeColumn = 6;
+            grid_obj.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
         }
 
         var checkBoxColumn = 9;
@@ -361,10 +368,6 @@
         }
 
 
-
-
-
-
         function setupCashTransactionLineItemsGrid() {
             dhxCashTransactionLineItemsDataGridView.preventIECaching(true);
             dhxCashTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Quantity,Unit Price,Total");
@@ -394,16 +397,21 @@
         }
 
 
-        function transactionDataLoadingStarted(grid_obj) {
-        }
-
         function transactionLineItemDataLoadingStarted(grid_obj) {
         }
 
-        function cashDataLoadingEnded(grid_obj) {dhxCashTransactionDataGridView.groupBy(groupByLocation);
+        function cashDataLoadingEnded(grid_obj) {
+            dhxCashTransactionDataGridView.groupBy(groupByLocation);
 
         }
 
+        function displayProgressOn(){
+            parent.moduleProgressOn();
+        }
+
+        function displayProgressOff(){
+            parent.moduleProgressOff();
+        }
 
 
         function agroCashDataLoadingEnded(grid_obj) {
@@ -546,7 +554,7 @@
         function loadPaymentVoucherForm() {
             var width = screen.width * 0.3;
             var height = screen.height * 0.3;
-            launchDHXWindow(width, height, '<c:url value="newPaymentVoucherForm.jsp?organizationId=${param.organizationId}&organizationName=${organizationName}"/>', 1, 'Create Payment Voucher');
+            launchDHXWindow(width, height, '<c:url value="newPaymentVoucherForm.jsp?organizationId=${param.organizationId}"/>', 1, 'Create Payment Voucher');
         }
 
 
@@ -571,7 +579,7 @@
         function updateOpenRetailTransactionStatus(transactionId,state){
             var status;
             if(state){
-                status = '${scheduled}';
+                status = '${approved_for_payment}';
             }else{
                 status = '${open}';
             }

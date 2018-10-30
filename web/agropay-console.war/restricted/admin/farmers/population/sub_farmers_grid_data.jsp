@@ -38,14 +38,14 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
-        String farmersQuery =
-                "SELECT b.beneficiaryId, firstName,bc.cardNumber, b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime " +
+        String farmersQuery = "SELECT b.beneficiaryId, firstName,bc.cardNumber, b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime " +
                         " FROM beneficiaries b " +
                         " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
                         " LEFT JOIN beneficiary_cards bc ON bc.beneficiaryId = b.beneficiaryId " +
                         " LEFT JOIN towns t ON  t.townId  = b.town ";
         String userConstraint = "";
         farmersQuery += userConstraint;
+        System.out.println("farmersQuery = " + farmersQuery);
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + farmersQuery + ") as tbl ";
@@ -74,6 +74,7 @@
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
+        System.out.println("farmersQuery ==> " + farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender, card;
         String contextPath = application.getContextPath();
@@ -113,9 +114,6 @@
             }
             String fullName = firstName + " " + lastName;
             out.println("<row id='" + beneficiaryId + "'>");
-            out.println("<cell>");
-            out.println(beneficiaryId);
-            out.println("</cell>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

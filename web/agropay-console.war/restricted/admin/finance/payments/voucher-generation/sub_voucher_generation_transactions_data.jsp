@@ -108,6 +108,9 @@
         //and limit statements
         transactionsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+
+        System.out.println("transactionsQuery ==> " + transactionsQuery);
+
         resultSet = statement.executeQuery(transactionsQuery);
         double transactionTotal = 0;
         long transactionId, qty, payeeId;

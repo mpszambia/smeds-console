@@ -73,9 +73,9 @@
             var qString;
 
             if (searchValue == null || searchValue === "") {
-                qString = "<c:url value="sup_open_retailers_grid_data.jsp"/>?searching=false";
+                qString = "<c:url value="sup_voucher_generation_retailers_grid_data.jsp"/>?searching=false";
             }else {
-                qString = "<c:url value="sup_open_retailers_grid_data.jsp"/>?searching=true&searchValue=" + searchValue;
+                qString = "<c:url value="sup_voucher_generation_retailers_grid_data.jsp"/>?searching=true&searchValue=" + searchValue;
             }
 
             dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
@@ -118,9 +118,9 @@
             selectedRetailer = retailerId;
             var qString;
             if (searchValue == null || searchValue === "") {
-                qString = "<c:url value="sup_open_retailers_grid_data.jsp"/>?searching=false";
+                qString = "<c:url value="sup_voucher_generation_retailers_grid_data.jsp"/>?searching=false";
             }else {
-                qString = "<c:url value="sup_open_retailers_grid_data.jsp"/>?searching=true&searchValue=" + searchValue;
+                qString = "<c:url value="sup_voucher_generation_retailers_grid_data.jsp"/>?searching=true&searchValue=" + searchValue;
             }
             dhxDataGridView.clearAll();
             dhxDataGridView.loadXML(qString);
@@ -201,7 +201,8 @@
         }
 
         function displayVoucherManagementPane(rowId) {
-            var url = '<c:url value="sub_open_transactions_grid.jsp"/>?organizationId=' + rowId;
+            var url = '<c:url value="sub_voucher_generation_transactions_grid.jsp"/>?organizationId=' + rowId;
+
             dhxLayoutCenter.cells("b").attachURL(url);
         }
 

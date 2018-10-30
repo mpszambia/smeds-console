@@ -40,20 +40,20 @@
     String organizationType = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String locationsQuery =  " SELECT * from organizations o ";
+        String organizationsQuery =  " SELECT * from organizations o ";
 
         String userConstraint = "";
-        locationsQuery += userConstraint;
+        organizationsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = " SELECT COUNT(*) as cnt FROM (" + locationsQuery + ") as tbl ";
+        String sqlCount = " SELECT COUNT(*) as cnt FROM (" + organizationsQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if (!searchValue.equals("")) {
             String fieldConstraint = " WHERE organizationName like '%" + searchValue + "%' OR organizationCode like '%" + searchValue + "%' ";
-            locationsQuery += fieldConstraint;
+            organizationsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -67,12 +67,10 @@
             resultSet.close();
         }
         //add order by
-        locationsQuery += " ORDER BY  o.organizationName ASC  ";
+        organizationsQuery += " ORDER BY  o.organizationName ASC  ";
         //and limit statements
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(locationsQuery);
-        System.out.println("locationsQuery = " + locationsQuery);
-        System.out.println("totalCount = " + totalCount);
+        resultSet = statement.executeQuery(organizationsQuery);
 
         String organizationId = null;
         String organizationName;

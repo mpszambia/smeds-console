@@ -99,7 +99,7 @@
 
     function showFarmerDetails(rowId) {
         /**
-         * parent is sub_farmers.jsp
+         * parent is sub_population.jsp
          */
         parent.displayFarmersDetails(rowId);
     }

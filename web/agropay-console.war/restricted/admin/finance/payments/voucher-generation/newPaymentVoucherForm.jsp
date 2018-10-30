@@ -2,6 +2,7 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.RetailTransactionsResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.DataTransferList" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.RetailTransaction" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
@@ -55,11 +56,11 @@
     <%
         try {
             User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-            Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+            Organization organization = (Organization) session.getAttribute(Organization.class.getName());
             List<RetailTransaction> retailTransactions = new ArrayList<>();
             //now get all transactions that are going to be in this payment voucher for this organization
             RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
-            RestResponse<DataTransferList<RetailTransaction>> restResponse = retailTransactionsResource.getRetailerTransactionsInState(GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus(), organizationId);
+            RestResponse<DataTransferList<RetailTransaction>> restResponse = retailTransactionsResource.getRetailerTransactionsInState(GlobalTransactionStatus.APPROVED_FOR_PAYMENT.getStatus(), organization.getOrganizationId());
             if (restResponse.isSuccess()) {
                 retailTransactions = restResponse.getPayload().getValues();
             }
@@ -73,6 +74,7 @@
             }
 
             session.setAttribute(RetailTransaction.class.getName(), retailTransactions);
+            pageContext.setAttribute("organization", organization);
             pageContext.setAttribute("retailTransactions", retailTransactions);
             pageContext.setAttribute("currentUser", currentUser);
             pageContext.setAttribute("total", total);
@@ -99,7 +101,7 @@
                 <li>A new payment voucher wil be generated when this form is submitted.</li>
                 <li>All selected transactions will appear in this new payment voucher.</li>
                 <li>The voucher will be submitted to your supervisor for approval and final payment.</li>
-                <li>The voucher total will be <b><font style="color: red" ><fmt:formatNumber value="${total}" type = "currency" currencyCode="ZMK" /></font></b>, issued for <b>${param.organizationName}</b></li>
+                <li>The voucher total will be <b><font style="color: red" ><fmt:formatNumber value="${total}" type = "currency" currencyCode="ZMK" /></font></b>, issued for <b>${organization.organizationName}</b></li>
             </ul>
 
             <hr width="100%" size="1" style="color:green;" align="center">
@@ -165,6 +167,7 @@
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState === 4) {
+                parent.displayProgressOff();
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
@@ -178,6 +181,7 @@
                 }
             }
         };
+        parent.displayProgressOn();
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

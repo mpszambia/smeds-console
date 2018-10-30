@@ -67,7 +67,7 @@
 
     function setupToolBar(toolbar) {
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.setIconsPath("<c:url value="/images/icons" />");
         toolbar.addButton('btnSearch', 0, "Search and Close", "view.png", null);
         toolbar.setItemToolTip('btnSearch', 'Search for a load');
         toolbar.addSeparator("sep", 1);

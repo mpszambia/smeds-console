@@ -72,12 +72,12 @@
     }
 
     function refreshWindow() {
-        loadOrganizationsGrid(mode);
+        loadOrganizationsGrid("");
         loadNoContext();
     }
 
     function reloadWindow(orgId) {
-        loadOrganizationsGrid(mode);
+        loadOrganizationsGrid("");
         displayOrganization(orgId);
     }
 
@@ -88,7 +88,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-        loadOrganizationsGrid(mode);
+        loadOrganizationsGrid("");
         return true;
     }
 

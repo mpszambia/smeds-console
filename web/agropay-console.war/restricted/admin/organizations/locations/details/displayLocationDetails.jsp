@@ -1,13 +1,9 @@
-<%@ page import="com.ads.agropay.agrofin.connector.core.dto.transactions.savings.SavingsAccountTransactions" %>
-<%@ page import="com.ads.agropay.agrofin.connector.util.io.DateHelper" %>
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Collections" %>
@@ -24,64 +20,38 @@
     Organization organization  = (Organization) session.getAttribute(Organization.class.getName());
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
     List<Location> availableLocations = ConsoleApplicationCore.getInstance().getLocationResource().getLocationsByType(LocationType.HEAD_OFFICE.getType()).getPayload().getValues();
-    Location headOffice = organization.getHeadOffice();
+    Location location = (Location) session.getAttribute(Location.class.getName());
     
     String longitude = "0";
     String latitude = "0";
     String mapTextColor = "";
     Date dateOpened = new Date();
-    if(headOffice!=null && headOffice.objectValid()){
-        long townId = headOffice.getTownId();
+    if(location !=null && location.objectValid()){
+        long townId = location.getTownId();
         town = ConsoleApplicationCore.getInstance().getTownResource().getTownById(townId).getPayload();
-        longitude = headOffice.getLongitude();
-        latitude = headOffice.getLatitude();
+        longitude = location.getLongitude();
+        latitude = location.getLatitude();
         mapTextColor = "black";
     }else{
         mapTextColor = "red";
-        headOffice = new Location();
+        location = new Location();
     }
     final Boolean isRegisteredWithBank = organization.hasBankAccount();
-    SavingsAccountTransactions savingsAccountTransactions = new SavingsAccountTransactions();
-    try{
-        if(isRegisteredWithBank) {
-            RestResponse<Boolean> registeredResponse = organizationResource.isRegisteredWithBank(organization.getOrganizationId());
-            if (registeredResponse.isSuccess()) {
-                Long bankClientId = organization.getBankAccount().getBankClientId().longValue();
-                RestResponse<SavingsAccountTransactions> completeAccountTransactions = organizationResource.getCompleteAccountTransactionsByClientId(bankClientId.intValue());
-                if (completeAccountTransactions.isSuccess()) {
-                    if (completeAccountTransactions.getPayload() != null) {
-                        savingsAccountTransactions = completeAccountTransactions.getPayload();
-                        dateOpened = DateHelper.toDate(savingsAccountTransactions.getTimeline().getActivatedOnDate());
-                    }
-                } else {
-                    System.err.println("restResponse = " + completeAccountTransactions.getMessage());
-                }
-            } else {
-                System.err.println("registeredResponse.getMessage() = " + registeredResponse.getMessage());
-            }
-        }
 
-    } catch (Throwable exception) {
-        exception.printStackTrace();
-    }
 
     pageContext.setAttribute("currentTown", town);
+    pageContext.setAttribute("location", location);
     pageContext.setAttribute("organization", organization);
     pageContext.setAttribute("availableLocations", availableLocations);
     pageContext.setAttribute("active", organization.getActive()?"Yes":"No");
-    List<OrganizationType> types = new ArrayList<OrganizationType>();
-    Collections.addAll(types, OrganizationType.values());
-    pageContext.setAttribute("organizationTypes", types);
-    pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
-    pageContext.setAttribute("account", savingsAccountTransactions);
-    pageContext.setAttribute("dateOpened", sdf.format(dateOpened));
-    pageContext.setAttribute("transactions", savingsAccountTransactions.getTransactions());
-    pageContext.setAttribute("transactionTotal", savingsAccountTransactions.getTransactions().size());
+    List<LocationType> types = new ArrayList<LocationType>();
+    Collections.addAll(types, LocationType.values());
+    pageContext.setAttribute("locationTypes", types);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("longitude", longitude);
     pageContext.setAttribute("latitude", latitude);
-    pageContext.setAttribute("displayMap", headOffice.objectValid());
+    pageContext.setAttribute("displayMap", location.objectValid());
     pageContext.setAttribute("mapTextColor", mapTextColor);
 
 
@@ -235,7 +205,7 @@
                 if(ifFieldValueChanged(field,"tempField")){
                     //moduleProgressOn();
                     //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?organizationId=${param.organizationId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
+                    var submitUrl = "<c:url value="../../actions/actionUpdateLocationAttribute.jsp"/>?fieldName="+fieldName+"&fieldValue=" + fieldValue;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
@@ -310,9 +280,9 @@
 
                     <td style="width: 20%;">
                         <a style="cursor:hand;"
-                           onclick="enableFieldEditing('organizationName')"
-                           title="Click here to edit the organization name">Organization Name:</a></td>
-                    <td valign="top" id="organizationNameHtml">${organization.organizationName}</td>
+                           onclick="enableFieldEditing('locationName')"
+                           title="Click here to edit the location name">Location Name:</a></td>
+                    <td valign="top" id="locationNameHtml">${location.locationName}</td>
                     <td >
                         <input style="display: none;"
                                onblur="saveFieldValue(this);"
@@ -320,47 +290,27 @@
                                class="textfield_effect"
                                onfocus="highlight(event);"
                                type="text"
-                               name="organizationName"
-                               id="organizationName"
-                               value="${organization.organizationName}" maxlength="50">
+                               name="locationName"
+                               id="locationName"
+                               value="${location.locationName}" maxlength="50">
                     </td>
                     <td style="width:20px;"></td>
                 </tr>
                 <tr style="vertical-align: top;">
 
-                    <td style="width: 40%; vertical-align: top;">
-                        <a style="cursor:hand;"
-                           onclick="enableFieldEditing('organizationDescription')"
-                           title="Click here to edit the organization name">Description:</a></td>
-                    <td valign="top" id="organizationDescriptionHtml">${organization.description}</td>
-                    <td>
-                        <input style="display: none;"
-                               onblur="saveFieldValue(this);"
-                               onkeypress="saveFieldOnEnter(event);"
-                               class="textfield_effect"
-                               onfocus="highlight(event);"
-                               type="text"
-                               name="organizationDescription"
-                               id="organizationDescription"
-                               value="${organization.description}" maxlength="50">
-                    </td>
-                    <td style="width:20px;"></td>
-                </tr>
-                <tr style="vertical-align: top;">
-
-                    <td style="width: 40%;vertical-align: top;" ><label for="organizationCode">
-                        <a style="cursor:hand;" onclick="enableFieldEditing('organizationCode')"
-                           title="Click here to edit the organization code">Organization Code:</a></label></td>
-                    <td id="organizationCodeHtml">${organization.organizationCode}</td>
+                    <td style="width: 40%;vertical-align: top;" ><label for="locationCode">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('locationCode')"
+                           title="Click here to edit the location code">Location Code:</a></label></td>
+                    <td id="locationCodeHtml">${location.locationCode}</td>
                     <td>
                         <input style="display: none;"
                                onblur="saveFieldValue(this);"
                                onkeypress="saveFieldOnEnter(event);"
                                onfocus="highlight(event);"
                                type="text"
-                               name="organizationCode"
-                               id="organizationCode"
-                               value="${organization.organizationCode}" maxlength="50">
+                               name="locationCode"
+                               id="locationCode"
+                               value="${location.locationCode}" maxlength="50">
                     </td>
                     <td style="width: 20px;"></td>
                 </tr>
@@ -368,16 +318,16 @@
 
                     <td style="width: 40%;vertical-align: top;" >
                         <a style="cursor:hand;"
-                           onclick="enableFieldEditing('organizationType')"
-                           title="Click here to edit the organization type">Organization Type:</a>
+                           onclick="enableFieldEditing('locationType')"
+                           title="Click here to edit the location type">Location Type:</a>
                     </td>
-                    <td id="organizationTypeHtml">${organization.organizationType.name}</td>
+                    <td id="locationTypeHtml">${location.locationType.type}</td>
                     <td>
                         <select style="display: none; vertical-align: top;"
                                 onblur="saveFieldValue(this);"
                                 onkeypress="saveFieldOnEnter(event);"
-                                name="organizationType"
-                                id="organizationType">
+                                name="locationType"
+                                id="locationType">
                             <option value="-1">Select Type</option>
                             <c:forEach items="${organizationTypes}" var="type">
                                 <c:set var="selected" value=""/>

@@ -597,7 +597,7 @@
 
     function setupToolBar(toolbar) {
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.setIconsPath("<c:url value="/images/icons" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
         toolbar.setItemToolTip('btnSave', 'Save new vehicle');
         toolbar.addSeparator("sep", 1);

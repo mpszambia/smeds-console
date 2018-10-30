@@ -54,6 +54,12 @@
         var dhxTabbar;
         var dhxModuleLayout, dhxLayoutCenter,
             dhxPendingTabLayout,dhxSettlementTabLayout,dhxVoucherTabLayout, dhxProcessedTabLayout, dhxHistoryTabLayout;
+
+        var pendingTransactions = "tab1";
+        var voucherGeneration = "tab2";
+        var voucherApproval = "tab3";
+        var voucherPayments = "v";
+        var paymentHistory = "tab5";
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -68,42 +74,42 @@
              */
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-            dhxTabbar.addTab("tab1", "Pending Transactions", "250px");
-            dhxTabbar.addTab("tab2", "Voucher Generation", "250px");
-            dhxTabbar.addTab("tab3", "Voucher Approval", "250px");
-            dhxTabbar.addTab("tab4", "Voucher Payments", "250px");
-            dhxTabbar.addTab("tab5", "Payment History", "250px");
+            dhxTabbar.addTab(pendingTransactions, "Pending Transactions", "200px");
+            dhxTabbar.addTab(voucherGeneration, "Voucher Generation", "150px");
+            dhxTabbar.addTab(voucherApproval, "Voucher Approval", "150px");
+            dhxTabbar.addTab(voucherPayments, "Voucher Payments", "150px");
+            dhxTabbar.addTab(paymentHistory, "Payment History", "150px");
             /**
              * Setting layout for Pending Payment tab
              */
-            dhxPendingTabLayout = dhxTabbar.cells('tab1').attachLayout("1C");
+            dhxPendingTabLayout = dhxTabbar.cells(pendingTransactions).attachLayout("1C");
             setupPendingPaymentsTab(dhxPendingTabLayout);
             /**
              * Setting out the payments tab
              */
-            dhxProcessedTabLayout = dhxTabbar.cells("tab2").attachLayout("1C");
+            dhxProcessedTabLayout = dhxTabbar.cells(voucherGeneration).attachLayout("1C");
             setupOpenPaymentsTab(dhxProcessedTabLayout);
-            dhxTabbar.setTabActive('tab2');
+            dhxTabbar.setTabActive(voucherGeneration);
 
-            dhxSettlementTabLayout = dhxTabbar.cells("tab3").attachLayout("1C");
+            dhxSettlementTabLayout = dhxTabbar.cells(voucherApproval).attachLayout("1C");
             setupSettlementTab(dhxSettlementTabLayout);
-            dhxTabbar.setTabActive('tab3');
+            dhxTabbar.setTabActive(voucherApproval);
 
-            dhxVoucherTabLayout = dhxTabbar.cells("tab4").attachLayout("1C");
+            dhxVoucherTabLayout = dhxTabbar.cells(voucherPayments).attachLayout("1C");
             setupBankTransfersTab(dhxVoucherTabLayout);
-            dhxTabbar.setTabActive('tab4');
+            dhxTabbar.setTabActive(voucherPayments);
             /**
              * Setting ut the payment history tab
              */
-            dhxHistoryTabLayout = dhxTabbar.cells("tab5").attachLayout("1C");
+            dhxHistoryTabLayout = dhxTabbar.cells(paymentHistory).attachLayout("1C");
             setupPaymentHistoryTab(dhxHistoryTabLayout);
 
 
 
-            dhxTabbar.setTabActive('tab4');
-            dhxTabbar.setTabActive('tab3');
-            dhxTabbar.setTabActive('tab2');
-            dhxTabbar.setTabActive('tab1');
+            dhxTabbar.setTabActive(voucherPayments);
+            dhxTabbar.setTabActive(voucherApproval);
+            dhxTabbar.setTabActive(voucherGeneration);
+            dhxTabbar.setTabActive(pendingTransactions);
 
             setActiveTab(dhxTabbar);
             dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
@@ -118,7 +124,7 @@
 
         function setupOpenPaymentsTab(layout) {
             layout.cells("a").hideHeader();
-            layout.cells("a").attachURL("<c:url value="open/sub_open.jsp"/> ");
+            layout.cells("a").attachURL("<c:url value="voucher-generation/sub_voucher_generation.jsp"/> ");
         }
 
         function setupSettlementTab(layout) {
@@ -144,24 +150,25 @@
             //now let's see what the user was looking at last before we set the active
             var activeTab = '${cookie.LastViewedFinancePaymentsTab.value}';
             if (activeTab) {
-                if (activeTab.indexOf('tab1') > -1) {
-                    tabbar.setTabActive('tab1');
-                } else if (activeTab.indexOf('tab2') > -1) {
-                    tabbar.setTabActive('tab2');
-                } else if (activeTab.indexOf('tab3') > -1) {
-                    tabbar.setTabActive('tab3');
-                }else if (activeTab.indexOf('tab4') > -1) {
-                    tabbar.setTabActive('tab4');
+                if (activeTab.indexOf(pendingTransactions) > -1) {
+                    tabbar.setTabActive(pendingTransactions);
+                } else if (activeTab.indexOf(voucherGeneration) > -1) {
+                    tabbar.setTabActive(voucherGeneration);
+                } else if (activeTab.indexOf(voucherApproval) > -1) {
+                    tabbar.setTabActive(voucherApproval);
+                }else if (activeTab.indexOf(voucherPayments) > -1) {
+                    tabbar.setTabActive(voucherPayments);
+                }else if (activeTab.indexOf(paymentHistory) > -1) {
+                    tabbar.setTabActive(paymentHistory);
                 }
             } else {
-                tabbar.setTabActive('tab1');
+                tabbar.setTabActive(pendingTransactions);
             }
             return true;
         }
 
         function setActiveTabCookie(tabId, lastId) {
-            var cookieEntry = 'LastViewedFinancePaymentsTab=' + tabId + '; expires=${cookieExpiry}; path=/';
-            document.cookie = cookieEntry;
+            document.cookie = 'LastViewedFinancePaymentsTab=' + tabId + '; expires=${cookieExpiry}; path=/';
             return true;
         }
 

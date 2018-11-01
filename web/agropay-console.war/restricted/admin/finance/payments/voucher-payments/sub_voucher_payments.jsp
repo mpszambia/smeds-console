@@ -88,9 +88,8 @@
             dhxInputVouchersDataGrid.setInitWidths("20,100,250,100");
             dhxInputVouchersDataGrid.setColAlign("left,left,left,center");
             dhxInputVouchersDataGrid.setColSorting("str,str,str,str");
-            dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            dhxInputVouchersDataGrid.setPagingSkin("bricks");
-
+            //dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            //dhxInputVouchersDataGrid.setPagingSkin("bricks");
             dhxInputVouchersDataGrid.init();
             dhxInputVouchersDataGrid.attachEvent("onRowSelect", doOnRowSelected);
             dhxInputVouchersDataGrid.attachEvent("onXLS", dataLoadingStarted);
@@ -248,7 +247,7 @@
 
 </head>
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
     setupLayout();

@@ -129,19 +129,11 @@
             setupToolBar(dhxToolbar);
 
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
-            //dhxTabbar.addTab(cashTab, "Cash Transactions", "130px");
-            //dhxTabbar.addTab(agroCashTab, "Card Transactions", "160px");
             dhxTabbar.addTab(schemeTab, "Scheme Transactions", "160px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-
-            //setupCashTransactionsTab();
-            //setupCardTransactionsTab();
             setupOpenTransactionsTab();
 
             dhxTabbar.setTabActive(schemeTab);
-            //dhxTabbar.setTabActive(agroCashTab);
-            //dhxTabbar.setTabActive(cashTab);
-
             setLastViewedTab(dhxTabbar);
             dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
         }
@@ -185,25 +177,8 @@
             dhxLayoutCenter.cells("a").attachURL(url);
         }
 
-        function setupCashTransactionsTab() {
-            dhxCashTabLayout = dhxTabbar.cells('cashTab').attachLayout("2E");
-            dhxCashTabLayout.cells("a").hideHeader();
-            dhxCashTransactionDataGridView = dhxCashTabLayout.cells("a").attachGrid();
-            setupCashTransactionsGrid();
-            dhxCashTabLayout.cells("b").setText("");
-            dhxCashTransactionLineItemsDataGridView = dhxCashTabLayout.cells("b").attachGrid();
-            setupCashTransactionLineItemsGrid();
-        }
 
-        function setupCardTransactionsTab() {
-            dhxAgroCashTabLayout = dhxTabbar.cells('agroCashTab').attachLayout("2E");
-            dhxAgroCashTabLayout.cells("a").hideHeader();
-            dhxAgroCashTransactionDataGridView = dhxAgroCashTabLayout.cells("a").attachGrid();
-            setupAgroCashTransactionsGrid();
-            dhxAgroCashTabLayout.cells("b").setText("");
-            dhxAgroCashTransactionLineItemsDataGrid = dhxAgroCashTabLayout.cells("b").attachGrid();
-            setupAgroCashTransactionLineItemsGrid();
-        }
+
 
         function setupOpenTransactionsTab() {
 
@@ -215,42 +190,6 @@
             dhxApprovedForPaymentTransactionsGrid = dhxSchemeTabLayout.cells("b").attachGrid();
             setupApprovedForPaymentTransactionsGrid();
         }
-
-        function setupCashTransactionsGrid() {
-            dhxCashTransactionDataGridView.preventIECaching(true);
-            dhxCashTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Location,Transaction Type,Total,Cashier,Time,Status");
-            dhxCashTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxCashTransactionDataGridView.setSkin("dhx_skyblue");
-            dhxCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,date,str");
-            dhxCashTransactionDataGridView.setInitWidths("20,200,200,200,110,60,110,120,*");
-            dhxCashTransactionDataGridView.setColAlign("left");
-            dhxCashTransactionDataGridView.enableAlterCss("even","uneven");
-            dhxCashTransactionDataGridView.init();
-            dhxCashTransactionDataGridView.attachEvent("onRowSelect", doOnCashRowSelected);
-            dhxCashTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
-            dhxCashTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
-            dhxCashTransactionDataGridView.loadXML(openTransactionDataUrl + "&type=${cash}");
-
-        }
-
-        function setupAgroCashTransactionsGrid() {
-            dhxAgroCashTransactionDataGridView.preventIECaching(true);
-            dhxAgroCashTransactionDataGridView.setHeader("&nbsp;,RCPT#,Terminal,Transaction Location,Transaction Type,Payee,Card/Account/Mobile,Total,Cashier,Time,Status");
-            dhxAgroCashTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxAgroCashTransactionDataGridView.setSkin("dhx_skyblue");
-            dhxAgroCashTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxAgroCashTransactionDataGridView.setColSorting("na,str,str,int,str,str,str,str,str,date,str");
-            dhxAgroCashTransactionDataGridView.setInitWidths("20,200,200,200,110,110,150,110,110,120,*");
-            dhxAgroCashTransactionDataGridView.setColAlign("left");
-            dhxAgroCashTransactionDataGridView.init();
-            dhxAgroCashTransactionDataGridView.attachEvent("onRowSelect", doOnAgroCashRowSelected);
-            dhxAgroCashTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
-            dhxAgroCashTransactionDataGridView.attachEvent("onXLE", cashDataLoadingEnded);
-            dhxAgroCashTransactionDataGridView.loadXML(openTransactionDataUrl + "&type=${agroCash}");
-
-        }
-
 
         function transactionDataLoadingStarted(grid_obj) {
         }
@@ -365,36 +304,6 @@
                 }
             });
         }
-
-
-        function setupCashTransactionLineItemsGrid() {
-            dhxCashTransactionLineItemsDataGridView.preventIECaching(true);
-            dhxCashTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Quantity,Unit Price,Total");
-            dhxCashTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxCashTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
-            dhxCashTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro");
-            dhxCashTransactionLineItemsDataGridView.setColSorting("na,str,str,int,int");
-            dhxCashTransactionLineItemsDataGridView.setInitWidths("20,120,80,120,120");
-            dhxCashTransactionLineItemsDataGridView.setColAlign("left");
-            dhxCashTransactionLineItemsDataGridView.init();
-            dhxCashTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
-            dhxCashTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
-        }
-
-        function setupAgroCashTransactionLineItemsGrid() {
-            dhxAgroCashTransactionLineItemsDataGrid.preventIECaching(true);
-            dhxAgroCashTransactionLineItemsDataGrid.setHeader("&nbsp;,Product,Quantity,Unit Price,Total");
-            dhxAgroCashTransactionLineItemsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxAgroCashTransactionLineItemsDataGrid.setSkin("dhx_skyblue");
-            dhxAgroCashTransactionLineItemsDataGrid.setColTypes("img,ro,ro,ro,ro");
-            dhxAgroCashTransactionLineItemsDataGrid.setColSorting("na,str,str,int,int");
-            dhxAgroCashTransactionLineItemsDataGrid.setInitWidths("20,120,80,120,120");
-            dhxAgroCashTransactionLineItemsDataGrid.setColAlign("left");
-            dhxAgroCashTransactionLineItemsDataGrid.init();
-            dhxAgroCashTransactionLineItemsDataGrid.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
-            dhxAgroCashTransactionLineItemsDataGrid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
-        }
-
 
         function transactionLineItemDataLoadingStarted(grid_obj) {
         }

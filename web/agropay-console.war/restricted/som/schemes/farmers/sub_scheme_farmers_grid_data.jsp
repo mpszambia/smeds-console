@@ -48,9 +48,8 @@
         String farmersQuery = "";
         if (returnRegistered) {
 
-            farmersQuery = "SELECT sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,sf.creationTime "+
+            farmersQuery = "SELECT sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
             " FROM beneficiaries b "+
-            " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId "+
             " LEFT JOIN towns t ON t.townId = b.town "+
             " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
             " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
@@ -58,9 +57,8 @@
 
         } else {
 
-            farmersQuery =  "SELECT sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime  " +
+            farmersQuery =  "SELECT sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, t.townName AS town, b.active,b.creationTime  " +
                     " FROM beneficiaries b " +
-                    " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
                     " LEFT JOIN towns t ON t.townId = b.town " +
                     " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
                     " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
@@ -106,7 +104,6 @@
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
-            phoneNumber = resultSet.getString("phoneNumber");
             locationName = resultSet.getString("locationName");
             creationTime = dateFormat.format(resultSet.getDate("regDate"));
             if(nrc==null||nrc.length()<1){

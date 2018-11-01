@@ -63,8 +63,8 @@
             dhxDataGridView.setColSorting("str");
             dhxDataGridView.setColSorting("str");
             dhxDataGridView.enableMultiline(true);
-            dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            dhxDataGridView.setPagingSkin("bricks");
+            //dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            //dhxDataGridView.setPagingSkin("bricks");
 
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

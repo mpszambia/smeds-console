@@ -172,6 +172,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("beneficiariesTab", "Farmers", "90px");
         if(${scheme.isInputPurchaseScheme()}){
             dhxTabbar.addTab("inputsTab", "Inputs", "90px");
+            dhxTabbar.addTab("creditTab", "Credit", "90px");
         }
         if(${scheme.isInputAllocationScheme()}){
             dhxTabbar.addTab("inputAllocationsTab", "Input Allocations", "120px");
@@ -189,9 +190,10 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpLocationsTab('locationsTab',dhxTabbar);
         if(${scheme.isInputPurchaseScheme()}) {
             setUpInputsTab('inputsTab', dhxTabbar);
+            setUpCardCreditTab('creditTab', dhxTabbar);
         }
         if(${scheme.isCreditScheme()}) {
-            setUpCreditTab('creditTab', dhxTabbar);
+            //setUpCreditTab('creditTab', dhxTabbar);
         }
         if(${scheme.isInputAllocationScheme()}) {
             setUpInputAllocationsTab('inputAllocationsTab', dhxTabbar);
@@ -207,6 +209,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.setTabActive('inputsTab');
+            dhxTabbar.setTabActive('creditTab');
         }
         if(${scheme.isCreditScheme()}) {
             dhxTabbar.setTabActive('creditTab');
@@ -323,11 +326,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp"/>");
     }
 
-    function setUpCreditTab(name,tabbar) {
+    function setUpCardCreditTab(name,tabbar) {
         dhxCreditTab = tabbar.cells(name).attachLayout("1C");
         creditCell = dhxCreditTab.cells('a');
         creditCell.hideHeader();
-        creditCell.attachURL("<c:url value="credit/sub_scheme_credit.jsp"/>");
+        creditCell.attachURL("<c:url value="card-credit/sub_scheme_card_credit.jsp"/>");
     }
 
     function setUpBeneficiariesTab(name,tabbar) {

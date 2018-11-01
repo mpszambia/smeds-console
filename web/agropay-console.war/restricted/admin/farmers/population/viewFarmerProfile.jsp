@@ -93,8 +93,20 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
 
+    var detailsTab = "detailsTab";
+    var dashboardTab = "dashboardTab";
+    var schemesTab = "schemesTab";
+    var linkagesTab = "linkagesTab";
+    var monitoringTab = "monitoringTab";
+    var inputsTab = "inputsTab";
+    var inputDisbursementsTab = "inputDisbursementsTab";
+    var beneficiariesTab = "beneficiariesTab";
+    var purchasingTab = "purchasingTab";
+
+
 
     function doOnLoad() {
+
         applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
         moduleProgressOn();
         setupTabBar(applicationLayout);
@@ -105,26 +117,25 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Farmer Profile", "120px");
-        dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
-        dhxTabbar.addTab("schemesTab", "Participating Schemes", "180px");
+        dhxTabbar.addTab(detailsTab, "Farmer Profile", "120px");
+        dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");
+        dhxTabbar.addTab(schemesTab, "Participating Schemes", "180px");
         //dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements Viewer", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpSchemesTab('schemesTab',dhxTabbar);
+        setUpDetailsTab(detailsTab,dhxTabbar);
+        setUpDashboardTab(dashboardTab,dhxTabbar);
+        setUpSchemesTab(schemesTab,dhxTabbar);
         /*setUpInputsTab('inputsTab',dhxTabbar);
         setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);*/
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive('detailsTab');
-        dhxTabbar.setTabActive('dashboardTab');
-        dhxTabbar.setTabActive('schemesTab');
+        dhxTabbar.setTabActive(detailsTab);
+        dhxTabbar.setTabActive(dashboardTab);
+        dhxTabbar.setTabActive(schemesTab);
         //dhxTabbar.setTabActive('inputDisbursementsTab');
         //dhxTabbar.setTabActive('beneficiariesTab');
-
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
 
@@ -133,36 +144,35 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     function setLastViewedTab(tabbar){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedISMSchemeProfileTab.value}';
+        var activeTab =  '${cookie.LastViewedFarmerProfileTab.value}';
         if(activeTab){
-            if(activeTab.indexOf('detailsTab')>-1){
-                tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('dashboardTab')>-1){
-                tabbar.setTabActive('dashboardTab');
-            }else if(activeTab.indexOf('linkagesTab')>-1){
-                tabbar.setTabActive('linkagesTab');
-            }else if(activeTab.indexOf('monitoringTab')>-1){
-                tabbar.setTabActive('monitoringTab');
-            }else if(activeTab.indexOf('inputsTab')>-1){
-                tabbar.setTabActive('inputsTab');
-            }else if(activeTab.indexOf('inputDisbursementsTab')>-1){
-                tabbar.setTabActive('inputDisbursementsTab');
-            }else if(activeTab.indexOf('beneficiariesTab')>-1){
-                tabbar.setTabActive('beneficiariesTab');
-            }else if(activeTab.indexOf('purchasingTab')>-1){
-                tabbar.setTabActive('purchasingTab');
+            if(activeTab.indexOf(detailsTab)>-1){
+                tabbar.setTabActive(detailsTab);
+            }else if(activeTab.indexOf(dashboardTab)>-1){
+                tabbar.setTabActive(dashboardTab);
+            }else if(activeTab.indexOf(linkagesTab)>-1){
+                tabbar.setTabActive(linkagesTab);
+            }else if(activeTab.indexOf(monitoringTab)>-1){
+                tabbar.setTabActive(monitoringTab);
+            }else if(activeTab.indexOf(inputsTab)>-1){
+                tabbar.setTabActive(inputsTab);
+            }else if(activeTab.indexOf(inputDisbursementsTab)>-1){
+                tabbar.setTabActive(inputDisbursementsTab);
+            }else if(activeTab.indexOf(beneficiariesTab)>-1){
+                tabbar.setTabActive(beneficiariesTab);
+            }else if(activeTab.indexOf(purchasingTab)>-1){
+                tabbar.setTabActive(purchasingTab);
             }else{
-                tabbar.setTabActive('detailsTab');
+                tabbar.setTabActive(detailsTab);
             }
         }else{
-            tabbar.setTabActive('detailsTab');
+            tabbar.setTabActive(detailsTab);
         }
         return true;
     }
 
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedISMSchemeProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
+        document.cookie = 'LastViewedFarmerProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 
@@ -170,7 +180,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxDetailsTab = tabbar.cells(name).attachLayout("1C");
         detailsCell = dhxDetailsTab.cells('a');
         detailsCell.hideHeader();
-        detailsCell.attachURL("<c:url value="details/displayFarmerDetails.jsp?farmerId=${param.farmerId}&moduleIcon=${param.moduleIcon}"/>");
+        var url = "<c:url value="details/displayFarmerDetails.jsp?farmerId=${param.farmerId}&moduleIcon=${param.moduleIcon}"/>";
+        detailsCell.attachURL(url);
     }
 
     function setUpDashboardTab(name,tabbar) {

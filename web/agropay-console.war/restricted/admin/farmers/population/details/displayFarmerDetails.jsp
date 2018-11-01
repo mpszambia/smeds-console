@@ -16,8 +16,9 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
-
-    Beneficiary beneficiary = ConsoleApplicationCore.getInstance().getBeneficiaryResource().getFarmerById(farmerId).getPayload();
+    BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
+    Beneficiary beneficiary = beneficiaryResource.getFarmerById(farmerId).getPayload();
+    System.out.println("beneficiary.toXML() ==> " + beneficiary.toXML());
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(beneficiary.getRegistrationLocationId()).getPayload();
     session.setAttribute(Beneficiary.class.getName(),beneficiary);
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
@@ -28,7 +29,7 @@
     Integer bankClientId = 0;
     RestResponse<Boolean> registeredResponse = new RestResponse<>();
     try {
-        BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
+
         BankResource bankResource = ConsoleApplicationCore.getInstance().getBankResource();
         registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
         if (registeredResponse.isSuccess()) {
@@ -37,7 +38,6 @@
                 BankAccount bankAccount =  beneficiary.getBankAccount();
                 System.out.println("bankAccount.toXML() = " + bankAccount.toXML());
                 if(bankAccount!=null) {
-
                     bankClientId = bankAccount.getBankClientId();
                     pageContext.setAttribute("bankClientId", bankClientId);
                     if(bankClientId > 0) {

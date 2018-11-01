@@ -70,19 +70,22 @@
 
         var locationVolumeChart;
         var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
-                dhxSatelliteDataGridView,dhxBranchesDataGridView,
-                dhxDetailsTab,dhxLayout;
-        var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab;
+            dhxSatelliteDataGridView,dhxBranchesDataGridView,dhxLayout;
+        var dhxDashboardTab,dhxDetailsTab,dhxStatusTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab;
         var   registeredOwnersGrid, registeredDriversGrid,
-                registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-                detailsCell, dashboardCell,disbursementsCell,
-                purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
-                titleCell,loadedStockSubModules;
+            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
+            detailsCell, dashboardCell,statusCell,
+            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
+            titleCell,loadedStockSubModules;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
+
+        var detailsTab = "detailsTab";
+        var statusTab = "statusTab";
+        var configurationTab = "configurationTab";
 
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
@@ -91,20 +94,23 @@
             //moduleProgressOff();
         }
 
-    
+
 
         function setupTabBar(dhxLayoutCenter) {
 
             dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-            dhxTabbar.addTab("detailsTab", "Details", "120px");
-            dhxTabbar.addTab("configurationTab", "Configuration", "120px");
+            dhxTabbar.addTab(detailsTab, "Details", "120px");
+            dhxTabbar.addTab(statusTab, "Status", "120px");
+            dhxTabbar.addTab(configurationTab, "Configuration", "120px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-            setUpDetailsTab('detailsTab',dhxTabbar);
-            setUpConfigurationTab('configurationTab',dhxTabbar);
+            setUpDetailsTab(detailsTab,dhxTabbar);
+            setUpStatusTab(statusTab,dhxTabbar);
+            setUpConfigurationTab(configurationTab,dhxTabbar);
             /*run the following code to make the tabs look good*/
-            dhxTabbar.setTabActive('detailsTab');
-            dhxTabbar.setTabActive('configurationTab');
+            dhxTabbar.setTabActive(detailsTab);
+            dhxTabbar.setTabActive(statusTab);
+            dhxTabbar.setTabActive(configurationTab);
             setLastViewedTab(dhxTabbar);
             dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
 
@@ -118,6 +124,13 @@
             detailsCell.hideHeader();
             var query = "<c:url value="details/displayTerminalDetails.jsp?moduleIcon=${param.moduleIcon}"/>";
             detailsCell.attachURL(query);
+        }
+
+        function setUpStatusTab(name,tabbar) {
+            dhxStatusTab = tabbar.cells(name).attachLayout("1C");
+            statusCell = dhxStatusTab.cells('a');
+            statusCell.hideHeader();
+            statusCell.attachURL("<c:url value="status/terminalStatus.jsp?terminalId=${param.terminalId}"/>");
         }
 
         function setUpConfigurationTab(name,tabbar) {
@@ -141,31 +154,32 @@
             //now let's see what the user was looking at last before we set the active
             var activeTab =  '${cookie.LastViewedTerminalTabProfileTab.value}';
             if(activeTab){
-                if(activeTab.indexOf('detailsTab')>-1){
-                    tabbar.setTabActive('detailsTab');
-                }else if(activeTab.indexOf('configurationTab')>-1){
-                    tabbar.setTabActive('configurationTab');
+                if(activeTab.indexOf(detailsTab)>-1){
+                    tabbar.setTabActive(detailsTab);
+                }else if(activeTab.indexOf(statusTab)>-1){
+                    tabbar.setTabActive(statusTab);
+                }else if(activeTab.indexOf(configurationTab)>-1){
+                    tabbar.setTabActive(configurationTab);
                 }else{
-                    tabbar.setTabActive('detailsTab');
+                    tabbar.setTabActive(detailsTab);
                 }
             }else{
-                tabbar.setTabActive('detailsTab');
+                tabbar.setTabActive(detailsTab);
             }
             return true;
         }
 
         function setActiveTabCookie(tabId,lastId){
-            var cookieEntry = 'LastViewedTerminalTabProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
-            document.cookie = cookieEntry;
+            document.cookie = 'LastViewedTerminalTabProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
             return true;
         }
 
     </script>
 </head>
 <body
-background="<c:url value="/images/body_white.gif"/>"
-marginwidth="0"
-marginheight="0">
+        background="<c:url value="/images/body_white.gif"/>"
+        marginwidth="0"
+        marginheight="0">
 <script type="text/javascript">
     doOnLoad();
 </script>

@@ -77,10 +77,9 @@
             totalCount = "";
         }
 
-        voucherQuery += " LIMIT " + posStart + "," + count;
 
+        //voucherQuery += " LIMIT " + posStart + "," + count;
         // Execute the query
-
         statement = connection.createStatement();
         resultSet = statement.executeQuery(voucherQuery);
 
@@ -92,7 +91,8 @@
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
         String contextPath = application.getContextPath();
         String img = null;
-        out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        //out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        out.println("<rows>");
         while (resultSet.next()) {
             voucherId = resultSet.getLong("voucherId");
             organizationId = resultSet.getLong("organizationId");

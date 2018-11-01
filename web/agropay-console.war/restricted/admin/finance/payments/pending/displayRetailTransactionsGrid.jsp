@@ -117,12 +117,12 @@
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             //dhxTabbar.addTab(cashTab, "Cash Transactions", "130px");
             //dhxTabbar.addTab(agroCashTab, "Card Transactions", "160px");
-            dhxTabbar.addTab(schemeTab, "Scheme Transactions", "160px");
+            dhxTabbar.addTab(schemeTab, "Agro-Dealer Pending Transactions", "260px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
             //setupCashTransactionsTab();
             //setupCardTransactionsTab();
-            setupSchemeTransactionsTab();
+            setupAgroDealerTransactionsTab();
 
             dhxTabbar.setTabActive(schemeTab);
             //dhxTabbar.setTabActive(agroCashTab);
@@ -195,11 +195,11 @@
             setupAgroCashTransactionLineItemsGrid();
         }
 
-        function setupSchemeTransactionsTab() {
+        function setupAgroDealerTransactionsTab() {
             dhxSchemeTabLayout = dhxTabbar.cells('schemeTab').attachLayout("3T");
             dhxSchemeTabLayout.cells("a").hideHeader();
             dhxSchemeTransactionDataGrid = dhxSchemeTabLayout.cells("a").attachGrid();
-            setupSchemeTransactionsGrid();
+            setupDealerTransactionsGrid();
             dhxSchemeTabLayout.cells("b").setText("Transaction Items");
             dhxSchemeTransactionLineItemsDataGridView = dhxSchemeTabLayout.cells("b").attachGrid();
             setupSchemeTransactionLineItemsGrid();
@@ -255,7 +255,7 @@
 
         var  payAllMasterCheckBoxChecked;
         var checkBoxColumn = 10;
-        function setupSchemeTransactionsGrid() {
+        function setupDealerTransactionsGrid() {
             dhxSchemeTransactionDataGrid.preventIECaching(true);
             dhxSchemeTransactionDataGrid.setHeader("&nbsp;,Receipt #,Terminal,Location,Total,Available,Buyer,NRC,Scheme,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxSchemeTransactionDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -280,7 +280,6 @@
             var schemeColumn = 6;
             var spent = 4;
             var available = 5;
-            //grid_obj.groupBy(schemeColumn,["","","","","","","#title","","","",""]);
             grid_obj.forEachRow(function(id){
                 var schemeAmount =   grid_obj.cells(id,available).getValue();
                 if(schemeAmount < 0) {

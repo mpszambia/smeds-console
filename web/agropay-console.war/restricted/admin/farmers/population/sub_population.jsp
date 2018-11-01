@@ -69,7 +69,8 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(700);
+        var width = screen.availWidth * 0.45;
+        layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
@@ -81,7 +82,7 @@
     function loadFarmersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Farmers Register");
+        dhxLayoutCenter.cells("a").setText("Farmer Register");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -196,7 +197,7 @@
         }
     }
 
-    function displayBeneficiaryDetails(beneficiaryId) {
+    function displayFarmerDetails(beneficiaryId) {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerProfile.jsp"/>?farmerId=" + beneficiaryId+"&moduleIcon=${param.moduleIcon}");
     }
 

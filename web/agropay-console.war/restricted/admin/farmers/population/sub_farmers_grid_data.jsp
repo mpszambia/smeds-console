@@ -45,8 +45,6 @@
                         " LEFT JOIN towns t ON  t.townId  = b.town ";
         String userConstraint = "";
         farmersQuery += userConstraint;
-        System.out.println("farmersQuery = " + farmersQuery);
-
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + farmersQuery + ") as tbl ";
         // sqlCount += userConstraint;
@@ -74,7 +72,6 @@
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
-        System.out.println("farmersQuery ==> " + farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender, card;
         String contextPath = application.getContextPath();
@@ -121,6 +118,9 @@
             out.println(fullName);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(gender);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
@@ -129,11 +129,12 @@
             out.println("<cell>");
             out.println(phoneNumber);
             out.println("</cell>");
-         /*   out.println("<cell>");
-            out.println(gender);
-            out.println("</cell>");*/
+
             out.println("<cell>");
             out.println(town);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(creationTime);
             out.println("</cell>");
             out.println("</row>");
         }

@@ -49,18 +49,16 @@
         int checked = 0;
         if (returnRegistered) {
             checked = 1;
-            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,sf.creationTime "+
+            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
             " FROM beneficiaries b "+
-            " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId "+
             " LEFT JOIN towns t ON t.townId = b.town "+
             " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
             " WHERE sf.schemeId = "+schemeId;
 
         } else {
             checked = 0;
-            farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime  " +
+            farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,b.creationTime  " +
                     " FROM beneficiaries b " +
-                    " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
                     " LEFT JOIN towns t ON t.townId = b.town " +
                     " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
                     " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") ";
@@ -89,7 +87,7 @@
         farmersQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        System.out.println("farmersQuery ==>> " + farmersQuery);
+        System.out.println("farmersQuery["+returnRegistered+"] ==>> " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender,creationTime;
@@ -105,7 +103,6 @@
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
-            phoneNumber = resultSet.getString("phoneNumber");
             creationTime = dateFormat.format(resultSet.getDate("creationTime"));
             if(nrc==null||nrc.length()<1){
                 nrc = "-";

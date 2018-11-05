@@ -116,8 +116,8 @@
             dhxUnIssuedCardsGridView.setSkin("dhx_skyblue");
             dhxUnIssuedCardsGridView.setColTypes("img,ro,ro,ro,ro,ro");
             dhxUnIssuedCardsGridView.setColSorting("na,str,str,str,str,str");
-            dhxUnIssuedCardsGridView.setInitWidths("30,100,90,70,120,70");
-            dhxUnIssuedCardsGridView.setColAlign("center,left,left,left,left,center");
+            dhxUnIssuedCardsGridView.setInitWidths("30,100,90,80,120,70");
+            dhxUnIssuedCardsGridView.setColAlign("center,right,right,right,right,center");
             dhxUnIssuedCardsGridView.init();
             dhxUnIssuedCardsGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxUnIssuedCardsGridView.attachEvent("onXLS", nonIssuedDataLoadingStarted);

@@ -172,7 +172,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("beneficiariesTab", "Farmers", "90px");
         if(${scheme.isInputPurchaseScheme()}){
             dhxTabbar.addTab("inputsTab", "Inputs", "90px");
-            dhxTabbar.addTab("creditTab", "Credit", "90px");
+            dhxTabbar.addTab("creditTab", "Scheme Credit", "130px");
         }
         if(${scheme.isInputAllocationScheme()}){
             dhxTabbar.addTab("inputAllocationsTab", "Input Allocations", "120px");

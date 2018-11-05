@@ -71,7 +71,6 @@
         String totalCount = "";
         if (posStart.equals("0")) {
             statement = connection.createStatement();
-            System.out.println("sqlCountQuery ==> " + sqlCountQuery);
             organizationsResultSet = statement.executeQuery(sqlCountQuery);
             organizationsResultSet.next();
             totalCount = organizationsResultSet.getString("cnt");

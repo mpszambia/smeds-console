@@ -5,6 +5,7 @@
 <%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeFarmerVisibility" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.SchemeType" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
@@ -55,6 +56,7 @@
 
         pageContext.setAttribute("location", location);
         pageContext.setAttribute("schemeTypes", SchemeType.values());
+        pageContext.setAttribute("visibilities", SchemeFarmerVisibility.values());
         pageContext.setAttribute("schemeOwner", schemeOwner);
         pageContext.setAttribute("commodities", commodities);
         pageContext.setAttribute("organizations", organizationList);
@@ -164,6 +166,23 @@
                                     </select>
                                 </td>
                             </tr>
+                                <tr>
+                                    <td width="40%" align="right">
+                                        <label for="schemeType">Farmer Visibility:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td align="left">
+                                        <select tabindex="2"
+                                                id="farmerVisibility"
+                                                name="farmerVisibility"
+                                                class="textfield_effect">
+                                            <option value="">-Farmer Visibility-</option>
+                                            <c:forEach items="${visibilities}" var="visibility">
+                                                <option value="${visibility.type}">${visibility.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                </tr>
                             <%--<tr>
                                 <td width="40%" align="right">
                                     <label for="schemeCreditProduct">Scheme Credit Product:<em><font
@@ -220,14 +239,14 @@
 
 
     function createScheme() {
-        var schemeName, schemeCapital, commodityIdField, commodityId, schemeOwnerId;
+        var schemeName, schemeCapital, commodityIdField, farmerVisibility, schemeOwnerId,commodityId;
         schemeName = document.getElementById("schemeName").value;
         schemeCapital = document.getElementById("schemeCapital").value;
         commodityId = document.getElementById("commodityId").value;
         schemeOwnerId = document.getElementById("schemeOwnerId").value;
-        /*commodityIdField = document.getElementById("commodityId");
-        commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;*/
-        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId=" + schemeOwnerId + "&schemeName=" + schemeName + "&schemeCapital=" + schemeCapital + "&commodityId=" + commodityId;
+        farmerVisibility = document.getElementById("farmerVisibility");
+        /*commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;*/
+        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId=" + schemeOwnerId + "&farmerVisibility="+farmerVisibility+"&schemeName=" + schemeName + "&schemeCapital=" + schemeCapital + "&commodityId=" + commodityId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

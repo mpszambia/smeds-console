@@ -42,10 +42,12 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String issuedCredits = "";
 
-        issuedCredits = "   SELECT cc.creditId,b.firstName,b.lastName, b.nrc, cc.amount, cc.creationTime, cc.createdBy,cc.disbursed " +
-                "  FROM card_credits cc, beneficiaries b " +
-                " WHERE cc.`beneficiaryId` = b.`beneficiaryId` " +
-                " AND cc.disbursementId =  "+disbursementId;
+        issuedCredits = "SELECT cc.creditId,b.firstName,t.`imei`, b.lastName, b.nrc, cc.amount, cc.creationTime, cc.createdBy,cc.disbursed,cc.disbursalTime, l.`locationName` " +
+                " FROM card_credits cc " +
+                " LEFT JOIN locations l ON l.`locationId` = cc.`disbursedAt` " +
+                " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = cc.`beneficiaryId`  " +
+                " LEFT JOIN terminals t ON t.`terminalId`= cc.`disbursalTerminal` " +
+                " WHERE cc.disbursementId = " +disbursementId;
 
         String userConstraint = "";
         issuedCredits += userConstraint;
@@ -78,9 +80,9 @@
 
         resultSet = statement.executeQuery(issuedCredits);
         long creditId = -1,contractId = -1;
-        String firstName, lastName, nrc="0",amount = "0",duration="0", disbursementStatus,organizationName;
+        String firstName, lastName, nrc="0",amount = "0",duration="0", locationName,imei,disbursalTimeFormatted;
         String contextPath = application.getContextPath();
-        Timestamp creationTime;
+        Timestamp creationTime,disbursalTime;
         Boolean disbursed = null;
         String img = null;
         out.println("<rows>");
@@ -94,9 +96,16 @@
             amount = resultSet.getString("amount");
             if (disbursed) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                locationName = resultSet.getString("locationName");
+                imei = resultSet.getString("imei");
+                disbursalTime = resultSet.getTimestamp("disbursalTime");
+                disbursalTimeFormatted = dateFormat.format(disbursalTime);
 
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                locationName = "-";
+                imei = "-";
+                disbursalTimeFormatted = "-";
             }
             out.println("<row id='" + creditId + "'>");
             out.println("<cell>");
@@ -115,10 +124,10 @@
             out.println(dateFormat.format(creationTime));
             out.println("</cell>");
             out.println("<cell>");
-            out.println("-");
+            out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println("-");
+            out.println(disbursalTimeFormatted);
             out.println("</cell>");
             out.println("</row>");
         }

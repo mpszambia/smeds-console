@@ -78,7 +78,7 @@
             resultSet.close();
         }
         //add order by
-        farmerCardsQuery += " ORDER BY cardNumber,districtName ASC  ";
+        farmerCardsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         farmerCardsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

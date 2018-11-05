@@ -88,7 +88,7 @@
         String organizationName,voucherCode;
         double amt = 0;
 
-        NumberFormat numberFormat = new DecimalFormat("###,##0.##");
+        NumberFormat numberFormat = new DecimalFormat("###,##0.00");
         String contextPath = application.getContextPath();
         String img = null;
         //out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");

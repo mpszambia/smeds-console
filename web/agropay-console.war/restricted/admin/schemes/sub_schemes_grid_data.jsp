@@ -129,11 +129,6 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(schemeCode);
-            out.println("</cell>");
-
-
-            out.println("<cell>");
             out.println(schemeOwner);
             out.println("</cell>");
 

@@ -86,7 +86,7 @@
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
             dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro");
             dhxInputVouchersDataGrid.setInitWidths("20,100,250,100");
-            dhxInputVouchersDataGrid.setColAlign("left,left,left,center");
+            dhxInputVouchersDataGrid.setColAlign("left,left,left,right");
             dhxInputVouchersDataGrid.setColSorting("str,str,str,str");
             //dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
             //dhxInputVouchersDataGrid.setPagingSkin("bricks");

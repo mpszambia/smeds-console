@@ -128,7 +128,7 @@
 
         var disburseColumn = 1;
         var checkBoxColumn = 6;
-        var disbursedColumn = 4;
+        var disbursedColumn = 5;
         var schemeTotalColumn = 2;
         //grid_obj.groupBy(disburseColumn,["","","","#stat_total","","",""]);
         var cell;
@@ -242,16 +242,20 @@
             dhxFarmerCreditsDataGridView.setSkin("dhx_skyblue");
             dhxFarmerCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxFarmerCreditsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxFarmerCreditsDataGridView.setInitWidths("20,150,90,80,100,100,100");
+            dhxFarmerCreditsDataGridView.setInitWidths("20,150,90,80,110,100,100");
             dhxFarmerCreditsDataGridView.setColAlign("center,left,left,left,right,left,left");
             dhxFarmerCreditsDataGridView.init();
-            dhxFarmerCreditsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxFarmerCreditsDataGridView.attachEvent("onRowSelect", doOnIssuedRowSelected);
             dhxFarmerCreditsDataGridView.attachEvent("onXLS", farmerDataLoadingStarted);
             dhxFarmerCreditsDataGridView.attachEvent("onXLE", farmerDataLoadingEnded);
         }
 
         dhxFarmerCreditsDataGridView.clearAll();
         dhxFarmerCreditsDataGridView.loadXML(dataUrl);
+    }
+
+    function doOnIssuedRowSelected(){
+
     }
 
     function farmerDataLoadingStarted(grid_obj) {

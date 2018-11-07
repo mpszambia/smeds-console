@@ -59,12 +59,14 @@
     var filterText = "*";
     var stateMap;
 
-    var dhxSchemeCreditsDataGridView,dhxFarmerCreditsDataGridView ;
+    var dhxSchemeCreditsDataGridView,dhxIssuedFarmerCreditsDataGridView ;
     var filterOn;
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
     var groupColumn = 2;
+    var searchValue = "";
+    var currentDisbursementId;
 
 
     function setupLayout() {
@@ -88,7 +90,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupSchemeCreditsGrid(true);
-        setupSchemeFarmerCreditsGrid(true,-1);
+        setupIssuedFarmerCreditsGrid(true,-1);
         return true;
     }
 
@@ -169,7 +171,7 @@
                     var code = resultList[0];
                     if (code === '0') {
                         //update successful, refresh satellite grid
-                        setupSchemeFarmerCreditsGrid(false,disbursementId);
+                        setupIssuedFarmerCreditsGrid(false,disbursementId);
                         setupSchemeCreditsGrid(false);
                         dhxSchemeCreditsDataGridView.selectRowById(disbursementId);
                     }else{
@@ -198,7 +200,7 @@
                     var code = resultList[0];
                     if (code === '0') {
                         //update successful, refresh satellite grid
-                        setupSchemeFarmerCreditsGrid(false,disbursementId);
+                        setupIssuedFarmerCreditsGrid(false,disbursementId);
                         setupSchemeCreditsGrid(false);
                         dhxSchemeCreditsDataGridView.selectRowById(disbursementId);
                     }else{
@@ -215,7 +217,7 @@
 
     function refreshGrids(){
         setupSchemeCreditsGrid(false);
-        setupSchemeFarmerCreditsGrid(false,-1);
+        setupIssuedFarmerCreditsGrid(false,-1);
     }
 
     function reloadSchemeView(){
@@ -224,35 +226,79 @@
 
 
     function displayCreditDisbursements(disbursementId){
-        setupSchemeFarmerCreditsGrid(false,disbursementId);
-
+        setupIssuedFarmerCreditsGrid(false,disbursementId);
     }
 
-    function setupSchemeFarmerCreditsGrid(initialize,disbursementId) {
+    function setupIssuedFarmerCreditsGrid(initialize,disbursementId) {
 
-        var dataUrl = '<c:url value="sub_scheme_credit_issued_grid_data.jsp"/>?disbursementId='+disbursementId;
-
+        var dataUrl = '<c:url value="sub_scheme_credit_issued_grid_data.jsp"/>?disbursementId='+disbursementId+"&searchValue="+searchValue;
+        currentDisbursementId = disbursementId;
         if(initialize){
 
             dhxLayoutCenter.cells("b").setText("Issued Credit");
-            dhxFarmerCreditsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
-            dhxFarmerCreditsDataGridView.preventIECaching(true);
-            dhxFarmerCreditsDataGridView.setHeader("&nbsp;,Name,NRC,Amount,Issue Date, Disbursed At,Disbursal Time");
-            dhxFarmerCreditsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxFarmerCreditsDataGridView.setSkin("dhx_skyblue");
-            dhxFarmerCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxFarmerCreditsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxFarmerCreditsDataGridView.setInitWidths("20,150,90,80,110,100,100");
-            dhxFarmerCreditsDataGridView.setColAlign("center,left,left,left,right,left,left");
-            dhxFarmerCreditsDataGridView.init();
-            dhxFarmerCreditsDataGridView.attachEvent("onRowSelect", doOnIssuedRowSelected);
-            dhxFarmerCreditsDataGridView.attachEvent("onXLS", farmerDataLoadingStarted);
-            dhxFarmerCreditsDataGridView.attachEvent("onXLE", farmerDataLoadingEnded);
+            dhxIssuedFarmerCreditsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
+            dhxIssuedFarmerCreditsDataGridView.preventIECaching(true);
+            dhxIssuedFarmerCreditsDataGridView.setHeader("&nbsp;,Name,NRC,Amount,Issue Date, Disbursed At,Disbursal Time,Activate");
+            dhxIssuedFarmerCreditsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxIssuedFarmerCreditsDataGridView.setSkin("dhx_skyblue");
+            dhxIssuedFarmerCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ch");
+            dhxIssuedFarmerCreditsDataGridView.setColSorting("na,str,str,str,str,str,str,str");
+            dhxIssuedFarmerCreditsDataGridView.setInitWidths("20,150,90,80,110,100,100,80");
+            dhxIssuedFarmerCreditsDataGridView.setColAlign("center,left,left,left,right,left,left,center");
+            dhxIssuedFarmerCreditsDataGridView.init();
+            dhxIssuedFarmerCreditsDataGridView.attachEvent("onCheck", doOnIssuedSchemeCreditClick);
+            dhxIssuedFarmerCreditsDataGridView.attachEvent("onRowSelect", doOnIssuedRowSelected);
+            dhxIssuedFarmerCreditsDataGridView.attachEvent("onXLS", issuedCreditsDataLoadingStarted);
+            dhxIssuedFarmerCreditsDataGridView.attachEvent("onXLE", issuedCreditsDataLoadingEnded);
         }
 
-        dhxFarmerCreditsDataGridView.clearAll();
-        dhxFarmerCreditsDataGridView.loadXML(dataUrl);
+        dhxIssuedFarmerCreditsDataGridView.clearAll();
+        dhxIssuedFarmerCreditsDataGridView.loadXML(dataUrl);
     }
+
+    function issuedCreditsDataLoadingStarted(grid_obj) {
+        dhxLayoutCenter.cells("b").progressOn();
+    }
+
+    function issuedCreditsDataLoadingEnded(grid_obj) {
+        dhxLayoutCenter.cells("b").progressOff();
+    }
+
+    function doOnIssuedSchemeCreditClick(rId,cInd,state){
+        activateIssuedSchemeCredit(rId,state);
+    }
+
+    function activateIssuedSchemeCredit(creditId,state){
+
+        var url = "<c:url value="actions/actionActivateCardCredit.jsp"/>?creditId="+creditId+"&status="+state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        dhxLayoutCenter.cells("b").progressOn();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function() {
+            if (ajaxRequest.readyState === 4) {
+                dhxLayoutCenter.cells("b").progressOff();
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        setupIssuedFarmerCreditsGrid(false,currentDisbursementId);
+                        setupSchemeCreditsGrid(false);
+                        dhxSchemeCreditsDataGridView.selectRowById(currentDisbursementId);
+                    }else{
+                        //not successful with update, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
 
     function doOnIssuedRowSelected(){
 
@@ -316,8 +362,8 @@
      */
     function handleEnter(itemId) {
         if (itemId === 'searchText') {
-            var searchValue = dhxToolbar.getValue(itemId);
-            searchInputs(searchValue);
+            searchValue = dhxToolbar.getValue(itemId);
+            searchIssuedCredits(searchValue);
         }
     }
 
@@ -339,10 +385,15 @@
             {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchInputs(searchValue);
-                setFilterMode(stateMap[buttonId]);
+                searchIssuedCredits(searchValue);
             }
                 break;
+        }
+    }
+
+    function searchIssuedCredits() {
+        if (currentDisbursementId > 0) {
+            setupIssuedFarmerCreditsGrid(false, currentDisbursementId);
         }
     }
 

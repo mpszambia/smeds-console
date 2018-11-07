@@ -62,7 +62,7 @@
     }
 
     function setupModuleContentPane(layout) {
-        var width = screen.availWidth * 0.3;
+        var width = screen.availWidth * 0.25;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
         layout.cells("a").setWidth(width);

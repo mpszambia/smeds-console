@@ -228,7 +228,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     function setLastViewedTab(tabbar){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedISMSchemeProfileTab.value}';
+        var activeTab =  '${cookie.LastViewedAdminSchemeProfileTab.value}';
         if(activeTab){
             if(activeTab.indexOf('detailsTab')>-1){
                 tabbar.setTabActive('detailsTab');
@@ -262,8 +262,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     }
 
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedISMSchemeProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
+        document.cookie = 'LastViewedAdminSchemeProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 

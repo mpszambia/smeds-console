@@ -6,8 +6,10 @@
   To change this template use File | Settings | File Templates.
 --%>
 
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.ads.agropay.persistence.views.SchemeFundsDisbursement" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -29,6 +31,8 @@
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     Long disbursementId = Long.valueOf(request.getParameter("disbursementId"));
+    SchemeFundsDisbursement schemeFundsDisbursement = ConsoleApplicationCore.getInstance().getSchemeResource().getSchemeFundsDisbursement(disbursementId).getPayload();
+    session.setAttribute(SchemeFundsDisbursement.class.getName(),schemeFundsDisbursement);
     if (posStart == null) {
         posStart = "0";
     }
@@ -42,7 +46,7 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String issuedCredits = "";
 
-        issuedCredits = "SELECT cc.creditId,b.firstName,t.`imei`, b.lastName, b.nrc, cc.amount, cc.creationTime, cc.createdBy,cc.disbursed,cc.disbursalTime, l.`locationName` " +
+        issuedCredits = "SELECT cc.creditId,b.firstName,t.`imei`, b.lastName,cc.active, b.nrc, cc.amount, cc.creationTime, cc.createdBy,cc.disbursed,cc.disbursalTime, l.`locationName` " +
                 " FROM card_credits cc " +
                 " LEFT JOIN locations l ON l.`locationId` = cc.`disbursedAt` " +
                 " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = cc.`beneficiaryId`  " +
@@ -56,12 +60,13 @@
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+issuedCredits+") as tbl ";
         // sqlCount += userConstraint;
 
-        String fieldValue = request.getParameter("searchField");
-        fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-        if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND b.nrc like '%" + fieldValue + "%' ";
+        String searchValue = request.getParameter("searchValue");
+        searchValue = (searchValue != null) ? searchValue.trim() : "";
+        if (!searchValue.equals("")) {
+            String fieldConstraint = " AND (b.nrc like '%" + searchValue + "%' OR b.lastName like '%"+searchValue+"%' OR b.firstName like '%"+searchValue+"%' )";
             issuedCredits += fieldConstraint;
-            sqlCount += fieldConstraint;
+            //sqlCount += fieldConstraint;
+            sqlCount = "SELECT COUNT(*) as cnt FROM ("+issuedCredits+") as tbl ";
         }
 
         // if this is the first query - get total number of records in the query result
@@ -84,8 +89,10 @@
         String contextPath = application.getContextPath();
         Timestamp creationTime,disbursalTime;
         Boolean disbursed = null;
+        Boolean active = null;
         String img = null;
         out.println("<rows>");
+        int checked = 0;
         while (resultSet.next()) {
             creditId = resultSet.getLong("creditId");
             firstName = resultSet.getString("firstName");
@@ -93,6 +100,8 @@
             nrc = resultSet.getString("nrc");
             creationTime = resultSet.getTimestamp("creationTime");
             disbursed = resultSet.getBoolean("disbursed");
+            active = resultSet.getBoolean("active");
+            checked = active?1:0;
             amount = resultSet.getString("amount");
             if (disbursed) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -102,7 +111,11 @@
                 disbursalTimeFormatted = dateFormat.format(disbursalTime);
 
             } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                if(active) {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+                }else{
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                }
                 locationName = "-";
                 imei = "-";
                 disbursalTimeFormatted = "-";
@@ -129,6 +142,7 @@
             out.println("<cell>");
             out.println(disbursalTimeFormatted);
             out.println("</cell>");
+            out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
         }
 

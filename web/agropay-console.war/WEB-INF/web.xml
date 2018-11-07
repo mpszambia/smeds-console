@@ -21,7 +21,7 @@
             A value that indicates the version of the application
         </description>
         <param-name>Version</param-name>
-        <param-value>2.8</param-value>
+        <param-value>2.10</param-value>
     </context-param>
     <context-param>
         <param-name>contextConfigLocation</param-name>

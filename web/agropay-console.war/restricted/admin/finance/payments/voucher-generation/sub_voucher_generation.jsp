@@ -80,12 +80,12 @@
 
             dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
             //dhxDataGridView = new dhtmlXGridObject('gridbox');
-            dhxDataGridView.setHeader("&nbsp;,Retailer,Trans. Count, Total Value");
+            dhxDataGridView.setHeader("&nbsp;,Retailer,#,Value");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,250,100,100");
-            dhxDataGridView.setColAlign("left,left,center,center");
+            dhxDataGridView.setInitWidths("20,250,40,70");
+            dhxDataGridView.setColAlign("left,left,right,right");
             dhxDataGridView.setColSorting("str,str,str,str");
             // dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
             // dhxDataGridView.setPagingSkin("bricks");

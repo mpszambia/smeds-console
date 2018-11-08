@@ -60,7 +60,7 @@
 
         customerPreparedStatement = connection.prepareStatement(customerQuery);
         beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         String transactionsQuery =
                 "SELECT tt.*, pv.voucherCode, o.organizationName, l.locationName,u.firstName as cashierFirst, u.lastName as cashierLast, IFNULL(s.schemeName,'-') as schemeName " +
                         " FROM retail_transactions tt " +
@@ -172,30 +172,34 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(voucherCode);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(receiptNumber);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(organizationName);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(currentStatus.getReadableValue());
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(terminalId);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(retailTransactionType.getReadableValue());
-            out.println("</cell>");
+
 
 
             if (retailTransactionType == RetailTransactionType.E_MONEY) {
                 out.println("<cell>");
                 out.println(first + " " + last);
                 out.println("</cell>");
+
                 out.println("<cell>");
                 out.println(card);
                 out.println("</cell>");
@@ -205,9 +209,11 @@
                 out.println("<cell>");
                 out.println(schemeName);
                 out.println("</cell>");
+
                 out.println("<cell>");
                 out.println(first + " " + last);
                 out.println("</cell>");
+
                 out.println("<cell>");
                 out.println(nrc);
                 out.println("</cell>");
@@ -216,9 +222,11 @@
             //out.println("K"+CurrencyFormatter.format(transactionTotal, true));
             out.println(transactionTotal);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
             out.println("</cell>");
+
             if (globalTransactionStatus != GlobalTransactionStatus.PAYMENT_INITIATED) {
                 out.println("<cell>" + checked + "</cell>");
             }

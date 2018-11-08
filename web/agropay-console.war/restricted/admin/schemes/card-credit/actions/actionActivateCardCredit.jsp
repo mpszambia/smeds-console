@@ -10,7 +10,6 @@
 <%
 
     String output = "-4|Unknown error.";
-
     try {
 
         User user = (User) session.getAttribute(User.SessionAttributeName);

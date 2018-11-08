@@ -3,12 +3,10 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="org.hibernate.Session" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -86,11 +84,15 @@
         int tranx;
         long organizationId,voucherId;
         String organizationName,voucherCode;
+        GlobalTransactionStatus paymentStatus = null;
         double amt = 0;
 
         NumberFormat numberFormat = new DecimalFormat("###,##0.00");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/YYYY");
+        Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
+        int checked = 0;
         //out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         out.println("<rows>");
         while (resultSet.next()) {
@@ -98,9 +100,19 @@
             organizationId = resultSet.getLong("organizationId");
             organizationName = resultSet.getString("retailer");
             voucherCode = resultSet.getString("voucherCode");
+            paymentStatus = GlobalTransactionStatus.resolve(resultSet.getString("paymentStatus"));
+            creationTime = resultSet.getTimestamp("creationTime");
             amt = resultSet.getDouble("totalValue");
-
-            img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+            if (paymentStatus == GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT) {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                checked = 0;
+            }else if (paymentStatus == GlobalTransactionStatus.PAYMENT_INITIATED) {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+                checked = 0;
+            }else if (paymentStatus == GlobalTransactionStatus.EFT_GENERATED) {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                checked = 1;
+            }
             out.println("<row id='" + voucherId + "'>");
             out.println("<cell>");
             out.println(img);
@@ -111,12 +123,21 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(organizationName);
+            out.println(sdf.format(creationTime));
+            out.println("</cell>");
+
+
+            out.println("<cell>");
+            //out.println("K"+numberFormat.format(amt));
+            out.println(amt);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println("K"+numberFormat.format(amt));
+            out.println(paymentStatus.getReadableValue());
             out.println("</cell>");
+
+            out.println("<cell>" + checked + "</cell>");
+
             out.println("</row>");
         }
 

@@ -1,4 +1,4 @@
-<%--
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Nov 28, 2012
@@ -22,6 +22,9 @@
     searchValue = (searchValue != null) ? searchValue : "";
     pageContext.setAttribute("searchValue", searchValue);
     pageContext.setAttribute("retailerId", retailerId);
+
+    pageContext.setAttribute("voucher_pending_payment", GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT.getStatus());
+    pageContext.setAttribute("payment_initiated", GlobalTransactionStatus.PAYMENT_INITIATED.getStatus());
 %>
 
 <util:noCache/>
@@ -58,6 +61,8 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 
 
     <script type="text/javascript">
@@ -81,16 +86,17 @@
             }
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
-            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Retailer,Total Value");
+            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
             dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
-            dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro");
-            dhxInputVouchersDataGrid.setInitWidths("20,100,250,100");
-            dhxInputVouchersDataGrid.setColAlign("left,left,left,right");
-            dhxInputVouchersDataGrid.setColSorting("str,str,str,str");
+            dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro,ro,ch");
+            dhxInputVouchersDataGrid.setInitWidths("20,100,70,70,220,40");
+            dhxInputVouchersDataGrid.setColAlign("left,left,left,right,left,center");
+            dhxInputVouchersDataGrid.setColSorting("str,str,str,str,date,str");
             //dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
             //dhxInputVouchersDataGrid.setPagingSkin("bricks");
             dhxInputVouchersDataGrid.init();
+            dhxInputVouchersDataGrid.attachEvent("onCheck", doOnTransactionClick);
             dhxInputVouchersDataGrid.attachEvent("onRowSelect", doOnRowSelected);
             dhxInputVouchersDataGrid.attachEvent("onXLS", dataLoadingStarted);
             dhxInputVouchersDataGrid.attachEvent("onXLE", dataLoadingEnded);
@@ -98,16 +104,69 @@
         }
 
 
+        function doOnTransactionClick(rId,cInd,state){
+            //updateTransactionStatus(rId,state);
+        }
+
+        function updateTransactionStatus(id,state){
+            if(!state) {
+                dhxPendingPaymentTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+            }
+            updateOpenRetailTransactionStatus(id,state);
+            payAllMasterCheckBoxChecked = state;
+        }
+
+        function updateOpenRetailTransactionStatus(transactionId,state){
+            var status;
+            if(state){
+                status = '${payment_initiated}';
+            }else{
+                status = '${voucher_pending_payment}';
+            }
+            var url = "<c:url value="../../actions/actionUpdateRetailTransactionStatus.jsp"/>?transactionId="+transactionId+"&status="+status;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function() {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            //update successful, refresh satellite grid
+                            if(state) {
+                                dhxPendingPaymentTransactionsGrid.deleteRow(transactionId);
+                                dhxPaymentInitiatedTransactionsGrid.clearAll();
+                                dhxPaymentInitiatedTransactionsGrid.loadXML(paymentInitiatedTransactionsUrl + "&type=${scheme}");
+                            }else{
+                                dhxPaymentInitiatedTransactionsGrid.deleteRow(transactionId);
+                                dhxPendingPaymentTransactionsGrid.clearAll();
+                                dhxPendingPaymentTransactionsGrid.loadXML(vouchersPendingPaymentTransactionDataUrl + "&type=${scheme}");
+
+                            }
+                        }else{
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                        }
+                    }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
+
         function dataLoadingStarted(grid_obj) {
             parent.moduleProgressOn();
         }
 
         function dataLoadingEnded(grid_obj) {
             parent.moduleProgressOff();
+            var statusColumn = 4;
+            grid_obj.groupBy(statusColumn,["","","","#stat_total","#title"]);
             if(selectedRetailer > 0){
-                dhxInputVouchersDataGrid.selectRowById(selectedRetailer);
+                grid_obj.selectRowById(selectedRetailer);
             }
-
         }
 
         function doOnRowSelected(rowID, celInd) {
@@ -139,7 +198,7 @@
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            var width = screen.availWidth*0.275;
+            var width = screen.availWidth*0.3;
             dhxLayoutCenter.cells("a").setWidth(width);
             setupPaymentScheduleGrid();
             loadNoContext();
@@ -147,7 +206,7 @@
         }
 
         function setupPaymentScheduleGrid() {
-            dhxLayoutCenter.cells("a").setText("Open Retailer Sales");
+            dhxLayoutCenter.cells("a").setText("Pending Payment Vouchers");
             dhxLayoutCenter.cells("a").showHeader();
         }
 

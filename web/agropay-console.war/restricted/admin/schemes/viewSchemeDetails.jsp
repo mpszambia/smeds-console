@@ -99,17 +99,25 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
         dhxSatelliteDataGridView,dhxBranchesDataGridView,
         dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxFarmerContributionsTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var   registeredOwnersGrid, registeredDriversGrid,
         registrationTabbar,
         detailsCell, dashboardCell,disbursementsCell,
-        purchasingCell, creditCell,beneficiariesCell,configurationsCell,
+        purchasingCell, creditCell,beneficiariesCell,configurationsCell,farmerContributionsCell,
         titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
 
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
+
+    var detailsTab = "detailsTab";
+    var dashboardTab = "dashboardTab";
+    var linkagesTab = "linkagesTab";
+    var locationsTab = "locationsTab";
+    var beneficiariesTab = "beneficiariesTab";
+    var schemeCreditTab = "schemeCreditTab";
+    var farmerContributionTab = "farmerContributionTab";
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -136,7 +144,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
 
             xAxis:{
-                title: " Location Maize Stock Levels",
+                title: " Location Stock Levels",
                 template: "#stockState#",
                 lines: true
 
@@ -170,6 +178,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab("linkagesTab", "Participants", "90px");
         dhxTabbar.addTab("locationsTab", "Locations", "90px");
         dhxTabbar.addTab("beneficiariesTab", "Farmers", "90px");
+        dhxTabbar.addTab(farmerContributionTab, "Farmer Contributions", "150px");
         if(${scheme.isInputPurchaseScheme()}){
             dhxTabbar.addTab("inputsTab", "Inputs", "90px");
             dhxTabbar.addTab("creditTab", "Scheme Credit", "130px");
@@ -188,6 +197,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpDashboardTab('dashboardTab',dhxTabbar);
         setUpPartnersTab('linkagesTab',dhxTabbar);
         setUpLocationsTab('locationsTab',dhxTabbar);
+        setUpFarmerContributionsTab(farmerContributionTab,dhxTabbar);
         if(${scheme.isInputPurchaseScheme()}) {
             setUpInputsTab('inputsTab', dhxTabbar);
             setUpCardCreditTab('creditTab', dhxTabbar);
@@ -206,6 +216,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive('dashboardTab');
         dhxTabbar.setTabActive('linkagesTab');
         dhxTabbar.setTabActive('locationsTab');
+        dhxTabbar.setTabActive(farmerContributionTab);
 
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.setTabActive('inputsTab');
@@ -248,6 +259,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive('locationsTab');
             }else if(activeTab.indexOf('beneficiariesTab')>-1){
                 tabbar.setTabActive('beneficiariesTab');
+            }else if(activeTab.indexOf(farmerContributionTab)>-1){
+                tabbar.setTabActive(farmerContributionTab);
             }else if(activeTab.indexOf('purchasingTab')>-1){
                 tabbar.setTabActive('purchasingTab');
             }else if(activeTab.indexOf('configurationTab')>-1){
@@ -338,6 +351,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         beneficiariesCell.hideHeader();
         var query = "<c:url value="farmers/sub_scheme_farmers.jsp?moduleIcon=${param.moduleIcon}"/>";
         beneficiariesCell.attachURL(query);
+    }
+
+    function setUpFarmerContributionsTab(name,tabbar) {
+        dhxFarmerContributionsTab = tabbar.cells(name).attachLayout("1C");
+        farmerContributionsCell = dhxFarmerContributionsTab.cells('a');
+        farmerContributionsCell.hideHeader();
+        var query = "<c:url value="farmer-contributions/sub_scheme_farmer_contributions.jsp?moduleIcon=${param.moduleIcon}"/>";
+        farmerContributionsCell.attachURL(query);
     }
     function setUpConfigurationsTab(name,tabbar) {
         dhxConfigurationsTab = tabbar.cells(name).attachLayout("1C");

@@ -27,13 +27,13 @@
 
 
 <%
-    String searchField;
+    String searchValue;
     Boolean filterOn;
     String filterText;
     String filter;
 
-    searchField = request.getParameter("searchField");
-    searchField = (searchField != null) ? searchField : "";
+    searchValue = request.getParameter("searchValue");
+    searchValue = (searchValue != null) ? searchValue : "";
 
     filter = request.getParameter("filterOn");
     filter = (filter != null) ? filter : "false";
@@ -42,7 +42,7 @@
     filterText = request.getParameter("filterText");
     filterText = (filterText != null) ? filterText : "";
 
-    pageContext.setAttribute("searchField", searchField);
+    pageContext.setAttribute("searchValue", searchValue);
     pageContext.setAttribute("filterOn", filterOn);
     pageContext.setAttribute("filterText", filterText);
 
@@ -55,7 +55,7 @@
     var filterOn;
     var filterText;
     var mode = true;
-    var dataUrl = '<c:url value="sub_services_grid_data.jsp"/>';
+    var dataUrl = '<c:url value="sub_services_grid_data.jsp?searchValue=${param.searchValue}"/>';
     var groupByColumn = 2;
 
     function setupServicesGrid() {

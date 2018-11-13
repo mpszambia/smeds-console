@@ -409,10 +409,10 @@
     function setContractFormFields(){
         var contractTypeField = document.getElementById("contractType");
         var contractType = contractTypeField.options[contractTypeField.selectedIndex].value;
-        if(contractType=='${inputSupplyServices}'||
-                contractType=='${inputDistributionServices}'||
-                contractType=='${commodityPurchasingServices}'||
-                contractType=='${commoditySupplyServices}'){
+        if(contractType==='${inputSupplyServices}'||
+                contractType==='${inputDistributionServices}'||
+                contractType==='${commodityPurchasingServices}'||
+                contractType==='${commoditySupplyServices}'){
             //we need to now enable some fields
             enableField('uom');
             enableField('contractVolume');
@@ -432,14 +432,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -496,7 +496,7 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var contractTypes = JSON.parse(json);
                         var arr = [];
@@ -523,7 +523,6 @@
 
             }
         };
-
         ajaxRequest.open("GET", dataUrl, true);
         ajaxRequest.send(null);
 
@@ -539,14 +538,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -593,14 +592,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -645,14 +644,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -693,10 +692,9 @@
     }
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
-            parent.loadModuleContext();
-            clearFormFields();
-        } else if (buttonId == 'btnSave') {
+        if (buttonId === 'btnCancel') {
+            parent.loadNoContext();
+        } else if (buttonId === 'btnSave') {
             submitForm();
         }
 
@@ -723,9 +721,9 @@
         if(syndicatedField.checked){
             isSyndicated = true;
         }
-        if(contractType=='COMMODITY_SUPPLY' || contractType == 'COMMODITY_PURCHASING'){
+        if(contractType==='COMMODITY_SUPPLY' || contractType === 'COMMODITY_PURCHASING'){
             commodityCatalogId =  productId;
-        }else if(contractType=='INPUT_SUPPLY' || contractType == 'INPUT_DISTRIBUTION'){
+        }else if(contractType==='INPUT_SUPPLY' || contractType === 'INPUT_DISTRIBUTION'){
 
         }
 
@@ -737,7 +735,7 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');

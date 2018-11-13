@@ -38,13 +38,17 @@
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
+    var dhxDistrictFarmersLayout, dhxSchemeFarmersLayout;
     var dhxToolbar, dhxFilterToolbar;
     var dhtmlxWin;
     var searchField;
     var filterText = "*";
     var stateMap;
-    var unregisteredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=false"/>';
+    var agropayDistrictsGridUrl = '<c:url value="sub_scheme_active_districts_grid.jsp"/>';
+    var schemeDistrictsGridUrl = '<c:url value="sub_scheme_districts_grid.jsp"/>';
+    var unregisteredFarmersGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=false"/>';
     var registeredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=true"/>';
+    var selectedDistrictId = "-1";
 
     var nrcTitle = 'National Reg. Card';
 
@@ -68,29 +72,55 @@
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        loadAgroPayFarmersGrid();
-        loadSchemeFarmersGrid();
+        setupRegisteredFarmersLayout();
+        setupSchemeFarmersLayout();
         return true;
+    }
+    function setupRegisteredFarmersLayout(){
+        dhxDistrictFarmersLayout = dhxLayoutCenter.cells("a").attachLayout("2E");
+        loadRegisteredDistrictsGrid();
+    }
+
+    function setupSchemeFarmersLayout(){
+        dhxSchemeFarmersLayout = dhxLayoutCenter.cells("b").attachLayout("1C");
+        //loadSchemeDistrictsGrid();
+        loadSchemeFarmersGrid(selectedDistrictId);
     }
 
     function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
-    function loadAgroPayFarmersGrid() {
+    function loadRegisteredDistrictsGrid() {
         searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Agropay Registered Farmers");
-        var url = unregisteredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
+        dhxDistrictFarmersLayout.cells("a").showHeader();
+        dhxDistrictFarmersLayout.cells("a").setText("Registered Districts");
+        var url = agropayDistrictsGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        dhxDistrictFarmersLayout.cells("a").attachURL(url);
     }
 
-    function loadSchemeFarmersGrid() {
+    function loadSchemeDistrictsGrid() {
         searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Farmers");
-        var url = registeredGridUrl + "&searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("b").attachURL(url);
+        dhxSchemeFarmersLayout.cells("a").showHeader();
+        dhxSchemeFarmersLayout.cells("a").setText("Scheme Districts");
+        var url = schemeDistrictsGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        dhxSchemeFarmersLayout.cells("a").attachURL(url);
+    }
+
+    function loadDistrictFarmersGrid(districtId) {
+        searchField = (searchField != null) ? searchField : "";
+        dhxDistrictFarmersLayout.cells("b").showHeader();
+        dhxDistrictFarmersLayout.cells("b").setText("District Farmers");
+        var url = unregisteredFarmersGridUrl + "&searchField=" + searchField + "&districtId="+districtId+"&filterText=" + filterText;
+        dhxDistrictFarmersLayout.cells("b").attachURL(url);
+    }
+
+    function loadSchemeFarmersGrid(districtId) {
+        searchField = (searchField != null) ? searchField : "";
+        dhxSchemeFarmersLayout.cells("a").showHeader();
+        dhxSchemeFarmersLayout.cells("a").setText("${scheme.schemeName} Registered Farmers");
+        var url = registeredGridUrl + "&searchField=" + searchField + "&districtId="+districtId+"&filterText=" + filterText;
+        dhxSchemeFarmersLayout.cells("a").attachURL(url);
     }
 
     function setupToolBar(toolbar) {
@@ -100,7 +130,7 @@
         stateMap["NRC"] = nrcTitle;
 
         var opts = new Array(
-                new Array('NRC', 'obj', nrcTitle)
+            new Array('NRC', 'obj', nrcTitle)
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -146,7 +176,7 @@
      */
     function searchFarmers(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-        var url = unregisteredGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
+        var url = unregisteredFarmersGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -154,10 +184,8 @@
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
-            case 'btnRefresh' :
-            {
-                loadAgroPayFarmersGrid();
-                loadSchemeFarmersGrid();
+            case 'btnRefresh' : {
+                loadSchemeFarmersGrid(selectedDistrictId);
             }
                 break;
 
@@ -194,6 +222,17 @@
     function moduleProgressOn() {
         dhxLayoutCenter.cells("a").progressOn();
         dhxLayoutCenter.cells("b").progressOn();
+    }
+
+    function districtLayoutProgressOn() {
+        dhxDistrictFarmersLayout.cells("a").progressOn();
+        dhxDistrictFarmersLayout.cells("b").progressOn();
+    }
+
+    function districtLayoutProgressOff() {
+        dhxDistrictFarmersLayout.cells("a").progressOff();
+        dhxDistrictFarmersLayout.cells("b").progressOff();
+
     }
 
     function childProgressOn() {

@@ -50,14 +50,14 @@
         String contractEngagementQuery = null;
         String serviceEngagementQuery = null;
 
-        contractEngagementQuery = "SELECT COUNT(*) AS engagements FROM contracts c WHERE c.serviceId = ?";
+        contractEngagementQuery = "SELECT COUNT(*) AS engagements FROM contracts c WHERE c.serviceId = ? and c.internal = FALSE ";
         serviceEngagementQuery = "SELECT COUNT(*) AS engagements FROM financial_products_subscriptions c WHERE c.productId = ?";
 
 
-        String fieldValue = request.getParameter("searchField");
-        fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-        if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND inp.serviceName like '%" + fieldValue + "%' OR it.typeName like '%" + fieldValue + "%' ";
+        String searchValue = request.getParameter("searchValue");
+        searchValue = (searchValue != null) ? searchValue.trim() : "";
+        if (!searchValue.equals("")) {
+            String fieldConstraint = " AND (inp.serviceName like '%" + searchValue + "%' OR o.organizationName like '%"+searchValue+"%') ";
             productsQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only

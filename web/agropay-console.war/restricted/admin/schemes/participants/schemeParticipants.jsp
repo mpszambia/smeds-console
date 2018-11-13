@@ -104,10 +104,10 @@
         var selectedOrganizations = 0;
 
         function doOnLoad() {
-            applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
+            applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
             setupPartnerToolbar();
             setupParticipantsGrid(${param.schemeId});
-            setupBusinessLinkagesDendogram();
+            //setupBusinessLinkagesDendogram();
         }
 
         function setupBusinessLinkagesDendogram(){
@@ -253,7 +253,7 @@
 
         function refreshPartners(){
             setupParticipantsGrid(${param.schemeId});
-            setupBusinessLinkagesDendogram();
+            //setupBusinessLinkagesDendogram();
         }
         
         function reloadMe(schemeId){

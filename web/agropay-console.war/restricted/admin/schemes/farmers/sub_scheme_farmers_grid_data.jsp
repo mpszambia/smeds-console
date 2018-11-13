@@ -30,6 +30,7 @@
     Statement statement = null;
     ResultSet resultSet = null;
     Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
+    Long districtId = Long.valueOf(request.getParameter("districtId"));
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
@@ -44,24 +45,26 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
         String farmersQuery = "";
         int checked = 0;
         if (returnRegistered) {
             checked = 1;
             farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
-            " FROM beneficiaries b "+
-            " LEFT JOIN towns t ON t.townId = b.town "+
-            " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
-            " WHERE sf.schemeId = "+schemeId;
+                    " FROM beneficiaries b "+
+                    " LEFT JOIN towns t ON t.townId = b.town "+
+                    " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
+                    " WHERE sf.schemeId = "+schemeId+
+                    " AND t.districtId = "+districtId;
 
         } else {
             checked = 0;
-            farmersQuery =  "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,b.creationTime  " +
+            farmersQuery =  "SELECT  b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,b.creationTime  " +
                     " FROM beneficiaries b " +
                     " LEFT JOIN towns t ON t.townId = b.town " +
                     " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
-                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") ";
+                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") "+
+                    " AND t.districtId = "+districtId;
         }
 
         String fieldValue = request.getParameter("searchField");
@@ -87,7 +90,6 @@
         farmersQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        System.out.println("farmersQuery["+returnRegistered+"] ==>> " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender,creationTime;
@@ -103,7 +105,7 @@
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
-            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
+            creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if(nrc==null||nrc.length()<1){
                 nrc = "-";
             }
@@ -112,11 +114,18 @@
             }else{
                 gender = Gender.resolve(gender).toString();
             }
-
-            if (bankAccountReferenceId>0) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+            if(returnRegistered) {
+                if (bankAccountReferenceId > 0) {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                } else {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+                }
+            }else{
+                if (bankAccountReferenceId > 0) {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+                } else {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                }
             }
             String fullName =  firstName +" "+lastName;
             out.println("<row id='" + beneficiaryId + "'>");
@@ -131,6 +140,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(town);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(creationTime);
             out.println("</cell>");
             out.println("<cell>" + checked + "</cell>");
             out.println("</row>");

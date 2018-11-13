@@ -63,6 +63,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
 
     <script type="text/javascript">
@@ -106,24 +107,25 @@
 
         function doOnTransactionClick(rId,cInd,state){
             //updateTransactionStatus(rId,state);
+            updatePaymentVoucherStatus(rId,state);
         }
 
-        function updateTransactionStatus(id,state){
+        function updateVoucherStatus(id,state){
             if(!state) {
                 dhxPendingPaymentTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
-            updateOpenRetailTransactionStatus(id,state);
-            payAllMasterCheckBoxChecked = state;
+            updatePaymentVoucherStatus(id,state);
+            //payAllMasterCheckBoxChecked = state;
         }
 
-        function updateOpenRetailTransactionStatus(transactionId,state){
+        function updatePaymentVoucherStatus(voucherId,state){
             var status;
             if(state){
                 status = '${payment_initiated}';
             }else{
                 status = '${voucher_pending_payment}';
             }
-            var url = "<c:url value="../../actions/actionUpdateRetailTransactionStatus.jsp"/>?transactionId="+transactionId+"&status="+status;
+            var url = "<c:url value="../../actions/actionUpdatePaymentVoucherStatus.jsp"/>?voucherId="+voucherId+"&status="+status;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
@@ -135,7 +137,7 @@
                         var code = resultList[0];
                         if (code === '0') {
                             //update successful, refresh satellite grid
-                            if(state) {
+                           /* if(state) {
                                 dhxPendingPaymentTransactionsGrid.deleteRow(transactionId);
                                 dhxPaymentInitiatedTransactionsGrid.clearAll();
                                 dhxPaymentInitiatedTransactionsGrid.loadXML(paymentInitiatedTransactionsUrl + "&type=${scheme}");
@@ -144,7 +146,7 @@
                                 dhxPendingPaymentTransactionsGrid.clearAll();
                                 dhxPendingPaymentTransactionsGrid.loadXML(vouchersPendingPaymentTransactionDataUrl + "&type=${scheme}");
 
-                            }
+                            }*/
                         }else{
                             //not successful with update, notify user
                             alert(resultList[1]);
@@ -152,7 +154,8 @@
                     }
                 }
             };
-            ajaxRequest.open("GET", url, true);
+            //ajaxRequest.open("GET", url, true);
+            alert(url);
             ajaxRequest.send(null);
         }
 

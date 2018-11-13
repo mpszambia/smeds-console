@@ -26,7 +26,6 @@
         BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
         RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
 
-        Long retailerId = Long.valueOf(request.getParameter("organizationId"));
         Long voucherId = Long.valueOf(request.getParameter("voucherId"));
         GlobalTransactionStatus currentStatus = null;
         List<RetailTransaction> rejectedTransactions  = retailTransactionsResource.getRetailTransactionsInPaymentVoucher(voucherId).getPayload().getValues();

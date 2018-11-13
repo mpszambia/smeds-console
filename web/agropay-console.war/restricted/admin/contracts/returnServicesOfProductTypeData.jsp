@@ -21,6 +21,7 @@
     List<ServicesType> required = new ArrayList<ServicesType>();
     for(ServicesType organizationTypeService: organizationTypeServices){
       if(productType.getServices().contains(organizationTypeService)){
+          System.out.println("organizationTypeService ==> " + organizationTypeService);
           required.add(organizationTypeService);
       }
     }

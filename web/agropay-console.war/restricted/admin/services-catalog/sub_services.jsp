@@ -135,9 +135,9 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchSchemes(searchValue);
+            searchServices(searchValue);
         }
     }
 
@@ -145,11 +145,9 @@
      *
      * @param searchValue
      */
-    function searchSchemes(searchValue) {
+    function searchServices(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
+        var url = gridUrl + "?searchValue=" + searchValue + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -157,29 +155,25 @@
 
         switch (buttonId) {
 
-            case 'btnAdd' :
-            {
+            case 'btnAdd' : {
                 loadAddServiceForm();
             }
                 break;
 
-            case 'btnRefresh' :
-            {
+            case 'btnRefresh' : {
                 loadRegisteredServicesGrid();
                 loadNoContext();
             }
                 break;
 
-            case 'btnClose' :
-            {
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-            default:
-            {
+            default: {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchSchemes(searchValue);
+                searchServices(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;

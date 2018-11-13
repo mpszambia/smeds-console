@@ -69,7 +69,7 @@
     var displayRows = 100;
     var brickCount = 20;
 
-    var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
+    var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?districtId=${param.districtId}&searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
 
     function setupFarmersGrid() {
         searchField = "${searchField}";
@@ -82,16 +82,16 @@
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
             if(registered) {
-                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,De-Register");
+                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Added On,Drop");
             }else{
-                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Register");
+                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Registered On,Add");
             }
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ch");
-            dhxDataGridView.setColSorting("na,str,str,str,str");
-            dhxDataGridView.setInitWidths("20,200,90,110,120");
-            dhxDataGridView.setColAlign("center,left,left,left,center");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ch");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str");
+            dhxDataGridView.setInitWidths("20,200,90,110,120,50");
+            dhxDataGridView.setColAlign("center,left,left,left,left,center");
             dhxDataGridView.enablePaging(true, 5000, 20, "pagingArea", true, "infoArea");
             dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
@@ -100,6 +100,7 @@
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }
+        dhxDataGridView.clearAll();
         dhxDataGridView.loadXML(qString);
 
     }
@@ -108,17 +109,21 @@
 
         var url = '<c:url value="../actions/actionRegisterFarmerOnScheme.jsp?schemeId=${scheme.schemeId}&beneficiaryId="/>'+beneficiaryId+'&state='+state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
+        parent.districtLayoutProgressOn();
+        //parent.schemeLayoutProgressOn();
         ajaxRequest.onreadystatechange = function () {
             var state = ajaxRequest.readyState;
             if (state === 4) {
+                parent.districtLayoutProgressOff();
+                //parent.schemeLayoutProgressOff();
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if(code==='0') {
-                        parent.loadAgroPayFarmersGrid();
-                        parent.loadSchemeFarmersGrid();
+                        setupFarmersGrid();
+                        parent.loadSchemeFarmersGrid(${param.districtId});
                     }else{
                         alert(resultList[1]);
                     }
@@ -131,11 +136,11 @@
     }
 
     function dataLoadingStarted(grid_obj) {
-        parent.childProgressOn();
+        parent.districtLayoutProgressOn();
     }
 
     function dataLoadingEnded(grid_obj) {
-        parent.childProgressOff();
+        parent.districtLayoutProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {

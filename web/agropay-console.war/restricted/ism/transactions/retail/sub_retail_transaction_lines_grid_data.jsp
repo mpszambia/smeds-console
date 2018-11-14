@@ -8,13 +8,11 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -27,7 +25,10 @@
     Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement inputStatement = null;
+    PreparedStatement serviceStatement = null;
     ResultSet resultSet = null;
+    ResultSet productResultSet = null;
 
     // define variables from incoming columnValuesArray
     Long transactionId = Long.valueOf(request.getParameter("transactionId"));
@@ -46,13 +47,19 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String transactionsQuery =
-                "SELECT rti.*, inp.inputName, productOwner.organizationName FROM retail_transaction_items rti, inputs inp, organizations productOwner  " +
-                        " WHERE inp.inputId = rti.productId  " +
-                        " AND inp.productOwner = productOwner.organizationId "+
-                        " AND rti.transactionId =  "+transactionId;
+        String transactionsQuery = null;
+
+        transactionsQuery = "SELECT rti.* " +
+                " FROM retail_transaction_items rti WHERE rti.transactionId =  "+transactionId;
         String userConstraint = "";
         transactionsQuery += userConstraint;
+
+        String serviceQuery = "select s.serviceName, o.organizationName from services s, organizations o " +
+                " where s.serviceId = ? and s.serviceProviderId = o.organizationId ";
+        serviceStatement = connection.prepareStatement(serviceQuery);
+        String inputQuery = "select inp.inputName, o.organizationName from inputs inp, organizations o " +
+                " where inp.inputId = ? and inp.productOwner = o.organizationId ";
+        inputStatement = connection.prepareStatement(inputQuery);
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt " +
@@ -75,7 +82,9 @@
         resultSet = statement.executeQuery(transactionsQuery);
 
         long lineItemId = 0;
-        String ulast,ufirst,first, last, organizationName,productId;
+        String productName,first, last, organizationName;
+        ProductType productType = null;
+        long productId = 0L;
         DateTime receiptDate;
         int quantity = 0;
         double unitPriceAtSale = 0;
@@ -86,8 +95,26 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             lineItemId = resultSet.getLong("lineItemId");
-            productId = resultSet.getString("inputName");
-            organizationName = resultSet.getString("organizationName");
+            productName = "-";
+            organizationName = "-";
+            productId = resultSet.getLong("productId");
+            productType = ProductType.resolve(resultSet.getString("productType"));
+            if(productType == ProductType.INPUT){
+                inputStatement.setLong(1,productId);
+                productResultSet = inputStatement.executeQuery();
+                while(productResultSet.next()){
+                    productName = productResultSet.getString(1);
+                    organizationName = productResultSet.getString(2);
+                }
+            }else if(productType == ProductType.SERVICE){
+                serviceStatement.setLong(1,productId);
+                productResultSet = serviceStatement.executeQuery();
+                while(productResultSet.next()){
+                    productName = productResultSet.getString(1);
+                    organizationName = productResultSet.getString(2);
+                }
+            }
+
             status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             quantity = resultSet.getInt("quantity");
             unitPriceAtSale = resultSet.getDouble("unitPriceAtSale");
@@ -102,7 +129,7 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productId);
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(organizationName);
@@ -127,8 +154,14 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if (productResultSet != null)
+                productResultSet.close();
             if (statement != null)
                 statement.close();
+            if (serviceStatement != null)
+                serviceStatement.close();
+            if (inputStatement != null)
+                inputStatement.close();
             if (connection != null)
                 connection.close();
 

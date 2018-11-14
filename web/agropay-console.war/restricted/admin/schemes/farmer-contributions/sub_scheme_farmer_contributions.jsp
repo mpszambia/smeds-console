@@ -114,7 +114,7 @@
             dhxSchemeCreditsDataGridView.setSkin("dhx_skyblue");
             dhxSchemeCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxSchemeCreditsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str");
-            dhxSchemeCreditsDataGridView.setInitWidths("20,90,90,150,120,120,60,110,110,100");
+            dhxSchemeCreditsDataGridView.setInitWidths("20,150,150,150,160,120,60,110,110,150");
             dhxSchemeCreditsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,left");
             dhxSchemeCreditsDataGridView.init();
             //dhxSchemeCreditsDataGridView.attachEvent("onCheck", doOnSchemeCreditClick);

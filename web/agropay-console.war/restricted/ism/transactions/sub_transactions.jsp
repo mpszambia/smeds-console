@@ -342,10 +342,10 @@
         }
 
         function cashDataLoadingEnded(grid_obj) {
-            dhxCashTransactionDataGridView.groupBy(groupByLocation);
+          /*  dhxCashTransactionDataGridView.groupBy(groupByLocation);
             if (dhxCashTransactionDataGridView.getRowsNum() > 20) {
                 dhxCashTransactionDataGridView.collapseAllGroups();
-            }
+            }*/
 
         }
 

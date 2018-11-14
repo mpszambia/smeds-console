@@ -179,11 +179,10 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        dhxDataGridView.groupBy(locationColumn,["","","","","","#stat_total","#title","","","",""]);
-        //dhxDataGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
-        if(dhxDataGridView.rows()>25) {
+        //dhxDataGridView.groupBy(locationColumn,["","","","","","#stat_total","#title","","","",""]);
+        /*if(dhxDataGridView.rows()>25) {
             dhxDataGridView.collapseAllGroups();
-        }
+        }*/
 
     }
 

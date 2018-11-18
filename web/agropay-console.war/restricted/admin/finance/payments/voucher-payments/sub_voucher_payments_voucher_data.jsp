@@ -113,7 +113,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 checked = 1;
             }
-            out.println("<row id='" + voucherId + "'>");
+            out.println("<row id='" + voucherId + "@"+paymentStatus.getStatus()+"'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

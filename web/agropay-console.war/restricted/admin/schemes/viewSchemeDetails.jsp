@@ -111,13 +111,19 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
 
-    var detailsTab = "detailsTab";
-    var dashboardTab = "dashboardTab";
-    var linkagesTab = "linkagesTab";
-    var locationsTab = "locationsTab";
-    var beneficiariesTab = "beneficiariesTab";
-    var schemeCreditTab = "schemeCreditTab";
-    var farmerContributionTab = "farmerContributionTab";
+    var detailsTab = 'detailsTab';
+    var dashboardTab = 'dashboardTab';
+    var linkagesTab = 'linkagesTab';
+    var locationsTab = 'locationsTab';
+    var beneficiariesTab = 'beneficiariesTab';
+    var inputAllocationsTab = 'inputAllocationsTab';
+    var schemeCreditTab = 'schemeCreditTab';
+    var configurationTab = 'configurationTab';
+    var creditTab = 'creditTab';
+    var farmerContributionTab = 'farmerContributionTab';
+    var purchasingTab = 'purchasingTab';
+    var monitoringTab = 'monitoringTab';
+    var inputsTab = 'inputsTab';
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -173,63 +179,63 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupSchemeTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Details", "90px");
-        dhxTabbar.addTab("dashboardTab", "Dashboard", "90px");
-        dhxTabbar.addTab("linkagesTab", "Participants", "90px");
-        dhxTabbar.addTab("locationsTab", "Locations", "90px");
-        dhxTabbar.addTab("beneficiariesTab", "Farmers", "90px");
+        dhxTabbar.addTab(detailsTab, "Details", "90px");
+        dhxTabbar.addTab(dashboardTab, "Dashboard", "90px");
+        dhxTabbar.addTab(linkagesTab, "Participants", "90px");
+        dhxTabbar.addTab(locationsTab, "Locations", "90px");
+        dhxTabbar.addTab(beneficiariesTab, "Farmers", "90px");
         dhxTabbar.addTab(farmerContributionTab, "Farmer Contributions", "150px");
         if(${scheme.isInputPurchaseScheme()}){
-            dhxTabbar.addTab("inputsTab", "Inputs", "90px");
-            dhxTabbar.addTab("creditTab", "Scheme Credit", "130px");
+            dhxTabbar.addTab(inputsTab, "Inputs", "90px");
+            dhxTabbar.addTab(creditTab, "Scheme Credit", "130px");
         }
         if(${scheme.isInputAllocationScheme()}){
-            dhxTabbar.addTab("inputAllocationsTab", "Input Allocations", "120px");
+            dhxTabbar.addTab(inputAllocationsTab, "Input Allocations", "120px");
         }
         if(${scheme.isCreditScheme()}) {
-            dhxTabbar.addTab("creditTab", "Credit", "90px");
+            dhxTabbar.addTab(creditTab, "Credit", "90px");
         }
 
-        dhxTabbar.addTab("configurationTab", "Configurations", "120px");
+        dhxTabbar.addTab(configurationTab, "Configurations", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpPartnersTab('linkagesTab',dhxTabbar);
-        setUpLocationsTab('locationsTab',dhxTabbar);
+        setUpDetailsTab(detailsTab,dhxTabbar);
+        setUpDashboardTab(dashboardTab,dhxTabbar);
+        setUpPartnersTab(linkagesTab,dhxTabbar);
+        setUpLocationsTab(locationsTab,dhxTabbar);
         setUpFarmerContributionsTab(farmerContributionTab,dhxTabbar);
         if(${scheme.isInputPurchaseScheme()}) {
-            setUpInputsTab('inputsTab', dhxTabbar);
-            setUpCardCreditTab('creditTab', dhxTabbar);
+            setUpInputsTab(inputsTab, dhxTabbar);
+            setUpCardCreditTab(creditTab, dhxTabbar);
         }
         if(${scheme.isCreditScheme()}) {
             //setUpCreditTab('creditTab', dhxTabbar);
         }
         if(${scheme.isInputAllocationScheme()}) {
-            setUpInputAllocationsTab('inputAllocationsTab', dhxTabbar);
+            setUpInputAllocationsTab(inputAllocationsTab, dhxTabbar);
         }
-        setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
-        setUpConfigurationsTab('configurationTab',dhxTabbar);
+        setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
+        setUpConfigurationsTab(configurationTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive('detailsTab');
-        dhxTabbar.setTabActive('dashboardTab');
-        dhxTabbar.setTabActive('linkagesTab');
-        dhxTabbar.setTabActive('locationsTab');
+        dhxTabbar.setTabActive(detailsTab);
+        dhxTabbar.setTabActive(dashboardTab);
+        dhxTabbar.setTabActive(linkagesTab);
+        dhxTabbar.setTabActive(locationsTab);
         dhxTabbar.setTabActive(farmerContributionTab);
 
         if(${scheme.isInputPurchaseScheme()}) {
-            dhxTabbar.setTabActive('inputsTab');
-            dhxTabbar.setTabActive('creditTab');
+            dhxTabbar.setTabActive(inputsTab);
+            dhxTabbar.setTabActive(creditTab);
         }
         if(${scheme.isCreditScheme()}) {
-            dhxTabbar.setTabActive('creditTab');
+            dhxTabbar.setTabActive(creditTab);
         }
         if(${scheme.isInputAllocationScheme()}) {
-            dhxTabbar.setTabActive('inputAllocationsTab');
+            dhxTabbar.setTabActive(inputAllocationsTab);
         }
-        dhxTabbar.setTabActive('beneficiariesTab');
-        dhxTabbar.setTabActive('configurationTab');
+        dhxTabbar.setTabActive(beneficiariesTab);
+        dhxTabbar.setTabActive(configurationTab);
 
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -241,35 +247,35 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         //now let's see what the user was looking at last before we set the active
         var activeTab =  '${cookie.LastViewedAdminSchemeProfileTab.value}';
         if(activeTab){
-            if(activeTab.indexOf('detailsTab')>-1){
-                tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('dashboardTab')>-1){
-                tabbar.setTabActive('dashboardTab');
-            }else if(activeTab.indexOf('linkagesTab')>-1){
-                tabbar.setTabActive('linkagesTab');
-            }else if(activeTab.indexOf('monitoringTab')>-1){
-                tabbar.setTabActive('monitoringTab');
-            }else if(activeTab.indexOf('inputsTab')>-1){
-                tabbar.setTabActive('inputsTab');
-            }else if(activeTab.indexOf('creditTab')>-1){
-                tabbar.setTabActive('creditTab');
-            }else if(activeTab.indexOf('inputAllocationsTab')>-1){
-                tabbar.setTabActive('inputAllocationsTab');
-            }else if(activeTab.indexOf('locationsTab')>-1){
-                tabbar.setTabActive('locationsTab');
-            }else if(activeTab.indexOf('beneficiariesTab')>-1){
-                tabbar.setTabActive('beneficiariesTab');
+            if(activeTab.indexOf(detailsTab)>-1){
+                tabbar.setTabActive(detailsTab);
+            }else if(activeTab.indexOf(dashboardTab)>-1){
+                tabbar.setTabActive(dashboardTab);
+            }else if(activeTab.indexOf(linkagesTab)>-1){
+                tabbar.setTabActive(linkagesTab);
+            }else if(activeTab.indexOf(monitoringTab)>-1){
+                tabbar.setTabActive(monitoringTab);
+            }else if(activeTab.indexOf(inputsTab)>-1){
+                tabbar.setTabActive(inputsTab);
+            }else if(activeTab.indexOf(creditTab)>-1){
+                tabbar.setTabActive(creditTab);
+            }else if(activeTab.indexOf(inputAllocationsTab)>-1){
+                tabbar.setTabActive(inputAllocationsTab);
+            }else if(activeTab.indexOf(locationsTab)>-1){
+                tabbar.setTabActive(locationsTab);
+            }else if(activeTab.indexOf(beneficiariesTab)>-1){
+                tabbar.setTabActive(beneficiariesTab);
             }else if(activeTab.indexOf(farmerContributionTab)>-1){
                 tabbar.setTabActive(farmerContributionTab);
-            }else if(activeTab.indexOf('purchasingTab')>-1){
-                tabbar.setTabActive('purchasingTab');
-            }else if(activeTab.indexOf('configurationTab')>-1){
-                tabbar.setTabActive('configurationTab');
+            }else if(activeTab.indexOf(purchasingTab)>-1){
+                tabbar.setTabActive(purchasingTab);
+            }else if(activeTab.indexOf(configurationTab)>-1){
+                tabbar.setTabActive(configurationTab);
             }else{
-                tabbar.setTabActive('detailsTab');
+                tabbar.setTabActive(detailsTab);
             }
         }else{
-            tabbar.setTabActive('detailsTab');
+            tabbar.setTabActive(detailsTab);
         }
         return true;
     }

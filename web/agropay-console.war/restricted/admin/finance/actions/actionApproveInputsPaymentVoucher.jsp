@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.RetailTransactionsResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
@@ -23,7 +24,7 @@
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
+        PaymentVoucherResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
 
         Long retailerId = Long.valueOf(request.getParameter("organizationId"));
@@ -40,7 +41,7 @@
         }
 
         Long createdBy = currentUser.getUserId();
-        RestResponse<Long> approvalResponse = bankConfirmationListResource.approve(voucherId,createdBy);
+        RestResponse<Boolean> approvalResponse = bankConfirmationListResource.approve(voucherId,createdBy);
         if (approvalResponse.isSuccess()) {
             output = "0|Success";
             session.setAttribute(RetailTransaction.class.getName(),new ArrayList<RetailTransaction>());

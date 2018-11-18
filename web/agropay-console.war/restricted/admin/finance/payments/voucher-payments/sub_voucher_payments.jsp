@@ -1,4 +1,4 @@
-<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %><%--
+<%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Nov 28, 2012
@@ -23,8 +23,6 @@
     pageContext.setAttribute("searchValue", searchValue);
     pageContext.setAttribute("retailerId", retailerId);
 
-    pageContext.setAttribute("voucher_pending_payment", GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT.getStatus());
-    pageContext.setAttribute("payment_initiated", GlobalTransactionStatus.PAYMENT_INITIATED.getStatus());
 %>
 
 <util:noCache/>
@@ -74,9 +72,10 @@
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
-        var selectedRetailer = -1;
+        var selectedVoucher = -1;
+        var filterText;
 
-        function setupPaymentSchedulesGrid() {
+        function setupPaymentVouchersGrid() {
             searchValue = "${searchValue}";
             var qString;
 
@@ -87,7 +86,8 @@
             }
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
-            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            //dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,Paid");
             dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
             dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro,ro,ch");
@@ -119,13 +119,8 @@
         }
 
         function updatePaymentVoucherStatus(voucherId,state){
-            var status;
-            if(state){
-                status = '${payment_initiated}';
-            }else{
-                status = '${voucher_pending_payment}';
-            }
-            var url = "<c:url value="../../actions/actionUpdatePaymentVoucherStatus.jsp"/>?voucherId="+voucherId+"&status="+status;
+
+            var url = "<c:url value="../../actions/actionUpdatePaymentVoucherStatus.jsp"/>?voucherId="+voucherId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
@@ -136,17 +131,7 @@
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         if (code === '0') {
-                            //update successful, refresh satellite grid
-                           /* if(state) {
-                                dhxPendingPaymentTransactionsGrid.deleteRow(transactionId);
-                                dhxPaymentInitiatedTransactionsGrid.clearAll();
-                                dhxPaymentInitiatedTransactionsGrid.loadXML(paymentInitiatedTransactionsUrl + "&type=${scheme}");
-                            }else{
-                                dhxPaymentInitiatedTransactionsGrid.deleteRow(transactionId);
-                                dhxPendingPaymentTransactionsGrid.clearAll();
-                                dhxPendingPaymentTransactionsGrid.loadXML(vouchersPendingPaymentTransactionDataUrl + "&type=${scheme}");
-
-                            }*/
+                            refreshTab();
                         }else{
                             //not successful with update, notify user
                             alert(resultList[1]);
@@ -154,8 +139,7 @@
                     }
                 }
             };
-            //ajaxRequest.open("GET", url, true);
-            alert(url);
+            ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
         }
 
@@ -167,8 +151,8 @@
             parent.moduleProgressOff();
             var statusColumn = 4;
             grid_obj.groupBy(statusColumn,["","","","#stat_total","#title"]);
-            if(selectedRetailer > 0){
-                grid_obj.selectRowById(selectedRetailer);
+            if(selectedVoucher){
+                grid_obj.selectRowById(selectedVoucher);
             }
         }
 
@@ -176,16 +160,17 @@
             displayVoucherManagementPane(rowID);
         }
 
-        function loadRetailersGrid(retailerId,searchValue){
-            selectedRetailer = retailerId;
+        function loadVouchersGrid(searchValue){
             var qString;
             if (searchValue == null || searchValue === "") {
                 qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=false";
             }else {
                 qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=true&searchValue=" + searchValue;
             }
-            dhxInputVouchersDataGrid.clearAll();
-            dhxInputVouchersDataGrid.loadXML(qString);
+            if(dhxInputVouchersDataGrid) {
+                dhxInputVouchersDataGrid.clearAll();
+                dhxInputVouchersDataGrid.loadXML(qString);
+            }
 
         }
 
@@ -258,10 +243,7 @@
 
 
                 case 'btnRefresh' : {
-                    searchValue = '';
-                    dhxToolbar.setValue('searchText', '');
-                    loadRetailersGrid(-1,searchValue);
-                    loadNoContext();
+                    refreshPaymentsTab(-1);
                 }
                     break;
 
@@ -279,6 +261,12 @@
                     break;
             }
         }
+
+        function refreshPaymentsTab(){
+            loadVouchersGrid('');
+            loadNoContext();
+        }
+
 
 
         function exportToExcel(grid) {
@@ -302,6 +290,7 @@
 
         function displayVoucherManagementPane(rowId) {
             var url = '<c:url value="displayBankPaymentVoucherLayout.jsp"/>?voucherId=' + rowId;
+            selectedVoucher = rowId;
             dhxLayoutCenter.cells("b").attachURL(url);
         }
 
@@ -313,7 +302,7 @@
 <div id="pagingArea"></div>
 <script type="text/javascript">
     setupLayout();
-    setupPaymentSchedulesGrid();
+    setupPaymentVouchersGrid();
 </script>
 </body>
 </html>

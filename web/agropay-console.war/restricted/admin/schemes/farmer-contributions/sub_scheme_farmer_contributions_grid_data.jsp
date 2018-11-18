@@ -32,6 +32,19 @@
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
+    String atdNumber = request.getParameter("atdNumber");
+    String param = request.getParameter("accepted");
+    DepositStatus depositStatus = null;
+    if(param!=null) {
+        Boolean accepted = Boolean.valueOf(param);
+        if (accepted) {
+            depositStatus = DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_SUCCESS;
+        } else {
+            depositStatus = DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_FAILURE;
+        }
+    }else{
+        depositStatus = DepositStatus.DEPOSIT_CONFIRMED;
+    }
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -48,12 +61,14 @@
         int checked = 0;
         checked = 1;
         contributionsQuery = "SELECT slc.*,l.`locationName`,b.`firstName`,b.`lastName`,b.`NRC`,CONCAT(u.firstName,' ',u.lastName) as usernames " +
-                "FROM scheme_loan_contributions slc " +
-                "LEFT JOIN beneficiaries b ON slc.`beneficiaryId` = b.`beneficiaryId` " +
-                "LEFT JOIN terminals t ON slc.`terminalIMEI` = t.`imei` " +
-                "LEFT JOIN locations l ON slc.`locationId` = l.`locationId` " +
-                "LEFT JOIN users u ON slc.createdBy = u.userId " +
-                "WHERE slc.`schemeId` = "+schemeId;
+                " FROM scheme_loan_contributions slc " +
+                " LEFT JOIN beneficiaries b ON slc.`beneficiaryId` = b.`beneficiaryId` " +
+                " LEFT JOIN terminals t ON slc.`terminalIMEI` = t.`imei` " +
+                " LEFT JOIN locations l ON slc.`locationId` = l.`locationId` " +
+                " LEFT JOIN users u ON slc.createdBy = u.userId " +
+                " WHERE slc.depositReference = '"+atdNumber+"'"+
+                " AND  slc.`schemeId` = "+schemeId+
+                " AND  slc.depositStatus = '"+depositStatus.getStatus()+"'";
 
 
 
@@ -84,8 +99,7 @@
         long contributionId,farmers;
         String names, townName,usernames, nrc, depositReference, imei,town, creationTime,locationName,lastName,firstName,amount;
         String contextPath = application.getContextPath();
-        Boolean remitted = false;
-        DepositStatus depositStatus = null;
+        boolean remitted = false;
         int approved = 0;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -109,9 +123,15 @@
             //townName = resultSet.getString("townName");
             names = firstName+" "+lastName;
             if (remitted) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                if(depositStatus == DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_SUCCESS) {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                }else if(depositStatus == DepositStatus.DEPOSIT_CONFIRMED){
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+                }else{
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                }
             } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
             }
 
             out.println("<row id='" + contributionId + "'>");
@@ -133,6 +153,9 @@
             out.println("<cell>");
             out.println(depositStatus);
             out.println("</cell>");
+            if(depositStatus!=DepositStatus.DEPOSIT_CONFIRMED) {
+                out.println("<cell>0</cell>");
+            }
             out.println("<cell>");
             out.println(amount);
             out.println("</cell>");

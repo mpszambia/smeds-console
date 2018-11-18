@@ -23,7 +23,7 @@
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long bclId = Long.valueOf(request.getParameter("bclId"));
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
+        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         BankConfirmationList bankConfirmationList = bankConfirmationListResource.getById(bclId).getPayload();
         List<ProduceReceipt> produceReceipts = bankConfirmationList.getConfirmedList();
         for (ProduceReceipt produceReceipt : produceReceipts) {

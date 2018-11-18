@@ -1,6 +1,8 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -15,13 +17,19 @@
 <%
     String output = "-4|Unknown error.";
     try {
-        BankConfirmationListResource paymentVoucherResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
-        Long transactionId = Long.valueOf(request.getParameter("transactionId"));
-        String status = request.getParameter("status");
         //check if within bounds
-        RestResponse<Boolean> restResponse = null;
-        //register this provider on the scheme
-        restResponse = paymentVoucherResource.
+        RestResponse<Boolean> restResponse = new RestResponse<>();
+        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+        PaymentVoucherResource paymentVoucherResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
+        String compoundId = request.getParameter("voucherId");
+        System.out.println("compoundId = " + compoundId);
+        String[] values = compoundId.split("@");
+        Long voucherId = Long.valueOf(values[0]);
+        GlobalTransactionStatus currentStatus = GlobalTransactionStatus.resolve(values[1]);
+        if(currentStatus == GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT){
+            //we need to move it into the next phase
+            restResponse = paymentVoucherResource.pay(voucherId,currentUser.getUserId());
+        }
         if (restResponse.isSuccess()) {
             output = "0|Success";
         } else {

@@ -24,7 +24,7 @@
         ex.printStackTrace();
     }
     Long voucherId = Long.valueOf(request.getParameter("voucherId"));
-    PaymentVoucher paymentVoucher = ConsoleApplicationCore.getInstance().getBankConfirmationListResource().getById(voucherId).getPayload();
+    PaymentVoucher paymentVoucher = ConsoleApplicationCore.getInstance().getPaymentVoucherResource().getById(voucherId).getPayload();
     Long organizationId = paymentVoucher.getPayeeId();
     Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
 

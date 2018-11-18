@@ -16,7 +16,8 @@
     String output = "-4|Unknown error.";
     try {
         RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
-        Long transactionId = Long.valueOf(request.getParameter("transactionId"));
+       String value = request.getParameter("transactionId");
+        Long transactionId = Long.valueOf(value);
         String status = request.getParameter("status");
         //check if within bounds
         RestResponse<Boolean> restResponse = null;

@@ -42,7 +42,7 @@
 
     try {
 
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
+        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         List<BankConfirmationList> bankConfirmationLists = bankConfirmationListResource.getAllPending().getPayload().getValues();
         if(bankConfirmationLists==null){
             bankConfirmationLists = new ArrayList<BankConfirmationList>();

@@ -147,7 +147,7 @@
     function registerCreditOnScheme() {
         var autoSubscribe = document.getElementById("autoSubscribe").checked;
         var schemeRate = document.getElementById("schemeRate").value;
-        var url = '<c:url value="actions/actionIssueCreditToSchemeFarmerCard.jsp?contractId=${param.contractId}&productId=${param.productId}&autoSubscribe="/>' + autoSubscribe + '&schemeRate=' + schemeRate;
+        var url = '<c:url value="actions/actionUpdateSchemeLoanContributionStatus.jsp?contractId=${param.contractId}&productId=${param.productId}&autoSubscribe="/>' + autoSubscribe + '&schemeRate=' + schemeRate;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

@@ -39,6 +39,7 @@
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
@@ -47,19 +48,24 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
 
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
-    var dhxToolbar, dhxFilterToolbar;
+    var dhxToolbar, dhxFilterToolbar,dhxTabbar;
     var dhtmlxWin;
     var searchField;
     var filterText = "*";
     var stateMap;
 
-    var dhxSchemeCreditsDataGridView,dhxIssuedFarmerCreditsDataGridView ;
+    var dhxConfirmedATDCollectionsDataGridView,dhxAcceptedATDCollectionsDataGridView,dhxRejectedATDCollectionsDataGridView,dhxIssuedFarmerCreditsDataGridView,dhxDistrictCollectionsGridView,dhxDistrictATDDataGridView ;
+    var dhxConfirmedTab,dhxAcceptedTab,dhxRejectedTab;
+    var confirmedCell,acceptedCell,rejectedCell;
     var filterOn;
     var mode = true;
     var displayRows = 100;
@@ -67,6 +73,10 @@
     var groupColumn = 2;
     var searchValue = "";
     var currentSearchValue = "";
+    var confirmedTab = "confirmedTab";
+    var acceptedTab = "acceptedTab";
+    var rejectedTab = "rejectedTab";
+    var selectedATD = "";
 
 
     function setupLayout() {
@@ -88,9 +98,11 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2E");
-        setupSchemeContributions(true);
-        setupIssuedFarmerCreditsGrid(true,-1);
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3U");
+        setupDistrictCollections(true);
+        setupDistrictATDsGrid(true);
+        setupATDTabView(dhxLayoutCenter);
+        //setupATDCollectionsGrid(true);
         return true;
     }
 
@@ -99,32 +111,350 @@
     }
 
 
-    function setupSchemeContributions(initialize) {
-        var dataUrl = '<c:url value="sub_scheme_farmer_contributions_grid_data.jsp"/>?searchValue='+currentSearchValue+'&count=' + displayRows + '&searching=${param.agentSearch}';
+    function setupDistrictCollections(initialize) {
+        var dataUrl = '<c:url value="sub_scheme_contribution_centers_grid_data.jsp"/>?searchValue='+currentSearchValue+'&count=' + displayRows + '&searching=${param.agentSearch}';
         var width = screen.availWidth*0.5;
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
-            //dhxLayoutCenter.cells("a").setWidth(width);
-            dhxLayoutCenter.cells("a").setText("Confirmed Farmer Contributions");
-            dhxSchemeCreditsDataGridView = dhxLayoutCenter.cells("a").attachGrid();
+            dhxLayoutCenter.cells("a").setText("Collection Centers");
+            dhxDistrictCollectionsGridView = dhxLayoutCenter.cells("a").attachGrid();
 
-            dhxSchemeCreditsDataGridView.preventIECaching(true);
-            dhxSchemeCreditsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Location,Status,Amount,Time,Terminal,Receiver");
-            dhxSchemeCreditsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxSchemeCreditsDataGridView.setSkin("dhx_skyblue");
-            dhxSchemeCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxSchemeCreditsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str");
-            dhxSchemeCreditsDataGridView.setInitWidths("20,150,150,150,160,120,60,110,110,150");
-            dhxSchemeCreditsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,left");
-            dhxSchemeCreditsDataGridView.init();
+            dhxDistrictCollectionsGridView.preventIECaching(true);
+            dhxDistrictCollectionsGridView.setHeader("Scheme,Terminal#,Location,Count,Value,Bank");
+            dhxDistrictCollectionsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDistrictCollectionsGridView.setSkin("dhx_skyblue");
+            dhxDistrictCollectionsGridView.setColTypes("ro,ro,ro,ro,ro,ro");
+            dhxDistrictCollectionsGridView.setColSorting("str,str,str,str,str,str");
+            dhxDistrictCollectionsGridView.setInitWidths("110,110,180,50,100,100");
+            dhxDistrictCollectionsGridView.setColAlign("left,left,left,right,right,left");
+            dhxDistrictCollectionsGridView.init();
+            dhxDistrictCollectionsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxDistrictCollectionsGridView.attachEvent("onXLS", collectionsDataLoadingStarted);
+            dhxDistrictCollectionsGridView.attachEvent("onXLE", collectionsDataLoadingEnded);
+        }
+        dhxDistrictCollectionsGridView.clearAll();
+        dhxDistrictCollectionsGridView.loadXML(dataUrl);
+    }
+
+
+    function collectionsDataLoadingStarted(grid_obj) {
+
+    }
+
+    function collectionsDataLoadingEnded(grid_obj) {
+        var schemeNameColumn = 0;
+        var amount = 0;
+        var depositColumn = 6;
+        var contributionAmount = 400;
+        grid_obj.groupBy(schemeNameColumn,["","","#title","","#stat_total",""]);
+    }
+
+
+    function doOnRowSelected(rowID, cellInd) {
+        loadDistrictCollections(rowID);
+        dhxAcceptedATDCollectionsDataGridView.clearAll();
+        dhxRejectedATDCollectionsDataGridView.clearAll();
+    }
+
+    function loadDistrictCollections(locationId){
+        var dataUrl = '<c:url value="sub_district_ATDs_grid_data.jsp"/>?locationId='+locationId;
+        if(dhxDistrictATDDataGridView){
+            dhxDistrictATDDataGridView.clearAll();
+            dhxDistrictATDDataGridView.loadXML(dataUrl);
+        }
+
+    }
+
+    function setupDistrictATDsGrid(initialize) {
+        var width = screen.availWidth*0.5;
+        if(initialize) {
+            dhxLayoutCenter.cells("b").showHeader();
+            dhxLayoutCenter.cells("b").setText("District Collections");
+            dhxDistrictATDDataGridView = dhxLayoutCenter.cells("b").attachGrid();
+
+            dhxDistrictATDDataGridView.preventIECaching(true);
+            dhxDistrictATDDataGridView.setHeader("Location,ATD#,Count,Value,Date");
+            dhxDistrictATDDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDistrictATDDataGridView.setSkin("dhx_skyblue");
+            dhxDistrictATDDataGridView.setColTypes("ro,ro,ro,ro,ro");
+            dhxDistrictATDDataGridView.setColSorting("str,str,str,str,str");
+            dhxDistrictATDDataGridView.setInitWidths("150,220,50,80,80");
+            dhxDistrictATDDataGridView.setColAlign("left,left,center,right,right");
+            dhxDistrictATDDataGridView.init();
+            dhxDistrictATDDataGridView.attachEvent("onRowSelect", doOnRowDistrictSelected);
+            dhxDistrictATDDataGridView.attachEvent("onXLS", districtDataLoadingStarted);
+            dhxDistrictATDDataGridView.attachEvent("onXLE", districtDataLoadingEnded);
+        }
+    }
+
+
+
+    function districtDataLoadingStarted(grid_obj) {
+        dhxLayoutCenter.cells("b").progressOn();
+    }
+
+    function districtDataLoadingEnded(grid_obj) {
+        var locationColumn = 0;
+        var amount = 0;
+        var depositColumn = 6;
+        var contributionAmount = 400;
+        grid_obj.groupBy(locationColumn,["","#title","#stat_total","#stat_total",""]);
+        dhxLayoutCenter.cells("b").progressOff();
+    }
+
+    function doOnRowDistrictSelected(rowId){
+        loadATDCollectionsData(rowId);
+    }
+
+    function loadATDCollectionsData(atdNumber){
+        selectedATD = atdNumber;
+        var dataUrl = '<c:url value="sub_scheme_farmer_contributions_grid_data.jsp"/>?atdNumber='+atdNumber+'&searchValue='+currentSearchValue+'&count=' + displayRows + '&searching=${param.agentSearch}';
+        if(dhxConfirmedATDCollectionsDataGridView) {
+            dhxConfirmedATDCollectionsDataGridView.clearAll();
+            dhxConfirmedATDCollectionsDataGridView.loadXML(dataUrl);
+        }
+        if(dhxAcceptedATDCollectionsDataGridView) {
+            dhxAcceptedATDCollectionsDataGridView.clearAll();
+            dataUrl = '<c:url value="sub_scheme_farmer_contributions_grid_data.jsp"/>?accepted=true&atdNumber='+atdNumber+'&searchValue='+currentSearchValue+'&count=' + displayRows + '&searching=${param.agentSearch}';
+            dhxAcceptedATDCollectionsDataGridView.loadXML(dataUrl);
+        }
+        if(dhxRejectedATDCollectionsDataGridView) {
+            dhxRejectedATDCollectionsDataGridView.clearAll();
+            dataUrl = '<c:url value="sub_scheme_farmer_contributions_grid_data.jsp"/>?accepted=false&atdNumber='+atdNumber+'&searchValue='+currentSearchValue+'&count=' + displayRows + '&searching=${param.agentSearch}';
+            dhxRejectedATDCollectionsDataGridView.loadXML(dataUrl);
+        }
+    }
+
+    function setupATDTabView(dhxLayoutCenter){
+        dhxTabbar = dhxLayoutCenter.cells("c").attachTabbar();
+        dhxTabbar.addTab(confirmedTab, "Confirmed Deposits", "150px");
+        dhxTabbar.addTab(acceptedTab, "Accepted Deposits", "150px");
+        dhxTabbar.addTab(rejectedTab, "Rejected Deposits", "150px");
+        dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+
+        setUpConfirmedTab(confirmedTab,dhxTabbar);
+        setUpAcceptedTab(acceptedTab,dhxTabbar);
+        setUpRejectedTab(rejectedTab,dhxTabbar);
+
+        /*run the following code to make the tabs look good*/
+        dhxTabbar.setTabActive(confirmedTab);
+        dhxTabbar.setTabActive(acceptedTab);
+        dhxTabbar.setTabActive(rejectedTab);
+
+        setLastViewedTab(dhxTabbar);
+        dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
+    }
+
+    function setLastViewedTab(tabbar){
+        //now let's see what the user was looking at last before we set the active
+        var activeTab =  '${cookie.LastViewedContributionsStatusTab.value}';
+        if(activeTab){
+            if(activeTab.indexOf(acceptedTab)>-1){
+                tabbar.setTabActive(acceptedTab);
+            }else if(activeTab.indexOf(confirmedTab)>-1){
+                tabbar.setTabActive(confirmedTab);
+            }else if(activeTab.indexOf(rejectedTab)>-1){
+                tabbar.setTabActive(rejectedTab);
+            }else{
+                tabbar.setTabActive(acceptedTab);
+            }
+        }else{
+            tabbar.setTabActive(acceptedTab);
+        }
+        return true;
+    }
+
+    function attachConfirmedDistrictATDsGrid(confirmedCell) {
+        confirmedCell.showHeader();
+        confirmedCell.setText("Agropay Confirmed ATD Deposits");
+        dhxConfirmedATDCollectionsDataGridView = confirmedCell.attachGrid();
+
+        dhxConfirmedATDCollectionsDataGridView.preventIECaching(true);
+        dhxConfirmedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Location,Status,Amount,Time,Terminal,Receiver");
+        dhxConfirmedATDCollectionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxConfirmedATDCollectionsDataGridView.setSkin("dhx_skyblue");
+        dhxConfirmedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxConfirmedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str");
+        dhxConfirmedATDCollectionsDataGridView.setInitWidths("20,260,110,150,160,120,60,110,110,150");
+        dhxConfirmedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,left");
+        dhxConfirmedATDCollectionsDataGridView.init();
+        dhxConfirmedATDCollectionsDataGridView.attachEvent("onCheck", doOnSchemeCreditClick);
+        dhxConfirmedATDCollectionsDataGridView.attachEvent("onXLS", confirmedATDDataLoadingStarted);
+        dhxConfirmedATDCollectionsDataGridView.attachEvent("onXLE",  confirmedATDDataLoadingEnded);
+    }
+
+
+    function confirmedATDDataLoadingStarted(grid_obj) {
+    }
+
+    function confirmedATDDataLoadingEnded(grid_obj) {
+        var atdColumn = 1;
+        grid_obj.groupBy(atdColumn,["","#title","","","","","#stat_total","","",""]);
+    }
+
+    function attachAcceptedDistrictATDsGrid(acceptedCell) {
+        acceptedCell.showHeader();
+        acceptedCell.setText("ZIAMIS Accepted ATD Deposits");
+        dhxAcceptedATDCollectionsDataGridView = acceptedCell.attachGrid();
+
+        dhxAcceptedATDCollectionsDataGridView.preventIECaching(true);
+        dhxAcceptedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Location,Status,Bank,Amount,Time,Terminal,Receiver");
+        dhxAcceptedATDCollectionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxAcceptedATDCollectionsDataGridView.setSkin("dhx_skyblue");
+        dhxAcceptedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch,ro,ro,ro,ro");
+        dhxAcceptedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str,str");
+        dhxAcceptedATDCollectionsDataGridView.setInitWidths("20,260,110,150,160,120,60,60,110,110,150");
+        dhxAcceptedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,center,left");
+        dhxAcceptedATDCollectionsDataGridView.init();
+        dhxAcceptedATDCollectionsDataGridView.attachEvent("onCheck", processAcceptedDeposit);
+        dhxAcceptedATDCollectionsDataGridView.attachEvent("onXLS", acceptedATDDataLoadingStarted);
+        dhxAcceptedATDCollectionsDataGridView.attachEvent("onXLE", acceptedATDDataLoadingEnded);
+    }
+
+    function acceptedATDDataLoadingStarted(grid_obj) {
+        dhxAcceptedTab.cells('a').progressOn();
+    }
+
+    function acceptedATDDataLoadingEnded(grid_obj) {
+        var atdColumn = 1;
+        grid_obj.groupBy(atdColumn,["","#title","","","","","","#stat_total","","",""]);
+        dhxAcceptedTab.cells('a').progressOff();
+    }
+
+    function processAcceptedDeposit(contributionId,cInd,state){
+        dhxAcceptedTab.cells('a').progressOn();
+        var url = "<c:url value="actions/actionUpdateSchemeLoanContributionStatus.jsp"/>?accepted=true&contributionId="+contributionId+"&state="+state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function() {
+            if (ajaxRequest.readyState === 4) {
+                dhxAcceptedTab.cells('a').progressOff();
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        dhxAcceptedATDCollectionsDataGridView.deleteRow(contributionId);
+                    }else{
+                        //not successful with update, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function attachRejectedDistrictATDsGrid(rejectedCell) {
+        rejectedCell.showHeader();
+        rejectedCell.setText("ZIAMIS Rejected ATD Deposits");
+        dhxRejectedATDCollectionsDataGridView = rejectedCell.attachGrid();
+
+        dhxRejectedATDCollectionsDataGridView.preventIECaching(true);
+        dhxRejectedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Location,Status,Re-submit,Amount,Time,Terminal,Receiver");
+        dhxRejectedATDCollectionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxRejectedATDCollectionsDataGridView.setSkin("dhx_skyblue");
+        dhxRejectedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch,ro,ro,ro,ro");
+        dhxRejectedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str,str");
+        dhxRejectedATDCollectionsDataGridView.setInitWidths("20,260,110,150,160,120,80,60,110,110,150");
+        dhxRejectedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,center,left");
+        dhxRejectedATDCollectionsDataGridView.init();
+        dhxRejectedATDCollectionsDataGridView.attachEvent("onCheck", processRejectedDeposit);
+        dhxRejectedATDCollectionsDataGridView.attachEvent("onXLS", rejectedCollectionsLoadingStarted);
+        dhxRejectedATDCollectionsDataGridView.attachEvent("onXLE", rejectedCollectionsLoadingEnded);
+    }
+
+
+    function rejectedCollectionsLoadingStarted(grid_obj) {
+        //dhxLayoutCenter.cells("c").progressOn();
+    }
+
+    function rejectedCollectionsLoadingEnded(grid_obj){
+        var atdColumn = 1;
+        grid_obj.groupBy(atdColumn,["","#title","","","","","","#stat_total","","",""]);
+    }
+
+
+
+    function processRejectedDeposit(contributionId,cInd,state){
+
+        var url = "<c:url value="actions/actionUpdateSchemeLoanContributionStatus.jsp"/>?accepted=false&contributionId="+contributionId+"&state="+state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function() {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        dhxRejectedATDCollectionsDataGridView.deleteRow(contributionId);
+                    }else{
+                        //not successful with update, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function setUpConfirmedTab(name,tabbar) {
+        dhxConfirmedTab = tabbar.cells(name).attachLayout("1C");
+        confirmedCell = dhxConfirmedTab.cells('a');
+        attachConfirmedDistrictATDsGrid(confirmedCell);
+    }
+
+    function setUpAcceptedTab(name,tabbar) {
+        dhxAcceptedTab = tabbar.cells(name).attachLayout("1C");
+        acceptedCell = dhxAcceptedTab.cells('a');
+        attachAcceptedDistrictATDsGrid(acceptedCell);
+    }
+
+    function setUpRejectedTab(name,tabbar) {
+        dhxRejectedTab = tabbar.cells(name).attachLayout("1C");
+        rejectedCell = dhxRejectedTab.cells('a');
+        attachRejectedDistrictATDsGrid(rejectedCell);
+    }
+
+
+
+    function setActiveTabCookie(tabId,lastId){
+        document.cookie = 'LastViewedContributionsStatusTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+        return true;
+    }
+
+    function setupATDCollectionsGrid(initialize) {
+        var width = screen.availWidth*0.5;
+        if(initialize) {
+            dhxLayoutCenter.cells("c").showHeader();
+            dhxLayoutCenter.cells("c").setText("Confirmed Farmer Contributions");
+            dhxAcceptedATDCollectionsDataGridView = dhxLayoutCenter.cells("c").attachGrid();
+
+            dhxAcceptedATDCollectionsDataGridView.preventIECaching(true);
+            dhxAcceptedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Location,Status,&nbsp;,Amount,Time,Terminal,Receiver");
+            dhxAcceptedATDCollectionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxAcceptedATDCollectionsDataGridView.setSkin("dhx_skyblue");
+            dhxAcceptedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch,ro,ro,ro,ro");
+            dhxAcceptedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str,str");
+            dhxAcceptedATDCollectionsDataGridView.setInitWidths("20,150,150,150,160,120,60,60,110,110,150");
+            dhxAcceptedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,center,left");
+            dhxAcceptedATDCollectionsDataGridView.init();
             //dhxSchemeCreditsDataGridView.attachEvent("onCheck", doOnSchemeCreditClick);
             //dhxSchemeCreditsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxSchemeCreditsDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxSchemeCreditsDataGridView.attachEvent("onXLE", updateSchemeCreditCheckBoxes);
+            dhxAcceptedATDCollectionsDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxAcceptedATDCollectionsDataGridView.attachEvent("onXLE", updateSchemeCreditCheckBoxes);
         }
-        dhxSchemeCreditsDataGridView.clearAll();
-        dhxSchemeCreditsDataGridView.loadXML(dataUrl);
+
     }
+
+
 
     function updateSchemeCreditCheckBoxes(grid_obj){
 
@@ -164,8 +494,8 @@
                     if (code === '0') {
                         //update successful, refresh satellite grid
                         setupIssuedFarmerCreditsGrid(false,disbursementId);
-                        setupSchemeContributions(false);
-                        dhxSchemeCreditsDataGridView.selectRowById(disbursementId);
+                        setupATDCollectionsGrid(false);
+                        dhxAcceptedATDCollectionsDataGridView.selectRowById(disbursementId);
                     }else{
                         //not successful with update, notify user
                         alert(resultList[1]);
@@ -178,37 +508,10 @@
         ajaxRequest.send(null);
     }
 
-    function disburseSchemeCredit(disbursementId,state){
 
-        var url = "<c:url value="actions/actionIssueCreditToSchemeFarmerCard.jsp"/>?disbursementId="+disbursementId+"&status="+state;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
-            if (ajaxRequest.readyState === 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trim();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code === '0') {
-                        //update successful, refresh satellite grid
-                        setupIssuedFarmerCreditsGrid(false,disbursementId);
-                        setupSchemeContributions(false);
-                        dhxSchemeCreditsDataGridView.selectRowById(disbursementId);
-                    }else{
-                        //not successful with update, notify user
-                        alert(resultList[1]);
-                    }
-                }
-            }
-        };
-
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
 
     function refreshGrids(){
-        setupSchemeContributions(false);
+        setupATDCollectionsGrid(false);
         setupIssuedFarmerCreditsGrid(false,-1);
     }
 
@@ -217,36 +520,6 @@
     }
 
 
-    function displayCreditDisbursements(disbursementId){
-        setupIssuedFarmerCreditsGrid(false,disbursementId);
-    }
-
-    function setupIssuedFarmerCreditsGrid(initialize,disbursementId) {
-
-        var dataUrl = '<c:url value="sub_scheme_farmer_contributions_submitted_grid_data.jsp"/>?disbursementId='+disbursementId+"&searchValue="+searchValue;
-        currentSearchValue = disbursementId;
-        if(initialize){
-
-            dhxLayoutCenter.cells("b").setText("Approved Contribution Collections");
-            dhxIssuedFarmerCreditsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
-            dhxIssuedFarmerCreditsDataGridView.preventIECaching(true);
-            dhxIssuedFarmerCreditsDataGridView.setHeader("&nbsp;,Name,NRC,Amount,Issue Date, Disbursed At,Disbursal Time,Activate");
-            dhxIssuedFarmerCreditsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxIssuedFarmerCreditsDataGridView.setSkin("dhx_skyblue");
-            dhxIssuedFarmerCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ch");
-            dhxIssuedFarmerCreditsDataGridView.setColSorting("na,str,str,str,str,str,str,str");
-            dhxIssuedFarmerCreditsDataGridView.setInitWidths("20,150,90,80,110,100,100,80");
-            dhxIssuedFarmerCreditsDataGridView.setColAlign("center,left,left,left,right,left,left,center");
-            dhxIssuedFarmerCreditsDataGridView.init();
-            dhxIssuedFarmerCreditsDataGridView.attachEvent("onCheck", doOnIssuedSchemeCreditClick);
-            dhxIssuedFarmerCreditsDataGridView.attachEvent("onRowSelect", doOnIssuedRowSelected);
-            dhxIssuedFarmerCreditsDataGridView.attachEvent("onXLS", issuedCreditsDataLoadingStarted);
-            dhxIssuedFarmerCreditsDataGridView.attachEvent("onXLE", issuedCreditsDataLoadingEnded);
-        }
-
-        dhxIssuedFarmerCreditsDataGridView.clearAll();
-        dhxIssuedFarmerCreditsDataGridView.loadXML(dataUrl);
-    }
 
     function issuedCreditsDataLoadingStarted(grid_obj) {
         dhxLayoutCenter.cells("b").progressOn();
@@ -277,8 +550,8 @@
                     if (code === '0') {
                         //update successful, refresh satellite grid
                         setupIssuedFarmerCreditsGrid(false,currentSearchValue);
-                        setupSchemeContributions(false);
-                        dhxSchemeCreditsDataGridView.selectRowById(currentSearchValue);
+                        setupATDCollectionsGrid(false);
+                        dhxAcceptedATDCollectionsDataGridView.selectRowById(currentSearchValue);
                     }else{
                         //not successful with update, notify user
                         alert(resultList[1]);
@@ -385,7 +658,7 @@
 
     function searchContributionCollections(searchValue) {
         currentSearchValue = searchValue;
-        setupSchemeContributions(false)
+        setupATDCollectionsGrid(false)
 
     }
 
@@ -404,9 +677,7 @@
 
     }
 
-    function doOnRowSelected(rowID, cellInd) {
-        displayCreditDisbursements(rowID);
-    }
+
 
 
 

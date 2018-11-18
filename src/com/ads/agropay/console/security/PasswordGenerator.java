@@ -31,8 +31,6 @@ public class PasswordGenerator {
         StringBuffer password = new StringBuffer();
         int passwordLength = 0;
         int random = 0;
-
-
         try {
             SecureRandom wheel = SecureRandom.getInstance("SHA1PRNG");
             length = (length != null) ? length.trim() : SecurityConstants.DEFAULT_PWD_LENGTH;
@@ -73,10 +71,7 @@ public class PasswordGenerator {
     public static void main(String[] args) {
         String length = "15";
         String type = "A";
-
         String password = generatePassword(type, length);
-
-
         System.out.println("password = " + password);
     }
 

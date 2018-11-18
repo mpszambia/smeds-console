@@ -71,9 +71,9 @@
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,date");
+        dhxDataGridView.setColSorting("na,str,str,int,date");
         dhxDataGridView.setInitWidths("20,90,180,60,*");
-        dhxDataGridView.setColAlign("left,left,left,center,left");
+        dhxDataGridView.setColAlign("left,left,left,right,left");
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
 

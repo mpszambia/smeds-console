@@ -57,7 +57,7 @@
     var filterOn;
     var filterText;
     var mode = true;
-    var displayRows = 100;
+    var displayRows = 200;
     var brickCount = 30;
     var locationColumn = 8;
 
@@ -161,6 +161,8 @@
         dhxDataGridView.setInitWidths("20,140,200,120,100,80,120,120,200,180,80,*");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -199,6 +201,8 @@
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
 <div id="toolBarObj" style="width:100%;"></div>
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
+<div id="recinfoArea"></div>
+<div id="pagingArea"></div>
 <script type="text/javascript">
 
     var dhxToolbar;

@@ -1,6 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.PaymentVoucher" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
@@ -23,12 +22,14 @@
     } catch (Exception ex) {
         ex.printStackTrace();
     }
-    Long voucherId = Long.valueOf(request.getParameter("voucherId"));
-    PaymentVoucher paymentVoucher = ConsoleApplicationCore.getInstance().getBankConfirmationListResource().getById(voucherId).getPayload();
+    String compoundId = request.getParameter("voucherId");
+    String[] values = compoundId.split("@");
+    Long voucherId = Long.valueOf(values[0]);
+    PaymentVoucher paymentVoucher = ConsoleApplicationCore.getInstance().getPaymentVoucherResource().getById(voucherId).getPayload();
     Long organizationId = paymentVoucher.getPayeeId();
-    Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(organizationId).getPayload();
 
     pageContext.setAttribute("paymentVoucher", paymentVoucher);
+    pageContext.setAttribute("voucherId", voucherId);
     pageContext.setAttribute("organizationId", organizationId);
     pageContext.setAttribute("cash", RetailTransactionType.CASH.getType());
     pageContext.setAttribute("agroCash", RetailTransactionType.E_MONEY.getType());
@@ -123,8 +124,8 @@
         var searchField;
         var filterText = "*";
         var stateMap;
-        var vouchersPendingPaymentTransactionDataUrl = '<c:url value="retrieveVoucherTransactionsData.jsp?voucherId=${param.voucherId}&status=${voucher_pending_payment}"/>';
-        var paymentInitiatedTransactionsUrl = '<c:url value="retrieveVoucherTransactionsData.jsp?voucherId=${param.voucherId}&status=${payment_initiated}"/>';
+        var vouchersPendingPaymentTransactionDataUrl = '<c:url value="retrieveVoucherTransactionsData.jsp?voucherId=${voucherId}&status=${voucher_pending_payment}"/>';
+        var paymentInitiatedTransactionsUrl = '<c:url value="retrieveVoucherTransactionsData.jsp?voucherId=${voucherId}&status=${payment_initiated}"/>';
         var groupByLocation = 3;
 
         var cashTab = "cashTab";
@@ -202,15 +203,16 @@
 
 
         var  payAllMasterCheckBoxChecked;
+        var pendingPaymentTransactions;
         function setupPendingVoucherTransactionsGrid() {
             dhxPendingPaymentTransactionsGrid.preventIECaching(true);
-            dhxPendingPaymentTransactionsGrid.setHeader("&nbsp;,Voucher#,Receipt #,Retailer,Status,Terminal,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxPendingPaymentTransactionsGrid.setHeader("&nbsp;,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Voucher#,Receipt #,Retailer,Status,Terminal,Scheme,Buyer,NRC,Total,Time");
             dhxPendingPaymentTransactionsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxPendingPaymentTransactionsGrid.setSkin("dhx_skyblue");
-            dhxPendingPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxPendingPaymentTransactionsGrid.setColTypes("img,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxPendingPaymentTransactionsGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,date,str");
-            dhxPendingPaymentTransactionsGrid.setInitWidths("20,100,100,280,120,100,80,140,75,60,120,30");
-            dhxPendingPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxPendingPaymentTransactionsGrid.setInitWidths("20,30,100,100,280,120,100,80,140,75,60,120");
+            dhxPendingPaymentTransactionsGrid.setColAlign("left,center,left,left,left,left,left,left,left,left,left");
             dhxPendingPaymentTransactionsGrid.init();
             dhxPendingPaymentTransactionsGrid.enableAlterCss("pending-even","pending-uneven");
             //dhxPendingPaymentTransactionsGrid.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
@@ -227,8 +229,9 @@
         }
 
         function transactionDataLoadingEnded(grid_obj) {
-            var statusColumn = 4;
-            dhxPendingPaymentTransactionsGrid.groupBy(statusColumn,["","","","#title","","","","","","#stat_total","","",""]);
+            var statusColumn = 5;
+            dhxPendingPaymentTransactionsGrid.groupBy(statusColumn,["","","","","#title","","","","","","#stat_total","",""]);
+            pendingPaymentTransactions = dhxPendingPaymentTransactionsGrid.getRowsNum();
         }
 
         function setupPaymentInitiatedTransactionsGrid() {
@@ -261,7 +264,7 @@
             grid_obj.groupBy(statusColumn,["","","","#title","","","","","","#stat_total","",""]);
         }
 
-        var checkBoxColumn = 11;
+        var checkBoxColumn = 1;
         function selectAllVoucheredTransactions(ind,obj){
             if(ind===checkBoxColumn){//checkBoxColumn
                 if(payAllMasterCheckBoxChecked){
@@ -288,7 +291,7 @@
             if(!state) {
                 dhxPendingPaymentTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
-            updateOpenRetailTransactionStatus(id,state);
+            updateVoucherRetailTransactionStatus(id,state);
             payAllMasterCheckBoxChecked = state;
         }
 
@@ -296,7 +299,7 @@
             if(!state) {
                 dhxPaymentInitiatedTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
-            updateOpenRetailTransactionStatus(id,!state);
+            updateVoucherRetailTransactionStatus(id,!state);
             payAllMasterCheckBoxChecked = state;
         }
 
@@ -459,7 +462,7 @@
         function loadPaymentVoucherForm() {
             var width = screen.width * 0.3;
             var height = screen.height * 0.3;
-            launchDHXWindow(width, height, '<c:url value="initiateBankPaymentForVoucherForm.jsp?voucherId=${param.voucherId}&organizationId=${organizationId}"/>', 1, 'Authorize Payment Voucher');
+            launchDHXWindow(width, height, '<c:url value="initiateBankPaymentForVoucherForm.jsp?voucherId=${voucherId}&organizationId=${organizationId}"/>', 1, 'Authorize Payment Voucher');
         }
 
         function launchDHXWindow(w, h, srcURL, resizable, title) {
@@ -478,8 +481,9 @@
         }
 
 
-        function updateOpenRetailTransactionStatus(transactionId,state){
+        function updateVoucherRetailTransactionStatus(transactionId,state){
             var status;
+            var rows = -1;
             if(state){
                 status = '${payment_initiated}';
             }else{
@@ -496,16 +500,20 @@
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         if (code === '0') {
-                            //update successful, refresh satellite grid
+                            //update successful, refresh grids
                             if(state) {
                                 dhxPendingPaymentTransactionsGrid.deleteRow(transactionId);
+                                pendingPaymentTransactions = (pendingPaymentTransactions-1);
                                 dhxPaymentInitiatedTransactionsGrid.clearAll();
                                 dhxPaymentInitiatedTransactionsGrid.loadXML(paymentInitiatedTransactionsUrl + "&type=${scheme}");
                             }else{
                                 dhxPaymentInitiatedTransactionsGrid.deleteRow(transactionId);
                                 dhxPendingPaymentTransactionsGrid.clearAll();
                                 dhxPendingPaymentTransactionsGrid.loadXML(vouchersPendingPaymentTransactionDataUrl + "&type=${scheme}");
-
+                            }
+                            if(pendingPaymentTransactions===0){
+                                //refresh the payments tab
+                                parent.loadVouchersGrid('');
                             }
                         }else{
                             //not successful with update, notify user
@@ -514,6 +522,7 @@
                     }
                 }
             };
+
             ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
         }

@@ -25,7 +25,7 @@
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long bclId = Long.valueOf(request.getParameter("bclId"));
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getBankConfirmationListResource();
+        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         BankConfirmationList bankConfirmationList =  bankConfirmationListResource.getById(bclId).getPayload();
         bankConfirmationList.setBclStatus(BCLStatus.CANCELLED);
         bankConfirmationList.setCreatedBy(currentUser.getUserId());

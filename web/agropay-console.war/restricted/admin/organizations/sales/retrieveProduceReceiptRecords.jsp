@@ -25,7 +25,7 @@
         if(state.equalsIgnoreCase("committed")){
             edit = true;
             long bclId = Long.valueOf(request.getParameter("bclId"));
-            RestResponse<BankConfirmationList> restResponse = ConsoleApplicationCore.getInstance().getBankConfirmationListResource().getById(bclId);
+            RestResponse<BankConfirmationList> restResponse = ConsoleApplicationCore.getInstance().getPaymentVoucherResource().getById(bclId);
             if (restResponse.isSuccess()) {
                 bankConfirmationList = restResponse.getPayload();
                 pageContext.setAttribute("approved", bankConfirmationList.isApproved());

@@ -52,7 +52,7 @@ public class ConsoleApplicationCore {
     private BusinessResource businessResource;
     private ReportResource reportResource;
     private AgroDealerResource agroDealerResource;
-    private BankConfirmationListResource bankConfirmationListResource;
+    private PaymentVoucherResource paymentVoucherResource;
     private ProvinceResource provinceResource;
     private TownResource townResource;
     private DistrictResource districtResource;
@@ -112,7 +112,7 @@ public class ConsoleApplicationCore {
         System.out.println("-->agroPayPersistenceURL = " + agroPayPersistenceURL);
         String url = agroPayPersistenceURL.toString();
         serviceModulesResource = AgropayPersistenceClientFactory.getInstance().create(ServiceModulesResource.class, url);
-        bankConfirmationListResource = AgropayPersistenceClientFactory.getInstance().create(BankConfirmationListResource.class, url);
+        paymentVoucherResource = AgropayPersistenceClientFactory.getInstance().create(PaymentVoucherResource.class, url);
         userResource = AgropayPersistenceClientFactory.getInstance().create(UserResource.class, url);
         roleResource = AgropayPersistenceClientFactory.getInstance().create(RoleResource.class, url);
         locationResource = AgropayPersistenceClientFactory.getInstance().create(LocationResource.class, url);
@@ -371,8 +371,8 @@ public class ConsoleApplicationCore {
         return reportResource;
     }
 
-    public BankConfirmationListResource getBankConfirmationListResource() {
-        return bankConfirmationListResource;
+    public PaymentVoucherResource getPaymentVoucherResource() {
+        return paymentVoucherResource;
     }
 
     public DistrictResource getDistrictResource() {

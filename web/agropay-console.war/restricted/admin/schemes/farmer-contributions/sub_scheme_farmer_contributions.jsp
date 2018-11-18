@@ -511,8 +511,7 @@
 
 
     function refreshGrids(){
-        setupATDCollectionsGrid(false);
-        setupIssuedFarmerCreditsGrid(false,-1);
+        setupDistrictCollections(false);
     }
 
     function reloadSchemeView(){

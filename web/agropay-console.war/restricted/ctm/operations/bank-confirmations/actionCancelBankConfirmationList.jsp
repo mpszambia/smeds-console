@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.BankConfirmationList" %>
 <%@ page import="com.ads.agropay.persistence.views.ProduceReceipt" %>
@@ -25,7 +25,7 @@
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long bclId = Long.valueOf(request.getParameter("bclId"));
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
+        PaymentVoucherResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         BankConfirmationList bankConfirmationList =  bankConfirmationListResource.getById(bclId).getPayload();
         bankConfirmationList.setBclStatus(BCLStatus.CANCELLED);
         bankConfirmationList.setCreatedBy(currentUser.getUserId());

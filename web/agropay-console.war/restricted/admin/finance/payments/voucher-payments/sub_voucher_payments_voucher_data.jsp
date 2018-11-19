@@ -61,7 +61,7 @@
         if(searchValue.length()>0) {
             voucherQuery += " AND ( retailer LIKE '%" + searchValue + "%' ) ";
         }
-        voucherQuery +=  " ORDER BY pv.voucherId ASC  ";
+        voucherQuery +=  " ORDER BY pv.paymentStatus DESC  ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -83,7 +83,7 @@
 
         int tranx;
         long organizationId,voucherId;
-        String organizationName,voucherCode;
+        String retailer,voucherCode;
         GlobalTransactionStatus paymentStatus = null;
         double amt = 0;
 
@@ -98,7 +98,7 @@
         while (resultSet.next()) {
             voucherId = resultSet.getLong("voucherId");
             organizationId = resultSet.getLong("organizationId");
-            organizationName = resultSet.getString("retailer");
+            retailer = resultSet.getString("retailer");
             voucherCode = resultSet.getString("voucherCode");
             paymentStatus = GlobalTransactionStatus.resolve(resultSet.getString("paymentStatus"));
             creationTime = resultSet.getTimestamp("creationTime");
@@ -120,6 +120,11 @@
 
             out.println("<cell>");
             out.println(voucherCode);
+            out.println("</cell>");
+
+
+            out.println("<cell>");
+            out.println(retailer);
             out.println("</cell>");
 
             out.println("<cell>");

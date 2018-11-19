@@ -95,6 +95,7 @@
         contributionsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
+        System.out.println("contributionsQuery ==> " + contributionsQuery);
         resultSet = statement.executeQuery(contributionsQuery);
         long contributionId,farmers;
         String names, townName,usernames, nrc, depositReference, imei,town, creationTime,locationName,lastName,firstName,amount;

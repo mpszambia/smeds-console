@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%--
@@ -19,7 +19,7 @@
     try {
         Long bclId = Long.valueOf(request.getParameter("bclId"));
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
+        PaymentVoucherResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         RestResponse<Long> restResponse = bankConfirmationListResource.approve(bclId, currentUser.getUserId());
         if (restResponse.isSuccess()) {
             output = "0|" + restResponse.getMessage();

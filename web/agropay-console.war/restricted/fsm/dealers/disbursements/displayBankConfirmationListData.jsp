@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
 <%@ page import="com.ads.agropay.persistence.views.BankConfirmationList" %>
 <%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.NumberFormat" %>
@@ -42,7 +42,7 @@
 
     try {
 
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
+        PaymentVoucherResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         List<BankConfirmationList> bankConfirmationLists = bankConfirmationListResource.getAllPending().getPayload().getValues();
         if(bankConfirmationLists==null){
             bankConfirmationLists = new ArrayList<BankConfirmationList>();

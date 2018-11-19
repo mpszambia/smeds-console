@@ -135,8 +135,6 @@
     function onButtonClick(buttonId) {
         if (buttonId === 'btnCancel') {
             closeWindow();
-
-
         } else if (buttonId === 'btnSave') {
             registerNewPaymentVoucher(${total});
         }
@@ -182,6 +180,7 @@
                 }
             }
         };
+        alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

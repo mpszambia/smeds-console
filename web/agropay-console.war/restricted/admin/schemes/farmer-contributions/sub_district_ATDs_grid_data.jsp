@@ -8,10 +8,8 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.DepositStatus" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Date" %>
 
@@ -26,11 +24,13 @@
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement countStatement = null;
     ResultSet resultSet = null;
+    ResultSet countResultSet = null;
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
-    String locationId = request.getParameter("locationId");
+    Long locationId = Long.valueOf(request.getParameter("locationId"));
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -43,10 +43,15 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
-        String contributionsQuery = "";
+        String successCountQuery = "SELECT COUNT(slc.`contributionId`) AS numbers " +
+                " FROM scheme_loan_contributions slc " +
+                " WHERE slc.`depositStatus` = ? " +
+                " AND slc.`depositReference` = ? " +
+                "AND slc.`locationId` = ? ";
+        String districtATDsQuery = "";
         int checked = 0;
         checked = 1;
-        contributionsQuery = " SELECT DISTINCT(slc.`depositReference`) AS depositReference,l.`locationName`, COUNT(slc.`contributionId`) AS submissions, SUM(slc.`amount`) as amount, DATE(slc.`creationTime`) AS collectionDate  " +
+        districtATDsQuery = " SELECT DISTINCT(slc.`depositReference`) AS depositReference,l.`locationName`, COUNT(slc.`contributionId`) AS submissions, SUM(slc.`amount`) as amount, DATE(slc.`creationTime`) AS collectionDate  " +
                 " FROM scheme_loan_contributions slc, locations l " +
                 " WHERE l.`locationId` = slc.`locationId` " +
                 " AND slc.`locationId` = "+locationId;
@@ -55,11 +60,11 @@
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
             String fieldConstraint = " AND ( slc.depositReference like '%"+fieldValue+"%' )";
-            contributionsQuery += fieldConstraint;
+            districtATDsQuery += fieldConstraint;
         }
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+contributionsQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+districtATDsQuery+") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -71,13 +76,18 @@
             resultSet.close();
         }
         //add order by
-        contributionsQuery +=   " GROUP BY depositReference ";
+        districtATDsQuery +=   " GROUP BY depositReference ";
         //and limit statements
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(contributionsQuery);
+        countStatement = connection.prepareStatement(successCountQuery);
+        System.out.println("districtATDsQuery ==> " + districtATDsQuery);
+
+        resultSet = statement.executeQuery(districtATDsQuery);
         String depositReference,locationName;
         String contextPath = application.getContextPath();
         Double amount = null;
+        int failedCount = 0;
+        int successCount = 0;
         int submissions = 0;
         Date collectionDate = null;
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -88,6 +98,22 @@
             submissions = resultSet.getInt("submissions");
             amount = resultSet.getDouble("amount");
             collectionDate = resultSet.getDate("collectionDate");
+
+            countStatement.setString(1, DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_FAILURE.getStatus());
+            countStatement.setString(2,depositReference);
+            countStatement.setLong(3,locationId);
+
+            countResultSet = countStatement.executeQuery();
+            while(countResultSet.next()){
+                failedCount = countResultSet.getInt("numbers");
+            }
+
+            countStatement.setString(1, DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_SUCCESS.getStatus());
+            countResultSet = countStatement.executeQuery();
+            while(countResultSet.next()){
+                successCount = countResultSet.getInt("numbers");
+            }
+
             out.println("<row id='" + depositReference + "'>");
             out.println("<cell>");
             out.println(locationName);
@@ -100,6 +126,12 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(amount);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(successCount);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(failedCount);
             out.println("</cell>");
             out.println("<cell>");
             out.println(sdf.format(collectionDate));
@@ -115,8 +147,14 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if(countResultSet!=null){
+                countResultSet.close();
+            }
             if (statement != null)
                 statement.close();
+            if(countStatement!=null){
+                countStatement.close();
+            }
             if (connection != null)
                 connection.close();
 

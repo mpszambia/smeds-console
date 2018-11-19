@@ -87,13 +87,13 @@
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
             //dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
-            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,Paid");
+            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Retailer,Date,Value,Status,Paid");
             dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
-            dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro,ro,ch");
-            dhxInputVouchersDataGrid.setInitWidths("20,100,70,70,220,40");
-            dhxInputVouchersDataGrid.setColAlign("left,left,left,right,left,center");
-            dhxInputVouchersDataGrid.setColSorting("str,str,str,str,date,str");
+            dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ch");
+            dhxInputVouchersDataGrid.setInitWidths("20,100,100,70,70,220,40");
+            dhxInputVouchersDataGrid.setColAlign("left,left,left,left,right,left,center");
+            dhxInputVouchersDataGrid.setColSorting("str,str,str,str,str,date,str");
             //dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
             //dhxInputVouchersDataGrid.setPagingSkin("bricks");
             dhxInputVouchersDataGrid.init();
@@ -103,6 +103,20 @@
             dhxInputVouchersDataGrid.attachEvent("onXLE", dataLoadingEnded);
             dhxInputVouchersDataGrid.loadXML(qString);
         }
+
+        function dataLoadingStarted(grid_obj) {
+            parent.moduleProgressOn();
+        }
+
+        function dataLoadingEnded(grid_obj) {
+            parent.moduleProgressOff();
+            var statusColumn = 5;
+            grid_obj.groupBy(statusColumn,["","","","","#stat_total","#title"]);
+            if(selectedVoucher){
+                grid_obj.selectRowById(selectedVoucher);
+            }
+        }
+
 
 
         function doOnTransactionClick(rId,cInd,state){
@@ -143,18 +157,6 @@
             ajaxRequest.send(null);
         }
 
-        function dataLoadingStarted(grid_obj) {
-            parent.moduleProgressOn();
-        }
-
-        function dataLoadingEnded(grid_obj) {
-            parent.moduleProgressOff();
-            var statusColumn = 4;
-            grid_obj.groupBy(statusColumn,["","","","#stat_total","#title"]);
-            if(selectedVoucher){
-                grid_obj.selectRowById(selectedVoucher);
-            }
-        }
 
         function doOnRowSelected(rowID, celInd) {
             displayVoucherManagementPane(rowID);
@@ -186,7 +188,7 @@
             dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
             dhxLayoutCenter.cells("a").hideHeader();
             dhxLayoutCenter.cells("b").hideHeader();
-            var width = screen.availWidth*0.3;
+            var width = screen.availWidth*0.35;
             dhxLayoutCenter.cells("a").setWidth(width);
             setupPaymentScheduleGrid();
             loadNoContext();

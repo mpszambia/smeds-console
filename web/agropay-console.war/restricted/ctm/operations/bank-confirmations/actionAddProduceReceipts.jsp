@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%--
  Created by IntelliJ IDEA.
@@ -17,7 +17,7 @@
     String output = "";
 
     try {
-        BankConfirmationListResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
+        PaymentVoucherResource PaymentVoucherResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         long packageId = Long.valueOf(request.getParameter("packageId"));
         long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));

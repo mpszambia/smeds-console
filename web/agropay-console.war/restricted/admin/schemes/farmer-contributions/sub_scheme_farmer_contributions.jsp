@@ -173,13 +173,13 @@
             dhxDistrictATDDataGridView = dhxLayoutCenter.cells("b").attachGrid();
 
             dhxDistrictATDDataGridView.preventIECaching(true);
-            dhxDistrictATDDataGridView.setHeader("Location,ATD#,Count,Value,Date");
+            dhxDistrictATDDataGridView.setHeader("Location,ATD#,Count,Value,Acc.,Rej.,Date");
             dhxDistrictATDDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDistrictATDDataGridView.setSkin("dhx_skyblue");
-            dhxDistrictATDDataGridView.setColTypes("ro,ro,ro,ro,ro");
+            dhxDistrictATDDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
             dhxDistrictATDDataGridView.setColSorting("str,str,str,str,str");
-            dhxDistrictATDDataGridView.setInitWidths("150,220,50,80,80");
-            dhxDistrictATDDataGridView.setColAlign("left,left,center,right,right");
+            dhxDistrictATDDataGridView.setInitWidths("150,220,50,80,35,35,80");
+            dhxDistrictATDDataGridView.setColAlign("left,left,center,right,center,center,right");
             dhxDistrictATDDataGridView.init();
             dhxDistrictATDDataGridView.attachEvent("onRowSelect", doOnRowDistrictSelected);
             dhxDistrictATDDataGridView.attachEvent("onXLS", districtDataLoadingStarted);
@@ -195,10 +195,29 @@
 
     function districtDataLoadingEnded(grid_obj) {
         var locationColumn = 0;
-        var amount = 0;
-        var depositColumn = 6;
-        var contributionAmount = 400;
+        var atdColumn = 1;
+        var valueColumn = 3;
+        var count = 0;
+        var rejected = 0;
+        var accepted = 0;
+        var countColumn = 2;
+        var acceptedColumn = 4;
+        var rejectedColumn = 5;
         grid_obj.groupBy(locationColumn,["","#title","#stat_total","#stat_total",""]);
+        grid_obj.forEachRow(function(id){
+            count = grid_obj.cells(id, countColumn).getValue();
+            accepted = grid_obj.cells(id, acceptedColumn).getValue();
+            rejected = grid_obj.cells(id, rejectedColumn).getValue();
+            if (accepted < count) {
+                grid_obj.cells(id, atdColumn).setTextColor('red');
+                grid_obj.cells(id, valueColumn).setTextColor('red');
+                grid_obj.cells(id, rejectedColumn).setTextColor('red');
+            } else {
+                grid_obj.cells(id, atdColumn).setTextColor('green');
+                grid_obj.cells(id, valueColumn).setTextColor('green');
+                grid_obj.cells(id, acceptedColumn).setTextColor('green');
+            }
+        });
         dhxLayoutCenter.cells("b").progressOff();
     }
 
@@ -227,7 +246,7 @@
 
     function setupATDTabView(dhxLayoutCenter){
         dhxTabbar = dhxLayoutCenter.cells("c").attachTabbar();
-        dhxTabbar.addTab(confirmedTab, "Confirmed Deposits", "150px");
+        dhxTabbar.addTab(confirmedTab, "ZIAMIS Submissions", "150px");
         dhxTabbar.addTab(acceptedTab, "Accepted Deposits", "150px");
         dhxTabbar.addTab(rejectedTab, "Rejected Deposits", "150px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
@@ -471,7 +490,6 @@
             } else {
                 grid_obj.cells(id, depositColumn).setTextColor('green');
             }
-
         });
     }
 

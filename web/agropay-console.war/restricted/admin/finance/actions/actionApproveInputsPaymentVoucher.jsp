@@ -1,5 +1,4 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.BankConfirmationListResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.PaymentVoucherResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.RetailTransactionsResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>

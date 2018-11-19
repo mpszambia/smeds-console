@@ -120,13 +120,13 @@
             dhxDistrictCollectionsGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxDistrictCollectionsGridView.preventIECaching(true);
-            dhxDistrictCollectionsGridView.setHeader("Scheme,Terminal#,Location,Count,Value,Bank");
+            dhxDistrictCollectionsGridView.setHeader("Scheme,Terminal#,Location,Target,Deposits,Value,Bank");
             dhxDistrictCollectionsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDistrictCollectionsGridView.setSkin("dhx_skyblue");
-            dhxDistrictCollectionsGridView.setColTypes("ro,ro,ro,ro,ro,ro");
-            dhxDistrictCollectionsGridView.setColSorting("str,str,str,str,str,str");
-            dhxDistrictCollectionsGridView.setInitWidths("110,110,180,50,100,100");
-            dhxDistrictCollectionsGridView.setColAlign("left,left,left,right,right,left");
+            dhxDistrictCollectionsGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
+            dhxDistrictCollectionsGridView.setColSorting("str,str,str,str,str,str,str");
+            dhxDistrictCollectionsGridView.setInitWidths("90,110,180,60,60,80,80");
+            dhxDistrictCollectionsGridView.setColAlign("left,center,left,right,right,right,center");
             dhxDistrictCollectionsGridView.init();
             dhxDistrictCollectionsGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDistrictCollectionsGridView.attachEvent("onXLS", collectionsDataLoadingStarted);
@@ -144,9 +144,9 @@
     function collectionsDataLoadingEnded(grid_obj) {
         var schemeNameColumn = 0;
         var amount = 0;
-        var depositColumn = 6;
+        var depositColumn = 4;
         var contributionAmount = 400;
-        grid_obj.groupBy(schemeNameColumn,["","","#title","","#stat_total",""]);
+        grid_obj.groupBy(schemeNameColumn,["","","#title","#stat_total","#stat_total","#stat_total",""]);
     }
 
 
@@ -373,13 +373,13 @@
         dhxRejectedATDCollectionsDataGridView = rejectedCell.attachGrid();
 
         dhxRejectedATDCollectionsDataGridView.preventIECaching(true);
-        dhxRejectedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Location,Status,Re-submit,Amount,Time,Terminal,Receiver");
+        dhxRejectedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Status,Re-submit,Amount,Time,Reason");
         dhxRejectedATDCollectionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxRejectedATDCollectionsDataGridView.setSkin("dhx_skyblue");
-        dhxRejectedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch,ro,ro,ro,ro");
-        dhxRejectedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str,str");
-        dhxRejectedATDCollectionsDataGridView.setInitWidths("20,260,110,150,160,120,80,60,110,110,150");
-        dhxRejectedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,center,left");
+        dhxRejectedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ch,ro,ro,ro,ro");
+        dhxRejectedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str");
+        dhxRejectedATDCollectionsDataGridView.setInitWidths("20,260,80,160,120,70,60,110,*");
+        dhxRejectedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,center,center,center,left");
         dhxRejectedATDCollectionsDataGridView.init();
         dhxRejectedATDCollectionsDataGridView.attachEvent("onCheck", processRejectedDeposit);
         dhxRejectedATDCollectionsDataGridView.attachEvent("onXLS", rejectedCollectionsLoadingStarted);
@@ -393,7 +393,13 @@
 
     function rejectedCollectionsLoadingEnded(grid_obj){
         var atdColumn = 1;
-        grid_obj.groupBy(atdColumn,["","#title","","","","","","#stat_total","","",""]);
+        var statusColumn = 4;
+        var reasonColumn = 8;
+        grid_obj.groupBy(atdColumn,["","#title","","","","","#stat_total","",""]);
+        grid_obj.forEachRow(function(id){
+            grid_obj.cells(id, statusColumn).setTextColor('red');
+            grid_obj.cells(id, reasonColumn).setTextColor('red');
+        });
     }
 
 

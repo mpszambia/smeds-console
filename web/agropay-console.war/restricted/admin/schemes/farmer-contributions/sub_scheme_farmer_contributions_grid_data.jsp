@@ -9,10 +9,7 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DepositStatus" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -28,7 +25,9 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement reasonStatement = null;
     ResultSet resultSet = null;
+    ResultSet reasonResultSet = null;
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
@@ -56,11 +55,11 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm");
         String contributionsQuery = "";
         int checked = 0;
         checked = 1;
-        contributionsQuery = "SELECT slc.*,l.`locationName`,b.`firstName`,b.`lastName`,b.`NRC`,CONCAT(u.firstName,' ',u.lastName) as usernames " +
+        contributionsQuery = "SELECT slc.*,l.`locationName`,b.`firstName`, b.`lastName`,b.`NRC`,CONCAT(u.firstName,' ',u.lastName) as usernames " +
                 " FROM scheme_loan_contributions slc " +
                 " LEFT JOIN beneficiaries b ON slc.`beneficiaryId` = b.`beneficiaryId` " +
                 " LEFT JOIN terminals t ON slc.`terminalIMEI` = t.`imei` " +
@@ -69,6 +68,8 @@
                 " WHERE slc.depositReference = '"+atdNumber+"'"+
                 " AND  slc.`schemeId` = "+schemeId+
                 " AND  slc.depositStatus = '"+depositStatus.getStatus()+"'";
+
+        String reasonQuery = "Select message,farmerId from scheme_loan_contributions_errors slce where beneficiaryId = ? ";
 
 
 
@@ -95,17 +96,20 @@
         contributionsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        System.out.println("contributionsQuery ==> " + contributionsQuery);
+        reasonStatement = connection.prepareStatement(reasonQuery);
+
         resultSet = statement.executeQuery(contributionsQuery);
-        long contributionId,farmers;
-        String names, townName,usernames, nrc, depositReference, imei,town, creationTime,locationName,lastName,firstName,amount;
+        long contributionId,farmers,beneficiaryId;
+        String names, message,usernames, nrc, depositReference, imei,town, creationTime,locationName,lastName,firstName,amount;
         String contextPath = application.getContextPath();
         boolean remitted = false;
         int approved = 0;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
+            message = "";
             contributionId = resultSet.getLong("contributionId");
+            beneficiaryId = resultSet.getLong("beneficiaryId");
             //farmers = resultSet.getLong("farmers");
             depositReference = resultSet.getString("depositReference");
             if(depositReference==null || depositReference.length()<1 ){
@@ -135,6 +139,14 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
             }
 
+            if(depositStatus==DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_FAILURE){
+                reasonStatement.setLong(1,beneficiaryId);
+                reasonResultSet = reasonStatement.executeQuery();
+                while(reasonResultSet.next()){
+                    message = reasonResultSet.getString("message");
+                }
+            }
+
             out.println("<row id='" + contributionId + "'>");
             out.println("<cell>");
             out.println(img);
@@ -149,9 +161,6 @@
             out.println(names);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(depositStatus);
             out.println("</cell>");
             if(depositStatus!=DepositStatus.DEPOSIT_CONFIRMED) {
@@ -163,12 +172,11 @@
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(imei);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(usernames);
-            out.println("</cell>");
+            if(depositStatus==DepositStatus.DEPOSIT_ACKNOWLEDGEMENT_FAILURE) {
+                out.println("<cell>");
+                out.println(message);
+                out.println("</cell>");
+            }
             out.println("</row>");
         }
 
@@ -180,8 +188,14 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if(reasonResultSet!=null){
+                reasonResultSet.close();
+            }
             if (statement != null)
                 statement.close();
+            if(reasonStatement!=null){
+                reasonStatement.close();
+            }
             if (connection != null)
                 connection.close();
 

@@ -7,12 +7,10 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DepositStatus" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -22,11 +20,13 @@
     response.addHeader("Expires","-1");
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
-
+    User user = (User) session.getAttribute(User.SessionAttributeName);
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement districtPreparedStatement = null;
     ResultSet resultSet = null;
+    ResultSet countResultSet = null;
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
@@ -45,11 +45,28 @@
         String contributionsQuery = "";
         int checked = 0;
         checked = 1;
-        contributionsQuery = "SELECT DISTINCT(slc.terminalIMEI),s.schemeName,slc.`locationId`, l.`locationName`, COUNT(slc.`contributionId`) AS submissions, SUM(slc.amount) as amount " +
+     /*   contributionsQuery = "SELECT DISTINCT(slc.terminalIMEI),s.schemeName,slc.`locationId`,l.`townId`, l.`locationName`, COUNT(slc.`contributionId`) AS submissions, SUM(slc.amount) as amount " +
                 " FROM scheme_loan_contributions slc " +
                 " LEFT JOIN terminals t ON t.`imei` = slc.`terminalIMEI`  " +
                 " LEFT JOIN schemes s ON s.`schemeId` = slc.`schemeId`  " +
-                " LEFT JOIN locations l ON l.`locationId` = t.`locationId` ";
+                " LEFT JOIN locations l ON l.`locationId` = t.`locationId` ";*/
+
+        contributionsQuery = "SELECT DISTINCT(sl.`locationId`),s.schemeName, IFNULL(slc.`terminalIMEI`,'-') AS terminalIMEI, l.`locationName`,l.`townId`,COUNT(slc.`contributionId`) AS submissions, IFNULL(SUM(slc.amount),0) AS amount  " +
+                " FROM scheme_locations sl " +
+                " LEFT JOIN scheme_loan_contributions slc ON sl.`locationId` = slc.`locationId` " +
+                " LEFT JOIN locations l ON l.`locationId` = sl.`locationId` " +
+                " LEFT JOIN schemes s ON s.`schemeId` = sl.`schemeId`  " +
+                " LEFT JOIN terminals t ON t.`imei` = slc.`terminalIMEI` " +
+                " WHERE sl.`schemeId` =  " +schemeId+
+                " AND l.parentOrganizationId = "+user.getOrganizationId()+
+                " AND l.`active` = TRUE ";
+
+
+        String districtCountQuery = " SELECT COUNT(sf.`farmerId`) AS targets " +
+                " FROM beneficiaries b, scheme_farmers sf " +
+                " WHERE b.`beneficiaryId` = sf.`farmerId` " +
+                " AND sf.`schemeId` = ? " +
+                " AND b.`town` = ? ";
 
 
 
@@ -78,23 +95,32 @@
         //and limit statements
         statement = connection.createStatement();
         resultSet = statement.executeQuery(contributionsQuery);
-        long locationId,farmers;
+        districtPreparedStatement = connection.prepareStatement(districtCountQuery);
+        long locationId,farmers,townId;
         String names, townName,schemeName, nrc, depositReference, imei,town, creationTime,locationName,lastName,terminalIMEI;
         String contextPath = application.getContextPath();
         Boolean remitted = false;
         int submissions = 0;
         double amount = 0;
         DepositStatus depositStatus = null;
-        int approved = 0;
+        int farmerCount = 0;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             locationId = resultSet.getLong("locationId");
+            townId = resultSet.getLong("townId");
             submissions = resultSet.getInt("submissions");
             amount = resultSet.getDouble("amount");
             locationName = resultSet.getString("locationName");
             schemeName = resultSet.getString("schemeName");
             terminalIMEI = resultSet.getString("terminalIMEI");
+
+            districtPreparedStatement.setLong(1,schemeId);
+            districtPreparedStatement.setLong(2,townId);
+            countResultSet = districtPreparedStatement.executeQuery();
+            while(countResultSet.next()){
+                farmerCount = countResultSet.getInt("targets");
+            }
 
             out.println("<row id='" + locationId + "'>");
             out.println("<cell>");
@@ -105,6 +131,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(locationName);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(farmerCount);
             out.println("</cell>");
             out.println("<cell>");
             out.println(submissions);
@@ -126,8 +155,14 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if(countResultSet!=null){
+                countResultSet.close();
+            }
             if (statement != null)
                 statement.close();
+            if(districtPreparedStatement!=null){
+                districtPreparedStatement.close();
+            }
             if (connection != null)
                 connection.close();
 

@@ -36,6 +36,7 @@
     pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());
     pageContext.setAttribute("voucher_pending_payment", GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT.getStatus());
     pageContext.setAttribute("payment_initiated", GlobalTransactionStatus.PAYMENT_INITIATED.getStatus());
+    pageContext.setAttribute("eft_generated", GlobalTransactionStatus.EFT_GENERATED.getStatus());
 
 
 %>
@@ -206,13 +207,13 @@
         var pendingPaymentTransactions;
         function setupPendingVoucherTransactionsGrid() {
             dhxPendingPaymentTransactionsGrid.preventIECaching(true);
-            dhxPendingPaymentTransactionsGrid.setHeader("&nbsp;,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Voucher#,Receipt #,Retailer,Status,Terminal,Scheme,Buyer,NRC,Total,Time");
+            dhxPendingPaymentTransactionsGrid.setHeader("&nbsp;,Voucher#,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Receipt #,Retailer,Status,Terminal,Scheme,Buyer,NRC,Total,Time");
             dhxPendingPaymentTransactionsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxPendingPaymentTransactionsGrid.setSkin("dhx_skyblue");
-            dhxPendingPaymentTransactionsGrid.setColTypes("img,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxPendingPaymentTransactionsGrid.setColTypes("img,ro,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro");
             dhxPendingPaymentTransactionsGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,date,str");
-            dhxPendingPaymentTransactionsGrid.setInitWidths("20,30,100,100,280,120,100,80,140,75,60,120");
-            dhxPendingPaymentTransactionsGrid.setColAlign("left,center,left,left,left,left,left,left,left,left,left");
+            dhxPendingPaymentTransactionsGrid.setInitWidths("20,100,30,100,280,120,100,80,140,75,60,120");
+            dhxPendingPaymentTransactionsGrid.setColAlign("left,left,center,left,left,left,left,left,left,left,left");
             dhxPendingPaymentTransactionsGrid.init();
             dhxPendingPaymentTransactionsGrid.enableAlterCss("pending-even","pending-uneven");
             //dhxPendingPaymentTransactionsGrid.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
@@ -455,7 +456,7 @@
         }
 
         function refreshRetailersGrid(){
-            parent.loadRetailersGrid(${organizationId},"");
+            parent.refreshPaymentsTab();
         }
 
 
@@ -480,6 +481,9 @@
             }
         }
 
+        function closeWindow(){
+            dhtmlxWin.close();
+        }
 
         function updateVoucherRetailTransactionStatus(transactionId,state){
             var status;

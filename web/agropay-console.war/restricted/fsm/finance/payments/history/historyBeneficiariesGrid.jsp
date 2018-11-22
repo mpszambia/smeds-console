@@ -69,12 +69,12 @@
 
 
         function dataLoadingStarted(grid_obj) {
-            //parent is sub_history.jsp
+            //parent is sub_voucher_history.jsp
             parent.moduleProgressOn();
         }
 
         function dataLoadingEnded(grid_obj) {
-            //parent is sub_history.jsp
+            //parent is sub_voucher_history.jsp
             parent.moduleProgressOff();
         }
 
@@ -84,7 +84,7 @@
         }
 
         function displayPaymentHistory(beneficiaryId,beneficiaryName) {
-            //parent is sub_history.jsp
+            //parent is sub_voucher_history.jsp
             parent.displayPaymentHistory(beneficiaryId,beneficiaryName);
         }
     </script>

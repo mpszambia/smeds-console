@@ -61,7 +61,6 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
         loadFarmersGrid();
         return true;
     }
@@ -206,24 +205,14 @@
     }
 
 
-    function childProgressOn(cell) {
+    function gridProgressOn(){
         dhxLayoutCenter.cells("a").progressOn();
-        dhxLayoutCenter.cells("b").progressOn();
     }
 
-    function childProgressOff(cell) {
-        dhxLayoutCenter.cells(cell).progressOff();
-        dhxLayoutCenter.cells(cell).progressOff();
-
+    function gridProgressOff(){
+        dhxLayoutCenter.cells("a").progressOff();
     }
 
-    function moduleProgressOn(cell) {
-        childProgressOff(cell);
-    }
-
-    function moduleProgressOff(cell) {
-        childProgressOff(cell);
-    }
 
 
 

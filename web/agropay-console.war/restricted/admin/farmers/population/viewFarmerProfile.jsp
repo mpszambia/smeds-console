@@ -115,7 +115,6 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
 
     function setupTabBar(dhxLayoutCenter) {
-
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab(detailsTab, "Farmer Profile", "120px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");
@@ -276,7 +275,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var newValue = resultList[1];
-                        if (code === 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
                             displayDealerDetails(farmerId);
                         }else{
@@ -311,14 +310,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === '0') {
                                 //update successful, refresh satellite grid
                                 field.style.display = "none";
                                 updateHtmlField(field,newValue,"Html");
@@ -351,13 +350,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
 
     function moduleProgressOn() {
-        //parent is sub_confirmations.jsp
-        parent.moduleProgressOn();
+        parent.gridProgressOn();
     }
 
     function moduleProgressOff() {
-        //parent is sub_confirmations.jsp
-        parent.moduleProgressOff();
+        parent.gridProgressOff();
     }
 </script>
 

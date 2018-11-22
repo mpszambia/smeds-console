@@ -202,6 +202,7 @@
             out.println("<cell>");
             out.println(receiptNumber);
             out.println("</cell>");
+            out.println("<cell>" + checked + "</cell>");
             out.println("<cell>");
             out.println(terminalId);
             out.println("</cell>");
@@ -239,7 +240,7 @@
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
             out.println("</cell>");
-            out.println("<cell>" + checked + "</cell>");
+
             out.println("</row>");
         }
 

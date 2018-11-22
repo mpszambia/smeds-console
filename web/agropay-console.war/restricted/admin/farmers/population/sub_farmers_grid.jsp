@@ -87,11 +87,11 @@
     }
 
     function dataLoadingStarted(grid_obj) {
-        parent.moduleProgressOn("a");
+        parent.gridProgressOn();
     }
 
     function dataLoadingEnded(grid_obj) {
-        parent.moduleProgressOff("a");
+        parent.gridProgressOff();
     }
 
     function doOnRowSelected(rowID, cellInd) {
@@ -105,7 +105,7 @@
 </script>
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
-<div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
+<div id="gridbox" style="width:100%;height:85%;background-color:white;margin:0;padding:0"></div>
 <div id="infoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">

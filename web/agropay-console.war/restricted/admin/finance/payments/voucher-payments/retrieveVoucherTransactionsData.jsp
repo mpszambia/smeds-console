@@ -173,14 +173,14 @@
             out.println(img);
             out.println("</cell>");
 
+            out.println("<cell>");
+            out.println(voucherCode);
+            out.println("</cell>");
+
 
             if (globalTransactionStatus != GlobalTransactionStatus.PAYMENT_INITIATED) {
                 out.println("<cell>" + checked + "</cell>");
             }
-
-            out.println("<cell>");
-            out.println(voucherCode);
-            out.println("</cell>");
 
             out.println("<cell>");
             out.println(receiptNumber);

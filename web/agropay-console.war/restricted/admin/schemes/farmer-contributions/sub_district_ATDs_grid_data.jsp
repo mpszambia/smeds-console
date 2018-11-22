@@ -80,7 +80,6 @@
         //and limit statements
         statement = connection.createStatement();
         countStatement = connection.prepareStatement(successCountQuery);
-        System.out.println("districtATDsQuery ==> " + districtATDsQuery);
 
         resultSet = statement.executeQuery(districtATDsQuery);
         String depositReference,locationName;

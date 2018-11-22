@@ -61,7 +61,7 @@
         if(searchValue.length()>0) {
             voucherQuery += " AND ( retailer LIKE '%" + searchValue + "%' ) ";
         }
-        voucherQuery +=  " ORDER BY pv.paymentStatus DESC  ";
+        voucherQuery +=  " ORDER BY pv.voucherId ASC  ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -109,9 +109,6 @@
             }else if (paymentStatus == GlobalTransactionStatus.PAYMENT_INITIATED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
                 checked = 0;
-            }else if (paymentStatus == GlobalTransactionStatus.EFT_GENERATED) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                checked = 1;
             }
             out.println("<row id='" + voucherId + "@"+paymentStatus.getStatus()+"'>");
             out.println("<cell>");
@@ -122,6 +119,7 @@
             out.println(voucherCode);
             out.println("</cell>");
 
+            out.println("<cell>" + checked + "</cell>");
 
             out.println("<cell>");
             out.println(retailer);
@@ -141,7 +139,7 @@
             out.println(paymentStatus.getReadableValue());
             out.println("</cell>");
 
-            out.println("<cell>" + checked + "</cell>");
+
 
             out.println("</row>");
         }

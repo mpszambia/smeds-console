@@ -257,13 +257,13 @@
         var  payAllMasterCheckBoxChecked;
         function setupVoucheredTransactionsGrid() {
             dhxVoucheredTransactionDataGrid.preventIECaching(true);
-            dhxVoucheredTransactionDataGrid.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxVoucheredTransactionDataGrid.setHeader("&nbsp;,Receipt #,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time");
             dhxVoucheredTransactionDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxVoucheredTransactionDataGrid.setSkin("dhx_skyblue");
-            dhxVoucheredTransactionDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxVoucheredTransactionDataGrid.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
-            dhxVoucheredTransactionDataGrid.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
-            dhxVoucheredTransactionDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxVoucheredTransactionDataGrid.setColTypes("img,ro,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxVoucheredTransactionDataGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date");
+            dhxVoucheredTransactionDataGrid.setInitWidths("20,120,30,120,120,160,80,180,160,80,80,120");
+            dhxVoucheredTransactionDataGrid.setColAlign("left,left,center,left,left,left,left,left,left,left,left");
             dhxVoucheredTransactionDataGrid.init();
             dhxVoucheredTransactionDataGrid.enableAlterCss("even","uneven");
             //dhxVoucheredTransactionDataGrid.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
@@ -278,13 +278,13 @@
 
         function setupApprovedVouchersGrid() {
             dhxApprovedVouchersGridView.preventIECaching(true);
-            dhxApprovedVouchersGridView.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxApprovedVouchersGridView.setHeader("&nbsp;,Receipt #,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time");
             dhxApprovedVouchersGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxApprovedVouchersGridView.setSkin("dhx_skyblue");
-            dhxApprovedVouchersGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxApprovedVouchersGridView.setColSorting("na,str,str,int,str,str,str,str,str,str,date,str");
-            dhxApprovedVouchersGridView.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
-            dhxApprovedVouchersGridView.setColAlign("left,left,left,left,left,left,left,left,left,left,center");
+            dhxApprovedVouchersGridView.setColTypes("img,ro,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxApprovedVouchersGridView.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date");
+            dhxApprovedVouchersGridView.setInitWidths("20,120,30,120,120,160,80,180,160,80,80,120");
+            dhxApprovedVouchersGridView.setColAlign("left,left,center,left,left,left,left,left,left,left,left");
             dhxApprovedVouchersGridView.init();
             dhxApprovedVouchersGridView.enableAlterCss("even","uneven");
             //dhxApprovideVouchersGridView.attachEvent("onHeaderClick", selectAllVoucheredTransactions);
@@ -298,8 +298,8 @@
 
 
         function schemeDataLoadingEnded(grid_obj) {
-            var schemeColumn = 6;
-            dhxVoucheredTransactionDataGrid.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
+            var schemeColumn = 7;
+            dhxVoucheredTransactionDataGrid.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total",""]);
         }
 
         function voucheredDataLoadingStarted(grid_obj) {
@@ -308,9 +308,10 @@
 
 
         function voucheredDataLoadingEnded(grid_obj) {
+
+            var schemeColumn = 7;
+            dhxApprovedVouchersGridView.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total",""]);
             parent.moduleProgressOff();
-            var schemeColumn = 6;
-            dhxApprovedVouchersGridView.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
         }
 
         var checkBoxColumn = 10;

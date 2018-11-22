@@ -10,6 +10,7 @@
     Beneficiary beneficiary = null;
     try {
         Boolean update = Boolean.valueOf(request.getParameter("update"));
+        System.out.println("update = " + update);
 
         RestResponse<Beneficiary> restResponse = null;
 

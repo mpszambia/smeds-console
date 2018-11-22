@@ -87,8 +87,6 @@
             dhxInputVouchersDataGrid.setInitWidths("20,100,250,70");
             dhxInputVouchersDataGrid.setColAlign("left,left,left,center");
             dhxInputVouchersDataGrid.setColSorting("str,str,str,str");
-            //dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            //dhxInputVouchersDataGrid.setPagingSkin("bricks");
 
             dhxInputVouchersDataGrid.init();
             dhxInputVouchersDataGrid.attachEvent("onRowSelect", doOnRowSelected);

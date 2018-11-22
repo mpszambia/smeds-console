@@ -18,7 +18,6 @@
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
     Beneficiary beneficiary = beneficiaryResource.getFarmerById(farmerId).getPayload();
-    System.out.println("beneficiary.toXML() ==> " + beneficiary.toXML());
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(beneficiary.getRegistrationLocationId()).getPayload();
     session.setAttribute(Beneficiary.class.getName(),beneficiary);
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
@@ -36,8 +35,8 @@
             isRegisteredWithBank = registeredResponse.getPayload();
             if (isRegisteredWithBank) {
                 BankAccount bankAccount =  beneficiary.getBankAccount();
-                System.out.println("bankAccount.toXML() = " + bankAccount.toXML());
                 if(bankAccount!=null) {
+                    System.out.println("bankAccount.toXML() = " + bankAccount.toXML());
                     bankClientId = bankAccount.getBankClientId();
                     pageContext.setAttribute("bankClientId", bankClientId);
                     if(bankClientId > 0) {
@@ -167,19 +166,18 @@
                                 &nbsp;&nbsp;Gender: <%=((Beneficiary) pageContext.getAttribute("beneficiary")).getGender()%>
                             </li>
                             <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
-                            <li>&nbsp;&nbsp;Location: ${location.locationName}</li>
+                            <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
                             <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
                             <hr/>
                             <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
-                                    value="EditFarmer.jsp"/>', 0, 'Edit User');"
-                                               title="Edit/view the personal information for this farmer.">Edit
-                                User Information</a></li>
+                                    value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"
+                                               title="Edit/view the personal information for this farmer.">Edit Farmer Details</a></li>
 
                         </ul>
                     </td>
                     <td>
                         <ul>
-                            <b>Personal Photo:</b>
+                            <b>Farmer Photo:</b>
                             <hr/>
                             <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}">
                             </ol>

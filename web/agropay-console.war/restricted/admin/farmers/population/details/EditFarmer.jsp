@@ -10,7 +10,7 @@
     pageContext.setAttribute("beneficiary", beneficiary);
 %>
 <head>
-    <title>MPS - Agropay Information System - Edit User Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+    <title>MPS - Agropay Information System - Edit Farmer Information<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         BODY {
@@ -79,7 +79,7 @@
             var locationId = e.options[e.selectedIndex].value;
 
 
-            var url = "<c:url value="../actions/ActionSaveFarmerInfo.jsp"/>?fname=" + fname + "&lname=" + lname + "&nrc="+nrc+"&coopId="+coopId+"&cellphone=" + cellphone + "&email=" + email + "&locationId=" + locationId + "&update=true";
+            var url = "<c:url value="../../actions/ActionSaveFarmerInfo.jsp"/>?fname=" + fname + "&lname=" + lname + "&nrc="+nrc+"&coopId="+coopId+"&cellphone=" + cellphone + "&email=" + email + "&locationId=" + locationId + "&update=true";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -211,7 +211,9 @@
                                 <select class="textfield_effect" id="locationId" name="locationId">
                                     <sql:setDataSource dataSource="jdbc/ads"/>
                                     <sql:query var="locationData">
-                                        select * from locations where active = true order by locationName
+                                        select locationId,locationName,townName from locations l, towns t
+                                        where l.active = true and l.townId = t.townId
+                                        order by locationName
                                     </sql:query>
                                     <option value="">Select Location</option>
                                     <c:forEach items="${locationData.rows}" var="location">
@@ -219,7 +221,7 @@
                                         <c:if test="${location.locationId == beneficiary.registrationLocationId}">
                                             <c:set var="selected" value="SELECTED"/>
                                         </c:if>
-                                        <option value="${location.locationId}" ${selected}>${location.locationName}</option>
+                                        <option value="${location.locationId}" ${selected}>${location.locationName} | ${location.townName}</option>
                                     </c:forEach>
                                 </select>
                             </td>

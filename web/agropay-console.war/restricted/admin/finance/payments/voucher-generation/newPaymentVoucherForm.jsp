@@ -140,11 +140,7 @@
         }
     }
 
-    function closeWindow() {
-        parent.setupOpenTransactionsTab();
-        parent.refreshRetailersGrid();
-        parent.dhxWins.window("launchWinDialog").close(); // close a window
-    }
+
 
     function setupToolBar(toolbar) {
 

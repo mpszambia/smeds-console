@@ -56,7 +56,7 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         Long voucherId = Long.valueOf(request.getParameter("voucherId"));
-        Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+
         List<RetailTransaction> retailTransactions = new ArrayList<>();
         List<RetailTransaction> approveTransactions = new ArrayList<>();
         //now get all transactions that are going to be in this payment voucher for this organization
@@ -162,7 +162,7 @@
 
     function registerNewPaymentVoucher(totalValue){
         var urlParams = "&totalValue="+totalValue;
-        var url = '<c:url value="../../actions/actionAuthorizeInputsPaymentVoucher.jsp?organizationId=${param.organizationId}"/>'+urlParams;
+        var url = '<c:url value="../../actions/actionAuthorizeInputsPaymentVoucher.jsp?voucherId=${param.voucherId}"/>'+urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -180,7 +180,7 @@
                 }
             }
         };
-        alert(url);
+        //alert(url);
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

@@ -142,7 +142,7 @@
 
         function setupPaymentHistoryTab(layout) {
             layout.cells("a").hideHeader();
-            layout.cells("a").attachURL("<c:url value="history/sub_history.jsp"/> ");
+            layout.cells("a").attachURL("<c:url value="history/sub_voucher_history.jsp"/> ");
         }
 
 

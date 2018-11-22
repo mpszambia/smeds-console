@@ -102,7 +102,6 @@
         setupDistrictCollections(true);
         setupDistrictATDsGrid(true);
         setupATDTabView(dhxLayoutCenter);
-        //setupATDCollectionsGrid(true);
         return true;
     }
 

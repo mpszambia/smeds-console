@@ -198,13 +198,13 @@
         var  payAllMasterCheckBoxChecked;
         function setupPendingOpenTransactionsGrid() {
             dhxOpenTransactionsDataGrid.preventIECaching(true);
-            dhxOpenTransactionsDataGrid.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxOpenTransactionsDataGrid.setHeader("&nbsp;,Receipt #,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time");
             dhxOpenTransactionsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxOpenTransactionsDataGrid.setSkin("dhx_skyblue");
-            dhxOpenTransactionsDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxOpenTransactionsDataGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date,str");
-            dhxOpenTransactionsDataGrid.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
-            dhxOpenTransactionsDataGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,center");
+            dhxOpenTransactionsDataGrid.setColTypes("img,ro,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxOpenTransactionsDataGrid.setColSorting("na,str,str,str,str,int,str,str,str,str,str,str,date");
+            dhxOpenTransactionsDataGrid.setInitWidths("20,120,30,120,120,160,80,180,160,80,80,120");
+            dhxOpenTransactionsDataGrid.setColAlign("left,left,center,left,left,left,left,left,left,left,left,left");
             dhxOpenTransactionsDataGrid.init();
             dhxOpenTransactionsDataGrid.enableAlterCss("even","uneven");
             //dhxOpenTransactionsDataGrid.attachEvent("onHeaderClick", selectAllOpenTransactions);
@@ -219,13 +219,13 @@
 
         function setupApprovedForPaymentTransactionsGrid() {
             dhxApprovedForPaymentTransactionsGrid.preventIECaching(true);
-            dhxApprovedForPaymentTransactionsGrid.setHeader("&nbsp;,Receipt #,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxApprovedForPaymentTransactionsGrid.setHeader("&nbsp;,Receipt #,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Status,Terminal,Organization,Type,Scheme,Buyer,NRC,Total,Time");
             dhxApprovedForPaymentTransactionsGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxApprovedForPaymentTransactionsGrid.setSkin("dhx_skyblue");
-            dhxApprovedForPaymentTransactionsGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
-            dhxApprovedForPaymentTransactionsGrid.setColSorting("na,str,str,str,int,str,str,str,str,str,str,date,str");
-            dhxApprovedForPaymentTransactionsGrid.setInitWidths("20,120,120,120,160,80,180,160,80,80,120,30");
-            dhxApprovedForPaymentTransactionsGrid.setColAlign("left,left,left,left,left,left,left,left,left,left,left,center");
+            dhxApprovedForPaymentTransactionsGrid.setColTypes("img,ro,ch,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxApprovedForPaymentTransactionsGrid.setColSorting("na,str,str,str,str,int,str,str,str,str,str,str,date");
+            dhxApprovedForPaymentTransactionsGrid.setInitWidths("20,120,30,120,120,160,80,180,160,80,80,120");
+            dhxApprovedForPaymentTransactionsGrid.setColAlign("left,left,center,left,left,left,left,left,left,left,left,left");
             dhxApprovedForPaymentTransactionsGrid.init();
             dhxApprovedForPaymentTransactionsGrid.enableAlterCss("even","uneven");
             //dhxApprovedForPaymentTransactionsGrid.attachEvent("onHeaderClick", selectAllOpenTransactions);
@@ -239,8 +239,8 @@
 
 
         function schemeDataLoadingEnded(grid_obj) {
-            var schemeColumn = 6;
-            dhxOpenTransactionsDataGrid.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
+            var schemeColumn = 7;
+            dhxOpenTransactionsDataGrid.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total",""]);
         }
 
         function voucheredDataLoadingStarted(grid_obj) {
@@ -250,8 +250,8 @@
 
         function voucheredDataLoadingEnded(grid_obj) {
             displayProgressOff();
-            var schemeColumn = 6;
-            grid_obj.groupBy(schemeColumn,["","","","","","","#title","","","#stat_total","",""]);
+            var schemeColumn = 7;
+            grid_obj.groupBy(schemeColumn,["","","","","","","","#title","","","#stat_total",""]);
         }
 
         var checkBoxColumn = 9;

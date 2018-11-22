@@ -76,76 +76,54 @@
         var filterText;
 
         function setupPaymentVouchersGrid() {
-            searchValue = "${searchValue}";
-            var qString;
-
-            if (searchValue == null || searchValue === "") {
-                qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=false";
-            }else {
-                qString = "<c:url value="sub_voucher_payments_voucher_data.jsp"/>?searching=true&searchValue=" + searchValue;
-            }
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
-            //dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Date,Value,Status,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
-            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Retailer,Date,Value,Status,Paid");
+            dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Retailer,Date,Value,Status");
             dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");
-            dhxInputVouchersDataGrid.setColTypes("img,ro,ro,ro,ro,ro,ch");
-            dhxInputVouchersDataGrid.setInitWidths("20,100,100,70,70,220,40");
-            dhxInputVouchersDataGrid.setColAlign("left,left,left,left,right,left,center");
-            dhxInputVouchersDataGrid.setColSorting("str,str,str,str,str,date,str");
-            //dhxInputVouchersDataGrid.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            //dhxInputVouchersDataGrid.setPagingSkin("bricks");
+            dhxInputVouchersDataGrid.setColTypes("img,ro,ch,ro,ro,ro,ro");
+            dhxInputVouchersDataGrid.setInitWidths("20,100,40,220,70,70,100");
+            dhxInputVouchersDataGrid.setColAlign("left,left,center,left,left,right,left");
+            dhxInputVouchersDataGrid.setColSorting("str,str,str,str,str,date");
             dhxInputVouchersDataGrid.init();
-            dhxInputVouchersDataGrid.attachEvent("onCheck", doOnTransactionClick);
+            dhxInputVouchersDataGrid.attachEvent("onCheck", updateVoucherStatus);
             dhxInputVouchersDataGrid.attachEvent("onRowSelect", doOnRowSelected);
             dhxInputVouchersDataGrid.attachEvent("onXLS", dataLoadingStarted);
             dhxInputVouchersDataGrid.attachEvent("onXLE", dataLoadingEnded);
-            dhxInputVouchersDataGrid.loadXML(qString);
         }
 
         function dataLoadingStarted(grid_obj) {
-            parent.moduleProgressOn();
+            dhxLayoutCenter.cells("a").progressOn();
         }
 
         function dataLoadingEnded(grid_obj) {
-            parent.moduleProgressOff();
-            var statusColumn = 5;
-            grid_obj.groupBy(statusColumn,["","","","","#stat_total","#title"]);
+            var statusColumn = 6;
+            grid_obj.groupBy(statusColumn,["","","","#title","","#stat_total"]);
             if(selectedVoucher){
                 grid_obj.selectRowById(selectedVoucher);
             }
+            dhxLayoutCenter.cells("a").progressOff();
         }
 
-
-
-        function doOnTransactionClick(rId,cInd,state){
-            //updateTransactionStatus(rId,state);
+        function updateVoucherStatus(rId,cInd,state){
             updatePaymentVoucherStatus(rId,state);
         }
 
-        function updateVoucherStatus(id,state){
-            if(!state) {
-                dhxPendingPaymentTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
-            }
-            updatePaymentVoucherStatus(id,state);
-            //payAllMasterCheckBoxChecked = state;
-        }
-
         function updatePaymentVoucherStatus(voucherId,state){
-
+            dhxLayoutCenter.cells("a").progressOn();
             var url = "<c:url value="../../actions/actionUpdatePaymentVoucherStatus.jsp"/>?voucherId="+voucherId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
                 if (ajaxRequest.readyState === 4) {
+                    dhxLayoutCenter.cells("a").progressOff();
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         if (code === '0') {
-                            refreshTab();
+                            loadVouchersGrid('');
                         }else{
                             //not successful with update, notify user
                             alert(resultList[1]);
@@ -237,15 +215,11 @@
 
 
         function onButtonClick(buttonId) {
-            if (buttonId === 'btnRefresh') {
-
-            }
-
             switch (buttonId) {
 
 
                 case 'btnRefresh' : {
-                    refreshPaymentsTab(-1);
+                    refreshPaymentsTab();
                 }
                     break;
 
@@ -305,6 +279,7 @@
 <script type="text/javascript">
     setupLayout();
     setupPaymentVouchersGrid();
+    loadVouchersGrid('${searchValue}');
 </script>
 </body>
 </html>

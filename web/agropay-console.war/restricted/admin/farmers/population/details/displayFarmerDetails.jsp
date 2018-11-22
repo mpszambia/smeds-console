@@ -212,7 +212,6 @@
                                         value="${account.summary.totalWithdrawals}"/></b></font></li>
                                 <li>&nbsp;&nbsp;Transaction Count: <b><fmt:formatNumber
                                         value="${transactionTotal}"/></b></li>
-
                             </ul>
                         </td>
                     </tr>

@@ -20,7 +20,10 @@
         String cellphone = request.getParameter("cellphone");
         String coopId = request.getParameter("coopId");
         String email = request.getParameter("email");
-        Long locationId = new Long(request.getParameter("locationId"));
+        String composite = request.getParameter("locationId");
+        String[] values = composite.split("-");
+        Long locationId = new Long(values[0]);
+        Long townId = new Long(values[1]);
         beneficiary = (Beneficiary) session.getAttribute(Beneficiary.class.getName());
 
         beneficiary.setFirstName(fname);
@@ -30,6 +33,7 @@
         beneficiary.setNRC(nrc);
         beneficiary.setEmail(email);
         beneficiary.setRegistrationLocationId(locationId);
+        beneficiary.setTownId(townId);
         if (update) {
             restResponse = ConsoleApplicationCore.getInstance().getBeneficiaryResource().updateBeneficiary(beneficiary);
             if (restResponse.isSuccess()) {

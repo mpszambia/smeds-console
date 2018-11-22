@@ -211,8 +211,10 @@
                                 <select class="textfield_effect" id="locationId" name="locationId">
                                     <sql:setDataSource dataSource="jdbc/ads"/>
                                     <sql:query var="locationData">
-                                        select locationId,locationName,townName from locations l, towns t
-                                        where l.active = true and l.townId = t.townId
+                                        select locationId,locationName,townName,l.townId
+                                        from locations l, towns t
+                                        where l.active = true
+                                        and l.townId = t.townId
                                         order by locationName
                                     </sql:query>
                                     <option value="">Select Location</option>
@@ -221,7 +223,7 @@
                                         <c:if test="${location.locationId == beneficiary.registrationLocationId}">
                                             <c:set var="selected" value="SELECTED"/>
                                         </c:if>
-                                        <option value="${location.locationId}" ${selected}>${location.locationName} | ${location.townName}</option>
+                                        <option value="${location.locationId}-${location.townId}" ${selected}>${location.locationName} | ${location.townName}</option>
                                     </c:forEach>
                                 </select>
                             </td>

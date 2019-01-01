@@ -51,19 +51,38 @@
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+
+<style>
+    .rejected-even{
+        background-color: #fadce0;
+    }
+    .rejected-uneven{
+        background-color:#F0F8FF;
+    }
+
+    .accepted-even{
+        background-color: #d6ffec;
+    }
+    .accepted-uneven{
+        background-color:#F0F8FF;
+    }
+</style>
 
 
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
     var dhxToolbar, dhxFilterToolbar,dhxTabbar;
+    var dhxRejectionToolbar;
     var dhtmlxWin;
     var searchField;
     var filterText = "*";
     var stateMap;
 
-    var dhxConfirmedATDCollectionsDataGridView,dhxAcceptedATDCollectionsDataGridView,dhxRejectedATDCollectionsDataGridView,dhxIssuedFarmerCreditsDataGridView,dhxDistrictCollectionsGridView,dhxDistrictATDDataGridView ;
+    var dhxConfirmedATDCollectionsDataGridView,dhxAcceptedATDCollectionsDataGridView,
+        dhxRejectedATDCollectionsDataGridView,dhxIssuedFarmerCreditsDataGridView,dhxDistrictCollectionsGridView,dhxDistrictATDDataGridView ;
     var dhxConfirmedTab,dhxAcceptedTab,dhxRejectedTab;
     var confirmedCell,acceptedCell,rejectedCell;
     var filterOn;
@@ -99,7 +118,7 @@
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3U");
-        setupDistrictCollections(true);
+        setupDistrictCollections();
         setupDistrictATDsGrid(true);
         setupATDTabView(dhxLayoutCenter);
         return true;
@@ -111,13 +130,13 @@
 
 
     function setupDistrictCollections(initialize) {
-        var dataUrl = '<c:url value="sub_scheme_contribution_centers_grid_data.jsp"/>?searchValue='+currentSearchValue+'&count=' + displayRows + '&searching=${param.agentSearch}';
+        var centersUrl = '<c:url value="sub_scheme_collection_centers_grid_data.jsp?setupDistrictCollections=true"/>';
         var width = screen.availWidth*0.5;
-        if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
             dhxLayoutCenter.cells("a").setText("Collection Centers");
-            dhxDistrictCollectionsGridView = dhxLayoutCenter.cells("a").attachGrid();
-
+            if(!dhxDistrictCollectionsGridView) {
+                dhxDistrictCollectionsGridView = dhxLayoutCenter.cells("a").attachGrid();
+            }
             dhxDistrictCollectionsGridView.preventIECaching(true);
             dhxDistrictCollectionsGridView.setHeader("Scheme,Terminal#,Location,Target,Deposits,Value,Bank");
             dhxDistrictCollectionsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
@@ -130,9 +149,8 @@
             dhxDistrictCollectionsGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDistrictCollectionsGridView.attachEvent("onXLS", collectionsDataLoadingStarted);
             dhxDistrictCollectionsGridView.attachEvent("onXLE", collectionsDataLoadingEnded);
-        }
-        dhxDistrictCollectionsGridView.clearAll();
-        dhxDistrictCollectionsGridView.loadXML(dataUrl);
+            dhxDistrictCollectionsGridView.clearAll();
+            dhxDistrictCollectionsGridView.loadXML(centersUrl);
     }
 
 
@@ -372,14 +390,15 @@
         dhxRejectedATDCollectionsDataGridView = rejectedCell.attachGrid();
 
         dhxRejectedATDCollectionsDataGridView.preventIECaching(true);
-        dhxRejectedATDCollectionsDataGridView.setHeader("&nbsp;,ATD#,NRC,Names,Status,Re-submit,Amount,Time,Reason");
+        dhxRejectedATDCollectionsDataGridView.setHeader("ATD#,NRC,Names,Status,Amount,Time,Reason");
         dhxRejectedATDCollectionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxRejectedATDCollectionsDataGridView.setSkin("dhx_skyblue");
-        dhxRejectedATDCollectionsDataGridView.setColTypes("img,ro,ro,ro,ro,ch,ro,ro,ro,ro");
-        dhxRejectedATDCollectionsDataGridView.setColSorting("na,str,str,str,str,str,str,str,str");
-        dhxRejectedATDCollectionsDataGridView.setInitWidths("20,260,80,160,120,70,60,110,*");
-        dhxRejectedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,center,center,center,left");
+        dhxRejectedATDCollectionsDataGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
+        dhxRejectedATDCollectionsDataGridView.setColSorting("str,str,str,str,str,str,str");
+        dhxRejectedATDCollectionsDataGridView.setInitWidths("260,80,160,120,110,110,*");
+        dhxRejectedATDCollectionsDataGridView.setColAlign("left,left,left,left,left,center,left");
         dhxRejectedATDCollectionsDataGridView.init();
+        dhxRejectedATDCollectionsDataGridView.enableAlterCss("rejected-even","rejected-uneven");
         dhxRejectedATDCollectionsDataGridView.attachEvent("onCheck", processRejectedDeposit);
         dhxRejectedATDCollectionsDataGridView.attachEvent("onXLS", rejectedCollectionsLoadingStarted);
         dhxRejectedATDCollectionsDataGridView.attachEvent("onXLE", rejectedCollectionsLoadingEnded);
@@ -391,10 +410,10 @@
     }
 
     function rejectedCollectionsLoadingEnded(grid_obj){
-        var atdColumn = 1;
-        var statusColumn = 4;
-        var reasonColumn = 8;
-        grid_obj.groupBy(atdColumn,["","#title","","","","","#stat_total","",""]);
+        var atdColumn = 0;
+        var statusColumn = 3;
+        var reasonColumn = 7;
+        grid_obj.groupBy(atdColumn,["#title","","","","#stat_total","","",""]);
         grid_obj.forEachRow(function(id){
             grid_obj.cells(id, statusColumn).setTextColor('red');
             grid_obj.cells(id, reasonColumn).setTextColor('red');
@@ -444,6 +463,8 @@
     function setUpRejectedTab(name,tabbar) {
         dhxRejectedTab = tabbar.cells(name).attachLayout("1C");
         rejectedCell = dhxRejectedTab.cells('a');
+         dhxRejectionToolbar = rejectedCell.attachToolbar();
+        setupRejectionToolBar(dhxRejectionToolbar);
         attachRejectedDistrictATDsGrid(rejectedCell);
     }
 
@@ -470,8 +491,6 @@
             dhxAcceptedATDCollectionsDataGridView.setInitWidths("20,150,150,150,160,120,60,60,110,110,150");
             dhxAcceptedATDCollectionsDataGridView.setColAlign("center,left,left,left,left,left,center,center,center,center,left");
             dhxAcceptedATDCollectionsDataGridView.init();
-            //dhxSchemeCreditsDataGridView.attachEvent("onCheck", doOnSchemeCreditClick);
-            //dhxSchemeCreditsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxAcceptedATDCollectionsDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxAcceptedATDCollectionsDataGridView.attachEvent("onXLE", updateSchemeCreditCheckBoxes);
         }
@@ -534,7 +553,7 @@
 
 
     function refreshGrids(){
-        setupDistrictCollections(false);
+        setupDistrictCollections();
     }
 
     function reloadSchemeView(){
@@ -643,6 +662,32 @@
         return true;
     }
 
+
+    function setupRejectionToolBar(toolbar) {
+
+        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.setSkin('dhx_skyblue');
+        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        toolbar.disableItem("btnSearch");
+
+
+        toolbar.addInput("searchText", 4, "", 200);
+        toolbar.setItemToolTip('btnSearch', 'Search for an ATD');
+        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+
+        toolbar.addSeparator("sep2", 7);
+        toolbar.addButton('btnExcel', 8, "Export", "query-download.png","query-download.png");
+        toolbar.setItemToolTip('btnExcel', 'Export to Excel');
+        toolbar.addSeparator("sep3", 9);
+
+
+        toolbar.attachEvent("onClick", onRejectionButtonClick);
+        toolbar.attachEvent("onEnter", handleRejectionEnter);
+
+
+        return true;
+    }
+
     /**
      *
      * @scheme itemId
@@ -651,6 +696,17 @@
         if (itemId === 'searchText') {
             searchValue = dhxToolbar.getValue(itemId);
             searchContributionCollections(searchValue);
+        }
+    }
+  /**
+     *
+     * @scheme itemId
+     */
+    function handleRejectionEnter(itemId) {
+
+        if (itemId === 'searchText') {
+            searchValue = dhxRejectionToolbar.getValue(itemId);
+            searchRejectedCollections(searchValue);
         }
     }
 
@@ -678,11 +734,41 @@
         }
     }
 
+    function onRejectionButtonClick(buttonId) {
+
+        switch (buttonId) {
+
+            case 'btnExcel' : {
+                exportToExcel(dhxRejectedATDCollectionsDataGridView);
+            }
+                break;
+            default:
+            {
+                filterText = buttonId;
+                var searchValue = dhxRejectionToolbar.getValue("searchText");
+                searchRejectedCollections(searchValue);
+            }
+                break;
+        }
+    }
+
+    function exportToExcel(grid) {
+        if(grid) {
+            grid.toExcel('/XML2Excel/generate', 'color');
+        }
+    }
+
     function searchContributionCollections(searchValue) {
         currentSearchValue = searchValue;
         setupATDCollectionsGrid(false)
 
     }
+
+    function searchRejectedCollections(searchValue) {
+        currentSearchValue = searchValue;
+
+    }
+
 
 
     function setFilterMode(filterMode) {

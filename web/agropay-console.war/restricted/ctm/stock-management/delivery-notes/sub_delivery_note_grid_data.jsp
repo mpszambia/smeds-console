@@ -16,6 +16,7 @@
 <%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.Date" %>
 
 
 <%
@@ -42,9 +43,9 @@
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy");
         String notesQuery = "SELECT c.contractNumber, lo.deliveryId,lo.contractId, lo.deliveryNumber, volume,assessedValue, lf.locationName AS source, " +
-                " lt.locationName AS destination, lo.creationTime, lo.deliveryNoteStatus " +
+                " lt.locationName AS destination,lo.deliveryDate, lo.creationTime, lo.deliveryNoteStatus " +
                 " FROM locations lf, locations lt, contract_delivery_notes lo , contracts c" +
                 " WHERE lf.locationId = lo.sourceLocationId " +
                 " AND lt.locationId = lo.destinationLocationId " +
@@ -87,6 +88,8 @@
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
+        Date deliveryDate = null;
+        String targetDate = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             loadOrderId = resultSet.getLong("deliveryId");
@@ -98,7 +101,15 @@
             contractNumber = resultSet.getString("contractNumber");
             transferVolume = resultSet.getDouble("volume");
             assessedValue = resultSet.getDouble("assessedValue");
+            deliveryDate = resultSet.getDate("deliveryDate");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
+            System.out.println("deliveryDate = " + deliveryDate);
+            if(deliveryDate!=null){
+                targetDate =  dateFormat.format(deliveryDate);
+            }else{
+                targetDate =  dateFormat.format(date);
+            }
+
 
             if (status == DeliveryNoteStatus.INVOICE_PAID) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -137,7 +148,7 @@
             out.println(destination);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dateFormat.format(date.toDate()));
+            out.println(targetDate);
             out.println("</cell>");
             out.println("</row>");
         }

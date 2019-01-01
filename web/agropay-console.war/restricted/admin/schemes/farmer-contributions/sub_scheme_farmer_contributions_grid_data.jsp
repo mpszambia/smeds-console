@@ -67,6 +67,7 @@
                 " LEFT JOIN users u ON slc.createdBy = u.userId " +
                 " WHERE slc.depositReference = '"+atdNumber+"'"+
                 " AND  slc.`schemeId` = "+schemeId+
+                " AND  slc.`schemeId` = "+schemeId+
                 " AND  slc.depositStatus = '"+depositStatus.getStatus()+"'";
 
         String reasonQuery = "Select message,farmerId from scheme_loan_contributions_errors slce where beneficiaryId = ? ";
@@ -149,9 +150,6 @@
 
             out.println("<row id='" + contributionId + "'>");
             out.println("<cell>");
-            out.println(img);
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(depositReference);
             out.println("</cell>");
             out.println("<cell>");
@@ -163,9 +161,9 @@
             out.println("<cell>");
             out.println(depositStatus);
             out.println("</cell>");
-            if(depositStatus!=DepositStatus.DEPOSIT_CONFIRMED) {
+         /*   if(depositStatus!=DepositStatus.DEPOSIT_CONFIRMED) {
                 out.println("<cell>0</cell>");
-            }
+            }*/
             out.println("<cell>");
             out.println(amount);
             out.println("</cell>");

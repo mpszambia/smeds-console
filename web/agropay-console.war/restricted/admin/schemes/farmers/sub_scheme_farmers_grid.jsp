@@ -68,7 +68,6 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
-
     var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?districtId=${param.districtId}&searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
 
     function setupFarmersGrid() {
@@ -95,7 +94,7 @@
             dhxDataGridView.enablePaging(true, 5000, 20, "pagingArea", true, "infoArea");
             dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
-            //dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onCheck", processSchemeSubscription);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
@@ -144,15 +143,9 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showFarmerDetails(rowID);
+        parent.loadFarmerSchemeTransactions(rowID);
     }
 
-    function showFarmerDetails(rowId) {
-        /**
-         * parent is sub_orders.jsp
-         */
-        parent.displayFarmerDetails(rowId);
-    }
 
 </script>
 

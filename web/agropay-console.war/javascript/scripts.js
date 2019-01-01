@@ -11,7 +11,7 @@ function computeTransactionAmounts(sourceField, minimumLimit, sendLimit) {
     var transferFee;
 
     //now make sure we remove the commas, if any
-    if (sourceField == 'amountNumeric') {
+    if (sourceField === 'amountNumeric') {
         //check to make sure within limits
         if (Number(amountNumericField.value) > Number(sendLimit)) {
             amountNumericField.value = sendLimit;
@@ -49,7 +49,7 @@ function computeTransactionAmounts(sourceField, minimumLimit, sendLimit) {
 
         return;
 
-    } else if (sourceField == 'totalAmountRcvd') {
+    } else if (sourceField === 'totalAmountRcvd') {
         transferFee = getCommissionFee();
         //check to make sure within limits
         if (Number(amountNumericField.value) >= Number(sendLimit)) {
@@ -146,7 +146,7 @@ function computeTransferFee(transferValue) {
  */
 function getCommissionFee() {
     var commissionFee = document.getElementById("commissionFee").value;
-    ;
+
     return commissionFee;
 }
 
@@ -253,8 +253,8 @@ function validate_checkAlphaNum(checkStr, custom) {
     for (i = 0; i < checkStr.length; i++) {
         ch = checkStr.charAt(i);
         for (j = 0; j < strAlphaNumeric.length; j++)
-            if (ch == strAlphaNumeric.charAt(j)) break;
-        if (j == strAlphaNumeric.length) {
+            if (ch === strAlphaNumeric.charAt(j)) break;
+        if (j === strAlphaNumeric.length) {
             Valid = false;
             break;
         }
@@ -267,13 +267,13 @@ function validate_checkAlphaNum(checkStr, custom) {
 /**************************************************/
 function validateCurrency(fld) {
 
-    var isNS4 = (navigator.appName == "Netscape") ? 1 : 0;
+    var isNS4 = (navigator.appName === "Netscape") ? 1 : 0;
     if (isNS4)
         return false;
-    if ((event.keyCode < 45 || event.keyCode > 57) && (event.keyCode != 36 && event.keyCode != 44)) {
+    if ((event.keyCode < 45 || event.keyCode > 57) && (event.keyCode !== 36 && event.keyCode !== 44)) {
         event.returnValue = false;
     } else {
-        if ((event.which < 45 || event.which > 57) && (event.which != 36 && event.which != 44)) {
+        if ((event.which < 45 || event.which > 57) && (event.which !== 36 && event.which !== 44)) {
             return false;
         }
     }
@@ -287,7 +287,7 @@ function formatCurrency(num) {
     num = num.toString().replace(/\$|\,/g, '');
     if (isNaN(num))
         num = "0";
-    sign = (num == (num = Math.abs(num)));
+    sign = (num === (num = Math.abs(num)));
     num = Math.floor(num * 100 + 0.50000000001);
     cents = num % 100;
     num = Math.floor(num / 100).toString();
@@ -318,8 +318,8 @@ function validate_checkAlpha(checkStr, custom) {
     for (i = 0; i < checkStr.length; i++) {
         ch = checkStr.charAt(i);
         for (j = 0; j < strAlpha.length; j++)
-            if (ch == strAlpha.charAt(j)) break;
-        if (j == strAlpha.length) {
+            if (ch === strAlpha.charAt(j)) break;
+        if (j === strAlpha.length) {
             Valid = false;
             break;
         }
@@ -333,13 +333,13 @@ function validate_checkAlpha(checkStr, custom) {
 function ensureNumeric(fld) {
 
 
-    var isNS4 = (navigator.appName == "Netscape") ? 1 : 0;
+    var isNS4 = (navigator.appName === "Netscape") ? 1 : 0;
     if (isNS4)
         return false;
-    if ((event.keyCode < 45 || event.keyCode > 57) && (event.keyCode != 32)) {
+    if ((event.keyCode < 45 || event.keyCode > 57) && (event.keyCode !== 32)) {
         event.returnValue = false;
     } else {
-        if ((event.which < 45 || event.which > 57) && (event.which != 32)) {
+        if ((event.which < 45 || event.which > 57) && (event.which !== 32)) {
             return false;
         } else {
             var decimalAmount = fld.value;
@@ -364,7 +364,7 @@ function ensureNumeric(fld) {
 /**************************************************/
 function ensureAlphaNumeric(fld) {
 
-    var isNS4 = (navigator.appName == "Netscape") ? 1 : 0;
+    var isNS4 = (navigator.appName === "Netscape") ? 1 : 0;
     if (isNS4)
         return false;
 
@@ -390,7 +390,7 @@ function ensureAlphaNumeric(fld) {
 /**************************************************/
 function ensureAlpha(fld) {
 
-    var isNS4 = (navigator.appName == "Netscape") ? 1 : 0;
+    var isNS4 = (navigator.appName === "Netscape") ? 1 : 0;
     if (isNS4)
         return false;
 
@@ -424,8 +424,8 @@ function validate_checkNumeric(checkStr, custom) {
     for (i = 0; i < checkStr.length; i++) {
         ch = checkStr.charAt(i);
         for (j = 0; j < strNumeric.length; j++)
-            if (ch == strNumeric.charAt(j)) break;
-        if (j == strNumeric.length) {
+            if (ch === strNumeric.charAt(j)) break;
+        if (j === strNumeric.length) {
             Valid = false;
             break;
         }
@@ -441,24 +441,24 @@ function checkEmail(checkStr) {
 }
 
 function isEmpty(str) {
-    if (str == null || str == "")
+    if (str == null || str === "")
         return true;
     return false;
 }
 
 function trim(str) {
-    while (str.charAt(str.length - 1) == " ")
+    while (str.charAt(str.length - 1) === " ")
         str = str.substring(0, str.length - 1);
-    while (str.charAt(0) == " ")
+    while (str.charAt(0) === " ")
         str = str.substring(1, str.length);
     return str;
 }
 
 function trimAll(str) {
     if (str != null) {
-        while (str.length > 0 && "\n\r\t ".indexOf(str.charAtr(str.length - 1)) != -1)
+        while (str.length > 0 && "\n\r\t ".indexOf(str.charAtr(str.length - 1)) !== -1)
             str = str.substring(0, str.length - 1);
-        while (str.length > 0 && "\n\r\t ".indexOf(str.charAt(0)) != -1)
+        while (str.length > 0 && "\n\r\t ".indexOf(str.charAt(0)) !== -1)
             str = str.substring(1, str.length);
     }
 
@@ -491,14 +491,14 @@ function isValidPhoneNumber(str) {
     {
         var pos = 0;
         for (var j = 0; j < pattern.length; j++) {
-            if (str.charAt(i) == phonePattern.charAt(j)) {
+            if (str.charAt(i) === phonePattern.charAt(j)) {
                 pos = 1;
                 break;
             }
             i++;
         }
-    } while (pos == 1 && i < str.length);
-    if (pos == 0)
+    } while (pos === 1 && i < str.length);
+    if (pos === 0)
         return false;
     return true;
 }
@@ -507,7 +507,7 @@ function makePhone(formName, elementName, phoneValue, elementClass, tabIndex1, t
     var correctMe = "";
     //phoneValue="0966.601.973";
     var fieldClass = "";
-    if (elementClass == null || elementClass.length == 0) {
+    if (elementClass == null || elementClass.length === 0) {
         fieldClass = 'textfield_effect';
     } else {
         fieldClass = elementClass;
@@ -521,9 +521,9 @@ function makePhone(formName, elementName, phoneValue, elementClass, tabIndex1, t
 
     //try to format the value;
     var normSplit;
-    if (phoneValue != null && phoneValue != "" && phoneValue != " ") {
+    if (phoneValue != null && phoneValue !== "" && phoneValue !== " ") {
         normSplit = phoneValue.split("-");
-        if (normSplit.length == 3 && phoneValue.length == 12) {
+        if (normSplit.length === 3 && phoneValue.length === 12) {
             eval("document." + formName + "." + elementName + ".value='" + phoneValue + "';");
             eval("document." + formName + "." + elementName + "1.value='" + normSplit[0] + "';");
             eval("document." + formName + "." + elementName + "2.value='" + normSplit[1] + "';");
@@ -531,7 +531,7 @@ function makePhone(formName, elementName, phoneValue, elementClass, tabIndex1, t
         }
 
         //Second way of formatting (xxx)xxx-xxxx;
-        else if (phoneValue.indexOf(")") >= 0 && normSplit.length == 2 && phoneValue.length >= 10) {
+        else if (phoneValue.indexOf(")") >= 0 && normSplit.length === 2 && phoneValue.length >= 10) {
             sp1 = normSplit[0].split(")");
             sp2 = sp1[0].split("(");
             eval("document." + formName + "." + elementName + ".value='" + sp2[1] + "-" + sp1[1] + "-" + normSplit[1] + "';");
@@ -648,7 +648,7 @@ function ensurePhraseIsQuestion(obj) {
         var newVal = '';
         //get the last character of the phrase
         newVal = val.substr(val.length - 1, val.length);
-        if (newVal != '?') {
+        if (newVal !== '?') {
             newVal = val + '?';
             obj.value = newVal;
         }
@@ -661,7 +661,7 @@ function ensurePhraseHasPeriod(obj) {
         var newVal = '';
         //get the last character of the phrase
         newVal = val.substr(val.length - 1, val.length);
-        if (newVal != '.') {
+        if (newVal !== '.') {
             newVal = val + '.';
             obj.value = newVal;
         }
@@ -677,7 +677,7 @@ var intended = /INPUT|TEXTAREA|SELECT|OPTION/;
 
 function checkel(which) {
     if (which.style && intended.test(which.tagName)) {
-        if (ns6 && eventobj.nodeType == 3)
+        if (ns6 && eventobj.nodeType === 3)
             eventobj = eventobj.parentNode.parentNode;
         return true;
     }
@@ -687,7 +687,7 @@ function checkel(which) {
 
 function highlight(e) {
     eventobj = ns6 ? e.target : event.srcElement;
-    if (previous != '') {
+    if (previous !== '') {
         if (checkel(previous))
             previous.style.backgroundColor = '';
         previous = eventobj;

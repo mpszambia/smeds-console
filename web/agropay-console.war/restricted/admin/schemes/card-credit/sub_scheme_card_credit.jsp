@@ -88,8 +88,9 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3J");
         setupSchemeCreditsGrid(true);
+        setupAdhocCreditsForm();
         setupIssuedFarmerCreditsGrid(true,-1);
         return true;
     }
@@ -102,9 +103,11 @@
     function setupSchemeCreditsGrid(initialize) {
         var dataUrl = '<c:url value="sub_scheme_credit_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
         var width = screen.availWidth*0.3;
+        var height = screen.availHeight*0.15;
         if(initialize) {
             dhxLayoutCenter.cells("a").showHeader();
             dhxLayoutCenter.cells("a").setWidth(width);
+            dhxLayoutCenter.cells("a").setHeight(height);
             dhxLayoutCenter.cells("a").setText("Scheme Credits");
             dhxSchemeCreditsDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
@@ -124,6 +127,13 @@
         }
         dhxSchemeCreditsDataGridView.clearAll();
         dhxSchemeCreditsDataGridView.loadXML(dataUrl);
+    }
+
+
+    function setupAdhocCreditsForm() {
+        var dataUrl = '<c:url value="scheme_adhoc_credit_form.jsp?moduleIcon=coins.png"/>';
+        dhxLayoutCenter.cells("c").setText("Adhoc Credits");
+        dhxLayoutCenter.cells("c").attachURL(dataUrl);
     }
 
     function updateSchemeCreditCheckBoxes(grid_obj){
@@ -310,6 +320,14 @@
 
     function farmerDataLoadingEnded(grid_obj) {
         dhxLayoutCenter.cells("b").progressOff();
+    }
+
+    function progressBarOn(cell){
+        dhxLayoutCenter.cells(cell).progressOn();
+    }
+
+    function progressBarOff(cell){
+        dhxLayoutCenter.cells(cell).progressOff();
     }
 
     function setupToolBar(toolbar) {

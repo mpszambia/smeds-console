@@ -122,29 +122,32 @@
                 farmerCount = countResultSet.getInt("targets");
             }
 
-            out.println("<row id='" + locationId + "'>");
-            out.println("<cell>");
-            out.println(schemeName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(terminalIMEI);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(locationName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(farmerCount);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(submissions);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(amount);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println("-");
-            out.println("</cell>");
-            out.println("</row>");
+            if(farmerCount > 0) {
+                out.println("<row id='" + locationId + "'>");
+                out.println("<cell>");
+                out.println(schemeName);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(terminalIMEI);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(locationName);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(farmerCount);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(submissions);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(amount);
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println("-");
+                out.println("</cell>");
+                out.println("</row>");
+                System.out.println("sub_scheme_collection_centers_grid_data.jsp==>locationId = " + locationId);
+            }
         }
 
         out.write("</rows>");

@@ -43,9 +43,10 @@
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
+        SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
         String purchasesQuery =
-                "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
+                "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                         " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
                         " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
@@ -88,9 +89,9 @@
         double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
-        String purchaseNumber, organizationName,commodityName, satellite, districtName, nrc, beneficiaryName;
+        String purchaseNumber, organizationName,commodityName, satellite, districtName, nrc, beneficiaryName,inspectedOn,createdOn;
         CommodityPurchaseStatus purchaseStatus = null;
-        Timestamp receiptDate;
+        Timestamp creationTime,inspectionDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
@@ -109,7 +110,10 @@
             beneficiaryName = resultSet.getString("beneficiaryName");
             purchaseNumber = resultSet.getString("purchaseNumber");
             purchaseStatus = CommodityPurchaseStatus.resolve(resultSet.getString("purchaseStatus").trim());
-            receiptDate = resultSet.getTimestamp("creationTime");
+            inspectionDate = resultSet.getTimestamp("inspectionDate");
+            creationTime = resultSet.getTimestamp("creationTime");
+            createdOn = dateTimeFormat.format(creationTime);
+            inspectedOn = dateTimeFormat.format(inspectionDate);
 
             if (purchaseStatus==CommodityPurchaseStatus.PAID) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -152,7 +156,10 @@
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dateFormat.format(receiptDate));
+            out.println(inspectedOn);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(createdOn);
             out.println("</cell>");
             out.println("</row>");
             number++;

@@ -48,6 +48,7 @@
     var schemeDistrictsGridUrl = '<c:url value="sub_scheme_districts_grid.jsp"/>';
     var unregisteredFarmersGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=false"/>';
     var registeredGridUrl = '<c:url value="sub_scheme_farmers_grid.jsp?registered=true"/>';
+    var schemeFarmerTransactionsGridUrl = '<c:url value="sub_scheme_farmer_transactions_grid.jsp"/>';
     var selectedDistrictId = "-1";
 
     var nrcTitle = 'National Reg. Card';
@@ -82,8 +83,7 @@
     }
 
     function setupSchemeFarmersLayout(){
-        dhxSchemeFarmersLayout = dhxLayoutCenter.cells("b").attachLayout("1C");
-        //loadSchemeDistrictsGrid();
+        dhxSchemeFarmersLayout = dhxLayoutCenter.cells("b").attachLayout("2E");
         loadSchemeFarmersGrid(selectedDistrictId);
     }
 
@@ -121,6 +121,14 @@
         dhxSchemeFarmersLayout.cells("a").setText("${scheme.schemeName} Registered Farmers");
         var url = registeredGridUrl + "&searchField=" + searchField + "&districtId="+districtId+"&filterText=" + filterText;
         dhxSchemeFarmersLayout.cells("a").attachURL(url);
+    }
+
+    function loadFarmerSchemeTransactions(farmerId) {
+        searchField = (searchField != null) ? searchField : "";
+        dhxSchemeFarmersLayout.cells("b").showHeader();
+        dhxSchemeFarmersLayout.cells("b").setText("${scheme.schemeName} Farmer Transactions");
+        var url = schemeFarmerTransactionsGridUrl + "?farmerId="+farmerId;
+        dhxSchemeFarmersLayout.cells("b").attachURL(url);
     }
 
     function setupToolBar(toolbar) {
@@ -209,10 +217,6 @@
             }
                 break;
         }
-    }
-
-    function displayFarmerDetails(beneficiaryId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewFarmerDetails.jsp"/>?schemeId=${param.schemeId}&schemeName=${param.schemeName}&beneficiaryId=" + beneficiaryId+"&moduleIcon=${param.moduleIcon}");
     }
 
     function setFilterMode(filterMode) {

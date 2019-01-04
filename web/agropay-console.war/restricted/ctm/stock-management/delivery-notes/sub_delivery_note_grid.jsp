@@ -160,13 +160,13 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Delivery Note#,Status,Contract,Volume,Unit Value,Total,Origin,Destination, Delivery Date");
+        dhxDataGridView.setHeader("&nbsp;,Delivery Note#,Status,Contract,Volume,Unit Value,Total,Supplier,Destination, Delivery Date,Created");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,date");
-        dhxDataGridView.setInitWidths("20,150,120,120,70,70,90,150,150");
-        dhxDataGridView.setColAlign("left,left,left,left,right,right,right,left,left,left");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,date,date");
+        dhxDataGridView.setInitWidths("20,110,70,100,70,70,90,120,100,80,90");
+        dhxDataGridView.setColAlign("left,right,right,right,right,right,right,right,right,right,right");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");

@@ -44,6 +44,7 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy");
+        SimpleDateFormat timestampFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
         String notesQuery = "SELECT c.contractNumber, lo.deliveryId,lo.contractId, lo.deliveryNumber, volume,assessedValue, lf.locationName AS source, " +
                 " lt.locationName AS destination,lo.deliveryDate, lo.creationTime, lo.deliveryNoteStatus " +
                 " FROM locations lf, locations lt, contract_delivery_notes lo , contracts c" +
@@ -75,7 +76,7 @@
             resultSet.close();
         }
         //add order by
-        notesQuery += " ORDER BY deliveryId DESC  ";
+        notesQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         notesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -103,7 +104,6 @@
             assessedValue = resultSet.getDouble("assessedValue");
             deliveryDate = resultSet.getDate("deliveryDate");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
-            System.out.println("deliveryDate = " + deliveryDate);
             if(deliveryDate!=null){
                 targetDate =  dateFormat.format(deliveryDate);
             }else{
@@ -149,6 +149,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(targetDate);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(timestampFormat.format(date.toDate()));
             out.println("</cell>");
             out.println("</row>");
         }

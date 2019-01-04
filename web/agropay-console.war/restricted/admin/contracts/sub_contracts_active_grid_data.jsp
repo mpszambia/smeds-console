@@ -95,7 +95,7 @@
         deliveredPreparedStatement = connection.prepareStatement(deliveredCountQuery);
         String fieldConstraint = "";
         if (searchValue!=null && !searchValue.equals("")) {
-            fieldConstraint = " AND ( clients.organizationName LIKE '%" + searchValue + "%' OR contractors.organizationName LIKE  '%" + searchValue + "%')";
+            fieldConstraint = " AND ( clients.organizationName LIKE '%" + searchValue + "%' OR contractors.organizationName LIKE  '%" + searchValue + "%' OR c.contractNumber LIKE '%"+searchValue+"%' )";
             activeContractQuery += fieldConstraint;
         }
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + activeContractQuery + ") as tbl ";

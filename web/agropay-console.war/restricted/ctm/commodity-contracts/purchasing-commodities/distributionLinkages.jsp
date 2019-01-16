@@ -315,6 +315,6 @@
 <body onload="doOnLoad();" style="cursor:default;" marginwidth="0" marginheight="0">
 <br>
 <div id="fspPagingArea"></div>
-<div id="fspRecInfoArea"></div>
+<div id="fspinfoArea"></div>
 
 </body>

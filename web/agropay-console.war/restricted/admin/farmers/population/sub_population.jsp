@@ -207,10 +207,12 @@
 
     function gridProgressOn(){
         dhxLayoutCenter.cells("a").progressOn();
+        dhxLayoutCenter.cells("b").progressOn();
     }
 
     function gridProgressOff(){
         dhxLayoutCenter.cells("a").progressOff();
+        dhxLayoutCenter.cells("b").progressOff();
     }
 
 

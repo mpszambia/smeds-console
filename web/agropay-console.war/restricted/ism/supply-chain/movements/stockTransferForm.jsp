@@ -321,7 +321,7 @@
             dhxBranchesDataGridView.setColTypes("ro,img,co,ro,ro,ro");
             dhxBranchesDataGridView.setColSorting("int,na,str,str,str,str");
             dhxBranchesDataGridView.setColAlign("right,left,left,left,left,left");
-            dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
+            dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
             dhxBranchesDataGridView.setPagingSkin("bricks");
             dhxBranchesDataGridView.init();
             /*      dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);

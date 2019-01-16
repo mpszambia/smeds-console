@@ -60,7 +60,7 @@
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
 <div id="toolBarObj" style="width:100%;"></div>
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
 

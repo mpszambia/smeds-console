@@ -208,7 +208,7 @@
                 dhxOrganizationsDataGridView.setColTypes("ro,img,ro,ro,ro");
                 dhxOrganizationsDataGridView.setColSorting("int,na,str,str,str");
                 dhxOrganizationsDataGridView.setColAlign("right,left,left,left,left");
-                dhxOrganizationsDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
+                dhxOrganizationsDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
                 dhxOrganizationsDataGridView.setPagingSkin("bricks");
                 dhxOrganizationsDataGridView.init();
                 dhxOrganizationsDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
@@ -369,6 +369,6 @@
 <body onload="doOnLoad();" style="cursor:default;" marginwidth="0" marginheight="0">
 <br>
 <div id="fspPagingArea"></div>
-<div id="fspRecInfoArea"></div>
+<div id="fspinfoArea"></div>
 
 </body>

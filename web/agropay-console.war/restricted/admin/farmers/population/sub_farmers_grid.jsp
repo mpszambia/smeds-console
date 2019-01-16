@@ -69,13 +69,13 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,Gender,NRC#,Card#,Phone#,Town, Date");
+        dhxDataGridView.setHeader("&nbsp;,Name,Gender,NRC#,Phone#,Location,Town, Date,Cards");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("30,130,60,100,120,120,90,90");
-        dhxDataGridView.setColAlign("center,left,center,left,left,left,left,left");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,int");
+        dhxDataGridView.setInitWidths("30,130,60,100,100,120,90,90,50");
+        dhxDataGridView.setColAlign("center,left,center,left,left,left,left,left,center");
         dhxDataGridView.enablePaging(true, 1000, 200, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
@@ -95,12 +95,10 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        showBeneficiaryDetails(rowID);
+        parent.displayFarmerDetails(rowID);
     }
 
-    function showBeneficiaryDetails(rowId) {
-        parent.displayFarmerDetails(rowId);
-    }
+
 
 </script>
 

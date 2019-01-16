@@ -105,7 +105,7 @@
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0;">
 <div id="gridbox" style="top:0px;left:0px;width:100%;height:375px;background-color:white;margin:0;padding:0;"></div>
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 <script>
     setupSubReconGrid();

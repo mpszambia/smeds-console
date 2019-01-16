@@ -518,7 +518,7 @@
     </form>
 </div>
 <div id="gridbox" style="position:fixed; top: 50%; width:100%; height:40%; visibility:visible;"></div>
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 </body>
 <script type="text/javascript">

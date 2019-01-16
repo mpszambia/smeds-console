@@ -549,7 +549,7 @@
 <div id="productsGrid"
      style="width:${widgetWidth}%;height:50%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
-<div id="fspRecInfoArea"></div>
+<div id="fspinfoArea"></div>
 
 </body>
 <script type="text/javascript">

@@ -195,7 +195,7 @@
                 <div id="fspGrid" style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
                 <div id="satelliteGrid" style="width:${widgetWidth+5}%;height:60%;background-color:white;position: relative;float: left;"></div>
                 <div id="fspPagingArea"></div>
-                <div id="fspRecInfoArea"></div>--%>
+                <div id="fspinfoArea"></div>--%>
     </form>
 </div>
 
@@ -244,7 +244,7 @@
             dhxBranchesDataGridView.setColTypes("ro,img,co,ro,ro,ro");
             dhxBranchesDataGridView.setColSorting("int,na,str,str,str,str");
             dhxBranchesDataGridView.setColAlign("right,left,left,left,left,left");
-            dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
+            dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
             dhxBranchesDataGridView.setPagingSkin("bricks");
             dhxBranchesDataGridView.init();
             /*      dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);

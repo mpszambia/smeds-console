@@ -274,7 +274,7 @@
 </script>
 
 <body style="width:100%;height:80%;overflow:hidden;margin:0;padding:0">
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 </body>
 <script>

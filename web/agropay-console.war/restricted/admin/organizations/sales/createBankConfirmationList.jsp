@@ -417,7 +417,7 @@
             dhxPRCNDataGridView.setColSorting("int,na,str,str,int,str,str,str,str,date,str");
             dhxPRCNDataGridView.setInitWidths("45,20,200,70,70,45,60,110,120,120,120,90,*");
             dhxPRCNDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left,center,left");
-            dhxPRCNDataGridView.enablePaging(true, prcnRecordsPerPage, prcnPagesToDisplay, "prcnGridPagingArea", true, "prcnGridRecInfoArea");
+            dhxPRCNDataGridView.enablePaging(true, prcnRecordsPerPage, prcnPagesToDisplay, "prcnGridPagingArea", true, "prcnGridinfoArea");
             dhxPRCNDataGridView.setPagingSkin("bricks");
             dhxPRCNDataGridView.init();
             dhxPRCNDataGridView.enableAlterCss("even","uneven");
@@ -616,7 +616,7 @@
             dhxSatelliteDataGridView.setColSorting("int,na,str,str,str");
             dhxSatelliteDataGridView.setInitWidths("45,20,250,80,60");
             dhxSatelliteDataGridView.setColAlign("right,left,left,center,center");
-            dhxSatelliteDataGridView.enablePaging(true, satelliteRecordsPerPage, satellitePagesToDisplay, "satellitePagingArea", true, "satelliteRecInfoArea");
+            dhxSatelliteDataGridView.enablePaging(true, satelliteRecordsPerPage, satellitePagesToDisplay, "satellitePagingArea", true, "satelliteinfoArea");
             dhxSatelliteDataGridView.setPagingSkin("bricks");
             dhxSatelliteDataGridView.init();
             dhxSatelliteDataGridView.enableAlterCss("even","uneven");
@@ -846,10 +846,10 @@
     <div id="provinceGrid" style="width:28%;height:30%;background-color:white;position: relative; float: left;"></div>
     <div id="districtGrid" style="width:28%;height:30%;background-color:white;position: relative;float: left;"></div>
     <div id="satelliteGrid" style="width:42%;height:30%;background-color:white;position: relative;float: left;"></div>
-    <div id="satelliteRecInfoArea"></div>
+    <div id="satelliteinfoArea"></div>
     <div id="satellitePagingArea" style="width:44%;height:5%;position: relative;float: right;"></div>
     <div id="prcnGrid" style="width:100%;height:30%;background-color:white;"></div>
-    <div id="prcnGridRecInfoArea"></div>
+    <div id="prcnGridinfoArea"></div>
     <div id="prcnGridPagingArea"></div>
 </form>
 </body>

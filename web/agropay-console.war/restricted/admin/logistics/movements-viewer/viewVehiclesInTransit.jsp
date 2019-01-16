@@ -215,7 +215,7 @@
                 dhxMovementDataGridView.setColSorting("int,str,str,str,str,str,str,str,str,str,str,str,str");
                 dhxMovementDataGridView.setInitWidths("45,80,160,140,140,90,100,200,200,200,100,150,100");
                 dhxMovementDataGridView.setColAlign("right,left,left,left,left,left,left,left,left,left,left,left,left");
-                dhxMovementDataGridView.enablePaging(true, movementRecordsPerPage, movementPagesToDisplay, "stockMovementsPagingArea", true, "stockMovementsRecInfoArea");
+                dhxMovementDataGridView.enablePaging(true, movementRecordsPerPage, movementPagesToDisplay, "stockMovementsPagingArea", true, "stockMovementsinfoArea");
                 dhxMovementDataGridView.setPagingSkin("bricks");
                 dhxMovementDataGridView.init();
                 dhxMovementDataGridView.enableAlterCss("even", "uneven");
@@ -371,7 +371,7 @@
     </table>
     <%--End the worksheet area for this bcl--%>
     <div id="stockMovementsGrid" style="width:${widgetWidth}%;height:60%;background-color:white;"></div>
-    <div id="stockMovementsRecInfoArea"></div>
+    <div id="stockMovementsinfoArea"></div>
     <div id="stockMovementsPagingArea"></div>
 </form>
 </body>

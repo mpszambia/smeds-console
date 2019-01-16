@@ -255,7 +255,7 @@
     </tr>
 </table>
 <div id="gridbox" style="width:99%;height:60%;"></div>
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 
 <br>

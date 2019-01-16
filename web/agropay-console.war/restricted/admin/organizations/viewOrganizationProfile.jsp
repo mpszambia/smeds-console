@@ -239,7 +239,7 @@
                 dhxBranchesDataGridView.setColTypes("ro,img,co,ro,ro,ro");
                 dhxBranchesDataGridView.setColSorting("int,na,str,str,str,str");
                 dhxBranchesDataGridView.setColAlign("right,left,left,left,left,left");
-                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
+                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
                 dhxBranchesDataGridView.setPagingSkin("bricks");
                 dhxBranchesDataGridView.init();
                 dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayOrganizationEditor);
@@ -540,7 +540,7 @@
                 dhxBranchesDataGridView.setColTypes("ro,img,ro,ro,ro");
                 dhxBranchesDataGridView.setColSorting("int,na,str,str,str");
                 dhxBranchesDataGridView.setColAlign("right,left,left,left,left");
-                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspRecInfoArea");
+                dhxBranchesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
                 dhxBranchesDataGridView.setPagingSkin("bricks");
                 dhxBranchesDataGridView.init();
                 dhxBranchesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
@@ -600,7 +600,7 @@
 <div id="satelliteGrid"
      style="width:${widgetWidth}%;height:60%;background-color:white;position: relative;float: left;"></div>
 <div id="fspPagingArea"></div>
-<div id="fspRecInfoArea"></div>
+<div id="fspinfoArea"></div>
 
 </body>
 <script type="text/javascript">

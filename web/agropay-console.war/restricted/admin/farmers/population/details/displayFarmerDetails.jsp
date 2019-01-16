@@ -18,6 +18,7 @@
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
     Beneficiary beneficiary = beneficiaryResource.getFarmerById(farmerId).getPayload();
+    session.setAttribute(Beneficiary.class.getName(),beneficiary);
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(beneficiary.getRegistrationLocationId()).getPayload();
     session.setAttribute(Beneficiary.class.getName(),beneficiary);
     String beneficiaryNumber = beneficiary.getActiveMobileNumber();
@@ -115,22 +116,38 @@
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script type="text/javascript" language="javascript" src="<c:url value="/javascript/util.js"/>"></script>
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
     <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+          href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+
+    <%--grid stuff begins here--%>
+
+
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/submission.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/popcalendar.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
 </head>
 <c:url var="iconBase" value="/images"/>
@@ -139,107 +156,116 @@
 <%--Setup toolbar container--%>
 <div id="toolBarObj"></div>
 <%-- End toolbar container--%>
-<table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
-    <tr>
-        <td>
-            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                <tr>
-                    <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
-                                                     width="24"
-                                                     height="24"></td>
-                    <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Profile</b></td>
-                </tr>
-            </table>
-            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                <tr>
-                    <td align="left" id="MessageBoard" valign="top" colspan="4"></td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="1">
-                        <ul>
-                            <b>Personal Information:</b>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
-                            <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
-                            <li>&nbsp;&nbsp;Coop#: ${beneficiary.coopId}</li>
-                            <li>
-                                &nbsp;&nbsp;Gender: <%=((Beneficiary) pageContext.getAttribute("beneficiary")).getGender()%>
-                            </li>
-                            <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
-                            <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
-                            <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
-                                    value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"
-                                               title="Edit/view the personal information for this farmer.">Edit Farmer Details</a></li>
-
-                        </ul>
-                    </td>
-                    <td>
-                        <ul>
-                            <b>Farmer Photo:</b>
-                            <hr/>
-                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}">
-                            </ol>
-                        </ul>
-
-                    </td>
-                    <td>
-                        <ul>
-                            <b>National Registration Card:</b>
-                            <hr/>
-                            <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}">
-                            </ol>
-                        </ul>
-                    </td>
-                    <td>&nbsp;</td>
-                </tr>
-            </table>
-            <c:if test="${isRegisteredWithBank}">
+<div id="farmerDetailsTable">
+    <table style="height:40%;" class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td>
                 <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                     <tr>
-                        <td valign="top" colspan="2">
-                            <ul>
-                                <b>Financial Profile:</b>
-                                <hr/>
-                                <li>&nbsp;&nbsp;Account Number: <b>${account.accountNo}</b></li>
-                                <li>&nbsp;&nbsp;Date Activated: <b>${activationDate}</b></li>
-                                <li>&nbsp;&nbsp;Account Balance: <b>K<fmt:formatNumber
-                                        value="${account.summary.accountBalance}"/></b></li>
-                                <li>&nbsp;&nbsp;Total Deposits: <font color="green"> <b>K<fmt:formatNumber
-                                        value="${account.summary.totalDeposits}"/></b></font></li>
-                                <li>&nbsp;&nbsp;Total Withdrawals:<font color="red"> <b>K<fmt:formatNumber
-                                        value="${account.summary.totalWithdrawals}"/></b></font></li>
-                                <li>&nbsp;&nbsp;Transaction Count: <b><fmt:formatNumber
-                                        value="${transactionTotal}"/></b></li>
-                            </ul>
-                        </td>
+                        <td valign="top" width="24"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
+                                                         width="24"
+                                                         height="24"></td>
+                        <td width="100%"><b>${beneficiary.firstName} ${beneficiary.lastName} Profile</b></td>
+                    </tr>
+                </table>
+                <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
+                    <tr>
+                        <td align="left" id="MessageBoard" valign="top" colspan="4"></td>
                     </tr>
                     <tr>
-                        <td valign="top" colspan="2">
+                        <td valign="top" colspan="1">
                             <ul>
-                                <b>Transaction History:</b>
+                                <b>Personal Information:</b>
                                 <hr/>
-                                <c:forEach items="${transactions}" var="transaction" varStatus="outer">
-                                    <ol>${outer.index+1}.&nbsp;<%=sdf.format(DateHelper.toDate(((Transaction) pageContext.getAttribute("transaction")).getDate()))%>
-                                        - ${transaction.transactionType.value}
-                                        - ${transaction.transfer.transferDescription} - ${transaction.amount}</ol>
-                                </c:forEach>
+                                <li>&nbsp;&nbsp;Name: ${beneficiary.firstName} ${beneficiary.lastName}</li>
+                                <li>&nbsp;&nbsp;NRC: ${beneficiary.NRC}</li>
+                                <li>&nbsp;&nbsp;Coop#: ${beneficiary.coopId}</li>
+                                <li>
+                                    &nbsp;&nbsp;Gender: <%=((Beneficiary) pageContext.getAttribute("beneficiary")).getGender()%>
+                                </li>
+                                <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
+                                <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
+                                <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
+                                <hr/>
+                                <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
+                                        value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"
+                                                   title="Edit/view the personal information for this farmer.">Edit Farmer Details</a></li>
 
                             </ul>
                         </td>
+                        <td>
+                            <ul>
+                                <b>Farmer Photo:</b>
+                                <hr/>
+                                <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName}" src="${farmerImageUrl}">
+                                </ol>
+                            </ul>
+
+                        </td>
+                        <td>
+                            <ul>
+                                <b>National Registration Card:</b>
+                                <hr/>
+                                <ol><img alt="${beneficiary.firstName} ${beneficiary.lastName} NRC" src="${nrcImageUrl}">
+                                </ol>
+                            </ul>
+                        </td>
+                        <td>&nbsp;</td>
                     </tr>
                 </table>
-            </c:if>
-        </td>
-    </tr>
-</table>
+                <c:if test="${isRegisteredWithBank}">
+                    <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
+                        <tr>
+                            <td valign="top" colspan="2">
+                                <ul>
+                                    <b>Financial Profile:</b>
+                                    <hr/>
+                                    <li>&nbsp;&nbsp;Account Number: <b>${account.accountNo}</b></li>
+                                    <li>&nbsp;&nbsp;Date Activated: <b>${activationDate}</b></li>
+                                    <li>&nbsp;&nbsp;Account Balance: <b>K<fmt:formatNumber
+                                            value="${account.summary.accountBalance}"/></b></li>
+                                    <li>&nbsp;&nbsp;Total Deposits: <font color="green"> <b>K<fmt:formatNumber
+                                            value="${account.summary.totalDeposits}"/></b></font></li>
+                                    <li>&nbsp;&nbsp;Total Withdrawals:<font color="red"> <b>K<fmt:formatNumber
+                                            value="${account.summary.totalWithdrawals}"/></b></font></li>
+                                    <li>&nbsp;&nbsp;Transaction Count: <b><fmt:formatNumber
+                                            value="${transactionTotal}"/></b></li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top" colspan="2">
+                                <ul>
+                                    <b>Transaction History:</b>
+                                    <hr/>
+                                    <c:forEach items="${transactions}" var="transaction" varStatus="outer">
+                                        <ol>${outer.index+1}.&nbsp;<%=sdf.format(DateHelper.toDate(((Transaction) pageContext.getAttribute("transaction")).getDate()))%>
+                                            - ${transaction.transactionType.value}
+                                            - ${transaction.transfer.transferDescription} - ${transaction.amount}</ol>
+                                    </c:forEach>
+
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </c:if>
+            </td>
+        </tr>
+    </table>
+</div>
+<div id="cardManagementToolBarObj"></div>
+<div id="gridbox" style="width:100%;height:40%;background-color:rgba(255,255,255,0);margin:0;padding:0"></div>
+<div id="infoArea"></div>
+<div id="pagingArea"></div>
 <br>
 </body>
 <script type="text/javascript">
 
 
-    var dhxWins,dhtmlxWin;
+    var dhxWins,dhtmlxWin,dhxIssuedCardsGridView;
+    var displayRows = 100;
+    var brickCount = 20;
+    var dataUrl = '<c:url value="../cards/sub_farmer_cards_data.jsp"/>?issued=true&count=' + displayRows;
 
     function setupToolBar(toolbar) {
 
@@ -261,6 +287,151 @@
         %>
 
     }
+
+    function setupCardManagementToolbar(toolbar) {
+
+        toolbar.setIconsPath("<c:url value="/images/icons/"/>");
+        toolbar.addButton('btnDelete', 0, "Delete", "delete.gif", "delete.gif");
+        toolbar.setItemToolTip('btnDelete', 'Delete invalid cards');
+        toolbar.addSeparator("sep", 1);
+        toolbar.attachEvent("onClick", onButtonClick);
+
+    }
+
+    function deleteInactiveCards(){
+
+        if (confirm('Delete ALL invalid cards for this farmer?')) {
+            // Save it!
+            parent.moduleProgressOn();
+            var url = "<c:url value="../cards/actionDeleteInvalidCards.jsp"/>?beneficiaryId=${beneficiary.beneficiaryId}";
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState === 4) {
+                    parent.moduleProgressOff();
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            //update successful, refresh grid
+                            dhxIssuedCardsGridView.clearAll();
+                            dhxIssuedCardsGridView.loadXML(dataUrl);
+                        } else {
+                            //not successful with update, notify beneficiary
+                            alert(resultList[1]);
+                        }
+                    }
+                }
+            };
+
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+
+        } else {
+            // Do nothing!
+        }
+    }
+
+    function setupIssuedCardsGrid(initialize) {
+
+        if(initialize){
+            dhxIssuedCardsGridView = new dhtmlXGridObject('gridbox');
+            dhxIssuedCardsGridView.preventIECaching(true);
+            dhxIssuedCardsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxIssuedCardsGridView.setSkin("dhx_skyblue");
+            dhxIssuedCardsGridView.setHeader("&nbsp;,Card Number,District,Type,EF11,EF12,Issue Date,Active,Valid <img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>");
+            dhxIssuedCardsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ch");
+            dhxIssuedCardsGridView.setColSorting("na,str,str,str,str,str,str,str");
+            dhxIssuedCardsGridView.setInitWidths("30,110,90,70,80,80,130,70,50");
+            dhxIssuedCardsGridView.setColAlign("center,left,left,left,left,center,left,left,center");
+            dhxIssuedCardsGridView.enablePaging(true, 1000, 200, "pagingArea", true, "infoArea");
+            dhxIssuedCardsGridView.setPagingSkin("bricks");
+
+            dhxIssuedCardsGridView.init();
+            dhxIssuedCardsGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxIssuedCardsGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxIssuedCardsGridView.attachEvent("onCheck", updateCardValidity);
+            dhxIssuedCardsGridView.attachEvent("onHeaderClick", updateBeneficiaryCardsValidity);
+
+        }
+
+        dhxIssuedCardsGridView.clearAll();
+        dhxIssuedCardsGridView.loadXML(dataUrl);
+
+    }
+
+    function updateBeneficiaryCardsValidity(){
+        parent.moduleProgressOn();
+        var url = "<c:url value="../cards/actionUpdateCardValidity.jsp"/>?beneficiaryId=${beneficiary.beneficiaryId}&all=true&validity=false";
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                parent.moduleProgressOff();
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh grid
+                        dhxIssuedCardsGridView.clearAll();
+                        dhxIssuedCardsGridView.loadXML(dataUrl);
+                    } else {
+                        //not successful with update, notify beneficiary
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function updateCardValidity(rId,cInd,state){
+
+        parent.moduleProgressOn();
+        var url = "<c:url value="../cards/actionUpdateCardValidity.jsp"/>?cardId="+rId+"&all=false&validity="+state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                parent.moduleProgressOff();
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh grid
+                        dhxIssuedCardsGridView.clearAll();
+                        dhxIssuedCardsGridView.loadXML(dataUrl);
+                    } else {
+                        //not successful with update, notify beneficiary
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+
+
+
+    function dataLoadingStarted(grid_obj){
+
+    }
+
+    function dataLoadingEnded(grid_obj) {
+
+    }
+
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {
 
@@ -290,6 +461,8 @@
 
         } else if (buttonId === 'btnRegister') {
             registerBankAccount()
+        } else if (buttonId === 'btnDelete') {
+            deleteInactiveCards();
         } else if (buttonId === 'btnCancel') {
             parent.closeWindow();
         }
@@ -325,7 +498,10 @@
     }
 
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
+    var cardManagementToolBar = new dhtmlXToolbarObject("cardManagementToolBarObj");
     setupToolBar(toolbar);
+    setupCardManagementToolbar(cardManagementToolBar);
+    setupIssuedCardsGrid(true);
 
 </script>
 </html>

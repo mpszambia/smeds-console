@@ -77,7 +77,7 @@
             src="<c:url value="/images/icons/table_sql_run.gif"/>" alt="Export to Excel"></button>
 </div>--%>
 <div id="gridbox" style="width:100%;height:90%;background-color: #A9D2E1;margin:0;padding:0"></div>
-<div id="recinfoArea"></div>
+<div id="infoArea"></div>
 <div id="pagingArea"></div>
 </body>
 <script>

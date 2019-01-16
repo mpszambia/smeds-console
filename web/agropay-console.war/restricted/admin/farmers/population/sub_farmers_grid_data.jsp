@@ -38,11 +38,14 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
-        String farmersQuery = "SELECT b.beneficiaryId, firstName,bc.cardNumber, b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime " +
-                        " FROM beneficiaries b " +
-                        " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
-                        " LEFT JOIN beneficiary_cards bc ON bc.beneficiaryId = b.beneficiaryId " +
-                        " LEFT JOIN towns t ON  t.townId  = b.town ";
+        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId, count(bc.cardId) as cardCount, " +
+                " lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime, l.locationName " +
+                " FROM beneficiaries b " +
+                " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
+                " LEFT JOIN beneficiary_cards bc ON bc.beneficiaryId = b.beneficiaryId " +
+                " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
+                " LEFT JOIN towns t ON  t.townId  = b.town " +
+                " GROUP BY NRC ";
         String userConstraint = "";
         farmersQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -67,28 +70,32 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY b.beneficiaryId DESC  ";
+        farmersQuery += " ORDER BY cardCount DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("farmersQuery ==> " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
-        String lastName, firstName, nrc, phoneNumber, town, gender, card;
+        String lastName, firstName, nrc, phoneNumber, town, gender, locationName;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
+        int cardCount = 0;
+        String creationTime = null;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             beneficiaryId = resultSet.getLong("beneficiaryId");
             bankAccountReferenceId = resultSet.getLong("bankAccountReferenceId");
             lastName = resultSet.getString("lastName");
+            cardCount = resultSet.getInt("cardCount");
             firstName = resultSet.getString("firstName");
             gender = resultSet.getString("gender");
-            card = resultSet.getString("cardNumber");
+            locationName = resultSet.getString("locationName");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
-            String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+            creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
 
             if (phoneNumber == null || phoneNumber.length() < 1) {
                 phoneNumber = "-";
@@ -97,8 +104,8 @@
             if (nrc == null || nrc.length() < 1) {
                 nrc = "-";
             }
-            if (card == null || card.length() < 1) {
-                card = "-";
+            if (locationName == null || locationName.length() < 1) {
+                locationName = "-";
             }
             if (gender == null || gender.length() < 1) {
                 gender = "Unknown";
@@ -123,18 +130,25 @@
             out.println("<cell>");
             out.println(nrc);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(card);
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(phoneNumber);
             out.println("</cell>");
 
             out.println("<cell>");
+            out.println(locationName);
+            out.println("</cell>");
+
+            out.println("<cell>");
             out.println(town);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(creationTime);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(cardCount);
             out.println("</cell>");
             out.println("</row>");
         }

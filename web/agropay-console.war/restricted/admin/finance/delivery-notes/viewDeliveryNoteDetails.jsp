@@ -213,7 +213,6 @@
             dhxWin.button("close").show();
             dhxWin.button("park").hide();
             dhxWin.denyResize();
-            alert(targetUrl);
             dhxWin.attachURL(targetUrl);
         }
 

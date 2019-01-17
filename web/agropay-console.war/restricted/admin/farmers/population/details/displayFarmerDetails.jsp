@@ -300,7 +300,7 @@
 
     function deleteInactiveCards(){
 
-        if (confirm('Delete ALL invalid cards for this farmer?')) {
+        if (confirm('Delete ALL invalid Virtual Cards for this farmer?')) {
             // Save it!
             parent.moduleProgressOn();
             var url = "<c:url value="../cards/actionDeleteInvalidCards.jsp"/>?beneficiaryId=${beneficiary.beneficiaryId}";

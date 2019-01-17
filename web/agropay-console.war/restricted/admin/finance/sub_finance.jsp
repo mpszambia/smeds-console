@@ -86,6 +86,7 @@
     var paymentsTab = "paymentsTab";
     var purchasesTab = "purchasesTab";
     var deliveryNotesTab = "deliveryNotesTab";
+    var deliveryInvoicesTab = "deliveryInvoicesTab";
     var inputSalesTab = "inputSalesTab";
     var beneficiariesTab = "beneficiariesTab";
     var dashboardTab = "dashboardTab";
@@ -114,6 +115,7 @@
         dhxTabbar.addTab(dashboardTab, "Finance Dashboard", "200px");
         dhxTabbar.addTab(purchasesTab, "Commodity Purchases", "200px");
         dhxTabbar.addTab(deliveryNotesTab, "Delivery Notes", "200px");
+        dhxTabbar.addTab(deliveryInvoicesTab, "Delivery Invoices", "200px");
         dhxTabbar.addTab(inputSalesTab, "Input Sales", "200px");
         dhxTabbar.addTab(paymentsTab, "Payment Processing", "200px");
         dhxTabbar.addTab(beneficiariesTab, "Registered Farmers", "200px");
@@ -121,6 +123,7 @@
         setUpDashboardTab(dashboardTab, dhxTabbar);
         setUpPurchasesTab(purchasesTab, dhxTabbar);
         setUpDeliveryNotesTab(deliveryNotesTab, dhxTabbar);
+        setUpDeliveryInvoicesTab(deliveryInvoicesTab, dhxTabbar);
         setupInputSalesTab(inputSalesTab, dhxTabbar);
         setUpBeneficiariesTab(beneficiariesTab, dhxTabbar);
         setUpPaymentsTab(paymentsTab, dhxTabbar);
@@ -130,6 +133,7 @@
         dhxTabbar.setTabActive(purchasesTab);
         dhxTabbar.setTabActive(inputSalesTab);
         dhxTabbar.setTabActive(deliveryNotesTab);
+        dhxTabbar.setTabActive(deliveryInvoicesTab);
         dhxTabbar.setTabActive(beneficiariesTab);
         dhxTabbar.setTabActive(paymentsTab);
         setActiveTab(dhxTabbar);
@@ -168,6 +172,13 @@
         purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=cashier.png"/>");
     }
 
+    function setUpDeliveryInvoicesTab(name, tabbar) {
+        dhxDeliveryNotesTab = tabbar.cells(name).attachLayout("1C");
+        deliveryNotesTabCell = dhxDeliveryNotesTab.cells('a');
+        deliveryNotesTabCell.hideHeader();
+        deliveryNotesTabCell.attachURL("<c:url value="delivery-invoices/sub_delivery_invoices.jsp?moduleIcon=cashier.png"/>");
+    }
+
     function setUpDeliveryNotesTab(name, tabbar) {
         dhxDeliveryNotesTab = tabbar.cells(name).attachLayout("1C");
         deliveryNotesTabCell = dhxDeliveryNotesTab.cells('a');
@@ -200,6 +211,8 @@
                 tabbar.setTabActive(purchasesTab);
             }else if (activeTab.indexOf(deliveryNotesTab) > -1) {
                 tabbar.setTabActive(deliveryNotesTab);
+            } else if (activeTab.indexOf(deliveryInvoicesTab) > -1) {
+                tabbar.setTabActive(deliveryInvoicesTab);
             } else if (activeTab.indexOf(inputSalesTab) > -1) {
                 tabbar.setTabActive(inputSalesTab);
             } else if (activeTab.indexOf(beneficiariesTab) > -1) {

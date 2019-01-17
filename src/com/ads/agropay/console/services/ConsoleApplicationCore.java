@@ -77,6 +77,7 @@ public class ConsoleApplicationCore {
     private FinancialProductResource financialProductResource;
     private AgroFinResource agroFinResource;
     private CardManagementResource cardManagementResource;
+    private InvoiceResource invoiceResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -150,7 +151,12 @@ public class ConsoleApplicationCore {
         agroFinResource = AgropayPersistenceClientFactory.getInstance().create(AgroFinResource.class, url);
         beneficiaryCardResource = AgropayPersistenceClientFactory.getInstance().create(BeneficiaryCardResource.class, url);
         cardManagementResource = AgropayPersistenceClientFactory.getInstance().create(CardManagementResource.class, url);
+        invoiceResource = AgropayPersistenceClientFactory.getInstance().create(InvoiceResource.class, url);
 
+    }
+
+    public InvoiceResource getInvoiceResource() {
+        return invoiceResource;
     }
 
     public CardManagementResource getCardManagementResource() {

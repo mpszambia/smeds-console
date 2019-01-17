@@ -37,7 +37,6 @@
             if (isRegisteredWithBank) {
                 BankAccount bankAccount =  beneficiary.getBankAccount();
                 if(bankAccount!=null) {
-                    System.out.println("bankAccount.toXML() = " + bankAccount.toXML());
                     bankClientId = bankAccount.getBankClientId();
                     pageContext.setAttribute("bankClientId", bankClientId);
                     if(bankClientId > 0) {
@@ -73,11 +72,17 @@
         exception.printStackTrace();
     }
 
+    String contextPath = request.getContextPath();
+    String serverAddress = request.getServerName();
+    String scheme = request.getScheme();
+    serverAddress = scheme+"://"+serverAddress+"/"+contextPath+"agropay-persistence/resources/files/download/";
+    System.out.println("serverAddress ==> " + serverAddress);
 
     //change the format for transactions now
-    String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-    String nrcImageUrl = serverUrl + "/resources/files/download/" + farmerId + "/image/NRC";
-    String farmerImageUrl = serverUrl + "/resources/files/download/" + farmerId + "/image/FARMER";
+    String nrcImageUrl =  serverAddress+farmerId + "/image/NRC";
+    System.out.println("nrcImageUrl = " + nrcImageUrl);
+    String farmerImageUrl = serverAddress + farmerId + "/image/FARMER";
+    System.out.println("farmerImageUrl = " + farmerImageUrl);
 
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);

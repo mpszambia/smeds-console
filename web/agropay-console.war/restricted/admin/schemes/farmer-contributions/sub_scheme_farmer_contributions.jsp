@@ -136,19 +136,19 @@
             dhxLayoutCenter.cells("a").setText("Collection Centers");
             if(!dhxDistrictCollectionsGridView) {
                 dhxDistrictCollectionsGridView = dhxLayoutCenter.cells("a").attachGrid();
+                dhxDistrictCollectionsGridView.preventIECaching(true);
+                dhxDistrictCollectionsGridView.setHeader("Scheme,Terminal#,Location,Target,Deposits,Value,Bank");
+                dhxDistrictCollectionsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxDistrictCollectionsGridView.setSkin("dhx_skyblue");
+                dhxDistrictCollectionsGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
+                dhxDistrictCollectionsGridView.setColSorting("str,str,str,str,str,str,str");
+                dhxDistrictCollectionsGridView.setInitWidths("90,110,180,60,60,80,80");
+                dhxDistrictCollectionsGridView.setColAlign("left,center,left,right,right,right,center");
+                dhxDistrictCollectionsGridView.init();
+                dhxDistrictCollectionsGridView.attachEvent("onRowSelect", doOnRowSelected);
+                dhxDistrictCollectionsGridView.attachEvent("onXLS", collectionsDataLoadingStarted);
+                dhxDistrictCollectionsGridView.attachEvent("onXLE", collectionsDataLoadingEnded);
             }
-            dhxDistrictCollectionsGridView.preventIECaching(true);
-            dhxDistrictCollectionsGridView.setHeader("Scheme,Terminal#,Location,Target,Deposits,Value,Bank");
-            dhxDistrictCollectionsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxDistrictCollectionsGridView.setSkin("dhx_skyblue");
-            dhxDistrictCollectionsGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
-            dhxDistrictCollectionsGridView.setColSorting("str,str,str,str,str,str,str");
-            dhxDistrictCollectionsGridView.setInitWidths("90,110,180,60,60,80,80");
-            dhxDistrictCollectionsGridView.setColAlign("left,center,left,right,right,right,center");
-            dhxDistrictCollectionsGridView.init();
-            dhxDistrictCollectionsGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxDistrictCollectionsGridView.attachEvent("onXLS", collectionsDataLoadingStarted);
-            dhxDistrictCollectionsGridView.attachEvent("onXLE", collectionsDataLoadingEnded);
             dhxDistrictCollectionsGridView.clearAll();
             dhxDistrictCollectionsGridView.loadXML(centersUrl);
     }

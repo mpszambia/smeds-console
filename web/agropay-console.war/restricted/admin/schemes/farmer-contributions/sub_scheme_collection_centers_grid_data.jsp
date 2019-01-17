@@ -30,7 +30,7 @@
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
-    String posStart = request.getParameter("posStart");
+   /* String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
     }
@@ -38,7 +38,7 @@
     String count = request.getParameter("count");
     if (count == null) {
         count = "100";
-    }
+    }*/
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
@@ -83,13 +83,12 @@
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
-        if (posStart.equals("0")) {
-            statement = connection.createStatement();
-            resultSet = statement.executeQuery(sqlCount);
-            resultSet.next();
-            totalCount = resultSet.getString("cnt");
-            resultSet.close();
-        }
+
+        statement = connection.createStatement();
+        resultSet = statement.executeQuery(sqlCount);
+        resultSet.next();
+        totalCount = resultSet.getString("cnt");
+        resultSet.close();
         //add order by
         contributionsQuery +=   " GROUP BY locationName ";
         //and limit statements
@@ -105,7 +104,8 @@
         DepositStatus depositStatus = null;
         int farmerCount = 0;
         String img = null;
-        out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        //out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        out.println("<rows>");
         while (resultSet.next()) {
             locationId = resultSet.getLong("locationId");
             townId = resultSet.getLong("townId");
@@ -146,7 +146,6 @@
                 out.println("-");
                 out.println("</cell>");
                 out.println("</row>");
-                System.out.println("sub_scheme_collection_centers_grid_data.jsp==>locationId = " + locationId);
             }
         }
 

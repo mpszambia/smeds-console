@@ -76,13 +76,9 @@
     String serverAddress = request.getServerName();
     String scheme = request.getScheme();
     serverAddress = scheme+"://"+serverAddress+"/"+contextPath+"agropay-persistence/resources/files/download/";
-    System.out.println("serverAddress ==> " + serverAddress);
-
     //change the format for transactions now
     String nrcImageUrl =  serverAddress+farmerId + "/image/NRC";
-    System.out.println("nrcImageUrl = " + nrcImageUrl);
     String farmerImageUrl = serverAddress + farmerId + "/image/FARMER";
-    System.out.println("farmerImageUrl = " + farmerImageUrl);
 
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);

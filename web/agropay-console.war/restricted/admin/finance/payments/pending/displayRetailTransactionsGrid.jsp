@@ -246,7 +246,7 @@
         }
 
         var  payAllMasterCheckBoxChecked;
-        var checkBoxColumn = 10;
+
         function setupDealerTransactionsGrid() {
             dhxSchemeTransactionDataGrid.preventIECaching(true);
             dhxSchemeTransactionDataGrid.setHeader("&nbsp;,Receipt #,<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0_dis.gif" />'>,Terminal,Location,Total,Available,Buyer,NRC,Scheme,Time");
@@ -268,6 +268,7 @@
 
         }
 
+        var checkBoxColumn = 2;
         function schemeDataLoadingEnded(grid_obj) {
             var schemeColumn = 7;
             var spentColumn = 5;

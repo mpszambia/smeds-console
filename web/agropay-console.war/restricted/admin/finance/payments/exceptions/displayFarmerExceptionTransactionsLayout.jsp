@@ -140,7 +140,7 @@
             dhxFarmerTransactionsDataGridView.setSkin("dhx_skyblue");
             dhxFarmerTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro,edn,ro,ro,ro");
             dhxFarmerTransactionsDataGridView.setColSorting("na,str,str,str,str,str,str,date");
-            dhxFarmerTransactionsDataGridView.setInitWidths("20,100,140,150,160,100,60,240,120");
+            dhxFarmerTransactionsDataGridView.setInitWidths("20,100,120,120,160,90,60,240,120");
             dhxFarmerTransactionsDataGridView.setColAlign("left,left,left,left,left,left,left,left");
             dhxFarmerTransactionsDataGridView.enableAlterCss("even", "uneven");
             dhxFarmerTransactionsDataGridView.init();
@@ -187,7 +187,6 @@
             dhxTransactionLineItemsDataGrid.setColAlign("left,left,left,center,left,left,left,left");
             dhxTransactionLineItemsDataGrid.enableAlterCss("even","uneven");
             dhxTransactionLineItemsDataGrid.init();
-            dhxTransactionLineItemsDataGrid.attachEvent("onRowSelect", doOnFarmerTransactionSelected);
             dhxTransactionLineItemsDataGrid.attachEvent("onCheck", updateRetailTransactionLineItemStatus);
             dhxTransactionLineItemsDataGrid.attachEvent("onXLS", transactionDataLoadingStarted);
             dhxTransactionLineItemsDataGrid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);

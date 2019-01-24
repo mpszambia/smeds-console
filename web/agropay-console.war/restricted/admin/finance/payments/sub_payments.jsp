@@ -54,13 +54,14 @@
     <script type="text/javascript">
         var dhxTabbar;
         var dhxModuleLayout, dhxLayoutCenter,
-            dhxPendingTabLayout,dhxSettlementTabLayout,dhxVoucherTabLayout, dhxProcessedTabLayout, dhxHistoryTabLayout;
+            dhxPendingTabLayout,dhxSettlementTabLayout,dhxVoucherTabLayout, dhxProcessedTabLayout, dhxHistoryTabLayout,dhxExceptionsTabLayout;
 
         var pendingTransactions = "tab1";
         var voucherGeneration = "tab2";
         var voucherApproval = "tab3";
         var voucherPayments = "v";
         var paymentHistory = "tab5";
+        var exceptions = "tab6";
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
@@ -80,6 +81,7 @@
             dhxTabbar.addTab(voucherApproval, "Voucher Approval", "150px");
             dhxTabbar.addTab(voucherPayments, "Voucher Payments", "150px");
             dhxTabbar.addTab(paymentHistory, "Payment History", "150px");
+            dhxTabbar.addTab(exceptions, "Transaction Exceptions", "150px");
             /**
              * Setting layout for Pending Payment tab
              */
@@ -106,11 +108,17 @@
             setupPaymentHistoryTab(dhxHistoryTabLayout);
 
 
+            dhxExceptionsTabLayout = dhxTabbar.cells(exceptions).attachLayout("1C");
+            setupExceptionsTab(dhxExceptionsTabLayout);
+
+
 
             dhxTabbar.setTabActive(voucherPayments);
             dhxTabbar.setTabActive(voucherApproval);
             dhxTabbar.setTabActive(voucherGeneration);
             dhxTabbar.setTabActive(pendingTransactions);
+            dhxTabbar.setTabActive(paymentHistory);
+            dhxTabbar.setTabActive(exceptions);
 
             setActiveTab(dhxTabbar);
             dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
@@ -147,6 +155,12 @@
         }
 
 
+        function setupExceptionsTab(layout) {
+            layout.cells("a").hideHeader();
+            layout.cells("a").attachURL("<c:url value="exceptions/sub_exceptions.jsp?schemeId=6"/> ");
+        }
+
+
         function setActiveTab(tabbar) {
             //now let's see what the user was looking at last before we set the active
             var activeTab = '${cookie.LastViewedFinancePaymentsTab.value}';
@@ -161,6 +175,8 @@
                     tabbar.setTabActive(voucherPayments);
                 }else if (activeTab.indexOf(paymentHistory) > -1) {
                     tabbar.setTabActive(paymentHistory);
+                }else if (activeTab.indexOf(exceptions) > -1) {
+                    tabbar.setTabActive(exceptions);
                 }
             } else {
                 tabbar.setTabActive(pendingTransactions);

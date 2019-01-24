@@ -112,29 +112,29 @@
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        dhxTabbar.addTab(dashboardTab, "Finance Dashboard", "200px");
-        dhxTabbar.addTab(purchasesTab, "Commodity Purchases", "200px");
-        dhxTabbar.addTab(deliveryNotesTab, "Delivery Notes", "200px");
-        dhxTabbar.addTab(deliveryInvoicesTab, "Delivery Invoices", "200px");
-        dhxTabbar.addTab(inputSalesTab, "Input Sales", "200px");
+        //dhxTabbar.addTab(dashboardTab, "Finance Dashboard", "200px");
+        //dhxTabbar.addTab(purchasesTab, "Commodity Purchases", "200px");
+        //dhxTabbar.addTab(deliveryNotesTab, "Delivery Notes", "200px");
+        //dhxTabbar.addTab(deliveryInvoicesTab, "Delivery Invoices", "200px");
+        //dhxTabbar.addTab(inputSalesTab, "Input Sales", "200px");
         dhxTabbar.addTab(paymentsTab, "Payment Processing", "200px");
-        dhxTabbar.addTab(beneficiariesTab, "Registered Farmers", "200px");
+        //dhxTabbar.addTab(beneficiariesTab, "Registered Farmers", "200px");
 
-        setUpDashboardTab(dashboardTab, dhxTabbar);
-        setUpPurchasesTab(purchasesTab, dhxTabbar);
-        setUpDeliveryNotesTab(deliveryNotesTab, dhxTabbar);
-        setUpDeliveryInvoicesTab(deliveryInvoicesTab, dhxTabbar);
-        setupInputSalesTab(inputSalesTab, dhxTabbar);
-        setUpBeneficiariesTab(beneficiariesTab, dhxTabbar);
+        //setUpDashboardTab(dashboardTab, dhxTabbar);
+        //setUpPurchasesTab(purchasesTab, dhxTabbar);
+        //setUpDeliveryNotesTab(deliveryNotesTab, dhxTabbar);
+        //setUpDeliveryInvoicesTab(deliveryInvoicesTab, dhxTabbar);
+        //setupInputSalesTab(inputSalesTab, dhxTabbar);
+        //setUpBeneficiariesTab(beneficiariesTab, dhxTabbar);
         setUpPaymentsTab(paymentsTab, dhxTabbar);
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive(dashboardTab);
-        dhxTabbar.setTabActive(purchasesTab);
-        dhxTabbar.setTabActive(inputSalesTab);
-        dhxTabbar.setTabActive(deliveryNotesTab);
-        dhxTabbar.setTabActive(deliveryInvoicesTab);
-        dhxTabbar.setTabActive(beneficiariesTab);
+        //dhxTabbar.setTabActive(dashboardTab);
+        //dhxTabbar.setTabActive(purchasesTab);
+        //dhxTabbar.setTabActive(inputSalesTab);
+        //dhxTabbar.setTabActive(deliveryNotesTab);
+        //dhxTabbar.setTabActive(deliveryInvoicesTab);
+        //dhxTabbar.setTabActive(beneficiariesTab);
         dhxTabbar.setTabActive(paymentsTab);
         setActiveTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect", setActiveTabCookie);

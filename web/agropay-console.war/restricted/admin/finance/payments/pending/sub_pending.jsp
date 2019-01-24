@@ -85,7 +85,7 @@
         function handleEnter(itemId) {
             if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
-                loadPaymentSchedulesGrid(searchValue);
+                loadPaymentSchedulesGrid("-1",searchValue);
             }
         }
 
@@ -98,7 +98,7 @@
             if (buttonId === 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                loadPaymentSchedulesGrid(-1,searchValue);
+                loadPaymentSchedulesGrid("-1",searchValue);
                 loadNoContext();
             }
         }

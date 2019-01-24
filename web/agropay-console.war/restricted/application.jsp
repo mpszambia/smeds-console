@@ -75,10 +75,7 @@
         var dhxTabbar;
         var dhxAdminApplicationTab, dhxSOMApplicationTab, dhxFSMApplicationTab, dhxISMApplicationTab,
             dhxCTMApplicationTab;
-        var registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            registeredVehicleLayout, applicationLayout, schemeOperatorCell, adminCell, fsmCell, ctmCell, ismCell,
-            foldersCell, topCell,
+        var applicationLayout, schemeOperatorCell, adminCell, fsmCell, ctmCell, ismCell, topCell,
             titleCell, loadedSOMApplications, loadedCTMApplications, loadedISMApplications, loadedAdminApplications,
             loadedFSMApplications;
 
@@ -323,8 +320,7 @@
         }
 
         function setActiveTabCookie(tabId, lastId) {
-            var cookieEntry = 'LastViewedApplicationTab=' + tabId + '; expires=${cookieExpiry}; path=/';
-            document.cookie = cookieEntry;
+            document.cookie = 'LastViewedApplicationTab=' + tabId + '; expires=${cookieExpiry}; path=/';
             return true;
         }
 
@@ -351,7 +347,7 @@
     </script>
 </head>
 <body onload="doOnLoad();">
-Welcome to ${applicationName} ${version}. Your browser's security settings have restricted this page from display
+Welcome to ${applicationName} ${version}. Your browser's security settings have restricted this page from displaying
 correctly.
 Please check with your system administrator for help on resolving this issue.
 </body>

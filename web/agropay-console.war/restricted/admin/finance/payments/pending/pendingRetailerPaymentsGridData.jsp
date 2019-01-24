@@ -63,7 +63,7 @@
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if(searchValue.length()>0) {
-            paymentScheduleQuery += " AND ( retailer LIKE '%" + searchValue + "%' ) ";
+            paymentScheduleQuery += " AND ( organizationName LIKE '%" + searchValue + "%' ) ";
         }
         paymentScheduleQuery +=    " GROUP BY retailer ORDER BY tranx DESC  ";
         // if this is the first query - get total number of records in the query result
@@ -82,6 +82,7 @@
         paymentScheduleQuery += " LIMIT " + posStart + "," + count;
         // Execute the query
         statement = connection.createStatement();
+        System.out.println("paymentScheduleQuery = " + paymentScheduleQuery);
         resultSet = statement.executeQuery(paymentScheduleQuery);
 
 

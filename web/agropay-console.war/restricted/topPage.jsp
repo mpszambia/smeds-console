@@ -68,7 +68,7 @@
                 isLoad = !isLoad;
                 parent.setSearchBar(isLoad);
             }
-            else if (setBy == "passwordSwitch") {
+            else if (setBy === "passwordSwitch") {
                 isLoad = !isLoad;
                 parent.setSearchBar(isLoad);
             }
@@ -90,9 +90,9 @@
             for (i = 0; i < checkStr.length; i++) {
                 ch = checkStr.charAt(i);
                 for (j = 0; j < checkOK.length; j++)
-                    if (ch == checkOK.charAt(j))
+                    if (ch === checkOK.charAt(j))
                         break;
-                if (j == checkOK.length) {
+                if (j === checkOK.length) {
                     allValid = false;
                     break;
                 }
@@ -107,18 +107,18 @@
             var b = pwd2.value;
 
             var failed = false;
-            if (a != b) {
+            if (a !== b) {
                 alertDlg(alertPath, 'dvuExclamation', 'Passwords do not match, please re-enter!', 190, 100, 'dvuOKOnly');
                 pwd2.focus();
                 failed = true;
             } else {
-                if (a == "") {
+                if (a === "") {
                     alertDlg(alertPath, 'dvuExclamation', 'You must enter a password!', 190, 100, 'dvuOKOnly');
                     pwd.focus();
                     failed = true;
                 }
                 else {
-                    if (a.length < 6 || checkAlphaNum(a) == false) {
+                    if (a.length < 6 || checkAlphaNum(a) === false) {
                         alertDlg(alertPath, 'dvuExclamation', 'Password must be at least 6 characters in length and contain only alpha-numeric characters!', 225, 150, 'dvuOKOnly')
                         pwd.focus();
                         failed = true;
@@ -137,7 +137,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     refreshMainApp();
                 }
             };

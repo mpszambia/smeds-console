@@ -193,6 +193,8 @@
 
         }
 
+        function transactionDataLoadingStarted(grid_obj) {
+        }
         function transactionLineItemDataLoadingEnded(grid_obj) {
             var statusColumn = 2;
             var checkBoxColumn = 3;
@@ -212,12 +214,6 @@
             });
 
         }
-
-        function transactionDataLoadingStarted(grid_obj) {
-        }
-
-
-
 
         function doOnFarmerTransactionSelected(rowID, cellInd) {
             currentTransactionId = rowID;

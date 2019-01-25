@@ -82,7 +82,6 @@
         paymentScheduleQuery += " LIMIT " + posStart + "," + count;
         // Execute the query
         statement = connection.createStatement();
-        System.out.println("paymentScheduleQuery = " + paymentScheduleQuery);
         resultSet = statement.executeQuery(paymentScheduleQuery);
 
 
@@ -96,8 +95,6 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-
-
 
             organizationId = resultSet.getLong("organizationId");
             organizationName = resultSet.getString("retailer");

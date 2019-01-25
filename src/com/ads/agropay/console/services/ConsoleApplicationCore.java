@@ -157,6 +157,14 @@ public class ConsoleApplicationCore {
 
     }
 
+    public String generateApplicationExternalAddress(HttpServletRequest request){
+        String contextPath = request.getContextPath();
+        String serverAddress = request.getServerName();
+        String scheme = request.getScheme();
+        serverAddress = scheme+"://"+serverAddress+"/"+contextPath+"agropay-persistence";
+        return serverAddress;
+    }
+
     public ProductionAssetResource getProductionAssetResource() {
         return productionAssetResource;
     }

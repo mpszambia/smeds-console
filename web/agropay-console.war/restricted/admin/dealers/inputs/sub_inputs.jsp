@@ -1,4 +1,6 @@
-<%--
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.FileResource" %>
+<%@ page import="com.ads.agropay.persistence.views.AgroDealer" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Sep 28, 2012
@@ -8,6 +10,13 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="util" uri="mps-util" %>
+
+<%
+    AgroDealer agroDealer = (AgroDealer) session.getAttribute(AgroDealer.class.getName());
+    String serverUrl = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    String pdfUrl = serverUrl + FileResource.URI+"/scheme-retail-sales-report/pdf/"+agroDealer.getOrganizationId()+"/"+6;
+    pageContext.setAttribute("pdfUrl", pdfUrl);
+%>
 
 <util:noCache/>
 <html>
@@ -47,33 +56,27 @@
             dhxToolbar.setSkin(appSkin);
             setupModuleToolBar(dhxToolbar);
 
-            dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+            dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
             dhxLayoutCenter.cells("a").hideHeader();
-            dhxLayoutCenter.cells("b").hideHeader();
-            dhxLayoutCenter.cells("a").setWidth(700);
 
-            setupBankConfirmationListGrid();
+            setupInputSalesListGrid();
             loadNoContext();
 
         }
 
-        function setupBankConfirmationListGrid() {
-            dhxLayoutCenter.cells("a").setText("Current Bank Confirmation Lists");
+        function setupInputSalesListGrid() {
+            dhxLayoutCenter.cells("a").setText("Current Retail Sales");
             dhxLayoutCenter.cells("a").showHeader();
-            populateBCLGrid(searchValue);
+            populateRetailsTransactionsGrid(searchValue);
 
         }
 
-        function loadNoContext() {
-            var contextUrl = '<c:url value="noContext.jsp?moduleIcon=${param.moduleIcon}"/> ';
-            dhxLayoutCenter.cells("b").attachURL(contextUrl);
-        }
 
         function setupModuleToolBar(toolbar) {
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
 
-            toolbar.addButton('btnNew', 1, "New Bank Confirmation", "delivery_list-new.png", "delivery_list-new.png");
-            toolbar.setItemToolTip('btnNew', 'Create a new bank confirmation list');
+            toolbar.addButton("btnPrint", 0, "&nbsp;Print", "printer.png", "printer.png");
+            toolbar.setItemToolTip('btnPrint', 'Print retail report');
             toolbar.addSeparator("sep1", 1);
             toolbar.addButton('btnSearch', 2, "", "view.png", "view.png");
             toolbar.disableItem("btnSearch");
@@ -88,49 +91,54 @@
         }
 
         function handleEnter(itemId) {
-            if (itemId == 'searchText') {
+            if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
-
-                populateBCLGrid(searchValue);
+                populateRetailsTransactionsGrid(searchValue);
             }
         }
 
-        function populateBCLGrid(searchValue) {
+        function populateRetailsTransactionsGrid(searchValue) {
             moduleProgressOn();
-            var gridUrl = "<c:url value="displayBankConfirmationListGrid.jsp"/>?searchValue=" + searchValue;
+            var gridUrl = "<c:url value="retailTransactionsListGrid.jsp"/>?searchValue=" + searchValue;
             dhxLayoutCenter.cells("a").attachURL(gridUrl);
             moduleProgressOff();
         }
 
-        function displayBankConfirmationList(satelliteId) {
-            alert("displayBankConfirmationList");
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=free&satelliteId=' + satelliteId);
-        }
+
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRefresh') {
+            if (buttonId === 'btnRefresh') {
                 searchValue = '';
                 dhxToolbar.setValue('searchText', '');
-                populateBCLGrid(searchValue);
+                populateRetailsTransactionsGrid(searchValue);
                 loadNoContext();
+            }else if (buttonId === 'btnPrint') {
+                printRetailReport();
             }
-            else if (buttonId == 'btnNew') {
-                createNewBankConfirmationList();
-            }
+        }
+        function printRetailReport() {
+            moduleProgressOn();
+            var dhxWindow = new dhtmlXWindows();
+            var targetUrl = '${pdfUrl}';
+            var title = 'Print Retail Sales Report';
+
+            var width = screen.availWidth * 0.5;
+            var height = screen.availHeight * 0.5;
+
+            var dhxWin = dhxWindow.createWindow("newWindow", 100, 20, width, height);
+            dhxWin.setText(title);
+            dhxWin.button("close").show();
+            dhxWin.button("park").hide();
+            dhxWin.denyResize();
+            dhxWin.attachURL(targetUrl);
+            moduleProgressOff();
         }
 
-        function createNewBankConfirmationList() {
-            var createForm = '<c:url value="createBankConfirmationList.jsp"/> ';
-            dhxLayoutCenter.cells("b").attachURL(createForm);
-            refreshBCLGrid();
-        }
 
-        function displayExistingBankConfirmationList(bclId) {
-            dhxLayoutCenter.cells("b").attachURL('<c:url value="retrieveProduceReceiptRecords.jsp"/>?state=committed&bclId=' + bclId);
-        }
+
 
         function refreshBCLGrid() {
-            populateBCLGrid('');
+            populateRetailsTransactionsGrid('');
         }
 
         function moduleProgressOn() {

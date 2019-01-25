@@ -28,28 +28,31 @@
 <script type="text/javascript">
 
     var dhxDataGridView;
-    var organizationType, searchValue;
-    var districtColumn = 3;
+    var searchValue;
+    var displayRows = 1000;
+    var brickCount = 20;
+
 
     function setupAgroDealersGrid() {
         var qString;
-        organizationType = "${param.organizationType}";
         searchValue = "${param.searchValue}";
 
-        if (organizationType == null || organizationType == "") {
-            qString = "<c:url value="sub_dealers_grid_data.jsp"/>?searching=false";
+        if (searchValue == null || searchValue === "") {
+            qString = "<c:url value="sub_dealers_grid_data.jsp"/>?count="+displayRows+"&searching=false";
         } else {
-            qString = "<c:url value="sub_dealers_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&organizationType=" + organizationType;
+            qString = "<c:url value="sub_dealers_grid_data.jsp"/>?count="+displayRows+"&searching=true&searchValue=" + searchValue;
         }
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.setHeader("");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setHeader("#,&nbsp;,Name,District,Town");
-        dhxDataGridView.setColTypes("ro,img,ro,ro,ro");
-        dhxDataGridView.setInitWidths("30,20,240,110,*");
-        dhxDataGridView.setColAlign("left,center,left,left,left");
-        dhxDataGridView.setColSorting("str,str,str,str");
+        dhxDataGridView.setHeader("&nbsp;,Name,Outlet,District,On-boarded");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
+        dhxDataGridView.setInitWidths("20,300,150,100,100");
+        dhxDataGridView.setColAlign("center,left,left,left,left");
+        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
+        dhxDataGridView.setColSorting("na,str,str,str");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -64,8 +67,25 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxDataGridView.groupBy(districtColumn); //district
-        dhxDataGridView.collapseAllGroups(districtColumn); //district
+        var outletColumn = 2;
+        var districtColumn = 3;
+        var nameColumn = 1;
+        var outletCell = null;
+        var districtCell = null;
+        var nameCell = null;
+        grid_obj.forEachRow(function(id) {
+            outletCell = grid_obj.cells(id, outletColumn);
+            nameCell = grid_obj.cells(id, nameColumn);
+            if(outletCell.getValue()==='-'){
+                nameCell.setTextColor('#ff0000');
+            }
+            districtCell = grid_obj.cells(id, districtColumn);
+            if(districtCell.getValue()==='-'){
+                nameCell.setTextColor('#ff0000');
+            }
+
+        });
+
         parent.moduleProgressOff();
     }
 

@@ -15,12 +15,11 @@
     String id = request.getParameter("invoiceId");
     long invoiceId = Long.parseLong(id);
     Invoice invoice = ConsoleApplicationCore.getInstance().getInvoiceResource().getInvoiceById(invoiceId).getPayload();
-    System.out.println("invoice.toXML() ==> " + invoice.toXML());
+
     session.setAttribute(Invoice.class.getName(),invoice);
     String unit = "";
 
     String serverUrl = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-
     String pdfUrl = serverUrl +FileResource.URI+"/delivery-invoice/pdf/" + invoiceId;
     pageContext.setAttribute("invoice", invoice);
     pageContext.setAttribute("transferValue", CurrencyFormatter.format(invoice.getInvoiceValue(),true));

@@ -1,7 +1,9 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="com.ads.agropay.persistence.views.AgroDealer" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 
@@ -10,15 +12,23 @@
 <%
     String longitude = "0";
     String latitude = "0";
-    Long agroDealerId = Long.valueOf(request.getParameter("agroDealerId"));
-    AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
+    AgroDealer agroDealer = (AgroDealer) session.getAttribute(AgroDealer.class.getName());
+    LocationResource locationResource = ConsoleApplicationCore.getInstance().getLocationResource();
+    Location headOffice = null;
+    List<Location> locationList = locationResource.getOrganizationLocations(agroDealer.getOrganizationId()).getPayload().getValues();
+    for (Location location : locationList) {
+        if (location.getLocationType() == LocationType.HEAD_OFFICE) {
+            headOffice = location;
+            break;
+        }
+    }
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
-    Location location = agroDealer.getHeadOffice();
-    if(location!=null) {
-        longitude = location.getLongitude();
-        latitude = location.getLatitude();
+    if(headOffice!=null) {
+        longitude = headOffice.getLongitude();
+        latitude = headOffice.getLatitude();
     }
     pageContext.setAttribute("agroDealer", agroDealer);
+    pageContext.setAttribute("headOffice", headOffice);
     pageContext.setAttribute("widgetWidth", 100);
     pageContext.setAttribute("towns", towns);
     pageContext.setAttribute("longitude", longitude);
@@ -163,7 +173,7 @@
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         moduleProgressOff();
                         var response = ajaxRequest.responseText;
                         response = response.trim();
@@ -171,7 +181,7 @@
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === '0') {
                                 //update successful, refresh satellite grid
                                 reloadMe(agroDealerId);
                             }else{
@@ -206,14 +216,14 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === '0') {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");
@@ -398,7 +408,7 @@
                     </td>
                 </tr>
                 <c:choose>
-                    <c:when test="${agroDealer.headOffice.valid}">
+                    <c:when test="${headOffice.active}">
                         <tr>
                             <td style="width: 20px;"></td>
                             <td style="width: 15%;">
@@ -406,7 +416,7 @@
                                    onclick="enableFieldEditing('headOffice.street')"
                                    title="Click here to edit the location street">Street:</a></td>
                             <td id="headOffice.streetHtml">
-                                    ${agroDealer.headOffice.street}
+                                    ${headOffice.street}
                             </td>
                             <td>
                                 <input style="display: none;"
@@ -417,7 +427,7 @@
                                        type="text"
                                        name="headOffice.street"
                                        id="headOffice.street"
-                                       value="${agroDealer.headOffice.street}" size="50">
+                                       value="${headOffice.street}" size="50">
                             </td>
                         </tr>
                         <tr>
@@ -427,7 +437,7 @@
                                    onclick="enableFieldEditing('townId')"
                                    title="Click here to select the agro-dealer's town">Town:</a></td>
                             <td id="townIdHtml">
-                                    ${agroDealer.headOffice.townName}
+                                    ${headOffice.townName}
                             </td>
                             <td>
                                 <select style="display: none;"
@@ -438,7 +448,7 @@
                                     <option value="-1">Select Town</option>
                                     <c:forEach items="${towns}" var="town">
                                         <c:set var="selected" value=""/>
-                                        <c:if test="${town.townId==agroDealer.headOffice.townId}">
+                                        <c:if test="${town.townId==headOffice.townId}">
                                             <c:set var="selected" value="SELECTED"/>
                                         </c:if>
                                         <option value="${town.townId}" ${selected}>${town.townName}</option>

@@ -35,7 +35,6 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_dealers_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_dealers_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -70,7 +69,7 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        var width = screen.availWidth/2;
+        var width = screen.availWidth*0.4;
         layout.cells("a").setWidth(width);
         var url = '<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>';
         layout.cells("b").attachURL(url);
@@ -140,9 +139,9 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchOrders(searchValue);
+            searchAgroDealers(searchValue);
         }
     }
 
@@ -150,11 +149,9 @@
      *
      * @param searchValue
      */
-    function searchOrders(searchValue) {
+    function searchAgroDealers(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
+        var url = gridUrl + "?searchValue=" + searchValue;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -178,7 +175,7 @@
             {
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
-                searchOrders(searchValue);
+                searchAgroDealers(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;

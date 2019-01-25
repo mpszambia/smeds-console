@@ -11,6 +11,7 @@
     AgroDealer agroDealer = ConsoleApplicationCore.getInstance().getAgroDealerResource().getAgroDealerById(agroDealerId).getPayload();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
 
+    session.setAttribute(AgroDealer.class.getName(),agroDealer);
     pageContext.setAttribute("agroDealer", agroDealer);
     pageContext.setAttribute("widgetWidth", 47);
     pageContext.setAttribute("towns", towns);
@@ -95,6 +96,14 @@
     var branchRecordsPerPage = 200;
     var branchPagesToDisplay = 10;
 
+    var detailsTab = "detailsTab";
+    var dashboardTab = "dashboardTab";
+    var linkagesTab = "linkagesTab";
+    var monitoringTab = "monitoringTab";
+    var purchasingTab = "purchasingTab";
+    var inputSalesTab = "inputSalesTab";
+    var beneficiariesTab = "beneficiariesTab";
+
     function doOnLoad() {
         applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
         moduleProgressOn();
@@ -106,31 +115,31 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Dealer Details", "120px");
-        dhxTabbar.addTab("dashboardTab", "Dashboard", "120px");
-        dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
-        dhxTabbar.addTab("monitoringTab", "Scorecard", "120px");
-        dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");
-        dhxTabbar.addTab("farmerPaymentsTab", "Input Sales", "120px");
-        dhxTabbar.addTab("beneficiariesTab", "Affiliated Farmers", "130px");
+        dhxTabbar.addTab(detailsTab, "Dealer Details", "120px");
+        dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");
+        //dhxTabbar.addTab(linkagesTab, "Linkages", "120px");
+        //dhxTabbar.addTab(monitoringTab, "Scorecard", "120px");
+        dhxTabbar.addTab(purchasingTab, "Commodity Purchases", "130px");
+        dhxTabbar.addTab(inputSalesTab, "Input Sales", "120px");
+        dhxTabbar.addTab(beneficiariesTab, "Affiliated Farmers", "130px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        setUpDetailsTab('detailsTab',dhxTabbar);
-        setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpLinkagesTab('linkagesTab',dhxTabbar);
-        setUpScoreCardTab('monitoringTab',dhxTabbar);
-        setUpPurchasingTab('purchasingTab',dhxTabbar);
-        setUpDisbursementsTab('farmerPaymentsTab',dhxTabbar);
-        setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);
+        setUpDetailsTab(detailsTab,dhxTabbar);
+        setUpDashboardTab(dashboardTab,dhxTabbar);
+        //setUpLinkagesTab(linkagesTab,dhxTabbar);
+        //setUpScoreCardTab(monitoringTab,dhxTabbar);
+        setUpPurchasingTab(purchasingTab,dhxTabbar);
+        setUpInputSalesTab(inputSalesTab,dhxTabbar);
+        setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive('detailsTab');
-        dhxTabbar.setTabActive('dashboardTab');
-        dhxTabbar.setTabActive('linkagesTab');
-        dhxTabbar.setTabActive('monitoringTab');
-        dhxTabbar.setTabActive('farmerPaymentsTab');
-        dhxTabbar.setTabActive('beneficiariesTab');
-        dhxTabbar.setTabActive('purchasingTab');
+        dhxTabbar.setTabActive(detailsTab);
+        dhxTabbar.setTabActive(dashboardTab);
+        //dhxTabbar.setTabActive(linkagesTab);
+        //dhxTabbar.setTabActive(monitoringTab);
+        dhxTabbar.setTabActive(inputSalesTab);
+        dhxTabbar.setTabActive(beneficiariesTab);
+        dhxTabbar.setTabActive(purchasingTab);
 
         setLastViewedTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -142,32 +151,31 @@
         //now let's see what the user was looking at last before we set the active
         var activeTab =  '${cookie.LastViewedDealerProfileTab.value}';
         if(activeTab){
-            if(activeTab.indexOf('detailsTab')>-1){
-                tabbar.setTabActive('detailsTab');
-            }else if(activeTab.indexOf('dashboardTab')>-1){
-                tabbar.setTabActive('dashboardTab');
-            }else if(activeTab.indexOf('linkagesTab')>-1){
-                tabbar.setTabActive('linkagesTab');
-            }else if(activeTab.indexOf('monitoringTab')>-1){
-                tabbar.setTabActive('monitoringTab');
-            }else if(activeTab.indexOf('farmerPaymentsTab')>-1){
-                tabbar.setTabActive('farmerPaymentsTab');
-            }else if(activeTab.indexOf('beneficiariesTab')>-1){
-                tabbar.setTabActive('beneficiariesTab');
-            }else if(activeTab.indexOf('purchasingTab')>-1){
-                tabbar.setTabActive('purchasingTab');
+            if(activeTab.indexOf(detailsTab)>-1){
+                tabbar.setTabActive(detailsTab);
+            }else if(activeTab.indexOf(dashboardTab)>-1){
+                tabbar.setTabActive(dashboardTab);
+            }else if(activeTab.indexOf(linkagesTab)>-1){
+                tabbar.setTabActive(linkagesTab);
+            }else if(activeTab.indexOf(monitoringTab)>-1){
+                tabbar.setTabActive(monitoringTab);
+            }else if(activeTab.indexOf(inputSalesTab)>-1){
+                tabbar.setTabActive(inputSalesTab);
+            }else if(activeTab.indexOf(beneficiariesTab)>-1){
+                tabbar.setTabActive(beneficiariesTab);
+            }else if(activeTab.indexOf(purchasingTab)>-1){
+                tabbar.setTabActive(purchasingTab);
             }else{
-                tabbar.setTabActive('detailsTab');
+                tabbar.setTabActive(detailsTab);
             }
         }else{
-            tabbar.setTabActive('detailsTab');
+            tabbar.setTabActive(detailsTab);
         }
         return true;
     }
 
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedDealerProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
+        document.cookie = 'LastViewedDealerProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 
@@ -207,11 +215,11 @@
 
     }
 
-    function setUpDisbursementsTab(name,tabbar) {
+    function setUpInputSalesTab(name,tabbar) {
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="disbursements/sub_confirmations.jsp?moduleIcon=people_recipient.png"/>");
+        purchasingCell.attachURL("<c:url value="inputs/sub_inputs.jsp?moduleIcon=people_recipient.png"/>");
     }
 
     function setUpBeneficiariesTab(name,tabbar) {

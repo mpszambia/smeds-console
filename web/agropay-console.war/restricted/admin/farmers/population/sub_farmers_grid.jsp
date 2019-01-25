@@ -54,7 +54,7 @@
     var filterOn;
     var filterText;
     var mode = true;
-    var displayRows = 100;
+    var displayRows = 1000;
     var brickCount = 20;
     var townColumn = 6;
 
@@ -76,7 +76,7 @@
         dhxDataGridView.setColSorting("na,str,str,str,str,str,date,int");
         dhxDataGridView.setInitWidths("30,130,60,100,120,90,130,50");
         dhxDataGridView.setColAlign("center,left,center,left,left,left,left,center");
-        dhxDataGridView.enablePaging(true, 1000, 200, "pagingArea", true, "infoArea");
+        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

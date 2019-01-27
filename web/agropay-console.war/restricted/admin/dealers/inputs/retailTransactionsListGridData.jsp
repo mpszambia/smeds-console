@@ -58,6 +58,7 @@
                 " FROM retail_transactions rt, locations l, organizations o " +
                 " WHERE rt.`locationId` = l.`locationId` " +
                 " AND o.`organizationId` = l.`parentOrganizationId` " +
+                //" AND rt.status  <>  '" +GlobalTransactionStatus.VOIDED.getStatus()+"'"+
                 " AND o.`organizationId` = "+agroDealerId ;
 
 

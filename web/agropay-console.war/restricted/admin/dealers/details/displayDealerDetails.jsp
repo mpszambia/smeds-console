@@ -8,6 +8,7 @@
 <%@ page contentType="text/html" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <%
     String longitude = "0";
@@ -371,42 +372,6 @@
                                value="${agroDealer.pointOfContactEmail}" size="50">
                     </td>
                 </tr>
-                <tr>
-                    <td style="width: 20px;"></td>
-                    <td style="width: 15%;" ><label for="storageCapacity">
-                        <a style="cursor:hand;" onclick="enableFieldEditing('storageCapacity')"
-                           title="Click here to edit the location code">Storage Capacity:</a></label></td>
-                    <td id="storageCapacityHtml">${agroDealer.storageCapacity}</td>
-                    <td>
-                        <input style="display: none;"
-                               onblur="saveFieldValue(this);"
-                               onkeypress="saveFieldOnEnter(event);"
-                               class="textfield_effect"
-                               onfocus="highlight(event);"
-                               type="text"
-                               name="storageCapacity"
-                               id="storageCapacity"
-                               value="${agroDealer.storageCapacity}" size="50">
-                    </td>
-                </tr>
-                <tr>
-                    <td style="width: 20px;"></td>
-                    <td style="width: 15%;" ><label for="turnOver">
-                        <a style="cursor:hand;" onclick="enableFieldEditing('turnOver')"
-                           title="Click here to edit the turnover">Turnover:</a></label></td>
-                    <td id="turnOverHtml">${agroDealer.turnOver}</td>
-                    <td>
-                        <input style="display: none;"
-                               onblur="saveFieldValue(this);"
-                               onkeypress="saveFieldOnEnter(event);"
-                               class="textfield_effect"
-                               onfocus="highlight(event);"
-                               type="text"
-                               name="turnOver"
-                               id="turnOver"
-                               value="${agroDealer.turnOver}" size="50">
-                    </td>
-                </tr>
                 <c:choose>
                     <c:when test="${headOffice.active}">
                         <tr>
@@ -467,6 +432,68 @@
                         </tr>
                     </c:otherwise>
                 </c:choose>
+                <tr>
+                    <td colspan="4">
+                        <hr width="100%" size="1" style="color:#1bb00b;" align="center">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td style="width: 15%;" ><label for="storageCapacity">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('storageCapacity')"
+                           title="Click here to edit the location code">Storage Capacity:</a></label></td>
+                    <td id="storageCapacityHtml">${agroDealer.storageCapacity}</td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               class="textfield_effect"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="storageCapacity"
+                               id="storageCapacity"
+                               value="${agroDealer.storageCapacity}" size="50">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td style="width: 15%;" ><label for="salesTurnOver">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('salesTurnOver')"
+                           title="Click here to view the sales turnover">Sales Turnover:</a></label></td>
+                    <td id="salesTurnOverHtml">K<fmt:formatNumber value="${agroDealer.turnOver}"/></td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               class="textfield_effect"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="salesTurnOver"
+                               id="salesTurnOver"
+                               value="${agroDealer.turnOver}" size="50">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="width: 20px;"></td>
+                    <td style="width: 15%;" ><label for="purchasesTurnOver">
+                        <a style="cursor:hand;" onclick="enableFieldEditing('purchasesTurnOver')"
+                           title="Click here to edit the turnover">Commodity Purchases Value:</a></label></td>
+                    <td id="purchasesTurnOverHtml">${agroDealer.purchasesValue}</td>
+                    <td>
+                        <input style="display: none;"
+                               onblur="saveFieldValue(this);"
+                               onkeypress="saveFieldOnEnter(event);"
+                               class="textfield_effect"
+                               onfocus="highlight(event);"
+                               type="text"
+                               name="purchasesTurnOver"
+                               id="purchasesTurnOver"
+                               value="${agroDealer.purchasesValue}" size="50">
+                    </td>
+                </tr>
+                
+
             </table>
         </td>
     </tr>

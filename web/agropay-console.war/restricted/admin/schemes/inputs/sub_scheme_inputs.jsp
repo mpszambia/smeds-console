@@ -87,7 +87,6 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupSchemeInputsGrid(true);
-        setupSchemeInputsGrid(true);
         return true;
     }
 
@@ -97,7 +96,6 @@
 
 
     function refreshGrids() {
-        setupSchemeInputsGrid(false);
         setupSchemeInputsGrid(false);
     }
 
@@ -128,16 +126,16 @@
 
         if (initialize) {
 
-            dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Registered Inputs");
-            dhxProductsDataGridView = dhxLayoutCenter.cells("b").attachGrid();
+            dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Registered Inputs");
+            dhxProductsDataGridView = dhxLayoutCenter.cells("a").attachGrid();
             dhxProductsDataGridView.preventIECaching(true);
-            dhxProductsDataGridView.setHeader("&nbsp;,Contract,Product Name,Product Type,Distributor,Unit Price,Scheme Price");
+            dhxProductsDataGridView.setHeader("&nbsp;,Product Name,Type,Distributor,Unit Price,Scheme Price");
             dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsDataGridView.setSkin("dhx_skyblue");
-            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxProductsDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxProductsDataGridView.setInitWidths("20,150,150,80,225,80,*");
-            dhxProductsDataGridView.setColAlign("center,left,left,left,left,left,left");
+            dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+            dhxProductsDataGridView.setColSorting("na,str,str,str,str,str");
+            dhxProductsDataGridView.setInitWidths("20,150,80,225,80,*");
+            dhxProductsDataGridView.setColAlign("center,left,left,left,left,left");
             dhxProductsDataGridView.init();
             dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);

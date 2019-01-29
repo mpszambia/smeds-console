@@ -45,34 +45,17 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String schemeContractsInputsQuery = "";
 
-        if (schemeRegisteredInputs) {
+        schemeContractsInputsQuery = " SELECT inp.*, si.schemeCost, o.organizationCode,c.contractId,c.contractNumber, o.organizationName, it.typeName AS typeOfInput " +
+                " FROM contract_inputs ci, scheme_contracts sc,scheme_inputs si, inputs inp, input_types it, organizations o, contracts c " +
+                " WHERE ci.contractId = sc.contractId " +
+                " AND sc.contractId = ci.contractId " +
+                " AND inp.inputId = ci.inputId " +
+                " AND si.schemeId = sc.schemeId " +
+                " AND o.organizationId = c.contractorId " +
+                " AND it.typeId = inp.inputType  " +
+                " AND c.contractId = sc.contractId " +
+                " AND sc.schemeId =  " + schemeId;
 
-            schemeContractsInputsQuery = " SELECT inp.*, si.schemeCost, o.organizationCode,c.contractId,c.contractNumber, o.organizationName, it.typeName AS typeOfInput " +
-                    " FROM contract_inputs ci, scheme_contracts sc,scheme_inputs si, inputs inp, input_types it, organizations o, contracts c " +
-                    " WHERE ci.contractId = sc.contractId " +
-                    " AND sc.contractId = ci.contractId " +
-                    " AND inp.inputId = ci.inputId " +
-                    " AND si.schemeId = sc.schemeId " +
-                    " AND o.organizationId = c.contractorId " +
-                    " AND it.typeId = inp.inputType  " +
-                    " AND c.contractId = sc.contractId " +
-                    " AND sc.schemeId =  " + schemeId;
-        } else {
-
-            schemeContractsInputsQuery = " SELECT ip.*, o.organizationCode,c.contractId,o.organizationName, pt.typeName AS typeOfInput " +
-                    " FROM scheme_contracts sc, schemes s, contracts c, organizations o,input_types pt, inputs ip, inputs_catalog ic  " +
-                    " WHERE sc.schemeId = s.schemeId " +
-                    " AND pt.typeId = ip.inputType " +
-                    " AND ip.inputId NOT IN (SELECT ci.inputId FROM contract_inputs ci, scheme_contracts sc " +
-                    " WHERE ci.contractId = sc.contractId " +
-                    " AND sc.schemeId = " + schemeId + ")    " +
-                    " AND c.contractId = sc.contractId " +
-                    " AND ip.inputId = ic.inputId " +
-                    " AND ic.distributorId = c.contractorId " +
-                    " AND c.contractorId = o.organizationId " +
-                    " AND s.schemeId = " + schemeId;
-
-        }
         String userConstraint = "";
         schemeContractsInputsQuery += userConstraint;
 

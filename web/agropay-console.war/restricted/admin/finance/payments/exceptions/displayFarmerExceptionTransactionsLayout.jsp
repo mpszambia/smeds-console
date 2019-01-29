@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%--
   Created by IntelliJ IDEA.
   User: david.mulenga
@@ -25,6 +26,8 @@
     pageContext.setAttribute("VOIDED", GlobalTransactionStatus.VOIDED.getStatus());
     pageContext.setAttribute("PENDING", GlobalTransactionStatus.PENDING.getStatus());
     pageContext.setAttribute("schemeLimit", scheme.getCreditAmount());
+    pageContext.setAttribute("inputType", ProductType.INPUT);
+    pageContext.setAttribute("serviceType", ProductType.SERVICE);
 
 %>
 
@@ -102,12 +105,10 @@
         var dhxTabbar;
         var dhxCashTransactionDataGridView;
         var dhxPendingPaymentTransactionsGrid;
-        var dhxTransactionLineItemsDataGrid;
-        var dhxPaymentInitiatedTransactionsGrid;
+        var dhxInputsTransactionLineItemsDataGrid;
+        var dhxServicesTransactionLineItemsDataGrid;
         var dhxFarmerTransactionsDataGridView;
-        var dhxWins,dhtmlxWin;
-        var dhxModuleLayout, dhxLayoutCenter, dhxCashTabLayout;
-        var  dhxSchemeTabLayout;
+        var dhxModuleLayout, dhxLayoutCenter;
         var dhxToolbar;
         var filterText = "*";
         var stateMap;
@@ -116,6 +117,14 @@
         var currentTransactionId;
 
         var groupByLocation = 3;
+        var inputProductsTab = "inputProducts";
+        var servicesProductsTab =  "servicesProducts";
+        var statusColumn = 4;
+        var includeBoxColumn = 1;
+        var validColumn = 1;
+        var voidBoxColumn = 5;
+        var amountColumn = 9;
+
 
 
         function setupLayout() {
@@ -127,9 +136,56 @@
 
             dhxFarmerTransactionsDataGridView = dhxModuleLayout.cells("a").attachGrid();
             setupSchemeFarmerTransactionsGrid();
-            dhxTransactionLineItemsDataGrid = dhxModuleLayout.cells("b").attachGrid();
-            setupTransactionLineItemsGrid();
+            dhxTabbar = dhxModuleLayout.cells("b").attachTabbar();
 
+            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+            dhxTabbar.addTab(inputProductsTab, "Input Items", "120px");
+            dhxTabbar.addTab(servicesProductsTab, "Service Items", "120px");
+
+            setUpInputProductsTab(inputProductsTab, dhxTabbar);
+            setUpServiceProductsTab(servicesProductsTab, dhxTabbar);
+
+            /*run the following code to make the tabs look good*/
+            dhxTabbar.setTabActive(inputProductsTab);
+            dhxTabbar.setTabActive(servicesProductsTab);
+            dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
+            setActiveTabCookie(dhxTabbar);
+            setLastViewedTab(dhxTabbar)
+
+
+        }
+
+        function setActiveTabCookie(tabId,lastId){
+            document.cookie = 'LastTransactionLineItemTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+            return true;
+        }
+
+        function setLastViewedTab(tabbar){
+            //now let's see what the user was looking at last before we set the active
+            var activeTab =  '${cookie.LastTransactionLineItemTab.value}';
+            if(activeTab){
+                if(activeTab.indexOf(inputProductsTab)>-1){
+                    tabbar.setTabActive(inputProductsTab);
+                }else if(activeTab.indexOf(servicesProductsTab)>-1){
+                    tabbar.setTabActive(servicesProductsTab);
+                }else{
+                    tabbar.setTabActive(inputProductsTab);
+                }
+            }else{
+                tabbar.setTabActive(inputProductsTab);
+            }
+            return true;
+        }
+
+        function setUpInputProductsTab(name,tabbar) {
+            dhxInputsTransactionLineItemsDataGrid = tabbar.cells(name).attachGrid();
+            setupInputsTransactionLineItemsGrid();
+
+        }
+
+        function setUpServiceProductsTab(name,tabbar) {
+            dhxServicesTransactionLineItemsDataGrid = tabbar.cells(name).attachGrid();
+            setupServicesTransactionLineItemsGrid();
         }
 
 
@@ -153,8 +209,7 @@
 
 
         function transactionDataLoadingEnded(grid_obj) {
-            var statusColumn = 4;
-            var amountColumn = 5;
+
             var valueCell = null;
             var limit = ${schemeLimit};
             var total = 0;
@@ -176,40 +231,61 @@
             grid_obj.groupBy(statusColumn,["","","","","","#stat_total","","#title",""]);
         }
 
-        function setupTransactionLineItemsGrid() {
-            dhxTransactionLineItemsDataGrid.preventIECaching(true);
-            dhxTransactionLineItemsDataGrid.setHeader("&nbsp;,Item,Status,Void,Manufacturer,Qty,Unit Price,Total");
-            dhxTransactionLineItemsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxTransactionLineItemsDataGrid.setSkin("dhx_skyblue");
-            dhxTransactionLineItemsDataGrid.setColTypes("img,ro,ro,ch,ro,ro,ro,ro");
-            dhxTransactionLineItemsDataGrid.setColSorting("na,str,str,na,str,int,str,str");
-            dhxTransactionLineItemsDataGrid.setInitWidths("20,250,120,60,180,50,80,80");
-            dhxTransactionLineItemsDataGrid.setColAlign("left,left,left,center,left,left,left,left");
-            dhxTransactionLineItemsDataGrid.enableAlterCss("even","uneven");
-            dhxTransactionLineItemsDataGrid.init();
-            dhxTransactionLineItemsDataGrid.attachEvent("onCheck", updateRetailTransactionLineItemStatus);
-            dhxTransactionLineItemsDataGrid.attachEvent("onXLS", transactionDataLoadingStarted);
-            dhxTransactionLineItemsDataGrid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        function setupInputsTransactionLineItemsGrid() {
+            dhxInputsTransactionLineItemsDataGrid.preventIECaching(true);
+            dhxInputsTransactionLineItemsDataGrid.setHeader("&nbsp;,Include,Input,Type,Status,Void,Manufacturer,Qty,Unit Price,Total");
+            dhxInputsTransactionLineItemsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxInputsTransactionLineItemsDataGrid.setSkin("dhx_skyblue");
+            dhxInputsTransactionLineItemsDataGrid.setColTypes("img,ch,ro,ro,ro,ch,ro,ro,ro,ro");
+            dhxInputsTransactionLineItemsDataGrid.setColSorting("na,na,str,str,str,na,str,int,str,str");
+            dhxInputsTransactionLineItemsDataGrid.setInitWidths("20,70,250,120,120,60,180,50,80,80");
+            dhxInputsTransactionLineItemsDataGrid.setColAlign("left,center,left,left,left,center,left,left,left,left");
+            dhxInputsTransactionLineItemsDataGrid.enableAlterCss("even","uneven");
+            dhxInputsTransactionLineItemsDataGrid.init();
+            dhxInputsTransactionLineItemsDataGrid.attachEvent("onCheck", updateTransactionLineItemStatus);
+            dhxInputsTransactionLineItemsDataGrid.attachEvent("onXLS", transactionDataLoadingStarted);
+            dhxInputsTransactionLineItemsDataGrid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+
+        }
+
+        function setupServicesTransactionLineItemsGrid() {
+            dhxServicesTransactionLineItemsDataGrid.preventIECaching(true);
+            dhxServicesTransactionLineItemsDataGrid.setHeader("&nbsp;,Include,Service,Type,Status,Void,Provider,Qty,Unit Price,Total");
+            dhxServicesTransactionLineItemsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxServicesTransactionLineItemsDataGrid.setSkin("dhx_skyblue");
+            dhxServicesTransactionLineItemsDataGrid.setColTypes("img,ch,ro,ro,ro,ch,ro,ro,ro,ro");
+            dhxServicesTransactionLineItemsDataGrid.setColSorting("na,na,str,str,str,na,str,int,str,str");
+            dhxServicesTransactionLineItemsDataGrid.setInitWidths("20,70,250,120,120,60,180,50,80,80");
+            dhxServicesTransactionLineItemsDataGrid.setColAlign("left,center,left,left,left,center,left,left,left,left");
+            dhxServicesTransactionLineItemsDataGrid.enableAlterCss("even","uneven");
+            dhxServicesTransactionLineItemsDataGrid.init();
+            dhxServicesTransactionLineItemsDataGrid.attachEvent("onCheck", updateTransactionLineItemStatus);
+            dhxServicesTransactionLineItemsDataGrid.attachEvent("onXLS", transactionDataLoadingStarted);
+            dhxServicesTransactionLineItemsDataGrid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
 
         }
 
         function transactionDataLoadingStarted(grid_obj) {
+
         }
         function transactionLineItemDataLoadingEnded(grid_obj) {
-            var statusColumn = 2;
-            var checkBoxColumn = 3;
-            var amountColumn = 7;
-            var checkBoxCell = null;
+
+            var includeCheckBoxCell = null;
+            var voidCheckBoxCell = null;
             var valueCell = null;
             grid_obj.forEachRow(function(id) {
 
-                checkBoxCell = grid_obj.cells(id, checkBoxColumn);
+                includeCheckBoxCell = grid_obj.cells(id, includeBoxColumn);
+                voidCheckBoxCell = grid_obj.cells(id, voidBoxColumn);
                 valueCell = grid_obj.cells(id, amountColumn);
                 valueCell.setTextColor('#ff0000');
-                if(checkBoxCell.isChecked()){
-                    //checkBoxCell.setChecked(false);
-                    checkBoxCell.setDisabled(true);
+                if(voidCheckBoxCell.isChecked()){
+                    voidCheckBoxCell.setDisabled(true);
                     valueCell.setTextColor('#f5b909');
+                }
+                if(includeCheckBoxCell.isChecked()){
+                    includeCheckBoxCell.setDisabled(true);
+                    //valueCell.setTextColor('#1bc50b');
                 }
             });
 
@@ -217,9 +293,13 @@
 
         function doOnFarmerTransactionSelected(rowID, cellInd) {
             currentTransactionId = rowID;
-            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId;
-            dhxTransactionLineItemsDataGrid.clearAll();
-            dhxTransactionLineItemsDataGrid.loadXML(url);
+            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${inputType}";
+            dhxInputsTransactionLineItemsDataGrid.clearAll();
+            dhxInputsTransactionLineItemsDataGrid.loadXML(url);
+
+            url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${serviceType}";
+            dhxServicesTransactionLineItemsDataGrid.clearAll();
+            dhxServicesTransactionLineItemsDataGrid.loadXML(url);
         }
 
         function refreshTransactionGrids() {
@@ -228,42 +308,54 @@
             dhxFarmerTransactionsDataGridView.clearAll();
             dhxFarmerTransactionsDataGridView.loadXML(farmerTransactionURL);
 
-            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId;
-            dhxTransactionLineItemsDataGrid.clearAll();
-            dhxTransactionLineItemsDataGrid.loadXML(url);
+            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${inputType}";
+            dhxInputsTransactionLineItemsDataGrid.clearAll();
+            dhxInputsTransactionLineItemsDataGrid.loadXML(url);
+
+            url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${serviceType}";
+            dhxServicesTransactionLineItemsDataGrid.clearAll();
+            dhxServicesTransactionLineItemsDataGrid.loadXML(url);
 
             parent.loadPayeeSummaryGrid('');
         }
 
-        function updateRetailTransactionLineItemStatus(lineItemId,state){
+
+        function updateTransactionLineItemStatus(lineItemId,columnId,state){
             var status;
             var rows = -1;
+
             if(state){
-                status = '${VOIDED}';
-                var url = "<c:url value="../../actions/actionUpdateRetailTransactionLineItemStatus.jsp"/>?lineItemId="+lineItemId+"&status="+status;
-                var ajaxRequest = GetBrowserXMLHttpRequest();
-                // Create a function that will receive data sent from the server
-                ajaxRequest.onreadystatechange = function() {
-                    if (ajaxRequest.readyState === 4) {
-                        var response = ajaxRequest.responseText;
-                        response = response.trim();
-                        var resultList = response.split('|');
-                        if (resultList.length > 1) {
-                            var code = resultList[0];
-                            if (code === '0') {
-                                //update successful, refresh grids
-                                refreshTransactionGrids();
-                            }else{
-                                //not successful with update, notify user
-                                alert(resultList[1]);
-                            }
+                if(columnId===voidBoxColumn){
+                    status = '${VOIDED}';
+                }else if(columnId===validColumn){
+                    status = '${PENDING}';
+                }
+            }
+            var url = "<c:url value="../../actions/actionUpdateRetailTransactionLineItemStatus.jsp"/>?lineItemId="+lineItemId+"&status="+status;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function() {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            //update successful, refresh grids
+                            refreshTransactionGrids();
+                        }else{
+                            //not successful with update, notify user
+                            alert(resultList[1]);
                         }
                     }
-                };
-                ajaxRequest.open("GET", url, true);
-                ajaxRequest.send(null);
-            }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+
         }
+
 
         function handleEnter(itemId) {
             if (itemId === 'searchText') {
@@ -311,15 +403,15 @@
             if(!state) {
                 dhxPendingPaymentTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
-            updateRetailTransactionLineItemStatus(id,state);
+            updateTransactionLineItemStatus(id,state);
             payAllMasterCheckBoxChecked = state;
         }
 
         function updateScheduleTransactionStatus(id,state){
             if(!state) {
-                dhxPaymentInitiatedTransactionsGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
+                dhxServicesTransactionLineItemsDataGrid.setColLabel(checkBoxColumn,"<img src='<c:url value="/dhtmlx/datagrid/codebase/imgs/item_chk0.gif" />'> Select All");
             }
-            updateRetailTransactionLineItemStatus(id,!state);
+            updateTransactionLineItemStatus(id,!state);
             payAllMasterCheckBoxChecked = state;
         }
 
@@ -409,7 +501,7 @@
                     break;
 
                 case 'btnExcel' : {
-                    exportToExcel(dhxPaymentInitiatedTransactionsGrid);
+                    exportToExcel(dhxServicesTransactionLineItemsDataGrid);
                 }
                     break;
 

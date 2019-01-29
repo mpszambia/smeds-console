@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -31,6 +32,7 @@
 
     // define variables from incoming columnValuesArray
     Long transactionId = Long.valueOf(request.getParameter("transactionId"));
+    ProductType productType =  ProductType.resolve(request.getParameter("productType"));
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -46,11 +48,20 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String transactionsQuery =
-                "SELECT rti.*, inp.inputName, productOwner.organizationName FROM retail_transaction_items rti, inputs inp, organizations productOwner  " +
-                        " WHERE inp.inputId = rti.productId  " +
-                        " AND inp.productOwner = productOwner.organizationId "+
-                        " AND rti.transactionId =  "+transactionId;
+        String transactionsQuery = null;
+        if(productType==ProductType.INPUT) {
+            transactionsQuery = "SELECT rti.*, inp.inputName as productName, productOwner.organizationName " +
+                    " FROM retail_transaction_items rti, inputs inp, organizations productOwner  " +
+                    " WHERE inp.inputId = rti.productId  " +
+                    " AND inp.productOwner = productOwner.organizationId " +
+                    " AND rti.transactionId =  " + transactionId;
+        }else if(productType==ProductType.SERVICE){
+            transactionsQuery = "SELECT rti.*, s.serviceName as productName, productOwner.organizationName " +
+                    " FROM retail_transaction_items rti, services s, organizations productOwner  " +
+                    " WHERE s.serviceId = rti.productId  " +
+                    " AND s.serviceProviderId = productOwner.organizationId " +
+                    " AND rti.transactionId =  " + transactionId;
+        }
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
@@ -75,19 +86,22 @@
         resultSet = statement.executeQuery(transactionsQuery);
 
         long lineItemId = 0;
-        String ulast,ufirst,first, last, organizationName,productId;
+        String organizationName,productName;
         DateTime receiptDate;
+
         int quantity = 0;
         double unitPriceAtSale = 0;
         String contextPath = application.getContextPath();
         Boolean active = false;
         GlobalTransactionStatus status = null;
         String img = null;
-        int checked = 0;
+        int voidCheck = 0;
+        int includeCheck = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             lineItemId = resultSet.getLong("lineItemId");
-            productId = resultSet.getString("inputName");
+            productName = resultSet.getString("productName");
+            productType = ProductType.resolve(resultSet.getString("productType"));
             organizationName = resultSet.getString("organizationName");
             status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             quantity = resultSet.getInt("quantity");
@@ -101,23 +115,29 @@
             }
 
             if(status==GlobalTransactionStatus.PENDING){
-                checked = 0;
+                voidCheck = 0;
+                includeCheck = 1;
             }else{
-                checked = 1;
+                voidCheck = 1;
+                includeCheck = 0;
             }
 
             out.println("<row id='" + lineItemId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+            out.println("<cell>"+includeCheck+"</cell>");
             out.println("<cell>");
-            out.println(productId);
+            out.println(productName);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(productType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(status.getReadableValue());
             out.println("</cell>");
 
-            out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>"+voidCheck+"</cell>");
 
             out.println("<cell>");
             out.println(organizationName);

@@ -1,3 +1,5 @@
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.FileResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%--
   Created by IntelliJ IDEA.
@@ -12,6 +14,9 @@
 <%
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     pageContext.setAttribute("scheme", scheme);
+    String serverUrl = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    String pdfUrl = serverUrl + FileResource.URI+"/scheme-sales-report/pdf/scheme/"+scheme.getSchemeId();
+    pageContext.setAttribute("pdfUrl", pdfUrl);
 %>
 
 
@@ -69,7 +74,6 @@
 
     function setupLayout() {
         setupInnerLayout();
-        loadNoContext();
     }
 
     function remoteLoad(field) {
@@ -89,7 +93,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupSchemeInputsGrid();
-        return true;
+        displayInputSales();
     }
 
     function loadNoContext() {
@@ -99,35 +103,42 @@
 
     function refreshGrids() {
         setupSchemeInputsGrid(false);
-        setupSchemeInputsGrid(false);
+        displayInputSales();
     }
 
     function reloadSchemeView() {
         parent.displaySchemeDetails('${scheme.schemeId}');
     }
 
-    function displayInputSales(schemeInputId) {
+    function displayInputSales() {
 
-        var dataUrl = '<c:url value="sub_scheme_input_sales_grid_data.jsp"/>?inputId='+schemeInputId;
-
-
+        var dataUrl = '<c:url value="sub_scheme_input_sales_grid_data.jsp"/>';
         dhxProductSalesGridView = dhxLayoutCenter.cells("b").attachGrid();
         dhxProductSalesGridView.preventIECaching(true);
-        dhxProductSalesGridView.setHeader("&nbsp;,Status,Qty,Transaction Date");
+        dhxProductSalesGridView.setHeader("&nbsp;,Scheme,Input,Outlets,Sales,Units Sold");
         dhxProductSalesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxProductSalesGridView.setSkin("dhx_skyblue");
-        dhxProductSalesGridView.setColTypes("img,ro,ro,ro");
-        dhxProductSalesGridView.setColSorting("na,str,str,str");
-        dhxProductSalesGridView.setInitWidths("20,120,225,*");
-        dhxProductSalesGridView.setColAlign("center,left,left,left,left");
+        dhxProductSalesGridView.setColTypes("ro,ro,ro,ro,ro,ro");
+        dhxProductSalesGridView.setColSorting("na,str,str,str,str,str");
+        dhxProductSalesGridView.setInitWidths("20,200,200,70,70,70");
+        dhxProductSalesGridView.setColAlign("center,left,left,center,center,center");
         dhxProductSalesGridView.init();
         dhxProductSalesGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxProductSalesGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxProductSalesGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxProductSalesGridView.attachEvent("onXLS", inputSalesDataLoadingStarted);
+        dhxProductSalesGridView.attachEvent("onXLE", inputSalesDataLoadingEnded);
 
         dhxProductSalesGridView.clearAll();
         dhxProductSalesGridView.loadXML(dataUrl);
-        dhxProductSalesGridView.groupBy(supplierColumn);
+    }
+
+    function inputSalesDataLoadingStarted(grid_obj){
+        moduleProgressOn();
+    }
+
+    function inputSalesDataLoadingEnded(grid_obj){
+        var schemeColumn = 1;
+        grid_obj.groupBy(schemeColumn,["","#title","","","#stat_total",""]);
+        moduleProgressOff();
     }
 
     function setupSchemeInputsGrid() {
@@ -148,7 +159,7 @@
         dhxProductsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
         dhxProductsDataGridView.setColSorting("na,str,str,str,str,str");
         dhxProductsDataGridView.setInitWidths("20,150,120,225,80,*");
-        dhxProductsDataGridView.setColAlign("center,left,left,left,left,left,left");
+        dhxProductsDataGridView.setColAlign("center,left,left,left,left,left");
         dhxProductsDataGridView.init();
         dhxProductsDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);
@@ -177,11 +188,17 @@
         toolbar.addButton('btnExcel', 7, "Export", "query-download.png","query-download.png");
         toolbar.setItemToolTip('btnExcel', 'Export to Excel');
 
-        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
+
+        toolbar.addSeparator("sep3", 8);
+        toolbar.addButton("btnPrint", 9, "&nbsp;Print", "printer.png", "printer.png");
+        toolbar.setItemToolTip('btnExcel', 'Export to Excel');
+
+        toolbar.addSeparator("sep4", 10);
+        toolbar.addButton('btnRefresh', 11, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addSeparator("sep5", 12);
+        toolbar.addButton('btnClose', 13, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -206,12 +223,36 @@
         dhxProductsDataGridView.toExcel('/XML2Excel/generate', 'color');
     }
 
+
+
+    function printRetailReport() {
+        moduleProgressOn();
+        var dhxWindow = new dhtmlXWindows();
+        var targetUrl = '${pdfUrl}';
+        var title = 'Print Retail Sales Report';
+
+        var width = screen.availWidth * 0.5;
+        var height = screen.availHeight * 0.5;
+
+        var dhxWin = dhxWindow.createWindow("newWindow", 100, 20, width, height);
+        dhxWin.setText(title);
+        dhxWin.button("close").show();
+        dhxWin.button("park").hide();
+        dhxWin.denyResize();
+        dhxWin.attachURL(targetUrl);
+        moduleProgressOff();
+    }
+
     function onButtonClick(buttonId) {
 
         switch (buttonId) {
 
             case 'btnRefresh' : {
                 refreshGrids();
+            }
+                break;
+            case 'btnPrint' : {
+                printRetailReport();
             }
                 break;
 
@@ -257,8 +298,7 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxSuppliersDataGridView.groupBy(supplierColumn);
-        dhxSuppliersDataGridView.collapseAllGroups();
+
     }
 
     function doOnRowSelected(rowID, cellInd) {

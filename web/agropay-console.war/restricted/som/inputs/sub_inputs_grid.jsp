@@ -1,4 +1,5 @@
-<%--
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Aug 24, 2010
@@ -32,6 +33,8 @@
     String filterText;
     String filter;
 
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
     searchField = request.getParameter("searchField");
     searchField = (searchField != null) ? searchField : "";
 
@@ -45,12 +48,16 @@
     pageContext.setAttribute("searchField", searchField);
     pageContext.setAttribute("filterOn", filterOn);
     pageContext.setAttribute("filterText", filterText);
+    pageContext.setAttribute("scheme", scheme);
+    pageContext.setAttribute("scheme", RetailTransactionType.SCHEME.getType());
 
 %>
 
 <script type="text/javascript">
 
     var dhxDataGridView;
+    var dhxSchemeTransactionDataGridView;
+    var dhxSchemeTransactionLineItemsDataGridView;
     var searchField;
     var filterOn;
     var filterText;
@@ -60,6 +67,8 @@
     var typeColumn = 2;
 
     var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var transactionDataUrl = '<c:url value="sub_retail_transactions_grid_data.jsp"/>';
+    var transactionLineItemsDataUrl = '<c:url value="sub_retail_transaction_lines_grid_data.jsp"/>';
 
     function setupProductsGrid() {
         searchField = "${searchField}";
@@ -86,6 +95,64 @@
 
     }
 
+    function setupSchemeTransactionsGrid() {
+        dhxSchemeTransactionDataGridView = new dhtmlXGridObject('gridbox');
+        dhxSchemeTransactionDataGridView.preventIECaching(true);
+        dhxSchemeTransactionDataGridView.setHeader("&nbsp;,Receipt #,Terminal,Retailer,Location,Transaction Type,Scheme,Buyer,Total,Cashier,Time,Status");
+        dhxSchemeTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxSchemeTransactionDataGridView.setSkin("dhx_skyblue");
+        dhxSchemeTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxSchemeTransactionDataGridView.setColSorting("na,str,str,str,int,str,str,str,str,str,date,str,str");
+        dhxSchemeTransactionDataGridView.setInitWidths("20,180,180,250,200,110,180,160,80,160,120,*");
+        dhxSchemeTransactionDataGridView.setColAlign("left");
+        dhxSchemeTransactionDataGridView.init();
+        dhxSchemeTransactionDataGridView.attachEvent("onRowSelect", doOnSchemeRowSelected);
+        dhxSchemeTransactionDataGridView.attachEvent("onXLS", transactionDataLoadingStarted);
+        dhxSchemeTransactionDataGridView.attachEvent("onXLE", schemeDataLoadingEnded);
+        dhxSchemeTransactionDataGridView.loadXML(transactionDataUrl + "?type=${scheme}");
+
+        setupSchemeTransactionLineItemsGrid();
+
+    }
+
+    function setupSchemeTransactionLineItemsGrid() {
+
+        dhxSchemeTransactionLineItemsDataGridView = new dhtmlXGridObject('lineItemGridbox');
+        dhxSchemeTransactionLineItemsDataGridView.preventIECaching(true);
+        dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
+        dhxSchemeTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
+        dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+        dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
+        dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
+        dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
+        dhxSchemeTransactionLineItemsDataGridView.init();
+        dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
+        dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+    }
+
+    function schemeDataLoadingEnded(grid_obj) {
+        /*
+        var schemeColumn = 10;
+        dhxSchemeTransactionDataGridView.groupBy(schemeColumn,["","","","","","","","","","","#title",""]);
+        if (dhxSchemeTransactionDataGridView.getRowsNum() > 20) {
+            dhxSchemeTransactionDataGridView.collapseAllGroups();
+        }
+        */
+    }
+
+    function transactionDataLoadingStarted(grid_obj) {
+    }
+
+    function transactionLineItemDataLoadingStarted(grid_obj) {
+    }
+
+    function doOnSchemeRowSelected(rowID, cellInd) {
+        var url = transactionLineItemsDataUrl + "?transactionId=" + rowID;
+        dhxSchemeTransactionLineItemsDataGridView.clearAll();
+        dhxSchemeTransactionLineItemsDataGridView.loadXML(url);
+    }
+
     function dataLoadingStarted(grid_obj) {
         parent.moduleProgressOn();
     }
@@ -110,9 +177,10 @@
 </script>
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
-<div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
+<div id="gridbox" style="width:100%;height:65%;background-color:white;margin:0;padding:0"></div>
+<div id="lineItemGridbox" style="width:25%;height:90%;background-color:white;margin:0;padding:0"></div>
 <script type="text/javascript">
-    setupProductsGrid();
+    setupSchemeTransactionsGrid();
 </script>
 </body>
 </html>

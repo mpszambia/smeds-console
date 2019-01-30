@@ -8,7 +8,10 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -24,7 +27,6 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Long inputId = Long.valueOf(request.getParameter("inputId"));
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
@@ -35,19 +37,21 @@
 
     String count = request.getParameter("count");
     if (count == null) {
-        count = "100";
+        count = "1000";
     }
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String schemeInputSalesQuery = "";
-            schemeInputSalesQuery = " SELECT inp.`inputName`, rti.`quantity`, rti.creationTime, rti.status " +
-                    " FROM retail_transaction_items rti, inputs inp " +
-                    " WHERE rti.schemeId = " +schemeId+
-                    " AND rti.productId = " +inputId+
-                    " AND rti.productType = 'INPUT' " +
-                    " AND rti.productId = inp.`inputId` ";
-        
+            schemeInputSalesQuery = " SELECT DISTINCT(productId), 'ALL' AS seller, inp.`inputName`, COUNT(DISTINCT(rt.`locationId`)) AS locations,COUNT(rt.`transactionId`) AS sales, SUM(rti.`quantity`) AS qty " +
+                    " FROM retail_transaction_items rti, retail_transactions rt, inputs inp " +
+                    " WHERE rt.`transactionId` = rti.`transactionId` " +
+                    " AND rt.`schemeId` = " +schemeId+
+                    " AND rti.`productType` = 'INPUT' " +
+                    " AND rti.`status` <> 'VOIDED' " +
+                    " AND rti.`productId` = inp.`inputId` " +
+                    " GROUP BY inputName ";
+
         String userConstraint = "";
         schemeInputSalesQuery += userConstraint;
 
@@ -73,40 +77,42 @@
             resultSet.close();
         }
         //add order by
-        schemeInputSalesQuery += " ORDER BY transactionId DESC  ";
+        schemeInputSalesQuery += " ORDER BY inputName DESC  ";
         //and limit statements
         schemeInputSalesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
 
         resultSet = statement.executeQuery(schemeInputSalesQuery);
-        long  contractId = -1;
-        String inputName, quantity = "0",status;
-        Timestamp creationTime;
-        String contextPath = application.getContextPath();
-        String img = null;
+        long  productId = -1;
+        String inputName, outlets,schemeName;
+        schemeName = scheme.getSchemeName()+" Sales";
+        int sales = 0, qty = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            status = resultSet.getString("status");
-            quantity = resultSet.getString("quantity");
-            creationTime = resultSet.getTimestamp("creationTime");
-            if (status=="OK") {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                out.println("<row id='" + inputId + "'>");
-            } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-                out.println("<row id='" + inputId + "@" + contractId + "'>");
-            }
+            productId = resultSet.getLong("productId");
+            inputName = resultSet.getString("inputName");
+            outlets = resultSet.getString("locations");
+            sales = resultSet.getInt("sales");
+            qty = resultSet.getInt("qty");
+
+            out.println("<row id='" + productId + "'>");
             out.println("<cell>");
-            out.println(img);
+            out.println("");
             out.println("</cell>");
             out.println("<cell>");
-            out.println(status);
+            out.println(schemeName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(quantity);
+            out.println(inputName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dateFormat.format(creationTime));
+            out.println(outlets);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(qty);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(sales);
             out.println("</cell>");
             out.println("</row>");
         }

@@ -84,6 +84,7 @@
         schemeContractsInputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
 
+        System.out.println("schemeContractsInputsQuery = " + schemeContractsInputsQuery);
         resultSet = statement.executeQuery(schemeContractsInputsQuery);
         long inputId = -1, contractId = -1;
         String inputName, productType, unitPrice = "0", schemeCost = "0", allocationQty = "0", organizationCode, organizationName;
@@ -104,7 +105,6 @@
                 out.println("<row id='" + inputId + "'>");
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-
                 out.println("<row id='" + inputId + "@" + contractId + "'>");
             }
             out.println("<cell>");

@@ -84,7 +84,6 @@
         schemeContractsInputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
 
-        System.out.println("schemeContractsInputsQuery = " + schemeContractsInputsQuery);
         resultSet = statement.executeQuery(schemeContractsInputsQuery);
         long inputId = -1, contractId = -1;
         String inputName, productType, unitPrice = "0", schemeCost = "0", allocationQty = "0", organizationCode, organizationName;

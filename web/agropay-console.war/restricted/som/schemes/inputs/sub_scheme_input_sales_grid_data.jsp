@@ -12,6 +12,7 @@
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
+<%@ page import="java.text.DecimalFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -42,8 +43,9 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
+        DecimalFormat numberFormatter = new DecimalFormat("###,###.##");
         String schemeInputSalesQuery = "";
-            schemeInputSalesQuery = " SELECT DISTINCT(productId), 'ALL' AS seller, inp.`inputName`, COUNT(DISTINCT(rt.`locationId`)) AS locations,COUNT(rt.`transactionId`) AS sales, SUM(rti.`quantity`) AS qty " +
+            schemeInputSalesQuery = " SELECT DISTINCT(productId), 'ALL' AS seller, inp.`inputName`, COUNT(DISTINCT(rt.`locationId`)) AS locations,COUNT(rt.`transactionId`) AS sales, SUM(rti.`quantity`) AS qty,SUM(rti.`quantity`*rti.`unitPriceAtSale`) AS salesTotal " +
                     " FROM retail_transaction_items rti, retail_transactions rt, inputs inp " +
                     " WHERE rt.`transactionId` = rti.`transactionId` " +
                     " AND rt.`schemeId` = " +schemeId+
@@ -84,6 +86,7 @@
 
         resultSet = statement.executeQuery(schemeInputSalesQuery);
         long  productId = -1;
+        double salesTotal = 0;
         String inputName, outlets,schemeName;
         schemeName = scheme.getSchemeName()+" Sales";
         int sales = 0, qty = 0;
@@ -94,6 +97,7 @@
             outlets = resultSet.getString("locations");
             sales = resultSet.getInt("sales");
             qty = resultSet.getInt("qty");
+            salesTotal = resultSet.getDouble("salesTotal");
 
             out.println("<row id='" + productId + "'>");
             out.println("<cell>");
@@ -113,6 +117,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(sales);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(salesTotal);
             out.println("</cell>");
             out.println("</row>");
         }

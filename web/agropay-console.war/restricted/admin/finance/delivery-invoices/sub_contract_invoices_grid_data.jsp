@@ -77,7 +77,7 @@
             resultSet.close();
         }
         //add order by
-        notesQuery += " ORDER BY creationTime ASC  ";
+        notesQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         notesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

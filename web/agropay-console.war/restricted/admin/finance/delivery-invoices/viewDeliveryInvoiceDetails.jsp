@@ -260,21 +260,18 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>${deliveryNote.deliveryNumber} details.</b></td>
+                    <td width="100%"><b>${invoice.invoiceNumber} details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>Delivery Note #: ${deliveryNote.deliveryNumber}</b>
+                            <b>Invoice #: ${invoice.invoiceNumber}</b>
                             <hr/>
                             <li>&nbsp;&nbsp;Date: <fmt:formatDate type = "date"
-                                                                  value = "${deliveryNote.creationTime}"/></li>
-                            <li>&nbsp;&nbsp;Volume: ${transferVolume} ${unit}</li>
+                                                                  value = "${invoice.creationTime}"/></li>
                             <li>&nbsp;&nbsp;Value: K${transferValue}</li>
-                            <li>&nbsp;&nbsp;Status: ${deliveryNote.deliveryNoteStatus.readableValue}</li>
-                            <li>&nbsp;&nbsp;From: ${deliveryNote.sourceLocationName},
-                            <li>&nbsp;&nbsp;To: ${deliveryNote.deliveryLocationName}</li>
+                            <li>&nbsp;&nbsp;Status: ${invoice.invoiceStatus.readableValue}</li>
                         </ul>
                     </td>
                 </tr>

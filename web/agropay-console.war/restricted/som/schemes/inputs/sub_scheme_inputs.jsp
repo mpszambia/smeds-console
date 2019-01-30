@@ -115,13 +115,13 @@
         var dataUrl = '<c:url value="sub_scheme_input_sales_grid_data.jsp"/>';
         dhxProductSalesGridView = dhxLayoutCenter.cells("b").attachGrid();
         dhxProductSalesGridView.preventIECaching(true);
-        dhxProductSalesGridView.setHeader("&nbsp;,Scheme,Input,Outlets,Sales,Units Sold");
+        dhxProductSalesGridView.setHeader("&nbsp;,Scheme,Input,Outlets,Sales,Units Sold,Total Purchases");
         dhxProductSalesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxProductSalesGridView.setSkin("dhx_skyblue");
-        dhxProductSalesGridView.setColTypes("ro,ro,ro,ro,ro,ro");
-        dhxProductSalesGridView.setColSorting("na,str,str,str,str,str");
-        dhxProductSalesGridView.setInitWidths("20,200,200,70,70,70");
-        dhxProductSalesGridView.setColAlign("center,left,left,center,center,center");
+        dhxProductSalesGridView.setColTypes("ro,ro,ro,ro,ro,ro,ro");
+        dhxProductSalesGridView.setColSorting("na,str,str,str,str,str,str");
+        dhxProductSalesGridView.setInitWidths("20,200,200,70,70,70,120");
+        dhxProductSalesGridView.setColAlign("center,left,left,center,center,center,right");
         dhxProductSalesGridView.init();
         dhxProductSalesGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxProductSalesGridView.attachEvent("onXLS", inputSalesDataLoadingStarted);
@@ -137,7 +137,7 @@
 
     function inputSalesDataLoadingEnded(grid_obj){
         var schemeColumn = 1;
-        grid_obj.groupBy(schemeColumn,["","#title","","","#stat_total",""]);
+        grid_obj.groupBy(schemeColumn,["","#title","","","","","#stat_total"]);
         moduleProgressOff();
     }
 
@@ -191,7 +191,7 @@
 
         toolbar.addSeparator("sep3", 8);
         toolbar.addButton("btnPrint", 9, "&nbsp;Print", "printer.png", "printer.png");
-        toolbar.setItemToolTip('btnExcel', 'Export to Excel');
+        toolbar.setItemToolTip('btnPrint', 'Print using PDF');
 
         toolbar.addSeparator("sep4", 10);
         toolbar.addButton('btnRefresh', 11, "Refresh", "refresh.png", "refresh.png");
@@ -220,7 +220,7 @@
     }
 
     function exportToExcel() {
-        dhxProductsDataGridView.toExcel('/XML2Excel/generate', 'color');
+        dhxProductSalesGridView.toExcel('/XML2Excel/generate', 'color');
     }
 
 

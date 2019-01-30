@@ -77,7 +77,7 @@
             resultSet.close();
         }
         //add order by
-        schemeInputSalesQuery += " ORDER BY inputName DESC  ";
+        schemeInputSalesQuery += " ORDER BY inputName ASC  ";
         //and limit statements
         schemeInputSalesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

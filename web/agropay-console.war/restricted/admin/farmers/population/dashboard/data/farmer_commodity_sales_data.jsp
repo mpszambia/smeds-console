@@ -82,16 +82,15 @@
 			out.println(paymentMonth);
 			out.println("</month>");
 			out.println("</item>");
-
-
 		}
 		out.write("</data>");
 	}catch(Exception ex){
 		ex.printStackTrace();
 	} finally{
 		try{
-			if(rs!=null)
+			if(rs!=null) {
 				rs.close();
+			}
 			if(statement!=null)
 				statement.close();
 			if(connection!=null)

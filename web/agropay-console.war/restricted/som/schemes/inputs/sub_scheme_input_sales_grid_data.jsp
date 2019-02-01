@@ -8,6 +8,8 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -49,8 +51,8 @@
                     " FROM retail_transaction_items rti, retail_transactions rt, inputs inp " +
                     " WHERE rt.`transactionId` = rti.`transactionId` " +
                     " AND rt.`schemeId` = " +schemeId+
-                    " AND rti.`productType` = 'INPUT' " +
-                    " AND rti.`status` <> 'VOIDED' " +
+                    " AND rti.`productType` = '" + ProductType.INPUT.getType()+"'"+
+                    " AND rti.`status` <> '" + GlobalTransactionStatus.VOIDED.getStatus()+"'"+
                     " AND rti.`productId` = inp.`inputId` " +
                     " GROUP BY inputName ";
 
@@ -113,10 +115,10 @@
             out.println(outlets);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(sales);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(sales);
+            out.println(qty);
             out.println("</cell>");
             out.println("<cell>");
             out.println(salesTotal);

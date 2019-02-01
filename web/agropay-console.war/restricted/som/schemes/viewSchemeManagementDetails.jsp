@@ -94,6 +94,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var agroDealersTab = "agroDealersTab";
     var notificationsTab = "notificationsTab";
     var inputsTab = "inputsTab";
+    var servicesTab = "servicesTab";
     var commoditiesTab = "commoditiesTab";
     var creditTab = "creditTab";
     var inputAllocationsTab = "inputAllocationsTab";
@@ -102,9 +103,9 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
         dhxSatelliteDataGridView,
         dhxDetailsTab;
-    var dhxDashboardTab,dhxNotificationsTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
+    var dhxDashboardTab,dhxNotificationsTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxServicesTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var  detailsCell, dashboardCell,disbursementsCell,
-        purchasingCell, creditCell,beneficiariesCell,agroDealerCell,configurationsCell,notificationsCell;
+        purchasingCell,servicesCell, creditCell,beneficiariesCell,agroDealerCell,configurationsCell,notificationsCell;
 
     function loadLocationVolumeChart(){
         if(locationVolumeChart){
@@ -165,6 +166,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.addTab(agroDealersTab, "Agro-Dealers", "100px");
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.addTab(inputsTab, "Inputs", "100px");
+            dhxTabbar.addTab(servicesTab, "Services", "100px");
         }
         if(${scheme.isCommodityPurchaseScheme()}) {
             dhxTabbar.addTab(commoditiesTab, "Commodities", "100px");
@@ -184,6 +186,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         setUpLocationsTab(locationsTab,dhxTabbar);
         if(${scheme.isInputPurchaseScheme()}) {
             setUpInputsTab(inputsTab, dhxTabbar);
+            setUpServicesTab(servicesTab, dhxTabbar);
         }
         if(${scheme.isCommodityPurchaseScheme()}) {
             setUpCommoditiesTab(commoditiesTab, dhxTabbar);
@@ -205,6 +208,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhxTabbar.setTabActive(locationsTab);
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.setTabActive(inputsTab);
+            dhxTabbar.setTabActive(servicesTab);
         }
         if(${scheme.isCommodityPurchaseScheme()}) {
             dhxTabbar.setTabActive(commoditiesTab);
@@ -236,6 +240,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 tabbar.setTabActive(linkagesTab);
             }else if(activeTab.indexOf(inputsTab)>-1){
                 tabbar.setTabActive(inputsTab);
+            }else if(activeTab.indexOf(servicesTab)>-1){
+                tabbar.setTabActive(servicesTab);
             }else if(activeTab.indexOf(commoditiesTab)>-1){
                 tabbar.setTabActive(commoditiesTab);
             }else if(activeTab.indexOf(creditTab)>-1){
@@ -308,6 +314,13 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
         purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?moduleIcon=${param.moduleIcon}"/>");
+    }
+
+    function setUpServicesTab(name,tabbar) {
+        dhxServicesTab = tabbar.cells(name).attachLayout("1C");
+        servicesCell = dhxServicesTab.cells('a');
+        servicesCell.hideHeader();
+        servicesCell.attachURL("<c:url value="services/sub_scheme_services.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpCommoditiesTab(name,tabbar) {

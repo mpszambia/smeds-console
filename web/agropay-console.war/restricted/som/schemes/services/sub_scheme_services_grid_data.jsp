@@ -6,25 +6,30 @@
   To change this template use File | Settings | File Templates.
 --%>
 
-
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 
 
 <%
-    //testing git upload
+    // set content type and xml tag
     // set content type and xml tag
     response.addHeader("Expires", "-1");
     response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    Boolean schemeRegisteredInputs = Boolean.valueOf(request.getParameter("registered"));
+    Long schemeId = scheme.getSchemeId();
+
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -35,28 +40,32 @@
     if (count == null) {
         count = "100";
     }
-
-    String locationType = null;
     connection = DatabaseConnector.getConnection();
     try {
-        String ordersQuery =
-                " SELECT l.*, p.name, t.name, sl.qty FROM locations l, provinces p, towns t, stock_levels sl " +
-                        "WHERE l.province = p.provinceId " +
-                        "AND l.town = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
+        String schemeContractsInputsQuery = "";
+
+        if (schemeRegisteredInputs) {
+
+            schemeContractsInputsQuery = " SELECT srv.*,si.schemeCost, o.organizationCode,o.organizationName, st.typeName AS typeOfInput " +
+                    " FROM scheme_inputs si, services srv, services_types st, organizations o " +
+                    " WHERE si.inputId = srv.serviceId " +
+                    " AND o.organizationId = srv.serviceProviderId " +
+                    " AND st.typeId = srv.servicesType  " +
+                    " AND si.schemeId =  " + schemeId;
+        }
         String userConstraint = "";
-        ordersQuery += userConstraint;
+        schemeContractsInputsQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM locations l, provinces p, towns t, stock_levels sl " +
-                "WHERE l.province = p.provinceId " +
-                "AND l.town = t.townId AND l.locationId = sl.locationId and sl.productId = 1 ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + schemeContractsInputsQuery + ") as tbl ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%" + fieldValue + "%' ";
-            ordersQuery += fieldConstraint;
+            String fieldConstraint = " AND serviceName like '%" + fieldValue + "%' ";
+            schemeContractsInputsQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
 
@@ -70,67 +79,50 @@
             resultSet.close();
         }
         //add order by
-        ordersQuery += " ORDER BY l.locationName ASC  ";
+        schemeContractsInputsQuery += " ORDER BY organizationName,serviceName ASC  ";
         //and limit statements
-        ordersQuery += " LIMIT " + posStart + "," + count;
+        schemeContractsInputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(ordersQuery);
-        String locationId = null;
-        String locationName, locationCode, city, province, qty;
-        long loadId;
-        boolean active = false;
-        int capacity, minimum, maximum;
+
+        resultSet = statement.executeQuery(schemeContractsInputsQuery);
+        long serviceId = -1, contractId = -1;
+        String serviceName, productType, unitPrice = "0", schemeCost = "0", allocationQty = "0", organizationCode, organizationName;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
+            serviceId = resultSet.getLong("serviceId");
 
-            locationId = resultSet.getString("locationId");
-            locationName = resultSet.getString("locationName");
-            locationCode = resultSet.getString("locationCode");
-            locationType = resultSet.getString("locationType");
-            city = resultSet.getString("t.name");
-            province = resultSet.getString("p.name");
-            qty = resultSet.getString("sl.qty");
-            capacity = resultSet.getInt("capacity");
-            minimum = resultSet.getInt("minLevel");
-            maximum = resultSet.getInt("maxLevel");
-            active = resultSet.getBoolean("active");
-            if (active) {
+            serviceName = resultSet.getString("serviceName");
+            productType = resultSet.getString("typeOfInput");
+            organizationName = resultSet.getString("organizationName");
+
+            unitPrice = resultSet.getString("unitPrice");
+            schemeCost = resultSet.getString("schemeCost");
+            if (schemeRegisteredInputs) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                out.println("<row id='" + serviceId + "'>");
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                out.println("<row id='" + serviceId + "@" + contractId + "'>");
             }
-            out.println("<row id='" + locationId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(serviceName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationCode);
+            out.println(productType);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationType);
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(city);
+            out.println("K" + unitPrice);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(province);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(Integer.valueOf(qty)));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(capacity));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(minimum));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(maximum));
+            out.println("K" + schemeCost);
             out.println("</cell>");
             out.println("</row>");
         }

@@ -61,40 +61,19 @@
                  height="24"></td>
     </tr>
     <tr>
-        <td>Deposits/Withdrawals Ratio</td>
-        <td>Monthly Transaction Activity</td>
-        <td>Scheme Contributions</td>
-    </tr>
-    <tr>
-        <td>
-            <div id="financialPerformanceSummaryPieChart"
-                 style="background-color: #ffffff; width:375px;height:250px;border:1px solid #c0c0c0;"></div>
-        </td>
-        <td>
-            <div id="transactionsSummaryPieChart"
-                 style="background-color: #ffffff;width:375px;height:250px;border:1px solid #c0c0c0;"></div>
-        </td>
-        <td>
-            <div id="schemeContributionPieChart"
-                 style="background-color: #ffffff;width:375px;height:250px;border:1px solid #c0c0c0;"></div>
-        </td>
-    </tr>
-    <tr>
         <td>Agricultural Activity</td>
+    </tr>
+    <tr>
+        <td>
+            <div id="commodity_sales_chart_container" style="width:800px;height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
+        </td>
+    </tr>
+    <tr>
         <td>Financial Activity</td>
     </tr>
     <tr>
         <td>
-            <div id="commodity_sales_chart_container" style="width:100%;height:250px;background-color:#ffffff;
-border:1px solid #A4BED4;"></div>
-        </td>
-        <td>
-            <div id="input_purchases_chart_container" style="width:100%;height:250px;background-color:#ffffff;
-border:1px solid #A4BED4;"></div>
-        </td>
-        <td>
-            <div id="scheme_activity_chart_container" style="width:100%;height:250px;background-color:#ffffff;
-border:1px solid #A4BED4;"></div>
+            <div id="input_purchases_chart_container" style="width:800px;height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
         </td>
     </tr>
 </table>
@@ -141,10 +120,10 @@ border:1px solid #A4BED4;"></div>
     function loadCharts() {
 
         try {
-            loadFinancialPerformanceSummaryChart();
+            //loadFinancialPerformanceSummaryChart();
             loadAgricultureActivityChart('${param.farmerId}');
             loadFinancialActivityChart('${param.farmerId}');
-            loadSchemeActivityChart('${param.farmerId}');
+            //loadSchemeActivityChart('${param.farmerId}');
         } catch (err) {
             alert(err.message);
         }
@@ -184,23 +163,6 @@ border:1px solid #A4BED4;"></div>
             shadow: 0
         });
         transactionsSummaryPieChart.load(monthly_transaction_datasetUrl, function () {
-
-        });
-
-        if (schemeContributionPieChart) {
-            schemeContributionPieChart.destructor();
-        }
-
-        schemeContributionPieChart = new dhtmlXChart({
-            view: "pie3D",
-            container: "schemeContributionPieChart",
-            value: "#total#",
-            color: "#color#",
-            label: "#activity#",
-            pieInnerText: "#total#",
-            shadow: 0
-        });
-        schemeContributionPieChart.load(scheme_contribution_datasetUrl, function () {
 
         });
 
@@ -279,7 +241,7 @@ border:1px solid #A4BED4;"></div>
 
 
             xAxis: {
-                title: "Crop Income",
+                title: "Production Income",
                 template: "#month#",
                 lines: true
 
@@ -287,15 +249,20 @@ border:1px solid #A4BED4;"></div>
 
             yAxis: {
                 start: 0,
-                end: 1000,
-                step: 100,
-                title: "&nbsp;&nbsp;Kwacha",
+                end: 40,
+                step: 5,
+                title: "&nbsp;&nbsp;Kwacha (1,000)",
                 lines: true
             }
 
 
         });
         incomeChart.load(commoditySalesDataUrl + "?farmerId=" + id, "xml");
+        incomeChart.attachEvent("onItemdblclick", displayProductionStatement);
+    }
+
+    function displayProductionStatement(){
+        alert('displayProductionStatement');
     }
 
     function loadSchemeActivityChart(id) {

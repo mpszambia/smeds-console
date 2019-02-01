@@ -43,22 +43,20 @@
         <td>
             <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
+                    <td valign="top" width="40"><img src="<c:url value="/images/modIcons/database-share.png"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a registered location.</b></td>
+                    <td width="100%"><b>Use to view sales of scheme inputs.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows locations currently registered with AIMS.</li>
-                            <li> You can sort the locations using the column header.</li>
-                            <li> A green icon indicates a location is active.</li>
-                            <li> Select a location to view it in detail.</li>
-                            <li> Or search for a specific location using the search field.</li>
-                            <br><br>
-                            <br><br>
+                            <li> The grid shows inputs registered.</li>
+                            <li> You can sort the inputs using the column header.</li>
+                            <li> A green icon shows you the input is active.</li>
+                            <li> Select an input you would like to view sales on.</li>
+                            <li> Or search for a specific input using the search field.</li>
                         </ul>
                     </td>
                 </tr>

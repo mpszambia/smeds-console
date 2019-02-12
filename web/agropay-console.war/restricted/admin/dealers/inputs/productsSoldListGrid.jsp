@@ -99,13 +99,13 @@
 
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Outlet,Product,Price,Sales,Qty Sold,Voids,Total,Voided Total");
+            dhxDataGridView.setHeader("&nbsp;,Dealer,Outlet,Product,Price,Sales,Qty Sold,Voids,Total,Voided");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,120,300,80,80,80,80,90,90");
-            dhxDataGridView.setColAlign("right,left,right,center,center,center,right,center,center");
-            dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxDataGridView.setInitWidths("20,200,120,270,60,60,80,60,90,70");
+            dhxDataGridView.setColAlign("right,left,left,right,center,center,center,center,center,center");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,str,str");
             dhxDataGridView.enableAlterCss("green-even","green-uneven");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRetailTransactionSelected);
@@ -126,11 +126,12 @@
 
         function dataLoadingEnded(grid_obj) {
             var nameColumn = 1;
-            var voidedColumn = 6;
-            var voidedTotalColumn = 8;
-            var qtyColumn = 5;
+            var voidedColumn = 7;
+            var voidedTotalColumn = 9;
+            var qtyColumn = 6;
             var checkBoxCell = null;
             var voidedCell = null;
+            var targetRow = null;
             var voidedTotalCell = null;
             var amount;
             grid_obj.forEachRow(function(id) {
@@ -146,7 +147,7 @@
                 }
 
             });
-            grid_obj.groupBy(nameColumn,["","","#title","","","#stat_total","","#stat_total","#stat_total"]);
+            grid_obj.groupBy(nameColumn,["","","","#title","","","#stat_total","#stat_total","#stat_total","#stat_total"]);
             parent.moduleProgressOff();
         }
 

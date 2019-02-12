@@ -35,7 +35,7 @@
     AgroDealer agroDealer = (AgroDealer) session.getAttribute(AgroDealer.class.getName());
 
     Long agroDealerId = agroDealer.getOrganizationId();
-
+    String dealerName = agroDealer.getOrganizationName();
     // define variables from incoming columnValuesArray
     String posStart = "";
     if (request.getParameter("posStart") != null) {
@@ -144,6 +144,10 @@
 
             out.println("<cell>");
             out.println(img);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(dealerName);
             out.println("</cell>");
 
             out.println("<cell>");

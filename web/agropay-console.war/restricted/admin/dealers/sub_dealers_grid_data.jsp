@@ -57,7 +57,6 @@
 
 
         String searchValue = request.getParameter("searchValue");
-        System.out.println("searchValue ==> " + searchValue);
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if(searchValue.length()>0) {
             agroDealersQuery += " AND ( organizationName LIKE '%" + searchValue + "%' ) ";

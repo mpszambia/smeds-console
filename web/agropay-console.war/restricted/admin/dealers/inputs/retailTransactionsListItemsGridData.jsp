@@ -70,7 +70,7 @@
             resultSet.close();
         }
         //add order by
-        transactionsQuery += " ORDER BY listIndex ASC  ";
+        transactionsQuery += " ORDER BY lineItemId ASC  ";
         //and limit statements
         transactionsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -85,7 +85,8 @@
         Boolean active = false;
         GlobalTransactionStatus status = null;
         String img = null;
-        out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        double productTotal = 0;
+        out.println("<rows>");
         while (resultSet.next()) {
             lineItemId = resultSet.getLong("lineItemId");
             inputName = resultSet.getString("inputName");
@@ -94,14 +95,15 @@
             status = GlobalTransactionStatus.resolve(resultSet.getString("status"));
             quantity = resultSet.getInt("quantity");
             unitPriceAtSale = resultSet.getDouble("unitPriceAtSale");
+            productTotal = unitPriceAtSale*quantity;
             if (status == GlobalTransactionStatus.PENDING) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             } else if(status == GlobalTransactionStatus.VOIDED) {
                 img = contextPath + "/images/icons/delete.gif";
+                productTotal = 0;
             }else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
-
 
             out.println("<row id='" + lineItemId + "'>");
             out.println("<cell>");
@@ -116,7 +118,6 @@
             out.println("<cell>");
             out.println(status.getReadableValue());
             out.println("</cell>");
-
             out.println("<cell>");
             out.println(organizationName);
             out.println("</cell>");
@@ -127,7 +128,7 @@
             out.println(CurrencyFormatter.format(unitPriceAtSale,true));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(unitPriceAtSale*quantity,true));
+            out.println(productTotal);
             out.println("</cell>");
             out.println("</row>");
         }

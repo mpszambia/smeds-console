@@ -28,7 +28,9 @@
     Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement voidedItemsStatement = null;
     ResultSet resultSet = null;
+    ResultSet voidedResultSet = null;
 
     AgroDealer agroDealer = (AgroDealer) session.getAttribute(AgroDealer.class.getName());
 
@@ -58,16 +60,19 @@
                 " FROM retail_transactions rt, locations l, organizations o " +
                 " WHERE rt.`locationId` = l.`locationId` " +
                 " AND o.`organizationId` = l.`parentOrganizationId` " +
-                //" AND rt.status  <>  '" +GlobalTransactionStatus.VOIDED.getStatus()+"'"+
                 " AND o.`organizationId` = "+agroDealerId ;
 
+        String voidedItemsQuery = " SELECT SUM(rti.`unitPriceAtSale`*rti.`quantity`) as voided " +
+                " FROM retail_transaction_items rti " +
+                " WHERE rti.`transactionId` = ? " +
+                " AND rti.status = '"+GlobalTransactionStatus.VOIDED+"' ";
 
         String searchValue = request.getParameter("searchValue");
         searchValue = (searchValue != null) ? searchValue.trim() : "";
         if(searchValue.length()>0) {
             transactionsQuery += " AND ( receiptNumber LIKE '%" + searchValue + "%' ) ";
         }
-        transactionsQuery +=    " ORDER BY locationName DESC  ";
+        transactionsQuery +=    " ORDER BY transactionId DESC  ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -81,8 +86,9 @@
         transactionsQuery += " LIMIT " + posStart + "," + count;
         // Execute the query
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(transactionsQuery);
+        voidedItemsStatement = connection.prepareStatement(voidedItemsQuery);
 
+        resultSet = statement.executeQuery(transactionsQuery);
 
         int tranx;
         long transactionId;
@@ -92,6 +98,7 @@
         GlobalTransactionStatus status;
         Timestamp creationTime;
         double transactionTotal = 0;
+        double voidedTransactionValue = 0;
 
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy HH:mm");
@@ -108,6 +115,13 @@
             transactionTotal = resultSet.getDouble("transactionTotal");
             creationTime = resultSet.getTimestamp("creationTime");
 
+            voidedItemsStatement.setLong(1,transactionId);
+            voidedResultSet =  voidedItemsStatement.executeQuery();
+            while(voidedResultSet.next()){
+                voidedTransactionValue =  voidedResultSet.getDouble("voided");
+            }
+            voidedItemsStatement.clearParameters();
+
             if(status==GlobalTransactionStatus.PENDING) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }else if(status==GlobalTransactionStatus.PROCESSED){
@@ -116,6 +130,9 @@
                 img = contextPath + "/images/icons/delete.gif";
             }else{
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+            }
+            if(voidedTransactionValue>0){
+                img = contextPath + "/images/icons/delete.gif";
             }
             out.println("<row id='" + transactionId + "'>");
 
@@ -140,6 +157,10 @@
             out.println("</cell>");
 
             out.println("<cell>");
+            out.println(voidedTransactionValue);
+            out.println("</cell>");
+
+            out.println("<cell>");
             out.println(status.getReadableValue());
             out.println("</cell>");
 
@@ -158,6 +179,10 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if(voidedResultSet != null)
+                voidedResultSet.close();
+            if(voidedItemsStatement!=null)
+                voidedItemsStatement.close();
             if (statement != null)
                 statement.close();
             if (connection != null)

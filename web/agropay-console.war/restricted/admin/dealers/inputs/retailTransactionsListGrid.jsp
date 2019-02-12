@@ -1,4 +1,4 @@
-<%--
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Sep 28, 2012
@@ -10,6 +10,10 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 
 <util:noCache/>
+<%
+    String voided = GlobalTransactionStatus.VOIDED.getReadableValue();
+    pageContext.setAttribute("voided",voided);
+%>
 <html>
 <head>
     <title>Bank Confirmation List</title>
@@ -58,6 +62,7 @@
 
     <script type="text/javascript">
         var dhxDataGridView;
+        var dhxTransactionLineItemsDataGrid;
         var searchValue;
         var recordsPerPage = 200;
         var transactionLineItemsDataUrl = '<c:url value="retailTransactionsListItemsGridData.jsp"/>';
@@ -75,13 +80,13 @@
 
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Dealer,Receipt#,Outlet,Value,Status,Date");
+            dhxDataGridView.setHeader("&nbsp;,Dealer,Receipt#,Outlet,Total,Voided,Status,Date");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,300,120,140,80,130,130");
-            dhxDataGridView.setColAlign("right,left,right,right,right,right,right");
-            dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+            dhxDataGridView.setInitWidths("20,300,120,140,80,80,130,130");
+            dhxDataGridView.setColAlign("right,left,right,right,right,center,right,right");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str");
             dhxDataGridView.enableAlterCss("green-even","green-uneven");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRetailTransactionSelected);
@@ -98,22 +103,22 @@
         function dataLoadingEnded(grid_obj) {
             var nameColumn = 1;
             var statusColumn = 2;
-            var checkBoxColumn = 3;
+            var voidedColumn = 5;
             var amountColumn = 4;
             var checkBoxCell = null;
             var valueCell = null;
             var amount;
             grid_obj.forEachRow(function(id) {
-                valueCell = grid_obj.cells(id, amountColumn);
+                valueCell = grid_obj.cells(id, voidedColumn);
                 amount = valueCell.getValue();
-                if(amount > 3200) {
+                if(amount > 0) {
                     valueCell.setTextColor('#ff0000');
                 }else{
-                    valueCell.setTextColor('#000000');
+                    valueCell.setTextColor('#1bb00b');
                 }
 
             });
-            grid_obj.groupBy(nameColumn,["","#title","","","#stat_total","",""]);
+            grid_obj.groupBy(nameColumn,["","#title","","","#stat_total","#stat_total",""]);
             parent.moduleProgressOff();
         }
 
@@ -140,17 +145,20 @@
         function transactionDataLoadingStarted(grid_obj) {
         }
         function transactionLineItemDataLoadingEnded(grid_obj) {
-            var receiptColumn = 1;
+            var voidedColumn = 3;
             var amountColumn = 7;
+            var receiptColumn = 1;
             var valueCell = null;
-            var amount;
+            var voidedCell = null;
+            var status;
             grid_obj.forEachRow(function(id) {
+                voidedCell = grid_obj.cells(id, voidedColumn);
                 valueCell = grid_obj.cells(id, amountColumn);
-                amount = valueCell.getValue();
-                if(amount > 3200) {
+                status = voidedCell.getValue();
+                if (status.indexOf('${voided}') > -1) {
                     valueCell.setTextColor('#ff0000');
                 }else{
-                    valueCell.setTextColor('#000000');
+                    valueCell.setTextColor('#1bb00b');
                 }
 
             });

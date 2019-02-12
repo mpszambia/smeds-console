@@ -38,12 +38,14 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY HH:mm:ss");
         String cardCountQuery = "SELECT count(bc.cardId) as cardCount from beneficiary_cards bc where bc.beneficiaryId = ? ";
-        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId,  " +
+        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId, COUNT(bc.`cardId`) AS cards, " +
                 " lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime, l.locationName " +
                 " FROM beneficiaries b " +
                 " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
+                " LEFT JOIN beneficiary_cards bc ON bc.`beneficiaryId` = b.beneficiaryId  " +
                 " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
-                " LEFT JOIN towns t ON  t.townId  = b.town ";
+                " LEFT JOIN towns t ON  t.townId  = b.town " +
+                " GROUP BY beneficiaryId ";
 
         String userConstraint = "";
         farmersQuery += userConstraint;
@@ -67,7 +69,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY creationTime DESC  ";
+        farmersQuery += " ORDER BY cards DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
@@ -86,20 +88,13 @@
             bankAccountReferenceId = resultSet.getLong("bankAccountReferenceId");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
+            cardCount = resultSet.getInt("cards");
             gender = resultSet.getString("gender");
             locationName = resultSet.getString("locationName");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
-
-            preparedStatement.setLong(1,beneficiaryId);
-            countResultSet = preparedStatement.executeQuery();
-            while(countResultSet.next()){
-                cardCount = countResultSet.getInt("cardCount");
-            }
-            countResultSet.close();
-            preparedStatement.clearParameters();
 
             if (phoneNumber == null || phoneNumber.length() < 1) {
                 phoneNumber = "-";

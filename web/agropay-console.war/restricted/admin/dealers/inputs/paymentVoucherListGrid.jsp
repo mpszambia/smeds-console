@@ -135,13 +135,13 @@
         function setupPaymentVoucherTransactionsGrid() {
             dhxPaymentVoucherTransactionsDataGrid = new dhtmlXGridObject('itemsGridbox');
             dhxPaymentVoucherTransactionsDataGrid.preventIECaching(true);
-            dhxPaymentVoucherTransactionsDataGrid.setHeader("Receipt #,Organization,Scheme,Buyer,NRC,Total,Time");
+            dhxPaymentVoucherTransactionsDataGrid.setHeader("Receipt #,Status,Organization,Scheme,Buyer,NRC,Total,Time");
             dhxPaymentVoucherTransactionsDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxPaymentVoucherTransactionsDataGrid.setSkin("dhx_skyblue");
-            dhxPaymentVoucherTransactionsDataGrid.setColTypes("ro,ro,ro,ro,ro,ro,ro");
-            dhxPaymentVoucherTransactionsDataGrid.setColSorting("str,str,str,str,str,int,date");
-            dhxPaymentVoucherTransactionsDataGrid.setInitWidths("120,300,100,160,80,80,120");
-            dhxPaymentVoucherTransactionsDataGrid.setColAlign("left,left,left,left,left,right,left");
+            dhxPaymentVoucherTransactionsDataGrid.setColTypes("ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxPaymentVoucherTransactionsDataGrid.setColSorting("str,str,str,str,str,str,int,date");
+            dhxPaymentVoucherTransactionsDataGrid.setInitWidths("120,120,300,100,160,80,80,120");
+            dhxPaymentVoucherTransactionsDataGrid.setColAlign("left,left,left,left,left,left,right,left");
             dhxPaymentVoucherTransactionsDataGrid.init();
             dhxPaymentVoucherTransactionsDataGrid.enableAlterCss("even","uneven");
             dhxPaymentVoucherTransactionsDataGrid.attachEvent("onXLS", paymentVoucherDataLoadingStarted);
@@ -153,8 +153,9 @@
             parent.moduleProgressOn();
         }
         function paymentVoucherDataLoadingEnded(grid_obj) {
-            var terminalColumn = 1;
-            grid_obj.groupBy(terminalColumn,["","#title","","","","#stat_total",""]);
+            var groupColumn = 1;
+            grid_obj.groupBy(groupColumn,["","","#title","","","","#stat_total",""]);
+            grid_obj.collapseAllGroups();
             parent.moduleProgressOff();
 
         }

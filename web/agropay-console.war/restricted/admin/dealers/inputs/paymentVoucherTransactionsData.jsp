@@ -163,6 +163,9 @@
             out.println(receiptNumber);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(globalTransactionStatus.getReadableValue());
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(organizationName);
             out.println("</cell>");
 

@@ -114,7 +114,7 @@
         var stateMap;
         var farmerTransactionURL = '<c:url value="displayFarmerExceptionsTransactionsGridData.jsp?farmerId=${param.farmerId}"/>';
         var transactionLineItemsDataUrl = '<c:url value="displayRetailTransactionsListItemsGridData.jsp"/>';
-        var currentTransactionId;
+        var voucherId;
 
         var groupByLocation = 3;
         var inputProductsTab = "inputProducts";
@@ -292,12 +292,12 @@
         }
 
         function doOnFarmerTransactionSelected(rowID, cellInd) {
-            currentTransactionId = rowID;
-            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${inputType}";
+            voucherId = rowID;
+            var url = transactionLineItemsDataUrl + "?transactionId=" + voucherId+"&productType=${inputType}";
             dhxInputsTransactionLineItemsDataGrid.clearAll();
             dhxInputsTransactionLineItemsDataGrid.loadXML(url);
 
-            url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${serviceType}";
+            url = transactionLineItemsDataUrl + "?transactionId=" + voucherId+"&productType=${serviceType}";
             dhxServicesTransactionLineItemsDataGrid.clearAll();
             dhxServicesTransactionLineItemsDataGrid.loadXML(url);
         }
@@ -308,11 +308,11 @@
             dhxFarmerTransactionsDataGridView.clearAll();
             dhxFarmerTransactionsDataGridView.loadXML(farmerTransactionURL);
 
-            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${inputType}";
+            var url = transactionLineItemsDataUrl + "?transactionId=" + voucherId+"&productType=${inputType}";
             dhxInputsTransactionLineItemsDataGrid.clearAll();
             dhxInputsTransactionLineItemsDataGrid.loadXML(url);
 
-            url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId+"&productType=${serviceType}";
+            url = transactionLineItemsDataUrl + "?transactionId=" + voucherId+"&productType=${serviceType}";
             dhxServicesTransactionLineItemsDataGrid.clearAll();
             dhxServicesTransactionLineItemsDataGrid.loadXML(url);
 

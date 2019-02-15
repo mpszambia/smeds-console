@@ -39,27 +39,25 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
 
     <script type="text/javascript">
-        var dhxModuleLayout, dhxTransactionsLayout, dhxProductSalesLayout;
+        var dhxModuleLayout, dhxTransactionsLayout, dhxProductSalesLayout,dhxPaymentsLayout;
         var dhxToolbar;
         var appSkin = 'dhx_skyblue';
         var searchValue = '';
         var dhxTabbar;
         var tab1 = "tab1";
         var tab2 = "tab2";
+        var tab3 = "tab3";
 
 
         function setupTabbedLayout() {
             dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
             dhxModuleLayout.cells("a").hideHeader();
 
-            //dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-            //dhxToolbar.setSkin(appSkin);
-            //setupModuleToolBar(dhxToolbar);
-
 
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
             dhxTabbar.addTab(tab2, "Products Sales", "100px");
             dhxTabbar.addTab(tab1, "Transactions", "100px");
+            dhxTabbar.addTab(tab3, "Payments", "100px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
             dhxTransactionsLayout = dhxTabbar.cells(tab1).attachLayout("1C");
@@ -68,8 +66,12 @@
             dhxProductSalesLayout = dhxTabbar.cells(tab2).attachLayout("1C");
             setUpProductSalesLayout(dhxProductSalesLayout);
 
+            dhxPaymentsLayout = dhxTabbar.cells(tab3).attachLayout("1C");
+            setUpInputPaymentsLayout(dhxPaymentsLayout);
+
             dhxTabbar.setTabActive(tab2);
             dhxTabbar.setTabActive(tab1);
+            dhxTabbar.setTabActive(tab3);
 
             setLastViewedTab(dhxTabbar);
             dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -85,6 +87,13 @@
 
         function setUpProductSalesLayout(layout) {
             layout.cells("a").setText("Current Product Sales");
+            layout.cells("a").showHeader();
+            populateProductSalesGrid(layout,searchValue);
+        }
+
+
+        function setUpInputPaymentsLayout(layout) {
+            layout.cells("a").setText("Current Payments");
             layout.cells("a").showHeader();
             populateProductSalesGrid(layout,searchValue);
         }
@@ -127,7 +136,7 @@
 
         function populateProductSalesGrid(layout,searchValue) {
             moduleProgressOn();
-            var gridUrl = "<c:url value="productsSoldListGrid.jsp"/>?searchValue=" + searchValue;
+            var gridUrl = "<c:url value="paymentVoucherListGrid.jsp"/>?searchValue=" + searchValue;
             layout.cells("a").attachURL(gridUrl);
             moduleProgressOff();
         }
@@ -147,11 +156,11 @@
 
 
         function moduleProgressOn() {
-            parent.moduleProgressOn();
+            dhxModuleLayout.progressOn();
         }
 
         function moduleProgressOff() {
-            parent.moduleProgressOff();
+            dhxModuleLayout.progressOff();
         }
 
         function setLastViewedTab(tabbar) {
@@ -162,6 +171,8 @@
                     tabbar.setTabActive(tab1);
                 } else if (activeTab.indexOf(tab2) > -1) {
                     tabbar.setTabActive(tab2);
+                }else if (activeTab.indexOf(tab3) > -1) {
+                    tabbar.setTabActive(tab3);
                 }
             } else {
                 tabbar.setTabActive(tab1);

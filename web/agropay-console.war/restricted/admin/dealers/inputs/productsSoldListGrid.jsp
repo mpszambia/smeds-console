@@ -196,8 +196,8 @@
         }
 
         function doOnRetailTransactionSelected(rowID, cellInd) {
-            currentTransactionId = rowID;
-            var url = transactionLineItemsDataUrl + "?transactionId=" + currentTransactionId;
+            voucherId = rowID;
+            var url = transactionLineItemsDataUrl + "?transactionId=" + voucherId;
             dhxTransactionLineItemsDataGrid.clearAll();
             dhxTransactionLineItemsDataGrid.loadXML(url);
         }

@@ -79,23 +79,23 @@
         }
 
         function setUpTransactionsLayout(layout) {
-            layout.cells("a").setText("Current Retail Transactions");
+            layout.cells("a").setText("Retail Transactions");
             layout.cells("a").showHeader();
             populateRetailsTransactionsGrid(layout,searchValue);
 
         }
 
         function setUpProductSalesLayout(layout) {
-            layout.cells("a").setText("Current Product Sales");
+            layout.cells("a").setText("Product Sales");
             layout.cells("a").showHeader();
             populateProductSalesGrid(layout,searchValue);
         }
 
 
         function setUpInputPaymentsLayout(layout) {
-            layout.cells("a").setText("Current Payments");
+            layout.cells("a").setText("Payments");
             layout.cells("a").showHeader();
-            populateProductSalesGrid(layout,searchValue);
+            populatePaymentVouchersGrid(layout,searchValue);
         }
 
 
@@ -135,6 +135,13 @@
         }
 
         function populateProductSalesGrid(layout,searchValue) {
+            moduleProgressOn();
+            var gridUrl = "<c:url value="productsSoldListGrid.jsp"/>?searchValue=" + searchValue;
+            layout.cells("a").attachURL(gridUrl);
+            moduleProgressOff();
+        }
+
+        function populatePaymentVouchersGrid(layout,searchValue) {
             moduleProgressOn();
             var gridUrl = "<c:url value="paymentVoucherListGrid.jsp"/>?searchValue=" + searchValue;
             layout.cells("a").attachURL(gridUrl);

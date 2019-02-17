@@ -98,8 +98,6 @@
         parent.displayFarmerDetails(rowID);
     }
 
-
-
 </script>
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">

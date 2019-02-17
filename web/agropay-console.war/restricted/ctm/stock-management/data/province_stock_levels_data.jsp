@@ -1,5 +1,4 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -16,24 +15,27 @@
     Connection connection = null;
     PreparedStatement statement = null;
     ResultSet rs = null;
-    Session hbSession = null;
     try {
         // connect to database
         connection = DatabaseConnector.getConnection();
         statement = null;
         rs = null;
 
-        String sql =
-                "select l.locationName as location, l.locationCode as locationCode, sl.qty as totalVolume, " +
-                        " l.locationId as locationId, p.provinceName as province " +
-                        " from stock_levels sl, locations l, towns t, provinces p, districts d " +
-                        "where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
-                        "and l.townId = t.townId and t.districtId = d.districtId " +
-                        "and d.provinceId = " + provinceId +
-                        " and sl.productId = 1 and sl.qty > 0";
+        String provinceStockLevelsSQL =
+                "SELECT l.locationName AS location, l.locationCode AS locationCode, SUM(cp.`qtyReceived`) AS totalVolume,  l.locationId AS locationId, p.provinceName AS province  " +
+                        " FROM commodity_purchases cp, locations l, towns t, provinces p, districts d " +
+                        " WHERE cp.`deliveredTo` = l.locationId " +
+                        " AND d.provinceId = p.provinceId " +
+                        " AND l.townId = t.townId " +
+                        " AND t.districtId = d.districtId " +
+                        " AND d.provinceId = " +provinceId+
+                        " AND cp.`commodityId` = 24 " +
+                        " AND cp.qtyReceived > 0 " +
+                        " GROUP BY locationName";
 
         // Execute the query
-        statement = connection.prepareStatement(sql);
+
+        statement = connection.prepareStatement(provinceStockLevelsSQL);
         rs = statement.executeQuery();
         String location;
         long volume = 0;
@@ -67,7 +69,7 @@
         }
         out.write("</data>");
     } catch (Exception ex) {
-
+        ex.printStackTrace();
     } finally {
         try {
             if (rs != null)
@@ -76,8 +78,6 @@
                 statement.close();
             if (connection != null)
                 connection.close();
-            if (hbSession != null)
-                hbSession.close();
         } catch (SQLException sqe) {
             sqe.printStackTrace();
         }

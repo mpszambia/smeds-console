@@ -61,7 +61,7 @@
                  height="24"></td>
     </tr>
     <tr>
-        <td>Agricultural Activity</td>
+        <td>Productivity</td>
     </tr>
     <tr>
         <td>
@@ -69,7 +69,7 @@
         </td>
     </tr>
     <tr>
-        <td>Financial Activity</td>
+        <td>Exepnditure</td>
     </tr>
     <tr>
         <td>

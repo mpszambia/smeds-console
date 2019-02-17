@@ -144,6 +144,7 @@
         if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchFarmers(searchValue);
+            loadNoContext();
         }
     }
 

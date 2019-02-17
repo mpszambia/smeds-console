@@ -80,12 +80,18 @@
 <script type="text/javascript">
 
     var dhxTabbar;
-    var dhxDashboardTab, dhxStockMovementTab,dhxStockDeliveryTab,dhxStockSupplyTab,dhxStockTransferTab,dhxLoadingOrdersTab;
-    var   registeredOwnersGrid, registeredDriversGrid,
-            registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            registeredVehicleLayout, applicationLayout, dashboardCell,
-            stockMovementCell, foldersCell, transfersCell,supplyCell,deliveryCell,loadingOrdersCell,
-            titleCell,loadedStockSubModules;
+    var dhxDashboardTab, dhxStockMovementTab,dhxStockDeliveryTab,dhxStockSupplyTab,
+        dhxStockTransferTab,dhxLoadingOrdersTab,dhxPurchasesTab;
+    var  applicationLayout, dashboardCell,
+            stockMovementCell, purchasesCell, transfersCell,supplyCell,deliveryCell,loadingOrdersCell;
+
+    var dashboardTab = "dashboardTab";
+    var purchaseTab = "purchaseTab";
+    var transferTab = "transferTab";
+    var fulfillmentTab = "fulfillmentTab";
+    var deliveryTab = "deliveryTab";
+    var loadingTab = "loadingTab";
+    var transitTab = "transitTab";
 
     var topCellHeight = 50;
     var ribbonCellHeight = 70;
@@ -108,29 +114,32 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("dashboardTab", "Stock Dashboard", "200px");
-        dhxTabbar.addTab("transferTab", "Stock Transfers", "200px");
-        dhxTabbar.addTab("fulfillmentTab", "Shipment", "200px");
-        dhxTabbar.addTab("deliveryTab", "Delivery Notes", "200px");
-        dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
-        dhxTabbar.addTab("transitTab", "Stock In-Transit", "200px");
+        dhxTabbar.addTab(dashboardTab, "Stock Dashboard", "200px");
+        dhxTabbar.addTab(purchaseTab, "Purchases", "200px");
+        dhxTabbar.addTab(transferTab, "Stock Transfers", "200px");
+        dhxTabbar.addTab(fulfillmentTab, "Shipment", "200px");
+        dhxTabbar.addTab(deliveryTab, "Delivery Notes", "200px");
+        dhxTabbar.addTab(loadingTab, "Loading Orders", "200px");
+        dhxTabbar.addTab(transitTab, "Stock In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
 
-        setUpDashboardTab('dashboardTab',dhxTabbar);
-        setUpStockTransferTab('transferTab',dhxTabbar);
-        setUpContractFulfillmentTab('fulfillmentTab',dhxTabbar);
-        setUpContractDeliveryTab('deliveryTab',dhxTabbar);
-        setUpLoadingOrdersTab('loadingTab',dhxTabbar);
-        setUpStockMovementTab('transitTab',dhxTabbar);
+        setUpDashboardTab(dashboardTab,dhxTabbar);
+        setUpPurchasesTab(purchaseTab,dhxTabbar);
+        setUpStockTransferTab(transferTab,dhxTabbar);
+        setUpContractFulfillmentTab(fulfillmentTab,dhxTabbar);
+        setUpContractDeliveryTab(deliveryTab,dhxTabbar);
+        setUpLoadingOrdersTab(loadingTab,dhxTabbar);
+        setUpStockMovementTab(transitTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive('dashboardTab');
-        dhxTabbar.setTabActive('transferTab');
-        dhxTabbar.setTabActive('fulfillmentTab');
-        dhxTabbar.setTabActive('deliveryTab');
-        dhxTabbar.setTabActive('loadingTab');
-        dhxTabbar.setTabActive('transitTab');
+        dhxTabbar.setTabActive(dashboardTab);
+        dhxTabbar.setTabActive(purchaseTab);
+        dhxTabbar.setTabActive(transferTab);
+        dhxTabbar.setTabActive(fulfillmentTab);
+        dhxTabbar.setTabActive(deliveryTab);
+        dhxTabbar.setTabActive(loadingTab);
+        dhxTabbar.setTabActive(transitTab);
 
         setActiveTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect",setActiveTabCookie);
@@ -151,6 +160,13 @@
         stockMovementCell.hideHeader();
         stockMovementCell.attachURL("<c:url value="movements-viewer/viewStockInTransit.jsp"/>");
 
+    }
+
+    function setUpPurchasesTab(name,tabbar) {
+        dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
+        purchasesCell = dhxPurchasesTab.cells('a');
+        purchasesCell.hideHeader();
+        purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpStockTransferTab(name,tabbar) {
@@ -185,27 +201,28 @@
         //now let's see what the user was looking at last before we set the active
         var activeTab =  '${cookie.AdminStockManagementLastViewedTab.value}';
         if(activeTab){
-            if(activeTab.indexOf('dashboardTab')>-1){
-                dhxTabbar.setTabActive('dashboardTab');
-            }else  if(activeTab.indexOf('transferTab')>-1){
-                dhxTabbar.setTabActive('transferTab');
-            }else  if(activeTab.indexOf('fulfillmentTab')>-1){
-                dhxTabbar.setTabActive('fulfillmentTab');
-            }else  if(activeTab.indexOf('deliveryTab')>-1){
-                dhxTabbar.setTabActive('deliveryTab');
-            }else  if(activeTab.indexOf('loadingTab')>-1){
-                dhxTabbar.setTabActive('loadingTab');
-            }else  if(activeTab.indexOf('transitTab')>-1){
-                dhxTabbar.setTabActive('transitTab');
+            if(activeTab.indexOf(dashboardTab)>-1){
+                dhxTabbar.setTabActive(dashboardTab);
+            }else  if(activeTab.indexOf(purchaseTab)>-1){
+                dhxTabbar.setTabActive(purchaseTab);
+            }else  if(activeTab.indexOf(transferTab)>-1){
+                dhxTabbar.setTabActive(transferTab);
+            }else  if(activeTab.indexOf(fulfillmentTab)>-1){
+                dhxTabbar.setTabActive(fulfillmentTab);
+            }else  if(activeTab.indexOf(deliveryTab)>-1){
+                dhxTabbar.setTabActive(deliveryTab);
+            }else  if(activeTab.indexOf(loadingTab)>-1){
+                dhxTabbar.setTabActive(loadingTab);
+            }else  if(activeTab.indexOf(transitTab)>-1){
+                dhxTabbar.setTabActive(transitTab);
             }
         }else{
-            dhxTabbar.setTabActive('dashboardTab');
+            dhxTabbar.setTabActive(dashboardTab);
         }
         return true;
     }
     function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'AdminStockManagementLastViewedTab='+tabId+'; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
+        document.cookie = 'AdminStockManagementLastViewedTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 

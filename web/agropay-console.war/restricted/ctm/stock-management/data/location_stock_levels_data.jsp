@@ -1,60 +1,85 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.VirtualStockLevel" %>
-<%@ page import="org.joda.time.DateTime" %>
+<%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="org.hibernate.classic.Session" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.PreparedStatement" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
 <%
-    Long locationId = Long.valueOf(request.getParameter("locationId"));
-    Long productId = Long.valueOf(request.getParameter("productId"));
-    System.out.println("productId = " + productId);
-    System.out.println("locationId = " + locationId);
 
-    VirtualStockLevel virtualStockLevel =
-            ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, productId).getPayload();
 
     // set content type and xml tag
     response.addHeader("Expires", "-1");
     response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
-    long actualQty, incomingQty, outgoingQty, soldQty = 0;
-    DateTime snapshotTime = new DateTime();
+
+    Connection connection = null;
+    PreparedStatement statement = null;
+    ResultSet rs = null;
+    Session hbSession = null;
     try {
-        snapshotTime = new DateTime(virtualStockLevel.getTimeTaken().getTime());
+        // connect to database
+        connection = DatabaseConnector.getConnection();
+        statement = null;
+        rs = null;
+
+        Long locationId = Long.valueOf(request.getParameter("locationId"));
+        Long productId = Long.valueOf(request.getParameter("productId"));
+        System.out.println("productId = " + productId);
+        System.out.println("locationId = " + locationId);
+
+        String locationCommodityStatus = " SELECT DISTINCT(cp.purchaseStatus), SUM(cp.`qtyReceived`) as volume,  COUNT(cp.`purchaseId`) AS numbers" +
+                " FROM commodity_purchases cp " +
+                " WHERE cp.`deliveredTo` =  " +locationId+
+                " AND cp.`purchaseStatus` IN ('"+ CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"'," +
+                "'"+CommodityPurchaseStatus.REJECTED.getStatus()+"'," +
+                "'"+CommodityPurchaseStatus.COLLECTED.getStatus()+"'," +
+                "'"+CommodityPurchaseStatus.PAID.getStatus()+"')" +
+                " GROUP BY purchaseStatus ";
+
+        System.out.println("locationCommodityStatus ==> " + locationCommodityStatus);
+
+        statement = connection.prepareStatement(locationCommodityStatus);
+        rs = statement.executeQuery();
+        String purchaseStatus;
+        double volume = 0;
+        int numbers = 0;
         // output data in XML format
-        locationId = virtualStockLevel.getLocationId();
+        String locationCode = null;
         out.println("<data>");
-        actualQty = virtualStockLevel.getActualQty();
-        out.println("<item id='actualQty'>");
-        out.println("<totalVolume>");
-        out.println(actualQty); //show thousands of kwacha
-        out.println("</totalVolume>");
-        out.println("<stockState>");
-        out.println("Actual");
-        out.println("</stockState>");
-        out.println("</item>");
+        while (rs.next()) {
+            purchaseStatus = rs.getString("purchaseStatus");
+            volume = rs.getDouble("volume");
+            numbers = rs.getInt("numbers");
 
-        incomingQty = virtualStockLevel.getIncomingQty();
-        out.println("<item id='incomingQty'>");
-        out.println("<totalVolume>");
-        out.println(incomingQty); //show thousands of kwacha
-        out.println("</totalVolume>");
-        out.println("<stockState>");
-        out.println("Incoming");
-        out.println("</stockState>");
-        out.println("</item>");
-
-        outgoingQty = virtualStockLevel.getOutgoingQty();
-        out.println("<item id='outgoingQty'>");
-        out.println("<totalVolume>");
-        out.println(outgoingQty); //show thousands of kwacha
-        out.println("</totalVolume>");
-        out.println("<stockState>");
-        out.println("Outgoing");
-        out.println("</stockState>");
-        out.println("</item>");
-
+            //System.out.println("purchaseStatus = " + purchaseStatus);
+            System.out.println("volume = " + volume);
+            System.out.println("numbers = " + numbers);
+            out.println("<item id='"+purchaseStatus+"'>");
+            out.println("<stockState>");
+            out.println(CommodityPurchaseStatus.resolve(purchaseStatus).getReadableValue());
+            out.println("</stockState>");
+            out.println("<totalVolume>");
+            out.println(volume); //show thousands of kwacha
+            out.println("</totalVolume>");
+            out.println("<count>");
+            out.println(numbers); //show thousands of kwacha
+            out.println("</count>");
+            out.println("</item>");
+        }
         out.write("</data>");
-
-
     } catch (Exception ex) {
         ex.printStackTrace();
+    } finally {
+        try {
+            if (rs != null)
+                rs.close();
+            if (statement != null)
+                statement.close();
+            if (connection != null)
+                connection.close();
+        } catch (SQLException sqe) {
+            sqe.printStackTrace();
+        }
     }
 %>

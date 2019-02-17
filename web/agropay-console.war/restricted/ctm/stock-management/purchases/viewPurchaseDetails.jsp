@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.ProduceReceipt" %>
+<%@ page import="com.ads.agropay.persistence.views.CommodityPurchase" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Timestamp" %>
@@ -10,20 +10,21 @@
 
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-    String id = request.getParameter("prcnId");
-    long prcnId = Long.parseLong(id);
+    String id = request.getParameter("purchaseId");
+    long purchaseId = Long.parseLong(id);
 
-    ProduceReceipt produceReceipt = ConsoleApplicationCore.getInstance().getProduceReceiptResource().getPrcnById(prcnId).getPayload();
-    String prcnNumber = produceReceipt.getPrcnNumber();
+    CommodityPurchase commodityPurchase = ConsoleApplicationCore.getInstance().getCommodityPurchaseResource().getById(purchaseId).getPayload();
+    String purchaseNumber = commodityPurchase.getPurchaseNumber();
     DateTime receiptDate;
-    Timestamp timestamp = produceReceipt.getCreationTime();
+    Timestamp timestamp = commodityPurchase.getCreationTime();
     receiptDate = new DateTime(timestamp);
 
 
     pageContext.setAttribute("formattedReceiptDate", dateFormat.format(receiptDate.toDate()));
-    pageContext.setAttribute("prcnNumber", prcnNumber);
-    pageContext.setAttribute("produceReceipt", produceReceipt);
-    pageContext.setAttribute("cropValue", CurrencyFormatter.format(produceReceipt.getCropValue()));
+    pageContext.setAttribute("purchaseNumber", purchaseNumber);
+    pageContext.setAttribute("commodityPurchase", commodityPurchase);
+    pageContext.setAttribute("qtyReceived", CurrencyFormatter.format(commodityPurchase.getQtyReceived(),true));
+    pageContext.setAttribute("cropValue", CurrencyFormatter.format(commodityPurchase.getCropValue(),true));
 
 %>
 
@@ -75,10 +76,9 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            myToolbar.addButton("btnViewReceipt", 0, "&nbsp;View Receipt", "document_ok.gif",
-                "document_ok.gif");
-            myToolbar.setItemToolTip('btnViewReceipt', 'View this receipt');
-            myToolbar.addSeparator("sep1", 1);
+            myToolbar.addButton('btnClose', 1, "Close", "button_close.gif", "button_cancel.gif");
+            myToolbar.setItemToolTip('btnClose', 'Close');
+            myToolbar.addSeparator("sep1", 2);
             myToolbar.attachEvent("onClick", onButtonClick);
 
             return true;
@@ -95,21 +95,14 @@
         function onButtonClick(buttonId) {
 
             switch (buttonId) {
-                case 'btnViewReceipt' : {
-                    viewReceipt('${produceReceipt.prcnId}');
+                case 'btnClose' :
+                {
+                    parent.displayNoContext();
                 }
                     break;
             }
         }
 
-        function viewReceipt(prcnId) {
-            parent.displayPrcnPDF(prcnId);
-        }
-
-        function submitForm() {
-            //parent.moduleProgressOn();//sub_registration.jsp
-            //document.registerOFRForm.submit();
-        }
 
 
     </script>
@@ -127,30 +120,35 @@
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
                                                      height="22"></td>
-                    <td width="100%"><b>Shows static Produce Receipt details.</b></td>
+                    <td width="100%"><b>Commodity Purchase details.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <b>PRCN #: ${prcnNumber}</b>
+                            <b> #: ${commodityPurchase.purchaseNumber}</b>
                             <hr/>
-                            <li>&nbsp;&nbsp;Receipt Date: ${formattedReceiptDate}</li>
-                            <li>&nbsp;&nbsp;Location: ${produceReceipt.issuedFrom.locationName},
-                                ${produceReceipt.issuedFrom.townName}</li>
+                            <li>&nbsp;&nbsp;Beneficiary Name: ${commodityPurchase.deliveredBy.firstName}
+                                ${commodityPurchase.deliveredBy.lastName}</li>
+                            <li>&nbsp;&nbsp;Beneficiary NRC: ${commodityPurchase.deliveredBy.NRC}</li>
                             <hr/>
-                            <li>&nbsp;&nbsp;Status: ${produceReceipt.prcnStatus}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Beneficiary Name: ${produceReceipt.issuedTo.firstName}
-                                ${produceReceipt.issuedTo.lastName}</li>
-                            <li>&nbsp;&nbsp;Beneficiary NRC: ${produceReceipt.issuedTo.NRC}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Qty Inspected: ${produceReceipt.qtyInspected}</li>
-                            <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Product: ${produceReceipt.product.productName}</li>
-                            <li>&nbsp;&nbsp;Qty Received: ${produceReceipt.qtyReceived}</li>
+                            <li>&nbsp;&nbsp;Location: ${commodityPurchase.deliveredTo.locationName},
+                                ${commodityPurchase.deliveredTo.townName}</li>
+                            <li>&nbsp;&nbsp;Product: ${commodityPurchase.commodity.commodityName}</li>
+                            <li>&nbsp;&nbsp;Qty Received: ${qtyReceived}</li>
                             <li>&nbsp;&nbsp;Crop Value: K${cropValue}</li>
+                            <li>&nbsp;&nbsp;Receipt Date: ${formattedReceiptDate}</li>
+
+                            <hr/>
+                            <li>&nbsp;&nbsp;Status: ${commodityPurchase.purchaseStatus.readableValue}</li>
+                            <hr/>
+                            <li>&nbsp;&nbsp;Inspection Date: ${formattedReceiptDate}</li>
+                            <li>&nbsp;&nbsp;Qty Inspected: ${commodityPurchase.qtyInspected}</li>
+                            <li>&nbsp;&nbsp;Day total: ${commodityPurchase.dailyPurchaseTotal}</li>
+                            <li>&nbsp;&nbsp;Cycle Total: ${commodityPurchase.cyclePurchaseTotal}</li>
+
+                            <hr/>
+
                         </ul>
                     </td>
                 </tr>
@@ -161,8 +159,9 @@
 </table>
 <br>
 <script type="text/javascript">
-    myToolbar = new dhtmlXToolbarObject("toolbarObj");
-    setupToolBar(myToolbar);
+        myToolbar = new dhtmlXToolbarObject("toolbarObj");
+        setupToolBar(myToolbar);
+
 
 
 </script>

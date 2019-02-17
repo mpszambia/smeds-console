@@ -1,4 +1,5 @@
 
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
@@ -27,6 +28,9 @@
             "March", "April", "May", "June", "July",
             "August", "September", "October", "November",
             "December"};
+
+    String[] status = {CommodityPurchaseStatus.COLLECTED.getStatus(), CommodityPurchaseStatus.REJECTED.getStatus(),
+            CommodityPurchaseStatus.PENDING_COLLECTION.getStatus(), CommodityPurchaseStatus.PAID.getStatus()};
     Calendar cal = Calendar.getInstance();
     String month = monthName[cal.get(Calendar.MONTH)];
     pageContext.setAttribute("month",month);
@@ -78,9 +82,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
     var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
-    var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
     function changeBackColor(element,state){
@@ -135,16 +137,16 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
                 width:10
             },
             xAxis:{
-                title: locationName+" Maize Snapshot ",
+                title: locationName+" Commodity Snapshot ",
                 template: "#stockState#",
                 lines: true
             },
 
             yAxis:{
                 start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:10000,
+                step:1000,
+                title:"&nbsp;&nbsp;Units",
                 lines:true
             }
 
@@ -181,7 +183,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: " National Maize Stock Levels",
+                title: " National Commodity Purchases",
                 template: "#province#",
                 lines: true
 
@@ -189,9 +191,9 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:500000,
+                step:100000,
+                title:"&nbsp;&nbsp;Units",
                 lines:true
             }
 
@@ -242,7 +244,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: provinceName+" Maize Stock Levels" ,
+                title: provinceName+" Stock Levels" ,
                 template: "#locationCode#",
                 lines: true
 
@@ -250,9 +252,9 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:500000,
+                step:50000,
+                title:"&nbsp;&nbsp;Units",
                 lines:true
             }
 

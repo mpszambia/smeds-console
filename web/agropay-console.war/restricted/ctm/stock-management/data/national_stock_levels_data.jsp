@@ -1,5 +1,4 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -13,22 +12,23 @@
     Connection connection = null;
     PreparedStatement statement = null;
     ResultSet rs = null;
-    Session hbSession = null;
     try {
         // connect to database
         connection = DatabaseConnector.getConnection();
         statement = null;
         rs = null;
 
-        String sql =
-                "select p.provinceName as province, sum(sl.qty) as totalVolume, p.provinceId as provinceId " +
-                        "from stock_levels sl, locations l, provinces p, towns t, districts d " +
-                        "where sl.locationId = l.locationId and d.provinceId = p.provinceId " +
-                        "and l.townId = t.townId " +
-                        "and t.districtId = d.districtId and sl.productId = 1 " +
-                        "group by p.provinceName";
+        String nationalCommodityPurchasesSql =
+                " SELECT p.provinceName AS province, SUM(cp.`qtyReceived`) AS totalVolume, p.provinceId AS provinceId " +
+                        " FROM commodity_purchases cp, locations l, provinces p, towns t, districts d " +
+                        " WHERE cp.`deliveredTo` = l.locationId " +
+                        " AND d.provinceId = p.provinceId " +
+                        " AND l.townId = t.townId " +
+                        " AND t.districtId = d.districtId " +
+                        " AND cp.`commodityId` = 24 " +
+                        " GROUP BY p.provinceName";
         // Execute the query
-        statement = connection.prepareStatement(sql);
+        statement = connection.prepareStatement(nationalCommodityPurchasesSql);
         rs = statement.executeQuery();
         String province;
         long volume = 0;
@@ -51,7 +51,7 @@
         }
         out.write("</data>");
     } catch (Exception ex) {
-
+        ex.printStackTrace();
     } finally {
         try {
             if (rs != null)
@@ -60,8 +60,7 @@
                 statement.close();
             if (connection != null)
                 connection.close();
-            if (hbSession != null)
-                hbSession.close();
+
         } catch (SQLException sqe) {
             sqe.printStackTrace();
         }

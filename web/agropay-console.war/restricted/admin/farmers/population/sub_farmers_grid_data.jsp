@@ -44,8 +44,8 @@
                 " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
                 " LEFT JOIN beneficiary_cards bc ON bc.`beneficiaryId` = b.beneficiaryId  " +
                 " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
-                " LEFT JOIN towns t ON  t.townId  = b.town " +
-                " GROUP BY beneficiaryId ";
+                " LEFT JOIN towns t ON  t.townId  = b.town ";
+
 
         String userConstraint = "";
         farmersQuery += userConstraint;
@@ -69,6 +69,7 @@
             resultSet.close();
         }
         //add order by
+        farmersQuery += " GROUP BY beneficiaryId  ";
         farmersQuery += " ORDER BY cards DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;

@@ -7,7 +7,10 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -20,9 +23,7 @@
 
     Connection connection = null;
     Statement statement = null;
-    PreparedStatement preparedStatement = null;
     ResultSet resultSet = null;
-    ResultSet countResultSet = null;
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -38,11 +39,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY HH:mm:ss");
         String cardCountQuery = "SELECT count(bc.cardId) as cardCount from beneficiary_cards bc where bc.beneficiaryId = ? ";
-        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId, COUNT(bc.`cardId`) AS cards, " +
+        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId,  " +
                 " lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime, l.locationName " +
                 " FROM beneficiaries b " +
                 " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
-                " LEFT JOIN beneficiary_cards bc ON bc.`beneficiaryId` = b.beneficiaryId  " +
                 " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
                 " LEFT JOIN towns t ON  t.townId  = b.town ";
 
@@ -70,17 +70,16 @@
         }
         //add order by
         farmersQuery += " GROUP BY beneficiaryId  ";
-        farmersQuery += " ORDER BY cards DESC  ";
+        farmersQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        preparedStatement = connection.prepareStatement(cardCountQuery);
+        System.out.println("farmersQuery ==> " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender, locationName;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
-        int cardCount = 0;
         String creationTime = null;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -89,7 +88,6 @@
             bankAccountReferenceId = resultSet.getLong("bankAccountReferenceId");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
-            cardCount = resultSet.getInt("cards");
             gender = resultSet.getString("gender");
             locationName = resultSet.getString("locationName");
             nrc = resultSet.getString("nrc");
@@ -144,7 +142,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(cardCount);
+            out.println(phoneNumber);
             out.println("</cell>");
             out.println("</row>");
         }

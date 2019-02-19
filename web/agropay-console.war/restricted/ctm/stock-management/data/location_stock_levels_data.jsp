@@ -51,10 +51,6 @@
             purchaseStatus = rs.getString("purchaseStatus");
             volume = rs.getDouble("volume");
             numbers = rs.getInt("numbers");
-
-            //System.out.println("purchaseStatus = " + purchaseStatus);
-            System.out.println("volume = " + volume);
-            System.out.println("numbers = " + numbers);
             out.println("<item id='"+purchaseStatus+"'>");
             out.println("<stockState>");
             out.println(CommodityPurchaseStatus.resolve(purchaseStatus).getReadableValue());

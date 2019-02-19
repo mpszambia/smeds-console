@@ -69,7 +69,7 @@
         </td>
     </tr>
     <tr>
-        <td>Exepnditure</td>
+        <td>Expenditure</td>
     </tr>
     <tr>
         <td>
@@ -100,7 +100,7 @@
     var searchProduct = 1;
 
     var expenditureChart, incomeChart, schemeActivityChart, financialPerformanceSummaryPieChart,
-        transactionsSummaryPieChart, schemeContributionPieChart;
+        transactionsSummaryPieChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
@@ -201,9 +201,9 @@
 
             yAxis: {
                 start: 0,
-                end: 200000,
-                step: 50000,
-                title: "&nbsp;&nbsp;Kwacha",
+                end: 40,
+                step: 5,
+                title: "&nbsp;&nbsp;Kwacha ('000)",
                 lines: true
             }
 
@@ -251,7 +251,7 @@
                 start: 0,
                 end: 40,
                 step: 5,
-                title: "&nbsp;&nbsp;Kwacha (1,000)",
+                title: "&nbsp;&nbsp;Kwacha ('000)",
                 lines: true
             }
 

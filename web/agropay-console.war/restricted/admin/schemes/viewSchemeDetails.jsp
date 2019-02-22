@@ -209,7 +209,7 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
             setUpCardCreditTab(creditTab, dhxTabbar);
         }
         if(${scheme.isCreditScheme()}) {
-            //setUpCreditTab('creditTab', dhxTabbar);
+            setUpCreditTab(creditTab, dhxTabbar);
         }
         if(${scheme.isInputAllocationScheme()}) {
             setUpInputAllocationsTab(inputAllocationsTab, dhxTabbar);

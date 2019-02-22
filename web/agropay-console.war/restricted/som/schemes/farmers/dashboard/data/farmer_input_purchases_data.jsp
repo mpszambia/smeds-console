@@ -100,7 +100,7 @@
     }
     out.write("</data>");
   }catch(Exception ex){
-
+    ex.printStackTrace();
   }finally{
     try{
       if(rs!=null)

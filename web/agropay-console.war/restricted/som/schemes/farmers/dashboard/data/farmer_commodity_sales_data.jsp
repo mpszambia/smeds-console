@@ -1,11 +1,13 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
 <%
-	Long farmerId = Long.valueOf(request.getParameter("farmerId"));
+	Beneficiary beneficiary = (Beneficiary) session.getAttribute(Beneficiary.class.getName());
+	Long farmerId = beneficiary.getBeneficiaryId();
 	// set content type and xml tag
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");
@@ -13,10 +15,11 @@
 	Connection connection = DatabaseConnector.getConnection();
 	PreparedStatement statement = null;
 	ResultSet rs = null;
-	String purchasesQuery = "  SELECT SUM(purchasePrice)  AS income, MONTH(cp.creationTime) AS saleMonth " +
+	String purchasesQuery = " SELECT SUM(purchasePrice * qtyReceived)  AS income, MONTH(cp.creationTime) AS saleMonth " +
 			" FROM commodity_purchases cp " +
 			" WHERE cp.deliveredBy = ? " +
-			" GROUP BY saleMonth";
+			" AND cp.purchasePrice > 0 " +
+			" GROUP BY saleMonth ";
 	try{
 		statement = connection.prepareStatement(purchasesQuery);
 		statement.setLong(1,farmerId);
@@ -73,22 +76,21 @@
 
 			out.println("<item>");
 			out.println("<sales>");
-			out.println(CurrencyFormatter.format(income.floatValue(), "###.##"));
+			out.println(CurrencyFormatter.format(income.floatValue()/1000, "###,###.##"));
 			out.println("</sales>");
 			out.println("<month>");
 			out.println(paymentMonth);
 			out.println("</month>");
 			out.println("</item>");
-
-
 		}
 		out.write("</data>");
 	}catch(Exception ex){
 		ex.printStackTrace();
 	} finally{
 		try{
-			if(rs!=null)
+			if(rs!=null) {
 				rs.close();
+			}
 			if(statement!=null)
 				statement.close();
 			if(connection!=null)

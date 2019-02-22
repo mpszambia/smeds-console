@@ -25,11 +25,11 @@
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
 
+    Double creditAmount = scheme.getCreditAmount();
 
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
@@ -46,24 +46,15 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery = "";
-        if (returnRegistered) {
 
-            farmersQuery = "SELECT sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
-            " FROM beneficiaries b "+
-            " LEFT JOIN towns t ON t.townId = b.town "+
-            " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
-            " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
-            " WHERE sf.schemeId = "+schemeId;
+        farmersQuery = "SELECT sum(rt.transactionTotal) as expenditure, sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
+                " FROM beneficiaries b "+
+                " LEFT JOIN towns t ON t.townId = b.town "+
+                " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
+                " LEFT JOIN retail_transactions rt ON rt.payeeId = b.beneficiaryId " +
+                " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
+                " WHERE sf.schemeId = "+schemeId;
 
-        } else {
-
-            farmersQuery =  "SELECT sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC, t.townName AS town, b.active,b.creationTime  " +
-                    " FROM beneficiaries b " +
-                    " LEFT JOIN towns t ON t.townId = b.town " +
-                    " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
-                    " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
-                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") ";
-        }
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -85,14 +76,17 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY lastName,NRC ASC  ";
+        farmersQuery += " GROUP BY nrc  ";
+        farmersQuery += " ORDER BY town,lastName ASC  ";
         //and limit statements
         statement = connection.createStatement();
+
 
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc,locationName, phoneNumber, town, gender,creationTime;
         String contextPath = application.getContextPath();
+        Double expenditure = 0d;
         Boolean hasBankAccount = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -104,6 +98,10 @@
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
+            expenditure = resultSet.getDouble("expenditure");
+            if(expenditure > creditAmount){
+                expenditure = creditAmount;
+            }
             locationName = resultSet.getString("locationName");
             creationTime = dateFormat.format(resultSet.getDate("regDate"));
             if(nrc==null||nrc.length()<1){
@@ -115,10 +113,10 @@
                 gender = Gender.resolve(gender).toString();
             }
 
-            if (bankAccountReferenceId>0) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
+            if (expenditure==0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+            } else {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
             String fullName =  firstName +" "+lastName;
             out.println("<row id='" + beneficiaryId + "'>");
@@ -135,9 +133,11 @@
             out.println(nrc);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationName);
+            out.println(town);
             out.println("</cell>");
             out.println("<cell>" + creationTime + "</cell>");
+            out.println("<cell>" +expenditure+ "</cell>");
+            out.println("<cell>" + (creditAmount - expenditure)  + "</cell>");
             out.println("</row>");
         }
 

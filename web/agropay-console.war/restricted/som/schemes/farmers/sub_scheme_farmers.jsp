@@ -89,6 +89,7 @@
         if(farmerId > 0) {
              url = "<c:url value="transactions/sub_transactions.jsp?farmerId="/>"+farmerId;
         }
+
         dhxLayoutCenter.cells("b").attachURL(url);
     }
 

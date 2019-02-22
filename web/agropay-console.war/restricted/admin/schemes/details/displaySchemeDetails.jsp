@@ -46,7 +46,7 @@
     pageContext.setAttribute("agroDealers", agroDealers);
     pageContext.setAttribute("schemeOwner", schemeOwner);
     pageContext.setAttribute("active", scheme.isActive()?"Yes":"No");
-    pageContext.setAttribute("farmers", scheme.getSchemeFarmers().size());
+    pageContext.setAttribute("farmers", scheme.getSchemeFarmerCount());
 
 
 %>
@@ -112,10 +112,6 @@
 
         var branchRecordsPerPage = 200;
         var branchPagesToDisplay = 10;
-
-        function doOnLoad() {
-        }
-
 
         function refreshParentGrid() {
             displayLocationFSPGrid(${param.locationId})
@@ -191,7 +187,7 @@
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body onload="doOnLoad();" style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
+<body style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
 <input type="hidden" id="tempField" name="tempField" value="0"/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>

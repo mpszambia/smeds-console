@@ -35,7 +35,7 @@
     pageContext.setAttribute("traders", traders);
     pageContext.setAttribute("agroDealers", agroDealers);
     pageContext.setAttribute("schemeOwner", schemeOwner);
-    pageContext.setAttribute("farmers", scheme.getSchemeFarmers().size());
+    pageContext.setAttribute("farmers", scheme.getSchemeFarmerCount());
 
 
 %>
@@ -149,43 +149,6 @@
             parent.displayDealerDetails(agroDealerId);
         }
 
-        function saveFieldValue(field){
-            var fieldValue = field.value;
-            var fieldName = field.id;
-            if(fieldValue.length>0){
-                disableFieldEditing(field);
-                if(ifFieldValueChanged(field,"tempField")){
-                    //moduleProgressOn();
-                    //save this field
-                    var submitUrl = "<c:url value="../actions/actionUpdateAgroDealerAttribute.jsp"/>?agroDealerId=${param.agroDealerId}&fieldName="+fieldName+"&fieldValue=" + fieldValue;
-                    var ajaxRequest = GetBrowserXMLHttpRequest();
-                    // Create a function that will receive data sent from the server
-                    ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState === 4) {
-                            var response = ajaxRequest.responseText;
-                            response = response.trim();
-                            var resultList = response.split('|');
-                            if (resultList.length > 1) {
-                                var code = resultList[0];
-                                var newValue = resultList[1];
-                                if (code === 0) {
-                                    //update successful, refresh satellite grid
-                                    field.style.display = "none";
-                                    updateHtmlField(field,newValue,"Html");
-                                    //moduleProgressOff();
-                                }else{
-                                    //not successful with update, notify user
-                                }
-                            }
-                        }
-                    };
-                    ajaxRequest.open("GET", submitUrl, true);
-                    ajaxRequest.send(null);
-                }else{
-                    alert("Enter a value for this field.");
-                }
-            }
-        }
 
         function dataLoadingStarted(grid_obj) {
             //parent is sub_confirmations.jsp

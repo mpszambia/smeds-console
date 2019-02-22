@@ -1,3 +1,5 @@
+<%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
+<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
@@ -35,6 +37,11 @@
     String month = monthName[cal.get(Calendar.MONTH)];
     pageContext.setAttribute("month", month);
     String pageColor = "#e6f5fb";
+    Beneficiary beneficiary = (Beneficiary) session.getAttribute(Beneficiary.class.getName());
+    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
+
+    pageContext.setAttribute("scheme", scheme);
+    pageContext.setAttribute("beneficiary", beneficiary);
     pageContext.setAttribute("pageColor", pageColor);
 
 
@@ -60,43 +67,32 @@
                  width="24"
                  height="24"></td>
     </tr>
+    <%
+        if(scheme.isCommodityPurchaseScheme()){
+    %>
     <tr>
-        <td>Deposits/Withdrawals Ratio</td>
-        <td>Monthly Transaction Activity</td>
-        <td>Scheme Contributions</td>
+        <td>Productivity</td>
     </tr>
     <tr>
         <td>
-            <div id="financialPerformanceSummaryPieChart"
-                 style="background-color: #ffffff; width:375px;height:250px;border:1px solid #c0c0c0;"></div>
-        </td>
-        <td>
-            <div id="transactionsSummaryPieChart"
-                 style="background-color: #ffffff;width:375px;height:250px;border:1px solid #c0c0c0;"></div>
-        </td>
-        <td>
-            <div id="schemeContributionPieChart"
-                 style="background-color: #ffffff;width:375px;height:250px;border:1px solid #c0c0c0;"></div>
+            <div id="commodity_sales_chart_container" style="width:800px;height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
         </td>
     </tr>
+    <%
+        }
+        if(scheme.isInputPurchaseScheme()){
+    %>
     <tr>
-        <td>Agricultural Activity</td>
-        <td>Financial Activity</td>
+        <td>Expenditure</td>
     </tr>
     <tr>
         <td>
-            <div id="commodity_sales_chart_container" style="width:100%;height:250px;background-color:#ffffff;
-border:1px solid #A4BED4;"></div>
-        </td>
-        <td>
-            <div id="input_purchases_chart_container" style="width:100%;height:250px;background-color:#ffffff;
-border:1px solid #A4BED4;"></div>
-        </td>
-        <td>
-            <div id="scheme_activity_chart_container" style="width:100%;height:250px;background-color:#ffffff;
-border:1px solid #A4BED4;"></div>
+            <div id="input_purchases_chart_container" style="width:800px;height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
         </td>
     </tr>
+    <%
+        }
+    %>
 </table>
 
 
@@ -113,7 +109,6 @@ border:1px solid #A4BED4;"></div>
     var commoditySalesDataUrl = '<c:url value="data/farmer_commodity_sales_data.jsp"/>';
     var inputPurchasesDataUrl = '<c:url value="data/farmer_input_purchases_data.jsp"/>';
     var monthly_transaction_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=monthly"/>';
-    var scheme_contribution_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=summary&scheme=FISP"/>';
     var transaction_summary_datasetUrl = '<c:url value="data/farmer_financial_data.jsp?data=summary&scheme=NONE"/>';
 
     var searchProvince = 5;
@@ -121,7 +116,7 @@ border:1px solid #A4BED4;"></div>
     var searchProduct = 1;
 
     var expenditureChart, incomeChart, schemeActivityChart, financialPerformanceSummaryPieChart,
-        transactionsSummaryPieChart, schemeContributionPieChart;
+        transactionsSummaryPieChart;
     var dhxToolbar, dhxFilterToolbar;
     var month = "${month}";
 
@@ -141,10 +136,15 @@ border:1px solid #A4BED4;"></div>
     function loadCharts() {
 
         try {
-            loadFinancialPerformanceSummaryChart();
-            loadAgricultureActivityChart('${param.farmerId}');
-            loadFinancialActivityChart('${param.farmerId}');
-            loadSchemeActivityChart('${param.farmerId}');
+            //loadFinancialPerformanceSummaryChart();
+            if(${scheme.isCommodityPurchaseScheme()}){
+                loadAgricultureActivityChart('${beneficiary.beneficiaryId}');
+            }
+
+            if(${scheme.isInputPurchaseScheme()}){
+                loadFinancialActivityChart('${beneficiary.beneficiaryId}');
+            }
+            //loadSchemeActivityChart('${beneficiary.beneficiaryId}}');
         } catch (err) {
             alert(err.message);
         }
@@ -187,28 +187,12 @@ border:1px solid #A4BED4;"></div>
 
         });
 
-        if (schemeContributionPieChart) {
-            schemeContributionPieChart.destructor();
-        }
-
-        schemeContributionPieChart = new dhtmlXChart({
-            view: "pie3D",
-            container: "schemeContributionPieChart",
-            value: "#total#",
-            color: "#color#",
-            label: "#activity#",
-            pieInnerText: "#total#",
-            shadow: 0
-        });
-        schemeContributionPieChart.load(scheme_contribution_datasetUrl, function () {
-
-        });
-
     }
 
 
     /*New Chart for receipt volume*/
     function loadFinancialActivityChart(id) {
+
 
         if (expenditureChart) {
             expenditureChart.destructor();
@@ -239,14 +223,15 @@ border:1px solid #A4BED4;"></div>
 
             yAxis: {
                 start: 0,
-                end: 200000,
-                step: 50000,
+                end: 5000,
+                step: 1000,
                 title: "&nbsp;&nbsp;Kwacha",
                 lines: true
             }
 
         });
-        expenditureChart.load(inputPurchasesDataUrl + "?farmerId=" + id, "xml");
+        var url = inputPurchasesDataUrl + "?farmerId=" + id;
+        expenditureChart.load(url, "xml");
     }
 
 
@@ -279,7 +264,7 @@ border:1px solid #A4BED4;"></div>
 
 
             xAxis: {
-                title: "Crop Income",
+                title: "Production Income",
                 template: "#month#",
                 lines: true
 
@@ -287,8 +272,8 @@ border:1px solid #A4BED4;"></div>
 
             yAxis: {
                 start: 0,
-                end: 1000,
-                step: 100,
+                end: 5000,
+                step: 1000,
                 title: "&nbsp;&nbsp;Kwacha",
                 lines: true
             }
@@ -296,6 +281,11 @@ border:1px solid #A4BED4;"></div>
 
         });
         incomeChart.load(commoditySalesDataUrl + "?farmerId=" + id, "xml");
+        incomeChart.attachEvent("onItemdblclick", displayProductionStatement);
+    }
+
+    function displayProductionStatement(){
+        alert('displayProductionStatement');
     }
 
     function loadSchemeActivityChart(id) {

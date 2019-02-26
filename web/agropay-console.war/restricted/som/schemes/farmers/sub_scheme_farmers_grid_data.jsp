@@ -8,11 +8,9 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.enumerations.Gender" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -25,11 +23,14 @@
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
 
-    Double creditAmount = scheme.getCreditAmount();
+    Double schemeCreditAmount = scheme.getCreditAmount();
+    Double creditedAmount = 0D;
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement preparedStatement = null;
     ResultSet resultSet = null;
+    ResultSet creditResultSet = null;
     Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
@@ -46,6 +47,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
         String farmersQuery = "";
+        String creditQuery = "";
 
         farmersQuery = "SELECT sum(rt.transactionTotal) as expenditure, sf.creationTime as regDate,l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
                 " FROM beneficiaries b "+
@@ -54,6 +56,11 @@
                 " LEFT JOIN retail_transactions rt ON rt.payeeId = b.beneficiaryId " +
                 " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
                 " WHERE sf.schemeId = "+schemeId;
+
+        creditQuery = "SELECT SUM(cc.`amount`) as credits " +
+                " FROM card_credits cc " +
+                " WHERE cc.`beneficiaryId` = ? ";
+                //" AND cc.`disbursed` = TRUE ";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -80,9 +87,11 @@
         farmersQuery += " ORDER BY town,lastName ASC  ";
         //and limit statements
         statement = connection.createStatement();
+        preparedStatement = connection.prepareStatement(creditQuery);
 
 
         resultSet = statement.executeQuery(farmersQuery);
+
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc,locationName, phoneNumber, town, gender,creationTime;
         String contextPath = application.getContextPath();
@@ -92,6 +101,12 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             beneficiaryId = resultSet.getLong("beneficiaryId");
+
+            preparedStatement.setLong(1,beneficiaryId);
+            creditResultSet = preparedStatement.executeQuery();
+            while(creditResultSet.next()){
+                creditedAmount = creditResultSet.getDouble("credits");
+            }
             bankAccountReferenceId = resultSet.getLong("bankAccountReferenceId");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
@@ -99,8 +114,8 @@
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             expenditure = resultSet.getDouble("expenditure");
-            if(expenditure > creditAmount){
-                expenditure = creditAmount;
+            if(expenditure > schemeCreditAmount){
+                expenditure = schemeCreditAmount;
             }
             locationName = resultSet.getString("locationName");
             creationTime = dateFormat.format(resultSet.getDate("regDate"));
@@ -114,8 +129,10 @@
             }
 
             if (expenditure==0) {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+            } else if(creditedAmount==0){
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-            } else {
+            }else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
             String fullName =  firstName +" "+lastName;
@@ -136,8 +153,9 @@
             out.println(town);
             out.println("</cell>");
             out.println("<cell>" + creationTime + "</cell>");
-            out.println("<cell>" +expenditure+ "</cell>");
-            out.println("<cell>" + (creditAmount - expenditure)  + "</cell>");
+            out.println("<cell>" + CurrencyFormatter.format(creditedAmount,true)+ "</cell>");
+            out.println("<cell>" + CurrencyFormatter.format(expenditure,true)+ "</cell>");
+            out.println("<cell>" + CurrencyFormatter.format((schemeCreditAmount - expenditure),true)  + "</cell>");
             out.println("</row>");
         }
 
@@ -147,6 +165,10 @@
     } finally {
 
         try {
+            if (creditResultSet != null)
+                creditResultSet.close();
+            if (preparedStatement != null)
+                preparedStatement.close();
             if (resultSet != null)
                 resultSet.close();
             if (statement != null)

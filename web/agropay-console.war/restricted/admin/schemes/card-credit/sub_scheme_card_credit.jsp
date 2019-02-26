@@ -47,6 +47,7 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
 
@@ -67,7 +68,6 @@
     var groupColumn = 2;
     var searchValue = "";
     var currentDisbursementId;
-
 
     function setupLayout() {
         setupInnerLayout();
@@ -332,28 +332,11 @@
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
-
-        stateMap["*"] = "ALL";
-        stateMap["PENDING"] = "Pending";
-        stateMap["COMMITTED"] = "Committed";
-        stateMap["FULFILLED"] = "Fulfilled";
-
-        var opts = new Array(
-            new Array('*', 'obj', 'ALL'),
-            new Array('PENDING', 'obj', 'Pending'),
-            new Array('COMMITTED', 'obj', 'Committed'),
-            new Array('FULFILLED', 'obj', 'Fulfilled')
-        );
-
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addButtonSelect('btnSelect', 2, "        - Filter -       ", opts, null, null);
-        toolbar.addButton('btnLabel', 3, "( ALL )", null, null);
-        toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for a farmer');
@@ -363,8 +346,12 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep3", 7);
-        toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addSeparator("sep2", 7);
+        toolbar.addButton('btnExcel', 8, "Export", "query-download.png","query-download.png");
+        toolbar.setItemToolTip('btnExcel', 'Export to Excel');
+
+        toolbar.addSeparator("sep3", 9);
+        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -394,6 +381,12 @@
             }
                 break;
 
+            case 'btnExcel' :
+            {
+                exportToExcel();
+            }
+                break;
+
             case 'btnClose' :
             {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
@@ -407,6 +400,10 @@
             }
                 break;
         }
+    }
+
+    function exportToExcel() {
+        dhxIssuedFarmerCreditsDataGridView.toExcel('/XML2Excel/generate', 'color');
     }
 
     function searchIssuedCredits() {
@@ -436,9 +433,12 @@
 
 
 
+
+
 </script>
 
 <body onload="setupLayout();">
+<div id="toolBarObj" style="width:100%;"></div>
 <div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
 <div id="infoArea"></div>
 <div id="pagingArea"></div>

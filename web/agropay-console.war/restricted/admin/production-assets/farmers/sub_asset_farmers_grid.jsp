@@ -68,7 +68,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
-    var dataUrl = '<c:url value="sub_scheme_farmers_grid_data.jsp"/>?districtId=${param.districtId}&searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
+    var dataUrl = '<c:url value="sub_asset_farmers_grid_data.jsp"/>?districtId=${param.districtId}&searchField=${param.searchField}&registered=${param.registered}&count=' + displayRows;
 
     function setupFarmersGrid() {
         searchField = "${searchField}";
@@ -80,11 +80,9 @@
         if(!dhxDataGridView){
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            if(registered) {
-                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Added On,Drop");
-            }else{
-                dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Registered On,Add");
-            }
+
+            dhxDataGridView.setHeader("&nbsp;,Name,NRC,Town,Added On,Drop");
+
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ch");

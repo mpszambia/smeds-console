@@ -11,6 +11,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -133,8 +134,9 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(farmerCnt);
+            out.println(CurrencyFormatter.format(farmerCnt,false));
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(dateFormat.format(creationTime));
             out.println("</cell>");

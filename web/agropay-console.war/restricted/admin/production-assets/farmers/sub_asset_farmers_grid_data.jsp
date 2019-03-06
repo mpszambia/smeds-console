@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -23,15 +22,9 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
-    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
-
-
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Boolean returnRegistered = Boolean.valueOf(request.getParameter("registered"));
-    Long districtId = Long.valueOf(request.getParameter("districtId"));
-    Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -45,37 +38,28 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
-        String farmersQuery = "";
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
+        String farmerAssetsQuery = "";
         int checked = 0;
-        if (returnRegistered) {
             checked = 1;
-            farmersQuery = "SELECT b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,sf.creationTime "+
-                    " FROM beneficiaries b "+
-                    " LEFT JOIN towns t ON t.townId = b.town "+
-                    " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
-                    " WHERE sf.schemeId = "+schemeId+
-                    " AND t.districtId = "+districtId;
+            farmerAssetsQuery = "SELECT b.nrc,b.lastName,b.firstName, b.gender, d.districtName, pfa.id, pa.`assetName`, pfa.units, pfa.`creationTime`  " +
+                    " FROM production_assets_farmer pfa, production_assets pa, beneficiaries b, districts d " +
+                    " WHERE pa.`assetId` = pfa.`assetId` " +
+                    " AND pfa.`farmerId` = b.`beneficiaryId` " +
+                    " AND d.districtId = pfa.districtId ";
 
-        } else {
-            checked = 0;
-            farmersQuery =  "SELECT  b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,b.gender, NRC,  t.townName AS town, b.active,b.creationTime  " +
-                    " FROM beneficiaries b " +
-                    " LEFT JOIN towns t ON t.townId = b.town " +
-                    " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
-                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") "+
-                    " AND t.districtId = "+districtId;
-        }
+
+
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
             String fieldConstraint = " AND (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
-            farmersQuery += fieldConstraint;
+            farmerAssetsQuery += fieldConstraint;
         }
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmersQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmerAssetsQuery+") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -87,24 +71,27 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " ORDER BY creationTime DESC  ";
+        farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(farmersQuery);
-        long beneficiaryId,bankAccountReferenceId;
-        String lastName, firstName, nrc, phoneNumber, town, gender,creationTime;
+        System.out.println("farmerAssetsQuery ==> " + farmerAssetsQuery);
+        resultSet = statement.executeQuery(farmerAssetsQuery);
+        long id;
+         double units;
+        String assetName,lastName, firstName, nrc, phoneNumber, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            beneficiaryId = resultSet.getLong("beneficiaryId");
-            bankAccountReferenceId = resultSet.getLong("bankAccountReferenceId");
+            id = resultSet.getLong("id");
+            units = resultSet.getDouble("units");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
+            assetName = resultSet.getString("assetName");
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
-            town = resultSet.getString("town");
+            districtName = resultSet.getString("districtName");
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if(nrc==null||nrc.length()<1){
                 nrc = "-";
@@ -114,37 +101,38 @@
             }else{
                 gender = Gender.resolve(gender).toString();
             }
-            if(returnRegistered) {
-                if (bankAccountReferenceId > 0) {
-                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                } else {
-                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
-                }
-            }else{
-                if (bankAccountReferenceId > 0) {
-                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
-                } else {
-                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-                }
-            }
+
             String fullName =  firstName +" "+lastName;
-            out.println("<row id='" + beneficiaryId + "'>");
-            out.println("<cell>");
-            out.println(img);
-            out.println("</cell>");
+            out.println("<row id='" + id + "'>");
+
             out.println("<cell>");
             out.println(fullName);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(nrc);
             out.println("</cell>");
+
             out.println("<cell>");
-            out.println(town);
+            out.println(assetName);
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(units);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(0);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(districtName);
+            out.println("</cell>");
+
             out.println("<cell>");
             out.println(creationTime);
             out.println("</cell>");
-            out.println("<cell>" + checked + "</cell>");
+
             out.println("</row>");
         }
 

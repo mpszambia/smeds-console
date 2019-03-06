@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Scheme" %>
+<%@ page import="org.joda.time.DateTime" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -21,6 +22,10 @@
         }else{
             scheme = (Scheme) session.getAttribute(Scheme.class.getName());
         }
+
+        DateTime cookieExpiryTime = new DateTime();
+        cookieExpiryTime = cookieExpiryTime.plusMinutes(30);
+        pageContext.setAttribute("cookieExpiry", cookieExpiryTime.toString());
 
         pageContext.setAttribute("scheme",scheme);
         session.setAttribute(Scheme.class.getName(),scheme);
@@ -97,12 +102,11 @@
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
         dhxSatelliteDataGridView,dhxBranchesDataGridView,
         dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxFarmerContributionsTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxFarmerBiometricsTab,dhxFarmerContributionsTab,dhxPurchasingTab,dhxCreditTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxConfigurationsTab;
     var   registeredOwnersGrid, registeredDriversGrid,
         registrationTabbar,
         detailsCell, dashboardCell,disbursementsCell,
-        purchasingCell, creditCell,beneficiariesCell,configurationsCell,farmerContributionsCell,
-        titleCell,loadedStockSubModules;
+        purchasingCell, creditCell,beneficiariesCell,configurationsCell,farmerContributionsCell,farmerBiometricsCell,titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
 
@@ -119,51 +123,10 @@
     var configurationTab = 'configurationTab';
     var creditTab = 'creditTab';
     var farmerContributionTab = 'farmerContributionTab';
+    var farmerBiometricsTab = 'farmerBiometricsTab';
     var purchasingTab = 'purchasingTab';
     var monitoringTab = 'monitoringTab';
     var inputsTab = 'inputsTab';
-
-    function loadLocationVolumeChart(){
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-        }
-        locationVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"location_stocks_chart_container",
-            value:"#totalVolume#",
-            color:"#64FE2E",
-            radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
-
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:3
-            },
-
-
-            xAxis:{
-                title: " Location Stock Levels",
-                template: "#stockState#",
-                lines: true
-
-            },
-
-            yAxis:{
-                start:0,
-                end:20000,
-                step:5000,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
-            }
-        });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?schemeId=${scheme.schemeId}&productId=1"/>","xml");
-    }
 
 
     function doOnLoad() {
@@ -177,21 +140,22 @@
     function setupSchemeTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
+
         dhxTabbar.addTab(detailsTab, "Details", "90px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "90px");
         dhxTabbar.addTab(linkagesTab, "Participants", "90px");
         dhxTabbar.addTab(locationsTab, "Locations", "90px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "90px");
         dhxTabbar.addTab(farmerContributionTab, "Farmer Contributions", "150px");
-        if(${scheme.isInputPurchaseScheme()}){
+        dhxTabbar.addTab(farmerBiometricsTab, "Biometrics", "120px");
+
+
+        if(${scheme.isInputPurchaseScheme() || scheme.isCreditScheme()}){
             dhxTabbar.addTab(inputsTab, "Inputs", "90px");
             dhxTabbar.addTab(creditTab, "Scheme Credit", "130px");
         }
         if(${scheme.isInputAllocationScheme()}){
             dhxTabbar.addTab(inputAllocationsTab, "Input Allocations", "120px");
-        }
-        if(${scheme.isCreditScheme()}) {
-            dhxTabbar.addTab(creditTab, "Credit", "90px");
         }
 
         dhxTabbar.addTab(configurationTab, "Configurations", "120px");
@@ -202,17 +166,18 @@
         setUpPartnersTab(linkagesTab,dhxTabbar);
         setUpLocationsTab(locationsTab,dhxTabbar);
         setUpFarmerContributionsTab(farmerContributionTab,dhxTabbar);
-        if(${scheme.isInputPurchaseScheme()}) {
+        setUpFarmerBiometricsTab(farmerBiometricsTab,dhxTabbar);
+        setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
+
+        if(${scheme.isInputPurchaseScheme() || scheme.isCreditScheme() }) {
             setUpInputsTab(inputsTab, dhxTabbar);
             setUpCardCreditTab(creditTab, dhxTabbar);
         }
-        if(${scheme.isCreditScheme()}) {
-            setUpCreditTab(creditTab, dhxTabbar);
-        }
+
         if(${scheme.isInputAllocationScheme()}) {
             setUpInputAllocationsTab(inputAllocationsTab, dhxTabbar);
         }
-        setUpBeneficiariesTab(beneficiariesTab,dhxTabbar);
+
         setUpConfigurationsTab(configurationTab,dhxTabbar);
 
         /*run the following code to make the tabs look good*/
@@ -221,18 +186,18 @@
         dhxTabbar.setTabActive(linkagesTab);
         dhxTabbar.setTabActive(locationsTab);
         dhxTabbar.setTabActive(farmerContributionTab);
+        dhxTabbar.setTabActive(farmerBiometricsTab);
+        dhxTabbar.setTabActive(beneficiariesTab);
 
-        if(${scheme.isInputPurchaseScheme()}) {
+
+        if(${scheme.isInputPurchaseScheme() || scheme.isCreditScheme()}) {
             dhxTabbar.setTabActive(inputsTab);
             dhxTabbar.setTabActive(creditTab);
         }
-        if(${scheme.isCreditScheme()}) {
-            dhxTabbar.setTabActive(creditTab);
-        }
+
         if(${scheme.isInputAllocationScheme()}) {
             dhxTabbar.setTabActive(inputAllocationsTab);
         }
-        dhxTabbar.setTabActive(beneficiariesTab);
         dhxTabbar.setTabActive(configurationTab);
 
         setLastViewedTab(dhxTabbar);
@@ -265,6 +230,8 @@
                 tabbar.setTabActive(beneficiariesTab);
             }else if(activeTab.indexOf(farmerContributionTab)>-1){
                 tabbar.setTabActive(farmerContributionTab);
+            }else if(activeTab.indexOf(farmerBiometricsTab)>-1){
+                tabbar.setTabActive(farmerBiometricsTab);
             }else if(activeTab.indexOf(purchasingTab)>-1){
                 tabbar.setTabActive(purchasingTab);
             }else if(activeTab.indexOf(configurationTab)>-1){
@@ -364,6 +331,16 @@
         var query = "<c:url value="farmer-contributions/sub_scheme_farmer_contributions.jsp?moduleIcon=${param.moduleIcon}"/>";
         farmerContributionsCell.attachURL(query);
     }
+
+    function setUpFarmerBiometricsTab(name,tabbar) {
+        dhxFarmerBiometricsTab = tabbar.cells(name).attachLayout("1C");
+        farmerBiometricsCell = dhxFarmerBiometricsTab.cells('a');
+        farmerBiometricsCell.hideHeader();
+        var query = "<c:url value="farmer-biometrics/sub_scheme_farmer_biometrics.jsp?moduleIcon=${param.moduleIcon}"/>";
+        farmerBiometricsCell.attachURL(query);
+
+    }
+
     function setUpConfigurationsTab(name,tabbar) {
         dhxConfigurationsTab = tabbar.cells(name).attachLayout("1C");
         configurationsCell = dhxConfigurationsTab.cells('a');

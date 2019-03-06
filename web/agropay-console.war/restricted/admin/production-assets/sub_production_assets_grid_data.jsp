@@ -11,6 +11,7 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
 <%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -55,7 +56,8 @@
         String userConstraint = "";
         schemeQuery += userConstraint;
 
-        String schemeFarmerCntQuery = "SELECT COUNT(*) AS farmerCnt FROM production_assets_farmer paf WHERE paf.assetId = ?";
+        String schemeFarmerCntQuery = " SELECT COUNT(DISTINCT(farmerId)) AS farmerCnt, SUM(paf.units) AS num " +
+                " FROM production_assets_farmer paf WHERE paf.assetId = ?";
 
         String filterText = request.getParameter("filterText");
         filterText = (filterText != null) ? filterText.trim() : "";
@@ -101,6 +103,7 @@
             assetFarmerSet = assetFarmerCntStatement.executeQuery();
             while (assetFarmerSet.next()) {
                 farmerCnt = assetFarmerSet.getInt("farmerCnt");
+                volume = assetFarmerSet.getDouble("num");
             }
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -117,7 +120,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(volume);
+            out.println(CurrencyFormatter.format(volume,false));
             out.println("</cell>");
 
             out.println("<cell>");

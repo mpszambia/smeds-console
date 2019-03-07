@@ -43,10 +43,10 @@
         int checked = 0;
             checked = 1;
             farmerAssetsQuery = "SELECT b.nrc,b.lastName,b.firstName, b.gender, d.districtName, pfa.id, pa.`assetName`, pfa.units, pfa.`creationTime`  " +
-                    " FROM production_assets_farmer pfa, production_assets pa, beneficiaries b, districts d " +
-                    " WHERE pa.`assetId` = pfa.`assetId` " +
-                    " AND pfa.`farmerId` = b.`beneficiaryId` " +
-                    " AND d.districtId = pfa.districtId ";
+                    " FROM production_assets_farmer pfa " +
+                    " LEFT JOIN districts d ON  pfa.districtId = d.districtId  "+
+                    " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
+                    " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` ";
 
 
 
@@ -54,7 +54,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
+            String fieldConstraint = " WHERE (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
             farmerAssetsQuery += fieldConstraint;
         }
 
@@ -74,7 +74,6 @@
         farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        System.out.println("farmerAssetsQuery ==> " + farmerAssetsQuery);
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long id;
          double units;
@@ -92,6 +91,9 @@
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
             districtName = resultSet.getString("districtName");
+            if(districtName==null){
+                districtName = "-";
+            }
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if(nrc==null||nrc.length()<1){
                 nrc = "-";

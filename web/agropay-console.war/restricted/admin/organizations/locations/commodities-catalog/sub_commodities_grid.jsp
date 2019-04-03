@@ -1,0 +1,91 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: marcus.achiume
+  Date: Aug 24, 2010
+  Time: 1:32:05 PM
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+
+<html>
+<head><title>Simple jsp page</title></head>
+
+
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
+
+<script type="text/javascript">
+
+    var dhxDataGridView;
+    var searchField;
+    var filterOn;
+    var filterText;
+    var mode = true;
+    var displayRows = 20;
+    var brickCount = 30;
+    var groupColumn = 1;
+
+    var dataUrl = '<c:url value="sub_commodities_grid_data.jsp"/>';
+
+    function setupCatalogGrid() {
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+        dhxDataGridView.preventIECaching(true);
+        dhxDataGridView.setHeader("&nbsp;,Product Name,Commodity Trader,Catalog Price,Current Stock,Date Registered");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str");
+        dhxDataGridView.setInitWidths("20,150,200,120,120,*");
+        dhxDataGridView.setColAlign("left,left,left,right,center,left");
+
+        dhxDataGridView.init();
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxDataGridView.loadXML(dataUrl);
+
+
+    }
+
+    function dataLoadingStarted(grid_obj) {
+        parent.moduleProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        dhxDataGridView.groupBy(groupColumn); //district
+        //dhxDataGridView.collapseAllGroups();
+        parent.moduleProgressOff();
+    }
+
+    function doOnRowSelected(rowID, cellInd) {
+        showCommodityDetails(rowID);
+    }
+
+    function showCommodityDetails(rowId) {
+        /**
+         * parent is sub_locations.jsp
+         */
+        parent.displayCommodityDetails(rowId);
+    }
+
+</script>
+
+<body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
+<div id="gridbox" style="width:100%;height:90%;background-color:white;margin:0;padding:0"></div>
+<script type="text/javascript">
+    setupCatalogGrid();
+</script>
+</body>
+</html>

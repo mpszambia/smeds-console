@@ -10,7 +10,6 @@
     String server = request.getServerName();
     pageContext.setAttribute("server",server);
     pageContext.setAttribute("protocol",protocol);
-    System.out.println("server = " + server);
 %>
 <script type="text/javascript">
     /*Today*/

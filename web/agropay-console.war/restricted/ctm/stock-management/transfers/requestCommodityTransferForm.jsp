@@ -37,7 +37,7 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-        String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.CREATE_STOCK_TRANSFER_URI;
+        String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.URI;
         String purchaseType = ServicesType.COMMODITY_PURCHASING.getType();
         pageContext.setAttribute("stockMovementType", StockMovementType.INTER_DEPOT.getType());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
@@ -231,7 +231,7 @@
         var transferToField = document.getElementById("transferTo");
         var i;
         for(i = transferToField.options.length - 1 ; i >= 0 ; i--){
-            if(transferToField.options[i].value == selectedValue) {
+            if(transferToField.options[i].value === selectedValue) {
                 transferToField.remove(i);
                 break;
             }
@@ -262,14 +262,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];

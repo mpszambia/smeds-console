@@ -53,7 +53,7 @@
     var filterOn;
     var filterText;
     var mode = true;
-    var displayRows = 20;
+    var displayRows = 200;
     var brickCount = 30;
 
     var dataUrl = '<c:url value="sub_list_locations_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';

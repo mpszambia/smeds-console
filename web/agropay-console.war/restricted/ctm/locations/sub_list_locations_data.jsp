@@ -42,17 +42,18 @@
     connection = DatabaseConnector.getConnection();
     try {
         String locationQuery =
-                " SELECT l.*, p.provinceName, t.townName, sl.qty FROM locations l, provinces p, towns t, stock_levels sl, districts d " +
+                " SELECT l.*, p.provinceName, t.townName, sl.qty, c.commodityName " +
+                        " FROM locations l, provinces p, towns t, stock_levels sl, districts d, commodities c  " +
                         " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1";
+                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = c.commodityId";
         String userConstraint = "";
         locationQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
         String sqlCount =
-                " SELECT COUNT(*) as cnt FROM locations l, provinces p, towns t, stock_levels sl, districts d " +
+                " SELECT COUNT(*) as cnt FROM locations l, provinces p, towns t, stock_levels sl, districts d,commodities c  " +
                         " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = 1 ";
+                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = c.commodityId ";
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -73,10 +74,11 @@
             resultSet.close();
         }
         //add order by
-        locationQuery += " ORDER BY  p.provinceName ,l.locationName ASC  ";
+        locationQuery += " ORDER BY  l.locationName ASC  ";
         //and limit statements
         locationQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+
         resultSet = statement.executeQuery(locationQuery);
         String locationId = null;
         String locationName, locationCode, city, province;

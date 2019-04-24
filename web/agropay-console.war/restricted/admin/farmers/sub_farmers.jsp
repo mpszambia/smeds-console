@@ -113,14 +113,14 @@
 
         dhxTabbar.addTab(dashboardTab, "Dashboard", "150px");
         dhxTabbar.addTab(beneficiariesTab, "Register", "100px");
-        dhxTabbar.addTab(cardsTab, "Cards", "100px");
+        //dhxTabbar.addTab(cardsTab, "Cards", "100px");
         dhxTabbar.addTab(purchasesTab, "Sales", "100px");
         dhxTabbar.addTab(inputSalesTab, "Purchases", "100px");
         dhxTabbar.addTab(paymentsTab, "Payments", "100px");
 
         setUpDashboardTab(dashboardTab, dhxTabbar);
         setUpBeneficiariesTab(beneficiariesTab, dhxTabbar);
-        setUpCardsTab(cardsTab, dhxTabbar);
+        //setUpCardsTab(cardsTab, dhxTabbar);
         setUpPurchasesTab(purchasesTab, dhxTabbar);
         setupInputSalesTab(inputSalesTab, dhxTabbar);
         setUpPaymentsTab(paymentsTab, dhxTabbar);
@@ -128,7 +128,7 @@
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive(dashboardTab);
         dhxTabbar.setTabActive(purchasesTab);
-        dhxTabbar.setTabActive(cardsTab);
+        //dhxTabbar.setTabActive(cardsTab);
         dhxTabbar.setTabActive(inputSalesTab);
         dhxTabbar.setTabActive(beneficiariesTab);
         dhxTabbar.setTabActive(paymentsTab);

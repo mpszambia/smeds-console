@@ -214,10 +214,10 @@
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td colspan=2 style="padding-top: 15px">
+                                                <td colspan=2 style="padding-top: 2.5px">
                                                     <div align="center">
-                                                        <img title="login" alt="login"
-                                                             src="<c:url value="/images/login.gif"/>"
+                                                        <img title="send OTP to mobile" alt="send OTP to mobile"
+                                                             src="<c:url value="/images/otp-mobile.png"/>"
                                                              onmousedown="buttonDown(this);" onmouseup="buttonUp(this);"
                                                              onClick="submitCredentials('${context}');">&nbsp;
                                                     </div>

@@ -110,7 +110,6 @@
             element.style.backgroundColor = '#fff2a6';
         } else {
             element.style.backgroundColor = '${pageColor}';
-
         }
     }
 
@@ -201,8 +200,8 @@
 
             yAxis: {
                 start: 0,
-                end: 40,
-                step: 5,
+                end: 100,
+                step: 20,
                 title: "&nbsp;&nbsp;Kwacha ('000)",
                 lines: true
             }
@@ -249,8 +248,8 @@
 
             yAxis: {
                 start: 0,
-                end: 40,
-                step: 5,
+                end: 100,
+                step: 20,
                 title: "&nbsp;&nbsp;Kwacha ('000)",
                 lines: true
             }

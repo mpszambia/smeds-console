@@ -29,6 +29,7 @@
 		rs = statement.executeQuery();
 		int volume;
 		int day;
+		String selectedMonth = "";
 		while(rs.next()){
 			volume = rs.getInt("volume");
 			day = rs.getInt("saleDay");

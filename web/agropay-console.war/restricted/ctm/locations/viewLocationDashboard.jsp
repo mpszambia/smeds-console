@@ -150,8 +150,8 @@
 
             yAxis: {
                 start: 0,
-                end: 10000,
-                step: 2000,
+                end: 4000,
+                step: 500,
                 title: "&nbsp;&nbsp;Units",
                 lines: true
             }

@@ -69,7 +69,8 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(1000);
+        var width = screen.width * 0.3;
+        layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
@@ -179,7 +180,7 @@
     }
 
     function displayLocationDetails(locationId) {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLocationDetails.jsp"/>?locationId=" + locationId);
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewLocationDashboard.jsp"/>?locationId=" + locationId);
     }
 
     function setFilterMode(filterMode) {

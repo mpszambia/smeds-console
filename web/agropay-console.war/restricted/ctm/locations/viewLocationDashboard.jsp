@@ -1,3 +1,4 @@
+
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
 <%@ page import="java.util.Calendar" %>
@@ -13,7 +14,10 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        String locationId = request.getParameter("locationId");
+        String value = request.getParameter("locationId");
+        String[] values = value.split("@");
+        String locationId = values[0];
+        String commodity = values[1];
         Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(Long.parseLong(locationId)).getPayload();
         pageContext.setAttribute("location", location);
         String[] monthName = {"January", "February",
@@ -23,6 +27,7 @@
         Calendar cal = Calendar.getInstance();
         String month = monthName[cal.get(Calendar.MONTH)];
         pageContext.setAttribute("month", month);
+        pageContext.setAttribute("commodity", commodity);
 
 
     %>
@@ -53,55 +58,34 @@
     </style>
 
 </head>
-<body onload="loadLocationVolumeChart();"
+<body onload="loadAnnualProductionChart();"
       background="<c:url value="/images/body_white.gif"/>"
       marginwidth="0"
       marginheight="0">
-<table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
-    <tr>
-        <td>
-            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
-                                                     height="22"></td>
-                    <td width="100%"><b>Shows location details.</b></td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="2">
-                        <BR>
-                        <ul>
-                            <li><b>Location Name:</b> ${location.locationName}</li>
-                            <li>&nbsp;&nbsp;Location Code: ${location.locationCode}</li>
-                        </ul>
-                    </td>
-                </tr>
 
-            </table>
-        </td>
-    </tr>
-</table>
 <br>
 <%--adjacent--%>
-<div id="location_stocks_chart_container" style=" display: block; width:90%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
+<div id="annual_production_chart_container" style=" display: block; width:90%;height:45%;background-color:#ffffff;border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
+<div id="month_production_chart_container" style=" display: block; width:90%;height:45%;background-color:#ffffff;border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 <script type="text/javascript">
 
-    var locationVolumeChart;
+    var annualProductionChart;
+    var monthProductionChart;
     var month = "${month}";
 
-    function loadLocationVolumeChart() {
-        if (locationVolumeChart) {
-            locationVolumeChart.destructor();
+    function loadAnnualProductionChart() {
+        if (annualProductionChart) {
+            annualProductionChart.destructor();
         }
-        locationVolumeChart = new dhtmlXChart({
+        annualProductionChart = new dhtmlXChart({
             view: "bar",
             width: 60,
-            container: "location_stocks_chart_container",
-            value: "#totalVolume#",
-            color: "#64FE2E",
+            container: "annual_production_chart_container",
+            value: "#sales#",
+            color: "#99feb9",
             radius: 0,
-            label: "#totalVolume#",
-            tooltip: "#totalVolume#",
+            label: "#sales#",
+            tooltip: "#sales#",
 
             item: {
                 borderColor: "#ffffff",
@@ -114,22 +98,67 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
 
             xAxis: {
-                title: " Location Maize Stock Levels",
-                template: "#stockState#",
+                title: "Annual ${commodity} Purchases at ${location.locationName} ",
+                template: "#month#",
                 lines: true
 
             },
 
             yAxis: {
                 start: 0,
-                end: 20000,
-                step: 5000,
-                title: "&nbsp;&nbsp;Tonnes",
+                end: 100000,
+                step: 20000,
+                title: "&nbsp;&nbsp;Units",
                 lines: true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?locationId=${location.locationId}&productId=1"/>", "xml");
+        annualProductionChart.load("<c:url value="data/annual_purchases_data.jsp?locationId=${location.locationId}&productId=1"/>", "xml");
+        annualProductionChart.attachEvent("onItemClick", loadMonthProductionChart);
+
     }
+
+    function loadMonthProductionChart(selection) {
+        if (monthProductionChart) {
+            monthProductionChart.destructor();
+        }
+        monthProductionChart = new dhtmlXChart({
+            view: "line",
+            width: 20,
+            container: "month_production_chart_container",
+            value: "#sales#",
+            color: "#64FE2E",
+            radius: 0,
+            label: "#sales#",
+            tooltip: "#sales#",
+
+            item: {
+                borderColor: "#ffffff",
+                color: "#000000"
+            },
+            line: {
+                color: "#6966ff",
+                width: 3
+            },
+
+
+            xAxis: {
+                title: "Daily ${commodity} Purchases at ${location.locationName} ",
+                template: "#saleDay#",
+                lines: true
+
+            },
+
+            yAxis: {
+                start: 0,
+                end: 10000,
+                step: 2000,
+                title: "&nbsp;&nbsp;Units",
+                lines: true
+            }
+        });
+        monthProductionChart.load("<c:url value="data/month_purchases_data.jsp?selection="/>"+selection, "xml");
+    }
+
 </script>
 
 </body>

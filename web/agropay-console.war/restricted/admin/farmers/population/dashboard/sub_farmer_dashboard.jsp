@@ -257,7 +257,7 @@
 
         });
         incomeChart.load(commoditySalesDataUrl + "?farmerId=" + id, "xml");
-        incomeChart.attachEvent("onItemdblclick", displayProductionStatement);
+        incomeChart.attachEvent("onItemClick", displayProductionStatement);
     }
 
     function displayProductionStatement(){

@@ -29,84 +29,68 @@
     ResultSet resultSet = null;
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
+    String uri = request.getRequestURI();
+    System.out.println("uri = " + uri);
+    System.out.println("posStart = " + posStart);
     if (posStart == null) {
         posStart = "0";
     }
-
+    String totalCount = "";
     String count = request.getParameter("count");
     if (count == null) {
         count = "100";
+        totalCount = "100";
     }
 
     String locationType = null;
     connection = DatabaseConnector.getConnection();
     try {
         String locationQuery =
-                " SELECT l.*, p.provinceName, t.townName, sl.qty, c.commodityName " +
-                        " FROM locations l, provinces p, towns t, stock_levels sl, districts d, commodities c  " +
-                        " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = c.commodityId";
+                " SELECT l.locationId,l.locationName,l.locationType, SUM(cp.`qtyReceived`) as qty, c.commodityName " +
+                        " FROM locations l, commodity_purchases cp, commodities c  " +
+                        " WHERE l.locationId = cp.deliveredTo and cp.commodityId = c.commodityId ";
         String userConstraint = "";
         locationQuery += userConstraint;
 
-        //the count query should match the where clause above for discrimination only
-        String sqlCount =
-                " SELECT COUNT(*) as cnt FROM locations l, provinces p, towns t, stock_levels sl, districts d,commodities c  " +
-                        " WHERE d.provinceId = p.provinceId AND t.districtId = d.districtId " +
-                        " AND l.townId = t.townId AND l.locationId = sl.locationId and sl.productId = c.commodityId ";
-        // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
             String fieldConstraint = " AND l.locationCode like '%" + fieldValue + "%' OR l.locationName like '%" + fieldValue + "%' ";
             locationQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
         }
 
         // if this is the first query - get total number of records in the query result
-        String totalCount = "";
-        if (posStart.equals("0")) {
-            statement = connection.createStatement();
-            resultSet = statement.executeQuery(sqlCount);
-            resultSet.next();
-            totalCount = resultSet.getString("cnt");
-            resultSet.close();
-        }
+        locationQuery += " GROUP BY locationName ORDER BY  l.locationName ASC  ";
         //add order by
-        locationQuery += " ORDER BY  l.locationName ASC  ";
+
         //and limit statements
-        locationQuery += " LIMIT " + posStart + "," + count;
+        //locationQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
 
         resultSet = statement.executeQuery(locationQuery);
         String locationId = null;
-        String locationName, locationCode, city, province;
+        String locationName,commodity;
         long loadId;
         boolean active = false;
-        int qty, capacity, minimum, maximum;
+        int qty;
         String contextPath = application.getContextPath();
         String img = null;
-        out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        out.println("<rows>");
         while (resultSet.next()) {
 
             locationId = resultSet.getString("locationId");
             locationName = resultSet.getString("locationName");
+            commodity = resultSet.getString("commodityName");
             locationName = StringCaseTag.title(locationName);
-            locationCode = resultSet.getString("locationCode");
             locationType = resultSet.getString("locationType");
-            city = resultSet.getString("t.townName");
-            province = resultSet.getString("p.provinceName");
-            qty = resultSet.getInt("sl.qty");
-            capacity = resultSet.getInt("capacity");
-            minimum = resultSet.getInt("minLevel");
-            maximum = resultSet.getInt("maxLevel");
+            qty = resultSet.getInt("qty");
             if (qty > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + locationId + "'>");
+            out.println("<row id='" + locationId + "@"+commodity+"'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
@@ -114,28 +98,13 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(locationCode);
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(LocationType.resolve(locationType).getName());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(city);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(province);
+            out.println(commodity);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(capacity));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(minimum));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(maximum));
             out.println("</cell>");
             out.println("</row>");
         }

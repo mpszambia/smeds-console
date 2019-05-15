@@ -116,8 +116,8 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        /*dhxDataGridView.groupBy(supplierColumn); //district
-        dhxDataGridView.collapseAllGroups();*/
+        /*dhxFarmersGridView.groupBy(supplierColumn); //district
+        dhxFarmersGridView.collapseAllGroups();*/
         parent.moduleProgressOff();
     }
 

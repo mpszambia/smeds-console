@@ -42,7 +42,7 @@
         dhxDataGridView.setPagingSkin("bricks");
 
         dhxDataGridView.init();
-        //dhxDataGridView.enableSmartRendering(true);
+        //dhxFarmersGridView.enableSmartRendering(true);
         dhxDataGridView.loadXML(qString);
 
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

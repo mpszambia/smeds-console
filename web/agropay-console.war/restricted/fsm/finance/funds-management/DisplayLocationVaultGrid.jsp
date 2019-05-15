@@ -92,7 +92,7 @@
     <button type="submit" name="btnToExcel" id="btnToExcel" value="To Excel"
             onclick="dhxDataGridView.toPDF('/XML2Excel/generate', 'color');" style="width:24px;height:24px;"><img
             src="<c:url value="/dhtmlx/datagrid/codebase/imgs/excel.png"/>" alt="Export to Excel"></button>
-    <!-- <input type="submit" name="btnToPdf" id="btnToPdf" value="To PDF" onclick="dhxDataGridView.toPDF('/XML2PDF/generate', 'color');"> -->
+    <!-- <input type="submit" name="btnToPdf" id="btnToPdf" value="To PDF" onclick="dhxFarmersGridView.toPDF('/XML2PDF/generate', 'color');"> -->
 </div>
 <div id="gridbox" style="width:100%;height:165px;background-color:white;margin:0;padding:0"></div>
 <div id="infoArea"></div>

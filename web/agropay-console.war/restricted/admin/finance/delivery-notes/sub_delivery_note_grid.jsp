@@ -120,7 +120,7 @@
      */
     function searchDeliveryNotes(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
+        var url = centersGridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 

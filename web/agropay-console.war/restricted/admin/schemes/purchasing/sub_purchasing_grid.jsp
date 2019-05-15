@@ -95,7 +95,7 @@
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
         dhxDataGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
-        //dhxDataGridView.collapseAllGroups();
+        //dhxFarmersGridView.collapseAllGroups();
 
     }
 

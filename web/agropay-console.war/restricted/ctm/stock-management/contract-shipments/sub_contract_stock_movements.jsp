@@ -93,9 +93,9 @@
 
     function refreshGrid() {
         try {
-            /* if (dhxDataGridView) {
-                 dhxDataGridView.clearAll();
-                 dhxDataGridView.loadXML(dataUrl);
+            /* if (dhxFarmersGridView) {
+                 dhxFarmersGridView.clearAll();
+                 dhxFarmersGridView.loadXML(dataUrl);
              }*/
             setupFulfillmentGrid();
             loadNoContext();

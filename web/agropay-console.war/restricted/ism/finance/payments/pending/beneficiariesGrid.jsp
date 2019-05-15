@@ -73,7 +73,7 @@
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            //dhxDataGridView.loadXML(qString);
+            //dhxFarmersGridView.loadXML(qString);
         }
 
 

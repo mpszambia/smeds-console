@@ -80,7 +80,7 @@
      */
     function searchPurchases(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
+        var url = centersGridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -180,7 +180,7 @@
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
         dhxDataGridView.groupBy(locationColumn,["","","","","","#stat_total","#title","","","",""]);
-        //dhxDataGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
+        //dhxFarmersGridView.groupBy(locationColumn);// the grid is grouped by the 6th column, location
         if(dhxDataGridView.rows()>25) {
             dhxDataGridView.collapseAllGroups();
         }

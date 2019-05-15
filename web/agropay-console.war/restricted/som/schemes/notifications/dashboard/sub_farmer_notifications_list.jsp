@@ -98,9 +98,9 @@
             dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            //dhxDataGridView.attachEvent("onCheck", processSchemeSubscription);
-            //dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            //dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            //dhxFarmersGridView.attachEvent("onCheck", processSchemeSubscription);
+            //dhxFarmersGridView.attachEvent("onXLS", dataLoadingStarted);
+            //dhxFarmersGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
 
@@ -123,7 +123,7 @@
      */
     function searchMessages(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
+        var url = centersGridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 

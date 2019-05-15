@@ -79,7 +79,7 @@
             }
 
             dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
-            //dhxDataGridView = new dhtmlXGridObject('gridbox');
+            //dhxFarmersGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.setHeader("&nbsp;,Retailer,#,Value");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
@@ -87,8 +87,8 @@
             dhxDataGridView.setInitWidths("20,250,40,70");
             dhxDataGridView.setColAlign("left,left,right,right");
             dhxDataGridView.setColSorting("str,str,str,str");
-            // dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
-            // dhxDataGridView.setPagingSkin("bricks");
+            // dhxFarmersGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");
+            // dhxFarmersGridView.setPagingSkin("bricks");
 
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

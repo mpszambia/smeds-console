@@ -52,7 +52,7 @@
 
 <script type="text/javascript">
 
-    var dhxDataGridView;
+    var dhxSalesDataGridView;
     var searchField;
     var filterOn;
     var filterText;
@@ -61,7 +61,7 @@
     var brickCount = 30;
     var locationColumn = 8;
 
-    var dataUrl = '<c:url value="sub_list_purchasing_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var aggregationCenterFarmersDataUrl = '<c:url value="sub_list_farmer_sales_data.jsp"/>?farmerId=${param.farmerId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
     /**
      *
@@ -80,7 +80,7 @@
      */
     function searchPurchases(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
+        var url = centersGridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -145,34 +145,38 @@
     }
 
 
-    function setupPurchasesGrid() {
+
+
+
+
+      function setupSalesGrid() {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
 
-        qString = dataUrl + "&searchField=${filterText}&filterText=${filterText}";
-        dhxDataGridView = new dhtmlXGridObject('gridbox');
-        dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Purchase #,Purchasing Org.,Status,Product,Qty,Day Total,Cycle Total,Location,Farmer, NRC, Delivered On,Posted On");
-        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date");
-        dhxDataGridView.setInitWidths("20,140,200,120,100,80,120,120,200,180,80,120,120");
-        dhxDataGridView.setColAlign("left");
-        dhxDataGridView.enableMultiline(true);
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
+        qString = aggregationCenterFarmersDataUrl + "&searchField=${filterText}&filterText=${filterText}";
+        dhxSalesDataGridView = new dhtmlXGridObject('gridbox');
+        dhxSalesDataGridView.preventIECaching(true);
+        dhxSalesDataGridView.setHeader("&nbsp;,Purchase #,Farmer,Purchasing Org.,Status,Product,Qty,Day Total,Cycle Total, Delivered On,Posted On");
+        dhxSalesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxSalesDataGridView.setSkin("dhx_skyblue");
+        dhxSalesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxSalesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,date,date");
+        dhxSalesDataGridView.setInitWidths("20,110,140,140,120,100,60,80,80,120,120");
+        dhxSalesDataGridView.setColAlign("left");
+        dhxSalesDataGridView.enableMultiline(true);
+        dhxSalesDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxSalesDataGridView.setPagingSkin("bricks");
 
-        dhxDataGridView.init();
-        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxDataGridView.loadXML(qString);
+        dhxSalesDataGridView.init();
+        dhxSalesDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxSalesDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxSalesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxSalesDataGridView.loadXML(qString);
     }
 
     function exportToExcel() {
-        dhxDataGridView.toExcel('/XML2Excel/generate', 'color');
+        dhxSalesDataGridView.toExcel('/XML2Excel/generate', 'color');
     }
 
     function dataLoadingStarted(grid_obj) {
@@ -181,9 +185,9 @@
 
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        //dhxDataGridView.groupBy(locationColumn,["","","","","","#stat_total","#title","","","",""]);
-        /*if(dhxDataGridView.rows()>25) {
-            dhxDataGridView.collapseAllGroups();
+        //dhxAggregationCenterGridView.groupBy(locationColumn,["","","","","","#stat_total","#title","","","",""]);
+        /*if(dhxAggregationCenterGridView.rows()>25) {
+            dhxAggregationCenterGridView.collapseAllGroups();
         }*/
 
     }
@@ -208,13 +212,12 @@
     var dhxToolbar;
     try {
         dhxToolbar = new dhtmlXToolbarObject('toolBarObj');
+        setupToolBar(dhxToolbar);
+        setupSalesGrid();
     }
     catch(err) {
         alert(err.message);
     }
-
-    setupToolBar(dhxToolbar);
-    setupPurchasesGrid();
 </script>
 </body>
 </html>

@@ -71,7 +71,7 @@
             //parent is sub_invoicing.jsp
             parent.moduleProgressOff();
             dhxDataGridView.groupBy(groupByInputColumn,["","#title","","#stat_total","","#stat_total",""]);
-            //dhxDataGridView.collapseAllGroups();
+            //dhxFarmersGridView.collapseAllGroups();
         }
 
         function displayExistingConfirmationList(bclId, celInd) {

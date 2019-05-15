@@ -44,7 +44,7 @@
         dhxDataGridView.enablePaging(true, 6, 3, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();
-        //dhxDataGridView.enableSmartRendering(true);
+        //dhxFarmersGridView.enableSmartRendering(true);
         dhxDataGridView.loadXML(dataURL);
 
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

@@ -76,8 +76,8 @@
             dhxDataGridView.setColAlign("center,left,left");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            //dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            //dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+            //dhxFarmersGridView.attachEvent("onXLS", dataLoadingStarted);
+            //dhxFarmersGridView.attachEvent("onXLE", dataLoadingEnded);
         }
         dhxDataGridView.loadXML(qString);
 

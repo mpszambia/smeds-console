@@ -91,7 +91,7 @@
             dhxDataGridView.enablePaging(true, 5000, 20, "pagingArea", true, "infoArea");
             dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
-            //dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            //dhxFarmersGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.attachEvent("onCheck", processSchemeSubscription);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);

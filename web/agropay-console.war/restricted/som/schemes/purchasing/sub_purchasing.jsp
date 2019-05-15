@@ -43,7 +43,9 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_purchasing_grid.jsp"/>';
+    var centersGridUrl = '<c:url value="sub_aggregation_centers_grid.jsp"/>';
+    var centerFarmersGridUrl = '<c:url value="sub_aggregation_center_farmers_grid.jsp"/>';
+    var farmersSalesGridUrl = '<c:url value="sub_farmer_sales_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -63,18 +65,38 @@
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").hideHeader();
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
-        loadPurchasesGrid();
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3J");
+        var width = screen.width * 0.65;
+        dhxLayoutCenter.cells("b").setWidth(width);
+        loadAggregationCentersGrid();
+        loadAggregationCenterFarmersGrid("-1");
         return true;
     }
 
 
-    function loadPurchasesGrid() {
+    function loadAggregationCentersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Commodity Purchases");
-        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        var url = centersGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
+    }
+
+    function loadAggregationCenterFarmersGrid(centerId) {
+        searchField = (searchField != null) ? searchField : "";
+        dhxLayoutCenter.cells("c").showHeader();
+        dhxLayoutCenter.cells("c").setText("Location Farmers");
+        var url = centerFarmersGridUrl + "?locationId="+centerId+"&searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("c").attachURL(url);
+    }
+
+    function loadFarmersTransactionsGrid(farmerId) {
+        searchField = (searchField != null) ? searchField : "";
+        dhxLayoutCenter.cells("b").showHeader();
+        dhxLayoutCenter.cells("b").setText("Farmer Transactions");
+
+        var url = farmersSalesGridUrl + "?farmerId="+farmerId+"&searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("b").attachURL(url);
     }
 
     function displayNoContext(){

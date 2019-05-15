@@ -69,7 +69,7 @@
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
         dhxDataGridView.groupBy(organizationColumn);
-        //dhxDataGridView.collapseAllGroups();
+        //dhxFarmersGridView.collapseAllGroups();
     }
 
     function doOnRowSelected(locationId) {

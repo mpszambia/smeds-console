@@ -180,7 +180,7 @@
             dhxDataGridView.setPagingSkin("bricks");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            //dhxDataGridView.attachEvent("onCheck", processSchemeSubscription);
+            //dhxFarmersGridView.attachEvent("onCheck", processSchemeSubscription);
             dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         }

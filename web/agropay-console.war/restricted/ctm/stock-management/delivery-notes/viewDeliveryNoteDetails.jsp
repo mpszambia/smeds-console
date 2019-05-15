@@ -156,8 +156,8 @@
 
         function dataLoadingEnded(grid_obj) {
             grid_obj.groupBy(farmerColumn,["","","","#stat_total","#title","","","",""]);// the grid is grouped by the 4th column, qty
-           /* if(dhxDataGridView.rows()>25) {
-                dhxDataGridView.collapseAllGroups();
+           /* if(dhxFarmersGridView.rows()>25) {
+                dhxFarmersGridView.collapseAllGroups();
             }*/
 
         }

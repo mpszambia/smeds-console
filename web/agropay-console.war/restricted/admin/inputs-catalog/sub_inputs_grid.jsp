@@ -122,7 +122,7 @@
 
     function dataLoadingEnded(grid_obj) {
         dhxDataGridView.groupBy(supplierColumn);
-        //dhxDataGridView.collapseAllGroups();
+        //dhxFarmersGridView.collapseAllGroups();
         parent.moduleProgressOff();
     }
 

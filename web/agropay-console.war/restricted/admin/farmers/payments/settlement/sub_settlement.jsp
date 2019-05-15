@@ -79,7 +79,7 @@
             }
 
             dhxInputVouchersDataGrid = dhxLayoutCenter.cells("a").attachGrid();
-            //dhxDataGridView = new dhtmlXGridObject('gridbox');
+            //dhxFarmersGridView = new dhtmlXGridObject('gridbox');
             dhxInputVouchersDataGrid.setHeader("&nbsp;,Voucher#,Retailer,Total Value");
             dhxInputVouchersDataGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxInputVouchersDataGrid.setSkin("dhx_skyblue");

@@ -65,7 +65,7 @@
 
     function dataLoadingEnded(grid_obj) {
         dhxDataGridView.groupBy(groupColumn); //district
-        //dhxDataGridView.collapseAllGroups();
+        //dhxFarmersGridView.collapseAllGroups();
         parent.moduleProgressOff();
     }
 

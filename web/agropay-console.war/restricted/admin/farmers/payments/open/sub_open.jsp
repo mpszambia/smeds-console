@@ -79,7 +79,7 @@
             }
 
             dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
-            //dhxDataGridView = new dhtmlXGridObject('gridbox');
+            //dhxFarmersGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.setHeader("&nbsp;,Retailer,Trans. Count, Total Value");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");

@@ -48,9 +48,6 @@
                     " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
                     " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` ";
 
-
-
-
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {

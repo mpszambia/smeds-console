@@ -42,8 +42,8 @@
         String farmerAssetsQuery = "";
         int checked = 0;
             checked = 1;
-            farmerAssetsQuery = "SELECT b.nrc,b.lastName,b.firstName, b.gender, d.districtName, pfa.id, pa.`assetName`, pfa.units, pfa.`creationTime`  " +
-                    " FROM production_assets_farmer pfa " +
+            farmerAssetsQuery = "SELECT b.nrc,b.lastName,b.firstName, b.gender, d.districtName, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
+                    " FROM production_assets pfa " +
                     " LEFT JOIN districts d ON  pfa.districtId = d.districtId  "+
                     " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
                     " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` ";
@@ -83,11 +83,11 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            id = resultSet.getLong("id");
+            id = resultSet.getLong("assetId");
             units = resultSet.getDouble("units");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
-            assetName = resultSet.getString("assetName");
+            assetName = resultSet.getString("assetReference");
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
             districtName = resultSet.getString("districtName");

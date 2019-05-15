@@ -169,7 +169,7 @@
     }
 
     function displayAssetDetails(assetId) {
-        var query = "<c:url value="viewAssetDetails.jsp"/>?moduleIcon=${param.moduleIcon}&assetId=" + assetId;
+        var query = "<c:url value="viewAssetDetails.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetId;
         dhxLayoutCenter.cells("b").attachURL(query);
     }
 

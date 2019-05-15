@@ -48,25 +48,25 @@
     }
 
     connection = DatabaseConnector.getConnection();
-    String schemeQuery = null;
+    String assetTypesQuery = null;
     try {
 
-            schemeQuery = " SELECT * FROM production_assets pa ";
+            assetTypesQuery = " SELECT * FROM production_asset_types pat ";
 
         String userConstraint = "";
-        schemeQuery += userConstraint;
+        assetTypesQuery += userConstraint;
 
-        String schemeFarmerCntQuery = " SELECT COUNT(DISTINCT(farmerId)) AS farmerCnt, SUM(paf.units) AS num " +
-                " FROM production_assets_farmer paf WHERE paf.assetId = ?";
+        String assetFarmerCntQuery = " SELECT COUNT(DISTINCT(farmerId)) AS farmerCnt, SUM(pa.units) AS num " +
+                " FROM production_assets pa WHERE pa.assetId = ?";
 
         String filterText = request.getParameter("filterText");
         filterText = (filterText != null) ? filterText.trim() : "";
         if (!filterText.equals("")) {
-            String fieldConstraint = " AND pa.assetName like '%" + filterText + "%' ";
-            schemeQuery += fieldConstraint;
+            String fieldConstraint = " AND assetReference like '%" + filterText + "%' ";
+            assetTypesQuery += fieldConstraint;
         }
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + schemeQuery + ") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM (" + assetTypesQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -77,14 +77,14 @@
             resultSet.close();
         }
         //add order by
-        schemeQuery += " ORDER BY  pa.assetName ASC  ";
+        assetTypesQuery += " ORDER BY  assetTypeName ASC  ";
         //and limit statements
-        schemeQuery += " LIMIT " + posStart + "," + count;
+        assetTypesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        assetFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
-        resultSet = statement.executeQuery(schemeQuery);
-        String assetName, assetCode;
-        long assetId;
+        assetFarmerCntStatement = connection.prepareStatement(assetFarmerCntQuery);
+        resultSet = statement.executeQuery(assetTypesQuery);
+        String assetTypeName, assetCode;
+        long assetTypeId;
         boolean active = false;
         int farmerCnt = 0;
         Timestamp creationTime = null;
@@ -94,12 +94,11 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
-            assetId = resultSet.getLong("assetId");
+            assetTypeId = resultSet.getLong("assetTypeId");
             active = resultSet.getBoolean("active");
-            assetName = resultSet.getString("assetName");
-            assetCode = resultSet.getString("assetCode");
+            assetTypeName = resultSet.getString("assetTypeName");
             creationTime = resultSet.getTimestamp("creationTime");
-            assetFarmerCntStatement.setLong(1, assetId);
+            assetFarmerCntStatement.setLong(1, assetTypeId);
             assetFarmerSet = assetFarmerCntStatement.executeQuery();
             while (assetFarmerSet.next()) {
                 farmerCnt = assetFarmerSet.getInt("farmerCnt");
@@ -110,13 +109,13 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + assetId + "'>");
+            out.println("<row id='" + assetTypeId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(assetName);
+            out.println(assetTypeName);
             out.println("</cell>");
 
             out.println("<cell>");

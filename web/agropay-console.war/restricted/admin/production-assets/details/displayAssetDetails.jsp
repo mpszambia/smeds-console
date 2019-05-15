@@ -1,11 +1,11 @@
-<%@ page import="com.ads.agropay.persistence.views.ProductionAsset" %>
+<%@ page import="com.ads.agropay.persistence.views.ProductionAssetType" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
-    ProductionAsset productionAsset = (ProductionAsset) session.getAttribute(ProductionAsset.class.getName());
-    pageContext.setAttribute("productionAsset", productionAsset);
-    pageContext.setAttribute("active", productionAsset.isActive()?"Yes":"No");
+    ProductionAssetType productionAssetType = (ProductionAssetType) session.getAttribute(ProductionAssetType.class.getName());
+    pageContext.setAttribute("productionAssetType", productionAssetType);
+    pageContext.setAttribute("active", productionAssetType.isActive()?"Yes":"No");
 
 
 %>
@@ -95,7 +95,7 @@
 
         var dataUrl = '<c:url value="../farmers/sub_asset_farmers_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-        var qString = dataUrl + "&assetId=${productionAsset.assetId}";
+        var qString = dataUrl + "&assetTypeId=${productionAssetType.assetTypeId}";
 
         var dhxDataGridView,dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
@@ -211,20 +211,20 @@
             <table class="infotable" width="98%" border="0" cellspacing="0" cellpadding="2">
                 <tr>
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" ></td>
-                    <td colspan="5" width="100%"><b>${productionAsset.assetName} details.</b></td>
+                    <td colspan="5" width="100%"><b>${productionAssetType.assetTypeName} details.</b></td>
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>
                     <td valign="top">
                         <b>Description:</b>
                     </td>
-                    <td colspan="2">${productionAsset.assetDescription}</td>
+                    <td colspan="2">${productionAssetType.assetTypeDescription}</td>
                 </tr>
 
                 <tr>
                     <td style="width: 20px;"></td>
                     <td><b>Asset Type:</b></td>
-                    <td colspan="2" >${productionAsset.assetCode.readableValue}</td>
+                    <td colspan="2" >${productionAssetType.assetTypeCode}</td>
                 </tr>
                 <tr>
                     <td colspan="6">

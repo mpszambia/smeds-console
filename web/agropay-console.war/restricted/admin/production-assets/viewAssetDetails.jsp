@@ -1,5 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.views.ProductionAsset" %>
+<%@ page import="com.ads.agropay.persistence.views.ProductionAssetType" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -11,19 +11,19 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        String value = request.getParameter("assetId");
-        ProductionAsset productionAsset = null;
+        String value = request.getParameter("assetTypeId");
+        ProductionAssetType productionAssetType = null;
         if(value!=null) {
             Long assetId = Long.valueOf(value);
             if(assetId>0) {
-                productionAsset = ConsoleApplicationCore.getInstance().getProductionAssetResource().getProductionAssetById(assetId).getPayload();
+                productionAssetType = ConsoleApplicationCore.getInstance().getProductionAssetResource().getProductionAssetById(assetId).getPayload();
             }
         }else{
-            productionAsset = (ProductionAsset) session.getAttribute(ProductionAsset.class.getName());
+            productionAssetType = (ProductionAssetType) session.getAttribute(ProductionAssetType.class.getName());
         }
 
-        pageContext.setAttribute("productionAsset", productionAsset);
-        session.setAttribute(ProductionAsset.class.getName(), productionAsset);
+        pageContext.setAttribute("productionAssetType", productionAssetType);
+        session.setAttribute(ProductionAssetType.class.getName(), productionAssetType);
 
     %>
 
@@ -162,7 +162,7 @@
                 lines:true
             }
         });
-        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?schemeId=${productionAsset.assetId}&productId=1"/>","xml");
+        locationVolumeChart.load("<c:url value="data/location_stock_levels_data.jsp?schemeId=${productionAssetType.assetTypeId}&productId=1"/>","xml");
     }
 
 

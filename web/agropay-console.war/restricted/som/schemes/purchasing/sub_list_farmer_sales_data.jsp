@@ -53,7 +53,6 @@
                 "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                         " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
-                        " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
                         " AND cp.deliveredTo = l.locationId " +
                         " AND l.townId = t.townId " +
                         " AND cp.deliveredBy = " +farmerId+
@@ -83,7 +82,7 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY purchaseId DESC  ";
+        purchasesQuery += " ORDER BY inspectionDate DESC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

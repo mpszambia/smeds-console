@@ -105,16 +105,15 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(names);
+            out.println(assetName);
             out.println("</cell>");
 
- out.println("<cell>");
+
+            out.println("<cell>");
             out.println(assetTypeName);
             out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(assetName);
-            out.println("</cell>");
+
 
             out.println("<cell>");
             out.println(units);
@@ -122,6 +121,10 @@
 
             out.println("<cell>");
             out.println(districtName);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(names);
             out.println("</cell>");
 
 

@@ -88,13 +88,13 @@
             dhxDataGridView = dhxLayoutCenter.cells("a").attachGrid();
             dhxDataGridView.preventIECaching(true);
 
-            dhxDataGridView.setHeader("&nbsp;,Owner,Asset Type,Asset Reference,Units,Domiciled District,Date Registered");
+            dhxDataGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units,Domiciled District,Owner,Date Registered");
 
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
             dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxDataGridView.setInitWidths("20,150,150,200,90,110,110");
+            dhxDataGridView.setInitWidths("20,150,150,90,150,150,110");
             dhxDataGridView.setColAlign("center,left,left,left,left,left,left");
             dhxDataGridView.init();
             dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);

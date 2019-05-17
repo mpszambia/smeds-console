@@ -89,7 +89,7 @@
     }
 
     function doOnRowSelected(rowID, cellInd) {
-        parent.displayAssetDetails(rowID);
+        parent.displayAssetFarmers(rowID);
     }
 
 

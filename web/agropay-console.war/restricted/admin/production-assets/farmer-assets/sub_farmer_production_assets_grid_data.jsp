@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -22,15 +21,12 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");
 
-    Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
-
-
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Long schemeId = scheme.getSchemeId();
 
     // define variables from incoming columnValuesArray
+    String farmerId = request.getParameter("farmerId");
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -42,27 +38,24 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
-        String farmerDistrictsQuery = "";
-        int checked = 0;
-        checked = 1;
-        farmerDistrictsQuery = "SELECT d.`districtName`, d.`districtId`, t.`townName`, COUNT(b.`beneficiaryId`) AS farmers " +
-                " FROM districts d " +
-                " LEFT JOIN towns t ON t.`districtId` = d.`districtId` " +
-                " LEFT JOIN beneficiaries b ON b.`town` = t.`townId` " +
-                " GROUP BY districtName ";
-
-
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
+        String farmerAssetsQuery = "";
+        farmerAssetsQuery = "SELECT concat(b.firstName,' ',b.lastName) as names,  pfa.assetId,pat.assetTypeName, pfa.assetReference, d.districtName, pfa.units, pfa.`creationTime`,pfa.active  " +
+                " FROM production_assets pfa " +
+                " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
+                " LEFT JOIN districts d ON  pfa.districtId = d.districtId  "+
+                " LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  "+
+                " WHERE b.beneficiaryId =  "+farmerId;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " AND (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
-            farmerDistrictsQuery += fieldConstraint;
+            String fieldConstraint = " WHERE (assetReference like '%" + fieldValue + "%' )";
+            farmerAssetsQuery += fieldConstraint;
         }
 
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmerDistrictsQuery+") as tbl ";
+        String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmerAssetsQuery+") as tbl ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -74,41 +67,68 @@
             resultSet.close();
         }
         //add order by
-        farmerDistrictsQuery += " ORDER BY districtName ASC  ";
+        farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-        resultSet = statement.executeQuery(farmerDistrictsQuery);
-        long districtId,farmers;
-        String districtName, townName, nrc, phoneNumber, town, gender,creationTime;
+
+        resultSet = statement.executeQuery(farmerAssetsQuery);
+        long id;
+        double units;
+        String assetName,assetTypeName, names, nrc, phoneNumber, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
-        Boolean hasBankAccount = false;
+        boolean active = false;
         String img = null;
-        int add = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            districtId = resultSet.getLong("districtId");
-            farmers = resultSet.getLong("farmers");
+            id = resultSet.getLong("assetId");
+            units = resultSet.getDouble("units");
+            names = resultSet.getString("names");
+            assetName = resultSet.getString("assetReference");
+            creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+            active = resultSet.getBoolean("active");
             districtName = resultSet.getString("districtName");
-            townName = resultSet.getString("townName");
+            assetTypeName = resultSet.getString("assetTypeName");
+            if(districtName==null){
+                districtName = "-";
+            }
 
-            if (farmers > 0) {
+            if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + districtId + "'>");
+
+            out.println("<row id='" + id + "'>");
+
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
-            out.println(townName);
+            out.println(names);
             out.println("</cell>");
+
+ out.println("<cell>");
+            out.println(assetTypeName);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(assetName);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(units);
+            out.println("</cell>");
+
             out.println("<cell>");
             out.println(districtName);
             out.println("</cell>");
-            out.println("<cell>" + farmers + "</cell>");
-            out.println("<cell>" + farmers + "</cell>");
-            out.println("<cell>" + add + "</cell>");
+
+
+            out.println("<cell>");
+            out.println(creationTime);
+            out.println("</cell>");
+
             out.println("</row>");
         }
 

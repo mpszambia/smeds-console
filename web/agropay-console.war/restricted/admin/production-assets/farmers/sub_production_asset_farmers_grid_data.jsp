@@ -7,7 +7,6 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.mps.util.enumerations.Gender" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -26,6 +25,8 @@
     Statement statement = null;
     ResultSet resultSet = null;
 
+    String assetTypeId = request.getParameter("assetTypeId");
+
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -40,13 +41,12 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
-        int checked = 0;
-            checked = 1;
-            farmerAssetsQuery = "SELECT b.nrc,b.lastName,b.firstName, b.gender, d.districtName, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
+            farmerAssetsQuery = "SELECT  distinct(pfa.farmerId),b.nrc,b.lastName,b.firstName, b.gender,b.active,sum(pfa.units) as unitsOwned, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
                     " FROM production_assets pfa " +
-                    " LEFT JOIN districts d ON  pfa.districtId = d.districtId  "+
+
                     " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
-                    " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` ";
+                    " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` "+
+                    " WHERE pfa.assetTypeId = "+ assetTypeId;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -54,6 +54,10 @@
             String fieldConstraint = " WHERE (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
             farmerAssetsQuery += fieldConstraint;
         }
+
+
+        //add order by
+        farmerAssetsQuery += " GROUP BY farmerId ORDER BY creationTime DESC  ";
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmerAssetsQuery+") as tbl ";
@@ -67,42 +71,46 @@
             totalCount = resultSet.getString("cnt");
             resultSet.close();
         }
-        //add order by
-        farmerAssetsQuery += " ORDER BY creationTime DESC  ";
+
         //and limit statements
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmerAssetsQuery);
-        long id;
+        long farmerId;
          double units;
         String assetName,lastName, firstName, nrc, phoneNumber, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
-        Boolean hasBankAccount = false;
+        boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            id = resultSet.getLong("assetId");
-            units = resultSet.getDouble("units");
+            farmerId = resultSet.getLong("farmerId");
+            units = resultSet.getDouble("unitsOwned");
             lastName = resultSet.getString("lastName");
             firstName = resultSet.getString("firstName");
             assetName = resultSet.getString("assetReference");
             gender = resultSet.getString("gender");
             nrc = resultSet.getString("nrc");
-            districtName = resultSet.getString("districtName");
-            if(districtName==null){
-                districtName = "-";
-            }
+            active = resultSet.getBoolean("active");
+
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             if(nrc==null||nrc.length()<1){
                 nrc = "-";
             }
-            if(gender==null||gender.length()<1){
-                gender = "Unknown";
-            }else{
-                gender = Gender.resolve(gender).toString();
-            }
 
+
+            if (active) {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+            } else {
+                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+            }
             String fullName =  firstName +" "+lastName;
-            out.println("<row id='" + id + "'>");
+
+            out.println("<row id='" + farmerId + "'>");
+
+            out.println("<cell>");
+            out.println(img);
+            out.println("</cell>");
+
 
             out.println("<cell>");
             out.println(fullName);
@@ -113,20 +121,9 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(assetName);
-            out.println("</cell>");
-
-            out.println("<cell>");
             out.println(units);
             out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(0);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(districtName);
-            out.println("</cell>");
 
             out.println("<cell>");
             out.println(creationTime);

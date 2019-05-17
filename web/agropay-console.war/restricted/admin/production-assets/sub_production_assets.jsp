@@ -55,7 +55,7 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3W");
         setupModuleContentPane(dhxLayoutCenter);
         loadAssetsGrid();
         return true;
@@ -65,8 +65,12 @@
         var width = screen.availWidth * 0.25;
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
+        layout.cells("c").hideHeader();
+
         layout.cells("a").setWidth(width);
+        layout.cells("b").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        layout.cells("c").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 
@@ -82,6 +86,17 @@
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
+
+    function displayAssetFarmers(assetTypeId) {
+        var query = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetTypeId;
+        dhxLayoutCenter.cells("b").attachURL(query);
+    }
+
+    function displayFarmerAssets(farmerId) {
+        var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
+        dhxLayoutCenter.cells("c").attachURL(query);
+    }
+
 
     function setupToolBar(toolbar) {
 
@@ -132,9 +147,7 @@
      */
     function searchSchemes(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -168,10 +181,7 @@
         }
     }
 
-    function displayAssetDetails(assetId) {
-        var query = "<c:url value="viewAssetDetails.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetId;
-        dhxLayoutCenter.cells("b").attachURL(query);
-    }
+
 
     function loadAddSchemeForm() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetForm.jsp"/>");

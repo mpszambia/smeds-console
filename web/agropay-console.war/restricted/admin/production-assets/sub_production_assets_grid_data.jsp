@@ -56,8 +56,8 @@
         String userConstraint = "";
         assetTypesQuery += userConstraint;
 
-        String assetFarmerCntQuery = " SELECT COUNT(DISTINCT(farmerId)) AS farmerCnt, SUM(pa.units) AS num " +
-                " FROM production_assets pa WHERE pa.assetId = ?";
+        String assetFarmerCntQuery = " SELECT COUNT(DISTINCT(pa.farmerId)) AS farmerCnt, SUM(pa.units) AS num " +
+                " FROM production_assets pa WHERE pa.assetTypeId = ?";
 
         String filterText = request.getParameter("filterText");
         filterText = (filterText != null) ? filterText.trim() : "";

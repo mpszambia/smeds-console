@@ -71,16 +71,19 @@
         //and limit statements
         statement = connection.createStatement();
 
+        System.out.println("farmerAssetsQuery ==> " + farmerAssetsQuery);
+
         resultSet = statement.executeQuery(farmerAssetsQuery);
-        long id;
+        long assetId;
         double units;
-        String assetName,assetTypeName, names, nrc, phoneNumber, districtName, gender,creationTime;
+        String assetName,assetTypeName, names, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            id = resultSet.getLong("assetId");
+            assetId = resultSet.getLong("assetId");
+            System.out.println("assetId = " + assetId);
             units = resultSet.getDouble("units");
             names = resultSet.getString("names");
             assetName = resultSet.getString("assetReference");
@@ -98,7 +101,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + id + "'>");
+            out.println("<row id='" + assetId + "'>");
 
             out.println("<cell>");
             out.println(img);

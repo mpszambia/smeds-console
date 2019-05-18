@@ -7,10 +7,7 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -76,50 +73,56 @@
         String attributeValue, attributeName, inspector, assetReference,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
+        Timestamp timestamp = null;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            attributeId = resultSet.getLong("attributeId");
-            assetReference = resultSet.getString("assetReference");
-            attributeName = resultSet.getString("attributeName");
-            attributeValue = resultSet.getString("attributeValue");
-            inspector = resultSet.getString("inspector");
-            creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+            timestamp = resultSet.getTimestamp("creationTime");
+            if(timestamp!=null){
+                creationTime = dateFormat.format(timestamp);
+                attributeId = resultSet.getLong("attributeId");
+                assetReference = resultSet.getString("assetReference");
+                attributeName = resultSet.getString("attributeName");
+                attributeValue = resultSet.getString("attributeValue");
+                inspector = resultSet.getString("inspector");
 
-            if (active) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+
+                if (active) {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                } else {
+                    img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                }
+
+                out.println("<row id='" + attributeId + "'>");
+
+                out.println("<cell>");
+                out.println(img);
+                out.println("</cell>");
+
+                out.println("<cell>");
+                out.println(assetReference);
+                out.println("</cell>");
+
+                out.println("<cell>");
+                out.println(attributeName);
+                out.println("</cell>");
+
+
+                out.println("<cell>");
+                out.println(attributeValue);
+                out.println("</cell>");
+
+                out.println("<cell>");
+                out.println(creationTime);
+                out.println("</cell>");
+
+                out.println("<cell>");
+                out.println(inspector);
+                out.println("</cell>");
+
+                out.println("</row>");
             }
 
-            out.println("<row id='" + attributeId + "'>");
-
-            out.println("<cell>");
-            out.println(img);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(assetReference);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(attributeName);
-            out.println("</cell>");
-
-
-            out.println("<cell>");
-            out.println(attributeValue);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(creationTime);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(inspector);
-            out.println("</cell>");
-
-            out.println("</row>");
         }
 
         out.write("</rows>");

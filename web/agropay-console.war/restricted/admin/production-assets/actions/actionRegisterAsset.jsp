@@ -1,10 +1,13 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ProductionAssetResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.ProductionAsset" %>
+<%@ page import="com.ads.agropay.persistence.views.ProductionAssetAttribute" %>
+<%@ page import="com.ads.agropay.persistence.views.ProductionAssetType" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ProductionAssetType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.List" %>
 <%--
  Created by IntelliJ IDEA.
  User: marcus.achiume
@@ -22,23 +25,52 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
         ProductionAssetResource productionAssetResource = ConsoleApplicationCore.getInstance().getProductionAssetResource();
-        String assetName = request.getParameter("assetName");
+        String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
-        String productionType = request.getParameter("productionType");
 
-        ProductionAsset productionAsset = new ProductionAsset();
-        productionAsset.setActive(true);
-        productionAsset.setAssetName(assetName);
-        productionAsset.setAssetUom(ServicesTypeUOM.resolve(uom));
-        productionAsset.setProductionAssetType(ProductionAssetType.resolve(productionType));
+        String attributes;
+        attributes  = request.getParameter("attributes");
+        String[] values = attributes.split("\\|");
+        String[] components = null;
+        String attributeName = null;
+        String value = null;
+        AttributeType attributeType = null;
+        List<ProductionAssetAttribute> productionAssetAttributeList = new ArrayList<>();
+        ProductionAssetAttribute productionAssetAttribute = null;
+        for(int i = 0; i < values.length; i++) {
+            value = values[i];
+            if(value!=null){
+                components = value.split("@");
+                if(components!=null && components.length>1){
+                    attributeName = components[0];
+                    attributeType = AttributeType.resolve(components[1]);
+                    productionAssetAttribute = new ProductionAssetAttribute();
+                    productionAssetAttribute.setAttributeName(attributeName);
+                    productionAssetAttribute.setAttributeType(attributeType);
+                    productionAssetAttribute.setAttributeValue("");
+                    productionAssetAttributeList.add(productionAssetAttribute);
+                }
+            }
 
-        RestResponse<Long> creationResponse = productionAssetResource.create(productionAsset);
-        if (creationResponse.isSuccess()) {
-            //create a new entry business link entry
-            output = "0|Success";
-        } else {
-            //some disaster at the db end
-            output = "4|" + creationResponse.getMessage();
+        }
+
+
+        ProductionAssetType productionAssetType = new ProductionAssetType();
+        productionAssetType.setActive(true);
+        productionAssetType.setAssetTypeName(assetTypeName);
+        productionAssetType.setAssetUom(ServicesTypeUOM.resolve(uom));
+        productionAssetType.setAttributes(productionAssetAttributeList);
+
+        RestResponse<Long> creationResponse = null;
+        creationResponse = productionAssetResource.createType(productionAssetType);
+        if(creationResponse!=null) {
+            if (creationResponse.isSuccess()) {
+                //create a new entry business link entry
+                output = "0|Success";
+            } else {
+                //some disaster at the db end
+                output = "4|" + creationResponse.getMessage();
+            }
         }
 
     } catch (Exception ex) {
@@ -46,5 +78,7 @@
         ex.printStackTrace();
     }
     out.print(output);
+
+
 
 %>

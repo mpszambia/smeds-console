@@ -1,15 +1,5 @@
-<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.FinancialProductResource" %>
-<%@ page import="com.ads.agropay.persistence.rest.resources.SchemeResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.Commodity" %>
-<%@ page import="com.ads.agropay.persistence.views.FinancialProduct" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ProductionAssetType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.SchemeFarmerVisibility" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
-<%@ page import="java.util.Date" %>
-<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -30,6 +20,8 @@
     <link rel="stylesheet" type="text/css"
           href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajaxDynamic.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
@@ -42,41 +34,15 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
-        long schemeOwner = currentUser.getOrganizationId();
-
-        String contextPath = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-        String schemeCreationUrl = contextPath + SchemeResource.URI + "/create/form";
-        FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
-
-        List<FinancialProduct> financialProducts = financialProductResource.getAllProducts().getPayload().getValues();
-        List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getAllCommoditiesByTrader(currentUser.getOrganizationId()).getPayload().getValues();
-        List<Organization> organizationList = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizations().getPayload().getValues();
-
-        String location = "";
-
-        pageContext.setAttribute("location", location);
-        pageContext.setAttribute("productionTypes", ProductionAssetType.values());
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
-        pageContext.setAttribute("visibilities", SchemeFarmerVisibility.values());
-        pageContext.setAttribute("schemeOwner", schemeOwner);
-        pageContext.setAttribute("commodities", commodities);
-        pageContext.setAttribute("organizations", organizationList);
-        pageContext.setAttribute("financialProducts", financialProducts);
-        pageContext.setAttribute("url", schemeCreationUrl);
-        pageContext.setAttribute("currentUser", currentUser);
-        pageContext.setAttribute("time", (new Date()).getTime());
 
     %>
 
 </head>
 <body onload="refreshForm();">
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="${url}" name="createSchemeForm" id="createSchemeForm" class="mpsform">
-        <input type="hidden" name="ownerId" id="ownerId" value="${schemeOwner}"/>
-        <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
-        <input type="hidden" name="commodityId" id="commodityId" value="-1"/>
-        <input type="hidden" name="schemeCapital" id="schemeCapital" value="0"/>
+    <form method="POST" action="" name="createSchemeForm" id="createSchemeForm" class="mpsform">
+        <input type="hidden" name="attributes" id="attributes" value=""/>
         <c:set var="iFrameSrc" value="/html/blank.html"/>
         <iframe name="codeframe" src="<c:url value="${iFrameSrc}" />"
                 style="position: absolute; top: 0; left: 0; width: 0; height: 0; display:none"></iframe>
@@ -84,7 +50,7 @@
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
         <div id="toolBarObj"></div>
-        <table width="60%">
+        <table width="90%">
             <tr>
                 <td colspan="2">&nbsp;</td>
             </tr>
@@ -95,62 +61,90 @@
                 </td>
             </tr>
             <tr>
-                <td width="33%" valign="top">
+                <td width="100%" align="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                        <legend>Asset Creation Form</legend>
+                        <legend>Asset Type Creation Form</legend>
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
+                            <tr>
 
-                            <tr>
-                                <td width="40%" align="right">
-                                    <label for="productionType">Asset Type:<em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td align="left">
-                                    <select tabindex="2"
-                                            id="productionType"
-                                            name="productionType"
-                                            class="textfield_effect">
-                                        <option value="">-Asset Type-</option>
-                                        <c:forEach items="${productionTypes}" var="productionType">
-                                            <option value="${productionType.type}">${productionType.readableValue}</option>
-                                        </c:forEach>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td width="40%" align="right">
-                                    <label for="uom">Unit of Measure:<em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td align="left">
-                                    <select tabindex="2"
-                                            id="uom"
-                                            name="uom"
-                                            class="textfield_effect">
-                                        <option value="">-Unit of Measure-</option>
-                                        <c:forEach items="${uomTypes}" var="uomType">
-                                            <option value="${uomType.type}">${uomType.readableValue}</option>
-                                        </c:forEach>
-                                    </select>
-                                </td>
-                            </tr>
-                                <tr>
-                                    <td width="40%" align="right">
-                                        <label for="assetName">Asset Name:<em><font
-                                                color="red">*</font></em></label>
-                                    </td>
-                                    <td align="left">
+                                <td  align="left">
+                                    <div>
+                                        <label for="assetTypeName">Asset Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font
+                                                color="red">*</font></em>
+                                        </label>
                                         <input tabindex="2"
-                                               size="30"
                                                class="textfield_effect"
-                                               name="assetName"
-                                               id="assetName"
+                                               name="assetTypeName"
+                                               id="assetTypeName"
                                                onfocus="highlight(event);"
                                         />
-                                    </td>
-                                </tr>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td  align="left">
+                                    <div>
+                                        <label for="uom">Unit of Measure: <em><font
+                                                color="red">*</font></em>
+                                        </label>
+                                        <select  tabindex="2"
+                                                 id="uom"
+                                                 name="uom"
+                                                 class="textfield_effect">
+                                            <option value="">-Unit of Measure-</option>
+                                            <c:forEach items="${uomTypes}" var="uomType">
+                                                <option value="${uomType.type}">${uomType.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td align="left">
+                                    <%----------------multi-field-wrapper----------------------%>
+                                    <div class="multi-field-wrapper">
+                                        <%-----------------multi-fields---------------------%>
+                                        <div class="multi-fields">
+                                            <%------------multi-field------------------%>
+                                            <div class="multi-field">
+                                                <%--------------Attribute label---------------%>
+                                                <div style="float:left; width:90px;">
+                                                    <label id="attributeLabel" > Attribute 1 </label>
+                                                </div>
+                                                <%----------------End Attribute label-----------------%>
+                                                <%----------------Attribute Name----------------------%>
+                                                <div style="float:left; width:150px;">
+                                                    <input type="text" size="15"  name="attributeArray" placeholder="Name">
+                                                </div>
+                                                <%----------------End Attribute Name--------------------%>
+                                                <%-------------select-------------------------%>
+                                                <div style="float:left; width:100px;" >
+                                                    <select
+                                                            name="typeArray"
+                                                            class="textfield_effect">
+                                                        <option value="">Attribute Type</option>
+                                                        <option value="Details">Details</option>
+                                                        <option value="Production">Production</option>
+                                                        <option value="Condition">Condition</option>
+                                                    </select>
+                                                </div>
+
+                                                <%-------------End select-------------------------%>
+
+                                                <button type="button" class="remove-field">X</button>
+
+                                            </div>
+                                            <%-----------------End multi-field----------------------%>
+                                        </div>
+                                        <%---------------- End multi-fields--------------------%>
+                                        <button type="button" class="add-field">Add field</button>
+                                    </div>
+                                    <%-----------------End multi-field-wrapper---------------------%>
+                                </td>
+                            </tr>
                         </table>
                     </FIELDSET>
                 </td>
@@ -162,23 +156,30 @@
 </body>
 <script>
 
-    function setCarrierName(field) {
-        var carrierNameField = document.getElementById("carrierName");
-        carrierNameField.value = field.options[field.selectedIndex].text;
-    }
-
-    function setBeneficiaryId(field) {
-        var beneficiaryIdField = document.getElementById("beneficiaryId");
-        beneficiaryIdField.value = field.options[field.selectedIndex].text;
-    }
-
 
     function createProductionAsset() {
-        var assetName, productionType, uom;
-        assetName = document.getElementById("assetName").value;
-        uom = document.getElementById("uom");
-        productionType = document.getElementById("productionType");
-        var url = "<c:url value="actions/actionRegisterAsset.jsp"/>?assetName=" + assetName + "&uom="+uom+"&productionType="+productionType;
+        var assetTypeName, uom,attributes;
+        var attributeValues = [];
+        var typeArray = [];
+
+        attributeValues = document.getElementsByName("attributeArray");
+        typeArray = document.getElementsByName("typeArray");
+
+        assetTypeName = document.getElementById("assetTypeName").value;
+        var uomField = document.getElementById("uom");
+        uom = uomField.options[uomField.selectedIndex].value;
+        var arrayLength = attributeValues.length;
+
+        var name,type;
+        attributes = '';
+        for (var i = 0; i < arrayLength; i++) {
+            name = attributeValues[i].value;
+            type = typeArray[i].value;
+            attributes = attributes+"|"+name+"@"+type;
+        }
+
+        var url = "<c:url value="actions/actionRegisterAsset.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
+        alert(url);
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -203,65 +204,7 @@
         ajaxRequest.send(null);
     }
 
-    function processBeneficiarySearchOutcome(beneficiaryData, nrc) {
-        var beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
 
-        var tokens = beneficiaryData.split(',');
-        var nonExistingBeneficiaryDataPage = null;
-        var beneficiaryNrc = null;
-        var newNrc = document.getElementById("newNrc");
-        //var vehicleSearchMessageBoard = null;
-        var exists = tokens[0];
-        //setBeneficiaryId(tokens[1]);
-        var beneficiaryIdField = document.getElementById("beneficiaryId");
-        beneficiaryIdField.value = tokens[1];//field.options[field.selectedIndex].text;
-        //var committed = tokens[1];
-        /*var vehicleIsRegisteredField = document.getElementById("vehicleIsRegistered");
-        vehicleIsRegisteredField.value = exists;*/
-        if (exists === 'true') {
-            //showToolBarItem('btnSave');
-            var existingBeneficiaryDataPage = document.getElementById("existingBeneficiaryPage");
-            //and now change the control we are looking at
-            beneficiarySearchForm.style.display = "none";
-            existingBeneficiaryDataPage.style.display = "block";
-            setFormSpanFieldValue('r_nrc', tokens[3]);
-            setFormSpanFieldValue('r_name', tokens[4] + " " + tokens[5]);
-            setFormSpanFieldValue('r_town', tokens[7]);
-
-
-        } else {
-            //provide feedback to user
-            beneficiarySearchForm = document.getElementById("beneficiarySearchForm");
-            /*var newTruckIdField = document.getElementById("newTruckId");
-            newTruckIdField.focus();*/
-            beneficiaryNrc = document.getElementById("beneficiaryNrc");
-            beneficiaryNrc.innerHTML = nrc;
-            newNrc.value = nrc;
-            nonExistingBeneficiaryDataPage = document.getElementById("nonExistingBeneficiaryPage");
-            beneficiarySearchForm.style.display = "none";
-            nonExistingBeneficiaryDataPage.style.display = "block";
-            //add a new save button to the toolbar
-            showToolBarItem('btnSave');
-        }
-
-    }
-
-    function validateVehicle() {
-        //run through every field ensuring we do have a value in it.
-        //then enable the next section
-        document.getElementById("driverForm").style.display = "block";
-        document.getElementById("licenseNumber").focus();
-
-    }
-
-    function validateOwner() {
-        //run through every field ensuring we do have a value in it.
-
-        //then enable the next section
-        document.getElementById("tripForm").style.display = "block";
-        document.getElementById("cargoType").focus();
-
-    }
 
     function isBlank(str) {
         return (!str || /^\s*$/.test(str));
@@ -271,110 +214,7 @@
         return (!str || 0 === str.length);
     }
 
-    function tabOnEntry(element, fieldSize, nextElement) {
-        var value = element.value;
-        if (value.length === fieldSize) {
-            var next = document.getElementById(nextElement);
-            next.focus();
-        }
-        return true;
-    }
 
-    function blurField(field) {
-        field.blur();
-    }
-
-    function setDocumentFieldValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var element = document.getElementById(tag);
-            element.value = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setFormSpanFieldValue(tag, text) {
-        try {
-            var spanField = document.getElementById(tag);
-            spanField.innerHTML = text;
-            return true;
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function getXmlValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            return value;
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setDocumentSpanValue(xmlObject, tag, span) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var spanField = document.getElementById(span);
-            spanField.innerHTML = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setBirthDateValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var element = document.getElementById(tag);
-            element.value = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function setFormSelectValue(xmlObject, tag) {
-        try {
-            var value = xmlObject.getElementsByTagName(tag)[0].firstChild.nodeValue;
-            var element = document.getElementById(tag);
-            element.value = value;
-            return !isBlank(value);
-        }
-        catch (err) {
-            return false;
-        }
-    }
-
-    function activateField(tag) {
-        var element = document.getElementById(tag);
-        element.className = element.className.replace('/(?:^|\s)textfield_effect_read_only(?!\S)/g', '');
-        element.className = "textfield_effect";
-        element.readonly = false;
-        element.onfocus = highlight;
-        element.onclick = highlight;
-    }
-
-    function deActivateField(tag) {
-        var element = document.getElementById(tag);
-        element.className = element.className.replace('/(?:^|\s)textfield_effect(?!\S)/g', '');
-        element.className = "textfield_effect_read_only";
-        element.onfocus = function () {
-            element.blur();
-        };
-        element.onclick = function () {
-            element.blur();
-        };
-        element.blur();
-        return true;
-    }
 
     function containsData(data) {
 
@@ -399,39 +239,7 @@
         }
     }
 
-    function submitForm() {
-        //parent.moduleProgressOn();//sub_registration.jsp
-        document.createSchemeForm.submit();
-    }
 
-
-    function refreshForm() {
-        document.createSchemeForm.vehicleRegistration.focus();
-        clearFormFields();
-        parent.moduleProgressOff();
-    }
-
-
-    function clearFormFields() {
-        document.createSchemeForm.vehicleRegistration.value = "";
-        document.createSchemeForm.vehicleColor.value = "";
-        document.createSchemeForm.vehicleType.value = "";
-        document.createSchemeForm.vehicleMake.value = "";
-        document.createSchemeForm.controlNumber.value = "";
-        document.createSchemeForm.lastName.value = "";
-        document.createSchemeForm.firstName.value = "";
-        document.createSchemeForm.country.value = "";
-        document.createSchemeForm.licenseNumber.value = "";
-        document.createSchemeForm.ownerTown.value = "";
-        document.createSchemeForm.ownerAddress.value = "";
-        document.createSchemeForm.ownerName.value = "";
-        document.createSchemeForm.ownerCountry.value = "";
-        document.createSchemeForm.destinationPlace.value = "";
-        document.createSchemeForm.originationPlace.value = "";
-        document.createSchemeForm.cargoType.value = "";
-        document.createSchemeForm.driverIsRegistered.value = false;
-        document.createSchemeForm.vehicleIsRegistered.value = false;
-    }
 
     function setupToolBar(toolbar) {
 
@@ -455,26 +263,32 @@
         toolbar.showItem(itemId);
     }
 
-    function initiateValidator() {
-        frmValidator = new Validator("createSchemeForm");
-        frmValidator.EnableMsgsTogether();
-    }
 
-    function setupVehicleValidation(validator) {
-        validator.addValidation("vehicleRegistration", "req", "Please enter the vehicle's registration");
-        validator.addValidation("ownerCountry", "req", "Please enter the vehicle country of registration");
-        validator.addValidation("vehicleMake", "req", "Please enter the vehicle's make");
-        validator.addValidation("vehicleColor", "req", "Please enter a vehicle's color");
-        validator.addValidation("ownerName", "req", "Please enter the owner's name");
-        validator.addValidation("ownerAddress", "req", "Please enter the owner's address");
-        validator.addValidation("ownerTown", "req", "Please enter the owner's town of residence");
-    }
+
+
+    $('.multi-field-wrapper').each(function() {
+        var count = 2;
+        var $wrapper = $('.multi-fields', this);
+        $(".add-field", $(this)).click(function(e) {
+            document.getElementById("attributeLabel").innerHTML = "Attribute "+count;
+            $('.attribute');
+            $('.multi-field:first-child', $wrapper).clone(true).appendTo($wrapper).find('input','select').val('').focus();
+            document.getElementById("attributeLabel").innerHTML = "Attribute 1";
+            count++;
+        });
+        $('.multi-field .remove-field', $wrapper).click(function() {
+            if ($('.multi-field', $wrapper).length > 1)
+                $(this).parent('.multi-field').remove();
+            document.getElementById("attributeLabel").innerHTML = "Attribute 1";
+            count--;
+        });
+    });
+
 
 
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
-    document.createSchemeForm.schemeName.focus();
 
 
 </script>

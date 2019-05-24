@@ -1,4 +1,5 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -35,6 +36,7 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
+        pageContext.setAttribute("attributeTypes", AttributeType.values());
 
     %>
 
@@ -125,10 +127,9 @@
                                                     <select
                                                             name="typeArray"
                                                             class="textfield_effect">
-                                                        <option value="">Attribute Type</option>
-                                                        <option value="Details">Details</option>
-                                                        <option value="Production">Production</option>
-                                                        <option value="Condition">Condition</option>
+                                                        <c:forEach items="${attributeTypes}" var="attributeType">
+                                                            <option value="${attributeType.type}">${attributeType.readableValue}</option>
+                                                        </c:forEach>
                                                     </select>
                                                 </div>
 
@@ -178,8 +179,7 @@
             attributes = attributes+"|"+name+"@"+type;
         }
 
-        var url = "<c:url value="actions/actionRegisterAsset.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
-        alert(url);
+        var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

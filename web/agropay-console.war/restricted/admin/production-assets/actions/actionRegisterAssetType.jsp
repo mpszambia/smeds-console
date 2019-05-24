@@ -41,7 +41,7 @@
             value = values[i];
             if(value!=null){
                 components = value.split("@");
-                if(components!=null && components.length>1){
+                if(components.length > 1){
                     attributeName = components[0];
                     attributeType = AttributeType.resolve(components[1]);
                     productionAssetAttribute = new ProductionAssetAttribute();
@@ -60,6 +60,7 @@
         productionAssetType.setAssetTypeName(assetTypeName);
         productionAssetType.setAssetUom(ServicesTypeUOM.resolve(uom));
         productionAssetType.setAttributes(productionAssetAttributeList);
+        productionAssetType.setCreatedBy(currentUser.getCreatedBy());
 
         RestResponse<Long> creationResponse = null;
         creationResponse = productionAssetResource.createType(productionAssetType);

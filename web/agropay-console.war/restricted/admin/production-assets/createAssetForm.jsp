@@ -178,7 +178,6 @@
             type = typeArray[i].value;
             attributes = attributes+"|"+name+"@"+type;
         }
-
         var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

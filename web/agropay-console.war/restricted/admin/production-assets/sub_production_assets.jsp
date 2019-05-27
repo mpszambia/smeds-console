@@ -199,8 +199,8 @@
 
     function setUpAssetTab(assetTabbar,assetId,farmerId){
 
-        assetTabbar.addTab("viewAssetTab","View","150px");
-        assetTabbar.addTab("editAssetTab","Edit","150px");
+        assetTabbar.addTab("viewAssetTab","Details","150px");
+        assetTabbar.addTab("editAssetTab","Configurations","150px");
         assetTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setUpAssetViewTab('viewAssetTab',assetTabbar,assetId,farmerId);
         setUpAssetEditTab('editAssetTab',assetTabbar,assetId);

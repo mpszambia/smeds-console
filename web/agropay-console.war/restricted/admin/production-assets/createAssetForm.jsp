@@ -135,7 +135,7 @@
 
                                                 <%-------------End select-------------------------%>
 
-                                                <button type="button" class="remove-field">X</button>
+                                                <button type="button" id="disabled" class="remove-field">X</button>
 
                                             </div>
                                             <%-----------------End multi-field----------------------%>
@@ -179,6 +179,7 @@
             attributes = attributes+"|"+name+"@"+type;
         }
         var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
+        alert(url);
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -276,10 +277,13 @@
             count++;
         });
         $('.multi-field .remove-field', $wrapper).click(function() {
-            if ($('.multi-field', $wrapper).length > 1)
+            if ($('.multi-field', $wrapper).length > 1){
                 $(this).parent('.multi-field').remove();
             document.getElementById("attributeLabel").innerHTML = "Attribute 1";
             count--;
+            }else
+            if ($('.multi-field', $wrapper).length < 1)
+               $('.multi-field .remove-field', $wrapper).disabled;
         });
     });
 

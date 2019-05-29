@@ -182,7 +182,7 @@
     function loadAddSchemeForm() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetForm.jsp"/>");
     }
-/*-------------------------------TabBar-----------------------------------------------------------*/
+/*-------------------------------TabBar-------------------------------------------------------------*/
     var assetTabbar,assetView,assetEdit;
     var assetViewCell;
     function displayAssetFarmers(assetId,farmerId) {

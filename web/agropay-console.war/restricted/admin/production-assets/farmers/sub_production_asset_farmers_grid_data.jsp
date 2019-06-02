@@ -27,6 +27,7 @@
 
     String assetTypeId = request.getParameter("assetTypeId");
 
+
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {

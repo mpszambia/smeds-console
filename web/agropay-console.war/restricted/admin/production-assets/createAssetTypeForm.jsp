@@ -103,7 +103,6 @@
                                     </div>
                                 </td>
                             </tr>
-
                             <tr>
                                 <td align="left">
                                     <%----------------multi-field-wrapper----------------------%>
@@ -135,13 +134,13 @@
 
                                                 <%-------------End select-------------------------%>
 
-                                                <button type="button" id="disabled" class="remove-field">X</button>
+                                                <button type="button" id="disabled" class="remove-field">-</button>
 
                                             </div>
                                             <%-----------------End multi-field----------------------%>
                                         </div>
                                         <%---------------- End multi-fields--------------------%>
-                                        <button type="button" class="add-field">Add field</button>
+                                        <button type="button" class="add-field">+</button>
                                     </div>
                                     <%-----------------End multi-field-wrapper---------------------%>
                                 </td>

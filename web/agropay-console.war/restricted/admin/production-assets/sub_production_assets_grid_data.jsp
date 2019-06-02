@@ -109,7 +109,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + assetTypeId + "'>");
+            out.println("<row id='" + assetTypeId + "@"+assetTypeName+"'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

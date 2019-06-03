@@ -42,6 +42,7 @@
         dataTypes.add(String.class.getName());
         dataTypes.add(Integer.class.getName());
         dataTypes.add(Double.class.getName());
+
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
         pageContext.setAttribute("attributeTypes", AttributeType.values());
         pageContext.setAttribute("dataTypes", dataTypes);

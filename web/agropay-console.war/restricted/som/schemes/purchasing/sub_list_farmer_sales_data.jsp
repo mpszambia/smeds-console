@@ -31,8 +31,6 @@
 
     // define variables from incoming columnValuesArray
     String farmerId = request.getParameter("farmerId");
-    String month = request.getParameter("month");
-    String year = request.getParameter("year");
     if(farmerId==null){
         farmerId = "-1";
     }
@@ -56,8 +54,6 @@
                         " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
                         " AND cp.deliveredTo = l.locationId " +
-                        " AND MONTH(cp.creationTime) = " +month+
-                        " AND YEAR(cp.creationTime) = " +year+
                         " AND l.townId = t.townId " +
                         " AND cp.deliveredBy = " +farmerId+
                         " AND t.districtId = d.districtId " +
@@ -133,13 +129,11 @@
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(farmerName);
-            out.println("</cell>");
-
-            out.println("<cell>");
             out.println(purchaseNumber);
             out.println("</cell>");
-
+            out.println("<cell>");
+            out.println(farmerName);
+            out.println("</cell>");
             out.println("<cell>");
             out.println(organizationName);
             out.println("</cell>");

@@ -28,11 +28,13 @@
         String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
 
+
         String attributes;
         attributes  = request.getParameter("attributes");
         String[] values = attributes.split("\\|");
         String[] components = null;
         String attributeName = null;
+        String dataType = null;
         String value = null;
         AttributeType attributeType = null;
         List<ProductionAssetAttribute> productionAssetAttributeList = new ArrayList<>();
@@ -42,11 +44,14 @@
             if(value!=null){
                 components = value.split("@");
                 if(components.length > 1){
+
                     attributeName = components[0];
                     attributeType = AttributeType.resolve(components[1]);
+                    dataType = components[3];
                     productionAssetAttribute = new ProductionAssetAttribute();
                     productionAssetAttribute.setAttributeName(attributeName);
                     productionAssetAttribute.setAttributeType(attributeType);
+                    productionAssetAttribute.setDataType(dataType);
                     productionAssetAttribute.setAttributeValue("");
                     productionAssetAttributeList.add(productionAssetAttribute);
                 }

@@ -57,7 +57,7 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3W");
 
-        displayAssetFarmers("-1@Nothing");
+        displayAssetFarmers();
         loadAssetsGrid();
         return true;
     }
@@ -75,6 +75,7 @@
     }
 
     function loadNoContext() {
+
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
@@ -86,7 +87,10 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-
+    function displayAssetFarmers(assetTypeId) {
+        var query = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetTypeId;
+        dhxLayoutCenter.cells("b").attachURL(query);
+    }
 
 
 
@@ -173,18 +177,21 @@
     }
 
     function loadAddSchemeForm() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetTypeForm.jsp"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetForm.jsp"/>");
     }
 /*-------------------------------TabBar-------------------------------------------------------------*/
     var assetTabbar,assetView,assetEdit;
     var assetViewCell;
+    function displayAssetFarmers(assetId,farmerId) {
 
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter.cells("a").setWidth(400);
+        dhxLayoutCenter.cells("a").hideHeader();
+        dhxLayoutCenter.cells("b").hideHeader();
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="sub_production_assets_grid.jsp"/>");
+        assetTabbar = dhxLayoutCenter.cells("b").attachTabbar();
+        setUpAssetTab(assetTabbar,assetId,farmerId);
 
-     function displayAssetFarmers(assetTypeId) {
-         var values = assetTypeId.split('@');
-        var query = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetTypeId;
-        dhxLayoutCenter.cells("b").setText(values[1]+" Owners");
-        dhxLayoutCenter.cells("b").attachURL(query);
     }
 
     function setUpAssetTab(assetTabbar,assetId,farmerId){
@@ -206,8 +213,12 @@
 
   function displayFarmerAssets(farmerId) {
         var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
-        assetEdit.cells("b").attachURL(query);
-        alert(farmerId);
+
+        if(farmerId > 0){
+          assetEdit.cells("b").attachURL(query);
+        }
+
+
     }
 
      function setLastViewedTab(){
@@ -240,7 +251,6 @@
 
 
                 if(assetId > 0){
-
                   assetEdit.cells("a").attachURL(query1);
                 }
         }

@@ -132,6 +132,16 @@
                                                     </select>
                                                 </div>
 
+                                         <div style="float:left; width:100px;" >
+                                                <select
+                                                        name="typeData"
+                                                        class="textfield_effect">
+                                                        <option value="String">String</option>
+                                                        <option value="Int">Int</option>
+                                                        <option value="Float">Float</option>
+                                                </select>
+                                            </div>
+
                                                 <%-------------End select-------------------------%>
 
                                                 <button type="button" id="disabled" class="remove-field">-</button>
@@ -161,21 +171,24 @@
         var assetTypeName, uom,attributes;
         var attributeValues = [];
         var typeArray = [];
+        var  typeData = [];
 
         attributeValues = document.getElementsByName("attributeArray");
         typeArray = document.getElementsByName("typeArray");
+        typeData = document.getElementsByName("typeData");
 
         assetTypeName = document.getElementById("assetTypeName").value;
         var uomField = document.getElementById("uom");
         uom = uomField.options[uomField.selectedIndex].value;
         var arrayLength = attributeValues.length;
 
-        var name,type;
+        var name,type,datatype;
         attributes = '';
         for (var i = 0; i < arrayLength; i++) {
             name = attributeValues[i].value;
             type = typeArray[i].value;
-            attributes = attributes+"|"+name+"@"+type;
+            datatype = typeData[i].value;
+            attributes = attributes+"|"+name+"@"+type+"@"+datatype;
         }
         var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
         alert(url);

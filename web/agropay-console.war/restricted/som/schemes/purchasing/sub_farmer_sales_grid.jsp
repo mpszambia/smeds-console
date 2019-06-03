@@ -27,6 +27,8 @@
 <script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+<script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+
 
 <%
     String searchField;
@@ -54,6 +56,7 @@
 
     var dhxSalesDataGridView;
     var searchField;
+    var dhxWindow, dhxWin;
     var filterOn;
     var filterText;
     var mode = true;
@@ -89,6 +92,11 @@
 
         switch (buttonId) {
 
+            case 'btnSearch' : {
+                displayDateDialog();
+            }
+                break;
+
             case 'btnRefresh' : {
                 setupPurchasesGrid();
             }
@@ -112,6 +120,24 @@
         }
     }
 
+    function displayDateDialog() {
+        var url = "<c:url value="../reports/dialogs/date_selector.jsp"/>";
+        displayReportParameterWindow(url,"Transaction Month");
+    }
+
+    function displayReportParameterWindow(url,name) {
+        dhxWindow = new dhtmlXWindows();
+        dhxWin = dhxWindow.createWindow("newWindow", 227, 27, 500, 350);
+        dhxWin.attachURL(url);
+        alert(url);
+        dhxWin.setText(name + " :: Report Parameters");
+        dhxWin.button("park").hide();
+    }
+
+    function closeWindow() {
+        dhxWin.close();
+    }
+
 
     function setupToolBar(toolBar) {
 
@@ -120,7 +146,7 @@
 
 
         toolBar.addButton('btnSearch', 2, "", "view.png", "view.png");
-        toolBar.disableItem("btnSearch");
+        toolBar.setItemToolTip('btnSearch', 'Select a date for transactions');
 
         toolBar.addInput("searchText", 5, "", 200);
         toolBar.setItemToolTip('btnSearch', 'Search for a delivery note');

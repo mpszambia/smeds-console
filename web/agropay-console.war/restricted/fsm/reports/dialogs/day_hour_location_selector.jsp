@@ -49,10 +49,10 @@
                 parent.displayBIRTViewer(url);
                 closeWindow();
             } else {
-                if (selectedBranchId.length == 0) {
+                if (selectedBranchId.length === 0) {
                     alert("Please select a branch to run the report for.");
                 }
-                if (selectedDate.length == 0) {
+                if (selectedDate.length === 0) {
                     alert("Please select a date for the report.");
                 }
                 return false;
@@ -76,10 +76,10 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRun') {
+            if (buttonId === 'btnRun') {
                 runReport()
             }
-            else if (buttonId == 'btnCancel') {
+            else if (buttonId === 'btnCancel') {
                 closeWindow();
             }
         }

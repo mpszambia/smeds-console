@@ -73,10 +73,10 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRun') {
+            if (buttonId === 'btnRun') {
                 runReport()
             }
-            else if (buttonId == 'btnCancel') {
+            else if (buttonId === 'btnCancel') {
                 closeWindow();
             }
         }

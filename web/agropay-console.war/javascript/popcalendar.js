@@ -519,11 +519,14 @@ function popUpCalendar(ctl, ctl2, format, allowBackDate) {
     var leftpos = 0;
     var toppos = 0;
 
+    var tokensChanged;
 
     bAllowBackDate = allowBackDate;
-
+    var formatChar;
+    var aFormat;
+    var aData;
     if (bPageLoaded) {
-        if (crossobj.visibility == "hidden") {
+        if (crossobj.visibility === "hidden") {
             ctlToPlaceValue = ctl2;
             dateFormat = format;
 
@@ -547,34 +550,34 @@ function popUpCalendar(ctl, ctl2, format, allowBackDate) {
             }
 
             tokensChanged = 0;
-            if (formatChar != "") {
+            if (formatChar !== "") {
                 // use user's date
                 if (ctl2.value != null)
                     aData = ctl2.value.split(formatChar);
                 for (i = 0; i < 3; i++) {
-                    if ((aFormat[i] == "d") || (aFormat[i] == "dd")) {
+                    if ((aFormat[i] === "d") || (aFormat[i] === "dd")) {
                         dateSelected = parseInt(aData[i], 10);
                         tokensChanged++;
                     }
-                    else if ((aFormat[i] == "M") || (aFormat[i] == "MM")) {
+                    else if ((aFormat[i] === "M") || (aFormat[i] === "MM")) {
                         monthSelected = parseInt(aData[i], 10) - 1;
                         tokensChanged++;
                     }
-                    else if (aFormat[i] == "yyyy") {
+                    else if (aFormat[i] === "yyyy") {
                         yearSelected = parseInt(aData[i], 10);
                         tokensChanged++;
                     }
-                    else if (aFormat[i] == "MMM") {
+                    else if (aFormat[i] === "MMM") {
                         for (j = 0; j < 12; j++) {
-                            if (aData[i] == monthName[j].substring(0, 3)) {
+                            if (aData[i] === monthName[j].substring(0, 3)) {
                                 monthSelected = j;
                                 tokensChanged++;
                             }
                         }
                     }
-                    else if (aFormat[i] == "MMMMM") {
+                    else if (aFormat[i] === "MMMMM") {
                         for (j = 0; j < 12; j++) {
-                            if (aData[i] == monthName[j]) {
+                            if (aData[i] === monthName[j]) {
                                 monthSelected = j;
                                 tokensChanged++;
                             }
@@ -583,7 +586,7 @@ function popUpCalendar(ctl, ctl2, format, allowBackDate) {
                 }
             }
 
-            if ((tokensChanged != 3) || isNaN(dateSelected) || isNaN(monthSelected) || isNaN(yearSelected)) {
+            if ((tokensChanged !== 3) || isNaN(dateSelected) || isNaN(monthSelected) || isNaN(yearSelected)) {
                 dateSelected = dateNow;
                 monthSelected = monthNow;
                 yearSelected = yearNow;
@@ -593,15 +596,17 @@ function popUpCalendar(ctl, ctl2, format, allowBackDate) {
             omonthSelected = monthSelected;
             oyearSelected = yearSelected;
 
-            aTag = ctl;
+            var aTag = ctl;
+            var width;
+            var height;
             do
             {
                 aTag = aTag.offsetParent;
                 leftpos += aTag.offsetLeft;
                 toppos += aTag.offsetTop;
-            } while (aTag.tagName != "BODY");
+            } while (aTag.tagName !== "BODY");
 
-            if (fixedX == -1) {
+            if (fixedX === -1) {
                 width = document.body.clientWidth;
                 if ((parseInt(ctl.offsetLeft + leftpos) + 270) >= width) {
                     crossobj.left = width - 270;
@@ -613,7 +618,7 @@ function popUpCalendar(ctl, ctl2, format, allowBackDate) {
             else {
                 crossobj.left = fixedX;
             }
-            if (fixedY == -1) {
+            if (fixedY === -1) {
                 height = document.body.clientHeight;
                 if ((parseInt(ctl.offsetTop + toppos) + 160) >= height) {
                     crossobj.top = toppos - 160;
@@ -635,7 +640,7 @@ function popUpCalendar(ctl, ctl2, format, allowBackDate) {
         }
         else {
             hideCalendar();
-            if (ctlNow != ctl) {
+            if (ctlNow !== ctl) {
                 popUpCalendar(ctl, ctl2, format);
             }
         }

@@ -69,7 +69,6 @@
         //and limit statements
         query += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("query ==> " + query);
         resultSet = statement.executeQuery(query);
         long phoneNumberId;
         Boolean isPrimary = false;

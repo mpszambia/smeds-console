@@ -1,6 +1,8 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -35,8 +37,14 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
+        List<String> dataTypes = new ArrayList<>();
+        dataTypes.add(String.class.getName());
+        dataTypes.add(Integer.class.getName());
+        dataTypes.add(Double.class.getName());
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
         pageContext.setAttribute("attributeTypes", AttributeType.values());
+        pageContext.setAttribute("dataTypes", dataTypes);
 
     %>
 
@@ -134,18 +142,15 @@
 
                                          <div style="float:left; width:100px;" >
                                                 <select
-                                                        name="typeData"
+                                                        name="dataType"
                                                         class="textfield_effect">
-                                                        <option value="String">String</option>
-                                                        <option value="Int">Int</option>
-                                                        <option value="Float">Float</option>
+                                                    <c:forEach items="${dataTypes}" var="dataType">
+                                                        <option value="${dataType}">${dataType}</option>
+                                                    </c:forEach>
                                                 </select>
                                             </div>
-
                                                 <%-------------End select-------------------------%>
-
                                                 <button type="button" id="disabled" class="remove-field">-</button>
-
                                             </div>
                                             <%-----------------End multi-field----------------------%>
                                         </div>
@@ -171,11 +176,11 @@
         var assetTypeName, uom,attributes;
         var attributeValues = [];
         var typeArray = [];
-        var  typeData = [];
+        var dataType = [];
 
         attributeValues = document.getElementsByName("attributeArray");
         typeArray = document.getElementsByName("typeArray");
-        typeData = document.getElementsByName("typeData");
+        dataType = document.getElementsByName("dataType");
 
         assetTypeName = document.getElementById("assetTypeName").value;
         var uomField = document.getElementById("uom");
@@ -189,7 +194,7 @@
         for (var i = 0; i < arrayLength; i++) {
             name = attributeValues[i].value;
             type = typeArray[i].value;
-            datatype = typeData[i].value;
+            datatype = dataType[i].value;
             attributes = attributes+"|"+name+"@"+type+"@"+datatype;
         }
         var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;

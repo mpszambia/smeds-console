@@ -28,6 +28,8 @@
         String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
 
+
+
         String attributes;
         attributes  = request.getParameter("attributes");
         String[] values = attributes.split("\\|");

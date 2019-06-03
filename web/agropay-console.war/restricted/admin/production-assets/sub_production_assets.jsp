@@ -177,7 +177,7 @@
     }
 
     function loadAddSchemeForm() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetForm.jsp"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetTypeForm.jsp"/>");
     }
 /*-------------------------------TabBar-------------------------------------------------------------*/
     var assetTabbar,assetView,assetEdit;

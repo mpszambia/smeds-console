@@ -206,7 +206,6 @@
         setUpAssetEditTab('editAssetTab',assetTabbar,assetId);
         assetTabbar.setTabActive('editAssetTab');
         assetTabbar.setTabActive('viewAssetTab');
-
         setLastViewedTab(assetTabbar);
         assetTabbar.attachEvent("onSelect",setActiveTabCookie);
 
@@ -232,7 +231,9 @@
 
 
     function setUpAssetViewTab (name,tabbar,assetId,farmerId){
+
                 assetEdit = tabbar.cells(name).attachLayout("2U");
+                assetEdit.cells("a").setWidth(400);
                 assetEdit.cells("a").hideHeader();
                 assetEdit.cells("b").hideHeader();
                 assetEdit.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
@@ -243,12 +244,18 @@
                 var query2 = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
 
                 if(assetId > 0){
+
                   assetEdit.cells("a").attachURL(query1);
                 }
 
-                if(farmerId > 0){
-                  assetEdit.cells("b").attachURL(query2);
-                }
+
+                 if(farmerId > 0){
+
+                 assetEdit.cells("b").attachURL(query2);
+                  }
+
+
+
 
 
 

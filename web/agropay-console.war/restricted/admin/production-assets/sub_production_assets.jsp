@@ -92,10 +92,7 @@
         dhxLayoutCenter.cells("b").attachURL(query);
     }
 
-    function displayFarmerAssets(farmerId) {
-        var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
-        dhxLayoutCenter.cells("c").attachURL(query);
-    }
+
 
 
     function setupToolBar(toolbar) {
@@ -202,7 +199,7 @@
         assetTabbar.addTab("viewAssetTab","Details","150px");
         assetTabbar.addTab("editAssetTab","Configurations","150px");
         assetTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-        setUpAssetViewTab('viewAssetTab',assetTabbar,assetId,farmerId);
+        setUpAssetViewTab('viewAssetTab',assetTabbar,assetId);
         setUpAssetEditTab('editAssetTab',assetTabbar,assetId);
         assetTabbar.setTabActive('editAssetTab');
         assetTabbar.setTabActive('viewAssetTab');
@@ -211,6 +208,13 @@
 
 
 
+    }
+
+
+  function displayFarmerAssets(farmerId) {
+        var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
+        assetEdit.cells("b").attachURL(query);
+        alert(farmerId);
     }
 
      function setLastViewedTab(){
@@ -230,7 +234,7 @@
         }
 
 
-    function setUpAssetViewTab (name,tabbar,assetId,farmerId){
+    function setUpAssetViewTab (name,tabbar,assetId){
 
                 assetEdit = tabbar.cells(name).attachLayout("2U");
                 assetEdit.cells("a").setWidth(400);
@@ -241,24 +245,11 @@
 
                 var query1 = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetId;
 
-                var query2 = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
 
                 if(assetId > 0){
 
                   assetEdit.cells("a").attachURL(query1);
                 }
-
-
-                 if(farmerId > 0){
-
-                 assetEdit.cells("b").attachURL(query2);
-                  }
-
-
-
-
-
-
         }
 
 

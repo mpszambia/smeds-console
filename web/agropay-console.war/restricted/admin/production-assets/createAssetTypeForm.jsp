@@ -182,6 +182,8 @@
         uom = uomField.options[uomField.selectedIndex].value;
         var arrayLength = attributeValues.length;
 
+
+
         var name,type,datatype;
         attributes = '';
         for (var i = 0; i < arrayLength; i++) {

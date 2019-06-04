@@ -1,4 +1,5 @@
-<%--
+<%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.Date" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Aug 24, 2010
@@ -13,11 +14,16 @@
 <head><title>Simple jsp page</title></head>
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+
+
 <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
@@ -41,14 +47,18 @@
 
     filter = request.getParameter("filterOn");
     filter = (filter != null) ? filter : "false";
-    filterOn = new Boolean(filter);
+    filterOn = Boolean.valueOf(filter);
 
     filterText = request.getParameter("filterText");
     filterText = (filterText != null) ? filterText : "";
 
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+    Date today = new Date();
+
     pageContext.setAttribute("searchField", searchField);
     pageContext.setAttribute("filterOn", filterOn);
     pageContext.setAttribute("filterText", filterText);
+    pageContext.setAttribute("today", sdf.format(today));
 
 %>
 
@@ -63,6 +73,7 @@
     var displayRows = 200;
     var brickCount = 30;
     var locationColumn = 8;
+    var dhxToolbar;
 
     var aggregationCenterFarmersDataUrl = '<c:url value="sub_list_farmer_sales_data.jsp"/>?farmerId=${param.farmerId}&count=' + displayRows + '&searching=${param.agentSearch}';
 
@@ -92,7 +103,7 @@
 
         switch (buttonId) {
 
-            case 'btnSearch' : {
+            case 'btnDate' : {
                 displayDateDialog();
             }
                 break;
@@ -129,8 +140,7 @@
         dhxWindow = new dhtmlXWindows();
         dhxWin = dhxWindow.createWindow("newWindow", 227, 27, 500, 350);
         dhxWin.attachURL(url);
-        alert(url);
-        dhxWin.setText(name + " :: Report Parameters");
+        dhxWin.setText(name + " :: Date Parameter");
         dhxWin.button("park").hide();
     }
 
@@ -145,13 +155,14 @@
         toolBar.setSkin('dhx_skyblue');
 
 
-        toolBar.addButton('btnSearch', 2, "", "view.png", "view.png");
-        toolBar.setItemToolTip('btnSearch', 'Select a date for transactions');
+        toolBar.addButton('btnDate', 2, "", "view.png", "view.png");
+        toolBar.addSeparator("sep0", 3);
+        toolBar.setItemToolTip('btnDate', 'Select a date for transactions');
+
 
         toolBar.addInput("searchText", 5, "", 200);
-        toolBar.setItemToolTip('btnSearch', 'Search for a delivery note');
         toolBar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolBar.addSeparator("sep", 6);
+        toolBar.addSeparator("sep1", 6);
 
         toolBar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
         toolBar.setItemToolTip('btnRefresh', 'Refresh the inbox');
@@ -171,16 +182,12 @@
     }
 
 
-
-
-
-
-      function setupSalesGrid() {
+      function setupSalesGrid(startDate) {
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
 
-        qString = aggregationCenterFarmersDataUrl + "&searchField=${filterText}&filterText=${filterText}";
+        qString = aggregationCenterFarmersDataUrl + "&startDate="+startDate+"&searchField=${filterText}&filterText=${filterText}";
         dhxSalesDataGridView = new dhtmlXGridObject('gridbox');
         dhxSalesDataGridView.preventIECaching(true);
         dhxSalesDataGridView.setHeader("&nbsp;,Purchase #,Farmer,Purchasing Org.,Status,Product,Qty,Day Total,Cycle Total, Delivered On,Posted On");
@@ -199,6 +206,11 @@
         dhxSalesDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxSalesDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxSalesDataGridView.loadXML(qString);
+
+        if(dhxToolbar){
+            dhxToolbar.setValue("searchText",startDate);
+        }
+
     }
 
     function exportToExcel() {
@@ -235,13 +247,12 @@
 <div id="pagingArea"></div>
 <script type="text/javascript">
 
-    var dhxToolbar;
+
     try {
         dhxToolbar = new dhtmlXToolbarObject('toolBarObj');
         setupToolBar(dhxToolbar);
-        setupSalesGrid();
-    }
-    catch(err) {
+        setupSalesGrid('${today}');
+    } catch(err) {
         alert(err.message);
     }
 </script>

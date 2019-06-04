@@ -82,7 +82,6 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             assetId = resultSet.getLong("assetId");
-            System.out.println("assetId = " + assetId);
             units = resultSet.getDouble("units");
             names = resultSet.getString("names");
             assetName = resultSet.getString("assetReference");

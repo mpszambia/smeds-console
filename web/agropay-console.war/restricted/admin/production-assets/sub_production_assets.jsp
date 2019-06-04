@@ -216,12 +216,12 @@
 
             if(activeTab){
                 if(activeTab.indexOf('viewAssetTab')>-1){
-                    Tabbar.setTabActive('viewAssetTab');
+                    assetTabbar.setTabActive('viewAssetTab');
                 }else{
                     assetTabbar.setTabActive('editAssetTab');
                 }
             }else{
-                Tabbar.setTabActive('viewAssetTab');
+                assetTabbar.setTabActive('viewAssetTab');
             }
             return true;
         }
@@ -237,7 +237,6 @@
                 assetEdit.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
                 var query1 = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetId;
-
 
                 if(assetId > 0){
 

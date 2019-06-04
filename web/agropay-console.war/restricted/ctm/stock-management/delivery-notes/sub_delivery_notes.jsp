@@ -36,7 +36,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="current_sub_delivery_note_grid.jsp"/>';
+    var gridUrl = '<c:url value="sub_delivery_note_grid.jsp"/>';
 
 
     function setupLayout() {

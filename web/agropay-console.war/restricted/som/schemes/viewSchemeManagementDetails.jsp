@@ -130,7 +130,7 @@
 
 
             xAxis:{
-                title: " Location Maize Stock Levels",
+                title: "Location Maize Stock Levels",
                 template: "#stockState#",
                 lines: true
 
@@ -325,7 +325,7 @@
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?moduleIcon=${param.moduleIcon}"/>");
+        purchasingCell.attachURL("<c:url value="commodities/sub_purchasing.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpCreditTab(name,tabbar) {

@@ -7,11 +7,10 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="org.hibernate.Session" %>
+<%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -22,33 +21,31 @@
     response.addHeader("Pragma", "no-cache");
     response.setContentType("text/xml");
 
-    Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Scheme scheme  = (Scheme) session.getAttribute(Scheme.class.getName());
-    long schemeId = scheme.getSchemeId();
-
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
     // define variables from incoming columnValuesArray
-    String farmerId = request.getParameter("farmerId");
-    String month = request.getParameter("month");
-    String year = request.getParameter("year");
-    if(farmerId==null){
-        farmerId = "-1";
-    }
-    String posStart = request.getParameter("posStart");
-    if (posStart == null) {
-        posStart = "0";
-    }
+    String startDate = request.getParameter("startDate");
 
-    String count = request.getParameter("count");
-    if (count == null) {
-        count = "100";
-    }
-
-    String deliveryType = null;
-    connection = DatabaseConnector.getConnection();
     try {
+        DateTime targetDate = new DateTime(sdf.parse(startDate));
+        String farmerId = request.getParameter("farmerId");
+        if(farmerId==null){
+            farmerId = "-1";
+        }
+        String posStart = request.getParameter("posStart");
+        if (posStart == null) {
+            posStart = "0";
+        }
+
+        String count = request.getParameter("count");
+        if (count == null) {
+            count = "100";
+        }
+
+        connection = DatabaseConnector.getConnection();
+
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
         String purchasesQuery =
@@ -56,8 +53,8 @@
                         " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
                         " AND cp.deliveredTo = l.locationId " +
-                        " AND MONTH(cp.creationTime) = " +month+
-                        " AND YEAR(cp.creationTime) = " +year+
+                        " AND MONTH(cp.creationTime) = " +targetDate.monthOfYear().get()+
+                        " AND YEAR(cp.creationTime) = " +targetDate.getYear()+
                         " AND l.townId = t.townId " +
                         " AND cp.deliveredBy = " +farmerId+
                         " AND t.districtId = d.districtId " +
@@ -68,7 +65,6 @@
         //the count query should match the where clause above for discrimination only
         String sqlCount = "select count(*) as cnt from (" + purchasesQuery + ") as tbl ";
         // sqlCount += userConstraint;
-
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("") && !fieldValue.equals("*")) {
@@ -90,6 +86,9 @@
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+
+        System.out.println("purchasesQuery ==> " + purchasesQuery);
+
         resultSet = statement.executeQuery(purchasesQuery);
 
         long purchaseId = 0;

@@ -54,7 +54,6 @@
 
     function remoteLoad(field) {
         searchField = field;
-
         setupLayout();
     }
 
@@ -78,6 +77,7 @@
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Commodity Purchases");
+        dhxLayoutCenter.cells("b").setText("Farmer Transactions");
         var url = centersGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -90,12 +90,11 @@
         dhxLayoutCenter.cells("c").attachURL(url);
     }
 
-    function loadFarmersTransactionsGrid(farmerId) {
+    function loadFarmersTransactionsGrid(farmerId,startDate) {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("b").showHeader();
         dhxLayoutCenter.cells("b").setText("Farmer Transactions");
-
-        var url = farmersSalesGridUrl + "?farmerId="+farmerId+"&searchField=" + searchField + "&filterText=" + filterText;
+        var url = farmersSalesGridUrl + "?farmerId="+farmerId+"&startDate="+startDate+"&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("b").attachURL(url);
     }
 

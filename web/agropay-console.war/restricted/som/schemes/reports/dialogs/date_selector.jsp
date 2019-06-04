@@ -41,15 +41,11 @@
     <script language="javascript" src="<c:url value="/javascript/Alerts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/popcalendar.js"/>"></script>
     <script type="text/javascript">
+
         function runReport() {
             var selectedDate = document.getElementById("selectedDate").value;
-            var branchId = "${currentUser.location.locationId}";
-            var branchName = "${currentUser.location.locationName}";
-            var params = '&startDate=' + selectedDate + '&branchId=' + branchId + '&branchName=' + branchName;
-
-            var url = '<c:url value="ReportViewer.jsp?reportName=${param.reportName}&reportType=${param.reportType}"/>' + params;
             if (selectedDate.length > 0) {
-                parent.displayBIRTViewer(url);
+                parent.setupSalesGrid(selectedDate);
                 closeWindow();
             }
         }
@@ -89,8 +85,6 @@
 <body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>"
       leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
 <form action="#" method="post" name="form1" id="form1">
-    <input type="hidden" name="reportName" value="<c:out value="${param.reportName}"/>">
-    <input type="hidden" name="reportType" value="<c:out value="${param.reportType}"/>">
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
     <%-- End toolbar container--%>
@@ -109,7 +103,7 @@
                                        value="<fmt:formatDate pattern='${dateFormat}' value='${today}'/>"
                                        onclick="popUpCalendar(this, form1.selectedDate, '<c:out
                                                value="${dateFormat}"/>',true);"
-                                       style="width:89; background-color: #FFFFCC; text-align:center">
+                                       style="width:89px; background-color: #FFFFCC; text-align:center">
                                 <img onclick="popUpCalendar(this, form1.selectedDate, '<c:out
                                         value="${dateFormat}"/>',true);"
                                      src="<c:url value="/images/icons/button_calendarpop.gif"/>" align="absmiddle"
@@ -124,8 +118,7 @@
 </form>
 </body>
 <script>
-    var toolbar = new dhtmlXToolbarObject("toolbarObj");
-
+    var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
 </script>
 </html>  

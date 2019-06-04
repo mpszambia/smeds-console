@@ -3,10 +3,10 @@ var fixedY = -1			// y position (-1 if to appear below control)
 var startAt = 0			// 0 - sunday ; 1 - monday
 var showWeekNumber = 1	// 0 - don't show; 1 - show
 var showToday = 1		// 0 - don't show; 1 - show
-var imgDir = "/agropay-console/images/icons/";			// directory for images ... e.g. var imgDir="/img/"
+var imgDir = "/images/icons/";			// directory for images ... e.g. var imgDir="/img/"
 
-var gotoString = "Go To Current Month"
-var todayString = "Today is"
+var gotoString = "Go To Current Month";
+var todayString = "Today is";
 var weekString = "Wk"
 var scrollLeftMessage = "Click to scroll to previous month. Hold mouse button to scroll automatically."
 var scrollRightMessage = "Click to scroll to next month. Hold mouse button to scroll automatically."
@@ -98,12 +98,12 @@ function addHoliday(d, m, y, desc) {
 
 if (dom) {
     for (i = 0; i < imgsrc.length; i++) {
-        img[i] = new Image
+        img[i] = new Image;
         img[i].src = imgDir + imgsrc[i]
     }
     document.write("<div onclick='bShow=true' id='calendar'	style='z-index:+999;position:absolute;visibility:hidden;'><table	width=" + ((showWeekNumber == 1) ? 250 : 220) + " style='font-family:arial;font-size:11px;border-width:1;border-style:solid;border-color:#a0a0a0;font-family:arial; font-size:11px}' bgcolor='#ffffff'><tr bgcolor='#0000aa'><td><table width='" + ((showWeekNumber == 1) ? 248 : 218) + "'><tr><td style='padding:2px;font-family:arial; font-size:11px;'><font color='#ffffff'><B><span id='caption'></span></B></font></td><td align=right><a href='javascript:hideCalendar()'><IMG SRC='" + imgDir + "calclose.gif' WIDTH='15' HEIGHT='13' BORDER='0' ALT='Close the Calendar'></a></td></tr></table></td></tr><tr><td style='padding:5px' bgcolor=#ffffff><span id='content'></span></td></tr>")
 
-    if (showToday == 1) {
+    if (showToday === 1) {
         document.write("<tr bgcolor=#f0f0f0><td style='padding:5px' align=center><span id='lblToday'></span></td></tr>")
     }
 
@@ -111,14 +111,14 @@ if (dom) {
 }
 
 var monthName = new Array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
-if (startAt == 0) {
-    dayName = new Array("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+if (startAt === 0) {
+    dayName = new Array("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat");
 }
 else {
-    dayName = new Array("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    dayName = new Array("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun");
 }
-var styleAnchor = "text-decoration:none;color:black;"
-var styleLightBorder = "border-style:solid;border-width:1px;border-color:#a0a0a0;"
+var styleAnchor = "text-decoration:none;color:black;";
+var styleLightBorder = "border-style:solid;border-width:1px;border-color:#a0a0a0;";
 
 function swapImage(srcImg, destImg) {
     if (ie) {
@@ -132,17 +132,17 @@ function init() {
             yearNow += 1900
         }
 
-        crossobj = (dom) ? document.getElementById("calendar").style : ie ? document.all.calendar : document.calendar
-        hideCalendar()
+        crossobj = (dom) ? document.getElementById("calendar").style : ie ? document.all.calendar : document.calendar;
+        hideCalendar();
 
-        crossMonthObj = (dom) ? document.getElementById("selectMonth").style : ie ? document.all.selectMonth : document.selectMonth
+        crossMonthObj = (dom) ? document.getElementById("selectMonth").style : ie ? document.all.selectMonth : document.selectMonth;
 
-        crossYearObj = (dom) ? document.getElementById("selectYear").style : ie ? document.all.selectYear : document.selectYear
+        crossYearObj = (dom) ? document.getElementById("selectYear").style : ie ? document.all.selectYear : document.selectYear;
 
         monthConstructed = false;
         yearConstructed = false;
 
-        if (showToday == 1) {
+        if (showToday === 1) {
             document.getElementById("lblToday").innerHTML = todayString + " <a onmousemove='window.status=\"" + gotoString + "\"' onmouseout='window.status=\"\"' title='" + gotoString + "' style='" + styleAnchor + "' href='javascript:monthSelected=monthNow;yearSelected=yearNow;constructCalendar();'>" + dayName[(today.getDay() - startAt == -1) ? 6 : (today.getDay() - startAt)] + ", " + dateNow + " " + monthName[monthNow].substring(0, 3) + "	" + yearNow + "</a>"
         }
 
@@ -151,14 +151,14 @@ function init() {
         sHTML1 += "<span id='spanMonth' style='border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer'	onmouseover='swapImage(\"changeMonth\",\"caldrop2.gif\");this.style.borderColor=\"#88AAFF\";window.status=\"" + selectMonthMessage + "\"' onmouseout='swapImage(\"changeMonth\",\"caldrop1.gif\");this.style.borderColor=\"#3366FF\";window.status=\"\"' onclick='popUpMonth()'></span>&nbsp;"
         sHTML1 += "<span id='spanYear' style='border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer' onmouseover='swapImage(\"changeYear\",\"caldrop2.gif\");this.style.borderColor=\"#88AAFF\";window.status=\"" + selectYearMessage + "\"'	onmouseout='swapImage(\"changeYear\",\"caldrop1.gif\");this.style.borderColor=\"#3366FF\";window.status=\"\"'	onclick='popUpYear()'></span>&nbsp;"
 
-        document.getElementById("caption").innerHTML = sHTML1
+        document.getElementById("caption").innerHTML = sHTML1;
 
         bPageLoaded = true;
     }
 }
 
 function hideCalendar() {
-    crossobj.visibility = "hidden"
+    crossobj.visibility = "hidden";
     if (crossMonthObj != null) {
         crossMonthObj.visibility = "hidden"
     }
@@ -175,7 +175,7 @@ function padZero(num) {
 }
 
 function constructDate(d, m, y) {
-    sTmp = dateFormat
+    sTmp = dateFormat;
     sTmp = sTmp.replace("dd", "<e>");
     sTmp = sTmp.replace("d", "<d>");
     sTmp = sTmp.replace("<e>", padZero(d));
@@ -192,7 +192,7 @@ function constructDate(d, m, y) {
 }
 
 function closeCalendar() {
-    var sTmp
+    var sTmp;
 
     hideCalendar();
     if (ctlToPlaceValue.value != null)
@@ -210,16 +210,16 @@ function StartIncMonth() {
 }
 
 function incMonth() {
-    monthSelected++
+    monthSelected++;
     if (monthSelected > 11) {
-        monthSelected = 0
+        monthSelected = 0;
         yearSelected++
     }
     constructCalendar()
 }
 
 function decMonth() {
-    monthSelected--
+    monthSelected--;
     if ((monthSelected < monthNow) && (yearSelected <= yearNow) && !(bAllowBackDate)) {
         alertDlg(alertpath, 'dvuExclamation', 'This date field cannot be back-dated.', 310, 170, 'dvuOKOnly');
         monthSelected = monthNow;
@@ -227,7 +227,7 @@ function decMonth() {
         dateSelected = dateNow;
     } else {
         if (monthSelected < 0) {
-            monthSelected = 11
+            monthSelected = 11;
             yearSelected--
         }
     }
@@ -235,13 +235,13 @@ function decMonth() {
 }
 
 function constructMonth() {
-    popDownYear()
+    popDownYear();
     if (!monthConstructed) {
-        sHTML = ""
+        sHTML = "";
         for (i = 0; i < 12; i++) {
             sName = monthName[i];
-            if (i == monthSelected) {
-                sName = "<B>" + sName + "</B>"
+            if (i === monthSelected) {
+                sName = "<B>" + sName + "</B>";
             }
             sHTML += "<tr><td id='m" + i + "' onmouseover='this.style.backgroundColor=\"#FFCC99\"' onmouseout='this.style.backgroundColor=\"\"' style='cursor:pointer' onclick='monthConstructed=false;monthSelected=" + i + ";ensureNoBackMonth();constructCalendar();popDownMonth();event.cancelBubble=true'>&nbsp;" + sName + "&nbsp;</td></tr>"
         }
@@ -253,10 +253,10 @@ function constructMonth() {
 }
 
 function popUpMonth() {
-    constructMonth()
-    crossMonthObj.visibility = (dom || ie) ? "visible" : "show"
-    crossMonthObj.left = parseInt(crossobj.left) + 50
-    crossMonthObj.top = parseInt(crossobj.top) + 26
+    constructMonth();
+    crossMonthObj.visibility = (dom || ie) ? "visible" : "show";
+    crossMonthObj.left = parseInt(crossobj.left) + 50;
+    crossMonthObj.top = parseInt(crossobj.top) + 26;
 
     hideElement('SELECT', document.getElementById("selectMonth"));
     hideElement('APPLET', document.getElementById("selectMonth"));
@@ -291,14 +291,14 @@ function ensureNoBackMonth() {
 
 function incYear() {
     for (i = 0; i < 7; i++) {
-        newYear = (i + nStartingYear) + 1
-        if (newYear == yearSelected) {
-            txtYear = "&nbsp;<B>" + newYear + "</B>&nbsp;"
+        newYear = (i + nStartingYear) + 1;
+        if (newYear === yearSelected) {
+            txtYear = "&nbsp;<B>" + newYear + "</B>&nbsp;";
         }
         else {
-            txtYear = "&nbsp;" + newYear + "&nbsp;"
+            txtYear = "&nbsp;" + newYear + "&nbsp;";
         }
-        document.getElementById("y" + i).innerHTML = txtYear
+        document.getElementById("y" + i).innerHTML = txtYear;
     }
     nStartingYear++;
     bShow = true
@@ -306,8 +306,8 @@ function incYear() {
 
 function decYear() {
     for (i = 0; i < 7; i++) {
-        newYear = (i + nStartingYear) - 1
-        if (newYear == yearSelected) {
+        newYear = (i + nStartingYear) - 1;
+        if (newYear === yearSelected) {
             txtYear = "&nbsp;<B>" + newYear + "</B>&nbsp;"
         }
         else {
@@ -337,17 +337,17 @@ function selectYear(nYear) {
 }
 
 function constructYear() {
-    popDownMonth()
-    sHTML = ""
+    popDownMonth();
+    sHTML = "";
     if (!yearConstructed) {
 
         sHTML = "<tr><td align='center'	onmouseover='this.style.backgroundColor=\"#FFCC99\"' onmouseout='clearInterval(intervalID1);this.style.backgroundColor=\"\"' style='cursor:pointer'	onmousedown='clearInterval(intervalID1);intervalID1=setInterval(\"decYear()\",30)' onmouseup='clearInterval(intervalID1)'>-</td></tr>"
 
-        j = 0
+        j = 0;
         nStartingYear = yearSelected - 3
         for (i = (yearSelected - 3); i <= (yearSelected + 3); i++) {
             sName = i;
-            if (i == yearSelected) {
+            if (i === yearSelected) {
                 sName = "<B>" + sName + "</B>"
             }
 
@@ -366,23 +366,23 @@ function constructYear() {
 function popDownYear() {
 
     ensureNoBackDate();
-    clearInterval(intervalID1)
-    clearTimeout(timeoutID1)
-    clearInterval(intervalID2)
-    clearTimeout(timeoutID2)
+    clearInterval(intervalID1);
+    clearTimeout(timeoutID1);
+    clearInterval(intervalID2);
+    clearTimeout(timeoutID2);
     crossYearObj.visibility = "hidden"
 }
 
 function popUpYear() {
-    var leftOffset
+    var leftOffset;
 
-    constructYear()
-    crossYearObj.visibility = (dom || ie) ? "visible" : "show"
-    leftOffset = parseInt(crossobj.left) + document.getElementById("spanYear").offsetLeft
+    constructYear();
+    crossYearObj.visibility = (dom || ie) ? "visible" : "show";
+    leftOffset = parseInt(crossobj.left) + document.getElementById("spanYear").offsetLeft;
     if (ie) {
         leftOffset += 6
     }
-    crossYearObj.left = leftOffset
+    crossYearObj.left = leftOffset;
     crossYearObj.top = parseInt(crossobj.top) + 26
 }
 
@@ -402,7 +402,7 @@ function WeekNbr(n) {
 
     year = n.getFullYear();
     month = n.getMonth() + 1;
-    if (startAt == 0) {
+    if (startAt === 0) {
         day = n.getDate() + 1;
     }
     else {
@@ -423,14 +423,14 @@ function WeekNbr(n) {
 }
 
 function constructCalendar() {
-    var aNumDays = Array(31, 0, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    var aNumDays = Array(31, 0, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
 
-    var dateMessage
-    var startDate = new Date(yearSelected, monthSelected, 1)
-    var endDate
+    var dateMessage;
+    var startDate = new Date(yearSelected, monthSelected, 1);
+    var endDate;
 
 
-    if (monthSelected == 1) {
+    if (monthSelected === 1) {
         endDate = new Date(yearSelected, monthSelected + 1, 1);
         endDate = new Date(endDate - (24 * 60 * 60 * 1000));
         numDaysInMonth = endDate.getDate()
@@ -439,25 +439,25 @@ function constructCalendar() {
         numDaysInMonth = aNumDays[monthSelected];
     }
 
-    datePointer = 0
-    dayPointer = startDate.getDay() - startAt
+    datePointer = 0;
+    dayPointer = startDate.getDay() - startAt;
 
     if (dayPointer < 0) {
         dayPointer = 6
     }
 
-    sHTML = "<table	 border=0 style='font-family:verdana;font-size:10px;'><tr>"
+    sHTML = "<table	 border=0 style='font-family:verdana;font-size:10px;'><tr>";
 
-    if (showWeekNumber == 1) {
+    if (showWeekNumber === 1) {
         sHTML += "<td width=27><b>" + weekString + "</b></td><td width=1 rowspan=7 bgcolor='#d0d0d0' style='padding:0px'><img src='" + imgDir + "divider.gif' width=1></td>"
     }
 
     for (i = 0; i < 7; i++) {
         sHTML += "<td width='27' align='right'><B>" + dayName[i] + "</B></td>"
     }
-    sHTML += "</tr><tr>"
+    sHTML += "</tr><tr>";
 
-    if (showWeekNumber == 1) {
+    if (showWeekNumber === 1) {
         sHTML += "<td align=right>" + WeekNbr(startDate) + "&nbsp;</td>"
     }
 
@@ -467,42 +467,42 @@ function constructCalendar() {
 
     for (datePointer = 1; datePointer <= numDaysInMonth; datePointer++) {
         dayPointer++;
-        sHTML += "<td align=right>"
+        sHTML += "<td align=right>";
         sStyle = styleAnchor
-        if ((datePointer == odateSelected) && (monthSelected == omonthSelected) && (yearSelected == oyearSelected)) {
+        if ((datePointer === odateSelected) && (monthSelected === omonthSelected) && (yearSelected === oyearSelected)) {
             sStyle += styleLightBorder
         }
 
-        sHint = ""
+        sHint = "";
         for (k = 0; k < HolidaysCounter; k++) {
-            if ((parseInt(Holidays[k].d) == datePointer) && (parseInt(Holidays[k].m) == (monthSelected + 1))) {
-                if ((parseInt(Holidays[k].y) == 0) || ((parseInt(Holidays[k].y) == yearSelected) && (parseInt(Holidays[k].y) != 0))) {
+            if ((parseInt(Holidays[k].d) === datePointer) && (parseInt(Holidays[k].m) === (monthSelected + 1))) {
+                if ((parseInt(Holidays[k].y) === 0) || ((parseInt(Holidays[k].y) === yearSelected) && (parseInt(Holidays[k].y) != 0))) {
                     sStyle += "background-color:#FFDDDD;"
-                    sHint += sHint == "" ? Holidays[k].desc : "\n" + Holidays[k].desc
+                    sHint += sHint === "" ? Holidays[k].desc : "\n" + Holidays[k].desc
                 }
             }
         }
 
-        var regexp = /\"/g
-        sHint = sHint.replace(regexp, "&quot;")
+        var regexp = /\"/g;
+        sHint = sHint.replace(regexp, "&quot;");
 
         dateMessage = "onmousemove='window.status=\"" + selectDateMessage.replace("[date]", constructDate(datePointer, monthSelected, yearSelected)) + "\"' onmouseout='window.status=\"\"' "
 
 
-        if ((datePointer == dateNow) && (monthSelected == monthNow) && (yearSelected == yearNow)) {
+        if ((datePointer === dateNow) && (monthSelected === monthNow) && (yearSelected === yearNow)) {
             sHTML += "<b><a " + dateMessage + " title=\"" + sHint + "\" style='" + sStyle + "' href='javascript:dateSelected=" + datePointer + ";ensureNoBackDate();closeCalendar();'><font color=#ff0000>&nbsp;" + datePointer + "</font>&nbsp;</a></b>"
         }
-        else if (dayPointer % 7 == (startAt * -1) + 1) {
+        else if (dayPointer % 7 === (startAt * -1) + 1) {
             sHTML += "<a " + dateMessage + " title=\"" + sHint + "\" style='" + sStyle + "' href='javascript:dateSelected=" + datePointer + ";ensureNoBackDate();closeCalendar();'>&nbsp;<font color=#909090>" + datePointer + "</font>&nbsp;</a>"
         }
         else {
             sHTML += "<a " + dateMessage + " title=\"" + sHint + "\" style='" + sStyle + "' href='javascript:dateSelected=" + datePointer + ";ensureNoBackDate();closeCalendar();'>&nbsp;" + datePointer + "&nbsp;</a>"
         }
 
-        sHTML += ""
-        if ((dayPointer + startAt) % 7 == startAt) {
-            sHTML += "</tr><tr>"
-            if ((showWeekNumber == 1) && (datePointer < numDaysInMonth)) {
+        sHTML += "";
+        if ((dayPointer + startAt) % 7 === startAt) {
+            sHTML += "</tr><tr>";
+            if ((showWeekNumber === 1) && (datePointer < numDaysInMonth)) {
                 sHTML += "<td align=right>" + (WeekNbr(new Date(yearSelected, monthSelected, datePointer + 1))) + "&nbsp;</td>"
             }
         }
@@ -510,7 +510,7 @@ function constructCalendar() {
     }
 
 
-    document.getElementById("content").innerHTML = sHTML
+    document.getElementById("content").innerHTML = sHTML;
     document.getElementById("spanMonth").innerHTML = "&nbsp;" + monthName[monthSelected] + "&nbsp;<IMG id='changeMonth' SRC='" + imgDir + "caldrop1.gif' WIDTH='12' HEIGHT='10' BORDER=0>"
     document.getElementById("spanYear").innerHTML = "&nbsp;" + yearSelected + "&nbsp;<IMG id='changeYear' SRC='" + imgDir + "caldrop1.gif' WIDTH='12' HEIGHT='10' BORDER=0>"
 }

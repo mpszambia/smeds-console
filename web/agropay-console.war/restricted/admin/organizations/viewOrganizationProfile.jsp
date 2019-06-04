@@ -479,7 +479,7 @@
             dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
             purchasingCell = dhxPurchasingTab.cells('a');
             purchasingCell.hideHeader();
-            purchasingCell.attachURL("<c:url value="purchasing/sub_purchasing.jsp?organizationId=${param.organizationId}"/>");
+            purchasingCell.attachURL("<c:url value="commodities/sub_purchasing.jsp?organizationId=${param.organizationId}"/>");
 
         }
 

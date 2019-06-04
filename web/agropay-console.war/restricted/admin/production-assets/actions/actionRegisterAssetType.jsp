@@ -35,15 +35,13 @@
         String[] values = attributes.split("\\|");
         String[] components = null;
         String attributeName = null;
-        String value = null;
         AttributeType attributeType = null;
         List<ProductionAssetAttribute> productionAssetAttributeList = new ArrayList<>();
         ProductionAssetAttribute productionAssetAttribute = null;
-        for(int i = 0; i < values.length; i++) {
-            value = values[i];
-            if(value!=null){
+        for (String value : values) {
+            if (value != null) {
                 components = value.split("@");
-                if(components.length > 1){
+                if (components.length > 1) {
                     attributeName = components[0];
                     attributeType = AttributeType.resolve(components[1]);
                     productionAssetAttribute = new ProductionAssetAttribute();

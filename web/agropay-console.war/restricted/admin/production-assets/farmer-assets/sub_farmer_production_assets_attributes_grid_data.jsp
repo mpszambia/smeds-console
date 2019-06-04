@@ -23,7 +23,11 @@
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
-    String assetId = request.getParameter("assetId");
+    long assetId = Long.parseLong(request.getParameter("assetId"));
+    if(assetId<1){
+        assetId = 0L;
+    }
+
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";

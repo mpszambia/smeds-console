@@ -114,9 +114,7 @@
         if(!dhxAssetAttributesGridView){
             dhxAssetAttributesGridView = dhxLayoutCenter.cells("b").attachGrid();
             dhxAssetAttributesGridView.preventIECaching(true);
-
             dhxAssetAttributesGridView.setHeader("&nbsp;,Asset,Attribute,Value,Date Registered,Captured By");
-
             dhxAssetAttributesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxAssetAttributesGridView.setSkin("dhx_skyblue");
             dhxAssetAttributesGridView.setColTypes("img,ro,ro,ro,ro,ro");

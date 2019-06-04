@@ -213,7 +213,6 @@
 
   function displayFarmerAssets(farmerId) {
         var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
-
         if(farmerId > 0){
           assetEdit.cells("b").attachURL(query);
         }

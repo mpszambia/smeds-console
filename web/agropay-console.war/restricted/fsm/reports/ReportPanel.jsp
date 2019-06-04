@@ -106,7 +106,7 @@
         toolbar.addText('txtGroupName', 0, '${groupName}');
         toolbar.addSeparator("sep", 1);
 
-        if('${param.groupId}'==='${RG4}'){
+        if('${param.groupId}'=='${RG4}'){
             toolbar.addButton('btnDate', 4, "Select Period", "calendar.png", null);
             toolbar.setItemToolTip('btnDate', 'Select the period to execute the report for');
             toolbar.addSeparator("sep1", 5);

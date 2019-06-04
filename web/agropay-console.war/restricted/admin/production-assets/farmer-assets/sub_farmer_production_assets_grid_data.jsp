@@ -40,10 +40,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
-        farmerAssetsQuery = "SELECT concat(b.firstName,' ',b.lastName) as names,  pfa.assetId,pat.assetTypeName, pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  " +
+        farmerAssetsQuery = "SELECT concat(b.firstName,' ',b.lastName) as names,  pfa.assetId,pat.assetTypeName, pfa.assetReference, d.districtName, pfa.units, pfa.`creationTime`,pfa.active  " +
                 " FROM production_assets pfa " +
                 " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
-                " LEFT JOIN locations l ON  pfa.locationId = l.locationId  "+
+                " LEFT JOIN districts d ON  pfa.districtId = d.districtId  "+
                 " LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  "+
                 " WHERE b.beneficiaryId =  "+farmerId;
 
@@ -71,11 +71,12 @@
         //and limit statements
         statement = connection.createStatement();
 
+        System.out.println("farmerAssetsQuery ==> " + farmerAssetsQuery);
 
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long assetId;
         double units;
-        String assetName,assetTypeName, names, locationName, gender,creationTime;
+        String assetName,assetTypeName, names, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -87,10 +88,10 @@
             assetName = resultSet.getString("assetReference");
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             active = resultSet.getBoolean("active");
-            locationName = resultSet.getString("locationName");
+            districtName = resultSet.getString("districtName");
             assetTypeName = resultSet.getString("assetTypeName");
-            if(locationName==null){
-                locationName = "-";
+            if(districtName==null){
+                districtName = "-";
             }
 
             if (active) {
@@ -121,7 +122,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(locationName);
+            out.println(districtName);
             out.println("</cell>");
 
             out.println("<cell>");

@@ -8,17 +8,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<%
-
-    String param = request.getParameter("assetTypeId");
-    String[] values = param.split("@");
-    String assetTypeId = values[0];
-    String assetName = values[1];
-
-    pageContext.setAttribute("assetTypeId",assetTypeId);
-    pageContext.setAttribute("assetName",assetName);
-%>
-
 
 <html>
 <head><title>Simple jsp page</title></head>
@@ -46,7 +35,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
-    var dataUrl = '<c:url value="sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=${assetTypeId}&searchField=${param.searchField}&count=' + displayRows;
+    var dataUrl = '<c:url value="sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=${param.assetTypeId}&searchField=${param.searchField}&count=' + displayRows;
 
     function setupFarmersGrid() {
         var qString;

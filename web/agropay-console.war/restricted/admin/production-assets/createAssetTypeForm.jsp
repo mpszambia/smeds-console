@@ -143,7 +143,7 @@
 
                                          <div style="float:left; width:100px;" >
                                                 <select
-                                                        name="dataType"
+                                                        name="dataTypeArray"
                                                         class="textfield_effect">
                                                     <c:forEach items="${dataTypes}" var="dataType">
                                                         <option value="${dataType}">${dataType}</option>
@@ -177,28 +177,26 @@
         var assetTypeName, uom,attributes;
         var attributeValues = [];
         var typeArray = [];
-        var dataType = [];
+        var dataTypeArray = [];
 
         attributeValues = document.getElementsByName("attributeArray");
         typeArray = document.getElementsByName("typeArray");
-        dataType = document.getElementsByName("dataType");
+        dataTypeArray = document.getElementsByName("dataTypeArray");
 
         assetTypeName = document.getElementById("assetTypeName").value;
         var uomField = document.getElementById("uom");
         uom = uomField.options[uomField.selectedIndex].value;
         var arrayLength = attributeValues.length;
 
-
-
-        var name,type,datatype;
+        var name,type,dataType;
         attributes = '';
         for (var i = 0; i < arrayLength; i++) {
             name = attributeValues[i].value;
             type = typeArray[i].value;
-            datatype = dataType[i].value;
-            attributes = attributes+"|"+name+"@"+type+"@"+datatype;
+            dataType = dataTypeArray[i].value;
+            attributes = attributes+"|"+name+"@"+type+"@"+dataType;
         }
-        var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?datatype="+datatype+"&assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
+        var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

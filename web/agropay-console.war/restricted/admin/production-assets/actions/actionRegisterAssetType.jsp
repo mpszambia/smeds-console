@@ -52,9 +52,7 @@
                     productionAssetAttributeList.add(productionAssetAttribute);
                 }
             }
-
         }
-
 
         ProductionAssetType productionAssetType = new ProductionAssetType();
         productionAssetType.setActive(true);

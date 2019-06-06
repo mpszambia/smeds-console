@@ -27,9 +27,7 @@
         ProductionAssetResource productionAssetResource = ConsoleApplicationCore.getInstance().getProductionAssetResource();
         String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
-        String datatype = request.getParameter("datatype");
-
-
+        String datatype = null;
 
         String attributes;
         attributes  = request.getParameter("attributes");

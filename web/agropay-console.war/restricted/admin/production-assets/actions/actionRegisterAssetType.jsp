@@ -27,6 +27,7 @@
         ProductionAssetResource productionAssetResource = ConsoleApplicationCore.getInstance().getProductionAssetResource();
         String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
+        String attributeUom = request.getParameter("attributeUom");
         String datatype = null;
 
         String attributes;
@@ -58,6 +59,7 @@
         productionAssetType.setActive(true);
         productionAssetType.setAssetTypeName(assetTypeName);
         productionAssetType.setAssetUom(ServicesTypeUOM.resolve(uom));
+        productionAssetType.setAttributeUom(attributeUom);
         productionAssetType.setAttributes(productionAssetAttributeList);
         productionAssetType.setCreatedBy(currentUser.getCreatedBy());
 

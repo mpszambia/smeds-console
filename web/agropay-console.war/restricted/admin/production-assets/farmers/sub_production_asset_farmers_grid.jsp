@@ -72,8 +72,8 @@
         //parent.districtLayoutProgressOff();
     }
 
-    function doOnRowSelected(farmerId, cellInd) {
-        parent.displayFarmerAssets(farmerId);
+    function doOnRowSelected(rowId, cellInd) {
+        parent.displayFarmerAssets(rowId);
     }
 
 

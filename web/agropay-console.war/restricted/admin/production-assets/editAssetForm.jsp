@@ -1,6 +1,8 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -12,32 +14,38 @@
         margin: 0;
         cursor: default;
     }</style>
-    <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/util.js"/>"></script>
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
+        <script type="text/javascript" language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
+        <script type="text/javascript" language="javascript" src="<c:url value="/javascript/util.js"/>"></script>
+        <link rel="stylesheet" type="text/css"
+              href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+        <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+        <link rel="stylesheet" type="text/css"
+              href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
-    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/ajaxDynamic.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/submission.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
+        <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
+        <script type="text/javascript" src="<c:url value="/javascript/ajaxDynamic.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase"/>"></script>
+        <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/javascript/submission.js"/>"></script>
+        <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
+        <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+        List<String> dataTypes = new ArrayList<>();
+                dataTypes.add(String.class.getName());
+                dataTypes.add(Integer.class.getName());
+                dataTypes.add(Double.class.getName());
+
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
         pageContext.setAttribute("attributeTypes", AttributeType.values());
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
+        pageContext.setAttribute("dataTypes", dataTypes);
         String id = request.getParameter("assetId");
 
     %>
@@ -69,11 +77,13 @@
                 <c:set var = "assetId" value = "${param.assetId}"/>
 
                <sql:query var="editData" >
-                    SELECT pat.assetTypeId,pat.assetTypeName, paa.assetTypeId,paa.attributeName,paa.attributeType
+                    SELECT  pat.assetTypeId,pat.assetTypeName, paa.assetTypeId,paa.attributeName,paa.attributeType
                      FROM production_asset_types AS pat , production_asset_attributes AS paa
                      WHERE paa.assetTypeId = pat.assetTypeId
+                     AND paa.assetId < 0
                      AND paa.assetTypeId =?
-                      <sql:param value = "${assetId}" />
+
+                     <sql:param value = "${assetId}" />
                </sql:query>
                 <td width="100%" align="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
@@ -156,10 +166,18 @@
                                                         </c:forEach>
                                                     </select>
                                                 </div>
-
+                                           <div style="float:left; width:100px;" >
+                                                <select
+                                                        name="dataType"
+                                                        class="textfield_effect">
+                                                    <c:forEach items="${dataTypes}" var="dataType">
+                                                        <option value="${dataType}">${dataType}</option>
+                                                    </c:forEach>
+                                                </select>
+                                            </div>
                                                 <%-------------End select-------------------------%>
 
-                                                <button type="button" id="disabled" class="remove-field">X</button>
+                                                <button type="button" id="disabled" class="remove-field">-</button>
 
                                             </div>
                                             <%-----------------End multi-field----------------------%>
@@ -167,7 +185,7 @@
                                         </div>
 
                                         <%---------------- End multi-fields--------------------%>
-                                        <button type="button" class="add-field">Add field</button>
+                                        <button type="button" class="add-field">+</button>
                                     </div>
 
                                     <%-----------------End multi-field-wrapper---------------------%>
@@ -216,7 +234,7 @@
 
                                           <%-------------End select-------------------------%>
 
-                                          <button type="button" id="disabled" class="remove-field">X</button>
+                                          <button type="button" id="disabled" class="remove-field">-</button>
 
                                       </div>
                                       <%-----------------End multi-field----------------------%>

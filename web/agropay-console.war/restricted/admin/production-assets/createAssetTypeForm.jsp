@@ -148,6 +148,7 @@
                                                     </c:forEach>
                                                 </select>
                                             </div>
+
                                             <%-------------end of select for dataType-------------------------%>
                                             <%----------------End Attribute label-----------------%>
                                             <div style="float:left; width:100px;" >

@@ -43,7 +43,6 @@
         String farmerAssetsQuery = "";
             farmerAssetsQuery = "SELECT  distinct(pfa.farmerId),b.nrc,b.lastName,b.firstName, b.gender,b.active,sum(pfa.units) as unitsOwned, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
                     " FROM production_assets pfa " +
-
                     " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
                     " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` "+
                     " WHERE pfa.assetTypeId = "+ assetTypeId;

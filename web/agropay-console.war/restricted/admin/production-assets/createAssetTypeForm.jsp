@@ -121,7 +121,7 @@
                                     				<div class="clonable" data-ss="1">
                                                      <%--------------- Attribute label-----------------%>
                                                     <div style="float:left; width:90px;">
-                                                         <label id="attributeLabel"  > Attribute <span class="clonable-increment-html">#1</span> </label>
+                                                         <label id="attributeArray"  > Attribute <span class="clonable-increment-html">#1</span> </label>
                                                      </div>
                                                      <%----------------End Attribute label-----------------%>
                                                      <%----------------Attribute Name----------------------%>
@@ -159,8 +159,8 @@
 
                                                              <div class="col-sm-9">
                                                                 <select  tabindex="2"
-                                                                         id="attributeuom"
-                                                                         name="attributeuom"
+                                                                         id="attributeUom"
+                                                                         name="attributeUom"
                                                                          class="textfield_effect">
                                                                     <option value="">-Unit of Measure-</option>
                                                                     <c:forEach items="${uomTypes}" var="uomType">
@@ -177,9 +177,7 @@
                                                                     <button type="button" class="btn btn-danger clonable-button-close">-</button>
                                                                     <hr>
                                                                 </div>
-
                                                             </div>
-
                                                           <div style="float:left; width:100px;">
                                                             <button id="sad" class="clonable-button-add btn btn-default" type="button">+</button><br>
                                                            </div>
@@ -193,13 +191,8 @@
                                     					</div>
                                     					<hr>
                                     			    </div>
-
                                     			    <button id="hap" class="clonable-button-add btn btn-primary" type="button">Add Attribute</button>
-
                                     			</div>
-
-                                    		</div>
-
 
                                 </td>
                             </tr>

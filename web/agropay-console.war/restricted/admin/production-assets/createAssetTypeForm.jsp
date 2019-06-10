@@ -117,83 +117,80 @@
                             <tr>
                                 <td align="left">
 
-                                    			<div class="clonable-block" data-toggle="cloner">
-                                    				<div class="clonable" data-ss="1">
-                                                     <%--------------- Attribute label-----------------%>
-                                                    <div style="float:left; width:90px;">
-                                                         <label id="attributeArray"  > Attribute <span class="clonable-increment-html">#1</span> </label>
-                                                     </div>
-                                                     <%----------------End Attribute label-----------------%>
-                                                     <%----------------Attribute Name----------------------%>
-                                                     <div style="float:left; width:150px;">
-                                                         <input type="text" size="15"  name="attributeArray"  placeholder="Name">
-                                                     </div>
-                                                     <%----------------End Attribute Name--------------------%>
-                                                     <%-------------select for dataType-------------------------%>
-                                                     <div style="float:left; width:100px;" >
-                                                         <select
-                                                                 name="typeArray"
-                                                                 class="textfield_effect">
-                                                             <c:forEach items="${attributeTypes}" var="attributeType">
-                                                                 <option value="${attributeType.type}">${attributeType.readableValue}</option>
-                                                             </c:forEach>
-                                                         </select>
-                                                     </div>
-                                                      <div style="float:left; width:100px;" >
-                                                          <select
-                                                             name="dataType"
-                                                             class="textfield_effect">
-                                                            <c:forEach items="${dataTypes}" var="dataType">
-                                                             <option value="${dataType}">${dataType}</option>
-                                                            </c:forEach>
-                                                          </select>
-                                                      </div>
-                                                     <%-------------end of select for dataType-------------------------%>
-                                                     <%----------------End Attribute label-----------------%>
-                                                     <div style="float:left; width:100px;" >
-                                                     <!-- attr -->
-                                                        <div class="clonable-block" data-toggle="cloner">
-                                                            <div class="clonable form-group row" data-clone-number="1">
-
+                                    <div class="clonable-block" data-toggle="cloner">
+                                        <div class="clonable" data-ss="1">
+                                            <%--------------- Attribute label-----------------%>
+                                            <div style="float:left; width:90px;">
+                                                <label id="attributeArray"  > Attribute <span class="clonable-increment-html">#1</span> </label>
+                                            </div>
+                                            <%----------------End Attribute label-----------------%>
+                                            <%----------------Attribute Name----------------------%>
+                                            <div style="float:left; width:150px;">
+                                                <input type="text" size="15"  name="attributeArray"  placeholder="Name">
+                                            </div>
+                                            <%----------------End Attribute Name--------------------%>
+                                            <%-------------select for dataType-------------------------%>
+                                            <div style="float:left; width:100px;" >
+                                                <select
+                                                        name="typeArray"
+                                                        class="textfield_effect">
+                                                    <c:forEach items="${attributeTypes}" var="attributeType">
+                                                        <option value="${attributeType.type}">${attributeType.readableValue}</option>
+                                                    </c:forEach>
+                                                </select>
+                                            </div>
+                                            <div style="float:left; width:100px;" >
+                                                <select
+                                                        name="dataType"
+                                                        class="textfield_effect">
+                                                    <c:forEach items="${dataTypes}" var="dataType">
+                                                        <option value="${dataType}">${dataType}</option>
+                                                    </c:forEach>
+                                                </select>
+                                            </div>
+                                            <%-------------end of select for dataType-------------------------%>
+                                            <%----------------End Attribute label-----------------%>
+                                            <div style="float:left; width:100px;" >
+                                                <!-- attr -->
+                                                <div class="clonable-block" data-toggle="cloner">
+                                                    <div class="clonable form-group row" data-clone-number="1">
                                                         <div style="float:left; width:150px;">
-
-                                                             <div class="col-sm-9">
+                                                            <div class="col-sm-9">
                                                                 <select  tabindex="2"
-                                                                         id="attributeUom"
-                                                                         name="attributeUom"
+                                                                         id="attributeUomSelectArray"
+                                                                         name="attributeUomSelectArray"
                                                                          class="textfield_effect">
                                                                     <option value="">-Unit of Measure-</option>
                                                                     <c:forEach items="${uomTypes}" var="uomType">
                                                                         <option value="${uomType.type}">${uomType.readableValue}</option>
                                                                     </c:forEach>
                                                                 </select>
-                                                               </div>
-
-                                                          </div>
-
-                                                                <div class="col-sm-0">
-                                                                    <label id="attributeLabel"  > Uom <span class="clonable-increment-html">#1</span> </label>
-                                                                    <label   > &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span class="clonable-increment-html"></span> </label>
-                                                                    <button type="button" class="btn btn-danger clonable-button-close">-</button>
-                                                                    <hr>
-                                                                </div>
                                                             </div>
-                                                          <div style="float:left; width:100px;">
-                                                            <button id="sad" class="clonable-button-add btn btn-default" type="button">+</button><br>
-                                                           </div>
-                                                        </div>
-                                                        <!-- end attr -->
-                                                    </div>
-                                    					<div class="row">
-                                    						<div class="col-sm-2">
-                                    					        <button type="button" class="btn btn-danger clonable-button-close">Delete Attribute</button>
-                                    						</div>
-                                    					</div>
-                                    					<hr>
-                                    			    </div>
-                                    			    <button id="hap" class="clonable-button-add btn btn-primary" type="button">Add Attribute</button>
-                                    			</div>
 
+                                                        </div>
+
+                                                        <div class="col-sm-0">
+                                                            <label id="attributeLabel"  > Uom <span class="clonable-increment-html">#1</span> </label>
+                                                            <label> &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span class="clonable-increment-html"></span> </label>
+                                                            <button type="button" class="btn btn-danger clonable-button-close">-</button>
+                                                            <hr>
+                                                        </div>
+                                                    </div>
+                                                    <div style="float:left; width:100px;">
+                                                        <button id="sad" class="clonable-button-add btn btn-default" type="button">+</button><br>
+                                                    </div>
+                                                </div>
+                                                <!-- end attr -->
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <button type="button" class="btn btn-danger clonable-button-close">Delete Attribute</button>
+                                                </div>
+                                            </div>
+                                            <hr>
+                                        </div>
+                                        <button id="hap" class="clonable-button-add btn btn-primary" type="button">Add Attribute</button>
+                                    </div>
                                 </td>
                             </tr>
                         </table>
@@ -215,10 +212,10 @@
         var attributeValues = [];
         var typeArray = [];
         var dataTypeArray = [];
-        var attributeUomArray = [];
+        var attributeUomSelectArray = [];
 
         attributeValues = document.getElementsByName("attributeArray");
-        attributeUomValues = document.getElementsByName("attributeuom");
+
         typeArray = document.getElementsByName("typeArray");
         dataTypeArray = document.getElementsByName("dataType");
 
@@ -228,29 +225,29 @@
         var uomField = document.getElementById("uom");
         uom = uomField.options[uomField.selectedIndex].value;
         var arrayLength = attributeValues.length;
-        var uomArrayLength = attributeUomValues.length;
+        var uomArrayLength = attributeUomSelectArray.length;
 
-       var attributeUomName;
-       attributeUom ='';
-       for (var h = 0; h < uomArrayLength; h++){
-       attributeUomName = attributeUomValues[h].value;
-       attributeUom = attributeUom+"@"+attributeUomName;
-       }
+        var attributeUomName;
+        attributeUom ='';
+        for (var h = 0; h < uomArrayLength; h++){
+            attributeUomName = attributeUomSelectArray[h].value;
+            attributeUom = attributeUom+"@"+attributeUomName;
+        }
+
+        alert(attributeUom);
 
         var name,type,dataType;
         attributes = '';
 
         for (var i = 0; i < arrayLength; i++) {
-
             name = attributeValues[i].value;
             type = typeArray[i].value;
             dataType = dataTypeArray[i].value;
-            alert("hello 123");
             attributes = attributes+"|"+name+"@"+type+"@"+dataType;
-
+            attributeUomSelectArray = document.getElementsByName("attributeUomSelectArray"+i);
 
         }
-        var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes+"&attributeUom=|"+attributeUom;
+        var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes;
         alert(url);
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

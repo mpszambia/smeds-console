@@ -49,6 +49,7 @@
                     productionAssetAttribute.setAttributeName(attributeName);
                     productionAssetAttribute.setAttributeType(attributeType);
                     productionAssetAttribute.setDataType(datatype);
+                    productionAssetAttribute.setAttributeUom(attributeUom);
                     productionAssetAttribute.setAttributeValue("");
                     productionAssetAttributeList.add(productionAssetAttribute);
                 }
@@ -59,7 +60,7 @@
         productionAssetType.setActive(true);
         productionAssetType.setAssetTypeName(assetTypeName);
         productionAssetType.setAssetUom(ServicesTypeUOM.resolve(uom));
-        productionAssetType.setAttributeUom(attributeUom);
+
         productionAssetType.setAttributes(productionAssetAttributeList);
         productionAssetType.setCreatedBy(currentUser.getCreatedBy());
 

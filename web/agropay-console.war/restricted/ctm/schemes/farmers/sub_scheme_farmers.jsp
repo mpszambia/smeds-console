@@ -111,7 +111,6 @@
         toolbar.disableItem('btnLabel');
 
         toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for a farmer');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep", 5);
 
@@ -132,7 +131,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchFarmers(searchValue);
         }
@@ -146,7 +145,7 @@
         searchValue = (searchValue != null) ? searchValue : "";
 
         var url = unregisteredGridUrl + "&searchField=" + searchValue + "&filterText=" + filterText;
-
+        alert(url);
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 

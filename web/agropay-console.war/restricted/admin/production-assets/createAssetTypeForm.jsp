@@ -248,14 +248,10 @@
         attributes = '';
 
         for (var i = 0; i < arrayLength; i++) {
-
             name = attributeValues[i].value;
             type = typeArray[i].value;
             dataType = dataTypeArray[i].value;
-            alert("hello 123");
             attributes = attributes+"|"+name+"@"+type+"@"+dataType;
-
-
         }
         var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes+"&attributeUom=|"+attributeUom;
         alert(url);

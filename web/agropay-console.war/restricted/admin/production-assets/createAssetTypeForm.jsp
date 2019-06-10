@@ -167,7 +167,6 @@
                                                                     </c:forEach>
                                                                 </select>
                                                             </div>
-
                                                         </div>
 
                                                         <div class="col-sm-0">

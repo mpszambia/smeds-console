@@ -74,7 +74,7 @@
             out.println(transactionLineItem.getParentSale().getReceiptNumber());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(transactionLineItem.getInput().getInputName());
+            out.println(transactionLineItem.getProduct().getProductName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(disbursingBankBranch);

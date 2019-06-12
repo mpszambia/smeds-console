@@ -266,7 +266,7 @@
 
         function displayOrganizationLocations(organizationId) {
 
-            var qString = "<c:url value="OrganizationLocationsGridData.jsp"/>?organizationId=" + organizationId;
+            var qString = "<c:url value="locations/sub_organization_locations.jsp"/>?organizationId=" + organizationId;
             if (dhxSatelliteDataGridView) {
                 //do nothing
                 dhxSatelliteDataGridView.clearAll();
@@ -508,7 +508,7 @@
                 dhxSatelliteDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxSatelliteDataGridView.setSkin("dhx_skyblue");
                 dhxSatelliteDataGridView.setColSorting("int,na,str,str,str,");
-                dhxSatelliteDataGridView.setHeader("<b>${agroDealer.organizationName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
+                dhxSatelliteDataGridView.setHeader("<b>${organization.organizationName} Available Links</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
                 dhxSatelliteDataGridView.attachHeader("#,&nbsp;,Location Satellites,Pending Payments,Payment Value,Change");
                 dhxSatelliteDataGridView.setInitWidths("45,20,200,120,120,90");
                 dhxSatelliteDataGridView.setColAlign("right,left,left,left,left,center");
@@ -548,7 +548,7 @@
                 dhxBranchesDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxBranchesDataGridView.attachEvent("onXLE", dataLoadingEnded);
             }
-            if (locationId != 0) {
+            if (locationId !== 0) {
                 dhxBranchesDataGridView.loadXML(qString);
             }
         }

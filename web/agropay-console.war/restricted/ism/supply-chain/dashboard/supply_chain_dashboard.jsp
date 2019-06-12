@@ -176,7 +176,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     function handleEnter(itemId) {
         if (itemId == 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchOrders(searchValue);
+            searchMobileNumbers(searchValue);
         }
     }
 

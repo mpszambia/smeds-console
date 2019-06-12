@@ -47,6 +47,7 @@ public class ConsoleApplicationCore {
     private UserRoleResource userRoleResource;
     private ProduceReceiptResource produceReceiptResource;
     private BeneficiaryResource beneficiaryResource;
+    private BeneficiaryMobileNumberResource beneficiaryMobileNumberResource;
     private BeneficiaryCardResource beneficiaryCardResource;
     private LoadingOrderResource loadingOrderResource;
     private BusinessResource businessResource;
@@ -124,6 +125,7 @@ public class ConsoleApplicationCore {
         businessResource = AgropayPersistenceClientFactory.getInstance().create(BusinessResource.class, url);
         produceReceiptResource = AgropayPersistenceClientFactory.getInstance().create(ProduceReceiptResource.class, url);
         beneficiaryResource = AgropayPersistenceClientFactory.getInstance().create(BeneficiaryResource.class, url);
+        beneficiaryMobileNumberResource = AgropayPersistenceClientFactory.getInstance().create(BeneficiaryMobileNumberResource.class, url);
         loadingOrderResource = AgropayPersistenceClientFactory.getInstance().create(LoadingOrderResource.class, url);
         reportResource = AgropayPersistenceClientFactory.getInstance().create(ReportResource.class, url);
         agroDealerResource = AgropayPersistenceClientFactory.getInstance().create(AgroDealerResource.class, url);
@@ -163,6 +165,10 @@ public class ConsoleApplicationCore {
         String scheme = request.getScheme();
         serverAddress = scheme+"://"+serverAddress+"/"+contextPath+"agropay-persistence";
         return serverAddress;
+    }
+
+    public BeneficiaryMobileNumberResource getBeneficiaryMobileNumberResource() {
+        return beneficiaryMobileNumberResource;
     }
 
     public ProductionAssetResource getProductionAssetResource() {

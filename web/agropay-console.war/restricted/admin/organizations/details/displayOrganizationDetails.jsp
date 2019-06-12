@@ -196,7 +196,7 @@
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         moduleProgressOff();
                         var response = ajaxRequest.responseText;
                         response = response.trim();
@@ -204,7 +204,7 @@
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === 0) {
                                 //update successful, refresh satellite grid
                                 reloadMe(organizationId);
                             }else{
@@ -300,11 +300,11 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnSearch') {
+            if (buttonId === 'btnSearch') {
 
-            }else if (buttonId == 'btnRegister') {
+            }else if (buttonId === 'btnRegister') {
                 registerBankAccount()
-            } else if (buttonId == 'btnCancel') {
+            } else if (buttonId === 'btnCancel') {
                 parent.closeWindow();
             }
         }
@@ -315,14 +315,14 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var messageBoard = document.getElementById("MessageBoard");
-                        if(code==0) {
+                        if(code===0) {
                             messageBoard.style.color = "green";
                         }else{
                             messageBoard.style.color = "red";

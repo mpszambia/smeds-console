@@ -172,7 +172,7 @@
     function handleEnter(itemId) {
         if (itemId == 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
-            searchOrders(searchValue);
+            searchMobileNumbers(searchValue);
         }
     }
 

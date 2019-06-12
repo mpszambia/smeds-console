@@ -85,7 +85,7 @@
         resultSet = statement.executeQuery(query);
 
         long phoneNumberId;
-        String img,phoneNumber,firstName,lastName,createdBy;
+        String img,phoneNumber,firstName,lastName,createdBy,status;
         double disbursalAmount,unitCost;
         Timestamp startDate,endDate,creationTime;
         ProduceReceiptPaymentStatus state = null;
@@ -106,8 +106,10 @@
             createdBy = resultSet.getString("createdBy");
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                status = "Active";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                status = "Inactive";
             }
 
 
@@ -126,7 +128,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(active);
+            out.println(status);
             out.println("</cell>");
 
 

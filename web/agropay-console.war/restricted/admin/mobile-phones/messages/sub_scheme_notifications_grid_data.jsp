@@ -50,7 +50,7 @@
             " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
             " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
             " WHERE bmn.phoneNumberId = "+ phoneNumberId +
-            " AND DATE(ns.requestTime) >= NOW() - INTERVAL 90 DAY ";//greater than we week old
+            " AND DATE(ns.requestTime) >= NOW() - INTERVAL 45 DAY ";//greater than we week old
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";

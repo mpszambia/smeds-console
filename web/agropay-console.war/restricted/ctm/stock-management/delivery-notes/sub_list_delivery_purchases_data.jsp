@@ -41,15 +41,17 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
-                "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
-                        " from commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o  " +
-                        " where cp.commodityId = c.commodityId " +
-                        " AND cp.deliveredTo = l.locationId " +
-                        " AND l.townId = t.townId " +
-                        " AND t.districtId = d.districtId " +
-                        " AND cp.purchasingOrganizationId = o.organizationId " +
-                        " AND cp.deliveryNoteId = " +deliveryNote.getDeliveryNoteId()+
-                        " AND cp.deliveredBy = b.beneficiaryId";
+                             " SELECT DISTINCT b.beneficiaryId, CONCAT(b.firstName,' ',b.lastName) AS beneficiaryName, b.NRC "+
+                             " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o"+
+                             " WHERE cp.commodityId = c.commodityId "+
+                             " AND cp.deliveredTo = l.locationId "+
+                             " AND l.townId = t.townId "+
+                             " AND t.districtId = d.districtId "+
+                             " AND cp.purchasingOrganizationId = o.organizationId "+
+                             " AND cp.deliveryNoteId = "+deliveryNote.getDeliveryNoteId()+
+                             " AND cp.deliveredBy = b.beneficiaryId ";
+
+
         String userConstraint = "";
         purchasesQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -59,7 +61,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("") && !fieldValue.equals("*")) {
-            String fieldConstraint = " AND (purchaseNumber like '%" + fieldValue + "%' OR b.NRC LIKE '%" + fieldValue + "%') ";
+            String fieldConstraint = " AND (beneficiaryId like '%" + fieldValue + "%' OR b.NRC LIKE '%" + fieldValue + "%') ";
             purchasesQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -73,14 +75,14 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY purchaseId DESC  ";
+        purchasesQuery += " ORDER BY beneficiaryId DESC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         System.out.println("purchasesQuery ==> " + purchasesQuery);
         resultSet = statement.executeQuery(purchasesQuery);
 
-        long purchaseId = 0;
+        long beneficiaryId = 0;
         double qty = 0;
         int number = Integer.parseInt(posStart) + 1;
         String purchaseNumber, nrc, beneficiaryName;
@@ -91,44 +93,25 @@
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            purchaseId = resultSet.getLong("purchaseId");
-            qty = resultSet.getDouble("qtyReceived");
+            beneficiaryId = resultSet.getLong("beneficiaryId");
+
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
-            purchaseNumber = resultSet.getString("purchaseNumber");
-            purchaseStatus = CommodityPurchaseStatus.resolve(resultSet.getString("purchaseStatus").trim());
-            receiptDate = resultSet.getTimestamp("creationTime");
 
-            if (purchaseStatus==CommodityPurchaseStatus.PAID) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-            }
+                      img = contextPath + "/dhtmlx_update/icons/grid_file1.png";
 
-            out.println("<row id='" + purchaseId + "'>");
-            out.println("<cell>");
-            out.println(img);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(purchaseNumber);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(purchaseStatus.getReadableValue());
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty,true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(beneficiaryName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(nrc);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(dateFormat.format(receiptDate));
-            out.println("</cell>");
-            out.println("</row>");
-            number++;
+                       out.println("<row id='" + beneficiaryId + "'>");
+                       out.println("<cell>");
+                       out.println(img);
+                       out.println("</cell>");
+                       out.println("<cell>");
+                       out.println(beneficiaryName);
+                       out.println("</cell>");
+                       out.println("<cell>");
+                       out.println(nrc);
+                       out.println("</cell>");
+                       out.println("</row>");
+                       number++;
         }
 
         out.write("</rows>");

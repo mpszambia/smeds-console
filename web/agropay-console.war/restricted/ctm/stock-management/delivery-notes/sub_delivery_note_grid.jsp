@@ -11,32 +11,27 @@
 
 <html>
 <head><title>Simple jsp page</title></head>
+    <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx_update/codebase/dhtmlx.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/codebase/dhtmlxlayout.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxMenu/codebase/dhtmlxmenu.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxTree/codebase/dhtmlxtree.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxTree/skins/web/dhtmlxtree.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxToolbar/skins/skyblue/dhtmlxtoolbar.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxToolbar/codebase/dhtmlxtoolbar.css"/>">
 
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>">
 
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 
-<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
 
-<script type="text/javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxMenu/codebase/dhtmlxmenu.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxTree/codebase/dhtmlxtree.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxToolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxGrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx_update/javascript/ajax.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/codebase/dhtmlx.js"/>"></script>
 
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-<script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
-
-<%--
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>">
-<script type="text/javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>
---%>
 <%
     String searchField;
     Boolean filterOn;
@@ -74,21 +69,13 @@
     var displayRows = 100;
     var brickCount = 30;
 
-    var dataUrl = '<c:url value="sub_delivery_note_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
+    var dataUrl = '<c:url value="sub_delivery_note_grid_data.jsp"/>?count=' +displayRows;
 
     function setupToolBar(toolBar) {
 
         toolBar.setIconsPath("<c:url value="/images/icons/"/>");
         toolBar.setSkin('dhx_skyblue');
 
-
-        toolBar.addButton('btnSearch', 2, "", "view.png", "view.png");
-        toolBar.disableItem("btnSearch");
-
-        toolBar.addInput("searchText", 5, "", 200);
-        toolBar.setItemToolTip('btnSearch', 'Search for a delivery note');
-        toolBar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolBar.addSeparator("sep", 6);
 
         toolBar.addButton('btnRefresh', 7, "Refresh", "refresh.png", "refresh.png");
         toolBar.setItemToolTip('btnRefresh', 'Refresh the inbox');
@@ -122,11 +109,7 @@
      *
      * @param searchValue
      */
-    function searchDeliveryNotes(searchValue) {
-        searchValue = (searchValue != null) ? searchValue : "";
-        var url = centersGridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
-    }
+
 
     function onButtonClick(buttonId) {
 
@@ -157,15 +140,10 @@
 
 
     function setupDeliveryNoteGrid() {
-        searchField = "${searchField}";
-        filterText = "${filterText}";
-        var qString;
-        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
-
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
         dhxDataGridView.setHeader("&nbsp;,Delivery Note#,Status,Contract,Volume,Unit Value,Total,Supplier,Destination, Delivery Date,Created");
-        //dhxDataGridView.attachHeader("&nbsp;,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter");
+        //dhxDataGridView.attachHeader("&nbsp;,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter,#text_filter");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
@@ -179,7 +157,7 @@
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxDataGridView.loadXML(qString);
+        dhxDataGridView.loadXML(dataUrl);
 
     }
 

@@ -7,6 +7,12 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="com.ads.agropay.persistence.views.DeliveryNote" %>
+<%
+
+ DeliveryNote deliveryNote = (DeliveryNote) session.getAttribute(DeliveryNote.class.getName());
+
+%>
 
 
 <html>
@@ -58,7 +64,7 @@
         dhxModuleLayout.cells("a").hideHeader();
         //dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         //setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3U");
         setupModuleContentPane(dhxLayoutCenter);
         loadDeliveryNoteGrid();
         return true;
@@ -67,10 +73,12 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
+        layout.cells("c").hideHeader();
         var width = screen.availWidth*0.6;
         layout.cells("a").setWidth(width);
 
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        layout.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
         layout.cells("b").setText("Delivery Purchases");
 
 
@@ -80,6 +88,7 @@
 
     function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function loadDeliveryNoteGrid() {
@@ -139,6 +148,7 @@
             case 'btnRefresh' :
             {
                 loadDeliveryNoteGrid();
+
             }
                 break;
 
@@ -151,6 +161,7 @@
             case 'btnClose' :
             {
                 dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+                dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
             }
                 break;
             default:
@@ -167,8 +178,15 @@
     function showDeliveryNoteTransactions(deliveryNoteId) {
         var url = "<c:url value="viewDeliveryNoteDetails.jsp"/>?deliveryNoteId=" + deliveryNoteId;
         dhxLayoutCenter.cells("b").attachURL(url);
-        dhxLayoutCenter.cells("b").attachURL(url);
+
     }
+
+     function showDeliveryNoteFarmer(farmerId,deliveryNoteId) {
+            var url = "<c:url value="viewFarmerDeliveryNoteDetails.jsp"/>?deliveryNoteId="+deliveryNoteId+"&farmerId="+farmerId;
+            dhxLayoutCenter.cells("c").attachURL(url);
+
+        }
+
 
     function setFilterMode(filterMode) {
         dhxToolbar.setItemText('btnLabel', "("+ filterMode +")");

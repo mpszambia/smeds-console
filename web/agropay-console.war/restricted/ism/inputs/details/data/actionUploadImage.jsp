@@ -32,7 +32,7 @@
                 long sizeInBytes = fi.getSize();
                 file = new File( filePath + fileName) ;
                 fi.write( file ) ;
-                out.println("Uploaded Filename: "+ fileName + "<br>");
+                out.println("Uploaded Filename is: "+ fileName + "<br>");
             }
          }
       }catch(Exception ex) {

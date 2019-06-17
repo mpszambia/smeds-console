@@ -34,6 +34,7 @@
 
         String attributes;
         attributes  = request.getParameter("attributes");
+        <%="attributes"%>
         String[] values = attributes.split("\\|");
         String[] components = null;
         String attributeName = null;
@@ -86,5 +87,5 @@
     out.print(output);
 
 
-
 %>
+

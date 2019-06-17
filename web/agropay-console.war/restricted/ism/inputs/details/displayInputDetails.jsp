@@ -164,6 +164,14 @@
                                 <td><a onclick="launchDHXWindow(450, 290, '<c:url value="editInputDialog.jsp"/>', 0, 'Edit ${input.inputName}');" title="Edit ${input.inputName} details">
                                     Edit ${input.inputName} Information</a></td>
                                 <td>&nbsp;</td>
+
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td><a onclick="launchDHXWindow(550, 290, '<c:url value="addInputImageDialog.jsp"/>', 0, 'Add Image For ${input.inputName}');" title="Edit ${input.inputName} details">
+                                    Add Image</a></td>
+                                <td>&nbsp;</td>
+
                             </tr>
                         </table>
                     </td>

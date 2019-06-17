@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<items>
+    <item type="settings"  inputWidth="220"  position="label-left"
+          labelWidth="120"/>
+    <item type="input"  label="Enter New Name"  firstName="new_name"    offsetLeft="10"/>
+    <item type="button"     value="Submit"   offsetTop="15" offsetLeft="230"/>
+</items>

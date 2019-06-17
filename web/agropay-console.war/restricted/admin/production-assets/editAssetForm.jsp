@@ -288,14 +288,14 @@
 
              var assetTypeName, uom,attributes;
              var attributeValues = [];
-             var typeArray = [];
-             var dataTypeArray = [];
+             var attributeTypeArray = [];
+             var attributeDataTypeArray = [];
              var attributeUomArray = [];
 
              attributeValues = document.getElementsByName("attributeNameArray");
              attributeUomArray = document.getElementsByName("attributeUomArray");
-             typeArray = document.getElementsByName("attributeTypeArray");
-             dataTypeArray = document.getElementsByName("attributeDataTypeArray");
+             attributeTypeArray = document.getElementsByName("attributeTypeArray");
+             attributeDataTypeArray = document.getElementsByName("attributeDataTypeArray");
 
              assetTypeName = document.getElementById("assetTypeName").value;
              var uomField = document.getElementById("uom");
@@ -306,12 +306,12 @@
             attributes = '';
             for (var i = 0; i < arrayLength; i++) {
                 name = attributeValues[i].value;
-                type = typeArray[i].value;
-                dataType = dataTypeArray[i].value;
+                type = attributeTypeArray[i].value;
+                dataType = attributeDataTypeArray[i].value;
                 attributeUom = attributeUomArray[i].value;
                 attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom;
             }
-             var url = "<c:url value="actions/actionEditAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
+             var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
              alert(url);
              var ajaxRequest = GetBrowserXMLHttpRequest();
              // Create a function that will receive data sent from the server

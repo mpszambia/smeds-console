@@ -1,0 +1,46 @@
+<?xml version='1.0' ?>
+<menu absolutePosition="auto" mode="popup" maxItems="8">
+	<MenuItem firstName="File" src="../common/images/programs.gif" id="1" width="30" >
+			<MenuItem firstName="New" id="2"/>
+			<MenuItem firstName="Open" id="3"/>
+			<MenuItem firstName="Edit with Notepad" id="4"/>
+			<MenuItem firstName="Save As..." id="5"/>
+			<divider id="6"/>	
+			<MenuItem firstName="Page Setup..." id="7"/>
+			<MenuItem firstName="Print..." id="8"/>
+			<MenuItem firstName="Print Preview..." id="9"/>
+			<divider id="10"/>	
+			<MenuItem firstName="Properties" id="properties"/>
+			<MenuItem firstName="Close" id="close"/>
+	</MenuItem>
+	<MenuItem firstName="Edit" id="main_edit" src="../common/images/edit.gif"  width="30px" panelWidth="300px">
+			<MenuItem firstName="Undo" src="../common/images/undo.gif" id="edit_undo"/>
+			<MenuItem firstName="Redo" src="../common/images/redo.gif" id="edit_redo" />
+			<divider id="div_3"/>	
+			<MenuItem firstName="Cut" width="250" src="" id="cut"/>
+			<MenuItem firstName="Copy" src="" id="copy"/>
+			<MenuItem firstName="Paste" src="../common/images/paste.gif" id="paste"/>
+			<MenuItem firstName="Clear all" src="" id="edit_clear"/>
+			<divider id="div_4"/>	
+			<MenuItem firstName="Select All" src="" id="all"/>
+			<MenuItem firstName="Filters" src="../common/images/icon15.gif" id="edit_filters">
+				<MenuItem firstName="Filter 1" src=""  id="edit_filters_1"/>
+				<MenuItem firstName="Filter 2" src=""  id="edit_filters_2"/>
+				<MenuItem firstName="Filter 3" src=""  id="edit_filters_3"/>
+				<MenuItem firstName="Filter 4" src=""  id="edit_filters_4"/>
+				<MenuItem firstName="Filter 5" src=""  id="edit_filters_5"/>
+				<MenuItem firstName="Filter 6" src=""  id="edit_filters_6"/>
+				<MenuItem firstName="Filter 7" src=""  id="edit_filters_7"/>
+				<MenuItem firstName="Filter 8" src=""  id="edit_filters_8"/>
+				<MenuItem firstName="Filter 9" src=""  id="edit_filters_9"/>
+				<MenuItem firstName="Filter 10" src=""  id="edit_filters_9"/>
+			</MenuItem>
+			<MenuItem firstName="Find on Page..." id="find"/>
+	</MenuItem>
+	<MenuItem firstName="Help" id="main_help" src="../common/images/help.gif"  width="50px">
+			<MenuItem firstName="Index" id="help_index"/>
+			<MenuItem firstName="License" src="" id="help_license"/>
+			<divider id="div_5"/>	
+			<MenuItem firstName="About" src="../common/images/info.gif"  id="help_about"/>
+	</MenuItem>
+</menu>

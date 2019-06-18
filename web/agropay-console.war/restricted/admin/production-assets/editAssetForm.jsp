@@ -1,5 +1,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.Measurement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
@@ -44,6 +45,7 @@
 
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
         pageContext.setAttribute("attributeTypes", AttributeType.values());
+        pageContext.setAttribute("Measurements", Measurement.values());
         pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
         pageContext.setAttribute("dataTypes", dataTypes);
         String id = request.getParameter("assetId");
@@ -101,15 +103,11 @@
                                                 color="red">*</font></em>
                                         </label>
 
-
                                         <input tabindex="2"
-                                        <c:forEach items="${editData.rows}" var="editDatas" >
-                                               value="<c:out value="${editDatas.assetTypeName}" />"
                                                class="textfield_effect"
                                                name="assetTypeName"
                                                id="assetTypeName"
                                                onfocus="highlight(event);"
-                                                </c:forEach>
                                         />
 
 
@@ -138,89 +136,70 @@
                             <tr>
                                 <td align="left">
 
-                                <div class="clonable-block" data-toggle="cloner">
-                                        <div class="clonable" data-ss="1">
-                                            <%--------------- Attribute label-----------------%>
-                                           <div style="float:left; width:90px;">
-                                                <label id="attributeLabel"  > Attribute <span class="clonable-increment-html">#1</span> </label>
-                                            </div>
-                                            <%----------------End Attribute label-----------------%>
-                                            <%----------------Attribute Name----------------------%>
-                                            <div style="float:left; width:150px;">
-                                                <input type="text" size="15"  name="attributeArray"  placeholder="Name">
-                                            </div>
-                                            <%----------------End Attribute Name--------------------%>
-                                            <%-------------select for dataType-------------------------%>
-                                            <div style="float:left; width:100px;" >
-                                                <select
-                                                        name="typeArray"
-                                                        class="textfield_effect">
-                                                    <c:forEach items="${attributeTypes}" var="attributeType">
-                                                        <option value="${attributeType.type}">${attributeType.readableValue}</option>
-                                                    </c:forEach>
-                                                </select>
-                                            </div>
-                                             <div style="float:left; width:100px;" >
-                                                 <select
-                                                    name="dataType"
-                                                    class="textfield_effect">
-                                                   <c:forEach items="${dataTypes}" var="dataType">
-                                                    <option value="${dataType}">${dataType}</option>
-                                                   </c:forEach>
-                                                 </select>
-                                             </div>
-                                            <%-------------end of select for dataType-------------------------%>
-                                            <%----------------End Attribute label-----------------%>
-                                            <div style="float:left; width:100px;" >
-                                            <!-- attr -->
-                                               <div class="clonable-block" data-toggle="cloner">
-                                                   <div class="clonable form-group row" data-clone-number="1">
+                        <%----------------multi-field-wrapper----------------------%>
+                                 <div class="multi-field-wrapper">
+                                        <%-----------------multi-fields---------------------%>
+                                      <div class="multi-fields">
+                                            <%------------multi-field------------------%>
+                                           <div class="multi-field">
+                                                <%--------------Attribute label---------------%>
+                                                <div style="float:left; width:90px;">
+                                                    <label id="attributeLabel" > Attribute 1 </label>
+                                                </div>
+                                                <%----------------End Attribute label-----------------%>
+                                                <%----------------Attribute Name----------------------%>
+                                                <div style="float:left; width:150px;">
+                                                    <input type="text" size="15"  name="attributeNameArray" placeholder="Name">
+                                                </div>
+                                                <%----------------End Attribute Name--------------------%>
+                                                <%-------------attributeTypeArray select-------------------------%>
+                                                <div style="float:left; width:100px;" >
+                                                    <select
+                                                            name="attributeTypeArray"
+                                                            class="textfield_effect">
+                                                        <c:forEach items="${attributeTypes}" var="attributeType">
+                                                            <option value="${attributeType.type}">${attributeType.readableValue}</option>
+                                                        </c:forEach>
+                                                    </select>
+                                                </div>
 
-                                               <div style="float:left; width:150px;">
+                                                <%-------------End select-------------------------%>
+                                                 <%-------------attributeDataTypeArray select-------------------------%>
+                                                    <div style="float:left; width:100px;" >
+                                                        <select
+                                                             name="attributeDataTypeArray"
+                                                             class="textfield_effect">
+                                                            <c:forEach items="${dataTypes}" var="dataType">
+                                                             <option value="${dataType}">${dataType}</option>
+                                                            </c:forEach>
+                                                        </select>
+                                                    </div>
 
-                                                    <div class="col-sm-9">
-                                                       <select  tabindex="2"
-                                                                id="attributeuom"
-                                                                name="attributeuom"
-                                                                class="textfield_effect">
-                                                           <option value="">-Unit of Measure-</option>
-                                                           <c:forEach items="${uomTypes}" var="uomType">
-                                                               <option value="${uomType.type}">${uomType.readableValue}</option>
-                                                           </c:forEach>
-                                                       </select>
-                                                      </div>
-
+                                                    <%-------------End select-------------------------%>
+                                                <%-------------attributeUomArray select-------------------------%>
+                                                <div style="float:left; width:100px;" >
+                                                          <select  tabindex="2"
+                                                           id="attributeUomArray"
+                                                           name="attributeUomArray"
+                                                           class="textfield_effect">
+                                                           <option value="">-Attribute Uom-</option>
+                                                      <c:forEach items="${Measurements}" var="Measurement">
+                                                       <option value="${Measurement.type}">${Measurement.readableValue}</option>
+                                                      </c:forEach>
+                                                  </select>
                                                  </div>
 
-                                                       <div class="col-sm-0">
-                                                           <label id="attributeLabel"  > Uom <span class="clonable-increment-html">#1</span> </label>
-                                                           <label   > &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span class="clonable-increment-html"></span> </label>
-                                                           <button type="button" class="btn btn-danger clonable-button-close">-</button>
-                                                           <hr>
-                                                       </div>
+                                                <%-------------End select-------------------------%>
 
-                                                   </div>
+                                                <button type="button" id="disabled" class="remove-field">-</button>
 
-                                                 <div style="float:left; width:100px;">
-                                                   <button id="sad" class="clonable-button-add btn btn-default" type="button">+</button><br>
-                                                  </div>
-                                               </div>
-                                               <!-- end attr -->
-                                           </div>
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <button type="button" class="btn btn-danger clonable-button-close">Delete Attribute</button>
-                                                </div>
                                             </div>
-                                            <hr>
+                                            <%-----------------End multi-field----------------------%>
                                         </div>
-
-                                        <button id="hap" class="clonable-button-add btn btn-primary" type="button">Add Attribute</button>
-
+                                        <%---------------- End multi-fields--------------------%>
+                                        <button type="button" class="add-field">+</button>
                                     </div>
-
-                                </div>
-
+                                    <%-----------------End multi-field-wrapper---------------------%>
 
                                 </td>
                             </tr>
@@ -241,13 +220,13 @@
                                    <td  align="left">
 
 
-                                      <%----------------multi-field-wrapper----------------------%>
+                                      <%----------------Existing multi-field-wrapper----------------------%>
                               <div class="multi-field-wrapper">
 
-                                  <%-----------------multi-fields---------------------%>
+                                  <%-----------------Existing multi-fields---------------------%>
                                   <div class="multi-fields">
                                   <c:forEach items="${editData.rows}" var="editDatas">
-                                      <%------------multi-field------------------%>
+                                      <%------------Existing multi-field------------------%>
                                       <div class="multi-field">
                                           <%--------------Attribute label---------------%>
                                           <div style="float:left; width:90px;">
@@ -256,22 +235,22 @@
                                           <%----------------End Attribute label-----------------%>
                                           <%----------------Attribute Name----------------------%>
                                           <div style="float:left; width:150px;">
-                                              <input type="text" size="15"  name="attributeArray" value="<c:out value="${editDatas.attributeName}" />" placeholder="Name">
+                                              <input type="text" size="15"  name="attributeNameArray" value="<c:out value="${editDatas.attributeName}" />" placeholder="Name">
                                           </div>
                                           <%----------------End Attribute Name--------------------%>
-                                          <%-------------select-------------------------%>
+                                          <%-------------Existing select-------------------------%>
                                           <div style="float:left; width:100px;" >
-                                           <input type="text" size="15"  name="typeArray" value="<c:out value="${editDatas.attributeType}" />" placeholder="Name">
+                                           <input type="text" size="15"  name="attributeTypeArray" value="<c:out value="${editDatas.attributeType}" />" placeholder="Name">
 
                                           </div>
 
                                           <div style="float:left; width:100px;" >
-                                             <input type="text" size="15"  name="dataType" value="<c:out value="${editDatas.dataType}" />" placeholder="data type">
+                                             <input type="text" size="15"  name="attributeDataTypeArray" value="<c:out value="${editDatas.dataType}" />" placeholder="data type">
 
                                           </div>
 
                                           <div style="float:left; width:100px;" >
-                                               <input type="text" size="15"  name="attributeUom1" value="<c:out value="${editDatas.attributeUom}" />" placeholder="Attribute Uom">
+                                               <input type="text" size="15"  name="attributeUomArray" value="<c:out value="${editDatas.attributeUom}" />" placeholder="Attribute Uom">
 
                                           </div>
 
@@ -305,71 +284,58 @@
 <script>
 
 
-    function createProductionAsset() {
-        var assetTypeName, uom,attributes,attributeUom,attributeUom1;
-                var attributeValues = [];
-                var typeArray = [];
-                var dataTypeArray = [];
-                var attributeUomArray = [];
+   function createProductionAsset() {
 
+             var assetTypeName, uom,attributes;
+             var attributeValues = [];
+             var attributeTypeArray = [];
+             var attributeDataTypeArray = [];
+             var attributeUomArray = [];
 
-                attributeValues = document.getElementsByName("attributeArray");
-                attributeUomValues = document.getElementsByName("attributeuom");
-                typeArray = document.getElementsByName("typeArray");
-                dataTypeArray = document.getElementsByName("dataType");
-                attributeUom1 = document.getElementsByName("attributeUom1").value;
+             attributeValues = document.getElementsByName("attributeNameArray");
+             attributeUomArray = document.getElementsByName("attributeUomArray");
+             attributeTypeArray = document.getElementsByName("attributeTypeArray");
+             attributeDataTypeArray = document.getElementsByName("attributeDataTypeArray");
 
+             assetTypeName = document.getElementById("assetTypeName").value;
+             var uomField = document.getElementById("uom");
+             uom = uomField.options[uomField.selectedIndex].value;
+             var arrayLength = attributeValues.length;
 
-
-                assetTypeName = document.getElementById("assetTypeName").value;
-                var uomField = document.getElementById("uom");
-                uom = uomField.options[uomField.selectedIndex].value;
-                var arrayLength = attributeValues.length;
-                var uomArrayLength = attributeUomValues.length;
-
-               var attributeUomName;
-               attributeUom ='';
-               for (var h = 0; h < uomArrayLength; h++){
-               attributeUomName = attributeUomValues[h].value;
-               attributeUom = attributeUom+"@"+attributeUomName;
-               }
-
-                var name,type,dataType;
-                attributes = '';
-
-                for (var i = 0; i < arrayLength; i++) {
-                    alert("hello");
-                    name = attributeValues[i].value;
-                    type = typeArray[i].value;
-                    dataType = dataTypeArray[i].value;
-                    attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom1;
-                }
-                var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName=" + assetTypeName + "&uom="+uom+"&attributes="+attributes+"&attributeUom=|"+attributeUom;
-                alert(url);
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState === 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trim();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code === '0') {
-                        //update successful, refresh satellite grid
-                        parent.loadAssetsGrid();
-                        parent.loadNoContext();
-                    } else {
-                        //not successful with update, notify user
-                        alert(resultList[1]);
-                    }
-                }
+            var name,type,dataType,attributeUom;
+            attributes = '';
+            for (var i = 0; i < arrayLength; i++) {
+                name = attributeValues[i].value;
+                type = attributeTypeArray[i].value;
+                dataType = attributeDataTypeArray[i].value;
+                attributeUom = attributeUomArray[i].value;
+                attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom;
             }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
-
+             var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
+             alert(url);
+             var ajaxRequest = GetBrowserXMLHttpRequest();
+             // Create a function that will receive data sent from the server
+             ajaxRequest.onreadystatechange = function () {
+                 if (ajaxRequest.readyState === 4) {
+                     var response = ajaxRequest.responseText;
+                     response = response.trim();
+                     var resultList = response.split('|');
+                     if (resultList.length > 1) {
+                         var code = resultList[0];
+                         if (code === '0') {
+                             //update successful, refresh satellite grid
+                             parent.loadAssetsGrid();
+                             parent.loadNoContext();
+                         } else {
+                             //not successful with update, notify user
+                             alert(resultList[1]);
+                         }
+                     }
+                 }
+             };
+             ajaxRequest.open("GET", url, true);
+             ajaxRequest.send(null);
+         }
 
 
     function isBlank(str) {

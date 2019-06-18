@@ -5,6 +5,7 @@
 <%@ page import="com.ads.agropay.persistence.views.ProductionAssetType" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.Measurement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
@@ -27,15 +28,18 @@
         ProductionAssetResource productionAssetResource = ConsoleApplicationCore.getInstance().getProductionAssetResource();
         String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
-        String attributeUom = request.getParameter("attributeUom");
         String datatype = null;
+        String measurement = null;
+
 
         String attributes;
         attributes  = request.getParameter("attributes");
+        <%="attributes"%>
         String[] values = attributes.split("\\|");
         String[] components = null;
         String attributeName = null;
         AttributeType attributeType = null;
+
         List<ProductionAssetAttribute> productionAssetAttributeList = new ArrayList<>();
         ProductionAssetAttribute productionAssetAttribute = null;
         for (String value : values) {
@@ -45,11 +49,12 @@
                     attributeName = components[0];
                     attributeType = AttributeType.resolve(components[1]);
                     datatype = components[2];
+                    measurement = components[3];
                     productionAssetAttribute = new ProductionAssetAttribute();
                     productionAssetAttribute.setAttributeName(attributeName);
                     productionAssetAttribute.setAttributeType(attributeType);
                     productionAssetAttribute.setDataType(datatype);
-                    productionAssetAttribute.setAttributeUom(attributeUom);
+                    productionAssetAttribute.setAttributeUom(measurement);
                     productionAssetAttribute.setAttributeValue("");
                     productionAssetAttributeList.add(productionAssetAttribute);
                 }
@@ -60,7 +65,6 @@
         productionAssetType.setActive(true);
         productionAssetType.setAssetTypeName(assetTypeName);
         productionAssetType.setAssetUom(ServicesTypeUOM.resolve(uom));
-
         productionAssetType.setAttributes(productionAssetAttributeList);
         productionAssetType.setCreatedBy(currentUser.getCreatedBy());
 
@@ -83,5 +87,5 @@
     out.print(output);
 
 
-
 %>
+

@@ -13,10 +13,14 @@
 <%
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     String id = request.getParameter("deliveryNoteId");
+
+
     long deliveryNoteId = Long.parseLong(id);
     DeliveryNote deliveryNote = ConsoleApplicationCore.getInstance().getDeliveryNoteResource().getDeliveryNoteById(deliveryNoteId).getPayload();
     session.setAttribute(DeliveryNote.class.getName(),deliveryNote);
+
     Long contractId = deliveryNote.getContractId();
+
     double transferValue = 0;
     String unit = "";
     if(contractId!=null && contractId>0){
@@ -43,38 +47,31 @@
 <head>
     <title>No Context</title>
     <title>No Context</title>
+
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
-    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx_update/codebase/dhtmlx.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/codebase/dhtmlxlayout.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxMenu/codebase/dhtmlxmenu.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxTree/codebase/dhtmlxtree.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxTree/skins/web/dhtmlxtree.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxToolbar/skins/skyblue/dhtmlxtoolbar.css"/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxToolbar/codebase/dhtmlxtoolbar.css"/>">
 
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
-    <script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+
+
+
+    <script src="<c:url value="/dhtmlx_update/dhtmlxMenu/codebase/dhtmlxmenu.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxTree/codebase/dhtmlxtree.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxToolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/dhtmlxGrid/codebase/dhtmlxgrid.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/dhtmlx_update/javascript/ajax.js"/>"></script>
+    <script src="<c:url value="/dhtmlx_update/codebase/dhtmlx.js"/>"></script>
+
+
+
 
     <style>
         .infotable {
@@ -105,6 +102,8 @@
         var recordsPerPage = 50;
         var pagesToDisplay = 10;
         var farmerColumn = 4;
+
+
         var dataUrl = '<c:url value="sub_list_delivery_purchases_data.jsp"/>?count=' + displayRows;
         function doOnLoad() {
             setupToolBar();
@@ -141,26 +140,33 @@
         function setupPurchasesGrid() {
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Purchase #,Status,Qty,Farmer,NRC, Delivery Time");
-            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxDataGridView.setHeader("&nbsp;,Farmer,NRC");
+            dhxDataGridView.attachHeader("&nbsp;,#text_filter,#text_filter");
+            //dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            //dhxDataGridView.setIconsPath("<c:url value="/dhtmlx_update/icons/grid_file1.png"/>");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setColSorting("na,str,str,str,str,str,date");
-            dhxDataGridView.setInitWidths("20,120,120,60,180,80,*");
+            dhxDataGridView.setColTypes("img,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str");
+            dhxDataGridView.setInitWidths("50,200,*");
             dhxDataGridView.setColAlign("left");
-            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-
             dhxDataGridView.init();
+            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxDataGridView.loadXML(dataUrl);
         }
 
-        function dataLoadingEnded(grid_obj) {
-            grid_obj.groupBy(farmerColumn,["","","","#stat_total","#title","","","",""]);// the grid is grouped by the 4th column, qty
-           /* if(dhxFarmersGridView.rows()>25) {
-                dhxFarmersGridView.collapseAllGroups();
-            }*/
 
-        }
+
+      function doOnRowSelected(rowID, cellInd) {
+              var deliveryNoteId = ${param.deliveryNoteId};
+              showDeliveryNoteFarmer(rowID,deliveryNoteId);
+          }
+
+
+          function showDeliveryNoteFarmer(rowId ,deliveryNoteId) {
+
+           parent.showDeliveryNoteFarmer(rowId,deliveryNoteId);
+          }
+
 
 
 
@@ -225,38 +231,9 @@
       marginwidth="0" marginheight="0">
 <div id="toolbarObj"></div>
 <input type="hidden" id="action" name="action" value=""/>
-<table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
-    <tr>
-        <td>
-            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/icons/biginfo.gif"/>" width="30"
-                                                     height="22"></td>
-                    <td width="100%"><b>${deliveryNote.deliveryNumber} details.</b></td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="2">
-                        <BR>
-                        <ul>
-                            <b>Delivery Note #: ${deliveryNote.deliveryNumber}</b>
-                            <hr/>
-                            <li>&nbsp;&nbsp;Date: <fmt:formatDate type = "date"
-                                                                  value = "${deliveryNote.creationTime}"/></li>
-                            <li>&nbsp;&nbsp;Volume: ${transferVolume} ${unit}</li>
-                            <li>&nbsp;&nbsp;Value: K${transferValue}</li>
-                            <li>&nbsp;&nbsp;Status: ${deliveryNote.deliveryNoteStatus.readableValue}</li>
-                            <li>&nbsp;&nbsp;From: ${deliveryNote.sourceLocationName},
-                            <li>&nbsp;&nbsp;To: ${deliveryNote.deliveryLocationName}</li>
-                        </ul>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-<div id="gridbox" style="width:99%;height:60%;"></div>
-<div id="infoArea"></div>
-<div id="pagingArea"></div>
+
+<div id="gridbox" style="width:100%;height:100%;"></div>
+
 
 <br>
 </body>

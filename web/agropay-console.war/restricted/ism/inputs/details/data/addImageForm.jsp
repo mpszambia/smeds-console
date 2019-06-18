@@ -14,6 +14,7 @@
     url = location.toString()+url;
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     long userId = currentUser.getUserId();
+    pageContext.setAttribute("input",input);
     pageContext.setAttribute("url",url);
     pageContext.setAttribute("userId",userId);
     pageContext.setAttribute("url",url);
@@ -35,7 +36,7 @@
     <form action="${url}" method="post" enctype="multipart/form-data">
     <input type="file" name="uploadedFile" size="50" required="required" />
     <input type="hidden" name="type" value="${type}" size="50"  />
-    <input type="hidden" name="entityId" value="${param.inputId}" size="50"  />
+    <input type="hidden" name="entityId" value="${input.inputId}" size="50"  />
     <input type="hidden" name="createdBy" value="${userId}" size="50"  />
     <input type="hidden" name="fileName" value="${fileName}" size="50"  />
     <br />

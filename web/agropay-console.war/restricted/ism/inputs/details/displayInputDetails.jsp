@@ -168,7 +168,7 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(350, 150, '<c:url value="addImageDialog.jsp"/>', 0, 'Add Image For ${input.inputName}');" title="Edit ${input.inputName} details">
+                                <td><a onclick="launchDHXWindow(350, 150, '<c:url value="addImageDialog.jsp"/>', 0, 'Add ${input.inputName} image');" title="Add ${input.inputName} image">
                                     Add Image</a></td>
                                 <td>&nbsp;</td>
 

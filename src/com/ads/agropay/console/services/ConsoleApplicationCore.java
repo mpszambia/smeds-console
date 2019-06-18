@@ -80,6 +80,7 @@ public class ConsoleApplicationCore {
     private CardManagementResource cardManagementResource;
     private InvoiceResource invoiceResource;
     private ProductionAssetResource productionAssetResource;
+    private FileResource fileResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -156,6 +157,7 @@ public class ConsoleApplicationCore {
         cardManagementResource = AgropayPersistenceClientFactory.getInstance().create(CardManagementResource.class, url);
         invoiceResource = AgropayPersistenceClientFactory.getInstance().create(InvoiceResource.class, url);
         productionAssetResource = AgropayPersistenceClientFactory.getInstance().create(ProductionAssetResource.class, url);
+        fileResource = AgropayPersistenceClientFactory.getInstance().create(FileResource.class, url);
 
     }
 
@@ -165,6 +167,10 @@ public class ConsoleApplicationCore {
         String scheme = request.getScheme();
         serverAddress = scheme+"://"+serverAddress+"/"+contextPath+"agropay-persistence";
         return serverAddress;
+    }
+
+    public FileResource getFileResource() {
+        return fileResource;
     }
 
     public BeneficiaryMobileNumberResource getBeneficiaryMobileNumberResource() {

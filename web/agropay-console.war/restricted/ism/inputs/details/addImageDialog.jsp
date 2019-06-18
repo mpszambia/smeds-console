@@ -40,7 +40,7 @@
 
             myLayout.cells("a").hideHeader();
             toolbar = myLayout.cells("a").attachToolbar();
-            var Url = "<c:url value="data/addImageForm.jsp"/>?inputId=${input.inputId}";
+            var Url = "<c:url value="data/addImageForm.jsp"/>";
             inputEditForm = myLayout.cells("a").attachURL(Url);
             inputEditForm.setSkin("dhx_skyblue");
 

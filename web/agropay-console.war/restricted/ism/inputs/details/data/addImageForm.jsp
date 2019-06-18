@@ -12,11 +12,8 @@
     URL location =  ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL();
     String url = "/resources/files/upload/image";
     url = location.toString()+url;
-    System.out.println("url = " + url);
-
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     long userId = currentUser.getUserId();
-
     pageContext.setAttribute("url",url);
     pageContext.setAttribute("userId",userId);
     pageContext.setAttribute("url",url);
@@ -37,7 +34,7 @@
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
     <form action="${url}" method="post" enctype="multipart/form-data">
     <input type="file" name="uploadedFile" size="50" required="required" />
-    <input type="hidden" name="imageType" value="${type}" size="50"  />
+    <input type="hidden" name="type" value="${type}" size="50"  />
     <input type="hidden" name="entityId" value="${param.inputId}" size="50"  />
     <input type="hidden" name="createdBy" value="${userId}" size="50"  />
     <input type="hidden" name="fileName" value="${fileName}" size="50"  />

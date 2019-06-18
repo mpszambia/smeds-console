@@ -80,9 +80,7 @@
       marginheight="0">
 
 <br>
-<%--adjacent--%>
-<div id="location_stocks_chart_container" style=" display: block; width:90%;height:45%;background-color:#fff6ac;
-border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
+
 <script type="text/javascript">
 
     var locationVolumeChart;

@@ -9,9 +9,13 @@
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
+    String context = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
+    System.out.println("context = " + context);
     Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplierId()).getPayload();
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("inputSupplier", inputSupplier);
+    pageContext.setAttribute("context", context);
+
 
 
 %>
@@ -174,6 +178,9 @@
 
                             </tr>
                         </table>
+                    </td>
+                    <td>
+                        <table><img src="${context}${input.imageUri}"/></table>
                     </td>
                 </tr>
             </table>

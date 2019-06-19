@@ -1,3 +1,4 @@
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ImageType" %>
@@ -7,13 +8,10 @@
 <html>
 <%
     Input input = (Input) session.getAttribute(Input.class.getName());
-    String context = null;
-    String scheme = request.getScheme();
-    String serverAddress = request.getServerName();
-    String port = String.valueOf(request.getLocalPort());
-    context = scheme +"://"+serverAddress+":"+port+"/agropay-persistence";
     String url = "/resources/files/upload/image";
-    url = context+url;
+    String persistenceURL = null;
+    persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    url = persistenceURL+url;
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     long userId = currentUser.getUserId();
     pageContext.setAttribute("input",input);

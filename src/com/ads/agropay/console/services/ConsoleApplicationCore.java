@@ -164,8 +164,9 @@ public class ConsoleApplicationCore {
     public String generateApplicationExternalAddress(HttpServletRequest request){
         String contextPath = request.getContextPath();
         String serverAddress = request.getServerName();
+        String port = String.valueOf(request.getLocalPort());
         String scheme = request.getScheme();
-        serverAddress = scheme+"://"+serverAddress+"/"+contextPath+"agropay-persistence";
+        serverAddress = scheme+"://"+serverAddress+":"+port+"/"+contextPath+"agropay-persistence";
         return serverAddress;
     }
 

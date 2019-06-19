@@ -9,12 +9,13 @@
 <%
     Long productId = Long.valueOf(request.getParameter("productId"));
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
-    String context = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
-    System.out.println("context = " + context);
+    String persistenceURL = null;
+    persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    System.out.println("persistenceURL ==> " + persistenceURL);
     Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplierId()).getPayload();
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("inputSupplier", inputSupplier);
-    pageContext.setAttribute("context", context);
+    pageContext.setAttribute("persistenceURL", persistenceURL);
 
 
 
@@ -180,7 +181,7 @@
                         </table>
                     </td>
                     <td>
-                        <table><img src="${context}${input.imageUri}"/></table>
+                        <table><img src="${persistenceURL}${input.imageUri}"/></table>
                     </td>
                 </tr>
             </table>

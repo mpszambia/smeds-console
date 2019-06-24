@@ -172,7 +172,7 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(350, 150, '<c:url value="addImageDialog.jsp"/>', 0, 'Add ${input.inputName} image');" title="Add ${input.inputName} image">
+                                <td><a onclick="launchDHXWindow(600, 500, '<c:url value="addImageDialog.jsp"/>', 0, 'Add ${input.inputName} image');" title="Add ${input.inputName} image">
                                     Add Image</a></td>
                                 <td>&nbsp;</td>
 
@@ -180,7 +180,7 @@
                         </table>
                     </td>
                     <td>
-                        <table><img src="${context}${input.imageUri}"/></table>
+                        <table><img src="${context}${input.imageUri}"/ style="width: 250px;  height: 250px;"></table>
                     </td>
                 </tr>
             </table>

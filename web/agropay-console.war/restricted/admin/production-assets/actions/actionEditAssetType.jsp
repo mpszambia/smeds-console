@@ -5,7 +5,6 @@
 <%@ page import="com.ads.agropay.persistence.views.ProductionAssetType" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.Measurement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>

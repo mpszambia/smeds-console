@@ -2,16 +2,16 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ImageType" %>
-<%@ page import="java.net.URL" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
 <html>
 <%
     Input input = (Input) session.getAttribute(Input.class.getName());
-    URL location =  ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL();
     String url = "/resources/files/upload/image";
-    url = location.toString()+url;
+    String persistenceURL = null;
+    persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    url = persistenceURL+url;
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     long userId = currentUser.getUserId();
     pageContext.setAttribute("input",input);
@@ -20,7 +20,6 @@
     pageContext.setAttribute("url",url);
     pageContext.setAttribute("type", ImageType.PRODUCT.getType());
     pageContext.setAttribute("fileName", input.getInputId()+"-file.png");
-    pageContext.setAttribute("url",url);
 %>
 <head>
     <title></title>

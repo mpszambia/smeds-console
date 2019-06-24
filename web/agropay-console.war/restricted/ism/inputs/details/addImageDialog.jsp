@@ -62,8 +62,6 @@
             return allValid;
         }
 
-
-
     </script>
 </head>
 <body onload="doOnLoad();">

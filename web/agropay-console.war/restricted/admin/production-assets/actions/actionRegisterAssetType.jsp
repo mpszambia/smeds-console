@@ -6,6 +6,7 @@
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.Measurement" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.MeasurementValue" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
@@ -34,7 +35,6 @@
 
         String attributes;
         attributes  = request.getParameter("attributes");
-        <%="attributes"%>
         String[] values = attributes.split("\\|");
         String[] components = null;
         String attributeName = null;
@@ -54,8 +54,9 @@
                     productionAssetAttribute.setAttributeName(attributeName);
                     productionAssetAttribute.setAttributeType(attributeType);
                     productionAssetAttribute.setDataType(datatype);
-                    productionAssetAttribute.setAttributeUom(measurement);
+                    productionAssetAttribute.setAttributeUom(Measurement.resolve(measurement));
                     productionAssetAttribute.setAttributeValue("");
+                    productionAssetAttribute.setSelectedAttributeUom(MeasurementValue.UNKNOWN);
                     productionAssetAttributeList.add(productionAssetAttribute);
                 }
             }

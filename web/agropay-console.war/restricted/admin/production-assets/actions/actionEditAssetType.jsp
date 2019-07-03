@@ -5,6 +5,8 @@
 <%@ page import="com.ads.agropay.persistence.views.ProductionAssetType" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.Measurement" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.MeasurementValue" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
@@ -46,14 +48,15 @@
                 if (components.length > 1) {
                     attributeName = components[0];
                     attributeType = AttributeType.resolve(components[1]);
-                    measurement = components[3];
                     datatype = components[2];
+                    measurement = components[3];
                     productionAssetAttribute = new ProductionAssetAttribute();
                     productionAssetAttribute.setAttributeName(attributeName);
                     productionAssetAttribute.setAttributeType(attributeType);
                     productionAssetAttribute.setDataType(datatype);
-                    productionAssetAttribute.setAttributeUom(measurement);
+                    productionAssetAttribute.setAttributeUom(Measurement.resolve(measurement));
                     productionAssetAttribute.setAttributeValue("");
+                    productionAssetAttribute.setSelectedAttributeUom(MeasurementValue.UNKNOWN);
                     productionAssetAttributeList.add(productionAssetAttribute);
                 }
             }
@@ -85,5 +88,5 @@
     out.print(output);
 
 
-
 %>
+

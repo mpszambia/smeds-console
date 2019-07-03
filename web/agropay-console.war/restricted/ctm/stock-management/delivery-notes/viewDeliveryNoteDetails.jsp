@@ -52,23 +52,39 @@
 
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx_update/codebase/dhtmlx.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/codebase/dhtmlxlayout.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxMenu/codebase/dhtmlxmenu.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxTree/codebase/dhtmlxtree.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxTree/skins/web/dhtmlxtree.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxToolbar/skins/skyblue/dhtmlxtoolbar.css"/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value="dhtmlx_update/dhtmlxToolbar/codebase/dhtmlxtoolbar.css"/>">
+    <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
+       <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
+       <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
+       <link rel="stylesheet" type="text/css"
+             href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
+       <link rel="stylesheet" type="text/css"
+             href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+       <link rel="stylesheet" type="text/css"
+             href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+       <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+       <link rel="stylesheet" type="text/css"
+             href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+       <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
+       <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
 
+       <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+       <script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+       <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+       <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/dhtmlxwindows.css"/>">
+       <link rel="stylesheet" type="text/css"
+             href="<c:url value="/dhtmlx/dhtmlxWindows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
-
-    <script src="<c:url value="/dhtmlx_update/dhtmlxMenu/codebase/dhtmlxmenu.js"/>"></script>
-    <script src="<c:url value="/dhtmlx_update/dhtmlxTree/codebase/dhtmlxtree.js"/>"></script>
-    <script src="<c:url value="/dhtmlx_update/dhtmlxToolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-    <script src="<c:url value="/dhtmlx_update/dhtmlxGrid/codebase/dhtmlxgrid.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx_update/javascript/ajax.js"/>"></script>
-    <script src="<c:url value="/dhtmlx_update/codebase/dhtmlx.js"/>"></script>
 
 
 
@@ -141,9 +157,9 @@
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
             dhxDataGridView.setHeader("&nbsp;,Farmer,NRC");
-            dhxDataGridView.attachHeader("&nbsp;,#text_filter,#text_filter");
+            //dhxDataGridView.attachHeader("&nbsp;,#text_filter,#text_filter");
             //dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            //dhxDataGridView.setIconsPath("<c:url value="/dhtmlx_update/icons/grid_file1.png"/>");
+            dhxDataGridView.setImagePath("<c:url value="images/icons/grid_file1.png"/>");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro");
             dhxDataGridView.setColSorting("na,str,str");

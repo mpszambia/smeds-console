@@ -98,7 +98,7 @@
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
 
-                      img = contextPath + "/dhtmlx_update/icons/grid_file1.png";
+                      img = contextPath + "/images/icons/button_pdf.gif";
 
                        out.println("<row id='" + beneficiaryId + "'>");
                        out.println("<cell>");

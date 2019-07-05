@@ -240,17 +240,40 @@
                                           <%----------------End Attribute Name--------------------%>
                                           <%-------------Existing select-------------------------%>
                                           <div style="float:left; width:100px;" >
-                                           <input type="text" size="15"  name="attributeTypeArray" value="<c:out value="${editDatas.attributeType}" />" placeholder="Name">
+                                          <select
+                                                  name="attributeTypeArray"
+                                                  class="textfield_effect">
+                                              <option value="<c:out value="${editDatas.attributeType}" />">${editDatas.attributeType}</option>
+                                              <c:forEach items="${attributeTypes}" var="attributeType">
+                                                  <option value="${attributeType.type}">${attributeType.readableValue}</option>
+                                              </c:forEach>
+                                          </select>
+
+
 
                                           </div>
 
                                           <div style="float:left; width:100px;" >
-                                             <input type="text" size="15"  name="attributeDataTypeArray" value="<c:out value="${editDatas.dataType}" />" placeholder="data type">
-
+                                                <select
+                                                     name="attributeDataTypeArray"
+                                                     class="textfield_effect">
+                                                     <option  value="<c:out value="${editDatas.dataType}" />" >${editDatas.dataType}</option>
+                                                   <c:forEach items="${dataTypes}" var="dataType">
+                                                     <option value="${dataType}">${dataType}</option>
+                                                   </c:forEach>
+                                                </select>
                                           </div>
 
                                           <div style="float:left; width:100px;" >
-                                               <input type="text" size="15"  name="attributeUomArray" value="<c:out value="${editDatas.attributeUom}" />" placeholder="Attribute Uom">
+                                              <select  tabindex="2"
+                                                     id="attributeUomArray"
+                                                     name="attributeUomArray"
+                                                     class="textfield_effect">
+                                                     <option  value="<c:out value="${editDatas.attributeUom}" />" >${editDatas.attributeUom}</option>
+                                                <c:forEach items="${Measurements}" var="Measurement">
+                                                 <option value="${Measurement.type}">${Measurement.readableValue}</option>
+                                                </c:forEach>
+                                             </select>
 
                                           </div>
 
@@ -311,7 +334,7 @@
                 attributeUom = attributeUomArray[i].value;
                 attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom;
             }
-             var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
+             var url = "<c:url value="actions/actionEditAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
              alert(url);
              var ajaxRequest = GetBrowserXMLHttpRequest();
              // Create a function that will receive data sent from the server

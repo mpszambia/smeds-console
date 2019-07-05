@@ -206,8 +206,6 @@
         setLastViewedTab(assetTabbar);
         assetTabbar.attachEvent("onSelect",setActiveTabCookie);
 
-
-
     }
 
 

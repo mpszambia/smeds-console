@@ -7,6 +7,7 @@
 <html>
 <head>
     <%
+
         String version = pageContext.getServletContext().getInitParameter("Version");
         pageContext.setAttribute("version", version);
         final String context = application.getContextPath();

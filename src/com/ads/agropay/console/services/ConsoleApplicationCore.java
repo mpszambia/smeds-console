@@ -82,6 +82,7 @@ public class ConsoleApplicationCore {
     private ProductionAssetResource productionAssetResource;
     private FileResource fileResource;
     private OTPResource otpResource;
+    private StoreCustomerResource storeCustomerResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -160,6 +161,7 @@ public class ConsoleApplicationCore {
         productionAssetResource = AgropayPersistenceClientFactory.getInstance().create(ProductionAssetResource.class, url);
         fileResource = AgropayPersistenceClientFactory.getInstance().create(FileResource.class, url);
         otpResource = AgropayPersistenceClientFactory.getInstance().create(OTPResource.class, url);
+        storeCustomerResource = AgropayPersistenceClientFactory.getInstance().create(StoreCustomerResource.class, url);
 
     }
 
@@ -170,6 +172,10 @@ public class ConsoleApplicationCore {
         String scheme = request.getScheme();
         serverAddress = scheme+"://"+serverAddress+":"+port+"/"+contextPath+"agropay-persistence";
         return serverAddress;
+    }
+
+    public StoreCustomerResource getStoreCustomerResource() {
+        return storeCustomerResource;
     }
 
     public OTPResource getOtpResource() {

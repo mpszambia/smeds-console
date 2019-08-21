@@ -6,6 +6,7 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.BankResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.security.views.UserType" %>
 <%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
@@ -88,6 +89,8 @@
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
+    pageContext.setAttribute("userType", UserType.STORE_CUSTOMER);
+    pageContext.setAttribute("storeCustomer", beneficiary.getUserType()==UserType.STORE_CUSTOMER?"checked":"");
 
 
 %>
@@ -187,6 +190,8 @@
                                 <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                                 <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
                                 <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
+                                <hr/>
+                                <li><input ${storeCustomer} type="checkbox" onclick="registerStoreCustomer();" name="storeCustomer" value="${userType}"> Subscribed Store Customer<br></li>
                                 <hr/>
                                 <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
                                         value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"
@@ -442,10 +447,11 @@
         dhtmlxWin.setText(title);
         dhtmlxWin.button("park").hide();
         dhtmlxWin.centerOnScreen();
-        if (resizable)
+        if (resizable) {
             dhtmlxWin.allowResize();
-        else
+        }else {
             dhtmlxWin.denyResize();
+        }
     }
 
 
@@ -461,7 +467,7 @@
         if (buttonId === 'btnSearch') {
 
         } else if (buttonId === 'btnRegister') {
-            registerBankAccount()
+            registerBankAccount();
         } else if (buttonId === 'btnDelete') {
             deleteInactiveCards();
         } else if (buttonId === 'btnCancel') {
@@ -470,7 +476,7 @@
     }
 
     function registerBankAccount() {
-        var url = '<c:url value="../empower-account/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
+        var url = '<c:url value="../actions/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -490,6 +496,34 @@
                     messageBoard.innerHTML = resultList[1];
                     parent.moduleProgressOff();
                     parent.loadFarmersGrid();
+                }
+            }
+        };
+        parent.moduleProgressOn();
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function registerStoreCustomer() {
+        var url = '<c:url value="../actions/ActionRegisterStoreCustomer.jsp?farmerId=${farmerId}"/>';
+
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var messageBoard = document.getElementById("MessageBoard");
+                    if (code === '0') {
+                        messageBoard.style.color = "green";
+                    } else {
+                        messageBoard.style.color = "red";
+                    }
+                    messageBoard.innerHTML = resultList[1];
+                    parent.moduleProgressOff();
                 }
             }
         };

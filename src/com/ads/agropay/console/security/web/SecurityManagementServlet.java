@@ -89,10 +89,11 @@ public class SecurityManagementServlet extends HttpServlet {
     protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         log.info("SecurityManagementServlet.service");
         boolean activeSession = false;
+        boolean otpOutcome = false;
         String methodCall = request.getRequestURI();
         if(methodCall.contains(otpGenerationCall)){
             try{
-                this.generateUserOTP(request);
+                otpOutcome = this.generateUserOTP(request);
             }catch(Throwable throwable){
                 throwable.printStackTrace();
             }

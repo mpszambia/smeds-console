@@ -10,6 +10,7 @@
 <%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.StoreCustomerXRef" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html" %>
@@ -73,6 +74,16 @@
         exception.printStackTrace();
     }
 
+    StoreCustomerXRef storeCustomerXRef = beneficiary.getStoreCustomerXRef();
+
+    String subscribed = "subscribed";
+    Long customerId = -1L;
+    if(storeCustomerXRef!=null){
+        customerId = storeCustomerXRef.getCustomerId();
+        if(customerId < 1){
+            subscribed = "unsubscribed";
+        }
+    }
     String contextPath = request.getContextPath();
     String serverAddress = request.getServerName();
     String scheme = request.getScheme();
@@ -90,7 +101,8 @@
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
     pageContext.setAttribute("userType", UserType.STORE_CUSTOMER);
-    pageContext.setAttribute("storeCustomer", beneficiary.getUserType()==UserType.STORE_CUSTOMER?"checked":"");
+    pageContext.setAttribute("subscribed",subscribed);
+    pageContext.setAttribute("storeCustomer", beneficiary.getStoreCustomerXRef().getFarmerId()>0?"checked":"");
 
 
 %>
@@ -112,6 +124,9 @@
             border-top: 1px #9CBEE7 solid;
             border-bottom: 1px #9CBEE7 solid;
         }
+
+        .subscribed{color:green;}
+        .unsubscribed{color:red;}
 
         .contexticon {
             border-right: 1px #9CBEE7 solid;
@@ -191,7 +206,7 @@
                                 <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
                                 <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
                                 <hr/>
-                                <li><input ${storeCustomer} type="checkbox" onclick="registerStoreCustomer();" name="storeCustomer" value="${userType}"> Subscribed Store Customer<br></li>
+                                <li><input ${storeCustomer} type="checkbox" onclick="registerStoreCustomer();" name="storeCustomer" id="storeCustomer" value="${userType}"><label class="${subscribed}" for="storeCustomer">Subscribed Store Customer</label><br></li>
                                 <hr/>
                                 <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
                                         value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"

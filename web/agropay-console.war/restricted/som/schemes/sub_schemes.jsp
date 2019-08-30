@@ -1,6 +1,6 @@
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
-<%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
-<%@ page import="com.ads.agropay.persistence.security.views.User" %><%--
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Jul 22, 2010
@@ -13,13 +13,13 @@
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Role currentRole = currentUser.getRole();
-    boolean globalQuery = false;
+    boolean globalQuery = true;
     String company = "";
-    if (currentRole.getRoleType() == RoleType.ADMIN) {
+   /* if (currentRole.getRoleType() == RoleType.ADMIN) {
         globalQuery = true;
     }else{
         company = currentUser.getLocation().getParentOrganizationName();
-    }
+    }*/
     pageContext.setAttribute("globalQuery",globalQuery);
     pageContext.setAttribute("company",company);
 %>

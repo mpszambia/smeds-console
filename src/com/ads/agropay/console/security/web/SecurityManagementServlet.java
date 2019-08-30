@@ -4,12 +4,16 @@ import com.ads.agropay.console.services.ConsoleApplicationCore;
 import com.ads.agropay.console.spring.SpringAppContext;
 import com.ads.agropay.console.spring.interfaces.UserLoginServiceInterface;
 import com.ads.agropay.persistence.rest.resources.LocationResource;
+import com.ads.agropay.persistence.rest.resources.OTPResource;
 import com.ads.agropay.persistence.security.SecurityConstants;
 import com.ads.agropay.persistence.security.exceptions.ActiveSessionException;
 import com.ads.agropay.persistence.security.exceptions.AuthenticationException;
 import com.ads.agropay.persistence.security.exceptions.SessionCreationException;
 import com.ads.agropay.persistence.security.views.LoginAttempt;
 import com.ads.agropay.persistence.security.views.User;
+import com.ads.agropay.persistence.security.views.UserOTP;
+import com.ads.agropay.persistence.views.RestResponse;
+import com.ads.agropay.persistence.views.enums.SystemAccessType;
 import org.apache.log4j.Logger;
 
 import javax.servlet.ServletConfig;
@@ -35,6 +39,7 @@ public class SecurityManagementServlet extends HttpServlet {
 
     private static final Logger log = Logger.getLogger(SecurityManagementServlet.class.getName());
 
+    public static final String otpGenerationCall = "/security/otp";
     public static final String loginCall = "/security/login";
     public static final String logOutCall = "/security/logout";
     public static final String invalidateSessionCall = "/security/invalidate";
@@ -47,6 +52,7 @@ public class SecurityManagementServlet extends HttpServlet {
     private String applicationHome;
     private String logOutPage;
     private String loginPage;
+    private String otpPage;
 
     private int unsuccessfulAttempts;
     private int maxAttempt;
@@ -71,6 +77,7 @@ public class SecurityManagementServlet extends HttpServlet {
             loginHomeUser = servletConfig.getInitParameter("loginHomeUser");
             applicationHome = servletConfig.getInitParameter("applicationHome");
             loginPage = servletConfig.getInitParameter("loginPage");
+            otpPage = servletConfig.getInitParameter("otpPage");
             applicationName = servletConfig.getInitParameter("applicationName");
             userLoginService = (UserLoginServiceInterface) SpringAppContext.getApplicationContext().getBean("userLoginServiceBean");
             sessionManager = (SessionManager) SpringAppContext.getApplicationContext().getBean("sessionManager");
@@ -82,8 +89,15 @@ public class SecurityManagementServlet extends HttpServlet {
     protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         log.info("SecurityManagementServlet.service");
         boolean activeSession = false;
+        boolean otpOutcome = false;
         String methodCall = request.getRequestURI();
-        if (methodCall.contains(loginCall)) {
+        if(methodCall.contains(otpGenerationCall)){
+            try{
+                otpOutcome = this.generateUserOTP(request);
+            }catch(Throwable throwable){
+                throwable.printStackTrace();
+            }
+        }else if (methodCall.contains(loginCall)) {
             try {
                 this.loginUser(request);
                 activeSession = false;
@@ -97,9 +111,33 @@ public class SecurityManagementServlet extends HttpServlet {
         } else if (methodCall.contains(logOutCall)) {
             this.logOutUser(request);
         }
-
         //then move to target page
         this.forwardToTargetPage(methodCall, request, response, activeSession);
+    }
+
+    private boolean generateUserOTP(HttpServletRequest request) throws AuthenticationException, SessionCreationException {
+        log.info("SecurityManagementServlet.generateUserOTP");
+        String userName = request.getParameter("username");
+        User currentUser = userLoginService.getUserByUserName(userName);
+        boolean generated = false;
+        String otp = "";
+        if(currentUser!=null && currentUser.isValidUser()) {
+            //generate an OTP for this user
+            String phoneNumber = currentUser.getPhoneNumber();
+            SystemAccessType systemAccessType = SystemAccessType.USER;
+            OTPResource otpResource = ConsoleApplicationCore.getInstance().getOtpResource();
+            RestResponse<UserOTP> restResponse =  otpResource.generateOTP(phoneNumber,systemAccessType.getType());
+            generated = restResponse.isSuccess();
+            if(generated){
+                otp = restResponse.getPayload().getOtpNumber();
+                currentUser.setPassword(otp);
+                sessionManager.createSession(request, currentUser);
+            }
+            log.info("restResponse.toXML() ==> " + restResponse.toXML());
+        }else{
+            throw new AuthenticationException("Unknown user ["+userName+"].");
+        }
+        return generated;
     }
 
     /**
@@ -358,7 +396,9 @@ public class SecurityManagementServlet extends HttpServlet {
     private void forwardToTargetPage(String methodCall, HttpServletRequest request, HttpServletResponse response, boolean activeSession) {
         log.info("SecurityManagementServlet.forwardToTargetPage");
         String targetPage = "";
-        if (methodCall.contains(loginCall)) {
+        if(methodCall.contains(otpGenerationCall)){
+            targetPage = this.otpPage;
+        }else if (methodCall.contains(loginCall)) {
             User user = getSessionUser(request);
             if (user != null && user.isValidUser() && !user.isAccountLocked() && !activeSession) {
                 targetPage = this.applicationHome;

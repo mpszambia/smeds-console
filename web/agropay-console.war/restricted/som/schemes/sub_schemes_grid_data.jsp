@@ -9,7 +9,6 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
-<%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -24,10 +23,10 @@
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Role currentRole = currentUser.getRole();
-    boolean globalQuery = false;
-    if (currentRole.getRoleType() == RoleType.ADMIN) {
+    boolean globalQuery = true;
+   /* if (currentRole.getRoleType() == RoleType.ADMIN) {
         globalQuery = true;
-    }
+    }*/
 
     Connection connection = null;
     Statement statement = null;

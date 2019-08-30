@@ -110,7 +110,6 @@
             out.println(assetReference);
             out.println("</cell>");
 
-
             out.println("<cell>");
             out.println(commodityName);
             out.println("</cell>");
@@ -122,7 +121,6 @@
             out.println("<cell>");
             out.println(units);
             out.println("</cell>");
-
 
             out.println("<cell>");
             out.println(creationTime);

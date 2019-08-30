@@ -98,7 +98,6 @@
     function setupToolBar(toolbar) {
 
         stateMap = new Array();
-
         stateMap["*"] = "ALL";
         stateMap["PROVINCE"] = "Provincial";
         stateMap["LOCATION_TYPE"] = "Location Type";

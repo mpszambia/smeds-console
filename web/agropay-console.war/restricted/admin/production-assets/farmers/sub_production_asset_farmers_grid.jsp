@@ -72,9 +72,16 @@
         //parent.districtLayoutProgressOff();
     }
 
-    function doOnRowSelected(rowId, cellInd) {
+    function doOnRowSelected(rowId) {
         parent.displayFarmerAssets(rowId);
+
+
     }
+
+
+
+
+
 
 
 </script>

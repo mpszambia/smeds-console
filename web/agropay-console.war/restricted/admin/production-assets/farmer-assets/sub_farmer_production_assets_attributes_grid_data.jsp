@@ -141,8 +141,6 @@
                 statement.close();
             if (connection != null)
                 connection.close();
-
-
         } catch (SQLException sqe) {
             sqe.printStackTrace();
         }

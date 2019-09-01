@@ -287,12 +287,10 @@
                                   </div>
 
                                   <%---------------- End multi-fields--------------------%>
-
                               </div>
 
                               <%-----------------End multi-field-wrapper---------------------%>
-
-                                   </td>
+                           </td>
                            </tr>
                            </table>
                     </FIELDSET>

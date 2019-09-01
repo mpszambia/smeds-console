@@ -183,7 +183,6 @@
     var assetTabbar,assetView,assetEdit;
     var assetViewCell;
     function displayAssetFarmers(assetId,farmerId) {
-
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         dhxLayoutCenter.cells("a").setWidth(400);
         dhxLayoutCenter.cells("a").hideHeader();
@@ -196,7 +195,7 @@
 
     function setUpAssetTab(assetTabbar,assetId,farmerId){
 
-        assetTabbar.addTab("viewAssetTab","Details","150px");
+        assetTabbar.addTab("viewAssetTab","Detail","150px");
         assetTabbar.addTab("editAssetTab","Configurations","150px");
         assetTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setUpAssetViewTab('viewAssetTab',assetTabbar,assetId);
@@ -244,7 +243,7 @@
                 assetEdit.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
                 assetEdit.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
-                var query1 = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetId;
+                var query1 = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId="+assetId;
 
                 if(assetId > 0){
                   assetEdit.cells("a").attachURL(query1);

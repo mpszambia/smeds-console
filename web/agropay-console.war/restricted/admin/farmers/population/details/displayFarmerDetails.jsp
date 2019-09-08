@@ -78,10 +78,22 @@
 
     String subscribed = "subscribed";
     Long customerId = -1L;
-    if(storeCustomerXRef!=null){
+    String status = "Subscribe Store Customer";
+    String checked = "";
+    if(storeCustomerXRef!=null && storeCustomerXRef.isActive()){
         customerId = storeCustomerXRef.getCustomerId();
-        if(customerId < 1){
+        if(storeCustomerXRef.objectValid() && customerId < 1){
             subscribed = "unsubscribed";
+            status = "Store Customer (Pending synch.)";
+        }else{
+            status = "Store Customer";
+        }
+        checked = "checked";
+    }else{
+        checked = "";
+        subscribed = "unsubscribed";
+        if(storeCustomerXRef!=null && storeCustomerXRef.getFarmerId()>0){
+            status = "Activate Store Customer";
         }
     }
     String contextPath = request.getContextPath();
@@ -101,8 +113,10 @@
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
     pageContext.setAttribute("userType", UserType.STORE_CUSTOMER);
-    pageContext.setAttribute("subscribed",subscribed);
-    pageContext.setAttribute("storeCustomer", beneficiary.getStoreCustomerXRef().getFarmerId()>0?"checked":"");
+    System.out.println("subscribed ==> " + subscribed);
+    pageContext.setAttribute("textColor",subscribed);
+    pageContext.setAttribute("storeCustomer", checked);
+    pageContext.setAttribute("status", status);
 
 
 %>
@@ -206,7 +220,7 @@
                                 <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
                                 <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
                                 <hr/>
-                                <li><input ${storeCustomer} type="checkbox" onclick="registerStoreCustomer();" name="storeCustomer" id="storeCustomer" value="${userType}"><label class="${subscribed}" for="storeCustomer">Subscribed Store Customer</label><br></li>
+                                <li><input ${storeCustomer} type="checkbox" onclick="registerStoreCustomer();" name="storeCustomer" id="storeCustomer" value="${userType}"><label class="${textColor}" for="storeCustomer">${status}</label><br></li>
                                 <hr/>
                                 <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
                                         value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"
@@ -491,6 +505,7 @@
     }
 
     function registerBankAccount() {
+        alert('registerBankAccount');
         var url = '<c:url value="../actions/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -520,7 +535,8 @@
     }
 
     function registerStoreCustomer() {
-        var url = '<c:url value="../actions/ActionRegisterStoreCustomer.jsp?farmerId=${farmerId}"/>';
+        var selected = document.getElementById("storeCustomer").checked;
+        var url = '<c:url value="../actions/ActionRegisterStoreCustomer.jsp?farmerId=${farmerId}"/>&checked='+selected;
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server

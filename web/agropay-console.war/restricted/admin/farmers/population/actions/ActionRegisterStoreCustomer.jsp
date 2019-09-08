@@ -13,25 +13,35 @@
 <%@ page contentType="text/html" %>
 <%
 
-  String html = "0|";
+  String code = "-1|";
+  String message = "";
   try {
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
     RestResponse<Long> restResponse = null;
+    RestResponse<Boolean> deregisterResponse = null;
     Long farmerId = Long.valueOf(request.getParameter("farmerId"));
+    boolean checked = Boolean.valueOf(request.getParameter("checked"));
     StoreCustomerResource storeCustomerResource = ConsoleApplicationCore.getInstance().getStoreCustomerResource();
     StoreCustomerXRef storeCustomerXRef = new StoreCustomerXRef();
     storeCustomerXRef.setFarmerId(farmerId);
     storeCustomerXRef.setCreatedBy(currentUser.getUserId());
-    restResponse = storeCustomerResource.registerStoreCustomer(storeCustomerXRef);
-    if(restResponse.isSuccess()){
-
+    if(checked) {
+      restResponse = storeCustomerResource.registerStoreCustomer(storeCustomerXRef);
+      message = restResponse.getMessage();
+      code= restResponse.isSuccess()?"0|":"4|";
+    }else{
+      deregisterResponse = storeCustomerResource.deRegisterStoreCustomer(farmerId);
+      message = deregisterResponse.getMessage();
+      code= deregisterResponse.isSuccess()?"0|":"4|";
     }
-    html = html+restResponse.getMessage();
+    code = code+message;
   } catch (Exception ex) {
     ex.printStackTrace();
-    html = "-1|"+ex.getMessage();
+    message = ex.getMessage();
   } finally{
-    out.write(html);
+    code = code+message;
+    out.write(code);
   }
 
 %>

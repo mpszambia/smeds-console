@@ -17,6 +17,7 @@
         Long beneficiaryId = Long.valueOf(request.getParameter("beneficiaryId"));
         BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
         RestResponse<Long> restResponse = beneficiaryResource.registerBankAccount(beneficiaryId, TransactionPlatform.AGROPAY.getType());
+        System.out.println("restResponse.toXML() ==> " + restResponse.toXML());
         if (restResponse.isSuccess()) {
             html = html + restResponse.getMessage();
         } else {

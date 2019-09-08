@@ -187,29 +187,29 @@
     }
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnSearch') {
-
-        }else if (buttonId == 'btnRegister') {
+        if (buttonId === 'btnSearch') {
+        }else if (buttonId === 'btnRegister') {
             registerBankAccount()
-        } else if (buttonId == 'btnCancel') {
+        } else if (buttonId === 'btnCancel') {
             parent.closeWindow();
         }
     }
 
     function registerBankAccount(){
         var url = '<c:url value="empower-account/ActionCreateMPowerAccount.jsp?beneficiaryId=${beneficiaryId}"/>';
-
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
+                alert(response);
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
+                    alert(code);
                     var messageBoard = document.getElementById("MessageBoard");
-                    if(code==0) {
+                    if(code==='0') {
                         messageBoard.style.color = "green";
                     }else{
                         messageBoard.style.color = "red";

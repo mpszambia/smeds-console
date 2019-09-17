@@ -7,7 +7,6 @@
 <html>
 <head>
     <%
-
         String version = pageContext.getServletContext().getInitParameter("Version");
         pageContext.setAttribute("version", version);
         final String context = application.getContextPath();
@@ -118,15 +117,21 @@
 </head>
 
 <body onload="indexOnLoad('${context}');" BGCOLOR="#FFFFFF" topmargin=0 rightmargin=0 leftmargin=0>
-<form name="form1" action="<c:url value="/security/otp"/>" method="post" onsubmit="return false;">
+<form name="form1" action="<c:url value="/security/login"/>" method="post" onsubmit="return false;">
     <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
         <tr>
             <td align="center" valign="middle">
                 <table width="400" border="0" cellspacing="0" cellpadding="0">
                     <tr>
                         <td width="100%" valign="middle" style="padding-right:20px">
+                           <%-- <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
+                                 alt="First National Bank" title="First National Bank">--%>
                             <img src="<c:url value="/images/agropay-logo.png"/>" align="right"
                                  alt="Agropay~Agro-business Digital Intelligence" title="Agropay~Agro-business Digital Intelligence">
+                           <%-- <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
+                                 alt="Cargill" title="Cargill">
+                            <img src="<c:url value="/images/clients/nwk-logo.png"/>" align="right"
+                                 alt="NWK Service" title="NWK">--%>
                         </td>
                         <td>
                             <div align="center"><img src="<c:url value="/images/softspacer.gif"/>" width="12"
@@ -183,6 +188,21 @@
                                                            onkeypress="return submitViaEnter(event);">
                                                 </td>
                                             </tr>
+                                            <tr colspan=3>
+                                                <td>
+                                                    <div align="right"><font color="#666666"><strong>Password:</strong></font>&nbsp;&nbsp;
+                                                    </div>
+                                                </td>
+                                                <td><input tabindex="2"
+                                                           class="textfield_effect"
+                                                           onfocus="highlight(event);"
+                                                           type="password"
+                                                           name="password"
+                                                           id="password"
+                                                           value=""
+                                                           title="enter your password"
+                                                           onkeypress="return submitViaEnter(event);"></td>
+                                            </tr>
                                             <tr>
                                                 <td width="170">
                                                     <div align="right"><font color="#666666"><strong>
@@ -233,9 +253,10 @@
     var frmValidator = new Validator("form1");
     frmValidator.EnableMsgsTogether();
     frmValidator.addValidation("username", "req", "Please enter your username");
+    frmValidator.addValidation("password", "req", "Please enter your password");
     document.form1.username.focus();
     <c:if test="${! empty param.error}">
-    if (top.location !== document.location) {
+    if (top.location != document.location) {
         top.location = document.location;
     }
     </c:if>

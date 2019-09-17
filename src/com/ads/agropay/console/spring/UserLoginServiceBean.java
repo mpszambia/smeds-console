@@ -22,7 +22,6 @@ import com.ads.agropay.persistence.rest.resources.UserRoleResource;
 import com.ads.agropay.persistence.security.views.LoginAttempt;
 import com.ads.agropay.persistence.security.views.User;
 import com.ads.agropay.persistence.security.views.UserAccessLog;
-import com.ads.agropay.persistence.views.RestResponse;
 import org.apache.log4j.Logger;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -87,10 +86,7 @@ public class UserLoginServiceBean implements UserLoginServiceInterface {
     @Override
     public User getUserByUserName(String userName) {
         User user = new User();
-        RestResponse<User> restResponse = userResource.getUser(userName);
-        if(restResponse.isSuccess()){
-            user = restResponse.getPayload();
-        }
+        user = userResource.getUser(userName);
         return user;
     }
 

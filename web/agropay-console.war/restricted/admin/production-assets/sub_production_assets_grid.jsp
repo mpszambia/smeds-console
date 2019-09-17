@@ -58,37 +58,38 @@
 
         filterText = "${filterText}";
         var qString;
-
         qString = dataUrl + "&filterText=${filterText}";
-        dhxDataGridView = new dhtmlXGridObject('gridbox');
-        dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Asset,Total Units,Farmers,Since");
-        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
-        dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,int,date");
-        dhxDataGridView.setInitWidths("20,90,100,100,*");
-        dhxDataGridView.setColAlign("left,left,center,center,left");
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
-
-        dhxDataGridView.init();
-        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        if(!dhxDataGridView) {
+            dhxDataGridView = new dhtmlXGridObject('gridbox');
+            dhxDataGridView.preventIECaching(true);
+            dhxDataGridView.setHeader("&nbsp;,Asset,Total Units,Farmers,Since");
+            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
+            dhxDataGridView.setSkin("dhx_skyblue");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str,int,date");
+            dhxDataGridView.setInitWidths("20,90,100,100,*");
+            dhxDataGridView.setColAlign("left,left,center,center,left");
+            dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+            dhxDataGridView.setPagingSkin("bricks");
+            dhxDataGridView.init();
+            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        }
+        dhxDataGridView.clearAll();
         dhxDataGridView.loadXML(qString);
 
     }
 
     function dataLoadingStarted(grid_obj) {
-        parent.moduleProgressOn();
+       //parent.moduleProgressOn();
     }
 
     function dataLoadingEnded(grid_obj) {
-        parent.moduleProgressOff();
+        //parent.moduleProgressOff();
     }
 
-    function doOnRowSelected(rowID, cellInd) {
+    function doOnRowSelected(rowID) {
         parent.displayAssetFarmers(rowID);
     }
 

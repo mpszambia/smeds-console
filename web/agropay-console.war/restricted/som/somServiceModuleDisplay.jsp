@@ -1,7 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
-<%@ page import="com.ads.agropay.persistence.security.views.Module" %>
-<%@ page import="com.ads.agropay.persistence.security.views.ModuleApplication" %>
-<%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.security.views.*" %>
 <%@ page import="java.util.List" %>
 <%--
   Created by IntelliJ IDEA.
@@ -18,7 +16,11 @@
 <script src="<c:url value="/dhtmlx/dataView/codebase/dhtmlxdataview.js"/>"></script>
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-
+    Role currentRole = currentUser.getRole();
+    boolean globalQuery = false;
+    if (currentRole.getRoleType() == RoleType.ADMIN) {
+        globalQuery = true;
+    }
     pageContext.setAttribute("currentUser", currentUser);
     String ribbonCellHeight = request.getParameter("ribbonCellHeight"); //pixels
     pageContext.setAttribute("ribbonCellHeight",ribbonCellHeight);

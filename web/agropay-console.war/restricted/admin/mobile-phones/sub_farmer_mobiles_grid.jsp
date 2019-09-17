@@ -22,8 +22,6 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-
 
 <%
     String searchValue;
@@ -59,79 +57,32 @@
 
     var dataUrl = '<c:url value="sub_farmer_mobiles_grid_data.jsp"/>?count=' + displayRows + '&searching=${param.agentSearch}';
 
-
-
-    var primaryColumn = 4;
-    var activeColumn = 5;
-    function setupMobileGrid() {
+    function setupApplicationsGrid() {
         searchValue = "${searchValue}";
         filterText = "${filterText}";
         var qString;
 
         qString = dataUrl + "&searchValue=${searchValue}&state=${filterText}";
-        if(!dhxDataGridView) {
-            dhxDataGridView = new dhtmlXGridObject('gridbox');
-            dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Mobile,Owner,Reg.,Primary,Active");
-            dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ch,ch");
-            dhxDataGridView.setColSorting("na,str,str,date,str,str");
-            dhxDataGridView.setInitWidths("20,100,150,120,50,50");
-            dhxDataGridView.setColAlign("left,left,left,left,center,center");
-            dhxDataGridView.enableMultiline(true);
-            dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-            dhxDataGridView.setPagingSkin("bricks");
-            dhxDataGridView.init();
-            dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxDataGridView.attachEvent("onCheck", updateMobileNumberRecord);
-            dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
-        }else{
-            dhxDataGridView.clearAll();
-        }
+        dhxDataGridView = new dhtmlXGridObject('gridbox');
+        dhxDataGridView.preventIECaching(true);
+        dhxDataGridView.setHeader("&nbsp;,Mobile,Owner,Status,Date");
+        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxDataGridView.setSkin("dhx_skyblue");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,date");
+        dhxDataGridView.setInitWidths("20,100,200,50,*");
+        dhxDataGridView.setColAlign("left");
+        dhxDataGridView.enableMultiline(true);
+        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxDataGridView.setPagingSkin("bricks");
+
+
+        dhxDataGridView.init();
+        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxDataGridView.loadXML(qString);
 
-    }
-
-    function updateMobileNumberRecord(mobileId, columnId, state){
-        var fieldName;
-        if(columnId===primaryColumn){
-            fieldName = 'isPrimary';
-        }else if(columnId===activeColumn){
-            fieldName = 'active';
-        }
-        var url = "<c:url value="./actions/actionUpdateMobileNumberStatus.jsp"/>?fieldName="+fieldName+"&fieldValue="+state+"&mobileId="+mobileId;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function() {
-            if (ajaxRequest.readyState === 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trim();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code === '0') {
-                        //update successful, refresh grids
-                        refreshMobileGrid(mobileId);
-                    }else{
-                        //not successful with update, notify user
-                        alert(resultList[1]);
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-
-    }
-
-    function refreshMobileGrid(rowId){
-        dhxDataGridView.clearAll();
-        var qString;
-        qString = dataUrl + "&searchValue=${searchValue}&state=${filterText}";
-        dhxDataGridView.loadXML(qString);
-        dhxDataGridView.selectRowById(rowId,false,true,false);
     }
 
     function dataLoadingStarted(grid_obj) {
@@ -145,7 +96,7 @@
     function doOnRowSelected(rowID, cellInd) {
         parent.displayMobileNumberDetails(rowID);
     }
-
+    
 </script>
 
 <body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
@@ -153,7 +104,7 @@
 <div id="infoArea"></div>
 <div id="pagingArea"></div>
 <script type="text/javascript">
-    setupMobileGrid();
+    setupApplicationsGrid();
 </script>
 </body>
 </html>

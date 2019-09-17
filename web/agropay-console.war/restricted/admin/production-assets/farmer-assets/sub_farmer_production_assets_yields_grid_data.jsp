@@ -115,12 +115,13 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(uom);
+            out.println(units);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(units);
+            out.println(uom);
             out.println("</cell>");
+
 
             out.println("<cell>");
             out.println(creationTime);

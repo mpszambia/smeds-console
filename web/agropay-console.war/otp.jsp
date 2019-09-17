@@ -1,5 +1,4 @@
-<%@ page contentType="text/html; charset=iso-8859-1" language="java" import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="java.net.InetAddress" %>
+<%@ page contentType="text/html; charset=iso-8859-1" language="java" import="java.net.InetAddress" %>
 <%@ page import="java.net.UnknownHostException" %>
 <%@ page import="java.sql.Date" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -9,8 +8,6 @@
 <head>
     <%
         String version = pageContext.getServletContext().getInitParameter("Version");
-        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        System.out.println("currentUser.toXML() ==> " + currentUser.toXML());
         pageContext.setAttribute("version", version);
         final String context = application.getContextPath();
         pageContext.setAttribute("context", context);
@@ -54,7 +51,6 @@
         }
 
         pageContext.setAttribute("springSecurityURL", springSecurityURL);
-        pageContext.setAttribute("currentUser", currentUser);
 
 
     %>
@@ -128,10 +124,14 @@
                 <table width="400" border="0" cellspacing="0" cellpadding="0">
                     <tr>
                         <td width="100%" valign="middle" style="padding-right:20px">
-
+                           <%-- <img src="<c:url value="/images/clients/fnb-logo.jpg"/>" align="right"
+                                 alt="First National Bank" title="First National Bank">--%>
                             <img src="<c:url value="/images/agropay-logo.png"/>" align="right"
                                  alt="Agropay~Agro-business Digital Intelligence" title="Agropay~Agro-business Digital Intelligence">
-
+                           <%-- <img src="<c:url value="/images/clients/cargill.gif"/>" align="right"
+                                 alt="Cargill" title="Cargill">
+                            <img src="<c:url value="/images/clients/nwk-logo.png"/>" align="right"
+                                 alt="NWK Service" title="NWK">--%>
                         </td>
                         <td>
                             <div align="center"><img src="<c:url value="/images/softspacer.gif"/>" width="12"
@@ -184,13 +184,13 @@
                                                            type="text"
                                                            name="username"
                                                            title="enter your username"
-                                                           value="${currentUser.userName}"
+                                                           value=""
                                                            onkeypress="return submitViaEnter(event);">
                                                 </td>
                                             </tr>
                                             <tr colspan=3>
                                                 <td>
-                                                    <div align="right"><font color="#666666"><strong>Enter OTP:</strong></font>&nbsp;&nbsp;
+                                                    <div align="right"><font color="#666666"><strong>OTP:</strong></font>&nbsp;&nbsp;
                                                     </div>
                                                 </td>
                                                 <td><input tabindex="2"
@@ -199,7 +199,7 @@
                                                            type="password"
                                                            name="password"
                                                            id="password"
-                                                           value="${currentUser.password}"
+                                                           value=""
                                                            title="enter your OTP"
                                                            onkeypress="return submitViaEnter(event);"></td>
                                             </tr>

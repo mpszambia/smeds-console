@@ -44,7 +44,7 @@
         if(!dhxAssetAttributesGridView){
             dhxAssetAttributesGridView = new dhtmlXGridObject('gridbox');
             dhxAssetAttributesGridView.preventIECaching(true);
-            dhxAssetAttributesGridView.setHeader("&nbsp;,Asset,Commodity Name,Uom,Units,Date Registered");
+            dhxAssetAttributesGridView.setHeader("&nbsp;,Asset,Commodity Name,Units,Uom,Yield Date");
             dhxAssetAttributesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxAssetAttributesGridView.setSkin("dhx_skyblue");
             dhxAssetAttributesGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");

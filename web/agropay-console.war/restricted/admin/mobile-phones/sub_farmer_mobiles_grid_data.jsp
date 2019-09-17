@@ -54,7 +54,7 @@
         String contextPath = application.getContextPath();
         connection = DatabaseConnector.getConnection();
 
-        String query = " SELECT bmn.phoneNumberId, bmn.phoneNumber, b.firstName,b.lastName,bmn.active,bmn.isPrimary,bmn.creationTime,bmn.createdBy " +
+        String query = " SELECT bmn.phoneNumberId, bmn.phoneNumber, b.firstName,b.lastName,bmn.active,bmn.creationTime,bmn.createdBy " +
                 " FROM   beneficiary_mobile_numbers bmn, beneficiaries b  " +
                 " WHERE bmn.beneficiaryId = b.beneficiaryId ";
 
@@ -62,7 +62,7 @@
             query = query+" AND (b.firstName like '%"+searchValue+"%' OR b.lastName like '%"+searchValue+"%' OR bmn.phoneNumber like '%"+searchValue+"%')";
         }
 
-        String orderBy = " ORDER BY b.lastName,b.firstName DESC ";
+        String orderBy = " ORDER BY creationTime DESC ";
 
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
@@ -92,25 +92,27 @@
         SimpleDateFormat sdf = new SimpleDateFormat("MMM, d yyyy");
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("MMM, d yyyy HH:mm");
         NumberFormat numberFormat = new DecimalFormat("###,##0.##");
-        boolean active,isPrimary = false;
+        boolean active = false;
 
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
+
             phoneNumberId = resultSet.getLong("phoneNumberId");
             phoneNumber = resultSet.getString("phoneNumber");
             firstName = resultSet.getString("firstName");
             lastName = resultSet.getString("lastName");
             creationTime = resultSet.getTimestamp("creationTime");
             active = resultSet.getBoolean("active");
-            isPrimary = resultSet.getBoolean("isPrimary");
             createdBy = resultSet.getString("createdBy");
-            if (active && isPrimary) {
+            if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-            } else if(!isPrimary && !active) {
+                status = "Active";
+            } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-            }else{
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/orange.gif";
+                status = "Inactive";
             }
+
+
             out.println("<row id='" + phoneNumberId + "'>");
 
             out.println("<cell>");
@@ -126,12 +128,13 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(dateTimeFormat.format(creationTime));
+            out.println(status);
             out.println("</cell>");
 
-            out.println("<cell>"+(isPrimary?1:0)+"</cell>");
 
-            out.println("<cell>"+(active?1:0)+"</cell>");
+            out.println("<cell>");
+            out.println(dateTimeFormat.format(creationTime));
+            out.println("</cell>");
 
             out.println("</row>");
         }

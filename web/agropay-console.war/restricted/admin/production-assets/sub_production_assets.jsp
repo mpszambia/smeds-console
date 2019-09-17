@@ -55,7 +55,8 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3W");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter.cells("a").setWidth(400);
 
         displayAssetFarmers();
         loadAssetsGrid();
@@ -183,18 +184,12 @@
     var assetTabbar,assetView,assetEdit;
     var assetViewCell;
     function displayAssetFarmers(assetId,farmerId) {
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        dhxLayoutCenter.cells("a").setWidth(400);
-        dhxLayoutCenter.cells("a").hideHeader();
-        dhxLayoutCenter.cells("b").hideHeader();
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="sub_production_assets_grid.jsp"/>");
         assetTabbar = dhxLayoutCenter.cells("b").attachTabbar();
         setUpAssetTab(assetTabbar,assetId,farmerId);
 
     }
 
     function setUpAssetTab(assetTabbar,assetId,farmerId){
-
         assetTabbar.addTab("viewAssetTab","Detail","150px");
         assetTabbar.addTab("editAssetTab","Configurations","150px");
         assetTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
@@ -204,6 +199,8 @@
         assetTabbar.setTabActive('viewAssetTab');
         setLastViewedTab(assetTabbar);
         assetTabbar.attachEvent("onSelect",setActiveTabCookie);
+
+
 
     }
 
@@ -234,17 +231,14 @@
         }
 
 
-    function setUpAssetViewTab (name,tabbar,assetId){
-
+    function setUpAssetViewTab(name,tabbar,assetId){
                 assetEdit = tabbar.cells(name).attachLayout("2U");
                 assetEdit.cells("a").setWidth(400);
                 assetEdit.cells("a").hideHeader();
                 assetEdit.cells("b").hideHeader();
                 assetEdit.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
                 assetEdit.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-
                 var query1 = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId="+assetId;
-
                 if(assetId > 0){
                   assetEdit.cells("a").attachURL(query1);
                 }

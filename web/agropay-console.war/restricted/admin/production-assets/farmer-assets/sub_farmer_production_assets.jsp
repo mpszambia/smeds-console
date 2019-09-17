@@ -71,12 +71,16 @@
         dhtmlxWin.close();
     }
 
+
+
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2E");
+        dhxModuleLayout.cells("a").hideHeader();
+        dhxLayoutCenter.cells("a").setWidth(400);
         dhxLayoutCenter.cells("a").setText("Farmer Assets");
-        dhxLayoutCenter.cells("b").setText("Asset Attributes");
+        var dataUrl = '<c:url value="sub_farmer_production_assets_grid.jsp"/>?farmerId=${param.farmerId}';
+        dhxLayoutCenter.cells("a").attachURL(dataUrl);
         setupAssetAttributes("-1");
         return true;
     }
@@ -86,11 +90,6 @@
 
 
     function setupAssetAttributes(assetId) {
-        var dataUrl = '<c:url value="sub_farmer_production_assets_grid.jsp"/>?farmerId=${param.farmerId}';
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2E");
-        dhxLayoutCenter.cells("a").setWidth(400);
-        dhxLayoutCenter.cells("a").hideHeader();
-        dhxLayoutCenter.cells("a").attachURL(dataUrl);
         assetAttributeAndYieldTabbar = dhxLayoutCenter.cells("b").attachTabbar();
         setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar,assetId);
 

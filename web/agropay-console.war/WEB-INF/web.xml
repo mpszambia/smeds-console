@@ -126,10 +126,6 @@
             <param-name>loginPage</param-name>
             <param-value>/index.jsp</param-value>
         </init-param>
-        <init-param>
-            <param-name>otpPage</param-name>
-            <param-value>/otp.jsp</param-value>
-        </init-param>
         <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet-mapping>

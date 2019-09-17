@@ -42,8 +42,8 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String ordersQuery =
                 "select b.beneficiaryId, firstName, lastName, NRC, bmn.phoneNumber, t.townName, b.active" +
-                        " from beneficiaries b, towns t,beneficiary_mobile_numbers bmn, store_customers_xref sc  " +
-                        " where b.town = t.townId and bmn.beneficiaryId = b.beneficiaryId and sc.farmerId = b.beneficiaryId ";
+                        " from beneficiaries b, towns t,beneficiary_mobile_numbers bmn  " +
+                        " where b.town = t.townId and bmn.beneficiaryId = b.beneficiaryId ";
         String userConstraint = "";
         ordersQuery += userConstraint;
 

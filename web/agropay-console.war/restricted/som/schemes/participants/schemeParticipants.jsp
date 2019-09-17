@@ -14,7 +14,7 @@
     Long schemeOwnerId = scheme.getSchemeOwnerId();
     List<Town> towns = ConsoleApplicationCore.getInstance().getTownResource().getAllTowns().getPayload().getValues();
 
-    Boolean global = false;
+    boolean global = false;
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Role role = currentUser.getRole();

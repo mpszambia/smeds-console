@@ -6,9 +6,11 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.BankResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BeneficiaryResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.security.views.UserType" %>
 <%@ page import="com.ads.agropay.persistence.views.BankAccount" %>
 <%@ page import="com.ads.agropay.persistence.views.Beneficiary" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.StoreCustomerXRef" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.Date" %>
 <%@ page contentType="text/html" %>
@@ -72,6 +74,28 @@
         exception.printStackTrace();
     }
 
+    StoreCustomerXRef storeCustomerXRef = beneficiary.getStoreCustomerXRef();
+
+    String subscribed = "subscribed";
+    Long customerId = -1L;
+    String status = "Subscribe Store Customer";
+    String checked = "";
+    if(storeCustomerXRef!=null && storeCustomerXRef.isActive()){
+        customerId = storeCustomerXRef.getCustomerId();
+        if(storeCustomerXRef.objectValid() && customerId < 1){
+            subscribed = "unsubscribed";
+            status = "Store Customer (Pending synch.)";
+        }else{
+            status = "Store Customer";
+        }
+        checked = "checked";
+    }else{
+        checked = "";
+        subscribed = "unsubscribed";
+        if(storeCustomerXRef!=null && storeCustomerXRef.getFarmerId()>0){
+            status = "Activate Store Customer";
+        }
+    }
     String contextPath = request.getContextPath();
     String serverAddress = request.getServerName();
     String scheme = request.getScheme();
@@ -88,6 +112,11 @@
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
+    pageContext.setAttribute("userType", UserType.STORE_CUSTOMER);
+    System.out.println("subscribed ==> " + subscribed);
+    pageContext.setAttribute("textColor",subscribed);
+    pageContext.setAttribute("storeCustomer", checked);
+    pageContext.setAttribute("status", status);
 
 
 %>
@@ -109,6 +138,9 @@
             border-top: 1px #9CBEE7 solid;
             border-bottom: 1px #9CBEE7 solid;
         }
+
+        .subscribed{color:green;}
+        .unsubscribed{color:red;}
 
         .contexticon {
             border-right: 1px #9CBEE7 solid;
@@ -187,6 +219,8 @@
                                 <li>&nbsp;&nbsp;Phone Number: ${beneficiary.activeMobileNumber}</li>
                                 <li>&nbsp;&nbsp;Registered Location: ${location.locationName}</li>
                                 <li>&nbsp;&nbsp;Registration Date: ${registrationDate}</li>
+                                <hr/>
+                                <li><input ${storeCustomer} type="checkbox" onclick="registerStoreCustomer();" name="storeCustomer" id="storeCustomer" value="${userType}"><label class="${textColor}" for="storeCustomer">${status}</label><br></li>
                                 <hr/>
                                 <li>&nbsp;&nbsp;<a onclick="launchDHXWindow(450, 390, '<c:url
                                         value="EditFarmer.jsp"/>', 0, 'Edit Farmer');"
@@ -272,7 +306,7 @@
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
         toolbar.addButton('btnRegister', 0, "Open Agrofin Account", "credit_card-add.png", "credit_card-add-disabled.png");
-        toolbar.setItemToolTip('btnRegister', 'Open an MPower account');
+        toolbar.setItemToolTip('btnRegister', 'Open an Agrofin account');
         toolbar.addSeparator("sep", 1);
         toolbar.disableItem("btnRegister");
         toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", "button_close.gif");
@@ -442,10 +476,11 @@
         dhtmlxWin.setText(title);
         dhtmlxWin.button("park").hide();
         dhtmlxWin.centerOnScreen();
-        if (resizable)
+        if (resizable) {
             dhtmlxWin.allowResize();
-        else
+        }else {
             dhtmlxWin.denyResize();
+        }
     }
 
 
@@ -461,7 +496,7 @@
         if (buttonId === 'btnSearch') {
 
         } else if (buttonId === 'btnRegister') {
-            registerBankAccount()
+            registerBankAccount();
         } else if (buttonId === 'btnDelete') {
             deleteInactiveCards();
         } else if (buttonId === 'btnCancel') {
@@ -470,7 +505,8 @@
     }
 
     function registerBankAccount() {
-        var url = '<c:url value="../empower-account/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
+        alert('registerBankAccount');
+        var url = '<c:url value="../actions/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -490,6 +526,35 @@
                     messageBoard.innerHTML = resultList[1];
                     parent.moduleProgressOff();
                     parent.loadFarmersGrid();
+                }
+            }
+        };
+        parent.moduleProgressOn();
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    function registerStoreCustomer() {
+        var selected = document.getElementById("storeCustomer").checked;
+        var url = '<c:url value="../actions/ActionRegisterStoreCustomer.jsp?farmerId=${farmerId}"/>&checked='+selected;
+
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var messageBoard = document.getElementById("MessageBoard");
+                    if (code === '0') {
+                        messageBoard.style.color = "green";
+                    } else {
+                        messageBoard.style.color = "red";
+                    }
+                    messageBoard.innerHTML = resultList[1];
+                    parent.moduleProgressOff();
                 }
             }
         };

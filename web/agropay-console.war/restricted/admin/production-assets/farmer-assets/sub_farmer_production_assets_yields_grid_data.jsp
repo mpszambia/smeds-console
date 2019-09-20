@@ -58,7 +58,7 @@
 
 
         //add order by
-        farmerAssetsQuery += " GROUP BY farmerId ORDER BY creationTime DESC  ";
+
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmerAssetsQuery+") as tbl ";

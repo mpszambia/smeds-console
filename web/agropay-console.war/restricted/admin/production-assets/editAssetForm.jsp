@@ -108,6 +108,9 @@
                                                name="assetTypeName"
                                                id="assetTypeName"
                                                onfocus="highlight(event);"
+                                               <c:forEach items="${editData.rows}" var="editDatas">
+                                               value="<c:out value="${editDatas.assetTypeName}"/>"
+                                               </c:forEach>
                                         />
 
 

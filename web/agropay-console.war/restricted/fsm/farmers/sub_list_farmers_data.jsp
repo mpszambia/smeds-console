@@ -43,7 +43,7 @@
         String ordersQuery =
                 "select b.beneficiaryId, firstName, lastName, NRC, bmn.phoneNumber, t.townName, b.active" +
                         " from beneficiaries b, towns t,beneficiary_mobile_numbers bmn  " +
-                        " where b.town = t.townId and bmn.beneficiaryId = b.beneficiaryId ";
+                        " where b.town = t.townId and bmn.beneficiaryId = b.beneficiaryId AND b.bankAccountReferenceId > 0 ";
         String userConstraint = "";
         ordersQuery += userConstraint;
 

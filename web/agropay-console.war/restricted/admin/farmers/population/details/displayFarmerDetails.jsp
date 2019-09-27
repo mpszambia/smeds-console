@@ -505,7 +505,6 @@
     }
 
     function registerBankAccount() {
-        alert('registerBankAccount');
         var url = '<c:url value="../actions/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();

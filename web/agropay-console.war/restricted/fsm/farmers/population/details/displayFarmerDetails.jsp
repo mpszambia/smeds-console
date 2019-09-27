@@ -31,6 +31,8 @@
     RestResponse<Boolean> registeredResponse = new RestResponse<>();
     try {
 
+
+
         BankResource bankResource = ConsoleApplicationCore.getInstance().getBankResource();
         registeredResponse = beneficiaryResource.isRegisteredWithBank(farmerId);
         if (registeredResponse.isSuccess()) {

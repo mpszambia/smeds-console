@@ -20,6 +20,7 @@
     final Long farmerId = Long.valueOf(request.getParameter("farmerId"));
     BeneficiaryResource beneficiaryResource = ConsoleApplicationCore.getInstance().getBeneficiaryResource();
     Beneficiary beneficiary = beneficiaryResource.getFarmerById(farmerId).getPayload();
+    String mobile = beneficiary.getActiveMobileNumber();
     session.setAttribute(Beneficiary.class.getName(),beneficiary);
     Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(beneficiary.getRegistrationLocationId()).getPayload();
     session.setAttribute(Beneficiary.class.getName(),beneficiary);
@@ -107,6 +108,7 @@
     pageContext.setAttribute("isRegisteredWithBank", isRegisteredWithBank);
     pageContext.setAttribute("beneficiaryNumber", beneficiaryNumber);
     pageContext.setAttribute("beneficiary", beneficiary);
+    pageContext.setAttribute("mobile", mobile);
     pageContext.setAttribute("location", location);
     pageContext.setAttribute("registrationDate", sdf.format(beneficiary.getCreationTime()));
     pageContext.setAttribute("farmerId", beneficiary.getBeneficiaryId());
@@ -505,7 +507,9 @@
     }
 
     function registerBankAccount() {
-        var url = '<c:url value="../actions/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}"/>';
+        var mobile = '${mobile}';
+        if(mobile.length>0){
+        var url = '<c:url value="../actions/ActionCreateFarmerMPowerAccount.jsp?farmerId=${farmerId}&mobile=${mobile}"/>';
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -531,6 +535,9 @@
         parent.moduleProgressOn();
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
+        }else{
+            alert("Cannot register an account without a mobile number.");
+        }
     }
 
     function registerStoreCustomer() {

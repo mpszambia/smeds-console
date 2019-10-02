@@ -30,7 +30,7 @@
     PreparedStatement customerPreparedStatement = null;
     PreparedStatement beneficiaryPreparedStatement = null;
     ResultSet customerResultSet = null;
-    String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
+    String customerQuery = "Select b.firstName, b.lastName from store_customers_xref scx, beneficiaries b where customerId = ? AND b.beneficiaryId = scx.farmerId   ";
     String beneficiaryQuery = "Select firstName,lastName from beneficiaries where beneficiaryId = ? ";
     ResultSet resultSet = null;
 
@@ -199,15 +199,19 @@
             out.println("<cell>");
             out.println(CurrencyFormatter.format(transactionTotal, true));
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(cashierFirst + " " + cashierLast);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate.toDate()));
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(currentStatus.getReadableValue());
             out.println("</cell>");
+
             out.println("</row>");
         }
 

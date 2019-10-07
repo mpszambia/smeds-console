@@ -35,6 +35,7 @@
     var mode = true;
     var displayRows = 100;
     var brickCount = 20;
+    var assetTypeID = "assetTypeId=${param.assetTypeId}";
     var dataUrl = '<c:url value="sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=${param.assetTypeId}&searchField=${param.searchField}&count=' + displayRows;
 
     function setupFarmersGrid() {
@@ -72,9 +73,10 @@
         //parent.districtLayoutProgressOff();
     }
 
-    function doOnRowSelected(rowId) {
-        parent.displayFarmerAssets(rowId);
 
+    function doOnRowSelected(rowId) {
+        var assetTypeID = "${param.assetTypeId}";
+        parent.displayFarmerAssets(rowId,assetTypeID);
 
     }
 

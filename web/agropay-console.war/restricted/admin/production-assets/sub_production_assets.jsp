@@ -200,13 +200,12 @@
         setLastViewedTab(assetTabbar);
         assetTabbar.attachEvent("onSelect",setActiveTabCookie);
 
-
-
     }
 
 
-  function displayFarmerAssets(farmerId) {
-        var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&farmerId=" + farmerId;
+  function displayFarmerAssets(farmerId,assetTypeID) {
+        //alert(assetTypeID);
+        var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeID="+assetTypeID+"&farmerId="+farmerId;
         if(farmerId > 0){
           assetEdit.cells("b").attachURL(query);
         }
@@ -260,7 +259,6 @@
         document.cookie = cookieEntry;
         return true;
      }
-
 /*-------------------------------EndTabBar-----------------------------------------------------------*/
 
     function setFilterMode(filterMode) {
@@ -281,7 +279,6 @@
 
     function childProgressOff() {
         dhxLayoutCenter.cells("b").progressOff();
-
     }
 
 </script>

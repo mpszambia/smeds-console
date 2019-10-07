@@ -5,7 +5,6 @@
   Time: 1:01:41 PM
   To change this template use File | Settings | File Templates.
 --%>
-
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -26,6 +25,7 @@
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
+    String assetTypeID = request.getParameter("assetTypeID");
     String farmerId = request.getParameter("farmerId");
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -40,12 +40,15 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
-        farmerAssetsQuery = "SELECT concat(b.firstName,' ',b.lastName) as names,  pfa.assetId,pat.assetTypeName, pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  " +
-                " FROM production_assets pfa " +
-                " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
-                " LEFT JOIN locations l ON  pfa.locationId = l.locationId  "+
-                " LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  "+
-                " WHERE b.beneficiaryId =  "+farmerId;
+
+        farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES,\n" +
+                "pfa.assetId, pat.assetTypeName,pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  \n" +
+                "FROM production_assets pfa " +
+                "LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` \n" +
+                "LEFT JOIN locations l ON  pfa.locationId = l.locationId  \n" +
+                "LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  \n" +
+                "WHERE b.beneficiaryId = "+farmerId+" AND pfa.assetTypeId = "+assetTypeID;
+
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -67,11 +70,9 @@
             resultSet.close();
         }
         //add order by
-        farmerAssetsQuery += " ORDER BY creationTime DESC  ";
+       // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
-
-
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long assetId;
         double units;
@@ -109,11 +110,9 @@
             out.println(assetName);
             out.println("</cell>");
 
-
             out.println("<cell>");
             out.println(assetTypeName);
             out.println("</cell>");
-
 
 
             out.println("<cell>");

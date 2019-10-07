@@ -41,11 +41,11 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
-            farmerAssetsQuery = "SELECT  distinct(pfa.farmerId),b.nrc,b.lastName,b.firstName, b.gender,b.active,sum(pfa.units) as unitsOwned, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
-                    " FROM production_assets pfa " +
-                    " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
-                    " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` "+
-                    " WHERE pfa.assetTypeId = "+ assetTypeId;
+        farmerAssetsQuery = "SELECT  distinct(pfa.farmerId),b.nrc,b.lastName,b.firstName, b.gender,b.active,sum(pfa.units) as unitsOwned, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
+                " FROM production_assets pfa " +
+                " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
+                " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` "+
+                " WHERE pfa.assetTypeId = "+ assetTypeId;
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
@@ -75,7 +75,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long farmerId;
-         double units;
+        double units;
         String assetName,lastName, firstName, nrc, phoneNumber, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;

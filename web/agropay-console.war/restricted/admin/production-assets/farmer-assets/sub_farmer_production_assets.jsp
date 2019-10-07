@@ -77,7 +77,7 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxLayoutCenter.cells("a").setWidth(400);
         dhxLayoutCenter.cells("a").setText("Farmer Assets");
-        var dataUrl = '<c:url value="sub_farmer_production_assets_grid.jsp"/>?farmerId=${param.farmerId}';
+        var dataUrl = '<c:url value="sub_farmer_production_assets_grid.jsp"/>?assetTypeID=${param.assetTypeID}&farmerId=${param.farmerId}';
         dhxLayoutCenter.cells("a").attachURL(dataUrl);
         setupAssetAttributes("-1");
         return true;
@@ -114,8 +114,6 @@
         assetAttributeTab = tabbar.cells(name).attachLayout("1C")
         assetAttributeTab.cells("a").hideHeader();
         assetAttributeTab.cells("a").attachURL(dataUrl);
-
-
     }
 
 
@@ -124,8 +122,6 @@
         assetYieldsTab = tabbar.cells(name).attachLayout("1C")
         assetYieldsTab.cells("a").hideHeader();
         assetYieldsTab.cells("a").attachURL(dataUrl);
-
-
     }
 
     <%--function setupAssetAttributes(assetId) {--%>

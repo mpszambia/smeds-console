@@ -178,7 +178,6 @@
             out.println(retailTransactionType.getReadableValue());
             out.println("</cell>");
 
-
             if (retailTransactionType == RetailTransactionType.E_MONEY) {
                 out.println("<cell>");
                 out.println(first + " " + last);

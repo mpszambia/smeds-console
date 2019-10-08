@@ -23,18 +23,20 @@
 <util:noCache/>
 <%
     String output = "-4|Unknown error.";
+    //System.out.println("Monkey Goat => Action register asset type");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
         ProductionAssetResource productionAssetResource = ConsoleApplicationCore.getInstance().getProductionAssetResource();
+
+
         String assetTypeName = request.getParameter("assetTypeName");
         String uom = request.getParameter("uom");
         String datatype = null;
         String measurement = null;
-
-
         String attributes;
         attributes  = request.getParameter("attributes");
+
         String[] values = attributes.split("\\|");
         String[] components = null;
         String attributeName = null;

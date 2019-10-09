@@ -336,7 +336,7 @@
                 attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom;
             }
              var url = "<c:url value="actions/actionEditAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
-             alert(url);
+             //alert(url);
              var ajaxRequest = GetBrowserXMLHttpRequest();
              // Create a function that will receive data sent from the server
              ajaxRequest.onreadystatechange = function () {

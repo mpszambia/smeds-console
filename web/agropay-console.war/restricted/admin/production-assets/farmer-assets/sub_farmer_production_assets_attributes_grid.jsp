@@ -70,7 +70,7 @@
     }
 
     function doOnRowSelected(rowId, cellInd) {
-        alert("asset atribute:"+rowId);
+
         parent.displayFarmerAssets(rowId);
 
     }

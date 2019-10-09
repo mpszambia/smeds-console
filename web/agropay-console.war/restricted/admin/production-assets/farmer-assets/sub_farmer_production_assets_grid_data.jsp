@@ -41,12 +41,12 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
 
-        farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES,\n" +
-                "pfa.assetId, pat.assetTypeName,pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  \n" +
+        farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES," +
+                "pfa.assetId, pat.assetTypeName,pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  " +
                 "FROM production_assets pfa " +
-                "LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` \n" +
-                "LEFT JOIN locations l ON  pfa.locationId = l.locationId  \n" +
-                "LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  \n" +
+                "LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
+                "LEFT JOIN locations l ON  pfa.locationId = l.locationId  " +
+                "LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  " +
                 "WHERE b.beneficiaryId = "+farmerId+" AND pfa.assetTypeId = "+assetTypeID;
 
 

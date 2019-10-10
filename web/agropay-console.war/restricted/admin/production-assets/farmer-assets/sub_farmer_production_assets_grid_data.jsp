@@ -114,7 +114,6 @@
             out.println(assetTypeName);
             out.println("</cell>");
 
-
             out.println("<cell>");
             out.println(units);
             out.println("</cell>");
@@ -126,7 +125,6 @@
             out.println("<cell>");
             out.println(names);
             out.println("</cell>");
-
 
             out.println("<cell>");
             out.println(creationTime);

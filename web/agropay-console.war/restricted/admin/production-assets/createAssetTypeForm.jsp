@@ -318,7 +318,8 @@
             parent.loadModuleContext();
         } else if (buttonId === 'btnSave') {
 
-                var assetTypeName, uom,attributes;
+            /*--------------------------Input-Validation------------------------------------*/
+                var assetTypeName, uom;
                 var attributeValues = [];
                 var attributeTypeArray = [];
                 var attributeDataTypeArray = [];
@@ -334,63 +335,59 @@
                 uom = uomField.options[uomField.selectedIndex].value;
                 var arrayLength = attributeValues.length;
 
-                /*Start: Attribute Name Validation*/
-                var emptyLine = "Fill in : ";
-                var errorNum = 0;
-                for (var id = 0; id < attributeValues.length;id++){
-                    if (attributeValues[id].value === ""){
-                        var inde = id+1;
-                        if (errorNum === 0){
-                            emptyLine = emptyLine.concat("Attribute: "+inde);
-                        } else {
-                            emptyLine = emptyLine.concat(" and Attribute: "+inde);
-                        }
-                        errorNum = errorNum+1;
-                    }
-                }
-                if (errorNum !== 0){
-                    alert(emptyLine);
-                }
-
-                /*End: Attribute Name Validation*/
-
-
-                var name,type,dataType,attributeUom;
-                attributes = '';
-                for (var i = 0; i < arrayLength; i++) {
-                    name = attributeValues[i].value;
-                    type = attributeTypeArray[i].value;
-                    dataType = attributeDataTypeArray[i].value;
-                    attributeUom = attributeUomArray[i].value;
-                    attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom;
-                }
-
-
-
-
 
 
                 if (assetTypeName == "")
                 {
                     // something is wrong
-                    alert('There is a problem with the first assetTypeName');
+                    alert('Please Fill in Asset Name');
                     return false;
                 }
                 else if (uom == "")
                 {
                     // something else is wrong
-                    alert('There is a problem with...uom');
-                    return false;
-                }else if (attributes == "")
-                {
-                    // something else is wrong
-                    alert('There is a problem with...name type dataType attributeUom');
+                    alert('Please Select UOM');
                     return false;
                 }
 
-                // If the script gets this far through all of your fields
-                // without problems, it's ok and you can submit the form
-             createProductionAsset();
+
+                var attrCheck = validateInputArray(attributeValues,"Attribute Name");
+                if (attrCheck !== 0) {
+                    return false;
+                }
+                var attrUOMCheck = validateInputArray(attributeUomArray,"Attribute UOM");
+                if (attrUOMCheck !== 0) {
+                    return false;
+                }
+
+                /*End: Attribute Name Validation*/
+
+                function validateInputArray(input,name) {
+                    var emptyLine = "Please Fill in : ";
+                    var errorNum = 0;
+                    for (var id = 0; id < input.length;id++){
+                        if (input[id].value === ""){
+                            var inde = id+1;
+                            if (errorNum === 0){
+                                emptyLine = emptyLine.concat(name+": "+inde);
+                            } else {
+                                emptyLine = emptyLine.concat(" and "+name+": "+inde);
+                            }
+                            errorNum = errorNum+1;
+                        }
+                    }
+                    if (errorNum !== 0){
+                        alert(emptyLine);
+                    }
+                    return errorNum;
+                }
+                createProductionAsset();
+            /*--------------------------End Input-Validation---------------------------------------*/
+
+
+
+
+
         }
     }
 

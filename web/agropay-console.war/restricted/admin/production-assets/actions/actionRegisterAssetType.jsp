@@ -50,8 +50,16 @@
                 if (components.length > 1) {
                     attributeName = components[0];
                     attributeType = AttributeType.resolve(components[1]);
-                    datatype = components[2];
-                    measurement = components[3];
+                    if(components.length>2) {
+                        datatype = components[2];
+                    }else{
+                        datatype = "";
+                    }
+                    if(components.length>3){
+                        measurement = components[3];
+                    }else{
+                       measurement = "";
+                    }
                     productionAssetAttribute = new ProductionAssetAttribute();
                     productionAssetAttribute.setAttributeName(attributeName);
                     productionAssetAttribute.setAttributeType(attributeType);

@@ -35,6 +35,7 @@
     <script type="text/javascript" src="<c:url value="/javascript/submission.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
 
     <%
                 List<String> dataTypes = new ArrayList<>();
@@ -195,7 +196,7 @@
             </tr>
         </table>
     </form>
-</div>sub_mobiles
+</div>
 
 </body>
 <script>
@@ -227,31 +228,77 @@
              attributeUom = attributeUomArray[i].value;
              attributes = attributes+"|"+name+"@"+type+"@"+dataType+"@"+attributeUom;
          }
-          var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>?assetTypeName="+assetTypeName+"&uom="+uom+"&attributes="+attributes;
-          var ajaxRequest = GetBrowserXMLHttpRequest();
-          // Create a function that will receive data sent from the server
-          ajaxRequest.onreadystatechange = function () {
-              if (ajaxRequest.readyState === 4) {
-                  var response = ajaxRequest.responseText;
-                  response = response.trim();
-                  var resultList = response.split('|');
-                  if (resultList.length > 1) {
-                      var code = resultList[0];
-                      if (code === '0') {
-                          //update successful, refresh satellite grid
-                          parent.loadAssetsGrid();
-                          parent.loadNoContext();
-                      } else {
-                          //not successful with update, notify user
-                          alert(resultList[1]);
-                      }
-                  }
+
+          var url = "<c:url value="actions/actionRegisterAssetType.jsp"/>";
+          $.ajax({
+              url: url,
+              method:"POST",
+              data: {assetTypeName:assetTypeName,uom:uom,attributes:attributes},
+              success: function () {
+                  //alert("pass");
+                  parent.loadAssetsGrid();
+                  parent.loadNoContext();
+              },
+              error: function () {
+                  alert("fail");
               }
-          };
-          //alert(url);
-          ajaxRequest.open("GET", url, true);
-          ajaxRequest.send(null);
+          });
+
+     // var ajaxRequest = GetBrowserXMLHttpRequest();
+          // Create a function that will receive data sent from the server
+          // ajaxRequest.onreadystatechange = function () {
+          //
+          //     if (ajaxRequest.readyState === 4) {
+          //
+          //         var response = ajaxRequest.responseText;
+          //         alert("ata"+response);
+          //         response = response.trim();
+          //
+          //         var resultList = response.split('|');
+          //         alert("ata"+resultList);
+          //
+          //         if (resultList.length > 1) {
+          //
+          //             var code = resultList[0];
+          //             if (code === '0') {
+          //
+          //                 //update successful, refresh satellite grid
+          //                 parent.loadAssetsGrid();
+          //                 parent.loadNoContext();
+          //             } else {
+          //                 //not successful with update, notify user
+          //                 alert(resultList[1]);
+          //             }
+          //         }
+          //     }
+          // };
+         // alert(url);
+         // ajaxRequest.open("GET", url, true);
+         // ajaxRequest.send(null);
       }
+
+
+
+
+      function  reloadHolder(holderId){
+          parent.reloadHolder(holderId);
+
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function isBlank(str) {
         return (!str || /^\s*$/.test(str));
     }

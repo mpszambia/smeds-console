@@ -248,24 +248,10 @@
       }
 
 
-
-
       function  reloadHolder(holderId){
           parent.reloadHolder(holderId);
 
       }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

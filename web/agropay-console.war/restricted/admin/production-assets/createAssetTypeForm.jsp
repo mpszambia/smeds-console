@@ -94,7 +94,6 @@
                                                 color="red">*</font></em>
                                         </label>
                                         <input tabindex="2"
-                                               autocomplete="off"
                                                class="textfield_effect"
                                                name="assetTypeName"
                                                id="assetTypeName"
@@ -138,7 +137,7 @@
                                                 <%----------------End Attribute label-----------------%>
                                                 <%----------------Attribute Name----------------------%>
                                                 <div style="float:left; width:150px;">
-                                                    <input autocomplete="off" type="text" size="15"  name="attributeNameArray" placeholder="Name">
+                                                    <input type="text" size="15"  name="attributeNameArray" placeholder="Name">
                                                 </div>
                                                 <%----------------End Attribute Name--------------------%>
                                                 <%-------------attributeTypeArray select-------------------------%>
@@ -245,46 +244,14 @@
               }
           });
 
-     // var ajaxRequest = GetBrowserXMLHttpRequest();
-          // Create a function that will receive data sent from the server
-          // ajaxRequest.onreadystatechange = function () {
-          //
-          //     if (ajaxRequest.readyState === 4) {
-          //
-          //         var response = ajaxRequest.responseText;
-          //         alert("ata"+response);
-          //         response = response.trim();
-          //
-          //         var resultList = response.split('|');
-          //         alert("ata"+resultList);
-          //
-          //         if (resultList.length > 1) {
-          //
-          //             var code = resultList[0];
-          //             if (code === '0') {
-          //
-          //                 //update successful, refresh satellite grid
-          //                 parent.loadAssetsGrid();
-          //                 parent.loadNoContext();
-          //             } else {
-          //                 //not successful with update, notify user
-          //                 alert(resultList[1]);
-          //             }
-          //         }
-          //     }
-          // };
-         // alert(url);
-         // ajaxRequest.open("GET", url, true);
-         // ajaxRequest.send(null);
+
       }
+
 
       function  reloadHolder(holderId){
           parent.reloadHolder(holderId);
 
       }
-
-
-
 
 
 
@@ -317,77 +284,7 @@
         if (buttonId === 'btnCancel') {
             parent.loadModuleContext();
         } else if (buttonId === 'btnSave') {
-
-            /*--------------------------Input-Validation------------------------------------*/
-                var assetTypeName, uom;
-                var attributeValues = [];
-                var attributeTypeArray = [];
-                var attributeDataTypeArray = [];
-                var attributeUomArray = [];
-
-                attributeValues = document.getElementsByName("attributeNameArray");
-                attributeUomArray = document.getElementsByName("attributeUomArray");
-                attributeTypeArray = document.getElementsByName("attributeTypeArray");
-                attributeDataTypeArray = document.getElementsByName("attributeDataTypeArray");
-
-                assetTypeName = document.getElementById("assetTypeName").value;
-                var uomField = document.getElementById("uom");
-                uom = uomField.options[uomField.selectedIndex].value;
-                var arrayLength = attributeValues.length;
-
-
-
-                if (assetTypeName == "")
-                {
-                    // something is wrong
-                    alert('Please Fill in Asset Name');
-                    return false;
-                }
-                else if (uom == "")
-                {
-                    // something else is wrong
-                    alert('Please Select UOM');
-                    return false;
-                }
-
-
-                var attrCheck = validateInputArray(attributeValues,"Attribute Name");
-                if (attrCheck !== 0) {
-                    return false;
-                }
-                var attrUOMCheck = validateInputArray(attributeUomArray,"Attribute UOM");
-                if (attrUOMCheck !== 0) {
-                    return false;
-                }
-
-                /*End: Attribute Name Validation*/
-
-                function validateInputArray(input,name) {
-                    var emptyLine = "Please Fill in : ";
-                    var errorNum = 0;
-                    for (var id = 0; id < input.length;id++){
-                        if (input[id].value === ""){
-                            var inde = id+1;
-                            if (errorNum === 0){
-                                emptyLine = emptyLine.concat(name+": "+inde);
-                            } else {
-                                emptyLine = emptyLine.concat(" and "+name+": "+inde);
-                            }
-                            errorNum = errorNum+1;
-                        }
-                    }
-                    if (errorNum !== 0){
-                        alert(emptyLine);
-                    }
-                    return errorNum;
-                }
-                createProductionAsset();
-            /*--------------------------End Input-Validation---------------------------------------*/
-
-
-
-
-
+            createProductionAsset();
         }
     }
 

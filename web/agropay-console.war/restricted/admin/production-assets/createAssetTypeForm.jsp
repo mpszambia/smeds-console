@@ -35,7 +35,7 @@
     <script type="text/javascript" src="<c:url value="/javascript/submission.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/ajaxx.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
 
     <%
                 List<String> dataTypes = new ArrayList<>();

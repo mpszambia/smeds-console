@@ -284,7 +284,70 @@
         if (buttonId === 'btnCancel') {
             parent.loadModuleContext();
         } else if (buttonId === 'btnSave') {
-            createProductionAsset();
+
+            /*--------------------------Input-Validation------------------------------------*/
+                var assetTypeName, uom;
+                var attributeValues = [];
+                var attributeTypeArray = [];
+                var attributeDataTypeArray = [];
+                var attributeUomArray = [];
+
+                attributeValues = document.getElementsByName("attributeNameArray");
+                attributeUomArray = document.getElementsByName("attributeUomArray");
+                attributeTypeArray = document.getElementsByName("attributeTypeArray");
+                attributeDataTypeArray = document.getElementsByName("attributeDataTypeArray");
+
+                assetTypeName = document.getElementById("assetTypeName").value;
+                var uomField = document.getElementById("uom");
+                uom = uomField.options[uomField.selectedIndex].value;
+                var arrayLength = attributeValues.length;
+
+
+                if (assetTypeName == "")
+                {
+                    // something is wrong
+                    alert('Please Fill in Asset Name');
+                    return false;
+                }
+                else if (uom == "")
+                {
+                    // something else is wrong
+                    alert('Please Select UOM');
+                    return false;
+                }
+
+                var attrCheck = validateInputArray(attributeValues,"Attribute Name");
+                if (attrCheck !== 0) {
+                    return false;
+                }
+                var attrUOMCheck = validateInputArray(attributeUomArray,"Attribute UOM");
+                if (attrUOMCheck !== 0) {
+                    return false;
+                }
+
+                /*End: Attribute Name Validation*/
+                function validateInputArray(input,name) {
+                    var emptyLine = "Please Fill in : ";
+                    var errorNum = 0;
+                    for (var id = 0; id < input.length;id++){
+                        if (input[id].value === ""){
+                            var inde = id+1;
+                            if (errorNum === 0){
+                                emptyLine = emptyLine.concat(name+": "+inde);
+                            } else {
+                                emptyLine = emptyLine.concat(" and "+name+": "+inde);
+                            }
+                            errorNum = errorNum+1;
+                        }
+                    }
+                    if (errorNum !== 0){
+                        alert(emptyLine);
+                    }
+                    return errorNum;
+                }
+                createProductionAsset();
+            /*--------------------------End Input-Validation---------------------------------------*/
+
         }
     }
 

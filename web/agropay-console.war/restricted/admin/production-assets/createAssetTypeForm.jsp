@@ -244,37 +244,7 @@
               }
           });
 
-     // var ajaxRequest = GetBrowserXMLHttpRequest();
-          // Create a function that will receive data sent from the server
-          // ajaxRequest.onreadystatechange = function () {
-          //
-          //     if (ajaxRequest.readyState === 4) {
-          //
-          //         var response = ajaxRequest.responseText;
-          //         alert("ata"+response);
-          //         response = response.trim();
-          //
-          //         var resultList = response.split('|');
-          //         alert("ata"+resultList);
-          //
-          //         if (resultList.length > 1) {
-          //
-          //             var code = resultList[0];
-          //             if (code === '0') {
-          //
-          //                 //update successful, refresh satellite grid
-          //                 parent.loadAssetsGrid();
-          //                 parent.loadNoContext();
-          //             } else {
-          //                 //not successful with update, notify user
-          //                 alert(resultList[1]);
-          //             }
-          //         }
-          //     }
-          // };
-         // alert(url);
-         // ajaxRequest.open("GET", url, true);
-         // ajaxRequest.send(null);
+
       }
 
 

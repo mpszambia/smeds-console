@@ -35,7 +35,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String farmerAssetsQuery = "";
 
         farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES, MAX(pay.yieldDate) AS yieldDate, " +

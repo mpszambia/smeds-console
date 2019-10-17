@@ -6,10 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -41,13 +38,15 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
 
-        farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES," +
-                "pfa.assetId, pat.assetTypeName,pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  " +
-                "FROM production_assets pfa " +
-                "LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
-                "LEFT JOIN locations l ON  pfa.locationId = l.locationId  " +
-                "LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  " +
-                "WHERE b.beneficiaryId = "+farmerId+" AND pfa.assetTypeId = "+assetTypeID;
+        farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES, MAX(pay.yieldDate) AS yieldDate, " +
+                " pfa.assetId, pat.assetTypeName,pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  " +
+                " FROM production_assets pfa " +
+                " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
+                " LEFT JOIN locations l ON  pfa.locationId = l.locationId  " +
+                " LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  " +
+                " LEFT JOIN production_asset_yields pay ON  pfa.assetId = pay.assetId "+
+                " WHERE b.beneficiaryId = "+farmerId+" AND pfa.assetTypeId = "+assetTypeID +
+                " GROUP BY assetId ";
 
 
         String fieldValue = request.getParameter("searchField");
@@ -70,16 +69,17 @@
             resultSet.close();
         }
         //add order by
-       // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
+        // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long assetId;
         double units;
-        String assetName,assetTypeName, names, locationName, gender,creationTime;
+        String assetName,assetTypeName, names, locationName, gender,yieldDate,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
+        Timestamp temp = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             assetId = resultSet.getLong("assetId");
@@ -87,6 +87,12 @@
             names = resultSet.getString("names");
             assetName = resultSet.getString("assetReference");
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+            temp = resultSet.getTimestamp("yieldDate");
+            if(temp==null) {
+                yieldDate = "-";
+            }else{
+                yieldDate = dateFormat.format(temp);
+            }
             active = resultSet.getBoolean("active");
             locationName = resultSet.getString("locationName");
             assetTypeName = resultSet.getString("assetTypeName");
@@ -128,6 +134,10 @@
 
             out.println("<cell>");
             out.println(creationTime);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(yieldDate);
             out.println("</cell>");
 
             out.println("</row>");

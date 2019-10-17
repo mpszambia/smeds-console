@@ -88,7 +88,7 @@
              commodityName = resultSet.getString("commodityName");
              assetReference = resultSet.getString("assetReference");
              yieldId = resultSet.getString("yieldId");
-             yieldDate = dateFormat.format(resultSet.getTimestamp("yieldDate"));
+             yieldDate = dateFormat.format(resultSet.getDate("yieldDate"));
 
 
 

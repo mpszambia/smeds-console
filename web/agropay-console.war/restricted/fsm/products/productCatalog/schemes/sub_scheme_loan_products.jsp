@@ -93,7 +93,7 @@
         }
 
         function handleEnter(itemId) {
-            if (itemId == 'searchText') {
+            if (itemId === 'searchText') {
                 var searchValue = dhxToolbar.getValue(itemId);
                 loadSchemeLoansGrid(searchValue);
             }

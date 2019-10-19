@@ -46,7 +46,7 @@
                 " FROM production_asset_yields pay "+
                 " LEFT JOIN production_assets pa ON pay.assetId = pa.assetId "+
                 " LEFT JOIN commodities c ON c.commodityId = pay.commodityId "+
-                " WHERE pay.assetId = "+ assetId+" ORDER BY yieldId DESC";
+                " WHERE pay.assetId = "+ assetId+" ORDER BY yieldDate DESC";
 
 
 

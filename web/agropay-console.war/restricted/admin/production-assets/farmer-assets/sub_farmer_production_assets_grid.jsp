@@ -44,7 +44,7 @@
             dhxFarmerAssetsGridView = new dhtmlXGridObject('gridbox');
             dhxFarmerAssetsGridView.preventIECaching(true);
 
-            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units, District,Owner,Registered,Last yield");
+            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units, Cooperative,Owner,Registered,Last yield");
 
             dhxFarmerAssetsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxFarmerAssetsGridView.setSkin("dhx_skyblue");

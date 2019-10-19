@@ -55,9 +55,9 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
+        var width = screen.availWidth * 0.25;
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        dhxLayoutCenter.cells("a").setWidth(400);
-
+        dhxLayoutCenter.cells("a").setWidth(width);
         displayAssetFarmers();
         loadAssetsGrid();
         return true;
@@ -88,10 +88,6 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    function displayAssetFarmers(assetTypeId) {
-        var query = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetTypeId;
-        dhxLayoutCenter.cells("b").attachURL(query);
-    }
 
 
 
@@ -189,6 +185,8 @@
 
     }
 
+
+
     function setUpAssetTab(assetTabbar,assetId,farmerId){
         assetTabbar.addTab("viewAssetTab","Detail","150px");
         assetTabbar.addTab("editAssetTab","Configurations","150px");
@@ -232,7 +230,7 @@
 
     function setUpAssetViewTab(name,tabbar,assetId){
                 assetEdit = tabbar.cells(name).attachLayout("2U");
-                assetEdit.cells("a").setWidth(400);
+                assetEdit.cells("a").setWidth(450);
                 assetEdit.cells("a").hideHeader();
                 assetEdit.cells("b").hideHeader();
                 assetEdit.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");

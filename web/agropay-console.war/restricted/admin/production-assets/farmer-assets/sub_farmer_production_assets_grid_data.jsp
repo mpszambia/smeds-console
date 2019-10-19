@@ -46,14 +46,15 @@
                 " LEFT JOIN production_asset_types pat ON  pfa.assetTypeId = pat.assetTypeId  " +
                 " LEFT JOIN production_asset_yields pay ON  pfa.assetId = pay.assetId "+
                 " WHERE b.beneficiaryId = "+farmerId+" AND pfa.assetTypeId = "+assetTypeID +
-                " GROUP BY assetId ";
+                " GROUP BY assetId " +
+                " ORDER BY yieldDate DESC";
 
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE (assetReference like '%" + fieldValue + "%' )";
-            farmerAssetsQuery += fieldConstraint;
+            //String fieldConstraint = " WHERE (assetReference like '%" + fieldValue + "%' )";
+            //farmerAssetsQuery += fieldConstraint;
         }
 
         //the count query should match the where clause above for discrimination only

@@ -124,8 +124,6 @@
     }
 
 
-
-
     function setLastViewedAttributeAndYieldTabbar(tabbar){
         var activeTab = getCookieData("LastViewedTabAttributeProfileTab");
         if(activeTab){
@@ -147,7 +145,6 @@
         document.cookie = cookieEntry;
         return true;
     }
-
 
 
 
@@ -180,10 +177,6 @@
         //parent.districtLayoutProgressOff();
     }
 
-    // function doOnRowSelected(rowID, cellInd) {
-    //     //alert("set"+rowID);
-    //     setupAssetAttributes(rowID);
-    // }
 
     function displayAssetAttributesForm(assetId){
 

@@ -9,8 +9,8 @@
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
-
 <%
+
     // set content type and xml tag
     // set content type and xml tag
     response.addHeader("Expires","-1");
@@ -53,8 +53,8 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            //String fieldConstraint = " WHERE (assetReference like '%" + fieldValue + "%' )";
-            //farmerAssetsQuery += fieldConstraint;
+            String fieldConstraint = " WHERE (assetReference like '%" + fieldValue + "%' )";
+            farmerAssetsQuery += fieldConstraint;
         }
 
         //the count query should match the where clause above for discrimination only
@@ -70,7 +70,7 @@
             resultSet.close();
         }
         //add order by
-        // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
+       // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmerAssetsQuery);

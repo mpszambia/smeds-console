@@ -44,14 +44,14 @@
             dhxFarmerAssetsGridView = new dhtmlXGridObject('gridbox');
             dhxFarmerAssetsGridView.preventIECaching(true);
 
-            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units,Domiciled District,Owner,Date Registered");
+            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units, Cooperative,Owner,Registered,Last yield");
 
             dhxFarmerAssetsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxFarmerAssetsGridView.setSkin("dhx_skyblue");
-            dhxFarmerAssetsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxFarmerAssetsGridView.setColSorting("na,str,str,str,str,str,str");
-            dhxFarmerAssetsGridView.setInitWidths("20,150,150,90,150,150,110");
-            dhxFarmerAssetsGridView.setColAlign("center,left,left,left,left,left,left");
+            dhxFarmerAssetsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+            dhxFarmerAssetsGridView.setColSorting("na,str,str,str,str,str,str,str");
+            dhxFarmerAssetsGridView.setInitWidths("20,150,150,50,150,150,110,100");
+            dhxFarmerAssetsGridView.setColAlign("center,left,left,left,left,left,left,left");
             dhxFarmerAssetsGridView.init();
             dhxFarmerAssetsGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxFarmerAssetsGridView.attachEvent("onXLS", dataLoadingStarted);

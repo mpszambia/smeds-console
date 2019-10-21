@@ -40,13 +40,13 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String farmerAssetsQuery = "";
-        farmerAssetsQuery = "SELECT  pay.yieldId,pay.assetId,c.commodityName, pa.assetReference, pay.units, pay.uom,pay.creationTime " +
+        farmerAssetsQuery = "SELECT  pay.yieldId,pay.assetId,c.commodityName, pa.assetReference, pay.units, pay.uom,pay.yieldDate,pay.creationTime " +
                 " FROM production_asset_yields pay "+
                 " LEFT JOIN production_assets pa ON pay.assetId = pa.assetId "+
                 " LEFT JOIN commodities c ON c.commodityId = pay.commodityId "+
-                " WHERE pay.assetId = "+ assetId;
+                " WHERE pay.assetId = "+ assetId+" ORDER BY yieldDate DESC";
 
 
 
@@ -76,7 +76,7 @@
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long farmerId;
         double units;
-        String uom,commodityName,assetReference,yieldId, creationTime;
+        String uom,commodityName,assetReference,yieldId, yieldDate;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -88,7 +88,7 @@
              commodityName = resultSet.getString("commodityName");
              assetReference = resultSet.getString("assetReference");
              yieldId = resultSet.getString("yieldId");
-             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
+             yieldDate = dateFormat.format(resultSet.getDate("yieldDate"));
 
 
 
@@ -122,7 +122,7 @@
 
 
             out.println("<cell>");
-            out.println(creationTime);
+            out.println(yieldDate);
             out.println("</cell>");
 
             out.println("</row>");

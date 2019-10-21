@@ -55,9 +55,9 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
+        var width = screen.availWidth * 0.25;
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        dhxLayoutCenter.cells("a").setWidth(400);
-
+        dhxLayoutCenter.cells("a").setWidth(width);
         displayAssetFarmers();
         loadAssetsGrid();
         return true;
@@ -88,10 +88,6 @@
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
-    <%--function displayAssetFarmers(assetTypeId) {--%>
-    <%--    var query = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId=" + assetTypeId;--%>
-    <%--    dhxLayoutCenter.cells("b").attachURL(query);--%>
-    <%--}--%>
 
 
 
@@ -184,12 +180,12 @@
     var assetTabbar,assetView,assetEdit;
     var assetViewCell;
     function displayAssetFarmers(assetId,farmerId) {
-        //displayAssetFarmers();
         assetTabbar = dhxLayoutCenter.cells("b").attachTabbar();
-        setLastViewedTab(assetTabbar);
         setUpAssetTab(assetTabbar,assetId,farmerId);
 
     }
+
+
 
     function setUpAssetTab(assetTabbar,assetId,farmerId){
         assetTabbar.addTab("viewAssetTab","Detail","150px");
@@ -199,46 +195,10 @@
         setUpAssetEditTab('editAssetTab',assetTabbar,assetId);
         assetTabbar.setTabActive('editAssetTab');
         assetTabbar.setTabActive('viewAssetTab');
-        assetTabbar.attachEvent("onSelect",setActiveTabCookie);
         setLastViewedTab(assetTabbar);
+        assetTabbar.attachEvent("onSelect",setActiveTabCookie);
 
     }
-
-    //Get saved cookies and split by specifc name
-    function getCookieData( name ) {
-        var pairs = document.cookie.split("; "),
-            count = pairs.length, parts;
-        while ( count-- ) {
-            parts = pairs[count].split("=");
-            if ( parts[0] === name )
-                return parts[1];
-        }
-        return false;
-    }
-
-    function setLastViewedTab(tabbar){
-        //now let's see what the user was looking at last before we set the active
-        var activeTab =  getCookieData("LastViewedDetailsAndConfigurationsProfileTab");
-        if(activeTab){
-            if(activeTab.indexOf('viewAssetTab')>-1){
-                tabbar.setTabActive('viewAssetTab');
-            }else if(activeTab.indexOf('editAssetTab')>-1){
-                tabbar.setTabActive('editAssetTab');
-            }else{
-                tabbar.setTabActive('viewAssetTab');
-            }
-        }else{
-            tabbar.setTabActive('viewAssetTab');
-        }
-        return true;
-    }
-
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedDetailsAndConfigurationsProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
-        return true;
-    }
-
 
 
   function displayFarmerAssets(farmerId,assetTypeID) {
@@ -247,18 +207,30 @@
         if(farmerId > 0){
           assetEdit.cells("b").attachURL(query);
         }
+
+
     }
 
+     function setLastViewedTab(){
+            //now let's see what the user was looking at last before we set the active
+            var activeTab =  '${cookie.LastViewedTabCTMHomeTab.value}';
 
-
-
-
+            if(activeTab){
+                if(activeTab.indexOf('viewAssetTab')>-1){
+                    assetTabbar.setTabActive('viewAssetTab');
+                }else{
+                    assetTabbar.setTabActive('editAssetTab');
+                }
+            }else{
+                assetTabbar.setTabActive('viewAssetTab');
+            }
+            return true;
+        }
 
 
     function setUpAssetViewTab(name,tabbar,assetId){
-                setLastViewedTab(tabbar);
                 assetEdit = tabbar.cells(name).attachLayout("2U");
-                assetEdit.cells("a").setWidth(400);
+                assetEdit.cells("a").setWidth(450);
                 assetEdit.cells("a").hideHeader();
                 assetEdit.cells("b").hideHeader();
                 assetEdit.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
@@ -271,7 +243,6 @@
 
 
     function setUpAssetEditTab(name,tabbar,assetId){
-        setLastViewedTab(tabbar);
         assetView = tabbar.cells(name).attachLayout("1C");
         assetViewCell = assetView.cells('a');
         assetViewCell.hideHeader();
@@ -281,7 +252,11 @@
 
 
 
-
+      function setActiveTabCookie(tabId,lastId){
+        var cookieEntry = 'LastViewedTabCTMHomeTab='+tabId+'; expires=${cookieExpiry}; path=/';
+        document.cookie = cookieEntry;
+        return true;
+     }
 /*-------------------------------EndTabBar-----------------------------------------------------------*/
 
     function setFilterMode(filterMode) {

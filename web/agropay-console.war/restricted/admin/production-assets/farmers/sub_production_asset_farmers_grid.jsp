@@ -81,6 +81,11 @@
     }
 
 
+    function monkey() {
+        alert("Monkey");
+    }
+
+
 
 
 

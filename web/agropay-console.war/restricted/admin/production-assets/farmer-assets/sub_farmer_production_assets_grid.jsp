@@ -71,9 +71,7 @@
     }
 
     function doOnRowSelected(rowId, cellInd) {
-
         parent.setupAssetAttributes(rowId);
-
     }
 
     function setupDisplayInnerLayout(rowId) {

@@ -84,16 +84,10 @@
     }
 
 
-
-
-
     function setupAssetAttributes(assetId) {
         assetAttributeAndYieldTabbar = dhxLayoutCenter.cells("b").attachTabbar();
         setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar,assetId);
     }
-
-
-
 
     var assetAttributeAndYieldTabbar,assetAttributeTab,assetYieldsTab;
     function setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar,assetId)
@@ -150,22 +144,62 @@
 
     function setupAssetAttributesTab(name, tabbar, assetId) {
         var dataUrl = '<c:url value="sub_farmer_production_assets_attributes_grid.jsp"/>?assetId='+assetId;
-        assetAttributeTab = tabbar.cells(name).attachLayout("1C")
+        assetAttributeTab = tabbar.cells(name).attachLayout("1C");
         assetAttributeTab.cells("a").hideHeader();
-        assetAttributeTab.cells("a").attachURL(dataUrl);
+        dhxFarmerAssetsGridView = assetAttributeTab.cells("a").attachGrid();
+        setupFarmersGrid(dhxFarmerAssetsGridView);
     }
+
+    var searchField;
+    var filterOn;
+    var filterText;
+    var mode = true;
+    var displayRows = 100;
+    var brickCount = 20;
+    var dataUrl = '<c:url value="sub_farmer_production_assets_grid_data.jsp"/>?assetTypeID=${param.assetTypeID}&farmerId=${param.farmerId}&count=' + displayRows;
+    function setupFarmersGrid(targetGrid) {
+
+        var qString;
+        qString = dataUrl;
+        if(!targetGrid){
+
+            targetGrid.preventIECaching(true);
+
+            targetGrid.setHeader("&nbsp;,Asset Reference,Asset Type,Units, Cooperative,Owner,Registered,Last yield");
+
+            targetGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            targetGrid.setSkin("dhx_skyblue");
+            targetGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+            targetGrid.setColSorting("na,str,str,str,str,str,str,str");
+            targetGrid.setInitWidths("20,150,150,50,150,150,110,100");
+            targetGrid.setColAlign("center,left,left,left,left,left,left,left");
+            targetGrid.init();
+            targetGrid.attachEvent("onRowSelect", doOnRowSelected);
+            targetGrid.attachEvent("onXLS", dataLoadingStarted);
+            targetGrid.attachEvent("onXLE", dataLoadingEnded);
+        }
+        targetGrid.clearAll();
+        targetGrid.loadXML(qString);
+
+    }
+
+    function doOnRowSelected(rowId, cellInd) {
+        parent.setupAssetAttributes(rowId);
+    }
+
+    function setupDisplayInnerLayout(rowId) {
+        parent.setupDisplayInnerLayout(rowId);
+    }
+
+
 
 
     function setupAssetYieldsTab(name, tabbar, assetId) {
         var dataUrl = '<c:url value="sub_farmer_production_assets_yields_grid.jsp"/>?assetId='+assetId;
-        assetYieldsTab = tabbar.cells(name).attachLayout("1C")
+        assetYieldsTab = tabbar.cells(name).attachLayout("1C");
         assetYieldsTab.cells("a").hideHeader();
         assetYieldsTab.cells("a").attachURL(dataUrl);
     }
-
-
-
-
 
 
 

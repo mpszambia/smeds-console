@@ -11,6 +11,8 @@
 
 <html>
 <head><title>Simple jsp page</title></head>
+
+
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
 <link rel="stylesheet" type="text/css"
@@ -25,9 +27,22 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+
+
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
+    var dhxAssetAttributesGridView;
     var dhxToolbar;
     var dhtmlxWin;
     var searchField;
@@ -76,7 +91,6 @@
     }
 
     function loadNoContext() {
-
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
@@ -89,36 +103,26 @@
     }
 
 
-
-
-
     function setupToolBar(toolbar) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
-
         toolbar.addInput("searchText", 4, "", 200);
         toolbar.setItemToolTip('btnSearch', 'Search for an load');
         toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         toolbar.addSeparator("sep", 5);
-
         toolbar.addButton('btnAdd', 6, "Add", "link-add.png", "link-add.png");
         toolbar.setItemToolTip('btnAdd', 'Add a new asset type');
         toolbar.addSeparator("sep", 7);
-
-
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
-
         toolbar.attachEvent("onClick", onButtonClick);
         toolbar.attachEvent("onEnter", handleEnter);
-
 
         return true;
     }
@@ -176,109 +180,268 @@
     function loadAddSchemeForm() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="createAssetTypeForm.jsp"/>");
     }
-/*-------------------------------TabBar-------------------------------------------------------------*/
-    var assetTabbar,assetView,assetEdit;
+
+    /*-------------------------------TabBar-------------------------------------------------------------*/
+    var assetTabbar, assetView, viewAssetTypeFarmerTab;
     var assetViewCell;
-    function displayAssetFarmers(assetId,farmerId) {
+
+    function displayAssetFarmers(assetId, farmerId) {
         assetTabbar = dhxLayoutCenter.cells("b").attachTabbar();
-        setUpAssetTab(assetTabbar,assetId,farmerId);
+        setUpAssetTab(assetTabbar, assetId, farmerId);
 
     }
 
 
-
-    function setUpAssetTab(assetTabbar,assetId,farmerId){
-        assetTabbar.addTab("viewAssetTab","Detail","150px");
-        assetTabbar.addTab("editAssetTab","Configurations","150px");
+    function setUpAssetTab(assetTabbar, assetId, farmerId) {
+        assetTabbar.addTab("viewAssetTab", "Detail", "150px");
+        assetTabbar.addTab("editAssetTab", "Configurations", "150px");
         assetTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-        setUpAssetViewTab('viewAssetTab',assetTabbar,assetId);
-        setUpAssetEditTab('editAssetTab',assetTabbar,assetId);
+        setUpAssetViewTab('viewAssetTab', assetTabbar, assetId);
+        setUpAssetEditTab('editAssetTab', assetTabbar, assetId);
         assetTabbar.setTabActive('editAssetTab');
         assetTabbar.setTabActive('viewAssetTab');
-        assetTabbar.attachEvent("onSelect",setActiveTabCookie);
+        assetTabbar.attachEvent("onSelect", setActiveTabCookie);
         setLastViewedTab(assetTabbar);
 
     }
 
     //Get saved cookies and split by specifc name
-    function getCookieData( name ) {
+    function getCookieData(name) {
         var pairs = document.cookie.split("; "),
             count = pairs.length, parts;
-        while ( count-- ) {
+        while (count--) {
             parts = pairs[count].split("=");
-            if ( parts[0] === name )
+            if (parts[0] === name)
                 return parts[1];
         }
         return false;
     }
 
-    function setLastViewedTab(tabbar){
+    function setLastViewedTab(tabbar) {
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  getCookieData("LastViewedDetailsAndConfigurationsProfileTab");
-        if(activeTab){
-            if(activeTab.indexOf('viewAssetTab')>-1){
+        var activeTab = getCookieData("LastViewedDetailsAndConfigurationsProfileTab");
+        if (activeTab) {
+            if (activeTab.indexOf('viewAssetTab') > -1) {
                 tabbar.setTabActive('viewAssetTab');
-            }else if(activeTab.indexOf('editAssetTab')>-1){
+            } else if (activeTab.indexOf('editAssetTab') > -1) {
                 tabbar.setTabActive('editAssetTab');
-            }else{
+            } else {
                 tabbar.setTabActive('viewAssetTab');
             }
-        }else{
+        } else {
             tabbar.setTabActive('viewAssetTab');
         }
         return true;
     }
 
-    function setActiveTabCookie(tabId,lastId){
-        var cookieEntry = 'LastViewedDetailsAndConfigurationsProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+    function setActiveTabCookie(tabId, lastId) {
+        var cookieEntry = 'LastViewedDetailsAndConfigurationsProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
     }
 
 
+    var dhxAssetYeildsGridView;
 
-  function displayFarmerAssets(farmerId,assetTypeID) {
-        //alert(assetTypeID);
-        var query = "<c:url value="farmer-assets/sub_farmer_production_assets.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeID="+assetTypeID+"&farmerId="+farmerId;
-        if(farmerId > 0){
-          assetEdit.cells("b").attachURL(query);
+    function setUpAssetViewTab(name, tabbar, assetId) {
+
+        viewAssetTypeFarmerTab = tabbar.cells(name).attachLayout("2U");
+        viewAssetTypeFarmerTab.cells("a").setWidth(440);
+        viewAssetTypeFarmerTab.cells("a").hideHeader();
+        viewAssetTypeFarmerTab.cells("b").hideHeader();
+        viewAssetTypeFarmerTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        viewAssetTypeFarmerTab.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        var displayRows = 100;
+        var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetId + "&count=" + displayRows;
+
+        if (assetId > 0) {
+            dhxAssetYeildsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
+            dhxAssetYeildsGridView.setHeader("&nbsp;,Name,NRC,Units");
+            dhxAssetYeildsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxAssetYeildsGridView.setSkin("dhx_skyblue");
+            dhxAssetYeildsGridView.setColTypes("img,ro,ro,ro");
+            dhxAssetYeildsGridView.setColSorting("na,str,str,str");
+            dhxAssetYeildsGridView.setInitWidths("20,200,90,100");
+            dhxAssetYeildsGridView.setColAlign("center,left,left,left");
+            dhxAssetYeildsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxAssetYeildsGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxAssetYeildsGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxAssetYeildsGridView.init();
+            dhxAssetYeildsGridView.clearAndLoad(dataUrl);
         }
+
+        function dataLoadingStarted(grid_obj) {
+            //parent.districtLayoutProgressOn();
+        }
+
+        function dataLoadingEnded(grid_obj) {
+            //parent.districtLayoutProgressOff();
+        }
+
+        function doOnRowSelected(rowId) {
+            displayFarmerAssets(rowId, assetId);
+        }
+
     }
 
 
 
+    var dhxFarmerAssetsGridView, dhxFarmerAssetsView;
+    function displayFarmerAssets(farmerId, assetTypeID) {
+        dhxFarmerAssetsView = viewAssetTypeFarmerTab.cells("b").attachLayout("2E");
+        dhxFarmerAssetsView.cells("a").setWidth(440);
+        dhxFarmerAssetsView.cells("a").hideHeader();
+        dhxFarmerAssetsView.cells("b").hideHeader();
+        dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxFarmerAssetsView.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
 
+        var displayRows = 100;
+        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_grid_data.jsp"/>?assetTypeID=" + assetTypeID + "&farmerId=" + farmerId + "&count=" + displayRows;
 
-
-    function setUpAssetViewTab(name,tabbar,assetId){
-                setLastViewedTab(tabbar);
-                assetEdit = tabbar.cells(name).attachLayout("2U");
-                assetEdit.cells("a").setWidth(450);
-                assetEdit.cells("a").hideHeader();
-                assetEdit.cells("b").hideHeader();
-                assetEdit.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-                assetEdit.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-                var query1 = "<c:url value="farmers/sub_production_asset_farmers_grid.jsp"/>?moduleIcon=${param.moduleIcon}&assetTypeId="+assetId;
-                if(assetId > 0){
-                  assetEdit.cells("a").attachURL(query1);
-                }
+        if (farmerId > 0) {
+            dhxFarmerAssetsGridView = dhxFarmerAssetsView.cells("a").attachGrid();
+            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units, Cooperative,Owner,Registered,Last yield");
+            dhxFarmerAssetsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxFarmerAssetsGridView.setSkin("dhx_skyblue");
+            dhxFarmerAssetsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+            dhxFarmerAssetsGridView.setColSorting("na,str,str,str,str,str,str,str");
+            dhxFarmerAssetsGridView.setInitWidths("20,150,150,50,150,150,110,100");
+            dhxFarmerAssetsGridView.setColAlign("center,left,left,left,left,left,left,left");
+            dhxFarmerAssetsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxFarmerAssetsGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxFarmerAssetsGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxFarmerAssetsGridView.init();
+            dhxFarmerAssetsGridView.clearAndLoad(qString);
         }
 
+        function dataLoadingStarted(grid_obj) {
+            //parent.districtLayoutProgressOn();
+        }
 
-    function setUpAssetEditTab(name,tabbar,assetId){
-        setLastViewedTab(tabbar);
+        function dataLoadingEnded(grid_obj) {
+            //parent.districtLayoutProgressOff();
+        }
+
+        function doOnRowSelected(rowId, cellInd) {
+            setupAssetAttributes(rowId);
+        }
+
+    }
+
+    //Tabber Asset Attribute tabs
+    function setupAssetAttributes(assetId) {
+        assetAttributeAndYieldTabbar = dhxFarmerAssetsView.cells("b").attachTabbar();
+        setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar, assetId);
+    }
+
+    var assetAttributeAndYieldTabbar, assetAttributeTab, assetYieldsTab;
+    function setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar, assetId) {
+        assetAttributeAndYieldTabbar.addTab("viewAssetAttributeTab", "Asset Attribute", "150px");
+        assetAttributeAndYieldTabbar.addTab("viewAssetYieldsTab", "Asset Yields", "150px");
+        assetAttributeAndYieldTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+        setupAssetAttributesTab('viewAssetAttributeTab', assetAttributeAndYieldTabbar, assetId);
+        setupAssetYieldsTab('viewAssetYieldsTab', assetAttributeAndYieldTabbar, assetId);
+        assetAttributeAndYieldTabbar.setTabActive('viewAssetAttributeTab');
+        assetAttributeAndYieldTabbar.setTabActive('viewAssetYieldsTab');
+        assetAttributeAndYieldTabbar.attachEvent("onSelect", setActiveTabCookie);
+        setLastViewedAttributeAndYieldTabbar(assetAttributeAndYieldTabbar);
+    }
+
+
+    //Get saved cookies and split by specifc name
+    function getCookieData(name) {
+        var pairs = document.cookie.split("; "),
+            count = pairs.length, parts;
+        while (count--) {
+            parts = pairs[count].split("=");
+            if (parts[0] === name)
+                return parts[1];
+        }
+        return false;
+    }
+
+
+    function setLastViewedAttributeAndYieldTabbar(tabbar) {
+        var activeTab = getCookieData("LastViewedTabAttributeProfileTab");
+        if (activeTab) {
+            if (activeTab.indexOf('viewAssetAttributeTab') > -1) {
+                tabbar.setTabActive('viewAssetAttributeTab');
+            } else if (activeTab.indexOf('viewAssetYieldsTab') > -1) {
+                tabbar.setTabActive('viewAssetYieldsTab');
+            } else {
+                tabbar.setTabActive('viewAssetAttributeTab');
+            }
+        } else {
+            tabbar.setTabActive('viewAssetAttributeTab');
+        }
+        return true;
+    }
+
+    function setActiveTabCookie(tabId) {
+        var cookieEntry = 'LastViewedTabAttributeProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+        document.cookie = cookieEntry;
+        return true;
+    }
+
+
+    function setupAssetAttributesTab(name, tabbar, assetId) {
+        var displayRows = 100;
+        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_attributes_grid_data.jsp"/>?assetId=" + assetId + "&count=" + displayRows;
+        dhxAssetAttributesGridView = tabbar.cells(name).attachGrid();
+        dhxAssetAttributesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxAssetAttributesGridView.setSkin("dhx_skyblue");
+        dhxAssetAttributesGridView.setHeader("&nbsp;,Asset,Attribute,Value,Date Registered,Captured By");
+        dhxAssetAttributesGridView.setColTypes("img,ro,ro,ro,ro,ro");
+        dhxAssetAttributesGridView.setColSorting("na,str,str,str,str,str");
+        dhxAssetAttributesGridView.setInitWidths("20,150,150,150,110,110");
+        dhxAssetAttributesGridView.setColAlign("center,left,left,left,left,left");
+        // dhxAssetAttributesGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxAssetAttributesGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxAssetAttributesGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxAssetAttributesGridView.init();
+        dhxAssetAttributesGridView.clearAndLoad(qString);
+    }
+
+
+    function setupAssetYieldsTab(name, tabbar, assetId) {
+        var displayRows = 100;
+        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_yields_grid_data.jsp"/>?assetId=" + assetId + "&count=" + displayRows;
+        dhxAssetYeildsGridView = tabbar.cells(name).attachGrid();
+        dhxAssetYeildsGridView.setHeader("&nbsp;,Asset,Commodity Name,Units,Uom,Yield Date");
+        dhxAssetYeildsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxAssetYeildsGridView.setSkin("dhx_skyblue");
+        dhxAssetYeildsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+        dhxAssetYeildsGridView.setColSorting("na,str,str,str,str,str,date");
+        dhxAssetYeildsGridView.setInitWidths("20,150,150,150,110,110,110");
+        dhxAssetYeildsGridView.setColAlign("center,left,left,left,left,left,left");
+        // dhxAssetYeildsGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxAssetYeildsGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxAssetYeildsGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxAssetYeildsGridView.init();
+        dhxAssetYeildsGridView.clearAndLoad(qString);
+    }
+
+
+    function dataLoadingStarted(grid_obj) {
+        //parent.districtLayoutProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        //parent.districtLayoutProgressOff();
+    }
+
+    //end of Tabber Asset Attribute
+
+
+    function setUpAssetEditTab(name, tabbar, assetId) {
         assetView = tabbar.cells(name).attachLayout("1C");
         assetViewCell = assetView.cells('a');
         assetViewCell.hideHeader();
-        assetViewCell.attachURL("<c:url value="editAssetForm.jsp"/>?assetId="+ assetId);
+        assetViewCell.attachURL("<c:url value="editAssetForm.jsp"/>?assetId=" + assetId);
     }
 
-
-
-
-
-/*-------------------------------EndTabBar-----------------------------------------------------------*/
+    /*-------------------------------EndTabBar-----------------------------------------------------------*/
 
     function setFilterMode(filterMode) {
         dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");

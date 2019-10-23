@@ -43,14 +43,11 @@
                 dataTypes.add(Integer.class.getName());
                 dataTypes.add(Double.class.getName());
 
-
                 User currentUser = (User) session.getAttribute(User.SessionAttributeName);
                 pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
                 pageContext.setAttribute("Measurements", Measurement.values());
                 pageContext.setAttribute("attributeTypes", AttributeType.values());
                 pageContext.setAttribute("dataTypes", dataTypes);
-
-
     %>
 
 </head>
@@ -306,7 +303,9 @@
                 if (assetTypeName == "")
                 {
                     // something is wrong
-                    alert('Please Fill in Asset Name');
+                   // alert('Please Fill in Asset Name');
+
+
                     return false;
                 }
                 else if (uom == "")
@@ -350,6 +349,7 @@
 
         }
     }
+
 
 
 

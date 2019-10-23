@@ -58,7 +58,7 @@
             searchValue = "${searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue === "") {
+            if (searchValue === "") {
                 qString = "<c:url value="pendingRetailerPaymentsGridData.jsp"/>?searching=false";
             }else {
                 qString = "<c:url value="pendingRetailerPaymentsGridData.jsp"/>?searching=true&searchValue=" + searchValue;

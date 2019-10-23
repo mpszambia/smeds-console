@@ -49,7 +49,6 @@
     }
 
     try {
-
         connection = DatabaseConnector.getConnection();
         String paymentScheduleQuery = "SELECT DISTINCT(l.locationId),o.organizationId, o.`organizationName` AS retailer," +
                 " COUNT(rt.`receiptNumber`) AS tranx, SUM(rt.`transactionTotal`) AS amt " +

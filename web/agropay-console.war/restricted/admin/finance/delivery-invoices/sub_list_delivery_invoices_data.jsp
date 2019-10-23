@@ -110,6 +110,7 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+            out.println("<cell>"+0+"</cell>");
             out.println("<cell>");
             out.println(deliveryNumber);
             out.println("</cell>");

@@ -104,8 +104,10 @@
         var displayRows = 25;
         var recordsPerPage = 50;
         var pagesToDisplay = 10;
-        var supplierColumn = 5;
+        var supplierColumn = 6;
         var dataUrl = '<c:url value="sub_list_delivery_invoices_data.jsp"/>';
+        var payDeliveriesCheckBox = 1;
+        var dropDeliveriesCheckBox = 9;
 
 
         function doOnLoad() {
@@ -117,13 +119,14 @@
             if (!dhxDataGridView) {
                 dhxDataGridView = new dhtmlXGridObject('gridbox');
                 dhxDataGridView.preventIECaching(true);
-                dhxDataGridView.setHeader("&nbsp;,Delivery Note #,Status,Qty,Price,Supplier,GRV#, Delivery Time, Drop");
+                dhxDataGridView.setHeader("&nbsp;,Pay,Delivery Note #,Status,Qty,Price,Supplier,GRV#, Delivery Time, Drop");
                 dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 dhxDataGridView.setSkin("dhx_skyblue");
-                dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ch");
-                dhxDataGridView.setColSorting("na,str,str,str,str,str,str,date,str");
-                dhxDataGridView.setInitWidths("20,120,120,60,100,220,80,120,60");
-                dhxDataGridView.setColAlign("left,left,left,left,left,left,left,left,center");
+                dhxDataGridView.setColTypes("img,ch,ro,ro,ro,ro,ro,ro,ro,ch");
+                dhxDataGridView.setColSorting("na,str,str,str,str,str,str,str,date,str");
+                dhxDataGridView.setInitWidths("20,60,120,120,60,100,220,80,120,60");
+                dhxDataGridView.setColAlign("left,center,left,left,left,left,left,left,left,center");
+                dhxDataGridView.attachEvent("onCheck", rowChecked);
                 dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
                 dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
                 dhxDataGridView.init();
@@ -161,11 +164,27 @@
         }
 
 
+        function rowChecked(rId,cInd,state) {
+            if(cInd===payDeliveriesCheckBox){
+                payDeliveryNoteTransactions();
+            }else if(cInd===dropDeliveriesCheckBox){
+                dropDeliveryNoteTransactions();
+            }
+        }
+
+        function payDeliveryNoteTransactions(){
+            alert("payDeliveryNoteTransactions");
+        }
+
+        function dropDeliveryNoteTransactions(){
+            alert("dropDeliveryNoteTransactions");
+        }
+
         function dataLoadingStarted(grid_obj) {
         }
 
         function dataLoadingEnded(grid_obj) {
-            grid_obj.groupBy(supplierColumn,["","","","#stat_total","","#title","","",""]);// the grid is grouped by the 4th column, qty
+            grid_obj.groupBy(supplierColumn,["","","","","#stat_total","","#title","","",""]);// the grid is grouped by the 4th column, qty
         }
 
 

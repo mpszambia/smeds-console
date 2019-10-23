@@ -2,6 +2,7 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -31,6 +32,7 @@
     Statement statement = null;
     ResultSet resultSet = null;
 
+
     // define variables from incoming columnValuesArray
     String posStart = "";
     if (request.getParameter("posStart") != null) {
@@ -49,13 +51,12 @@
     try {
 
         connection = DatabaseConnector.getConnection();
-
         String paymentScheduleQuery = "SELECT DISTINCT(l.locationId),o.organizationId, o.`organizationName` AS retailer," +
                 " COUNT(rt.`receiptNumber`) AS tranx, SUM(rt.`transactionTotal`) AS amt " +
                 " FROM retail_transactions rt, locations l, organizations o " +
                 " WHERE rt.`status` = '"+ GlobalTransactionStatus.PENDING.getStatus()+"' " +
                 " AND rt.`locationId` = l.`locationId` " +
-                " AND rt.saleType = 'SCHEME' " +
+                " AND rt.saleType = '"+RetailTransactionType.SCHEME.getType()+"'"+
                 " AND DATE(rt.creationTime) < DATE(NOW()-INTERVAL 1 DAY) " +
                 " AND o.`organizationId` = l.`parentOrganizationId` " ;
 

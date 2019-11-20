@@ -123,10 +123,7 @@
             out.println(units);
             out.println("</cell>");
 
-
-            out.println("<cell>");
-            out.println(creationTime);
-            out.println("</cell>");
+            out.println("<cell>"+0+"</cell>");
 
             out.println("</row>");
         }

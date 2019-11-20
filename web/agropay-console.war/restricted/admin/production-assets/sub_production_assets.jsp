@@ -39,6 +39,8 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
@@ -217,6 +219,7 @@
         return false;
     }
 
+
     function setLastViewedTab(tabbar) {
         //now let's see what the user was looking at last before we set the active
         var activeTab = getCookieData("LastViewedDetailsAndConfigurationsProfileTab");
@@ -234,14 +237,8 @@
         return true;
     }
 
-    function setActiveTabCookie(tabId, lastId) {
-        var cookieEntry = 'LastViewedDetailsAndConfigurationsProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
-        document.cookie = cookieEntry;
-        return true;
-    }
 
-
-    var dhxAssetYeildsGridView;
+    var dhxAssetYieldsGridView;
 
     function setUpAssetViewTab(name, tabbar, assetId) {
 
@@ -255,32 +252,48 @@
         var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetId + "&count=" + displayRows;
 
         if (assetId > 0) {
-            dhxAssetYeildsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
-            dhxAssetYeildsGridView.setHeader("&nbsp;,Name,NRC,Units");
-            dhxAssetYeildsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            dhxAssetYeildsGridView.setSkin("dhx_skyblue");
-            dhxAssetYeildsGridView.setColTypes("img,ro,ro,ro");
-            dhxAssetYeildsGridView.setColSorting("na,str,str,str");
-            dhxAssetYeildsGridView.setInitWidths("20,200,90,100");
-            dhxAssetYeildsGridView.setColAlign("center,left,left,left");
-            dhxAssetYeildsGridView.attachEvent("onRowSelect", doOnRowSelected);
-            dhxAssetYeildsGridView.attachEvent("onXLS", dataLoadingStarted);
-            dhxAssetYeildsGridView.attachEvent("onXLE", dataLoadingEnded);
-            dhxAssetYeildsGridView.init();
-            dhxAssetYeildsGridView.clearAndLoad(dataUrl);
+            dhxAssetYieldsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
+            dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units,Report");
+            dhxAssetYieldsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxAssetYieldsGridView.setSkin("dhx_skyblue");
+            dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro,ch");
+            dhxAssetYieldsGridView.setColSorting("na,str,str,str,str");
+            dhxAssetYieldsGridView.setInitWidths("20,150,90,50,50");
+            dhxAssetYieldsGridView.setColAlign("center,left,left,left,center");
+            dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
+            dhxAssetYieldsGridView.attachEvent("onCheck", subscribeForReport);
+            dhxAssetYieldsGridView.init();
+            dhxAssetYieldsGridView.clearAndLoad(dataUrl);
         }
 
-        function dataLoadingStarted(grid_obj) {
-            //parent.districtLayoutProgressOn();
-        }
 
-        function dataLoadingEnded(grid_obj) {
-            //parent.districtLayoutProgressOff();
-        }
 
-        function doOnRowSelected(rowId) {
-            displayFarmerAssets(rowId, assetId);
-        }
+    }
+
+
+    function doOnRowSelected(rowId) {
+        displayFarmerAssets(rowId, assetId);
+    }
+
+    function subscribeForReport(farmerId){
+
+        var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
+        $.ajax({
+            url: url,
+            method:"POST",
+            data: {assetTypeName:assetTypeName,uom:uom,attributes:attributes},
+            success: function () {
+                parent.loadAssetsGrid();
+                parent.loadNoContext();
+            },
+            error: function () {
+                alert("fail");
+            }
+        });
+
+
 
     }
 
@@ -349,17 +362,6 @@
     }
 
 
-    //Get saved cookies and split by specifc name
-    function getCookieData(name) {
-        var pairs = document.cookie.split("; "),
-            count = pairs.length, parts;
-        while (count--) {
-            parts = pairs[count].split("=");
-            if (parts[0] === name)
-                return parts[1];
-        }
-        return false;
-    }
 
 
     function setLastViewedAttributeAndYieldTabbar(tabbar) {
@@ -407,19 +409,19 @@
     function setupAssetYieldsTab(name, tabbar, assetId) {
         var displayRows = 100;
         var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_yields_grid_data.jsp"/>?assetId=" + assetId + "&count=" + displayRows;
-        dhxAssetYeildsGridView = tabbar.cells(name).attachGrid();
-        dhxAssetYeildsGridView.setHeader("&nbsp;,Asset,Commodity Name,Units,Uom,Yield Date");
-        dhxAssetYeildsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxAssetYeildsGridView.setSkin("dhx_skyblue");
-        dhxAssetYeildsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-        dhxAssetYeildsGridView.setColSorting("na,str,str,str,str,str,date");
-        dhxAssetYeildsGridView.setInitWidths("20,150,150,150,110,110,110");
-        dhxAssetYeildsGridView.setColAlign("center,left,left,left,left,left,left");
-        // dhxAssetYeildsGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxAssetYeildsGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxAssetYeildsGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxAssetYeildsGridView.init();
-        dhxAssetYeildsGridView.clearAndLoad(qString);
+        dhxAssetYieldsGridView = tabbar.cells(name).attachGrid();
+        dhxAssetYieldsGridView.setHeader("&nbsp;,Asset,Commodity Name,Units,Uom,Yield Date");
+        dhxAssetYieldsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxAssetYieldsGridView.setSkin("dhx_skyblue");
+        dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
+        dhxAssetYieldsGridView.setColSorting("na,str,str,str,str,str,date");
+        dhxAssetYieldsGridView.setInitWidths("20,150,150,150,110,110,110");
+        dhxAssetYieldsGridView.setColAlign("center,left,left,left,left,left,left");
+        // dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxAssetYieldsGridView.init();
+        dhxAssetYieldsGridView.clearAndLoad(qString);
     }
 
 

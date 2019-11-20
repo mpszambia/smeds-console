@@ -46,17 +46,16 @@
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a farmer.</b></td>
+                    <td width="100%"><b>Use to view complete details of an asset's farmers.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows beneficiaries registered.</li>
-                            <li> You can sort the beneficiaries using the column header.</li>
-                            <li> A green icon shows you the beneficiary is active.</li>
-                            <li> Select a farmer you would like to view in detail.</li>
-                            <li> Or search for a specific beneficiary using the search field.</li>
+                            <li> The grid shows assets registered against this farmer.</li>
+                            <li> You can sort the assets using the column header.</li>
+                            <li> A green icon shows you the asset is productive.</li>
+                            <li> Select an asset to see registered yields against the asset.</li>
                             <br><br>
                             <br><br>
                         </ul>

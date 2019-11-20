@@ -173,7 +173,7 @@
         dhxAssetYeildsGridView.setColSorting("na,str,str,str,str,str,date");
         dhxAssetYeildsGridView.setInitWidths("20,150,150,150,110,110,110");
         dhxAssetYeildsGridView.setColAlign("center,left,left,left,left,left,left");
-        // dhxAssetYeildsGridView.attachEvent("onRowSelect", doOnRowSelected);
+        // dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxAssetYeildsGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxAssetYeildsGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxAssetYeildsGridView.init();

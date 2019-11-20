@@ -41,10 +41,11 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String farmerAssetsQuery = "";
-        farmerAssetsQuery = "SELECT  distinct(pfa.farmerId),b.nrc,b.lastName,b.firstName, b.gender,b.active,sum(pfa.units) as unitsOwned, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`  " +
+        farmerAssetsQuery = "SELECT  distinct(pfa.farmerId),b.nrc,b.lastName,b.firstName, b.gender,b.active,sum(pfa.units) as unitsOwned, pfa.assetId, pfa.assetReference, pfa.units, pfa.`creationTime`,count(rsx.id) as subscribed  " +
                 " FROM production_assets pfa " +
                 " LEFT JOIN production_assets pa ON pfa.`assetId` = pa.`assetId` " +
                 " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` "+
+                " LEFT JOIN report_subscriptions_xref rsx ON rsx.subscriberId = pfa.`farmerId` "+
                 " WHERE pfa.assetTypeId = "+ assetTypeId;
 
         String fieldValue = request.getParameter("searchField");
@@ -79,6 +80,8 @@
         String assetName,lastName, firstName, nrc, phoneNumber, districtName, gender,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
+        int subscribed = 0;
+        int checked = 0;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
@@ -88,6 +91,7 @@
             firstName = resultSet.getString("firstName");
             assetName = resultSet.getString("assetReference");
             gender = resultSet.getString("gender");
+            subscribed = resultSet.getInt("subscribed");
             nrc = resultSet.getString("nrc");
             active = resultSet.getBoolean("active");
 
@@ -102,6 +106,13 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
+
+            if(subscribed > 0){
+                checked = 1;
+            }else{
+                checked = 0;
+            }
+
             String fullName =  firstName +" "+lastName;
 
             out.println("<row id='" + farmerId + "'>");
@@ -123,7 +134,7 @@
             out.println(units);
             out.println("</cell>");
 
-            out.println("<cell>"+0+"</cell>");
+            out.println("<cell>"+checked+"</cell>");
 
             out.println("</row>");
         }

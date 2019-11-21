@@ -43,11 +43,11 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoGroupQuery = "";
-        saccoGroupQuery = "SELECT CONCAT(sm.first_name,' ',sm.last_name) AS fullName,sm.nrc_number,st.attendance_id,sm.beneficiary_id,sms.creation_time, sms.end_time\n" +
+        saccoGroupQuery = "SELECT CONCAT(sm.firstName,' ',sm.lastName) AS fullName,sm.nrcNumber,st.attendanceId,sm.beneficiaryId,sms.creationTime, sms.endTime\n" +
                 "FROM sacco_members sm \n" +
-                "LEFT JOIN sacco_attendance st ON  st.beneficiary_id = sm.beneficiary_id\n" +
-                "LEFT JOIN sacco_meetings sms ON  sms.meeting_id = st.meeting_id\n" +
-                "WHERE st.beneficiary_id = "+beneficiary_id+" AND sm.group_id ="+groupId;
+                "LEFT JOIN sacco_attendance st ON  st.beneficiaryId = sm.beneficiaryId\n" +
+                "LEFT JOIN sacco_meetings sms ON  sms.meetingId = st.meetingId\n" +
+                "WHERE st.beneficiaryId = "+beneficiary_id+" AND sm.groupId ="+groupId;
 
 
 
@@ -72,7 +72,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(saccoGroupQuery);
 
-        String attendance_id,fullName,nrc_number,end_time,creation_time;
+        String attendanceId,fullName,nrcNumber,endTime,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -81,11 +81,11 @@
         while (resultSet.next()) {
 
 
-            attendance_id = resultSet.getString("attendance_id");
+            attendanceId = resultSet.getString("attendanceId");
             fullName = resultSet.getString("fullName");
-            nrc_number = resultSet.getString("nrc_number");
-            creation_time = dateFormat.format(resultSet.getDate("creation_time"));
-            end_time = dateFormat.format(resultSet.getDate("end_time"));
+            nrcNumber = resultSet.getString("nrcNumber");
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
+            endTime = dateFormat.format(resultSet.getDate("endTime"));
 
 
 
@@ -95,7 +95,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + attendance_id + "'>");
+            out.println("<row id='" + attendanceId + "'>");
 
             out.println("<cell>");
             out.println(img);
@@ -107,18 +107,18 @@
 
 
             out.println("<cell>");
-            out.println(nrc_number);
+            out.println(nrcNumber);
             out.println("</cell>");
 
 
 
             out.println("<cell>");
-            out.println(creation_time);
+            out.println(creationTime);
             out.println("</cell>");
 
 
             out.println("<cell>");
-            out.println(end_time);
+            out.println(endTime);
             out.println("</cell>");
 
             out.println("</row>");

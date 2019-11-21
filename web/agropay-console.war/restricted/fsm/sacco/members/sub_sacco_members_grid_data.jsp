@@ -42,7 +42,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoGroupQuery = "";
-        saccoGroupQuery = "SELECT * FROM sacco_members where group_id = " +groupId;
+        saccoGroupQuery = "SELECT * FROM sacco_members where groupId = " +groupId;
 
 
 
@@ -67,7 +67,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(saccoGroupQuery);
 
-        String gender,beneficiary_id,first_name,last_name,middle_name,nrc_number,end_time,date_of_birth,creation_time;
+        String gender,beneficiaryId,firstName,lastName,middle_name,nrcNumber,endTime,dob,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -76,11 +76,11 @@
         while (resultSet.next()) {
 
 
-            beneficiary_id = resultSet.getString("beneficiary_id");
-            first_name = resultSet.getString("first_name");
-            last_name = resultSet.getString("last_name");
-            nrc_number = resultSet.getString("nrc_number");
-            creation_time = dateFormat.format(resultSet.getDate("creation_time"));
+            beneficiaryId = resultSet.getString("beneficiaryId");
+            firstName = resultSet.getString("firstName");
+            lastName = resultSet.getString("lastName");
+            nrcNumber = resultSet.getString("nrcNumber");
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
 
 
 
@@ -90,32 +90,26 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + beneficiary_id + "'>");
+            out.println("<row id='" + beneficiaryId + "'>");
 
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(first_name);
+            out.println(firstName);
             out.println("</cell>");
 
-
             out.println("<cell>");
-            out.println(last_name);
+            out.println(lastName);
             out.println("</cell>");
 
-
-
             out.println("<cell>");
-            out.println(nrc_number);
+            out.println(nrcNumber);
             out.println("</cell>");
 
-
-
-
             out.println("<cell>");
-            out.println(creation_time);
+            out.println(creationTime);
             out.println("</cell>");
 
             out.println("</row>");

@@ -66,7 +66,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(saccoGroupQuery);
 
-        String group_name,group_id, creation_time;
+        String groupName,groupId, creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -74,9 +74,9 @@
         while (resultSet.next()) {
 
 
-            group_name = resultSet.getString("group_name");
-            group_id = resultSet.getString("group_id");
-            creation_time = dateFormat.format(resultSet.getDate("creation_time"));
+            groupName = resultSet.getString("groupName");
+            groupId = resultSet.getString("groupId");
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
 
 
 
@@ -86,19 +86,19 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + group_id + "'>");
+            out.println("<row id='" + groupId + "'>");
 
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(group_name);
+            out.println(groupName);
             out.println("</cell>");
 
 
             out.println("<cell>");
-            out.println(creation_time);
+            out.println(creationTime);
             out.println("</cell>");
 
             out.println("</row>");

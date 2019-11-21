@@ -42,10 +42,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoSharePurchaseQuery = "";
-        saccoSharePurchaseQuery = "SELECT CONCAT(sm.first_name,' ',sm.last_name) AS fullName,slr.loanrepayment_id,sm.beneficiary_id, slr.repayment_date,slr.amount,slr.duration,slr.interest, slr.loan_type,slr.creation_time " +
+        saccoSharePurchaseQuery = "SELECT CONCAT(sm.firstName,' ',sm.lastName) AS fullName,slr.loanRepaymentId,sm.beneficiaryId, slr.repaymentDate,slr.amount,slr.duration,slr.interest, slr.loanType,slr.creationTime " +
                 "FROM sacco_members sm " +
-                "LEFT JOIN sacco_loan_repayment slr ON  sm.beneficiary_id = slr.beneficiary_id " +
-                "WHERE slr.beneficiary_id = "+ beneficiaryId;
+                "LEFT JOIN sacco_loan_repayment slr ON  sm.beneficiaryId = slr.beneficiaryId " +
+                "WHERE slr.beneficiaryId = "+ beneficiaryId;
 
 
 
@@ -69,7 +69,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(saccoSharePurchaseQuery);
 
-        String fullName,loanrepayment_id,loan_type,amount,interest,duration,repayment_date,creation_time;
+        String fullName,loanRepaymentId,loanType,amount,interest,duration,repaymentDate,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -78,14 +78,14 @@
         while (resultSet.next()) {
 
 
-            loanrepayment_id = resultSet.getString("loanrepayment_id");
+            loanRepaymentId = resultSet.getString("loanRepaymentId");
             fullName = resultSet.getString("fullName");
-            loan_type = resultSet.getString("loan_type");
+            loanType = resultSet.getString("loanType");
             amount = resultSet.getString("amount");
             interest = resultSet.getString("interest");
             duration = resultSet.getString("duration");
-            repayment_date = dateFormat.format(resultSet.getDate("repayment_date"));
-            creation_time = dateFormat.format(resultSet.getDate("creation_time"));
+            repaymentDate = dateFormat.format(resultSet.getDate("repaymentDate"));
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
 
 
             if (active) {
@@ -94,7 +94,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + loanrepayment_id + "'>");
+            out.println("<row id='" + loanRepaymentId + "'>");
 
             out.println("<cell>");
             out.println(img);
@@ -105,7 +105,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(loan_type);
+            out.println(loanType);
             out.println("</cell>");
 
             out.println("<cell>");
@@ -121,7 +121,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(creation_time);
+            out.println(creationTime);
             out.println("</cell>");
 
             out.println("</row>");

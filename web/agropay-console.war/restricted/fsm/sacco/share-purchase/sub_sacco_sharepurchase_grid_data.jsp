@@ -43,10 +43,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoSharePurchaseQuery = "";
-        saccoSharePurchaseQuery = "SELECT CONCAT(sm.first_name,' ',sm.last_name) AS fullName,ssp.sharepurchase_id,sm.beneficiary_id, ssp.share, ssp.sharevalue,ssp.creation_time " +
+        saccoSharePurchaseQuery = "SELECT CONCAT(sm.firstName,' ',sm.lastName) AS fullName,ssp.sharePurchaseId,sm.beneficiaryId, ssp.share, ssp.shareValue,ssp.creationTime " +
                           "FROM sacco_members sm " +
-                          "LEFT JOIN sacco_sharepurchase ssp ON  sm.beneficiary_id = ssp.beneficiary_id " +
-                          "WHERE sm.beneficiary_id = "+ beneficiaryId;
+                          "LEFT JOIN sacco_sharepurchase ssp ON  sm.beneficiaryId = ssp.beneficiaryId " +
+                          "WHERE sm.beneficiaryId = "+ beneficiaryId;
 
 
 
@@ -70,7 +70,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(saccoSharePurchaseQuery);
 
-        String fullName,sharepurchase_id,sharevalue,share,creation_time;
+        String fullName,sharePurchaseId,shareValue,share,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -79,11 +79,11 @@
         while (resultSet.next()) {
 
 
-            sharepurchase_id = resultSet.getString("sharepurchase_id");
+            sharePurchaseId = resultSet.getString("sharePurchaseId");
             fullName = resultSet.getString("fullName");
-            sharevalue = resultSet.getString("sharevalue");
+            shareValue = resultSet.getString("shareValue");
             share = resultSet.getString("share");
-            creation_time = dateFormat.format(resultSet.getDate("creation_time"));
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
 
 
             if (active) {
@@ -92,7 +92,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + sharepurchase_id + "'>");
+            out.println("<row id='" + sharePurchaseId + "'>");
 
             out.println("<cell>");
             out.println(img);
@@ -103,7 +103,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(sharevalue);
+            out.println(shareValue);
             out.println("</cell>");
 
             out.println("<cell>");
@@ -111,7 +111,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(creation_time);
+            out.println(creationTime);
             out.println("</cell>");
 
             out.println("</row>");

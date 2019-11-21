@@ -42,7 +42,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoGroupQuery = "";
-        saccoGroupQuery = "SELECT * FROM sacco_meetings where group_id = " + groupId;
+        saccoGroupQuery = "SELECT * FROM sacco_meetings where groupId = " + groupId;
 
 
 
@@ -67,7 +67,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(saccoGroupQuery);
 
-        String meeting_id,end_time, creation_time;
+        String meetingId,endTime, creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
         String img = null;
@@ -76,9 +76,9 @@
         while (resultSet.next()) {
 
 
-            meeting_id = resultSet.getString("meeting_id");
-            creation_time = dateFormat.format(resultSet.getDate("creation_time"));
-            end_time = dateFormat.format(resultSet.getDate("end_time"));
+            meetingId = resultSet.getString("meetingId");
+            creationTime = dateFormat.format(resultSet.getDate("creationTime"));
+            endTime = dateFormat.format(resultSet.getDate("endTime"));
 
 
 
@@ -88,19 +88,19 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + meeting_id + "'>");
+            out.println("<row id='" + meetingId + "'>");
 
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(end_time);
+            out.println(endTime);
             out.println("</cell>");
 
 
             out.println("<cell>");
-            out.println(creation_time);
+            out.println(creationTime);
             out.println("</cell>");
 
             out.println("</row>");

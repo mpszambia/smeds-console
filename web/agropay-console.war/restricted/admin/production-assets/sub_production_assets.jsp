@@ -270,7 +270,6 @@
             dhxAssetYieldsGridView.init();
             dhxAssetYieldsGridView.clearAndLoad(dataUrl);
         }
-
     }
 
 
@@ -279,7 +278,7 @@
     }
 
     function subscribeForReport(farmerId){
-
+alert("here to do nothing!!");
         var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
         $.ajax({
             url: url,
@@ -332,9 +331,11 @@
             dhxFarmerAssetsGridView.clearAndLoad(qString);
         }
 
+        function doOnRowSelected(rowId, cellInd) {
+            setupAssetAttributes(rowId);
+        }
 
     }
-
 
 
     //Tabber Asset Attribute tabs

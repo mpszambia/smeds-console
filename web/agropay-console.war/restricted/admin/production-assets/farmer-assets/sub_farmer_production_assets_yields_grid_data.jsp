@@ -26,8 +26,9 @@
     Statement statement = null;
     ResultSet resultSet = null;
 
-    String assetId = request.getParameter("assetId");
 
+
+    String assetId = request.getParameter("assetId");
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -46,14 +47,13 @@
                 " FROM production_asset_yields pay "+
                 " LEFT JOIN production_assets pa ON pay.assetId = pa.assetId "+
                 " LEFT JOIN commodities c ON c.commodityId = pay.commodityId "+
-                " WHERE pay.assetId = "+ assetId+" ORDER BY yieldDate DESC";
-
+                " WHERE pay.assetId = " + assetId ;
 
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE (NRC like '%" + fieldValue + "%' OR firstName like '%"+fieldValue+"%' OR lastName like '%"+fieldValue+"%' )";
+            String fieldConstraint = " WHERE (commodityName like '%" + fieldValue + "%' OR assetReference like '%"+fieldValue+"%' OR yieldDate like '%"+fieldValue+"%' )";
             farmerAssetsQuery += fieldConstraint;
         }
 
@@ -73,8 +73,11 @@
             resultSet.close();
         }
 
+        farmerAssetsQuery += " ORDER BY yieldDate DESC ";
+        //System.out.println("comefind" +farmerAssetsQuery);
         //and limit statements
         statement = connection.createStatement();
+
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long farmerId;
         double units;
@@ -149,6 +152,7 @@
         }
 
     }
+
 
 
 %>

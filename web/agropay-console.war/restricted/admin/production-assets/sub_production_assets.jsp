@@ -54,6 +54,29 @@
     var harvestedGridUrl = '<c:url value="sub_production_assets_grid.jsp"/>';
 
 
+    //pop up window
+    var dhxWins;
+    function launchDHXWindow(w, h, srcURL, resizable, title) {
+        dhxWins = new dhtmlXWindows();
+        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+        dhtmlxWin.attachURL(srcURL);
+        dhtmlxWin.setText(title);
+        dhtmlxWin.button("park").hide();
+        dhtmlxWin.centerOnScreen();
+        dhtmlxWin.isMovable();
+        dhtmlxWin.denyMove();
+        if (resizable)
+            dhtmlxWin.allowResize();
+        else
+            dhtmlxWin.denyResize();
+    }
+
+    function closeWindow(){
+        dhtmlxWin.close();
+    }
+
+
+
     function setupLayout() {
         setupInnerLayout();
     }
@@ -246,11 +269,12 @@
         selectAssetTypeID = assetTypeId;
 
         viewAssetTypeFarmerTab = tabbar.cells(name).attachLayout("2U");
-        viewAssetTypeFarmerTab.cells("a").setWidth(440);
+        viewAssetTypeFarmerTab.cells("a").setWidth(400);
         viewAssetTypeFarmerTab.cells("a").hideHeader();
         viewAssetTypeFarmerTab.cells("b").hideHeader();
         viewAssetTypeFarmerTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
         viewAssetTypeFarmerTab.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+
         var displayRows = 100;
         var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetTypeId + "&count=" + displayRows;
 
@@ -266,7 +290,7 @@
             dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
             dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
-            dhxAssetYieldsGridView.attachEvent("onCheck", subscribeForReport);
+            dhxAssetYieldsGridView.attachEvent("onCheckBox", subscribeForReport);
             dhxAssetYieldsGridView.init();
             dhxAssetYieldsGridView.clearAndLoad(dataUrl);
         }
@@ -278,7 +302,8 @@
     }
 
     function subscribeForReport(farmerId){
-alert("here to do nothing!!");
+        // var farmerID = farmerId;
+        <%--launchDHXWindow(400, 250, '<c:url value="addFarmerReportEmailAddress.jsp"/>?farmerId='+farmerID+'', 0, 'Add Farmer Report Email Address');--%>
         var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
         $.ajax({
             url: url,
@@ -307,7 +332,7 @@ alert("here to do nothing!!");
         dhxFarmerAssetsView.cells("a").hideHeader();
         dhxFarmerAssetsView.cells("b").hideHeader();
         dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-        dhxFarmerAssetsView.cells("b").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxFarmerAssetsView.cells("b").attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId="+farmerId);
 
 
         var displayRows = 100;
@@ -402,16 +427,16 @@ alert("here to do nothing!!");
 
     function setupAssetYieldsTab(name, tabbar, assetId) {
         var displayRows = 100;
-        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_yields_grid_data.jsp"/>?assetId=" + assetId + "&count=" + displayRows;
+        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_yields_grid_data.jsp"/>?assetId="+assetId;
         dhxAssetYieldsGridView = tabbar.cells(name).attachGrid();
-        dhxAssetYieldsGridView.setHeader("&nbsp;,Asset,Commodity Name,Units,Uom,Yield Date");
+        dhxAssetYieldsGridView.setHeader("&nbsp;,Asset,Commodity Name,Units,Uom,Yield Date,Edit Mail");
         dhxAssetYieldsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxAssetYieldsGridView.setSkin("dhx_skyblue");
         dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
         dhxAssetYieldsGridView.setColSorting("na,str,str,str,str,str,date");
         dhxAssetYieldsGridView.setInitWidths("20,150,150,150,110,110,110");
         dhxAssetYieldsGridView.setColAlign("center,left,left,left,left,left,left");
-        // dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxAssetYieldsGridView.init();

@@ -71,7 +71,6 @@
 
     function doOnRowSelected(rowId, cellInd) {
         parent.displayFarmerAssets(rowId);
-
     }
 
     function setupDisplayInnerLayout(rowId) {

@@ -71,11 +71,6 @@
             dhtmlxWin.denyResize();
     }
 
-    function closeWindow(){
-        dhtmlxWin.close();
-    }
-
-
 
     function setupLayout() {
         setupInnerLayout();
@@ -262,11 +257,11 @@
 
 
     var dhxAssetYieldsGridView;
-    var selectAssetTypeID;
+    var selectedAssetTypeID;
 
     function setUpAssetViewTab(name, tabbar, assetTypeId) {
 
-        selectAssetTypeID = assetTypeId;
+        selectedAssetTypeID = assetTypeId;
 
         viewAssetTypeFarmerTab = tabbar.cells(name).attachLayout("2U");
         viewAssetTypeFarmerTab.cells("a").setWidth(400);
@@ -296,44 +291,51 @@
         }
     }
 
-
+    var checkBoxColumn = 4;
     function doOnRowSelected(rowId) {
-        displayFarmerAssets(rowId, selectAssetTypeID);
+        var checked = dhxAssetYieldsGridView.cells(rowId,checkBoxColumn).isChecked();
+        displayFarmerAssets(rowId, selectedAssetTypeID,checked);
     }
 
     function subscribeForReport(farmerId){
-        // var farmerID = farmerId;
-        <%--launchDHXWindow(400, 250, '<c:url value="addFarmerReportEmailAddress.jsp"/>?farmerId='+farmerID+'', 0, 'Add Farmer Report Email Address');--%>
         var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
         $.ajax({
             url: url,
             method:"GET",
             data: {farmerId:farmerId},
             success: function () {
-                if(selectAssetTypeID) {
-                    displayFarmerAssets(farmerId, selectAssetTypeID);
+                if(selectedAssetTypeID) {
+                    displayFarmerAssets(farmerId, selectedAssetTypeID,true);
                 }
             },
             error: function () {
                 alert("fail");
             }
         });
-        
     }
 
 
 
     var dhxFarmerAssetsGridView, dhxFarmerAssetsView;
 
-    function displayFarmerAssets(farmerId, assetTypeID) {
-        selectAssetTypeID = assetTypeID;
+    function displayFarmerAssets(farmerId, assetTypeID, reportSubscribed) {
+
+        if(assetTypeID) {
+            selectedAssetTypeID = assetTypeID;
+        }
+        if(!reportSubscribed){
+            reportSubscribed = false;
+        }
         dhxFarmerAssetsView = viewAssetTypeFarmerTab.cells("b").attachLayout("2E");
         dhxFarmerAssetsView.cells("a").setWidth(440);
         dhxFarmerAssetsView.cells("a").hideHeader();
         dhxFarmerAssetsView.cells("b").hideHeader();
         dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-        dhxFarmerAssetsView.cells("b").attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId="+farmerId);
-
+        if(reportSubscribed) {
+            dhxFarmerAssetsView.cells("b").attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId=" + farmerId);
+        }else{
+            dhxFarmerAssetsView.cells("b").attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+        }
 
         var displayRows = 100;
         var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_grid_data.jsp"/>?assetTypeID=" + assetTypeID + "&farmerId=" + farmerId + "&count=" + displayRows;
@@ -453,8 +455,6 @@
     }
 
     //end of Tabber Asset Attribute
-
-
     function setUpAssetEditTab(name, tabbar, assetId) {
         assetView = tabbar.cells(name).attachLayout("1C");
         assetViewCell = assetView.cells('a');

@@ -144,8 +144,6 @@
         var farmerId = document.getElementById("farmerId").value;
         var recipientEmails = primaryEmailAddress+","+secondaryEmailAddress+","+tertiaryEmailAddress;
 
-        //alert("farmerId ="+farmerId+"\n email ="+recipientEmails);
-
         var formData = new FormData();
 
         formData.append('farmerId', farmerId);
@@ -206,11 +204,11 @@
 
     function onButtonClick(buttonId)
     {
-        if (buttonId == 'btnSave')
+        if (buttonId === 'btnSave')
         {
             ProcessForm();
         }
-        else if (buttonId == 'btnCancel')
+        else if (buttonId === 'btnCancel')
         {
             parent.closeWindow();
         }

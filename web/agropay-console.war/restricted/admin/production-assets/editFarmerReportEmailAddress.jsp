@@ -49,11 +49,23 @@
                             <c:set var = "farmerId" value = "${param.farmerId}"/>
 
                             <sql:query var="editData" >
-                                SELECT
-                                SUBSTRING_INDEX(recipientEmails, ',', 1) AS pri,
+                                SELECT  pri,
+                                CASE
+                                WHEN sec = pri THEN NULL
+                                ELSE sec
+                                END AS sec,
+                                CASE
+                                WHEN ter = pri THEN NULL
+                                WHEN ter = sec THEN NULL
+                                ELSE ter
+                                END AS ter
+                                FROM  (
+                                SELECT  SUBSTRING_INDEX(recipientEmails, ',', 1) AS pri,
                                 SUBSTRING_INDEX(SUBSTRING_INDEX(recipientEmails, ',', 2), ',', -1) AS sec,
                                 SUBSTRING_INDEX(SUBSTRING_INDEX(recipientEmails, ',', 3), ',', -1) AS ter
-                                FROM report_subscriptions_xref WHERE subscriberId = ?;
+                                FROM  report_subscriptions_xref
+                                WHERE subscriberId = ?
+                                ) a;
                                 <sql:param value = "${farmerId}" />
                             </sql:query>
 

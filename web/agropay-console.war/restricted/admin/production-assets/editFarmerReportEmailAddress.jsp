@@ -154,8 +154,24 @@
         var tertiaryEmailAddress = document.getElementById("tertiaryEmailAddress").value;
 
         var farmerId = document.getElementById("farmerId").value;
-        var recipientEmails = primaryEmailAddress+","+secondaryEmailAddress+","+tertiaryEmailAddress;
 
+        if(primaryEmailAddress.toString() === "" && primaryEmailAddress == null ){
+            //
+        }
+
+        if(secondaryEmailAddress.toString() !== "" && secondaryEmailAddress != null ){
+            secondaryEmailAddress = ","+secondaryEmailAddress;
+        } else {
+            secondaryEmailAddress = "";
+        }
+
+        if(tertiaryEmailAddress.toString() !== "" && tertiaryEmailAddress != null ){
+            tertiaryEmailAddress = ","+tertiaryEmailAddress;
+        } else {
+            tertiaryEmailAddress = "";
+        }
+
+        var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
         var formData = new FormData();
 
         formData.append('farmerId', farmerId);

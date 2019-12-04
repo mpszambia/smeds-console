@@ -232,12 +232,10 @@
 
     function onButtonClick(buttonId)
     {
-        if (buttonId === 'btnSave')
-        {
+        if (buttonId === 'btnSave') {
             ProcessForm();
         }
-        else if (buttonId === 'btnCancel')
-        {
+        else if (buttonId === 'btnCancel'){
             parent.closeWindow();
         }
     }

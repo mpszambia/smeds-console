@@ -26,7 +26,7 @@
         String recipientEmails = request.getParameter("recipientEmails");
 
         RestResponse<Long> creationResponse = null;
-        creationResponse = reportResource.subscribeToReport(farmerId, UserType.FARMER,reportId);
+        creationResponse = reportResource.subscribeToReport(farmerId, UserType.FARMER,recipientEmails,reportId);
         if(creationResponse!=null) {
             if (creationResponse.isSuccess()) {
                 //create a new entry business link entry

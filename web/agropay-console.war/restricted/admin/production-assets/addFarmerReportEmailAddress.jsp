@@ -128,31 +128,27 @@
         var farmerId = document.getElementById("farmerId").value;
 
         // validation if field is empty do not add the comma
-        if(primaryEmailAddress.toString() === "" && primaryEmailAddress == null ){
+        if(primaryEmailAddress.toString() === "" ){
         }
 
-        if(secondaryEmailAddress.toString() !== "" && secondaryEmailAddress != null ){
+        if(secondaryEmailAddress.toString() !== "" ){
             secondaryEmailAddress = ","+secondaryEmailAddress;
         } else {
             secondaryEmailAddress = "";
         }
 
-        if(tertiaryEmailAddress.toString() !== "" && tertiaryEmailAddress != null ){
+        if(tertiaryEmailAddress.toString() !== "" ){
             tertiaryEmailAddress = ","+tertiaryEmailAddress;
         } else {
             tertiaryEmailAddress = "";
         }
 
         var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
-        //alert(recipientEmails);
         var formData = new FormData();
-
         formData.append('farmerId', farmerId);
         formData.append('recipientEmails', recipientEmails);
 
         var saveFarmerReportEmailAddressUrl = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
-
-
         // Use `jQuery.ajax` method
         $.ajax({
             url: saveFarmerReportEmailAddressUrl,

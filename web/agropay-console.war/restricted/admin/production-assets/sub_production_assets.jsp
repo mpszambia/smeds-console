@@ -298,20 +298,8 @@
     }
 
     function subscribeForReport(farmerId){
-        var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
-        $.ajax({
-            url: url,
-            method:"GET",
-            data: {farmerId:farmerId},
-            success: function () {
-                if(selectedAssetTypeID) {
-                    displayFarmerAssets(farmerId, selectedAssetTypeID,true);
-                }
-            },
-            error: function () {
-                alert("fail");
-            }
-        });
+        var farmerID = farmerId;
+        launchDHXWindow(450, 250, '<c:url value="addFarmerReportEmailAddress.jsp"/>?farmerId='+farmerID+'&selectedAssetTypeID='+selectedAssetTypeID+'', 0, 'Add Farmer Report Email Address');
     }
 
 

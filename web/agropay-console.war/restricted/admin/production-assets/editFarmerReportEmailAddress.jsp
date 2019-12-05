@@ -155,23 +155,29 @@
 
         var farmerId = document.getElementById("farmerId").value;
 
-        if(primaryEmailAddress.toString() === "" && primaryEmailAddress == null ){
-            //
+        // validation if field is empty do not add the comma
+        if(primaryEmailAddress.toString() === "" ){
+            alert('Please Fill In Email Field(s)');
+            return false;
         }
 
-        if(secondaryEmailAddress.toString() !== "" && secondaryEmailAddress != null ){
+        if(secondaryEmailAddress.toString() !== "" ){
             secondaryEmailAddress = ","+secondaryEmailAddress;
         } else {
             secondaryEmailAddress = "";
         }
 
-        if(tertiaryEmailAddress.toString() !== "" && tertiaryEmailAddress != null ){
+        if(tertiaryEmailAddress.toString() !== "" ){
             tertiaryEmailAddress = ","+tertiaryEmailAddress;
         } else {
             tertiaryEmailAddress = "";
         }
 
+
+
         var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
+
+        //var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
         var formData = new FormData();
 
         formData.append('farmerId', farmerId);

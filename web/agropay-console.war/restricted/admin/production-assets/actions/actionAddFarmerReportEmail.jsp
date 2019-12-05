@@ -15,6 +15,7 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <util:noCache/>
 <%
+    System.out.println("settag");
     String output = "-4|Unknown error.";
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
@@ -24,7 +25,7 @@
 
         Long farmerId = Long.valueOf(request.getParameter("farmerId"));
         String recipientEmails = request.getParameter("recipientEmails");
-
+        //System.out.println("farmerId="+farmerId+"|recipientEmails="+recipientEmails);
         RestResponse<Long> creationResponse = null;
         creationResponse = reportResource.subscribeToReport(farmerId, UserType.FARMER,recipientEmails,reportId);
         if(creationResponse!=null) {

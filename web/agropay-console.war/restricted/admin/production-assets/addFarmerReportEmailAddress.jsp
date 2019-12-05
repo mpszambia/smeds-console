@@ -24,6 +24,7 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
 
     <script language="javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <script language="javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
 
@@ -64,7 +65,8 @@
                                         id="primaryEmailAddress"
                                         name="primaryEmailAddress"
                                         size="40"
-                                        value="" />
+                                        value=""
+                                        required="required"/>
 
 
                             </td>
@@ -126,9 +128,12 @@
         var tertiaryEmailAddress = document.getElementById("tertiaryEmailAddress").value;
 
         var farmerId = document.getElementById("farmerId").value;
+        var selectedAssetTypeID = document.getElementById("selectedAssetTypeID").value;
 
         // validation if field is empty do not add the comma
         if(primaryEmailAddress.toString() === "" ){
+            alert('Please Fill In Email Field(s)');
+            return false;
         }
 
         if(secondaryEmailAddress.toString() !== "" ){
@@ -137,6 +142,8 @@
             secondaryEmailAddress = "";
         }
 
+
+
         if(tertiaryEmailAddress.toString() !== "" ){
             tertiaryEmailAddress = ","+tertiaryEmailAddress;
         } else {
@@ -144,55 +151,29 @@
         }
 
         var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
-        var formData = new FormData();
-        formData.append('farmerId', farmerId);
-        formData.append('recipientEmails', recipientEmails);
+        //alert("farmerId="+farmerId+"|recipientEmails="+recipientEmails+"|selectedAssetTypeID ="+selectedAssetTypeID);
 
-        var saveFarmerReportEmailAddressUrl = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
-        // Use `jQuery.ajax` method
+        var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
         $.ajax({
-            url: saveFarmerReportEmailAddressUrl,
-            method: "POST",
-            enctype: 'multipart/form-data',
-            data: formData,
-            processData: false,
-            contentType: false,
+            url: url,
+            method:"GET",
+            data: {farmerId:farmerId,recipientEmails:recipientEmails},
             success: function () {
-                //success
-                subscribeFarmerEmail();
+                //pass
+                //alert("passed")
+                if(selectedAssetTypeID) {
+                    parent.displayFarmerAssets(farmerId, selectedAssetTypeID,true);
+                }
+                closeWindow();
             },
             error: function () {
-                //fail
                 alert("fail");
-
             }
         });
-
 
     }
 
 
-function subscribeFarmerEmail() {
-
-    var farmerId = document.getElementById("farmerId").value;
-    var selectedAssetTypeID = document.getElementById("selectedAssetTypeID").value;
-
-    var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
-    $.ajax({
-        url: url,
-        method:"GET",
-        data: {farmerId:farmerId},
-        success: function () {
-            if(selectedAssetTypeID) {
-                parent.displayFarmerAssets(farmerId, selectedAssetTypeID,true);
-            }
-        },
-        error: function () {
-            alert("fail");
-        }
-    });
-
-}
 
 
 

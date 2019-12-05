@@ -155,7 +155,7 @@
             data: {farmerId:farmerId,recipientEmails:recipientEmails},
             success: function () {
                 //pass
-                alert("passed")
+                //alert("passed")
                 if(selectedAssetTypeID) {
                     parent.displayFarmerAssets(farmerId, selectedAssetTypeID,true);
                 }

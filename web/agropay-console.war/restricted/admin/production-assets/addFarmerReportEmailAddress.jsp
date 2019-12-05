@@ -65,7 +65,8 @@
                                         id="primaryEmailAddress"
                                         name="primaryEmailAddress"
                                         size="40"
-                                        value="" />
+                                        value=""
+                                        required="required"/>
 
 
                             </td>
@@ -131,6 +132,8 @@
 
         // validation if field is empty do not add the comma
         if(primaryEmailAddress.toString() === "" ){
+            alert('Please Fill In Email Field(s)');
+            return false;
         }
 
         if(secondaryEmailAddress.toString() !== "" ){
@@ -159,6 +162,7 @@
                 if(selectedAssetTypeID) {
                     parent.displayFarmerAssets(farmerId, selectedAssetTypeID,true);
                 }
+                closeWindow();
             },
             error: function () {
                 alert("fail");

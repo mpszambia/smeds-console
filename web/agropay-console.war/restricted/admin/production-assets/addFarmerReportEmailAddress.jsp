@@ -159,7 +159,7 @@
             contentType: false,
             success: function () {
                 //success
-                subscribFarmerEmail();
+                subscribeFarmerEmail();
             },
             error: function () {
                 //fail
@@ -172,12 +172,10 @@
     }
 
 
-function subscribFarmerEmail() {
+function subscribeFarmerEmail() {
 
     var farmerId = document.getElementById("farmerId").value;
     var selectedAssetTypeID = document.getElementById("selectedAssetTypeID").value;
-
-    //alert("farmerId ="+farmerId+"selectedAssetTypeID="+selectedAssetTypeID);
 
     var url = "<c:url value="actions/actionSubscribeToReport.jsp"/>";
     $.ajax({

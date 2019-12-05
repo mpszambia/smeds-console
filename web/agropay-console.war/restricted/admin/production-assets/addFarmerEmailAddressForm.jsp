@@ -36,7 +36,6 @@
       topmargin="0"
       marginwidth="0" marginheight="0">
 <form action="#" method="post"id="form1" name="form1">
-    <sql:setDataSource dataSource="jdbc/ads"/>
     <%--Setup toolbar container--%>
     <div id="toolBarObj"></div>
     <%-- End toolbar container--%>
@@ -55,6 +54,7 @@
                             </td>
 
                             <td width="68%">
+                                <input type="hidden" id="subscribe" name="subscribe" value="${param.subscribe}">
                                 <input type="hidden" id="farmerId" name="farmerId" value="${param.farmerId}">
                                 <input type="hidden" id="selectedAssetTypeID" name="selectedAssetTypeID" value="${param.selectedAssetTypeID}">
                                 <input
@@ -123,10 +123,12 @@
 
     function ProcessForm(){
 
+
         var primaryEmailAddress = document.getElementById("primaryEmailAddress").value;
         var secondaryEmailAddress = document.getElementById("secondaryEmailAddress").value;
         var tertiaryEmailAddress = document.getElementById("tertiaryEmailAddress").value;
 
+        var subscribe = document.getElementById("subscribe").value;
         var farmerId = document.getElementById("farmerId").value;
         var selectedAssetTypeID = document.getElementById("selectedAssetTypeID").value;
 
@@ -142,8 +144,6 @@
             secondaryEmailAddress = "";
         }
 
-
-
         if(tertiaryEmailAddress.toString() !== "" ){
             tertiaryEmailAddress = ","+tertiaryEmailAddress;
         } else {
@@ -151,16 +151,13 @@
         }
 
         var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
-        //alert("farmerId="+farmerId+"|recipientEmails="+recipientEmails+"|selectedAssetTypeID ="+selectedAssetTypeID);
-
         var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
         $.ajax({
             url: url,
             method:"GET",
-            data: {farmerId:farmerId,recipientEmails:recipientEmails},
+            data: {farmerId:farmerId,recipientEmails:recipientEmails,subscribe:subscribe},
             success: function () {
                 //pass
-                //alert("passed")
                 if(selectedAssetTypeID) {
                     parent.displayFarmerAssets(farmerId, selectedAssetTypeID,true);
                 }

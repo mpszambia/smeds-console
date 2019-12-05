@@ -15,7 +15,7 @@
 <%@ taglib prefix="util" uri="mps-util" %>
 <util:noCache/>
 <%
-    System.out.println("settag");
+
     String output = "-4|Unknown error.";
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
@@ -23,19 +23,30 @@
 
         Long reportId = 1L;
 
+        boolean subscribe = Boolean.parseBoolean(request.getParameter("subscribe"));
         Long farmerId = Long.valueOf(request.getParameter("farmerId"));
-        String recipientEmails = request.getParameter("recipientEmails");
-        //System.out.println("farmerId="+farmerId+"|recipientEmails="+recipientEmails);
+
+        boolean success = false;
+        String message = "";
+
         RestResponse<Long> creationResponse = null;
-        creationResponse = reportResource.subscribeToReport(farmerId, UserType.FARMER,recipientEmails,reportId);
-        if(creationResponse!=null) {
-            if (creationResponse.isSuccess()) {
-                //create a new entry business link entry
-                output = "0|Success";
-            } else {
-                //some disaster at the db end
-                output = "4|" + creationResponse.getMessage();
-            }
+        RestResponse<Boolean> subscriptionResponse = null;
+        if(subscribe) {
+            String recipientEmails = request.getParameter("recipientEmails");
+            creationResponse = reportResource.subscribeToReport(farmerId, UserType.FARMER, recipientEmails, reportId);
+            success = creationResponse.isSuccess();
+            message = creationResponse.getMessage();
+        }else{
+            subscriptionResponse = reportResource.unSubscribeFromReport(farmerId, UserType.FARMER,reportId);
+            success = subscriptionResponse.isSuccess();
+            message = subscriptionResponse.getMessage();
+        }
+        if (success) {
+            //create a new entry business link entry
+            output = "0|Success";
+        } else {
+            //some disaster at the db end
+            output = "4|" + message;
         }
 
     } catch (Exception ex) {

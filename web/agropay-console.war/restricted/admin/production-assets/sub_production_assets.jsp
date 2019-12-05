@@ -59,16 +59,24 @@
     function launchDHXWindow(w, h, srcURL, resizable, title) {
         dhxWins = new dhtmlXWindows();
         dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+
         dhtmlxWin.attachURL(srcURL);
         dhtmlxWin.setText(title);
         dhtmlxWin.button("park").hide();
         dhtmlxWin.centerOnScreen();
         dhtmlxWin.isMovable();
         dhtmlxWin.denyMove();
-        if (resizable)
+        if (resizable) {
             dhtmlxWin.allowResize();
-        else
+        }else {
             dhtmlxWin.denyResize();
+        }
+
+        dhtmlxWin.attachEvent("onClose", function(dhxWins){
+            alert("Attempting to close");
+            return true;
+        });
+        return false;
     }
 
 
@@ -297,15 +305,38 @@
         displayFarmerAssets(rowId, selectedAssetTypeID,checked);
     }
 
+
+
     function subscribeForReport(farmerId){
-        var farmerID = farmerId;
-        launchDHXWindow(450, 250, '<c:url value="addFarmerReportEmailAddress.jsp"/>?farmerId='+farmerID+'&selectedAssetTypeID='+selectedAssetTypeID+'', 0, 'Add Farmer Report Email Address');
+        var checked = dhxAssetYieldsGridView.cells(farmerId,checkBoxColumn).isChecked();
+        alert(checked);
+        if(checked) {
+            launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId=' + farmerId + '&selectedAssetTypeID=' + selectedAssetTypeID + '', 0, 'Add Farmer Report Email Address');
+        }else{
+            unsubscribeFarmer(farmerId);
+        }
+    }
+
+    function unsubscribeFarmer(farmerId){
+
+        var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
+        $.ajax({
+            url: url,
+            method:"GET",
+            data: {farmerId:farmerId,subscribe:false},
+            success: function () {
+                alert("Operation succeeded.");
+            },
+            error: function () {
+                alert("Operation failed.");
+            }
+        });
+
+
     }
 
 
-
     var dhxFarmerAssetsGridView, dhxFarmerAssetsView;
-
     function displayFarmerAssets(farmerId, assetTypeID, reportSubscribed) {
 
         if(assetTypeID) {
@@ -337,17 +368,17 @@
             dhxFarmerAssetsGridView.setColSorting("na,str,str,str,str,str,str,str");
             dhxFarmerAssetsGridView.setInitWidths("20,150,150,50,150,150,110,100");
             dhxFarmerAssetsGridView.setColAlign("center,left,left,left,left,left,left,left");
-            dhxFarmerAssetsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxFarmerAssetsGridView.attachEvent("onRowSelect", doOnFarmerSelected);
             dhxFarmerAssetsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxFarmerAssetsGridView.attachEvent("onXLE", dataLoadingEnded);
             dhxFarmerAssetsGridView.init();
             dhxFarmerAssetsGridView.clearAndLoad(qString);
         }
 
-        function doOnRowSelected(rowId, cellInd) {
-            setupAssetAttributes(rowId);
-        }
+    }
 
+    function doOnFarmerSelected(rowId, cellInd) {
+        setupAssetAttributes(rowId);
     }
 
 

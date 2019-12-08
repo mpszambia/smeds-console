@@ -174,42 +174,22 @@
         }
 
 
-
         var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
-
-        //var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
-        var formData = new FormData();
-
-        formData.append('farmerId', farmerId);
-        formData.append('recipientEmails', recipientEmails);
-
-        var saveFarmerReportEmailAddressUrl = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
-
-
-        // Use `jQuery.ajax` method
+        var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
         $.ajax({
-            url: saveFarmerReportEmailAddressUrl,
-            method: "POST",
-            enctype: 'multipart/form-data',
-            data: formData,
-            processData: false,
-            contentType: false,
+            url: url,
+            method:"GET",
+            data: {farmerId:farmerId,recipientEmails:recipientEmails},
             success: function () {
-                //success
-
-
+                //pass
+                //alert("passed")
             },
             error: function () {
-                //fail
                 alert("fail");
-
             }
         });
 
-
     }
-
-
 
 
 

@@ -20,7 +20,6 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     try {
         ReportResource reportResource = ConsoleApplicationCore.getInstance().getReportResource();
-
         Long reportId = 1L;
 
         boolean subscribe = Boolean.parseBoolean(request.getParameter("subscribe"));
@@ -31,7 +30,7 @@
 
         RestResponse<Long> creationResponse = null;
         RestResponse<Boolean> subscriptionResponse = null;
-        if(subscribe) {
+        if(subscribe == true) {
             String recipientEmails = request.getParameter("recipientEmails");
             creationResponse = reportResource.subscribeToReport(farmerId, UserType.FARMER, recipientEmails, reportId);
             success = creationResponse.isSuccess();

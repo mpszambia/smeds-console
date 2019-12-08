@@ -73,7 +73,7 @@
         }
 
         dhtmlxWin.attachEvent("onClose", function(dhxWins){
-            alert("Attempting to close");
+            //alert("Attempting to close");
             return true;
         });
         return false;
@@ -308,31 +308,20 @@
 
 
     function subscribeForReport(farmerId){
+
         var checked = dhxAssetYieldsGridView.cells(farmerId,checkBoxColumn).isChecked();
-        alert(checked);
+        var subscribe = true;
         if(checked) {
-            launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId=' + farmerId + '&selectedAssetTypeID=' + selectedAssetTypeID + '', 0, 'Add Farmer Report Email Address');
+            launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId='+farmerId+'&selectedAssetTypeID='+selectedAssetTypeID+ '', 0, 'Add Farmer Report Email Address');
         }else{
-            unsubscribeFarmer(farmerId);
+                var assetTypeId = selectedAssetTypeID
+                unsubscribeFarmer(farmerId,assetTypeId);
+
         }
     }
 
-    function unsubscribeFarmer(farmerId){
-
-        var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
-        $.ajax({
-            url: url,
-            method:"GET",
-            data: {farmerId:farmerId,subscribe:false},
-            success: function () {
-                alert("Operation succeeded.");
-            },
-            error: function () {
-                alert("Operation failed.");
-            }
-        });
-
-
+    function unsubscribeFarmer(farmerId,assetTypeId){
+            launchDHXWindow(260, 100, '<c:url value="unsubscribeForReportForm.jsp"/>?farmerId='+farmerId+'&assetTypeId='+assetTypeId, 0, 'Unsubscribe Farmer');
     }
 
 

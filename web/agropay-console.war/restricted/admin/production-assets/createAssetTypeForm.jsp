@@ -304,8 +304,6 @@
                 {
                     // something is wrong
                    // alert('Please Fill in Asset Name');
-
-
                     return false;
                 }
                 else if (uom == "")

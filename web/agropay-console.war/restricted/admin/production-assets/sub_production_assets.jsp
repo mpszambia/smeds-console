@@ -40,6 +40,9 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
+<!--------for the alerts-------->
+<script type="text/javascript" src="<c:url value="/javascript/sweetalert.js"/>"></script>
+
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script type="text/javascript">
 
@@ -54,7 +57,9 @@
     var harvestedGridUrl = '<c:url value="sub_production_assets_grid.jsp"/>';
 
 
-    //pop up window
+
+
+
     var dhxWins;
     function launchDHXWindow(w, h, srcURL, resizable, title) {
         dhxWins = new dhtmlXWindows();
@@ -307,22 +312,105 @@
 
 
 
-    function subscribeForReport(farmerId){
 
+    function subscribeForReport(farmerId){
         var checked = dhxAssetYieldsGridView.cells(farmerId,checkBoxColumn).isChecked();
         var subscribe = true;
         if(checked) {
             launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId='+farmerId+'&selectedAssetTypeID='+selectedAssetTypeID+ '', 0, 'Add Farmer Report Email Address');
         }else{
-                var assetTypeId = selectedAssetTypeID
-                unsubscribeFarmer(farmerId,assetTypeId);
 
+                var assetTypeId = selectedAssetTypeID;
+                unsubscribeFarmer(farmerId,assetTypeId);
         }
     }
 
-    function unsubscribeFarmer(farmerId,assetTypeId){
-            launchDHXWindow(260, 100, '<c:url value="unsubscribeForReportForm.jsp"/>?farmerId='+farmerId+'&assetTypeId='+assetTypeId, 0, 'Unsubscribe Farmer');
+     //toast alert if email as been saved
+    function emailSavedSuccessfulToast() {
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'Top-center',
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true,
+            onOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
+
+        Toast.fire({
+            icon: 'success',
+            title: '<font face="verdana">Email Saved</font>',
+            width:400
+        })
     }
+
+
+
+    //toast confirmation alert when report unchecked
+    function unsubscribeFarmer(farmerId,assetTypeId) {
+        var selectedAssetTypeId = assetTypeId;
+
+        Swal.fire({
+            title: '<font face="verdana">Are you sure?</font>',
+            html:'<font face="verdana">You want to unsubscribe farmer..?</font>',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#1B5E20',
+            cancelButtonColor: '#e65100',
+            confirmButtonText: 'Yes'
+        }).then((result) => {
+            if (result.value) {
+
+            //ajax call to pass data  to the saving script
+            var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
+            $.ajax({
+                url: url,
+                method:"GET",
+                data: {farmerId:farmerId,subscribe:false},
+                success: function () {
+                    //if ajax call returns success,alert user that email as been saved
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: 'center',
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        onOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                })
+
+                    Toast.fire({
+                        icon: 'success',
+                        title: '<font face="verdana">Farmer Unsubscribed Successfully</font>',
+                        width:500,
+                    })
+
+
+                },
+                error: function () {
+                    //if unsubscribing farmer returns error from server, alert users something went wrong.
+                    Swal.fire({
+                        showConfirmButton: true,
+                        icon: 'warning',
+                        title: '<font face="verdana">Operation Failed</font>O',
+                        height: 100
+
+                    })
+                }
+            });
+
+        }else{
+            //if user selects cancle reload details tab
+            displayAssetFarmers(selectedAssetTypeId,farmerId);
+        }
+    })
+
+    }
+
 
 
     var dhxFarmerAssetsGridView, dhxFarmerAssetsView;

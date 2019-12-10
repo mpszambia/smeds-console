@@ -28,7 +28,7 @@
     <script language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
 
-
+    <script type="text/javascript" src="<c:url value="/javascript/sweetalert.js"/>"></script>
 
 </head>
 <body bgcolor="#FFFFFF" text="#000000" background="<c:url value="/images/body_fill.gif"/>"
@@ -161,6 +161,7 @@
                 if(selectedAssetTypeID) {
                     parent.displayFarmerAssets(farmerId, selectedAssetTypeID,true);
                 }
+                parent.emailSavedSuccessfulToast();
                 closeWindow();
             },
             error: function () {
@@ -169,6 +170,7 @@
         });
 
     }
+
 
 
 

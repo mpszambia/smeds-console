@@ -314,9 +314,7 @@
         if(checked) {
             launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId='+farmerId+'&selectedAssetTypeID='+selectedAssetTypeID+ '', 0, 'Add Farmer Report Email Address');
         }else{
-                var assetTypeId = selectedAssetTypeID
-                unsubscribeFarmer(farmerId,assetTypeId);
-
+                unsubscribeFarmer(farmerId,selectedAssetTypeID);
         }
     }
 

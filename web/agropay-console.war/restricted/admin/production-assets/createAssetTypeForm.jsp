@@ -36,6 +36,8 @@
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
+    <!--------for the alerts-------->
+    <script type="text/javascript" src="<c:url value="/javascript/sweetalert.js"/>"></script>
 
     <%
                 List<String> dataTypes = new ArrayList<>();
@@ -303,13 +305,46 @@
                 if (assetTypeName == "")
                 {
                     // something is wrong
-                   // alert('Please Fill in Asset Name');
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: 'top',
+                        confirmButtonColor: '#1B5E20',
+                        showConfirmButton: true,
+                        timerProgressBar: true,
+                        onOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                })
+
+                    Toast.fire({
+                        icon: 'warning',
+                        title: '<font face="verdana">Please Fill in Asset Name</font>',
+                        width:500,
+                    })
+
                     return false;
                 }
                 else if (uom == "")
                 {
-                    // something else is wrong
-                    alert('Please Select UOM');
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: 'top',
+                        confirmButtonColor: '#1B5E20',
+                        showConfirmButton: true,
+                        timerProgressBar: true,
+                        onOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                })
+
+                    Toast.fire({
+                        icon: 'warning',
+                        title: '<font face="verdana">Please Select UOM</font>',
+                        width:500,
+                    })
+
                     return false;
                 }
 
@@ -338,7 +373,26 @@
                         }
                     }
                     if (errorNum !== 0){
-                        alert(emptyLine);
+
+                        const Toast = Swal.mixin({
+                            toast: true,
+                            position: 'top',
+                            confirmButtonColor: '#1B5E20',
+                            showConfirmButton: true,
+                            timerProgressBar: true,
+                            onOpen: (toast) => {
+                            toast.addEventListener('mouseenter', Swal.stopTimer)
+                            toast.addEventListener('mouseleave', Swal.resumeTimer)
+                        }
+                    })
+
+                        Toast.fire({
+                            icon: 'warning',
+                            title: ''+emptyLine,
+                            height:500,
+                            width:500,
+                        })
+
                     }
                     return errorNum;
                 }

@@ -7,6 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jstl/sql" %>
 
 
 <html>
@@ -271,11 +272,8 @@
 
     var dhxAssetYieldsGridView;
     var selectedAssetTypeID;
-
     function setUpAssetViewTab(name, tabbar, assetTypeId) {
-
         selectedAssetTypeID = assetTypeId;
-
         viewAssetTypeFarmerTab = tabbar.cells(name).attachLayout("2U");
         viewAssetTypeFarmerTab.cells("a").setWidth(400);
         viewAssetTypeFarmerTab.cells("a").hideHeader();
@@ -285,7 +283,6 @@
 
         var displayRows = 100;
         var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetTypeId + "&count=" + displayRows;
-
         if (assetTypeId > 0) {
             dhxAssetYieldsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
             dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units,Report");
@@ -295,37 +292,36 @@
             dhxAssetYieldsGridView.setColSorting("na,str,str,str,str");
             dhxAssetYieldsGridView.setInitWidths("20,150,90,50,50");
             dhxAssetYieldsGridView.setColAlign("center,left,left,left,center");
-            dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxAssetYieldsGridView.attachEvent("onRowSelect",doOnRowSelected);
             dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
-            dhxAssetYieldsGridView.attachEvent("onCheckBox", subscribeForReport);
+            dhxAssetYieldsGridView.attachEvent("onCheckBox",function(rowId,checkBoxColumn,state){
+                subscribeForReport(rowId,state);
+            });
             dhxAssetYieldsGridView.init();
             dhxAssetYieldsGridView.clearAndLoad(dataUrl);
         }
-    }
 
-    var checkBoxColumn = 4;
+     }
+
     function doOnRowSelected(rowId) {
-        var checked = dhxAssetYieldsGridView.cells(rowId,checkBoxColumn).isChecked();
-        displayFarmerAssets(rowId, selectedAssetTypeID,checked);
+         displayFarmerAssets(rowId, selectedAssetTypeID,true);
     }
 
 
 
 
-    function subscribeForReport(farmerId){
-        var checked = dhxAssetYieldsGridView.cells(farmerId,checkBoxColumn).isChecked();
+    function subscribeForReport(farmerId,checked){
         var subscribe = true;
         if(checked) {
             launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId='+farmerId+'&selectedAssetTypeID='+selectedAssetTypeID+ '', 0, 'Add Farmer Report Email Address');
         }else{
-
-                var assetTypeId = selectedAssetTypeID;
-                unsubscribeFarmer(farmerId,assetTypeId);
+            var assetTypeId = selectedAssetTypeID;
+            unsubscribeFarmer(farmerId,assetTypeId);
         }
     }
 
-     //toast alert if email as been saved
+    //toast alert if email as been saved
     function emailSavedSuccessfulToast() {
         const Toast = Swal.mixin({
             toast: true,
@@ -427,6 +423,7 @@
         dhxFarmerAssetsView.cells("a").hideHeader();
         dhxFarmerAssetsView.cells("b").hideHeader();
         dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+
         if(reportSubscribed) {
             dhxFarmerAssetsView.cells("b").attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId=" + farmerId);
         }else{
@@ -452,11 +449,13 @@
             dhxFarmerAssetsGridView.clearAndLoad(qString);
         }
 
+
     }
 
-    function doOnFarmerSelected(rowId, cellInd) {
+    function doOnFarmerSelected(rowId) {
         setupAssetAttributes(rowId);
     }
+
 
 
     //Tabber Asset Attribute tabs
@@ -515,7 +514,6 @@
         dhxAssetAttributesGridView.setColSorting("na,str,str,str,str,str");
         dhxAssetAttributesGridView.setInitWidths("20,150,150,150,110,110");
         dhxAssetAttributesGridView.setColAlign("center,left,left,left,left,left");
-        // dhxAssetAttributesGridView.attachEvent("onRowSelect", doOnRowSelected);
         dhxAssetAttributesGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxAssetAttributesGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxAssetAttributesGridView.init();
@@ -581,6 +579,5 @@
     }
 
 </script>
-
 <body onload="setupLayout();"></body>
 </html>

@@ -339,11 +339,11 @@
                     }
                 })
 
-                    Toast.fire({
-                        icon: 'warning',
-                        title: '<font face="verdana">Please Select UOM</font>',
-                        width:500,
-                    })
+                Toast.fire({
+                    icon: 'warning',
+                    title: '<font face="verdana">Please Select UOM</font>',
+                    width:500,
+                })
 
                     return false;
                 }
@@ -373,7 +373,6 @@
                         }
                     }
                     if (errorNum !== 0){
-
                         const Toast = Swal.mixin({
                             toast: true,
                             position: 'top',
@@ -392,7 +391,6 @@
                             height:500,
                             width:500,
                         })
-
                     }
                     return errorNum;
                 }

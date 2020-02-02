@@ -150,6 +150,10 @@
         toolbar.addButton('btnAdd', 6, "Add", "link-add.png", "link-add.png");
         toolbar.setItemToolTip('btnAdd', 'Add a new asset type');
         toolbar.addSeparator("sep", 7);
+        toolbar.addButton('btnEdit', 6, "Edit", "button_edit.gif", "button_edit.gif");
+        toolbar.setItemToolTip('btnEdit', 'Edit Farmer assets');
+        toolbar.disableItem("btnEdit");
+        toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
         toolbar.addSeparator("sep3", 9);
@@ -190,10 +194,27 @@
                 loadAddSchemeForm();
             }
                 break;
+            case 'btnEdit' : {
+
+                function getSelectedRowId(name) {
+                    var pairs = document.cookie.split("; "),
+                        count = pairs.length, parts;
+                    while (count--) {
+                        parts = pairs[count].split("=");
+                        if (parts[0] === name)
+                            return parts[1];
+                    }
+                    return false;
+                }
+                var assetId = getSelectedRowId("selectedFarmerAssetRowId");
+                launchDHXWindow(450, 350, '<c:url value='farmer-assets/loadEditFarmerAssetsForm.jsp?assetId='/>'+assetId, 0, 'Edit Farmer Assets');
+            }
+                break;
 
             case 'btnRefresh' : {
                 loadAssetsGrid();
                 loadNoContext();
+                dhxToolbar.disableItem("btnEdit");
             }
                 break;
 
@@ -305,7 +326,8 @@
      }
 
     function doOnRowSelected(rowId) {
-         displayFarmerAssets(rowId, selectedAssetTypeID,true);
+        displayFarmerAssets(rowId, selectedAssetTypeID,true);
+        dhxToolbar.disableItem("btnEdit");
     }
 
 
@@ -392,7 +414,7 @@
                     Swal.fire({
                         showConfirmButton: true,
                         icon: 'warning',
-                        title: '<font face="verdana">Operation Failed</font>O',
+                        title: '<font face="verdana">Operation Failed</font>',
                         height: 100
 
                     })
@@ -454,7 +476,23 @@
 
     function doOnFarmerSelected(rowId) {
         setupAssetAttributes(rowId);
+        enableEditButton("btnEdit");
+        setLastClickedIDCookie(rowId);
+
     }
+
+
+    function setLastClickedIDCookie(rowId) {
+        var cookieEntry = 'selectedFarmerAssetRowId=' + rowId + '; expires=${cookieExpiry}; path=/';
+        document.cookie = cookieEntry;
+        return true;
+    }
+
+
+    function enableEditButton(button) {
+        dhxToolbar.enableItem(button);
+    }
+
 
 
 

@@ -23,9 +23,8 @@
     <script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
 
-    <script language="javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <script language="javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
-    <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
 
 
 
@@ -233,7 +232,7 @@
 
         alert("assetReference ="+assetReference+"|"+"assetType ="+assetType+"|"+"units ="+units+"|"+"cooperative ="+cooperative+"|"+"owner ="+owner+"|"+"dateRegistered ="+dateRegistered+"|"+"lastYeildDate ="+lastYeildDate);
 
-        var url = "<c:url value="../actions/actionEditFarmerAssets.jsp"/>";
+        var url = "<c:url value="actions/actionEditFarmerAssets.jsp"/>";
         $.ajax({
             url: url,
             method:"GET",
@@ -256,10 +255,10 @@
     {
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.addButton('btnSave', 0, "Save", "save.png", null);
-        toolbar.setItemToolTip('btnSave', 'Save Emails');
+        toolbar.setItemToolTip('btnSave', 'Save changes');
         toolbar.addSeparator("sep", 1);
-        // toolbar.addButton('btnClose', 2, "Close", "button_cancel.gif", null);
-        // toolbar.setItemToolTip('btnClose', 'Close the dialog');
+        toolbar.addButton('btnClose', 2, "Close", "button_cancel.gif", null);
+        toolbar.setItemToolTip('btnClose', 'Close the dialog');
         toolbar.attachEvent("onClick", onButtonClick);
         return true;
     }
@@ -279,8 +278,8 @@
         if (buttonId === 'btnSave') {
             ProcessForm();
         }
-        else if (buttonId === 'btnCancel'){
-            parent.closeWindow();
+        else if (buttonId === 'btnClose'){
+            closeWindow();
         }
     }
     function closeWindow() {

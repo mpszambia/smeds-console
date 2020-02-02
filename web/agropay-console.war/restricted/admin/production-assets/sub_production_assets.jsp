@@ -207,7 +207,7 @@
                     return false;
                 }
                 var assetId = getSelectedRowId("selectedFarmerAssetRowId");
-                launchDHXWindow(450, 350, '<c:url value='farmer-assets/loadEditFarmerAssetsForm.jsp?assetId='/>'+assetId, 0, 'Edit Farmer Assets');
+                launchDHXWindow(450, 350, '<c:url value='editFarmerAssetsForm.jsp?assetId='/>'+assetId, 0, 'Edit Farmer Assets');
             }
                 break;
 

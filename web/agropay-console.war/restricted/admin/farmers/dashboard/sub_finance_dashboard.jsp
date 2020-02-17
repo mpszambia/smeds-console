@@ -1,5 +1,3 @@
-
-<%@ page import="java.util.Calendar" %>
 <%--
   Mobile Payment Solutions.
   User: marcus
@@ -21,20 +19,8 @@
 <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
 <script src="<c:url value="/javascript/scripts.js" />"></script>
 <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-<%
-
-    String[] monthName = {"January", "February",
-            "March", "April", "May", "June", "July",
-            "August", "September", "October", "November",
-            "December"};
-    Calendar cal = Calendar.getInstance();
-    String month = monthName[cal.get(Calendar.MONTH)];
-    pageContext.setAttribute("month",month);
-    String pageColor = "#e6f5fb";
-    pageContext.setAttribute("pageColor",pageColor);
 
 
-%>
 <style>
     .dhx_chart_title{
         padding-left:3px
@@ -57,13 +43,13 @@
 </div>
 
 <%--first row of charts here--%>
-<div id="national_location_stock_level_chart_container" style="width:97%;height:45%;background-color:#fff6ac;;
+<div id="provincial_population_chart_container" style="width:97%;height:45%;background-color:#E9F1E7;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 <%--below--%>
-<div id="province_location_stock_level_chart_container" style="display: block; width:70%;height:45%;background-color:#fff6ac;
+<div id="district_population_chart_container" style="display: block; width:65%;height:45%;background-color:#E9F1E7;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
- <%--adjacent--%>
-<div id="location_stock_level_chart_container" style=" display: block; width:27%;height:45%;background-color:#fff6ac;
+<%--adjacent--%>
+<div id="gender_population_chart_container" style=" display: block; width:32%;height:45%;background-color:#E9F1E7;
 border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -71,101 +57,38 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     var dhxModuleLayout, dhxLayoutCenter;
     var dhtmlxWin;
 
-    var provinceDataUrl = '<c:url value="data/province_stock_levels_data.jsp"/>';
-    var locationDataUrl = '<c:url value="data/location_stock_levels_data.jsp"/>';
-
+    var provinceDataUrl = '<c:url value="../data/district_population_count_data.jsp"/>';
     var searchProvince = 5;
     var searchLocation = 1;
     var searchProduct = 1;
 
-    var volumeChart, completedPercentageChart,fulfilledChart,overSpillChart,regDisChart,cicoChart,wiwoChart;
-    var locationVolumeChart, nationalVolumeChart, yearVolumeChart, provinceVolumeChart;
-    var dhxToolbar, dhxFilterToolbar;
-    var month = "${month}";
+    var locationVolumeChart, provincialPopulationChart, districtPopulationChart,genderVolumeChart;
 
-    function changeBackColor(element,state){
-        if(state){
-            element.style.backgroundColor = '#fff2a6';
-        }else{
-            element.style.backgroundColor = '${pageColor}';
-
-        }
-    }
 
     /**
      *
      */
     function loadCharts(){
-        loadNationalVolumeChart();
+        loadProvincialFarmerRegisterCountChart();
     }
 
     function refreshCharts(){
-        loadNationalVolumeChart();
-        loadProvinceVolumeChart();
-        loadLocationLevelChart();
+        loadProvincialFarmerRegisterCountChart();
+        loadDistrictFarmerRegisterCountChart();
+        loadMaleAndFemaleCountChart();
 
     }
 
-    /*New Chart for receipt volume*/
-    function loadLocationLevelChart(compoundIds){
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
+    function loadProvincialFarmerRegisterCountChart(){
+        if(provincialPopulationChart){
+            provincialPopulationChart.destructor();
         }
-
-        //var locationName = split me using @ as delimiter
-        var array = compoundIds.split('@');
-        var locationId = array[0];
-        var locationName = array[1];
-
-        locationVolumeChart =  new dhtmlXChart({
+        provincialPopulationChart =  new dhtmlXChart({
             view:"bar",
             width:60,
-            container:"location_stock_level_chart_container",
-            value:"#totalVolume#",
-            color:"#336E3D",
-            radius:0,
-            label:"#totalVolume#",
-            tooltip: "#totalVolume#",
-            item:{
-                borderColor:"#ffffff",
-                color:"#000000"
-            },
-            line:{
-                color:"#ff9900",
-                width:10
-            },
-            xAxis:{
-                title: locationName+" Maize Snapshot ",
-                template: "#stockState#",
-                lines: true
-            },
-
-            yAxis:{
-                start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
-                lines:true
-            }
-
-        });
-
-        locationVolumeChart.load(locationDataUrl + "?locationId=" + locationId + "&productId=" + searchProduct,"xml");
-        document.getElementById("location_input_sales_chart_container").style.display = 'block';
-
-
-    }
-
-    function loadNationalVolumeChart(){
-        if(nationalVolumeChart){
-            nationalVolumeChart.destructor();
-        }
-        nationalVolumeChart =  new dhtmlXChart({
-            view:"bar",
-            width:60,
-            container:"national_location_stock_level_chart_container",
+            container:"provincial_population_chart_container",
             value:"#volume#",
-            color:"#64FE2E",
+            color:"#87D056",
             radius:0,
             label:"#volume#",
             tooltip: "Click to view further details.",
@@ -181,7 +104,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: " National Maize Stock Levels",
+                title: " Provincial Registered Farmers",
                 template: "#province#",
                 lines: true
 
@@ -189,42 +112,35 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:100000,
-                step:10000,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:10000,
+                step:1000,
+                title:"&nbsp;&nbsp;Population",
                 lines:true
             }
 
 
         });
 
-        nationalVolumeChart.attachEvent("onItemClick", loadProvinceVolumeChart);
-        nationalVolumeChart.load("<c:url value="data/national_stock_levels_data.jsp" />","xml");
+        provincialPopulationChart.attachEvent("onItemClick", loadDistrictFarmerRegisterCountChart);
+        provincialPopulationChart.load("<c:url value="../data/province_population_count_data.jsp" />","xml");
     }
 
-    function loadProvinceVolumeChart(compoundIds){
-        if(provinceVolumeChart){
-            provinceVolumeChart.destructor();
+    function loadDistrictFarmerRegisterCountChart(compoundIds){
+        if(districtPopulationChart){
+            districtPopulationChart.destructor();
         }
 
-        if(locationVolumeChart){
-            locationVolumeChart.destructor();
-            locationVolumeChart = null;
-        }
+
         //var provinceName = split me using @ as delimiter
         var array = compoundIds.split('@');
         var id = array[0];
         var provinceName = array[1];
 
-        if(nationalVolumeChart){
-//            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(nationalVolumeChart.item[id].color.value);
-        }
 
-        provinceVolumeChart =  new dhtmlXChart({
+        districtPopulationChart =  new dhtmlXChart({
             view:"bar",
             width:60,
-            container:"province_location_stock_level_chart_container",
+            container:"district_population_chart_container",
             value:"#volume#",
             color:"#69C47A",
             radius:0,
@@ -242,27 +158,71 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
 
             xAxis:{
-                title: provinceName+" Maize Stock Levels" ,
-                template: "#locationCode#",
+                title: provinceName+" Registered Farmers" ,
+                template: "#district#",
                 lines: true
 
             },
 
             yAxis:{
                 start:0,
-                end:1000,
-                step:100,
-                title:"&nbsp;&nbsp;Tonnes",
+                end:10000,
+                step:1000,
+                title:"&nbsp;&nbsp;Population",
                 lines:true
             }
 
 
         });
 
-        provinceVolumeChart.attachEvent("onItemClick",loadLocationLevelChart);
-        provinceVolumeChart.load(provinceDataUrl + "?provinceId=" + id,"xml");
-        document.getElementById("province_location_input_sales_chart_container").style.display = 'block';
+        districtPopulationChart.attachEvent("onItemClick",loadMaleAndFemaleCountChart);
+        districtPopulationChart.load(provinceDataUrl + "?provinceId=" + id,"xml");
+        document.getElementById("district_population_chart_container").style.display = 'block';
     }
+
+
+
+    /*New Chart for gender population*/
+    function loadMaleAndFemaleCountChart(compoundIds){
+
+        if(genderVolumeChart){
+            genderVolumeChart.destructor();
+        }
+        //var locationName = split me using @ as delimiter
+        var array = compoundIds.split('@');
+        var districtId = array[0];
+        var districtName = array[1];
+        var locationDataUrl = '<c:url value="../data/getGenderPopulationcountJsonResponse.jsp"/>?districtId='+districtId;
+
+         genderVolumeChart =  new dhtmlXChart({
+            view:"pie",
+            container:"gender_population_chart_container",
+            value:"#volume#",
+            color: "#color#",
+            lable:"#gender#",
+            legend:{
+                width: 65,
+                align: "left",
+                valign: "top",
+                marker:{
+                    type: "round",
+                    width: 13
+                },
+                template: "#gender#",
+            },
+
+            pieInnerText:"<b>#volume#</b>"
+        });
+
+        genderVolumeChart.load(locationDataUrl,"json");
+        document.getElementById("gender_population_chart_container").style.display = 'block';
+
+
+    }
+
+
+
+
 </script>
 
 </body>

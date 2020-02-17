@@ -61,13 +61,13 @@
 </div>
 
 <%--first row of charts here--%>
-<div id="national_location_stock_level_chart_container" style="width:97%;height:45%;background-color:#fff6ac;
+<div id="national_location_stock_level_chart_container" style="width:97%;height:45%;background-color:#9fedc7;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 <%--below--%>
-<div id="province_location_stock_level_chart_container" style="display: block; width:70%;height:45%;background-color:#fff6ac;
+<div id="province_location_stock_level_chart_container" style="display: block; width:70%;height:45%;background-color:#9fedc7;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
  <%--adjacent--%>
-<div id="location_stock_level_chart_container" style=" display: block; width:27%;height:45%;background-color:#fff6ac;
+<div id="location_stock_level_chart_container" style=" display: block; width:27%;height:45%;background-color:#9fedc7;
 border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -220,7 +220,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         if(nationalVolumeChart){
 //            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(nationalVolumeChart.item[id].color.value);
+            //alert(yeildVolumeChart.item[id].color.value);
         }
 
         provinceVolumeChart =  new dhtmlXChart({

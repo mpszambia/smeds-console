@@ -442,6 +442,7 @@
         }
         dhxFarmerAssetsView = viewAssetTypeFarmerTab.cells("b").attachLayout("2E");
         dhxFarmerAssetsView.cells("a").setWidth(440);
+        dhxFarmerAssetsView.cells("a").setHeight(300);
         dhxFarmerAssetsView.cells("a").hideHeader();
         dhxFarmerAssetsView.cells("b").hideHeader();
         dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
@@ -504,7 +505,7 @@
 
     var assetAttributeAndYieldTabbar, assetAttributeTab, assetYieldsTab;
     function setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar, assetId) {
-        assetAttributeAndYieldTabbar.addTab("viewAssetAttributeTab", "Asset Attribute", "150px");
+        assetAttributeAndYieldTabbar.addTab("viewAssetAttributeTab", "Asset Dashboard", "150px");
         assetAttributeAndYieldTabbar.addTab("viewAssetYieldsTab", "Asset Yields", "150px");
         assetAttributeAndYieldTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setupAssetAttributesTab('viewAssetAttributeTab', assetAttributeAndYieldTabbar, assetId);
@@ -541,21 +542,13 @@
     }
 
 
+
     function setupAssetAttributesTab(name, tabbar, assetId) {
-        var displayRows = 100;
-        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_attributes_grid_data.jsp"/>?assetId=" + assetId + "&count=" + displayRows;
-        dhxAssetAttributesGridView = tabbar.cells(name).attachGrid();
-        dhxAssetAttributesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxAssetAttributesGridView.setSkin("dhx_skyblue");
-        dhxAssetAttributesGridView.setHeader("&nbsp;,Asset,Attribute,Value,Date Registered,Captured By");
-        dhxAssetAttributesGridView.setColTypes("img,ro,ro,ro,ro,ro");
-        dhxAssetAttributesGridView.setColSorting("na,str,str,str,str,str");
-        dhxAssetAttributesGridView.setInitWidths("20,150,150,150,110,110");
-        dhxAssetAttributesGridView.setColAlign("center,left,left,left,left,left");
-        dhxAssetAttributesGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxAssetAttributesGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxAssetAttributesGridView.init();
-        dhxAssetAttributesGridView.clearAndLoad(qString);
+        if(assetId > 0) {
+            dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="dashboard/sub_farmer_assets_dashboard.jsp"/>?assetId=" + assetId);
+        }else {
+            dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+        }
     }
 
 

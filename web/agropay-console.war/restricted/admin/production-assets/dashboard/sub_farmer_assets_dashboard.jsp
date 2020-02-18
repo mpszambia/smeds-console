@@ -9,13 +9,20 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jstl/fmt" %>
+<%@ taglib prefix = "fmt" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+
 <html>
 <head>
     <meta http-equiv="cache-control" content="no-store" />
     <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
     <meta http-equiv="pragma" content="no-cache" />
 </head>
+
+
+<script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
+<script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+
 <script src="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.js" />"></script>
 <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
 <script src="<c:url value="/javascript/scripts.js" />"></script>
@@ -27,6 +34,12 @@
         padding-left:3px
     }
 
+
+    .toolBar{
+        width: 380px;
+        display: inline-block;
+        text-align: right;
+    }
 </style>
 
 <body onload="loadCharts();" style="background-color:${pageColor};">
@@ -48,12 +61,19 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
                     </sql:query>
                     <c:forEach items="${attributeData.rows}" var="attributeDatas">
                     <tr>
+
                         <td>
                                 <tr>
                                     <td>
-                                        <b> Asset Reference : </b>
+                                        <span class='toolBar'>
+                                <div id="toolBarObj">
+                                          </div>
+                                      </span>
+                                    <b> Asset Reference : </b>
                                         <c:out value="${attributeDatas.assetReference}"/>
+
                                     </td>
+
                                 </tr>
                         </td>
                         <td>
@@ -70,12 +90,10 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
             </td>
         </tr>
-
-
         <tr>
 
             <td>
-                <table border="0" cellspacing="0" cellpadding="5">
+                <table border="0" cellspacing="0" cellpadding="1">
                     <tr>
                         <td><b>Attribute Name</b></td>
                         <td><b>Attribute Value</b></td>
@@ -109,7 +127,8 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
                         <td>
                             <table >
                                 <tr>
-                                    <td><c:out value="${assetAttributeDatas.creationTime}"/></td>
+
+                                    <td><fmt:formatDate type = "both" value = "${assetAttributeDatas.creationTime}" /></td>
                                 </tr>
                             </table>
                         </td>
@@ -165,6 +184,38 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         yeildVolumeChart.load(yeildDataUrl,"json");
     }
+
+
+
+
+    function setupToolBar(toolbar)
+    {
+        toolbar.setIconsPath("<c:url value="/images/icons/" />");
+        toolbar.addButton('btnPtn', 0, "print", "print.gif", "print.gif");
+        toolbar.setItemToolTip('btnPtn', 'Print Report');
+        toolbar.addSeparator("sep", 1);
+        toolbar.attachEvent("onClick", onButtonClick);
+        return true;
+    }
+
+
+    function onButtonClick(buttonId)
+    {
+        if (buttonId === 'btnPtn') {
+            alert("printing");
+            ProcessForm();
+        }
+
+    }
+
+
+    var toolbar = new dhtmlXToolbarObject("toolBarObj");
+    setupToolBar(toolbar);
+
+
+
+
+
 
 </script>
 

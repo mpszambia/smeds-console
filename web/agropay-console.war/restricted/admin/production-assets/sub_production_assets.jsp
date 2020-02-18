@@ -433,7 +433,6 @@
 
     var dhxFarmerAssetsGridView, dhxFarmerAssetsView;
     function displayFarmerAssets(farmerId, assetTypeID, reportSubscribed) {
-
         if(assetTypeID) {
             selectedAssetTypeID = assetTypeID;
         }
@@ -447,11 +446,6 @@
         dhxFarmerAssetsView.cells("b").hideHeader();
         dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
-        if(reportSubscribed) {
-            dhxFarmerAssetsView.cells("b").attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId=" + farmerId);
-        }else{
-            dhxFarmerAssetsView.cells("b").attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
-        }
 
         var displayRows = 100;
         var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_grid_data.jsp"/>?assetTypeID=" + assetTypeID + "&farmerId=" + farmerId + "&count=" + displayRows;
@@ -471,6 +465,67 @@
             dhxFarmerAssetsGridView.init();
             dhxFarmerAssetsGridView.clearAndLoad(qString);
         }
+
+
+        /-----------------------Farmer Dashboard And Email Configurations Tabbar---------------------------------------------/
+        var farmerDashboardAndEmailConfigurationTabbar = dhxFarmerAssetsView.cells("b").attachTabbar();
+        setUpFarmerDashboardAndEditEmailTab(farmerDashboardAndEmailConfigurationTabbar, farmerId);
+
+
+        function setUpFarmerDashboardAndEditEmailTab(farmerDashboardAndEmailConfigurationTabbar, farmerId) {
+            farmerDashboardAndEmailConfigurationTabbar.addTab("viewFarmerDashBoardTab", "Farmer Dashboard", "150px");
+            farmerDashboardAndEmailConfigurationTabbar.addTab("viewEmailConfigurationTab", "Email Configurations ", "150px");
+            farmerDashboardAndEmailConfigurationTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+            setupFarmerDashboardTab('viewFarmerDashBoardTab', farmerDashboardAndEmailConfigurationTabbar, farmerId);
+            setupFarmerEditEmailTab('viewEmailConfigurationTab', farmerDashboardAndEmailConfigurationTabbar, farmerId);
+            farmerDashboardAndEmailConfigurationTabbar.setTabActive('viewFarmerDashBoardTab');
+            farmerDashboardAndEmailConfigurationTabbar.setTabActive('viewEmailConfigurationTab');
+            farmerDashboardAndEmailConfigurationTabbar.attachEvent("onSelect", setActiveTabCookie);
+            setLastViewedFarmerDashboardAndEmailConfigurationTabbar(farmerDashboardAndEmailConfigurationTabbar);
+        }
+
+        function setLastViewedFarmerDashboardAndEmailConfigurationTabbar(tabbar) {
+            var activeTab = getCookieData("LastViewedTabFarmerDashboardAndEmailConfigurationProfileTab");
+            if (activeTab) {
+                if (activeTab.indexOf('viewFarmerDashBoardTab') > -1) {
+                    tabbar.setTabActive('viewFarmerDashBoardTab');
+                } else if (activeTab.indexOf('viewEmailConfigurationTab') > -1) {
+                    tabbar.setTabActive('viewEmailConfigurationTab');
+                } else {
+                    tabbar.setTabActive('viewFarmerDashBoardTab');
+                }
+            } else {
+                tabbar.setTabActive('viewFarmerDashBoardTab');
+            }
+            return true;
+        }
+
+        function setActiveTabCookie(tabId) {
+            var cookieEntry = 'LastViewedTabFarmerDashboardAndEmailConfigurationProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+            document.cookie = cookieEntry;
+            return true;
+        }
+
+        function setupFarmerDashboardTab(name, tabbar, farmerId) {
+            if(farmerId > 0) {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="dashboard/sub_farmer_dashboard.jsp"/>?farmerId=" + farmerId+"&assetTypeID="+assetTypeID);
+            }else {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+            }
+        }
+
+        function setupFarmerEditEmailTab(name, tabbar, farmerId) {
+            if(farmerId > 0) {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId=" + farmerId);
+            }else {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+            }
+        }
+
+
+        /-------------------------------------------------------------------------------------------------/
+
+
 
 
     }

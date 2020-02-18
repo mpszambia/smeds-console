@@ -7,6 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jstl/sql" %>
 
 
 <html>
@@ -149,6 +150,10 @@
         toolbar.addButton('btnAdd', 6, "Add", "link-add.png", "link-add.png");
         toolbar.setItemToolTip('btnAdd', 'Add a new asset type');
         toolbar.addSeparator("sep", 7);
+        toolbar.addButton('btnEdit', 6, "Edit", "button_edit.gif", "button_edit.gif");
+        toolbar.setItemToolTip('btnEdit', 'Edit Farmer assets');
+        toolbar.disableItem("btnEdit");
+        toolbar.addSeparator("sep", 7);
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
         toolbar.addSeparator("sep3", 9);
@@ -189,10 +194,27 @@
                 loadAddSchemeForm();
             }
                 break;
+            case 'btnEdit' : {
+
+                function getSelectedRowId(name) {
+                    var pairs = document.cookie.split("; "),
+                        count = pairs.length, parts;
+                    while (count--) {
+                        parts = pairs[count].split("=");
+                        if (parts[0] === name)
+                            return parts[1];
+                    }
+                    return false;
+                }
+                var assetId = getSelectedRowId("selectedFarmerAssetRowId");
+                launchDHXWindow(450, 350, '<c:url value='editFarmerAssetsForm.jsp?assetId='/>'+assetId, 0, 'Edit Farmer Assets');
+            }
+                break;
 
             case 'btnRefresh' : {
                 loadAssetsGrid();
                 loadNoContext();
+                dhxToolbar.disableItem("btnEdit");
             }
                 break;
 
@@ -271,11 +293,8 @@
 
     var dhxAssetYieldsGridView;
     var selectedAssetTypeID;
-
     function setUpAssetViewTab(name, tabbar, assetTypeId) {
-
         selectedAssetTypeID = assetTypeId;
-
         viewAssetTypeFarmerTab = tabbar.cells(name).attachLayout("2U");
         viewAssetTypeFarmerTab.cells("a").setWidth(400);
         viewAssetTypeFarmerTab.cells("a").hideHeader();
@@ -285,7 +304,6 @@
 
         var displayRows = 100;
         var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetTypeId + "&count=" + displayRows;
-
         if (assetTypeId > 0) {
             dhxAssetYieldsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
             dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units,Report");
@@ -295,37 +313,37 @@
             dhxAssetYieldsGridView.setColSorting("na,str,str,str,str");
             dhxAssetYieldsGridView.setInitWidths("20,150,90,50,50");
             dhxAssetYieldsGridView.setColAlign("center,left,left,left,center");
-            dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
+            dhxAssetYieldsGridView.attachEvent("onRowSelect",doOnRowSelected);
             dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
-            dhxAssetYieldsGridView.attachEvent("onCheckBox", subscribeForReport);
+            dhxAssetYieldsGridView.attachEvent("onCheckBox",function(rowId,checkBoxColumn,state){
+                subscribeForReport(rowId,state);
+            });
             dhxAssetYieldsGridView.init();
             dhxAssetYieldsGridView.clearAndLoad(dataUrl);
         }
-    }
 
-    var checkBoxColumn = 4;
+     }
+
     function doOnRowSelected(rowId) {
-        var checked = dhxAssetYieldsGridView.cells(rowId,checkBoxColumn).isChecked();
-        displayFarmerAssets(rowId, selectedAssetTypeID,checked);
+        displayFarmerAssets(rowId, selectedAssetTypeID,true);
+        dhxToolbar.disableItem("btnEdit");
     }
 
 
 
 
-    function subscribeForReport(farmerId){
-        var checked = dhxAssetYieldsGridView.cells(farmerId,checkBoxColumn).isChecked();
+    function subscribeForReport(farmerId,checked){
         var subscribe = true;
         if(checked) {
             launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId='+farmerId+'&selectedAssetTypeID='+selectedAssetTypeID+ '', 0, 'Add Farmer Report Email Address');
         }else{
-
-                var assetTypeId = selectedAssetTypeID;
-                unsubscribeFarmer(farmerId,assetTypeId);
+            var assetTypeId = selectedAssetTypeID;
+            unsubscribeFarmer(farmerId,assetTypeId);
         }
     }
 
-     //toast alert if email as been saved
+    //toast alert if email as been saved
     function emailSavedSuccessfulToast() {
         const Toast = Swal.mixin({
             toast: true,
@@ -396,7 +414,7 @@
                     Swal.fire({
                         showConfirmButton: true,
                         icon: 'warning',
-                        title: '<font face="verdana">Operation Failed</font>O',
+                        title: '<font face="verdana">Operation Failed</font>',
                         height: 100
 
                     })
@@ -415,7 +433,6 @@
 
     var dhxFarmerAssetsGridView, dhxFarmerAssetsView;
     function displayFarmerAssets(farmerId, assetTypeID, reportSubscribed) {
-
         if(assetTypeID) {
             selectedAssetTypeID = assetTypeID;
         }
@@ -424,14 +441,11 @@
         }
         dhxFarmerAssetsView = viewAssetTypeFarmerTab.cells("b").attachLayout("2E");
         dhxFarmerAssetsView.cells("a").setWidth(440);
+        dhxFarmerAssetsView.cells("a").setHeight(300);
         dhxFarmerAssetsView.cells("a").hideHeader();
         dhxFarmerAssetsView.cells("b").hideHeader();
         dhxFarmerAssetsView.cells("a").attachURL("<c:url value="farmer-assets/NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-        if(reportSubscribed) {
-            dhxFarmerAssetsView.cells("b").attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId=" + farmerId);
-        }else{
-            dhxFarmerAssetsView.cells("b").attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
-        }
+
 
         var displayRows = 100;
         var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_grid_data.jsp"/>?assetTypeID=" + assetTypeID + "&farmerId=" + farmerId + "&count=" + displayRows;
@@ -452,11 +466,90 @@
             dhxFarmerAssetsGridView.clearAndLoad(qString);
         }
 
+
+        /-----------------------Farmer Dashboard And Email Configurations Tabbar---------------------------------------------/
+        var farmerDashboardAndEmailConfigurationTabbar = dhxFarmerAssetsView.cells("b").attachTabbar();
+        setUpFarmerDashboardAndEditEmailTab(farmerDashboardAndEmailConfigurationTabbar, farmerId);
+
+
+        function setUpFarmerDashboardAndEditEmailTab(farmerDashboardAndEmailConfigurationTabbar, farmerId) {
+            farmerDashboardAndEmailConfigurationTabbar.addTab("viewFarmerDashBoardTab", "Farmer Dashboard", "150px");
+            farmerDashboardAndEmailConfigurationTabbar.addTab("viewEmailConfigurationTab", "Email Configurations ", "150px");
+            farmerDashboardAndEmailConfigurationTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+            setupFarmerDashboardTab('viewFarmerDashBoardTab', farmerDashboardAndEmailConfigurationTabbar, farmerId);
+            setupFarmerEditEmailTab('viewEmailConfigurationTab', farmerDashboardAndEmailConfigurationTabbar, farmerId);
+            farmerDashboardAndEmailConfigurationTabbar.setTabActive('viewFarmerDashBoardTab');
+            farmerDashboardAndEmailConfigurationTabbar.setTabActive('viewEmailConfigurationTab');
+            farmerDashboardAndEmailConfigurationTabbar.attachEvent("onSelect", setActiveTabCookie);
+            setLastViewedFarmerDashboardAndEmailConfigurationTabbar(farmerDashboardAndEmailConfigurationTabbar);
+        }
+
+        function setLastViewedFarmerDashboardAndEmailConfigurationTabbar(tabbar) {
+            var activeTab = getCookieData("LastViewedTabFarmerDashboardAndEmailConfigurationProfileTab");
+            if (activeTab) {
+                if (activeTab.indexOf('viewFarmerDashBoardTab') > -1) {
+                    tabbar.setTabActive('viewFarmerDashBoardTab');
+                } else if (activeTab.indexOf('viewEmailConfigurationTab') > -1) {
+                    tabbar.setTabActive('viewEmailConfigurationTab');
+                } else {
+                    tabbar.setTabActive('viewFarmerDashBoardTab');
+                }
+            } else {
+                tabbar.setTabActive('viewFarmerDashBoardTab');
+            }
+            return true;
+        }
+
+        function setActiveTabCookie(tabId) {
+            var cookieEntry = 'LastViewedTabFarmerDashboardAndEmailConfigurationProfileTab=' + tabId + '; expires=${cookieExpiry}; path=/';
+            document.cookie = cookieEntry;
+            return true;
+        }
+
+        function setupFarmerDashboardTab(name, tabbar, farmerId) {
+            if(farmerId > 0) {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="dashboard/sub_farmer_dashboard.jsp"/>?farmerId=" + farmerId+"&assetTypeID="+assetTypeID);
+            }else {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+            }
+        }
+
+        function setupFarmerEditEmailTab(name, tabbar, farmerId) {
+            if(farmerId > 0) {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="editFarmerReportEmailAddress.jsp"/>?farmerId=" + farmerId);
+            }else {
+                dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+            }
+        }
+
+
+        /-------------------------------------------------------------------------------------------------/
+
+
+
+
     }
 
-    function doOnFarmerSelected(rowId, cellInd) {
+    function doOnFarmerSelected(rowId) {
         setupAssetAttributes(rowId);
+        enableEditButton("btnEdit");
+        setLastClickedIDCookie(rowId);
+
     }
+
+
+    function setLastClickedIDCookie(rowId) {
+        var cookieEntry = 'selectedFarmerAssetRowId=' + rowId + '; expires=${cookieExpiry}; path=/';
+        document.cookie = cookieEntry;
+        return true;
+    }
+
+
+    function enableEditButton(button) {
+        dhxToolbar.enableItem(button);
+    }
+
+
 
 
     //Tabber Asset Attribute tabs
@@ -467,7 +560,7 @@
 
     var assetAttributeAndYieldTabbar, assetAttributeTab, assetYieldsTab;
     function setUpAssetAttributeAndYieldTab(assetAttributeAndYieldTabbar, assetId) {
-        assetAttributeAndYieldTabbar.addTab("viewAssetAttributeTab", "Asset Attribute", "150px");
+        assetAttributeAndYieldTabbar.addTab("viewAssetAttributeTab", "Asset Dashboard", "150px");
         assetAttributeAndYieldTabbar.addTab("viewAssetYieldsTab", "Asset Yields", "150px");
         assetAttributeAndYieldTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
         setupAssetAttributesTab('viewAssetAttributeTab', assetAttributeAndYieldTabbar, assetId);
@@ -504,22 +597,13 @@
     }
 
 
+
     function setupAssetAttributesTab(name, tabbar, assetId) {
-        var displayRows = 100;
-        var qString = "<c:url value="farmer-assets/sub_farmer_production_assets_attributes_grid_data.jsp"/>?assetId=" + assetId + "&count=" + displayRows;
-        dhxAssetAttributesGridView = tabbar.cells(name).attachGrid();
-        dhxAssetAttributesGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxAssetAttributesGridView.setSkin("dhx_skyblue");
-        dhxAssetAttributesGridView.setHeader("&nbsp;,Asset,Attribute,Value,Date Registered,Captured By");
-        dhxAssetAttributesGridView.setColTypes("img,ro,ro,ro,ro,ro");
-        dhxAssetAttributesGridView.setColSorting("na,str,str,str,str,str");
-        dhxAssetAttributesGridView.setInitWidths("20,150,150,150,110,110");
-        dhxAssetAttributesGridView.setColAlign("center,left,left,left,left,left");
-        // dhxAssetAttributesGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxAssetAttributesGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxAssetAttributesGridView.attachEvent("onXLE", dataLoadingEnded);
-        dhxAssetAttributesGridView.init();
-        dhxAssetAttributesGridView.clearAndLoad(qString);
+        if(assetId > 0) {
+            dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="dashboard/sub_farmer_assets_dashboard.jsp"/>?assetId=" + assetId);
+        }else {
+            dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
+        }
     }
 
 
@@ -581,6 +665,5 @@
     }
 
 </script>
-
 <body onload="setupLayout();"></body>
 </html>

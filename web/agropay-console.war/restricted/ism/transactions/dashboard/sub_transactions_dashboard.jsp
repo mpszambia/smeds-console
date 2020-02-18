@@ -94,8 +94,8 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
     function refreshCharts() {
         loadGlobalTransactionsChart();
-        loadProvinceVolumeChart();
-        loadLocationLevelChart();
+        loadDistrictFarmerRegisterCountChart();
+        loadMaleAndFemaleCountChart();
 
     }
 

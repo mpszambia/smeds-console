@@ -134,7 +134,7 @@
             out.println(units);
             out.println("</cell>");
 
-             out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>"+checked+"</cell>");
 
             out.println("</row>");
         }

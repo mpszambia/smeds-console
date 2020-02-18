@@ -218,7 +218,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         if(nationalVolumeChart){
 //            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(nationalVolumeChart.item[id].color.value);
+            //alert(yeildVolumeChart.item[id].color.value);
         }
 
         provinceVolumeChart =  new dhtmlXChart({

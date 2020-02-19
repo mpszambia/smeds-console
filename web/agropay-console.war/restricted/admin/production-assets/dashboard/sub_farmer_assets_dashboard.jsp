@@ -36,7 +36,7 @@
 
 
     .toolBar{
-        width: 380px;
+        width: 300px;
         display: inline-block;
         text-align: right;
     }
@@ -44,15 +44,15 @@
 
 <body onload="loadCharts();" style="background-color:${pageColor};">
 <sql:setDataSource dataSource="jdbc/ads"/>
-<div  style="display: block; width:37%;height:85%;background-color:#ffffff;
+<div  style="display: block; width:30%;height:85%;background-color:#ffffff;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;">
 
     <table>
         <tr>
             <td>
-                <table >
+                <table style="margin-left:10px;margin-top:10px" border="0" cellspacing="0" cellpadding="1">
                     <sql:query var="attributeData" >
-                        SELECT DISTINCT CONCAT(u.firstName,' ',u.lastName) AS inspector , pa.assetReference
+                        SELECT DISTINCT CONCAT(u.firstName,' ',u.lastName) AS inspector , pa.assetReference ,pfa.creationTime
                         FROM production_asset_attributes pfa
                         LEFT JOIN production_assets pa ON  pa.assetId = pfa.assetId
                         LEFT JOIN users u ON  u.userId = pfa.createdBy
@@ -84,20 +84,28 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
                                     </td>
                                 </tr>
                         </td>
+                        <td>
+                            <tr>
+                                <td>
+                                    <b> Creation Time : </b>
+                                <fmt:formatDate type = "both" value = "${attributeDatas.creationTime}" />
+                                </td>
+                            </tr>
+                        </td>
                     </tr>
                     </c:forEach>
                 </table>
+                <hr>
 
             </td>
         </tr>
         <tr>
 
             <td>
-                <table border="0" cellspacing="0" cellpadding="1">
+                <table style="margin-left:10px;margin-top:0px" border="0" cellspacing="0" cellpadding="1">
                     <tr>
                         <td><b>Attribute Name</b></td>
                         <td><b>Attribute Value</b></td>
-                        <td><b>Creation Date</b></td>
                     </tr>
                     <sql:query var="assetAttributeData">
                         SELECT concat(u.firstName,' ',u.lastName) as inspector, pa.assetReference, pfa.attributeId, pfa.assetId,pfa.attributeName, pfa.attributeValue,pfa.creationTime,pfa.createdBy
@@ -124,15 +132,6 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
                                 </tr>
                             </table>
                         </td>
-                        <td>
-                            <table >
-                                <tr>
-
-                                    <td><fmt:formatDate type = "both" value = "${assetAttributeDatas.creationTime}" /></td>
-                                </tr>
-                            </table>
-                        </td>
-
                     </tr>
                     </c:forEach>
                 </table>
@@ -142,7 +141,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
 </div>
 <%--adjacent--%>
-<div id="yeild_volume_chart_container" style=" display: block; width:60%;height:85%;background-color:#ffffff;
+<div id="yeild_volume_chart_container" style=" display: block; width:67%;height:85%;background-color:#ffffff;
 border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -202,7 +201,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     function onButtonClick(buttonId)
     {
         if (buttonId === 'btnPtn') {
-            alert("printing");
+           // alert("printing");
             ProcessForm();
         }
 

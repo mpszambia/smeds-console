@@ -22,6 +22,12 @@
                     <json:property name="gender" value="${row.gender}"/>
                     <json:property name="color" value="#EA99D6"/>
                 </c:when>
+                <c:when test="${row.gender=='Unknown'}">
+                    <json:property name="volume" value="${row.totalFarmersRegistered}"/>
+                    <json:property name="districtId" value="${row.districtId}"/>
+                    <json:property name="gender" value="${row.gender}"/>
+                    <json:property name="color" value="#EACA69"/>
+                </c:when>
                 <c:otherwise>
                     <json:property name="volume" value="${row.totalFarmersRegistered}"/>
                     <json:property name="districtId" value="${row.districtId}"/>

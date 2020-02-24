@@ -115,7 +115,6 @@
     pageContext.setAttribute("nrcImageUrl", nrcImageUrl);
     pageContext.setAttribute("farmerImageUrl", farmerImageUrl);
     pageContext.setAttribute("userType", UserType.STORE_CUSTOMER);
-    System.out.println("subscribed ==> " + subscribed);
     pageContext.setAttribute("textColor",subscribed);
     pageContext.setAttribute("storeCustomer", checked);
     pageContext.setAttribute("status", status);

@@ -18,7 +18,6 @@
     <meta http-equiv="pragma" content="no-cache" />
 </head>
 
-
 <script src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
 <script src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
 <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
@@ -35,8 +34,8 @@
     }
 
 
-    .toolBar{
-        width: 300px;
+    #toolBarObj{
+        width: 97%;
         display: inline-block;
         text-align: right;
     }
@@ -44,104 +43,104 @@
 
 <body onload="loadCharts();" style="background-color:${pageColor};">
 <sql:setDataSource dataSource="jdbc/ads"/>
-<div  style="display: block; width:30%;height:85%;background-color:#ffffff;
+<div  style="display: block; width:30%;height:100%;background-color:#ffffff;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;">
+    <form action="#" method="post" id="form1" name="form1">
+        <%--Setup toolbar container--%>
+        <div id="toolBarObj"></div>
+        <%-- End toolbar container--%>
+            <table>
+                        <tr>
+                            <td>
+                                <table  border="0" cellspacing="0" cellpadding="1">
+                                    <sql:query var="attributeData" >
+                                        SELECT DISTINCT CONCAT(u.firstName,' ',u.lastName) AS inspector , pa.assetReference ,pfa.creationTime
+                                        FROM production_asset_attributes pfa
+                                        LEFT JOIN production_assets pa ON  pa.assetId = pfa.assetId
+                                        LEFT JOIN users u ON  u.userId = pfa.createdBy
+                                        WHERE pfa.assetId = ?
+                                        <sql:param value="${param.assetId}" />
+                                    </sql:query>
+                                    <c:forEach items="${attributeData.rows}" var="attributeDatas">
+                                        <tr>
 
-    <table>
-        <tr>
-            <td>
-                <table style="margin-left:10px;margin-top:10px" border="0" cellspacing="0" cellpadding="1">
-                    <sql:query var="attributeData" >
-                        SELECT DISTINCT CONCAT(u.firstName,' ',u.lastName) AS inspector , pa.assetReference ,pfa.creationTime
-                        FROM production_asset_attributes pfa
-                        LEFT JOIN production_assets pa ON  pa.assetId = pfa.assetId
-                        LEFT JOIN users u ON  u.userId = pfa.createdBy
-                        WHERE pfa.assetId = ?
-                        <sql:param value="${param.assetId}" />
-                    </sql:query>
-                    <c:forEach items="${attributeData.rows}" var="attributeDatas">
-                    <tr>
+                                            <td>
+                                        <tr>
+                                            <td>
+                                                <div id="toolBarObj"></div>
+                                                <b> Asset Reference : </b>
+                                                <c:out value="${attributeDatas.assetReference}"/>
 
-                        <td>
-                                <tr>
-                                    <td>
-                                        <span class='toolBar'>
-                                <div id="toolBarObj">
-                                          </div>
-                                      </span>
-                                    <b> Asset Reference : </b>
-                                        <c:out value="${attributeDatas.assetReference}"/>
+                                            </td>
 
-                                    </td>
+                                        </tr>
+                                        </td>
+                                        <td>
+                                            <tr>
+                                                <td>
+                                                    <b> Inspector : </b>
+                                                    <c:out value="${attributeDatas.inspector}"/>
+                                                </td>
+                                            </tr>
+                                        </td>
+                                        <td>
+                                            <tr>
+                                                <td>
+                                                    <b> Creation Time : </b>
+                                                    <fmt:formatDate type = "both" value = "${attributeDatas.creationTime}" />
+                                                </td>
+                                            </tr>
+                                        </td>
+                                        </tr>
+                                    </c:forEach>
+                                </table>
+                                <hr>
 
-                                </tr>
-                        </td>
-                        <td>
-                                <tr>
-                                    <td>
-                                        <b> Inspector : </b>
-                                        <c:out value="${attributeDatas.inspector}"/>
-                                    </td>
-                                </tr>
-                        </td>
-                        <td>
-                            <tr>
-                                <td>
-                                    <b> Creation Time : </b>
-                                <fmt:formatDate type = "both" value = "${attributeDatas.creationTime}" />
-                                </td>
-                            </tr>
-                        </td>
-                    </tr>
-                    </c:forEach>
-                </table>
-                <hr>
+                            </td>
+                        </tr>
+                        <tr>
 
-            </td>
-        </tr>
-        <tr>
+                            <td>
+                                <table  border="0" cellspacing="0" cellpadding="1">
+                                    <tr>
+                                        <td><b>Attribute Name</b></td>
+                                        <td><b>Attribute Value</b></td>
+                                    </tr>
+                                    <sql:query var="assetAttributeData">
+                                        SELECT concat(u.firstName,' ',u.lastName) as inspector, pa.assetReference, pfa.attributeId, pfa.assetId,pfa.attributeName, pfa.attributeValue,pfa.creationTime,pfa.createdBy
+                                        FROM production_asset_attributes pfa
+                                        LEFT JOIN production_assets pa ON  pa.assetId = pfa.assetId
+                                        LEFT JOIN users u ON  u.userId = pfa.createdBy
+                                        WHERE pfa.assetId = ?
+                                        <sql:param value="${param.assetId}" />
+                                    </sql:query>
+                                    <c:forEach items="${assetAttributeData.rows}" var="assetAttributeDatas">
+                                        <tr>
 
-            <td>
-                <table style="margin-left:10px;margin-top:0px" border="0" cellspacing="0" cellpadding="1">
-                    <tr>
-                        <td><b>Attribute Name</b></td>
-                        <td><b>Attribute Value</b></td>
-                    </tr>
-                    <sql:query var="assetAttributeData">
-                        SELECT concat(u.firstName,' ',u.lastName) as inspector, pa.assetReference, pfa.attributeId, pfa.assetId,pfa.attributeName, pfa.attributeValue,pfa.creationTime,pfa.createdBy
-                        FROM production_asset_attributes pfa
-                        LEFT JOIN production_assets pa ON  pa.assetId = pfa.assetId
-                        LEFT JOIN users u ON  u.userId = pfa.createdBy
-                        WHERE pfa.assetId = ?
-                        <sql:param value="${param.assetId}" />
-                    </sql:query>
-                    <c:forEach items="${assetAttributeData.rows}" var="assetAttributeDatas">
-                    <tr>
-
-                        <td>
-                            <table >
-                                <tr>
-                                    <td><c:out value="${assetAttributeDatas.attributeName}"/></td>
-                                </tr>
-                            </table>
-                        </td>
-                        <td>
-                            <table >
-                                <tr>
-                                    <td><c:out value="${assetAttributeDatas.attributeValue}"/></td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                    </c:forEach>
-                </table>
-            </td>
-        </tr>
-    </table>
-
-</div>
+                                            <td>
+                                                <table >
+                                                    <tr>
+                                                        <td><c:out value="${assetAttributeDatas.attributeName}"/></td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                            <td>
+                                                <table >
+                                                    <tr>
+                                                        <td><c:out value="${assetAttributeDatas.attributeValue}"/></td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </c:forEach>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+    </form>
+    </div>
 <%--adjacent--%>
-<div id="yeild_volume_chart_container" style=" display: block; width:67%;height:85%;background-color:#ffffff;
+<div id="yeild_volume_chart_container" style=" display: block; width:67%;height:100%;background-color:#ffffff;
 border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 

@@ -77,11 +77,11 @@
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
             dhxSatelliteDataGridView,
             dhxDetailsTab,dhxLayout;
-    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxSchemeTab;
+    var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxDisbursementsTab,dhxLoadingOrdersTab,dhxSchemeTab,dhxAccountTab;
     var   registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
             detailsCell, dashboardCell,disbursementsCell,  schemeCell,
-            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
+            purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,accountCell,
             titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
     var satellitePagesToDisplay = 10;
@@ -98,6 +98,7 @@
     var inputDisbursementsTab = "inputDisbursementsTab";
     var beneficiariesTab = "beneficiariesTab";
     var purchasingTab = "purchasingTab";
+    var accountTab = "accountTab";
 
 
 
@@ -114,13 +115,15 @@
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab(detailsTab, "Profile", "120px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "120px");
-        dhxTabbar.addTab(schemesTab, "Schemes", "180px");
+        dhxTabbar.addTab(schemesTab, "Schemes", "120px");
+        dhxTabbar.addTab(accountTab, "Account", "120px");
         //dhxTabbar.addTab("inputDisbursementsTab", "Input Disbursements Viewer", "170px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         setUpDetailsTab(detailsTab,dhxTabbar);
         setUpDashboardTab(dashboardTab,dhxTabbar);
         setUpSchemesTab(schemesTab,dhxTabbar);
+        setUpAccountTab(accountTab,dhxTabbar);
         /*setUpInputsTab('inputsTab',dhxTabbar);
         setUpInputDisbursementsTab('inputDisbursementsTab',dhxTabbar);
         setUpBeneficiariesTab('beneficiariesTab',dhxTabbar);*/
@@ -129,6 +132,7 @@
         dhxTabbar.setTabActive(detailsTab);
         dhxTabbar.setTabActive(dashboardTab);
         dhxTabbar.setTabActive(schemesTab);
+        dhxTabbar.setTabActive(accountTab);
         //dhxTabbar.setTabActive('inputDisbursementsTab');
         //dhxTabbar.setTabActive('beneficiariesTab');
         setLastViewedTab(dhxTabbar);
@@ -143,6 +147,8 @@
         if(activeTab){
             if(activeTab.indexOf(detailsTab)>-1){
                 tabbar.setTabActive(detailsTab);
+            }else if(activeTab.indexOf(accountTab)>-1){
+                tabbar.setTabActive(accountTab);
             }else if(activeTab.indexOf(dashboardTab)>-1){
                 tabbar.setTabActive(dashboardTab);
             }else if(activeTab.indexOf(linkagesTab)>-1){
@@ -214,6 +220,13 @@
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
         purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?farmerId=${param.farmerId}"/>");
+    }
+
+    function setUpAccountTab(name, tabbar) {
+        dhxAccountTab = tabbar.cells(name).attachLayout("1C");
+        accountCell = dhxAccountTab.cells('a');
+        accountCell.hideHeader();
+        accountCell.attachURL("<c:url value="accounts/sub_farmer_accounts.jsp?farmerId=${param.farmerId}"/>");
     }
 
     function launchDHXWindow(w, h, srcURL, resizable, title) {

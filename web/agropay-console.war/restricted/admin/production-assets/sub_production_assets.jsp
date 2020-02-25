@@ -352,10 +352,10 @@
             timer: 2000,
             timerProgressBar: true,
             onOpen: (toast) => {
-            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseenter', Swal.stopTimer);
             toast.addEventListener('mouseleave', Swal.resumeTimer)
         }
-    })
+    });
 
         Toast.fire({
             icon: 'success',
@@ -396,10 +396,10 @@
                         timer: 2000,
                         timerProgressBar: true,
                         onOpen: (toast) => {
-                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseenter', Swal.stopTimer);
                         toast.addEventListener('mouseleave', Swal.resumeTimer)
                     }
-                })
+                });
 
                     Toast.fire({
                         icon: 'success',

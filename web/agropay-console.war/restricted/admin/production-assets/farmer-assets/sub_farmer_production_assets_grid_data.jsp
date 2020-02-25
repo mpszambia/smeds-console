@@ -35,7 +35,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         String farmerAssetsQuery = "";
 
         farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES, MAX(pay.yieldDate) AS yieldDate, " +
@@ -94,6 +94,7 @@
             }else{
                 yieldDate = dateFormat.format(temp);
             }
+
             active = resultSet.getBoolean("active");
             locationName = resultSet.getString("locationName");
             assetTypeName = resultSet.getString("assetTypeName");

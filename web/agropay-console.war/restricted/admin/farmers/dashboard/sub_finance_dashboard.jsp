@@ -50,7 +50,8 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;"></div>
 <%--adjacent--%>
 <div id="gender_population_chart_container" style=" display: block; width:32%;height:45%;background-color:#E9F1E7;
-border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
+border:1px solid #A4BED4;float:right;margin-bottom: 20px;">
+</div>
 <script type="text/javascript">
 
 
@@ -171,8 +172,6 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
                 title:"&nbsp;&nbsp;Population",
                 lines:true
             }
-
-
         });
 
         districtPopulationChart.attachEvent("onItemClick",loadMaleAndFemaleCountChart);
@@ -184,7 +183,6 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
     /*New Chart for gender population*/
     function loadMaleAndFemaleCountChart(compoundIds){
-
         if(genderVolumeChart){
             genderVolumeChart.destructor();
         }
@@ -193,32 +191,22 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
         var districtId = array[0];
         var districtName = array[1];
         var locationDataUrl = '<c:url value="../data/getGenderPopulationcountJsonResponse.jsp"/>?districtId='+districtId;
-
          genderVolumeChart =  new dhtmlXChart({
-            view:"pie",
-            container:"gender_population_chart_container",
-            value:"#volume#",
-            color: "#color#",
-            lable:"#gender#",
-            legend:{
-                width: 65,
-                align: "left",
-                valign: "top",
-                marker:{
-                    type: "round",
-                    width: 13
-                },
-                template: "#gender#",
-            },
-
-            pieInnerText:"<b>#volume#</b>"
+             view:"pie",
+             container:"gender_population_chart_container",
+             value:"#volume#",
+             color:"#color#",
+             label:"#gender#",
+             pieInnerText:"#volume#",
+             shadow:0
         });
-
         genderVolumeChart.load(locationDataUrl,"json");
         document.getElementById("gender_population_chart_container").style.display = 'block';
-
-
+        document.getElementById("gender_population_chart_container").append("Town: "+districtName);
     }
+
+
+
 
 
 

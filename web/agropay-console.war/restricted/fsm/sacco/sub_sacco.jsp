@@ -55,8 +55,8 @@
             dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
             setupToolBar(dhxToolbar);
             setupGroupLayout(dhxLayoutCenter);
-            setupSacoMeetingAndMemberTabbar();
-            setupSacoMemberDetailsTabbar();
+            setupSaccoMeetingAndMemberTabbar();
+            setupSaccoMemberDetailsTabbar();
         }
 
         var getGroupGridUrl = "<c:url value="groups/sub_sacco_groups_grid_data.jsp"/>";
@@ -87,7 +87,7 @@
         }
 
         function doOnRowSelected(rowId, cellInd) {
-            setupSacoMeetingAndMemberTabbar(rowId);
+            setupSaccoMeetingAndMemberTabbar(rowId);
         }
 
 
@@ -97,15 +97,15 @@
 
 
 
-        function setupSacoMeetingAndMemberTabbar(groupId) {
+        function setupSaccoMeetingAndMemberTabbar(groupId) {
             sacoMeetingAndMemberTabbar = dhxLayoutCenter.cells("b").attachTabbar();
             dhxLayoutCenter.cells("b").setWidth(650);
-            setupSacoMeetingAndMemberTab(sacoMeetingAndMemberTabbar,groupId);
+            setupSaccoMeetingAndMemberTab(sacoMeetingAndMemberTabbar,groupId);
         }
 
 
 
-        function setupSacoMeetingAndMemberTab(sacoMeetingAndMemberTabbar, groupId)
+        function setupSaccoMeetingAndMemberTab(sacoMeetingAndMemberTabbar, groupId)
         {
             sacoMeetingAndMemberTabbar.addTab("viewMeetingTab","Meeting","150px");
             sacoMeetingAndMemberTabbar.addTab("viewMemberTab","Member","150px");
@@ -162,7 +162,7 @@
             sacoMeetingTab = tabbar.cells(name).attachLayout("1C");
             sacoMeetingTab.cells("a").setWidth(200);
             sacoMeetingTab.cells("a").hideHeader();
-            sacoMeetingTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            sacoMeetingTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
             var sacoMeetingsGridUrl = "<c:url value="meetings/sub_sacco_meetings_grid_data.jsp"/>?groupId="+groupId ;
 
@@ -191,7 +191,7 @@
         var attendanceGroupMeetingDetails;
         function loadGroupMeetingDetails(meetingId,groupId) {
             //dhxLayoutCenter.cells("c").setText("Hello");
-            dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp"/>");
+            dhxLayoutCenter.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
             if(groupId > 0){
                 attendanceGroupMeetingDetails = dhxLayoutCenter.cells("c").attachLayout("1C");
                 attendanceGroupMeetingDetails.cells("a").setText("Group Attendance");
@@ -219,7 +219,7 @@
             sacoMemberTab = tabbar.cells(name).attachLayout("1C");
             sacoMeetingTab.cells("a").setWidth(650);
             sacoMemberTab.cells("a").hideHeader();
-            sacoMemberTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            sacoMemberTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
             var sacoMembersGridUrl = "<c:url value="members/sub_sacco_members_grid_data.jsp"/>?groupId="+groupId ;
 
@@ -234,7 +234,7 @@
                 sacoMemberWindowGrid.setInitWidths("50,150,150,150,180");
                 sacoMemberWindowGrid.setColAlign("left,left,left,left,left");
                 sacoMemberWindowGrid.attachEvent("onRowSelect",function(rowId){
-                    setupSacoMemberDetailsTabbar(groupId,rowId);
+                    setupSaccoMemberDetailsTabbar(groupId,rowId);
                 });
                 sacoMemberWindowGrid.init();
                 sacoMemberWindowGrid.clearAndLoad(sacoMembersGridUrl)
@@ -245,12 +245,12 @@
 
 
         /*--------------------------------Cell C Tab----------------------------------*/
-        function  setupSacoMemberDetailsTabbar(memberId,groupId) {
+        function  setupSaccoMemberDetailsTabbar(memberId, groupId) {
             sacoMemberDetailsTabbar = dhxLayoutCenter.cells("c").attachTabbar();
-            setupSacoMemberDetailsTab(sacoMemberDetailsTabbar,groupId,memberId);
+            setupSaccoMemberDetailsTab(sacoMemberDetailsTabbar,groupId,memberId);
         }
 
-        function setupSacoMemberDetailsTab(sacoMemberDetailsTabbar, groupId,memberId){
+        function setupSaccoMemberDetailsTab(sacoMemberDetailsTabbar, groupId, memberId){
             sacoMemberDetailsTabbar.addTab("profileTab","Profile","150px");
             sacoMemberDetailsTabbar.addTab("sharePurchaseTab","Share Purchase","150px");
             sacoMemberDetailsTabbar.addTab("loanRepaymentTab","Loan Repayment","150px");
@@ -264,7 +264,7 @@
             setUpLoanIssuedTab('loansIssuedTab',sacoMemberDetailsTabbar,groupId);
             sacoMemberDetailsTabbar.setTabActive('profileTab');
             sacoMemberDetailsTabbar.setTabActive('attendanceTab');
-            sacoMemberDetailsTabbar.setTabActive('sharePurchaseTab')
+            sacoMemberDetailsTabbar.setTabActive('sharePurchaseTab');
             sacoMemberDetailsTabbar.setTabActive('loanRepaymentTab');
             sacoMemberDetailsTabbar.setTabActive('loansIssuedTab');
             setLastViewedSacoAdminProfileTab(sacoMemberDetailsTabbar);
@@ -321,7 +321,7 @@
         function setupProfileTab(name, tabbar, groupId){
             viewProfileTab = tabbar.cells(name).attachLayout("1C");
             viewProfileTab.cells("a").hideHeader();
-            viewProfileTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            viewProfileTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
             var dataUrl = "<c:url value="profile/viewMemberDetails.jsp"/>"+groupId;
 
             if(groupId > 0){
@@ -334,7 +334,7 @@
         function setupAttendanceTab(name, tabbar,memberId,groupId){
             viewAttendanceTab = tabbar.cells(name).attachLayout("1C");
             viewAttendanceTab.cells("a").hideHeader();
-            viewAttendanceTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            viewAttendanceTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
             var sacoMembersGridUrl = "<c:url value="attendance/sub_sacco_attendance_grid_data.jsp"/>?groupId="+ groupId +"&memberId="+ memberId ;
 
             if(groupId > 0){
@@ -358,7 +358,7 @@
         function setupSharePurchaseTab(name, tabbar, beneficiaryId) {
             viewSharePurchaseTab = tabbar.cells(name).attachLayout("1C");
             viewSharePurchaseTab.cells("a").hideHeader();
-            viewSharePurchaseTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            viewSharePurchaseTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
             var sharePurchaseTabDataGridUrl = "<c:url value="share-purchase/sub_sacco_sharepurchase_grid_data.jsp"/>?beneficiaryId="+beneficiaryId ;
 
@@ -384,7 +384,7 @@
         function setupLoanRepaymentTab(name, tabbar, beneficiaryId){
             viewLoanRepaymentTab = tabbar.cells(name).attachLayout("1C");
             viewLoanRepaymentTab.cells("a").hideHeader();
-            viewLoanRepaymentTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            viewLoanRepaymentTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
             var loanRepaymentTabDataGridUrl = "<c:url value="loan-repayments/sub_sacco_loanrepayment_grid_data.jsp"/>?beneficiaryId="+beneficiaryId ;
 
@@ -408,7 +408,7 @@
         function setUpLoanIssuedTab(name, tabbar, beneficiaryId){
             viewLoansIssuedTab = tabbar.cells(name).attachLayout("1C");
             viewLoansIssuedTab.cells("a").hideHeader();
-            viewLoansIssuedTab.cells("a").attachURL("<c:url value="NoContext.jsp"/>");
+            viewLoansIssuedTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
             var loanRepaymentTabDataGridUrl = "<c:url value="loan-repayments/sub_sacco_loanrepayment_grid_data.jsp"/>?beneficiaryId="+beneficiaryId ;
 
@@ -445,7 +445,7 @@
             toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
             toolbar.addSeparator("sep", 5);
             toolbar.addButton('btnAdd', 6, "Add", "link-add.png", "link-add.png");
-            toolbar.setItemToolTip('btnAdd', 'Add a new asset type');
+            toolbar.setItemToolTip('btnAdd', 'Add a new group');
             toolbar.addSeparator("sep", 7);
             toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
             toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
@@ -484,14 +484,13 @@
             switch (buttonId) {
 
                 case 'btnAdd' : {
-                    loadAddSacoGroupForm();
+                    loadAddSaccoGroupForm();
 
                 }
                     break;
 
                 case 'btnRefresh' : {
-                    setupLayout();
-                    loadNoContext();
+                    refreshModule();
                 }
                     break;
 
@@ -509,8 +508,13 @@
             }
         }
 
-        function loadAddSacoGroupForm() {
-            dhxLayoutCenter.cells("c").attachURL("<c:url value="createSacoGroupForm.jsp"/>");
+        function refreshModule(){
+            setupLayout();
+            loadNoContext();
+        }
+
+        function loadAddSaccoGroupForm() {
+            dhxLayoutCenter.cells("c").attachURL("<c:url value="createSaccoGroupForm.jsp"/>");
         }
 
 

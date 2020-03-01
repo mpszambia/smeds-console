@@ -83,6 +83,7 @@ public class ConsoleApplicationCore {
     private FileResource fileResource;
     private OTPResource otpResource;
     private StoreCustomerResource storeCustomerResource;
+    private SaccoResource saccoResource;
 
 
     public static ConsoleApplicationCore getInstance() {
@@ -162,6 +163,8 @@ public class ConsoleApplicationCore {
         fileResource = AgropayPersistenceClientFactory.getInstance().create(FileResource.class, url);
         otpResource = AgropayPersistenceClientFactory.getInstance().create(OTPResource.class, url);
         storeCustomerResource = AgropayPersistenceClientFactory.getInstance().create(StoreCustomerResource.class, url);
+        storeCustomerResource = AgropayPersistenceClientFactory.getInstance().create(StoreCustomerResource.class, url);
+        saccoResource = AgropayPersistenceClientFactory.getInstance().create(SaccoResource.class, url);
 
     }
 
@@ -176,6 +179,10 @@ public class ConsoleApplicationCore {
 
     public StoreCustomerResource getStoreCustomerResource() {
         return storeCustomerResource;
+    }
+
+    public SaccoResource getSaccoResource() {
+        return saccoResource;
     }
 
     public OTPResource getOtpResource() {

@@ -74,7 +74,7 @@
                                         <label for="saccoGroupName">Group Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font
                                                 color="red">*</font></em>
                                         </label>
-                                        <input tabindex="2"
+                                        <input tabindex="1"
                                                class="textfield_effect"
                                                name="saccoGroupName"
                                                id="saccoGroupName"
@@ -87,7 +87,7 @@
                             <tr>
                                 <td  align="left">
                                     <div>
-                                        <label for="shareValue">Share Value: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font
+                                        <label for="shareValue">Share Value: K&nbsp;&nbsp;&nbsp;<em><font
                                                 color="red">*</font></em>
                                         </label>
                                         <input tabindex="2"
@@ -112,7 +112,7 @@
                                         <select id="saccoGroupLocation"
                                                 name="saccoGroupLocation"
                                                 size="1"
-                                                tabindex="2">
+                                                tabindex="3">
                                             <option value="-1">-Select Location-</option>
                                             <c:forEach items="${locationData.rows}" var="data">
                                                 <option value="${data.locationId}" >${data.organizationName}, ${data.locationName}</option>

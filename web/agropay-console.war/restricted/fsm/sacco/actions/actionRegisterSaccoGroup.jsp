@@ -23,11 +23,12 @@
 
     String saccoGroupLocation = request.getParameter("saccoGroupLocation");
     String saccoGroupName = request.getParameter("saccoGroupName");
+    Double shareValue = Double.valueOf(request.getParameter("shareValue"));
     String output = "";
     try{
 
     SaccoResource saccoResource = ConsoleApplicationCore.getInstance().getSaccoResource();
-    RestResponse<Long> restResponse = saccoResource.createGroup(saccoGroupName, Long.valueOf(saccoGroupLocation),currentUser.getUserId());
+    RestResponse<Long> restResponse = saccoResource.createGroup(saccoGroupName, Long.valueOf(saccoGroupLocation),shareValue,currentUser.getUserId());
 
     if (restResponse.isSuccess()) {
         //create a new entry business link entry

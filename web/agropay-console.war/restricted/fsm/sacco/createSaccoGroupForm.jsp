@@ -69,11 +69,8 @@
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
-
                                 <td  align="left">
                                     <div>
-
-
                                         <label for="saccoGroupName">Group Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font
                                                 color="red">*</font></em>
                                         </label>
@@ -81,6 +78,22 @@
                                                class="textfield_effect"
                                                name="saccoGroupName"
                                                id="saccoGroupName"
+                                               onfocus="highlight(event);"
+                                        />
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td  align="left">
+                                    <div>
+                                        <label for="shareValue">Share Value: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font
+                                                color="red">*</font></em>
+                                        </label>
+                                        <input tabindex="2"
+                                               class="textfield_effect"
+                                               name="shareValue"
+                                               id="shareValue"
                                                onfocus="highlight(event);"
                                         />
                                     </div>
@@ -129,9 +142,10 @@
     
     function createSaccoGroup() {
 
-        var saccoGroupName, saccoGroupLocation;
+        var saccoGroupName, saccoGroupLocation,shareValue;
 
         saccoGroupName = document.getElementById("saccoGroupName").value;
+        shareValue = document.getElementById("shareValue").value;
         var location = document.getElementById("saccoGroupLocation");
         saccoGroupLocation = location.options[location.selectedIndex].value;
 
@@ -139,7 +153,7 @@
         $.ajax({
             url: url,
             method:"POST",
-            data: {saccoGroupName:saccoGroupName,saccoGroupLocation:saccoGroupLocation},
+            data: {saccoGroupName:saccoGroupName,saccoGroupLocation:saccoGroupLocation,shareValue:shareValue},
             success: function () {
                 parent.refreshModule();
             },

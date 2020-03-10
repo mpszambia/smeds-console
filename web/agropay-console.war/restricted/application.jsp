@@ -24,6 +24,7 @@
     pageContext.setAttribute("ISM_CODE", Module.ISM_CODE);
     pageContext.setAttribute("CTM_CODE", Module.CTM_CODE);
     pageContext.setAttribute("SCHEME_CODE", Module.SCHEME_CODE);
+    pageContext.setAttribute("LSM_CODE", Module.LSM_CODE);
     pageContext.setAttribute("FSM_CODE", Module.FSM_CODE);
     String version = application.getInitParameter("Version");
     String applicationName = application.getInitParameter("applicationName");
@@ -74,10 +75,10 @@
 
         var dhxTabbar;
         var dhxAdminApplicationTab, dhxSOMApplicationTab, dhxFSMApplicationTab, dhxISMApplicationTab,
-            dhxCTMApplicationTab;
-        var applicationLayout, schemeOperatorCell, adminCell, fsmCell, ctmCell, ismCell, topCell,
+            dhxCTMApplicationTab,dhxLSMApplicationTab;
+        var applicationLayout, schemeOperatorCell, adminCell, fsmCell, ctmCell, ismCell,lsmCell, topCell,
             titleCell, loadedSOMApplications, loadedCTMApplications, loadedISMApplications, loadedAdminApplications,
-            loadedFSMApplications;
+            loadedFSMApplications,loadedLSMApplications;
 
         var topCellHeight = 50;
         var ribbonCellHeight = 70;
@@ -97,11 +98,9 @@
                 if (loadedAdminApplications[moduleId] == null) { //if not loaded yet
                     //load it
                     loadedAdminApplications[moduleId] = moduleUrl;
-
                     adminCell.view(moduleId).attachURL(moduleUrl);
                     dynamic = false;
                 }
-
                 if (dynamic) {
                     adminCell.view(moduleId).attachURL(moduleUrl);
                 }
@@ -110,7 +109,6 @@
 
 
             } else if (applicationCode === 'ctm') {
-
                 if (loadedCTMApplications[moduleId] == null) { //if not loaded yet
                     //load it
                     loadedCTMApplications[moduleId] = moduleUrl;
@@ -156,6 +154,17 @@
                     schemeOperatorCell.view(moduleId).attachURL(moduleUrl);
                 }
                 schemeOperatorCell.view(moduleId).setActive();
+            } else if (applicationCode === 'lsm') {
+
+                if (loadedLSMApplications[moduleId] == null) {
+                    loadedLSMApplications[moduleId] = moduleUrl;
+                    lsmCell.view(moduleId).attachURL(moduleUrl);
+                    dynamic = false;
+                }
+                if (dynamic) {
+                    lsmCell.view(moduleId).attachURL(moduleUrl);
+                }
+                lsmCell.view(moduleId).setActive();
             }
         }
 
@@ -163,17 +172,16 @@
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setUpPageTopCell(applicationLayout);
             setupTabBar(applicationLayout);
-
         }
 
         function setupTabBar(dhxLayoutCenter) {
-
             try {
                 loadedAdminApplications = new Array();
                 loadedCTMApplications = new Array();
                 loadedISMApplications = new Array();
                 loadedFSMApplications = new Array();
                 loadedSOMApplications = new Array();
+                loadedLSMApplications = new Array();
 
                 dhxTabbar = dhxLayoutCenter.cells("b").attachTabbar();
                 dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
@@ -192,6 +200,10 @@
                 }
                 if (${moduleCodes.contains(SCHEME_CODE)}) {
                     dhxTabbar.addTab("somTab", "Scheme Management", "160px");
+                }
+
+                if (${moduleCodes.contains(LSM_CODE)}) {
+                    dhxTabbar.addTab("lsmTab", "Livestock Management", "160px");
                 }
 
                 if (${moduleCodes.contains(ADMIN_CODE)}) {
@@ -224,6 +236,12 @@
                     setUpSOMApplicationsCell('SM', dhxSOMApplicationTab);
                 }
 
+                if (${moduleCodes.contains(LSM_CODE)}) {
+                    dhxLSMApplicationTab = dhxTabbar.cells('lsmTab').attachLayout("2E");
+                    setUpModuleRibbonCell("<c:url value="/restricted/lsm/lsmServiceModuleDisplay.jsp?ribbonCellHeight="/>" + ribbonCellHeight, dhxLSMApplicationTab);
+                    setUpLSMApplicationsCell('LSM', dhxLSMApplicationTab);
+                }
+
                 /*run the following code to make both tabs look good*/
                 if (${moduleCodes.contains(ADMIN_CODE)}) {
                     dhxTabbar.setTabActive('adminTab');
@@ -240,13 +258,17 @@
                 if (${moduleCodes.contains(FSM_CODE)}) {
                     dhxTabbar.setTabActive('fsmTab');
                 }
+
                 if (${moduleCodes.contains(SCHEME_CODE)}) {
                     dhxTabbar.setTabActive('somTab');
                 }
 
+                if (${moduleCodes.contains(LSM_CODE)}) {
+                    dhxTabbar.setTabActive('lsmTab');
+                }
+
                 setActiveTab(dhxTabbar);
                 dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
-
             } catch (err) {
                 alert(err.message);
             }
@@ -298,6 +320,13 @@
 
         }
 
+        function setUpLSMApplicationsCell(name, tabbedPane) {
+            lsmCell = tabbedPane.cells('b');
+            lsmCell.showHeader();
+            lsmCell.setText(name + ' Module   Version ${version}');
+
+        }
+
         function setActiveTab() {
             //now let's see what the user was looking at last before we set the active
             var activeTab = '${cookie.LastViewedApplicationTab.value}';
@@ -312,6 +341,8 @@
                     dhxTabbar.setTabActive('fsmTab');
                 } else if (activeTab.indexOf('somTab') > -1) {
                     dhxTabbar.setTabActive('somTab');
+                } else if (activeTab.indexOf('lsmTab') > -1){
+                    dhxTabbar.setTabActive('lsmTab');
                 }
             } else {
                 dhxTabbar.setTabActive('adminTab');

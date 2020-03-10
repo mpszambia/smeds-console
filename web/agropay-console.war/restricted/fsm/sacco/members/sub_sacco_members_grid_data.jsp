@@ -42,7 +42,8 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoGroupQuery = "";
-        saccoGroupQuery = "SELECT * FROM sacco_members where groupId = " +groupId;
+        saccoGroupQuery = "SELECT b.firstName,b.lastName, b.NRC,sm.beneficiaryId, sm.creationTime FROM sacco_members sm, beneficiaries b where" +
+                " b.beneficiaryId = sm.beneficiaryId and groupId = " +groupId;
 
 
 
@@ -79,7 +80,7 @@
             beneficiaryId = resultSet.getString("beneficiaryId");
             firstName = resultSet.getString("firstName");
             lastName = resultSet.getString("lastName");
-            nrcNumber = resultSet.getString("nrcNumber");
+            nrcNumber = resultSet.getString("nrc");
             creationTime = dateFormat.format(resultSet.getDate("creationTime"));
 
 

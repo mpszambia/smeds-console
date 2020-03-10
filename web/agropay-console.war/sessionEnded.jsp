@@ -7,7 +7,7 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <head>
-    <title>Agility Dataflow Systems - Agility Dataflow Systems QMaster - Session Ended</title>
+    <title>ADS - Agropay Information Management System - Session Ended</title>
     <link rel=stylesheet href="<c:url value="/css/login.css"/>" type="text/css">
     <link rel="shortcut icon" href="<c:url value="/images/icons/mps-icon.jpg"/>">
     <link rel="icon" type="image/gif" href="<c:url value="/images/icons/mps-icon.jpg"/>">

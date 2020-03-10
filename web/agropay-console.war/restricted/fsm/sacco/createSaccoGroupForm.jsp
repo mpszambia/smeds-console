@@ -1,9 +1,4 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.AttributeType" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.Measurement" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
-<%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -36,24 +31,16 @@
     <script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
     <%
-        List<String> dataTypes = new ArrayList<>();
-        dataTypes.add(String.class.getName());
-        dataTypes.add(Integer.class.getName());
-        dataTypes.add(Double.class.getName());
-
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        pageContext.setAttribute("uomTypes", ServicesTypeUOM.values());
-        pageContext.setAttribute("Measurements", Measurement.values());
-        pageContext.setAttribute("attributeTypes", AttributeType.values());
-        pageContext.setAttribute("dataTypes", dataTypes);
     %>
 
 </head>
 <body onload="refreshForm();">
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="" name="createSchemeForm" id="createSchemeForm" class="mpsform">
+    <form method="POST" action="" name="createSaccoGroupForm" id="createSaccoGroupForm" class="mpsform">
         <sql:setDataSource dataSource="jdbc/ads"/>
         <input type="hidden" name="attributes" id="attributes" value=""/>
         <c:set var="iFrameSrc" value="/html/blank.html"/>
@@ -69,7 +56,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Saco Group</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Sacco Group</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
@@ -78,22 +65,35 @@
                 <td width="100%" align="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                        <legend>Saco Group  Creation Form</legend>
+                        <legend>Sacco Group  Creation Form</legend>
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
-
                                 <td  align="left">
                                     <div>
-
-
                                         <label for="saccoGroupName">Group Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font
+                                                color="red">*</font></em>
+                                        </label>
+                                        <input tabindex="1"
+                                               class="textfield_effect"
+                                               name="saccoGroupName"
+                                               id="saccoGroupName"
+                                               onfocus="highlight(event);"
+                                        />
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td  align="left">
+                                    <div>
+                                        <label for="shareValue">Share Value: K&nbsp;&nbsp;&nbsp;<em><font
                                                 color="red">*</font></em>
                                         </label>
                                         <input tabindex="2"
                                                class="textfield_effect"
-                                               name="saccoGroupName"
-                                               id="saccoGroupName"
+                                               name="shareValue"
+                                               id="shareValue"
                                                onfocus="highlight(event);"
                                         />
                                     </div>
@@ -106,15 +106,19 @@
                                     <div>
                                         <label for="saccoGroupLocation">Group Location: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em><font color="red">*</font></em>
                                         </label>
-                                        <select  tabindex="2"
-                                                 id="saccoGroupLocation"
-                                                 name="saccoGroupLocation"
-                                                 class="textfield_effect">
-                                            <option value="">-Unit of Measure-</option>
-                                            <c:forEach items="${uomTypes}" var="uomType">
-                                                <option value="${uomType.type}">${uomType.readableValue}</option>
+                                        <sql:query var="locationData">
+                                            select l.locationId, l.locationName, o.organizationName from locations l, organizations o where l.parentOrganizationId = o.organizationId ORDER BY organizationName ASC
+                                        </sql:query>
+                                        <select id="saccoGroupLocation"
+                                                name="saccoGroupLocation"
+                                                size="1"
+                                                tabindex="3">
+                                            <option value="-1">-Select Location-</option>
+                                            <c:forEach items="${locationData.rows}" var="data">
+                                                <option value="${data.locationId}" >${data.organizationName}, ${data.locationName}</option>
                                             </c:forEach>
                                         </select>
+
                                     </div>
                                 </td>
                             </tr>
@@ -133,28 +137,28 @@
 </body>
 <script>
 
-    function createSacoGroup() {
 
-        var saccoGroupName, saccoGroupLocation;
 
+    
+    function createSaccoGroup() {
+
+        var saccoGroupName, saccoGroupLocation,shareValue;
 
         saccoGroupName = document.getElementById("saccoGroupName").value;
-        var uomField = document.getElementById("saccoGroupLocation");
-        saccoGroupLocation = uomField.options[uomField.selectedIndex].value;
-
+        shareValue = document.getElementById("shareValue").value;
+        var location = document.getElementById("saccoGroupLocation");
+        saccoGroupLocation = location.options[location.selectedIndex].value;
 
         var url = "<c:url value="actions/actionRegisterSaccoGroup.jsp"/>";
         $.ajax({
             url: url,
             method:"POST",
-            data: {saccoGroupName:saccoGroupName,saccoGroupLocation:saccoGroupLocation},
+            data: {saccoGroupName:saccoGroupName,saccoGroupLocation:saccoGroupLocation,shareValue:shareValue},
             success: function () {
-                //alert("pass");
-                parent.loadAssetsGrid();
-                parent.loadNoContext();
+                parent.refreshModule();
             },
             error: function () {
-                alert("fail");
+                alert("An error occurred creating this group.");
             }
         });
 
@@ -208,20 +212,20 @@
 
 
 
-            if (saccoGroupName == "")
+            if (saccoGroupName === "")
             {
                 // something is wrong
                  alert('Please Fill in Group Name');
                 return false;
             }
-            else if (saccoGroupLocation == "")
+            else if (saccoGroupLocation === "")
             {
                 // something else is wrong
                 alert('Please Select Location');
                 return false;
             }
 
-            createSacoGroup();
+            createSaccoGroup();
 
             /*--------------------------End Input-Validation---------------------------------------*/
 
@@ -282,6 +286,7 @@
     var frmValidator;
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
+
 
 
 </script>

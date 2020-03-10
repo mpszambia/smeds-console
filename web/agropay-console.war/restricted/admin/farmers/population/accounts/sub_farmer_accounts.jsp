@@ -199,11 +199,9 @@
 
     function childProgressOff() {
         dhxLayoutCenter.cells("a").progressOff();
-
     }
 
     function reloadOrderGrid(params) {
-
 
     }
 

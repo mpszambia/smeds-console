@@ -9,6 +9,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Role" %>
+<%@ page import="com.ads.agropay.persistence.security.views.RoleType" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -23,10 +24,10 @@
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     Role currentRole = currentUser.getRole();
-    boolean globalQuery = true;
-   /* if (currentRole.getRoleType() == RoleType.ADMIN) {
+    boolean globalQuery = false;
+    if (currentRole.getRoleType() == RoleType.ADMIN) {
         globalQuery = true;
-    }*/
+    }
 
     Connection connection = null;
     Statement statement = null;
@@ -62,6 +63,15 @@
                     " and o.organizationId = " + schemeOwnerId +
                     " and sc.active = true ";
 
+            schemeQuery = "SELECT sc.*, o.organizationCode, o.organizationName " +
+                    " FROM scheme_contracts sc2, contracts c, schemes sc, organizations o  " +
+                    " WHERE sc2.`schemeId` = sc.`schemeId` " +
+                    " AND c.`contractId` = sc2.`contractId` " +
+                    " AND o.`organizationId` = sc.`schemeOwnerId` "+
+                    " AND ( "+schemeOwnerId+" = c.`contractorId` OR "+schemeOwnerId+" = c.`clientId` )" +
+                    " AND sc.active = TRUE " ;
+
+
         }
         String userConstraint = "";
         schemeQuery += userConstraint;
@@ -91,6 +101,7 @@
 
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(schemeFarmerCntQuery);
+        System.out.println("schemeQuery ==> " + schemeQuery);
         resultSet = statement.executeQuery(schemeQuery);
         String schemeName, schemeCode;
         long schemeId;

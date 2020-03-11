@@ -239,14 +239,15 @@
 
 
     function createScheme() {
-        var schemeName, schemeCapital, commodityIdField, farmerVisibility, schemeOwnerId,commodityId;
+        var schemeName, schemeCapital, schemeType,commodityIdField, farmerVisibility, schemeOwnerId,commodityId;
         schemeName = document.getElementById("schemeName").value;
         schemeCapital = document.getElementById("schemeCapital").value;
+        schemeType = document.getElementById("schemeType").value;
         commodityId = document.getElementById("commodityId").value;
         schemeOwnerId = document.getElementById("schemeOwnerId").value;
-        farmerVisibility = document.getElementById("farmerVisibility");
+        farmerVisibility = document.getElementById("farmerVisibility").value;
         /*commodityId = commodityIdField.options[commodityIdField.selectedIndex].value;*/
-        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId=" + schemeOwnerId + "&farmerVisibility="+farmerVisibility+"&schemeName=" + schemeName + "&schemeCapital=" + schemeCapital + "&commodityId=" + commodityId;
+        var url = "<c:url value="actions/actionRegisterScheme.jsp"/>?schemeOwnerId=" + schemeOwnerId + "&farmerVisibility="+farmerVisibility+"&schemeName=" + schemeName + "&schemeType="+schemeType+"&schemeCapital=" + schemeCapital + "&commodityId=" + commodityId;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

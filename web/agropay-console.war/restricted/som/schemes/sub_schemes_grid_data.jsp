@@ -57,11 +57,7 @@
                     " where sc.schemeOwnerId = o.organizationId " +
                     " and sc.active = true ";
         } else {
-            schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +
-                    " FROM schemes sc, organizations o " +
-                    " where sc.schemeOwnerId = o.organizationId " +
-                    " and o.organizationId = " + schemeOwnerId +
-                    " and sc.active = true ";
+
 
             schemeQuery = "SELECT sc.*, o.organizationCode, o.organizationName " +
                     " FROM scheme_contracts sc2, contracts c, schemes sc, organizations o  " +

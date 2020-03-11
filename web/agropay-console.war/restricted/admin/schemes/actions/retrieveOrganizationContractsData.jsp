@@ -58,5 +58,6 @@
         output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
+    System.out.println("output = " + output);
     out.print(output);
 %>

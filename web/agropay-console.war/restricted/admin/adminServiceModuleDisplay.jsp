@@ -111,6 +111,7 @@
         }
         parent.displayApplication('${moduleCode}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
 
+        alert(displayApplication);
     }
 
     /**

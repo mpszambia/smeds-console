@@ -26,6 +26,7 @@
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
     pageContext.setAttribute("scheme", scheme);
+    System.out.println("getthis :"+scheme.getSchemeId());
 
     response.addHeader("Expires", "-1");
     response.addHeader("Pragma", "no-cache");

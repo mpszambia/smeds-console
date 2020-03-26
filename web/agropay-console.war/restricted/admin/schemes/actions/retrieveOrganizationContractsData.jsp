@@ -46,7 +46,6 @@
             map = new HashMap<String, String>();
             map.put("id", contract.getContractId().toString());
             name = contract.getContractNumber() + "~" + contract.getClient().getOrganizationCode() + "~" + contract.getContractor().getOrganizationCode();
-            System.out.println("name ==> " + name);
             map.put("name", name);
             jsonData.add(map);
         }
@@ -58,5 +57,6 @@
         output = "-4|Internal server error. " + ex.getMessage() + ".";
         ex.printStackTrace();
     }
+    System.out.println("output = " + output);
     out.print(output);
 %>

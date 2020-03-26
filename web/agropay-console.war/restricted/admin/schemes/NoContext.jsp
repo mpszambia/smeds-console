@@ -8,64 +8,61 @@
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <script language="javascript" src="<c:url value="/javascript/ToolsGlobalInclude.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/ToolBarButtons.js"/>"></script>
+    <script src="https://cdn.neo4jlabs.com/neovis.js/v1.4.0/neovis.js"></script>
+    <%--<script src="https://rawgit.com/neo4j-contrib/neovis.js/master/dist/neovis.js"></script>--%>
 
     <style>
-        .infotable {
-            border-right: 5px #F7F7FF solid;
-            border-top: 5px #F7F7FF solid;
-            border-bottom: 5px #F7F7FF solid;
-            background-color: #F7F7FF;
-            table-layout: fixed;
+
+        html, body {
+            font: 16pt arial;
         }
 
-        .infotableborder {
-            border-left: 1px #9CBEE7 solid;
-            border-right: 1px #9CBEE7 solid;
-            border-top: 1px #9CBEE7 solid;
-            border-bottom: 1px #9CBEE7 solid;
+        #viz {
+            width: 900px;
+            height: 700px;
+            border: 1px solid lightgray;
+            font: 22pt arial;
         }
 
-        .contexticon {
-            border-right: 1px #9CBEE7 solid;
-        }
     </style>
-    <script type="text/javascript">
-        function displayNewGroupForm() {
-            window.location.replace('EditReportGroup.jsp?action=new');
-        }
-    </script>
+
 </head>
 <c:url var="iconBase" value="/images"/>
-<body style="cursor:default" background="<c:url value="/images/body_white.gif"/>" leftmargin="0" topmargin="0"
-      marginwidth="0" marginheight="0">
-<table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
-    <tr>
-        <td>
-            <table class="infotable" width="100%" border="0" cellspacing="0" cellpadding="2">
-                <tr>
-                    <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
-                                                     width="32"
-                                                     height="32"></td>
-                    <td width="100%"><b>Use to view complete details of a registered location.</b></td>
-                </tr>
-                <tr>
-                    <td valign="top" colspan="2">
-                        <BR>
-                        <ul>
-                            <li> The grid shows locations currently registered with AIMS.</li>
-                            <li> You can sort the locations using the column header.</li>
-                            <li> A green icon indicates a location is active.</li>
-                            <li> Select a location to view it in detail.</li>
-                            <li> Or search for a specific location using the search field.</li>
-                            <br><br>
-                            <br><br>
-                        </ul>
-                    </td>
-                </tr>
-
-            </table>
-        </td>
-    </tr>
-</table>
+<body onload="draw()">
+<div id="viz"></div>
 <br>
+<script type="text/javascript">
+
+    var viz;
+
+    function draw() {
+        var config = {
+            container_id: "viz",
+            server_url: "bolt://localhost:7687",
+            server_user: "neo4j",
+            server_password: "123456",
+            labels: {
+                "Scheme": {
+                    "caption": "schemeName",
+                    "size": "schemeId",
+                    "schemeType": "schemeType",
+                    "title_properties": [
+                        "schemeName",
+                        "schemeId"
+                    ]
+                }
+            },
+            relationships: {
+                "INTERACTS": {
+                    "thickness": "schemeId",
+                    "caption": false
+                }
+            },
+            initial_cypher: "MATCH (n:Scheme) RETURN n LIMIT 25"
+        };
+
+        viz = new NeoVis.default(config);
+        viz.render();
+    }
+</script>
 </body>

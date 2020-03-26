@@ -1,104 +1,82 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: marcus.achiume
-  Date: Aug 24, 2010
-  Time: 1:32:05 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+<%@ taglib prefix = "fmt" uri = "http://java.sun.com/jsp/jstl/fmt" %>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+    <title>Ela - Bootstrap Admin Dashboard Template</title>
 
 
-<html>
-<head><title>Simple jsp page</title></head>
+    <script src="<c:url value="/javascript/scripts.js" />"></script>
+    <script src="<c:url value="/javascript/ajax-script.js" />"></script>
 
+    <!--Comparison Resources -->
+    <script src="<c:url value="/javascript/amcharts/core.js"/>"></script>
+    <script src="<c:url value="/javascript/amcharts/charts.js"/>"></script>
+    <script src="<c:url value="/javascript/amcharts/animated.js"/>"></script>
+    <script src="<c:url value="/javascript/amcharts/spiritedaway.js"/>"></script>
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:** -->
+    <!--[if lt IE 9]>
+    <script src="https:**oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https:**oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+        #breadChart {
+            width: 100%;
+            margin-left: 50px;
+            height: 250px;
+        }
+        .makeDivScroll {
+            height:250px;
+            overflow-y: scroll;
+        }
 
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
-<link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+        .anyClassScroll {
+            height:250px;
+            overflow-x: scroll;
+        }
 
-<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+        #portfolio {
+            background-color: #EFF0F0;
+        }
 
+    </style>
+</head>
 
-<%
-    String searchField;
-    Boolean filterOn;
-    String filterText;
-    String filter;
-
-    searchField = request.getParameter("searchField");
-    searchField = (searchField != null) ? searchField : "";
-
-    filter = request.getParameter("filterOn");
-    filter = (filter != null) ? filter : "false";
-    filterOn = new Boolean(filter);
-
-    filterText = request.getParameter("filterText");
-    filterText = (filterText != null) ? filterText : "";
-
-    pageContext.setAttribute("searchField", searchField);
-    pageContext.setAttribute("filterOn", filterOn);
-    pageContext.setAttribute("filterText", filterText);
-
-%>
-
-<script type="text/javascript">
-
-    var dhxDataGridView;
-    var searchField;
-    var filterText;
-    var displayRows = 20;
-    var brickCount = 30;
-
-    var dataUrl = '<c:url value="sub_schemes_grid_data.jsp"/>?count=' + displayRows;
-
-    function setupSchemesGrid() {
-        searchField = "${searchField}";
-        filterText = "${filterText}";
-        var qString;
-        qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
-        dhxDataGridView = new dhtmlXGridObject('gridbox');
-        dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Scheme,Owner,Farmers,Commodity,Volume,Value");
-        dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
-        dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,str");
-        dhxDataGridView.setInitWidths("20,120,180,*");
-        dhxDataGridView.setColAlign("left,left,left,center, left,left,left");
-        dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
-        dhxDataGridView.setPagingSkin("bricks");
-
-        dhxDataGridView.init();
-        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
-        dhxDataGridView.loadXML(qString);
-
-    }
-
-    function doOnRowSelected(rowID, cellInd) {
-        showSchemeDetails(rowID);
-    }
-
-    function showSchemeDetails(rowId) {
-        /**
-         * parent is sub_locations.jsp
-         */
-        parent.displaySchemeDetails(rowId);
-    }
-
-</script>
-
-<body style="width:100%;height:100%;overflow:hidden;margin:0;padding:0">
-<div id="gridbox" style="width:100%;height:75%;background-color:white;margin:0;padding:0"></div>
-<div id="infoArea"></div>
-<div id="pagingArea"></div>
-<script type="text/javascript">
-    setupSchemesGrid();
-</script>
+<body onload="loadCharts();">
+<sql:setDataSource dataSource="jdbc/ads"/>
+<sql:query var="schemeData" >
+    SELECT sc.* , o.organizationCode, o.organizationName
+    FROM schemes sc, organizations o
+    WHERE sc.schemeOwnerId = o.organizationId
+    AND sc.active = TRUE
+</sql:query>
+<label for="schemeData">Select Scheme:</label>
+<select
+        id="schemeData"
+        name="schemeData"
+        class="textfield_effect"
+        onchange=displaySchemeDetails();
+>
+    <option>Dropdown List</option>
+    <c:forEach items="${schemeData.rows}" var="schemeDatas">
+        <option  value="${schemeDatas.schemeId}" >${schemeDatas.schemeName}</option>
+    </c:forEach>
+</select>
 </body>
+<script>
+    function displaySchemeDetails() {
+        var schemeId = document.getElementById("schemeData").value;
+        parent.displaySchemeDetails(schemeId);
+    }
+</script>
 </html>

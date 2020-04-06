@@ -1,0 +1,1 @@
+/*[1-Mar 10:26:34 AM][90 ms]*/ INSERT INTO `ads-agro-pay`.`module_applications` (`applicationId`, `moduleId`, `name`, `description`, `icon`, `code`, `url`, `serviceId`, `displayOrder`, `dynamic`, `active`) VALUES (NULL, '4', 'Sacco', 'Used to administer credit products on AgroPay', 'screeners.gif', 'O', '/restricted/fsm/sacco/sub_sacco.jsp', '2', '4', '1', '1');

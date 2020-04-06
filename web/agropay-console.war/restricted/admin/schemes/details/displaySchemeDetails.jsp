@@ -54,6 +54,7 @@
 <head>
     <title>No Context</title>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
+
     <style>
         .infotable {
             border-right: 5px #F7F7FF solid;
@@ -73,6 +74,14 @@
         .contexticon {
             border-right: 1px #9CBEE7 solid;
         }
+
+        #viz {
+            width: 800px;
+            height: 400px;
+            border: 1px solid lightgray;
+            font: 22pt Verdana;
+        }
+
     </style>
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
@@ -103,7 +112,7 @@
     <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
     <script src="http://maps.googleapis.com/maps/api/js"></script>
-
+    <script src="https://cdn.neo4jlabs.com/neovis.js/v1.4.0/neovis.js"></script>
     <script type="text/javascript">
 
         var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,dhxSatelliteDataGridView,dhxBranchesDataGridView, dhxLayout;
@@ -116,9 +125,6 @@
         function refreshParentGrid() {
             displayLocationFSPGrid(${param.locationId})
         }
-
-
-
 
         function reloadMe(agroDealerId){
             parent.displayDealerDetails(agroDealerId);
@@ -183,11 +189,38 @@
             //parent is sub_confirmations.jsp
             parent.moduleProgressOff();
         }
+
+        var viz;
+        function draw() {
+            var config = {
+                container_id: "viz",
+                server_url: "bolt://localhost:7687",
+                server_user: "neo4j",
+                server_password: "123456",
+                labels: {
+                    "CONTRACT": {
+                        "caption": "contractNumber",
+                        "size": "contractId",
+                        "schemeType": "contractType",
+                        "title_properties": [
+                            "contractNumber",
+                            "contractType"
+                        ]
+                    }
+                },
+                initial_cypher: "MATCH (n:CONTRACT) RETURN n LIMIT 25"
+            };
+
+            viz = new NeoVis.default(config);
+            viz.render();
+        }
+
+
     </script>
 
 </head>
 <c:url var="iconBase" value="/images"/>
-<body style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
+<body onload="draw();" style="cursor:default; background-color:#e6f5fb;"  background="<c:url value="/images/body_white.gif"/>" marginwidth="0" marginheight="0">
 <input type="hidden" id="tempField" name="tempField" value="0"/>
 <table class="infotableborder" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
@@ -280,53 +313,7 @@
                                 </td>
 
                             </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td valign="top" >
-                                    <b>Scheme Participants:</b>
-                                    <BR>
-                                    <b>Financial Service Providers:</b>
-                                    <ul>
-                                        <c:forEach items="${banks}" var="bank">
-                                            <li>${bank.organizationName}</li>
-                                        </c:forEach>
-                                    </ul>
-                                </td>
-                                <td valign="top" >
-                                    <BR>
-                                    <b>Input Suppliers:</b>
-                                    <ul>
-                                        <c:forEach items="${suppliers}" var="supplier">
-                                            <li>${supplier.organizationName}</li>
-                                        </c:forEach>
-                                    </ul>
-                                </td>
-                                <td valign="top" >
-                                    <BR>
-                                    <b>Processors & Off-Takers:</b>
-                                    <ul>
-                                        <c:forEach items="${traders}" var="trader">
-                                            <li>${trader.organizationName}</li>
-                                        </c:forEach>
-                                    </ul>
-                                </td>
-                                <td valign="top" >
-                                    <BR>
-                                    <b>Agro-dealers:</b>
-                                    <ul>
-                                        <c:forEach items="${agroDealers}" var="agroDealer">
-                                            <li>${agroDealer.organizationName}</li>
-                                        </c:forEach>
-                                    </ul>
-                                </td>
-                                <td valign="top" >
-                                    <BR>
-                                    <b>Target Farmer Count:</b>
-                                    <ul>
-                                        <li>${farmers} registered farmers</li>
-                                    </ul>
-                                </td>
-                            </tr>
+
                         </table>
                     </td>
                 </tr>
@@ -334,4 +321,5 @@
         </td>
     </tr>
 </table>
+<div  id="viz"></div>
 </body>

@@ -131,7 +131,7 @@
     function loadAssetsGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Registered Assets");
+        dhxLayoutCenter.cells("a").setText("Registered Livestock");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -306,13 +306,13 @@
         var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetTypeId + "&count=" + displayRows;
         if (assetTypeId > 0) {
             dhxAssetYieldsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
-            dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units,Report");
+            dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units");
             dhxAssetYieldsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxAssetYieldsGridView.setSkin("dhx_skyblue");
-            dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro,ch");
-            dhxAssetYieldsGridView.setColSorting("na,str,str,str,str");
-            dhxAssetYieldsGridView.setInitWidths("20,150,90,50,50");
-            dhxAssetYieldsGridView.setColAlign("center,left,left,left,center");
+            dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro");
+            dhxAssetYieldsGridView.setColSorting("na,str,str,str");
+            dhxAssetYieldsGridView.setInitWidths("20,150,90,50");
+            dhxAssetYieldsGridView.setColAlign("center,left,left,left");
             dhxAssetYieldsGridView.attachEvent("onRowSelect",doOnRowSelected);
             dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);

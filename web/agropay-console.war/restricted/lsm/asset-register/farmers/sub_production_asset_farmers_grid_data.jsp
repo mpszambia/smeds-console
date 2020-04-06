@@ -130,11 +130,13 @@
             out.println(nrc);
             out.println("</cell>");
 
-            out.println("<cell>");
+           /* out.println("<cell>");
             out.println(units);
-            out.println("</cell>");
+            out.println("</cell>");*/
 
-            out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>");
+            out.println("District");
+            out.println("</cell>");
 
             out.println("</row>");
         }

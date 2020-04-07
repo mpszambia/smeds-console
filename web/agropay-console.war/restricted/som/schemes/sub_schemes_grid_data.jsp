@@ -50,6 +50,7 @@
     connection = DatabaseConnector.getConnection();
     String schemeQuery = null;
     Long schemeOwnerId = currentUser.getOrganizationId();
+
     try {
         if (globalQuery) {
             schemeQuery = "SELECT sc.* , o.organizationCode, o.organizationName " +

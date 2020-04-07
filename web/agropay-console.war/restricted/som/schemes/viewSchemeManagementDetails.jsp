@@ -157,8 +157,8 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab(detailsTab, "Details", "60px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "100px");
+        dhxTabbar.addTab(detailsTab, "Details", "60px");
         dhxTabbar.addTab(locationsTab, "Locations", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
         dhxTabbar.addTab(agroDealersTab, "Agro-Dealers", "100px");
@@ -282,7 +282,7 @@
         dashboardCell.hideHeader();
         //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_liquid_gauges_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
         //dashboardCell.attachURL("<c:url value="dashboard/sub_scheme_stats_charts_dashboard.jsp?schemeId=${scheme.schemeId}"/>");
-        dashboardCell.attachURL("<c:url value="dashboard/dashboard.jsp"/>");
+        dashboardCell.attachURL("<c:url value="dashboard/dashboard.jsp?schemeId=${scheme.schemeId}"/>");
     }
 
     function setUpPartnersTab(name,tabbar) {

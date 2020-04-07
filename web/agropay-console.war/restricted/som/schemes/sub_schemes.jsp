@@ -89,7 +89,8 @@
 
     function loadSubSchemeGrid() {
         searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("a").showHeader();
+        dhxLayoutCenter.cells("a").hideHeader();
+        dhxLayoutCenter.cells("a").setHeight(40);
         dhxLayoutCenter.cells("a").setText("Registered Schemes");
         var url = gridUrl + "?moduleIcon=${param.moduleIcon}&searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
@@ -170,7 +171,7 @@
     }
 
     function displaySchemeDetails(schemeId) {
-        var query = "<c:url value="viewSchemeManagementDetails.jsp"/>?moduleIcon=${param.moduleIcon}&schemeId=" + schemeId;
+        var query = "<c:url value="viewSchemeManagementDetails.jsp"/>?moduleIcon=${param.moduleIcon}&schemeId="+schemeId;
         dhxLayoutCenter.cells("b").attachURL(query);
     }
 

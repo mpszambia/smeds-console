@@ -280,7 +280,6 @@
                 loadLitersPerDistrictChart();
                 loadLitersPerDayChart();
                 loadBreedChart();
-                loadComparisionByMcc();
 
             }
 
@@ -295,14 +294,6 @@
                     return "rgb(" + r + "," + g + "," + b + "," + c + ")";
                 };
 
-
-                // var borderColor = function() {
-                //     var r = Math.floor(Math.random() * 255);
-                //     var g = Math.floor(Math.random() * 255);
-                //     var b = Math.floor(Math.random() * 255);
-                //     var c = Math.floor(Math.random() * 255);
-                //     return "rgb(" + r + "," + g + "," + b + "," + c + ")";
-                // };
 
                 fetch('<c:url value="../dashboard/sub_dashboard_province_chart.jsp"/>')
                     .then(function(response) {
@@ -334,12 +325,6 @@
 
                     });
 
-
-
-
-
-
-
             }
 
 
@@ -347,8 +332,6 @@
 
 
             function loadLitersPerDayChart(){
-
-
 
                 fetch('<c:url value="../dashboard/sub_dashboard.milk_collection_perweek.jsp"/>')
                     .then(function(response) {
@@ -378,9 +361,6 @@
                         });
 
                     });
-
-
-
 
             }
 

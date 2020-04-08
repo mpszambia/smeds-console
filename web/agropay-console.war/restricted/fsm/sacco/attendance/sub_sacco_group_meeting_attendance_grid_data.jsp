@@ -28,7 +28,7 @@
 
     String groupId = request.getParameter("groupId");
     String meetingId = request.getParameter("meetingId");
-
+    System.out.println("boos"+groupId+"|"+meetingId);
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -43,12 +43,11 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoGroupQuery = "";
-        saccoGroupQuery = "SELECT CONCAT(sm.firstName,' ',sm.lastName) AS fullName,sm.nrcNumber,st.attendanceId,sm.beneficiaryId,sms.creationTime, sms.endTime\n" +
-                "FROM sacco_members sm \n" +
-                "LEFT JOIN sacco_attendance st ON  st.beneficiaryId = sm.beneficiaryId\n" +
-                "LEFT JOIN sacco_meetings sms ON  sms.meetingId = st.meetingId\n" +
-                "WHERE st.meetingId = "+meetingId+" AND sm.groupId ="+groupId;
-
+        saccoGroupQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS fullName,b.NRC,st.attendanceId,sm.beneficiaryId,sms.creationTime, sms.endTime " +
+        "FROM sacco_members sm ,beneficiaries b " +
+        "LEFT JOIN sacco_attendance st ON  st.beneficiaryId = b.beneficiaryId " +
+        "LEFT JOIN sacco_meetings sms ON  sms.meetingId = st.meetingId " +
+        "WHERE st.meetingId = "+meetingId+" AND sm.groupId = "+groupId;
 
 
 
@@ -83,7 +82,7 @@
 
             attendanceId = resultSet.getString("attendanceId");
             fullName = resultSet.getString("fullName");
-            nrcNumber = resultSet.getString("nrcNumber");
+            nrcNumber = resultSet.getString("NRC");
             creationTime = dateFormat.format(resultSet.getDate("creationTime"));
             endTime = dateFormat.format(resultSet.getDate("endTime"));
 

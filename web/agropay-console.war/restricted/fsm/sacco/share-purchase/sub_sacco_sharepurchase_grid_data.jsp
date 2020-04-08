@@ -43,10 +43,10 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String saccoSharePurchaseQuery = "";
-        saccoSharePurchaseQuery = "SELECT CONCAT(sm.firstName,' ',sm.lastName) AS fullName,ssp.sharePurchaseId,sm.beneficiaryId, ssp.share, ssp.shareValue,ssp.creationTime " +
-                          "FROM sacco_members sm " +
-                          "LEFT JOIN sacco_sharepurchase ssp ON  sm.beneficiaryId = ssp.beneficiaryId " +
-                          "WHERE sm.beneficiaryId = "+ beneficiaryId;
+        saccoSharePurchaseQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS fullName,ssp.sharePurchaseId,sm.beneficiaryId, ssp.share, ssp.shareValue,ssp.creationTime " +
+                          "FROM sacco_members sm ,beneficiaries b " +
+                          "LEFT JOIN sacco_sharepurchase ssp ON  b.beneficiaryId = ssp.beneficiaryId " +
+                          "WHERE b.beneficiaryId = "+beneficiaryId;
 
 
 

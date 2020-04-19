@@ -49,10 +49,6 @@
         "LEFT JOIN sacco_meetings sms ON  sms.meetingId = st.meetingId " +
         "WHERE st.beneficiaryId = "+beneficiary_id+" AND sm.groupId = "+groupId;
 
-
-
-
-
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+ saccoGroupQuery +") as tbl ";
 

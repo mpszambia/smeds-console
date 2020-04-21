@@ -24,6 +24,7 @@
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
 
     <script language="javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+    <script language="javascript" src="<c:url value="/javascript/ajax-script.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
     <script language="javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
 
@@ -148,7 +149,6 @@
 
 
     function ProcessForm(){
-
         var primaryEmailAddress = document.getElementById("primaryEmailAddress").value;
         var secondaryEmailAddress = document.getElementById("secondaryEmailAddress").value;
         var tertiaryEmailAddress = document.getElementById("tertiaryEmailAddress").value;
@@ -175,7 +175,9 @@
 
 
         var recipientEmails = primaryEmailAddress+secondaryEmailAddress+tertiaryEmailAddress;
-        var url = "<c:url value="actions/actionAddFarmerReportEmail.jsp"/>";
+
+        var url = "<c:url value="actions/actionEditFarmerReportEmail.jsp"/>";
+
         $.ajax({
             url: url,
             method:"GET",
@@ -185,7 +187,7 @@
                 //alert("passed")
             },
             error: function () {
-                alert("fail");
+                alert("Operation failed");
             }
         });
 

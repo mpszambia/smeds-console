@@ -257,7 +257,7 @@
             sacoMemberDetailsTabbar.addTab("loansIssuedTab","Loans Issued","150px");
             sacoMemberDetailsTabbar.addTab("attendanceTab","Attendance","150px");
             sacoMemberDetailsTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-            setupProfileTab('profileTab',sacoMemberDetailsTabbar,groupId);
+            setupProfileTab('profileTab',sacoMemberDetailsTabbar,groupId,memberId);
             setupAttendanceTab('attendanceTab',sacoMemberDetailsTabbar,groupId,memberId);
             setupSharePurchaseTab('sharePurchaseTab',sacoMemberDetailsTabbar,groupId);
             setupLoanRepaymentTab('loanRepaymentTab',sacoMemberDetailsTabbar,groupId);
@@ -318,12 +318,12 @@
 
 
 
-        function setupProfileTab(name, tabbar, groupId){
+        function setupProfileTab(name, tabbar,memberId,groupId){
+            //alert("group"+groupId+"|"+"member"+memberId);
+            var dataUrl = "<c:url value="profile/viewMemberDetails.jsp"/>?groupId="+groupId+"&memberId="+memberId;
             viewProfileTab = tabbar.cells(name).attachLayout("1C");
             viewProfileTab.cells("a").hideHeader();
             viewProfileTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-            var dataUrl = "<c:url value="profile/viewMemberDetails.jsp"/>"+groupId;
-
             if(groupId > 0){
                 viewProfileTab.cells("a").attachURL(dataUrl);
             }
@@ -335,7 +335,7 @@
             viewAttendanceTab = tabbar.cells(name).attachLayout("1C");
             viewAttendanceTab.cells("a").hideHeader();
             viewAttendanceTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-            var sacoMembersGridUrl = "<c:url value="attendance/sub_sacco_attendance_grid_data.jsp"/>?groupId="+ groupId +"&memberId="+ memberId ;
+            var sacoMembersGridUrl = "<c:url value="attendance/sub_sacco_attendance_grid_data.jsp"/>?groupId="+groupId+"&memberId="+memberId ;
 
             if(groupId > 0){
                 sacoAttendanceWindowGrid = viewAttendanceTab.cells("a").attachGrid();

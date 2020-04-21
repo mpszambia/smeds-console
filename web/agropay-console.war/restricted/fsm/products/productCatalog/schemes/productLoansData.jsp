@@ -110,13 +110,13 @@
 
             beneficiaryId = resultSet.getLong("b.beneficiaryId");
             agrofinLoanId = resultSet.getLong("scl.agrofinLoanId");
-            loanAccount = agroFinResource.getLoanById(agrofinLoanId).getPayload();
+            loanAccount = agroFinResource.getLoanById(agrofinLoanId);
             firstName = resultSet.getString("b.firstName");
             lastName = resultSet.getString("b.lastName");
             nrc = resultSet.getString("b.nrc");
 
             gender = resultSet.getString("b.gender");
-            active = loanAccount.isActive();
+            active = loanAccount.confirmLoanActive();
             purpose = loanAccount.getLoanPurposeName();
             productName = loanAccount.getLoanProductName();
             applicationDate = DateHelper.toDate(loanAccount.getTimeline().getSubmittedOnDate());

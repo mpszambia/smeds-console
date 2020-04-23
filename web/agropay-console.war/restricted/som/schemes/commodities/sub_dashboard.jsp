@@ -60,6 +60,10 @@
         body{
             background-color: #ffffff;
         }
+        #title{
+            margin-top: 10px;
+            margin-left: 10px;
+        }
         #loadCommodityCountChartData {
             width: 100%;
             height: 500px;
@@ -74,6 +78,9 @@
 <div id="main-wrapper"  >
     <!-- Container fluid  -->
         <!-- Start Page Content -->
+       <div id="title" class="card-title">
+           <h5><b>Commodities Per Mcc</b></h5>
+        </div>
         <div id="loadCommodityCountChartData"></div>
 </div>
 

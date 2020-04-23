@@ -197,7 +197,7 @@
             case 'btnEdit' : {
 
                 function getSelectedRowId(name) {
-                    var pairs = document.cookie.split("; "),
+                    var pairs = document.cookie.split(";"),
                         count = pairs.length, parts;
                     while (count--) {
                         parts = pairs[count].split("=");
@@ -306,19 +306,16 @@
         var dataUrl = "<c:url value="farmers/sub_production_asset_farmers_grid_data.jsp"/>?assetTypeId=" + assetTypeId + "&count=" + displayRows;
         if (assetTypeId > 0) {
             dhxAssetYieldsGridView = viewAssetTypeFarmerTab.cells("a").attachGrid();
-            dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units,Report");
+            dhxAssetYieldsGridView.setHeader("&nbsp;,Name,NRC,Units,District");
             dhxAssetYieldsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxAssetYieldsGridView.setSkin("dhx_skyblue");
-            dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro,ch");
+            dhxAssetYieldsGridView.setColTypes("img,ro,ro,ro,ro");
             dhxAssetYieldsGridView.setColSorting("na,str,str,str,str");
             dhxAssetYieldsGridView.setInitWidths("20,150,90,50,50");
-            dhxAssetYieldsGridView.setColAlign("center,left,left,left,center");
+            dhxAssetYieldsGridView.setColAlign("center,left,left,left,left");
             dhxAssetYieldsGridView.attachEvent("onRowSelect",doOnRowSelected);
             dhxAssetYieldsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxAssetYieldsGridView.attachEvent("onXLE", dataLoadingEnded);
-            dhxAssetYieldsGridView.attachEvent("onCheckBox",function(rowId,checkBoxColumn,state){
-                subscribeForReport(rowId,state);
-            });
             dhxAssetYieldsGridView.init();
             dhxAssetYieldsGridView.clearAndLoad(dataUrl);
         }
@@ -338,8 +335,7 @@
         if(checked) {
             launchDHXWindow(450, 250, '<c:url value="addFarmerEmailAddressForm.jsp"/>?subscribe='+subscribe+'&farmerId='+farmerId+'&selectedAssetTypeID='+selectedAssetTypeID+ '', 0, 'Add Farmer Report Email Address');
         }else{
-            var assetTypeId = selectedAssetTypeID;
-            unsubscribeFarmer(farmerId,assetTypeId);
+            unsubscribeFarmer(farmerId,selectedAssetTypeID);
         }
     }
 
@@ -521,13 +517,7 @@
                 dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
             }
         }
-
-
         /-------------------------------------------------------------------------------------------------/
-
-
-
-
     }
 
     function doOnFarmerSelected(rowId) {

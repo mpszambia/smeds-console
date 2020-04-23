@@ -14,27 +14,26 @@
     <style>
 
         html, body {
-            font: 16pt arial;
+            font: 16pt verdana, arial;
         }
 
         #viz {
-            width: 900px;
-            height: 700px;
+            width: 800px;
+            height: 600px;
             border: 1px solid lightgray;
-            font: 22pt arial;
+            font: 22pt Verdana;
         }
 
     </style>
 
-</head>
+</hea
 <c:url var="iconBase" value="/images"/>
-<body onload="draw()">
-<div id="viz"></div>
+<body  onload="draw();">
+<div  id="viz"></div>
 <br>
 <script type="text/javascript">
 
     var viz;
-
     function draw() {
         var config = {
             container_id: "viz",
@@ -48,14 +47,8 @@
                     "schemeType": "schemeType",
                     "title_properties": [
                         "schemeName",
-                        "schemeId"
+                        "schemeType"
                     ]
-                }
-            },
-            relationships: {
-                "INTERACTS": {
-                    "thickness": "schemeId",
-                    "caption": false
                 }
             },
             initial_cypher: "MATCH (n:Scheme) RETURN n LIMIT 25"

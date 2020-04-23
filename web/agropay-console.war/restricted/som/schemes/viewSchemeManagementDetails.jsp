@@ -296,7 +296,7 @@
         dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
         dashboardCell = dhxDashboardTab.cells('a');
         dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="scheme-locations/sub_locations.jsp"/>");
+        dashboardCell.attachURL("<c:url value="scheme-locations/sub_locations.jsp?schemeId=${scheme.schemeId}"/>");
     }
 
     function setUpInputAllocationsTab(name,tabbar) {
@@ -336,20 +336,18 @@
     }
 
     function setUpBeneficiariesTab(name,tabbar) {
-
         dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
         beneficiariesCell = dhxBeneficiariesTab.cells('a');
         beneficiariesCell.hideHeader();
-        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?moduleIcon=${param.moduleIcon}"/>";
+        var query = "<c:url value="farmers/sub_scheme_farmers.jsp?moduleIcon=${param.moduleIcon}&schemeId=${scheme.schemeId}"/>";
         beneficiariesCell.attachURL(query);
     }
 
  function setUpAgrodealersTab(name,tabbar) {
-
      setUpAgrodealersTab = tabbar.cells(name).attachLayout("1C");
         agroDealerCell = setUpAgrodealersTab.cells('a');
      agroDealerCell.hideHeader();
-        var query = "<c:url value="agro-dealer-sales/sub_pending.jsp?moduleIcon=${param.moduleIcon}"/>";
+        var query = "<c:url value="agro-dealer-sales/sub_pending.jsp?moduleIcon=${param.moduleIcon}&schemeId=${scheme.schemeId}"/>";
      agroDealerCell.attachURL(query);
     }
 

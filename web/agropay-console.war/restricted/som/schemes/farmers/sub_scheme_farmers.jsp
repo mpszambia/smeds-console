@@ -69,9 +69,9 @@
         return true;
     }
 
-    function loadNoContext() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-    }
+     function loadNoContext() {
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="sub_dashboard.jsp?schemeId=${scheme.schemeId}&moduleIcon=${param.moduleIcon}"/>");
+     }
 
     function loadSchemeFarmersGrid() {
         searchField = (searchField != null) ? searchField : "";
@@ -84,7 +84,7 @@
     function loadSchemeFarmerDashboard(farmerId) {
         dhxLayoutCenter.cells("b").showHeader();
         dhxLayoutCenter.cells("b").setText("Farmer Transactions");
-        var url = "<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>";
+        var url = "<c:url value="sub_dashboard.jsp?schemeId=${scheme.schemeId}&moduleIcon=${param.moduleIcon}"/>";
         if(farmerId > 0) {
              url = "<c:url value="transactions/sub_transactions.jsp?farmerId="/>"+farmerId;
         }

@@ -103,8 +103,7 @@
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
         layout.cells("a").setWidth(650);
-
-        var contextUrl = "<c:url value="NoContext.jsp"/>";
+        var contextUrl = "<c:url value="sub_dashboard.jsp?schemeId=${param.schemeId}"/>";
         loadNoContext(contextUrl);
     }
 

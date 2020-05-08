@@ -105,7 +105,7 @@
         }
 
         function loadProductRegisterForm() {
-            var url = "<c:url value="../registerProductForm.jsp?type=${productType}"/>";
+            var url = "<c:url value="../registerSchemeLoanProductForm.jsp?type=${productType}"/>";
             dhxLayoutCenter.cells("b").attachURL(url);
         }
 

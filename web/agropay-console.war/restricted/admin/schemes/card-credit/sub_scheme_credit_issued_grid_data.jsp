@@ -51,7 +51,7 @@
                 " LEFT JOIN locations l ON l.`locationId` = cc.`disbursedAt` " +
                 " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = cc.`beneficiaryId`  " +
                 " LEFT JOIN terminals t ON t.`terminalId`= cc.`disbursalTerminal` " +
-                " WHERE cc.disbursementId = " +disbursementId;
+                " WHERE cc.disbursementId = " +disbursementId+" AND cc.schemeId = "+schemeId;
 
         String userConstraint = "";
         issuedCredits += userConstraint;

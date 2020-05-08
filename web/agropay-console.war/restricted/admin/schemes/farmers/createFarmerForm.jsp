@@ -353,7 +353,7 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var xml = ajaxRequest.responseText;
                     xml = xml.trimAll();
                     processBeneficiarySearchOutcome(xml,beneficiaryNrc)
@@ -380,7 +380,7 @@
         //var committed = tokens[1];
         /*var vehicleIsRegisteredField = document.getElementById("vehicleIsRegistered");
         vehicleIsRegisteredField.value = exists;*/
-        if (exists == 'true') {
+        if (exists === 'true') {
             //showToolBarItem('btnSave');
             var existingBeneficiaryDataPage = document.getElementById("existingBeneficiaryPage");
             //and now change the control we are looking at
@@ -435,7 +435,7 @@
 
     function tabOnEntry(element, fieldSize, nextElement) {
         var value = element.value;
-        if (value.length == fieldSize) {
+        if (value.length === fieldSize) {
             var next = document.getElementById(nextElement);
             next.focus();
         }
@@ -553,10 +553,10 @@
 
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             parent.loadModuleContext();
             clearFormFields();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             submitForm();
         }
     }

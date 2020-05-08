@@ -7,7 +7,6 @@
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
-
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%
@@ -18,7 +17,7 @@
     Scheme scheme  = (Scheme) session.getAttribute(Scheme.class.getName());
     schemeCredits = scheme.getSchemeCreditProducts();
     FinancialProductResource financialProductResource =  ConsoleApplicationCore.getInstance().getFinancialProductResource();
-    Boolean currentProductSet = false;
+    boolean currentProductSet = false;
     if(schemeCredits!=null && schemeCredits.size()>0){
         for (SchemeCredit schemeCredit : schemeCredits) {
             products.add(schemeCredit.getFinancialProduct());
@@ -121,7 +120,7 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
@@ -129,7 +128,7 @@
                                 var code = resultList[0];
 
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field,newValue,"Html");
@@ -183,11 +182,11 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnSearch') {
+            if (buttonId === 'btnSearch') {
 
-            }else if (buttonId == 'btnRegister') {
+            }else if (buttonId === 'btnRegister') {
                 registerBankAccount()
-            } else if (buttonId == 'btnCancel') {
+            } else if (buttonId === 'btnCancel') {
                 parent.closeWindow();
             }
         }

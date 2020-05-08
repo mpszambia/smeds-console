@@ -78,6 +78,7 @@
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Commodity Purchases");
         dhxLayoutCenter.cells("b").setText("Farmer Transactions");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="sub_dashboard.jsp?schemeId=${param.schemeId}"/>");
         var url = centersGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
     }
@@ -99,7 +100,7 @@
     }
 
     function displayNoContext(){
-        dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/> ");
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="sub_dashboard.jsp?moduleIcon=${param.moduleIcon}"/> ");
 
     }
 

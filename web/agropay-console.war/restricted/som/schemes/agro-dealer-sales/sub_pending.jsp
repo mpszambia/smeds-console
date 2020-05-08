@@ -62,7 +62,7 @@
 
 
         function loadNoContext() {
-            var contextUrl = '<c:url value="noContext.jsp?moduleIcon=calc.png"/> ';
+            var contextUrl = '<c:url value="sub_dashboard.jsp?schemeId=${scheme.schemeId}&moduleIcon=calc.png"/> ';
             dhxLayoutCenter.cells("b").attachURL(contextUrl);
 
         }
@@ -77,7 +77,6 @@
             toolbar.addSeparator("sep1", 3);
             toolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
             toolbar.setItemToolTip('btnRefresh', 'Refresh the list');
-
             toolbar.attachEvent("onClick", onButtonClick);
             toolbar.attachEvent("onEnter", handleEnter);
         }

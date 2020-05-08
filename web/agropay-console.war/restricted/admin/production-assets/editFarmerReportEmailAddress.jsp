@@ -231,7 +231,6 @@
         parent.closeWindow();
     }
 
-
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
 

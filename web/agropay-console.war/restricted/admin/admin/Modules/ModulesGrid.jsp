@@ -35,7 +35,7 @@
         searchMode = "${param.searchMode}";
         searchValue = "${param.searchValue}";
 
-        if (searchMode == null || searchMode == "") {
+        if (searchMode === null || searchMode === "") {
             qString = "<c:url value="registeredModulesData.jsp"/>?searching=false";
         } else {
             qString = "<c:url value="registeredModulesData.jsp"/>?searching=true&searchValue=" + searchValue + "&mode=" + searchMode;

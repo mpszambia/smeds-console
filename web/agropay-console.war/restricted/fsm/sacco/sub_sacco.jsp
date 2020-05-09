@@ -3,7 +3,7 @@
 
 <html>
 <head>
-    <title>SACO</title>
+    <title>SACCO</title>
 
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
@@ -44,9 +44,11 @@
     <script type="text/javascript">
 
         var dhxModuleLayout, dhxLayoutCenter;
-        var sacoMeetingAndMemberTabbar,sacoAttendanceWindowGrid,sacoMemberWindowGrid,sacoloadGroupMeetingDetailsWindowGrid,sacoLoanIssuedWindowGrid,sacoLoanRepaymentWindowGrid,sacoSharePurchaseWindowGrid, sacoMeetingWindowGrid,sacoMeetingTab,sacoMemberTab;
-        var sacoGroupWindowGridView,sacoMemberDetailsTabbar,viewProfileTab,viewAttendanceTab,viewSharePurchaseTab,viewLoanRepaymentTab,viewLoansIssuedTab;
+        var saccoMeetingAndMemberTabbar,saccoAttendanceWindowGrid,sacoMemberWindowGrid,saccoloadGroupMeetingDetailsWindowGrid,saccoLoanIssuedWindowGrid,saccoLoanRepaymentWindowGrid,saccoSharePurchaseWindowGrid, saccoMeetingWindowGrid,sacoMeetingTab,saccoMemberTab;
+        var saccoGroupWindowGridView,sacMemberDetailsTabbar,viewProfileTab,viewAttendanceTab,viewSharePurchaseTab,viewLoanRepaymentTab,viewLoansIssuedTab;
 
+        var productsTabName = "productsTabName";
+        var productsTab;
 
 
         function setupLayout() {
@@ -63,19 +65,19 @@
         function setupGroupLayout(dhxLayoutCenter) {
             dhxLayoutCenter.cells("a").setWidth(200);
             dhxLayoutCenter.cells("a").setText("Group Saving");
-            sacoGroupWindowGridView = dhxLayoutCenter.cells("a").attachGrid();
-            sacoGroupWindowGridView.setHeader("Status,Saving Group");
-            sacoGroupWindowGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-            sacoGroupWindowGridView.setSkin("dhx_skyblue");
-            sacoGroupWindowGridView.setColTypes("img,ro");
-            sacoGroupWindowGridView.setColSorting("na,str");
-            sacoGroupWindowGridView.setInitWidths("50,150");
-            sacoGroupWindowGridView.setColAlign("center,left");
-            sacoGroupWindowGridView.attachEvent("onRowSelect", doOnRowSelected);
-            sacoGroupWindowGridView.attachEvent("onXLS", dataLoadingStarted);
-            sacoGroupWindowGridView.attachEvent("onXLE", dataLoadingEnded);
-            sacoGroupWindowGridView.init();
-            sacoGroupWindowGridView.clearAndLoad(getGroupGridUrl);
+            saccoGroupWindowGridView = dhxLayoutCenter.cells("a").attachGrid();
+            saccoGroupWindowGridView.setHeader("Status,Saving Group");
+            saccoGroupWindowGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            saccoGroupWindowGridView.setSkin("dhx_skyblue");
+            saccoGroupWindowGridView.setColTypes("img,ro");
+            saccoGroupWindowGridView.setColSorting("na,str");
+            saccoGroupWindowGridView.setInitWidths("50,150");
+            saccoGroupWindowGridView.setColAlign("center,left");
+            saccoGroupWindowGridView.attachEvent("onRowSelect", doOnGroupSelected);
+            saccoGroupWindowGridView.attachEvent("onXLS", dataLoadingStarted);
+            saccoGroupWindowGridView.attachEvent("onXLE", dataLoadingEnded);
+            saccoGroupWindowGridView.init();
+            saccoGroupWindowGridView.clearAndLoad(getGroupGridUrl);
         }
 
         function dataLoadingStarted(grid_obj) {
@@ -86,36 +88,32 @@
             //parent.districtLayoutProgressOff();
         }
 
-        function doOnRowSelected(rowId, cellInd) {
+        function doOnGroupSelected(rowId, cellInd) {
             setupSaccoMeetingAndMemberTabbar(rowId);
         }
 
-
-
-
-
-
-
-
         function setupSaccoMeetingAndMemberTabbar(groupId) {
-            sacoMeetingAndMemberTabbar = dhxLayoutCenter.cells("b").attachTabbar();
+            saccoMeetingAndMemberTabbar = dhxLayoutCenter.cells("b").attachTabbar();
             dhxLayoutCenter.cells("b").setWidth(650);
-            setupSaccoMeetingAndMemberTab(sacoMeetingAndMemberTabbar,groupId);
+            setupSaccoMeetingAndMemberTab(saccoMeetingAndMemberTabbar,groupId);
         }
 
 
 
-        function setupSaccoMeetingAndMemberTab(sacoMeetingAndMemberTabbar, groupId)
+        function setupSaccoMeetingAndMemberTab(saccoMeetingAndMemberTabbar, groupId)
         {
-            sacoMeetingAndMemberTabbar.addTab("viewMeetingTab","Meeting","150px");
-            sacoMeetingAndMemberTabbar.addTab("viewMemberTab","Member","150px");
-            sacoMeetingAndMemberTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-            setupMeetingTab('viewMeetingTab',sacoMeetingAndMemberTabbar,groupId);
-            setupMemberTab('viewMemberTab',sacoMeetingAndMemberTabbar,groupId);
-            sacoMeetingAndMemberTabbar.setTabActive('viewMeetingTab');
-            sacoMeetingAndMemberTabbar.setTabActive('viewMemberTab');
-            setLastViewedAdminMemberAndMeetingProfileTab(sacoMeetingAndMemberTabbar);
-            sacoMeetingAndMemberTabbar.attachEvent("onSelect",setActiveTabCookieMemberAndMeeting);
+            saccoMeetingAndMemberTabbar.addTab("viewMeetingTab","Meeting","150px");
+            saccoMeetingAndMemberTabbar.addTab("viewMemberTab","Member","150px");
+            saccoMeetingAndMemberTabbar.addTab(productsTabName,"Product Subscriptions","150px");
+            saccoMeetingAndMemberTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+            setupMeetingTab('viewMeetingTab',saccoMeetingAndMemberTabbar,groupId);
+            setupMemberTab('viewMemberTab',saccoMeetingAndMemberTabbar,groupId);
+            setupProductsTab(productsTabName,saccoMeetingAndMemberTabbar,groupId);
+            saccoMeetingAndMemberTabbar.setTabActive('viewMeetingTab');
+            saccoMeetingAndMemberTabbar.setTabActive('viewMemberTab');
+            saccoMeetingAndMemberTabbar.setTabActive(productsTabName);
+            setLastViewedAdminMemberAndMeetingProfileTab(saccoMeetingAndMemberTabbar);
+            saccoMeetingAndMemberTabbar.attachEvent("onSelect",setActiveTabCookieMemberAndMeeting);
         }
 
 
@@ -138,6 +136,8 @@
             if(activeTab){
                 if(activeTab.indexOf('viewMeetingTab')>-1){
                     tabbar.setTabActive('viewMeetingTab');
+                }else if(activeTab.indexOf(productsTabName)>-1){
+                    tabbar.setTabActive(productsTabName);
                 }else if(activeTab.indexOf('viewMemberTab')>-1){
                     tabbar.setTabActive('viewMemberTab');
                 }else{
@@ -155,34 +155,28 @@
             return true;
         }
 
-
-
-
         function setupMeetingTab(name, tabbar, groupId){
             sacoMeetingTab = tabbar.cells(name).attachLayout("1C");
             sacoMeetingTab.cells("a").setWidth(200);
             sacoMeetingTab.cells("a").hideHeader();
             sacoMeetingTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-
-            var sacoMeetingsGridUrl = "<c:url value="meetings/sub_sacco_meetings_grid_data.jsp"/>?groupId="+groupId ;
-
-
+            var saccoMeetingsGridUrl = "<c:url value="meetings/sub_sacco_meetings_grid_data.jsp"/>?groupId="+groupId ;
             if(groupId > 0){
 
-                sacoMeetingWindowGrid = sacoMeetingTab.cells("a").attachGrid();
-                sacoMeetingWindowGrid.setHeader("&nbsp;,Creation Time,End Time");
-                sacoMeetingWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                sacoMeetingWindowGrid.setSkin("dhx_skyblue");
-                sacoMeetingWindowGrid.setColumnIds("img,creationTime,endTime");
-                sacoMeetingWindowGrid.setColTypes("img,ro,ro");
-                sacoMeetingWindowGrid.setColSorting("na,date,date");
-                sacoMeetingWindowGrid.setInitWidths("50,150,150");
-                sacoMeetingWindowGrid.setColAlign("left,left,left");
-                sacoMeetingWindowGrid.attachEvent("onRowSelect",function(rowId){
+                saccoMeetingWindowGrid = sacoMeetingTab.cells("a").attachGrid();
+                saccoMeetingWindowGrid.setHeader("&nbsp;,Creation Time,End Time");
+                saccoMeetingWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                saccoMeetingWindowGrid.setSkin("dhx_skyblue");
+                saccoMeetingWindowGrid.setColumnIds("img,creationTime,endTime");
+                saccoMeetingWindowGrid.setColTypes("img,ro,ro");
+                saccoMeetingWindowGrid.setColSorting("na,date,date");
+                saccoMeetingWindowGrid.setInitWidths("50,150,150");
+                saccoMeetingWindowGrid.setColAlign("left,left,left");
+                saccoMeetingWindowGrid.attachEvent("onRowSelect",function(rowId){
                     loadGroupMeetingDetails(rowId,groupId);
                 });
-                sacoMeetingWindowGrid.init();
-                sacoMeetingWindowGrid.clearAndLoad(sacoMeetingsGridUrl);
+                saccoMeetingWindowGrid.init();
+                saccoMeetingWindowGrid.clearAndLoad(saccoMeetingsGridUrl);
             }
 
         }
@@ -195,36 +189,33 @@
             if(groupId > 0){
                 attendanceGroupMeetingDetails = dhxLayoutCenter.cells("c").attachLayout("1C");
                 attendanceGroupMeetingDetails.cells("a").setText("Group Attendance");
-                var sacoMembersGridUrl = "<c:url value="attendance/sub_sacco_group_meeting_attendance_grid_data.jsp"/>?groupId="+ groupId +"&meetingId="+ meetingId ;
-                sacoloadGroupMeetingDetailsWindowGrid = attendanceGroupMeetingDetails.cells("a").attachGrid();
-                sacoloadGroupMeetingDetailsWindowGrid.setHeader("File,Full Name,NRC,StartTime, EndTime");
-                sacoloadGroupMeetingDetailsWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                sacoloadGroupMeetingDetailsWindowGrid.setSkin("dhx_skyblue");
-                sacoloadGroupMeetingDetailsWindowGrid.setColTypes("img,ro,ro,ro,ro");
-                sacoloadGroupMeetingDetailsWindowGrid.setColSorting("na,str,str,date,date");
-                sacoloadGroupMeetingDetailsWindowGrid.setInitWidths("50,150,150,150,150");
-                sacoloadGroupMeetingDetailsWindowGrid.setColAlign("left,left,left,left,left");
-                sacoloadGroupMeetingDetailsWindowGrid.attachEvent("onRowSelect",function(rowId){
+                var saccoMembersGridUrl = "<c:url value="attendance/sub_sacco_group_meeting_attendance_grid_data.jsp"/>?groupId="+ groupId +"&meetingId="+ meetingId ;
+                saccoloadGroupMeetingDetailsWindowGrid = attendanceGroupMeetingDetails.cells("a").attachGrid();
+                saccoloadGroupMeetingDetailsWindowGrid.setHeader("File,Full Name,NRC,StartTime, EndTime");
+                saccoloadGroupMeetingDetailsWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                saccoloadGroupMeetingDetailsWindowGrid.setSkin("dhx_skyblue");
+                saccoloadGroupMeetingDetailsWindowGrid.setColTypes("img,ro,ro,ro,ro");
+                saccoloadGroupMeetingDetailsWindowGrid.setColSorting("na,str,str,date,date");
+                saccoloadGroupMeetingDetailsWindowGrid.setInitWidths("50,150,150,150,150");
+                saccoloadGroupMeetingDetailsWindowGrid.setColAlign("left,left,left,left,left");
+                saccoloadGroupMeetingDetailsWindowGrid.attachEvent("onRowSelect",function(rowId){
                 });
-                sacoloadGroupMeetingDetailsWindowGrid.init();
-                sacoloadGroupMeetingDetailsWindowGrid.clearAndLoad(sacoMembersGridUrl);
+                saccoloadGroupMeetingDetailsWindowGrid.init();
+                saccoloadGroupMeetingDetailsWindowGrid.clearAndLoad(saccoMembersGridUrl);
 
             }
         }
 
-
-
-
         function setupMemberTab(name, tabbar, groupId){
-            sacoMemberTab = tabbar.cells(name).attachLayout("1C");
+            saccoMemberTab = tabbar.cells(name).attachLayout("1C");
             sacoMeetingTab.cells("a").setWidth(650);
-            sacoMemberTab.cells("a").hideHeader();
-            sacoMemberTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+            saccoMemberTab.cells("a").hideHeader();
+            saccoMemberTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
-            var sacoMembersGridUrl = "<c:url value="members/sub_sacco_members_grid_data.jsp"/>?groupId="+groupId ;
+            var saccoMembersGridUrl = "<c:url value="members/sub_sacco_members_grid_data.jsp"/>?groupId="+groupId ;
 
             if(groupId > 0){
-                sacoMemberWindowGrid = sacoMemberTab.cells("a").attachGrid();
+                sacoMemberWindowGrid = saccoMemberTab.cells("a").attachGrid();
                 sacoMemberWindowGrid.setHeader("File,First Name,Last Name,NRC,Created");
                 sacoMemberWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
                 sacoMemberWindowGrid.setSkin("dhx_skyblue");
@@ -237,7 +228,7 @@
                     setupSaccoMemberDetailsTabbar(groupId,rowId);
                 });
                 sacoMemberWindowGrid.init();
-                sacoMemberWindowGrid.clearAndLoad(sacoMembersGridUrl)
+                sacoMemberWindowGrid.clearAndLoad(saccoMembersGridUrl)
             }
 
         }
@@ -246,29 +237,33 @@
 
         /*--------------------------------Cell C Tab----------------------------------*/
         function  setupSaccoMemberDetailsTabbar(memberId, groupId) {
-            sacoMemberDetailsTabbar = dhxLayoutCenter.cells("c").attachTabbar();
-            setupSaccoMemberDetailsTab(sacoMemberDetailsTabbar,groupId,memberId);
+            sacMemberDetailsTabbar = dhxLayoutCenter.cells("c").attachTabbar();
+            setupSaccoMemberDetailsTab(sacMemberDetailsTabbar,groupId,memberId);
         }
 
         function setupSaccoMemberDetailsTab(sacoMemberDetailsTabbar, groupId, memberId){
             sacoMemberDetailsTabbar.addTab("profileTab","Profile","150px");
+            sacoMemberDetailsTabbar.addTab(productsTabName,"Products","150px");
             sacoMemberDetailsTabbar.addTab("sharePurchaseTab","Share Purchase","150px");
             sacoMemberDetailsTabbar.addTab("loanRepaymentTab","Loan Repayment","150px");
             sacoMemberDetailsTabbar.addTab("loansIssuedTab","Loans Issued","150px");
             sacoMemberDetailsTabbar.addTab("attendanceTab","Attendance","150px");
             sacoMemberDetailsTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupProfileTab('profileTab',sacoMemberDetailsTabbar,groupId,memberId);
+            setupProductsTab(productsTabName,sacoMemberDetailsTabbar,groupId,memberId);
             setupAttendanceTab('attendanceTab',sacoMemberDetailsTabbar,groupId,memberId);
             setupSharePurchaseTab('sharePurchaseTab',sacoMemberDetailsTabbar,groupId);
             setupLoanRepaymentTab('loanRepaymentTab',sacoMemberDetailsTabbar,groupId);
             setUpLoanIssuedTab('loansIssuedTab',sacoMemberDetailsTabbar,groupId);
             sacoMemberDetailsTabbar.setTabActive('profileTab');
+            sacoMemberDetailsTabbar.setTabActive(productsTabName);
             sacoMemberDetailsTabbar.setTabActive('attendanceTab');
             sacoMemberDetailsTabbar.setTabActive('sharePurchaseTab');
             sacoMemberDetailsTabbar.setTabActive('loanRepaymentTab');
             sacoMemberDetailsTabbar.setTabActive('loansIssuedTab');
-            setLastViewedSacoAdminProfileTab(sacoMemberDetailsTabbar);
+            setLastViewedSaccoAdminProfileTab(sacoMemberDetailsTabbar);
             sacoMemberDetailsTabbar.attachEvent("onSelect",setActiveTabCookie);
+            sacoMemberDetailsTabbar.setTabActive(productsTabName);
         }
 
 
@@ -286,12 +281,14 @@
         }
 
 
-        function setLastViewedSacoAdminProfileTab(tabbar){
+        function setLastViewedSaccoAdminProfileTab(tabbar){
             //now let's see what the user was looking at last before we set the active
-            var activeTab = getCookieData("LastViewedSacoAdminProfileTab");
+            var activeTab = getCookieData("LastViewedSaccoAdminProfileTab");
             if(activeTab){
                 if(activeTab.indexOf('profileTab')>-1){
                     tabbar.setTabActive('profileTab');
+                }else if(activeTab.indexOf(productsTabName)>-1){
+                    tabbar.setTabActive(productsTabName);
                 }else if(activeTab.indexOf('attendanceTab')>-1){
                     tabbar.setTabActive('attendanceTab');
                 }else if(activeTab.indexOf('sharePurchaseTab')>-1){
@@ -310,16 +307,12 @@
         }
 
         function setActiveTabCookie(tabId){
-            var cookieEntry = 'LastViewedSacoAdminProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
+            var cookieEntry = 'LastViewedSaccoAdminProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
             document.cookie = cookieEntry;
             return true;
         }
 
-
-
-
         function setupProfileTab(name, tabbar,memberId,groupId){
-            //alert("group"+groupId+"|"+"member"+memberId);
             var dataUrl = "<c:url value="profile/viewMemberDetails.jsp"/>?groupId="+groupId+"&memberId="+memberId;
             viewProfileTab = tabbar.cells(name).attachLayout("1C");
             viewProfileTab.cells("a").hideHeader();
@@ -331,25 +324,31 @@
 
         }
 
+        function setupProductsTab(name, tabbar,groupId){
+            productsTab = tabbar.cells(name).attachLayout("1C");
+            productsTab.cells("a").hideHeader();
+            productsTab.cells("a").attachURL("<c:url value="financial-products/financialProductsGrid.jsp"/>?groupId="+groupId);
+        }
+
         function setupAttendanceTab(name, tabbar,memberId,groupId){
             viewAttendanceTab = tabbar.cells(name).attachLayout("1C");
             viewAttendanceTab.cells("a").hideHeader();
             viewAttendanceTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
-            var sacoMembersGridUrl = "<c:url value="attendance/sub_sacco_attendance_grid_data.jsp"/>?groupId="+groupId+"&memberId="+memberId ;
+            var saccoMembersGridUrl = "<c:url value="attendance/sub_sacco_attendance_grid_data.jsp"/>?groupId="+groupId+"&memberId="+memberId ;
 
             if(groupId > 0){
-                sacoAttendanceWindowGrid = viewAttendanceTab.cells("a").attachGrid();
-                sacoAttendanceWindowGrid.setHeader("File,Full Name,NRC,StartTime, EndTime");
-                sacoAttendanceWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                sacoAttendanceWindowGrid.setSkin("dhx_skyblue");
-                sacoAttendanceWindowGrid.setColTypes("img,ro,ro,ro,ro");
-                sacoAttendanceWindowGrid.setColSorting("na,str,str,date,date");
-                sacoAttendanceWindowGrid.setInitWidths("50,150,150,150,150");
-                sacoAttendanceWindowGrid.setColAlign("left,left,left,left,left");
-                sacoAttendanceWindowGrid.attachEvent("onRowSelect",function(rowId){
+                saccoAttendanceWindowGrid = viewAttendanceTab.cells("a").attachGrid();
+                saccoAttendanceWindowGrid.setHeader("File,Full Name,NRC,StartTime, EndTime");
+                saccoAttendanceWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                saccoAttendanceWindowGrid.setSkin("dhx_skyblue");
+                saccoAttendanceWindowGrid.setColTypes("img,ro,ro,ro,ro");
+                saccoAttendanceWindowGrid.setColSorting("na,str,str,date,date");
+                saccoAttendanceWindowGrid.setInitWidths("50,150,150,150,150");
+                saccoAttendanceWindowGrid.setColAlign("left,left,left,left,left");
+                saccoAttendanceWindowGrid.attachEvent("onRowSelect",function(rowId){
                 });
-                sacoAttendanceWindowGrid.init();
-                sacoAttendanceWindowGrid.clearAndLoad(sacoMembersGridUrl)
+                saccoAttendanceWindowGrid.init();
+                saccoAttendanceWindowGrid.clearAndLoad(saccoMembersGridUrl)
             }
 
         }
@@ -363,23 +362,18 @@
             var sharePurchaseTabDataGridUrl = "<c:url value="share-purchase/sub_sacco_sharepurchase_grid_data.jsp"/>?beneficiaryId="+beneficiaryId ;
 
             if(beneficiaryId > 0){
-                sacoSharePurchaseWindowGrid = viewSharePurchaseTab.cells("a").attachGrid();
-                sacoSharePurchaseWindowGrid.setHeader("File,Full Name,Share Value,Share,Created");
-                sacoSharePurchaseWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                sacoSharePurchaseWindowGrid.setSkin("dhx_skyblue");
-                sacoSharePurchaseWindowGrid.setColTypes("img,ro,ro,ro,ro");
-                sacoSharePurchaseWindowGrid.setColSorting("na,str,str,str,date");
-                sacoSharePurchaseWindowGrid.setInitWidths("50,150,150,150,150");
-                sacoSharePurchaseWindowGrid.setColAlign("center,left,left,left,left");
-                sacoSharePurchaseWindowGrid.init();
-                sacoSharePurchaseWindowGrid.clearAndLoad(sharePurchaseTabDataGridUrl);
+                saccoSharePurchaseWindowGrid = viewSharePurchaseTab.cells("a").attachGrid();
+                saccoSharePurchaseWindowGrid.setHeader("File,Full Name,Share Value,Share,Created");
+                saccoSharePurchaseWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                saccoSharePurchaseWindowGrid.setSkin("dhx_skyblue");
+                saccoSharePurchaseWindowGrid.setColTypes("img,ro,ro,ro,ro");
+                saccoSharePurchaseWindowGrid.setColSorting("na,str,str,str,date");
+                saccoSharePurchaseWindowGrid.setInitWidths("50,150,150,150,150");
+                saccoSharePurchaseWindowGrid.setColAlign("center,left,left,left,left");
+                saccoSharePurchaseWindowGrid.init();
+                saccoSharePurchaseWindowGrid.clearAndLoad(sharePurchaseTabDataGridUrl);
             }
-
-
-
         }
-
-
 
         function setupLoanRepaymentTab(name, tabbar, beneficiaryId){
             viewLoanRepaymentTab = tabbar.cells(name).attachLayout("1C");
@@ -389,18 +383,18 @@
             var loanRepaymentTabDataGridUrl = "<c:url value="loan-repayments/sub_sacco_loanrepayment_grid_data.jsp"/>?beneficiaryId="+beneficiaryId ;
 
             if(beneficiaryId > 0){
-                sacoLoanRepaymentWindowGrid = viewLoanRepaymentTab.cells("a").attachGrid();
-                sacoLoanRepaymentWindowGrid.setHeader("Status,Full Name,Loan Type,Amount,Interest,Duration,Repayment Date,Created");
-                sacoLoanRepaymentWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                sacoLoanRepaymentWindowGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-                sacoLoanRepaymentWindowGrid.setColSorting("na,str,str,str,str,str,date,date");
-                sacoLoanRepaymentWindowGrid.setInitWidths("50,150,150,150,150,150,150,150");
-                sacoLoanRepaymentWindowGrid.setColAlign("center,left,left,left,left,left,left,left");
-                sacoLoanRepaymentWindowGrid.attachEvent("onRowSelect",function(rowId){
+                saccoLoanRepaymentWindowGrid = viewLoanRepaymentTab.cells("a").attachGrid();
+                saccoLoanRepaymentWindowGrid.setHeader("Status,Full Name,Loan Type,Amount,Interest,Duration,Repayment Date,Created");
+                saccoLoanRepaymentWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                saccoLoanRepaymentWindowGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+                saccoLoanRepaymentWindowGrid.setColSorting("na,str,str,str,str,str,date,date");
+                saccoLoanRepaymentWindowGrid.setInitWidths("50,150,150,150,150,150,150,150");
+                saccoLoanRepaymentWindowGrid.setColAlign("center,left,left,left,left,left,left,left");
+                saccoLoanRepaymentWindowGrid.attachEvent("onRowSelect",function(rowId){
                     //alert("Row with id="+rowId+" was selected");
                 });
-                sacoLoanRepaymentWindowGrid.init();
-                sacoLoanRepaymentWindowGrid.clearAndLoad(loanRepaymentTabDataGridUrl);
+                saccoLoanRepaymentWindowGrid.init();
+                saccoLoanRepaymentWindowGrid.clearAndLoad(loanRepaymentTabDataGridUrl);
             }
 
         }
@@ -413,26 +407,21 @@
             var loanRepaymentTabDataGridUrl = "<c:url value="loan-repayments/sub_sacco_loanrepayment_grid_data.jsp"/>?beneficiaryId="+beneficiaryId ;
 
             if(beneficiaryId > 0){
-                sacoLoanIssuedWindowGrid = viewLoansIssuedTab.cells("a").attachGrid();
-                sacoLoanIssuedWindowGrid.setHeader("Status,Full Name,Loan Type,Amount,Interest,Duration,Created");
-                sacoLoanIssuedWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                sacoLoanIssuedWindowGrid.setColTypes("img,ro,ro,ro,ro,ro,ro");
-                sacoLoanIssuedWindowGrid.setColSorting("na,str,str,str,str,str,date");
-                sacoLoanIssuedWindowGrid.setInitWidths("50,150,150,150,150,150,150");
-                sacoLoanIssuedWindowGrid.setColAlign("center,left,left,left,left,left,left");
-                sacoLoanIssuedWindowGrid.attachEvent("onRowSelect",function(rowId){
-                    //alert("Row with id="+rowId+" was selected");
-                });
-                sacoLoanIssuedWindowGrid.init();
-                sacoLoanIssuedWindowGrid.clearAndLoad(loanRepaymentTabDataGridUrl);
-            }
+                saccoLoanIssuedWindowGrid = viewLoansIssuedTab.cells("a").attachGrid();
+                saccoLoanIssuedWindowGrid.setHeader("Status,Full Name,Loan Type,Amount,Interest,Duration,Created");
+                saccoLoanIssuedWindowGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                saccoLoanIssuedWindowGrid.setColTypes("img,ro,ro,ro,ro,ro,ro");
+                saccoLoanIssuedWindowGrid.setColSorting("na,str,str,str,str,str,date");
+                saccoLoanIssuedWindowGrid.setInitWidths("50,150,150,150,150,150,150");
+                saccoLoanIssuedWindowGrid.setColAlign("center,left,left,left,left,left,left");
+                saccoLoanIssuedWindowGrid.attachEvent("onRowSelect",function(rowId){
 
+                });
+                saccoLoanIssuedWindowGrid.init();
+                saccoLoanIssuedWindowGrid.clearAndLoad(loanRepaymentTabDataGridUrl);
+            }
         }
         /*--------------------------------End Cell D Tab----------------------------------*/
-
-
-
-
 
         function setupToolBar(toolbar) {
 
@@ -516,11 +505,6 @@
         function loadAddSaccoGroupForm() {
             dhxLayoutCenter.cells("c").attachURL("<c:url value="createSaccoGroupForm.jsp"/>");
         }
-
-
-
-
-
 
     </script>
 

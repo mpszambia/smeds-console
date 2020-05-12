@@ -11,7 +11,6 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.SaccoResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
-<%@ page import="com.ads.agropay.persistence.views.SaccoGroup" %>
 <%@ page import="com.ads.agropay.persistence.views.SaccoProductSubscription" %>
 
 
@@ -23,23 +22,18 @@
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
 
-    SaccoGroup saccoGroup = (SaccoGroup) session.getAttribute(SaccoGroup.class.getName());
     Long productId = Long.valueOf(request.getParameter("productId"));
     Long saccoGroupId = Long.valueOf(request.getParameter("groupId"));
-    Boolean status = Boolean.valueOf(request.getParameter("status"));
+    boolean status = Boolean.parseBoolean(request.getParameter("status"));
     String output = "";
     try{
         System.out.println("status ==> " + status);
         RestResponse<Long> restResponse = new RestResponse<>();
         SaccoResource saccoResource = ConsoleApplicationCore.getInstance().getSaccoResource();
-        if(status) {
-            SaccoProductSubscription saccoProductSubscription = new SaccoProductSubscription(productId, saccoGroupId);
-            saccoProductSubscription.setActive(status);
-            restResponse = saccoResource.createGroupSubscription(saccoProductSubscription);
-        }else{
-
-        }
-
+        SaccoProductSubscription saccoProductSubscription = new SaccoProductSubscription(productId, saccoGroupId);
+        saccoProductSubscription.setActive(status);
+        saccoProductSubscription.setCreatedBy(currentUser.getUserId());
+        restResponse = saccoResource.createGroupSubscription(saccoProductSubscription);
         if (restResponse.isSuccess()) {
             //create a new entry business link entry
             output = "0|Success";

@@ -43,21 +43,20 @@
 <div id="gridbox" style="width:100%;height:40%;background-color:rgba(255,255,255,0);margin:0;padding:0"></div>
 <script type="text/javascript">
     var dhxProductsGridView;
+    var dataUrl = "<c:url value="../data/financial_products_data.jsp"/>?groupId=${param.groupId}";
 
     function setupFinancialProductsGrid(initialize) {
-        var dataUrl = "../data/financial_products_data.jsp";
 
         if(initialize){
             dhxProductsGridView = new dhtmlXGridObject('gridbox');
             dhxProductsGridView.preventIECaching(true);
             dhxProductsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxProductsGridView.setSkin("dhx_skyblue");
-            dhxProductsGridView.setHeader("&nbsp;,Product,Short Name,Subscribe");
-            dhxProductsGridView.setColTypes("img,ro,ro,ch");
-            dhxProductsGridView.setInitWidths("30,200,150,70");
-            dhxProductsGridView.setColAlign("center,left,left,center");
+            dhxProductsGridView.setHeader("&nbsp;,Product,Short Name,Provider,Subscribe");
+            dhxProductsGridView.setColTypes("img,ro,ro,ro,ch");
+            dhxProductsGridView.setInitWidths("30,175,100,200,70");
+            dhxProductsGridView.setColAlign("center,left,left,left,center");
             dhxProductsGridView.init();
-
             dhxProductsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxProductsGridView.attachEvent("onXLE", dataLoadingEnded);
             dhxProductsGridView.attachEvent("onCheck", subscribeGroupToProduct);
@@ -88,7 +87,8 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if (code === '0') {
-                        //update successful, refresh satellite grid
+                        //update successful, refresh grid
+                        refreshGrid();
                     }else{
                         //not successful with update, notify user
                         alert(resultList[1]);
@@ -98,6 +98,11 @@
         };
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
+    }
+
+    function refreshGrid(){
+        dhxProductsGridView.clearAll();
+        dhxProductsGridView.loadXML(dataUrl);
     }
 
     function doOnRowSelected(rowID, celInd) {

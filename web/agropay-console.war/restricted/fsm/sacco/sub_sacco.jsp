@@ -96,6 +96,11 @@
             saccoMeetingAndMemberTabbar = dhxLayoutCenter.cells("b").attachTabbar();
             dhxLayoutCenter.cells("b").setWidth(650);
             setupSaccoMeetingAndMemberTab(saccoMeetingAndMemberTabbar,groupId);
+            if(groupId) {
+                productsTab.cells("a").attachURL("<c:url value="financial-products/financialProductsGrid.jsp"/>?groupId=" + groupId);
+            }else{
+                productsTab.cells("a").attachURL("<c:url value="financial-products/ProductsNoContext.jsp?moduleIcon=coins.png"/>");
+            }
         }
 
 
@@ -108,7 +113,7 @@
             saccoMeetingAndMemberTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupMeetingTab('viewMeetingTab',saccoMeetingAndMemberTabbar,groupId);
             setupMemberTab('viewMemberTab',saccoMeetingAndMemberTabbar,groupId);
-            setupProductsTab(productsTabName,saccoMeetingAndMemberTabbar,groupId);
+            setupProductsTab(productsTabName,saccoMeetingAndMemberTabbar);
             saccoMeetingAndMemberTabbar.setTabActive('viewMeetingTab');
             saccoMeetingAndMemberTabbar.setTabActive('viewMemberTab');
             saccoMeetingAndMemberTabbar.setTabActive(productsTabName);
@@ -233,8 +238,6 @@
 
         }
 
-
-
         /*--------------------------------Cell C Tab----------------------------------*/
         function  setupSaccoMemberDetailsTabbar(memberId, groupId) {
             sacMemberDetailsTabbar = dhxLayoutCenter.cells("c").attachTabbar();
@@ -243,27 +246,23 @@
 
         function setupSaccoMemberDetailsTab(sacoMemberDetailsTabbar, groupId, memberId){
             sacoMemberDetailsTabbar.addTab("profileTab","Profile","150px");
-            sacoMemberDetailsTabbar.addTab(productsTabName,"Products","150px");
             sacoMemberDetailsTabbar.addTab("sharePurchaseTab","Share Purchase","150px");
             sacoMemberDetailsTabbar.addTab("loanRepaymentTab","Loan Repayment","150px");
             sacoMemberDetailsTabbar.addTab("loansIssuedTab","Loans Issued","150px");
             sacoMemberDetailsTabbar.addTab("attendanceTab","Attendance","150px");
             sacoMemberDetailsTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupProfileTab('profileTab',sacoMemberDetailsTabbar,groupId,memberId);
-            setupProductsTab(productsTabName,sacoMemberDetailsTabbar,groupId,memberId);
             setupAttendanceTab('attendanceTab',sacoMemberDetailsTabbar,groupId,memberId);
             setupSharePurchaseTab('sharePurchaseTab',sacoMemberDetailsTabbar,groupId);
             setupLoanRepaymentTab('loanRepaymentTab',sacoMemberDetailsTabbar,groupId);
             setUpLoanIssuedTab('loansIssuedTab',sacoMemberDetailsTabbar,groupId);
             sacoMemberDetailsTabbar.setTabActive('profileTab');
-            sacoMemberDetailsTabbar.setTabActive(productsTabName);
             sacoMemberDetailsTabbar.setTabActive('attendanceTab');
             sacoMemberDetailsTabbar.setTabActive('sharePurchaseTab');
             sacoMemberDetailsTabbar.setTabActive('loanRepaymentTab');
             sacoMemberDetailsTabbar.setTabActive('loansIssuedTab');
             setLastViewedSaccoAdminProfileTab(sacoMemberDetailsTabbar);
             sacoMemberDetailsTabbar.attachEvent("onSelect",setActiveTabCookie);
-            sacoMemberDetailsTabbar.setTabActive(productsTabName);
         }
 
 
@@ -327,7 +326,7 @@
         function setupProductsTab(name, tabbar,groupId){
             productsTab = tabbar.cells(name).attachLayout("1C");
             productsTab.cells("a").hideHeader();
-            productsTab.cells("a").attachURL("<c:url value="financial-products/financialProductsGrid.jsp"/>?groupId="+groupId);
+            productsTab.cells("a").attachURL("<c:url value="financial-products/ProductsNoContext.jsp"/>");
         }
 
         function setupAttendanceTab(name, tabbar,memberId,groupId){
@@ -335,7 +334,6 @@
             viewAttendanceTab.cells("a").hideHeader();
             viewAttendanceTab.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
             var saccoMembersGridUrl = "<c:url value="attendance/sub_sacco_attendance_grid_data.jsp"/>?groupId="+groupId+"&memberId="+memberId ;
-
             if(groupId > 0){
                 saccoAttendanceWindowGrid = viewAttendanceTab.cells("a").attachGrid();
                 saccoAttendanceWindowGrid.setHeader("File,Full Name,NRC,StartTime, EndTime");

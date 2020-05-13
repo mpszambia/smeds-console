@@ -51,16 +51,15 @@
     <script src="<c:url value="/javascript/amcharts/charts.js"/>"></script>
     <script src="<c:url value="/javascript/amcharts/animated.js"/>"></script>
     <script src="<c:url value="/javascript/amcharts/spiritedaway.js"/>"></script>
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:** -->
-    <!--[if lt IE 9]>
 
-    <![endif]-->
     <style>
-        #loadFarmerRegistrationPerDistrictChartData {
+        #loadRegisteredLocationPerDistrictChartData {
             width: 100%;
-            height: 100px;
+            margin-left: 50px;
+            margin-right: 50px;
+            height: 450px;
         }
+
 
         #portfolio {
             background-color: #EFF0F0;
@@ -82,16 +81,17 @@
 
         <div class="row">
             <div class="col-lg-11">
-                <div class="card ">
+                <div class="card nestable-cart">
                     <div class="card-title">
-                        <h4>Number of Farmers Per District</h4>
+                        <h4>Registered Locations Per District</h4>
                     </div>
-                    <div>
-                        <canvas id="loadFarmerRegistrationPerDistrictChartData" ></canvas>
-                    </div>
+                    <div id="loadRegisteredLocationPerDistrictChartData"></div>
+
                 </div>
             </div>
+
         </div>
+
 
 
     </div>
@@ -102,54 +102,64 @@
         <script>
 
             function loadCharts() {
-                loadFarmerRegistrationPerDistrictChartData();
+                loadRegisteredLocationPerDistrictChartData();
             }
 
+            function loadRegisteredLocationPerDistrictChartData() {
+                am4core.ready(function () {
 
-            function loadFarmerRegistrationPerDistrictChartData(){
+                    // Themes begin
+                    am4core.useTheme(am4themes_animated);
+                    // Themes end
 
-                var backgroundColorr = function() {
-                    var r = Math.floor(Math.random() * 255);
-                    var g = Math.floor(Math.random() * 255);
-                    var b = Math.floor(Math.random() * 255);
-                    var c = Math.floor(Math.random() * 255);
-                    return "rgb(" + r + "," + g + "," + b + "," + c + ")";
-                };
+                    // Create chart instance
+                    var chart = am4core.create("loadRegisteredLocationPerDistrictChartData", am4charts.XYChart3D);
 
+                    // Add data
+                    chart.dataSource.url = "<c:url value="data/loadRegisteredLocationPerDistrictChartData.jsp?schemeId=${param.schemeId}"/>";
 
-                fetch('<c:url value="data/loadFarmerRegistrationPerDistrictChartData.jsp?schemeId=${param.schemeId}"/>')
-                    .then(function(response) {
-                        return response.json();
+                    let
+                        categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+                    categoryAxis.dataFields.category = "name";
+                    categoryAxis.renderer.labels.template.rotation = 270;
+                    categoryAxis.renderer.labels.template.hideOversized = false;
+                    categoryAxis.renderer.minGridDistance = 20;
+                    categoryAxis.renderer.labels.template.horizontalCenter = "right";
+                    categoryAxis.renderer.labels.template.verticalCenter = "middle";
+                    categoryAxis.tooltip.label.rotation = 270;
+                    categoryAxis.tooltip.label.horizontalCenter = "right";
+                    categoryAxis.tooltip.label.verticalCenter = "middle";
+
+                    let valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+                    valueAxis.title.text = "Locations Count";
+                    valueAxis.title.fontWeight = "bold";
+
+                    // Create series
+                    var series = chart.series.push(new am4charts.ColumnSeries3D());
+                    series.dataFields.valueY = "volume";
+                    series.dataFields.categoryX = "name";
+                    series.name = "Total Count";
+                    series.tooltipText = "{categoryX}: [bold]{valueY}[/]";
+                    series.columns.template.fillOpacity = .8;
+
+                    var columnTemplate = series.columns.template;
+                    columnTemplate.strokeWidth = 2;
+                    columnTemplate.strokeOpacity = 1;
+                    columnTemplate.stroke = am4core.color("#FFFFFF");
+
+                    columnTemplate.adapter.add("fill", function (fill, target) {
+                        return chart.colors.getIndex(target.dataItem.index);
                     })
-                    .then(function(ids) {
-                        new Chart(document.getElementById("loadFarmerRegistrationPerDistrictChartData"), {
-                            type: 'bar',
-                            data: {
-                                labels: ids.map(function(id) {
-                                    return id.name;
-                                }),
-                                datasets: [
-                                    {
-                                        label: "Number of Registered Farmers",
-                                        backgroundColor: backgroundColorr,
-                                        data: ids.map(function(id) {
-                                            return id.volume;
-                                        }),
-                                    },
 
-                                ]
-                            },
-                            options: {
-                                legend: { display: false },
+                    columnTemplate.adapter.add("stroke", function (stroke, target) {
+                        return chart.colors.getIndex(target.dataItem.index);
+                    })
 
+                    chart.cursor = new am4charts.XYCursor();
+                    chart.cursor.lineX.strokeOpacity = 0;
+                    chart.cursor.lineY.strokeOpacity = 0;
 
-                            },
-
-                        });
-
-                    });
-
-
+                }); // end am4core.ready()
 
             }
 

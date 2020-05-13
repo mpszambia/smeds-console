@@ -58,11 +58,11 @@
             margin-left: 50px;
             height: 250px;
         }
-        /*#loadFarmerRegistrationPerWeekChart{*/
-        /*    width: 100%;*/
-        /*    margin-left: 50px;*/
-        /*    height: 250px;*/
-        /*}*/
+        #loadRegisteredFarmersPerDistrictChartData{
+            width: 100%;
+            margin-left: 50px;
+            height: 250px;
+        }
 
         #portfolio {
             background-color: #EFF0F0;
@@ -78,18 +78,15 @@
     <div class="container-fluid" id="portfolio" >
         <!-- Start Page Content -->
         <div class="row">
-
             <div class="col-lg-5">
-                <div class="card">
+                <div class="card nestable-cart">
                     <div class="card-title">
-                        <h4>Farmer registration per week</h4>
+                        <h4>Registered Farmers Per District</h4>
                     </div>
-                    <div>
-                        <canvas id="loadFarmerRegistrationPerWeekChart" width="400" height="100"></canvas>
-                    </div>
+                    <div id="loadRegisteredFarmersPerDistrictChartData"></div>
+
                 </div>
             </div>
-
 
             <div class="col-lg-5">
                 <div class="card nestable-cart">
@@ -113,10 +110,55 @@
         <script>
 
             function loadCharts() {
+                loadRegisteredFarmersPerDistrictChartData();
                 loadFarmerGenderPopulationCount();
-                loadFarmerRegistrationPerWeekChart();
             }
 
+        <%--    function loadRegisteredFarmersPerDistrictChartData(){--%>
+        <%--alert("hey am loading");--%>
+        <%--        fetch('<c:url value="data/loadRegisteredFarmersPerDistrictChartData.jsp?schemeId=${param.schemeId}"/>')--%>
+        <%--            .then(function(response) {--%>
+        <%--                return response.json();--%>
+        <%--            })--%>
+        <%--            .then(function(ids) {--%>
+        <%--                new Chart(document.getElementById("loadRegisteredFarmersPerDistrictChartData"), {--%>
+        <%--                    type: 'bar',--%>
+        <%--                    data: {--%>
+        <%--                        labels: ids.map(function(id) {--%>
+        <%--                            return id.name;--%>
+        <%--                        }),--%>
+        <%--                        datasets: [--%>
+        <%--                            {--%>
+        <%--                                label: "Number of Registered Farmers",--%>
+        <%--                                backgroundColor: backgroundColorr,--%>
+        <%--                                data: ids.map(function(id) {--%>
+        <%--                                    return id.volume;--%>
+        <%--                                }),--%>
+        <%--                            },--%>
+
+        <%--                        ]--%>
+        <%--                    },--%>
+        <%--                    options: {--%>
+        <%--                        legend: { display: false },--%>
+
+
+        <%--                    },--%>
+
+        <%--                });--%>
+
+        <%--            });--%>
+
+
+        <%--        var backgroundColorr = function() {--%>
+        <%--            var r = Math.floor(Math.random() * 255);--%>
+        <%--            var g = Math.floor(Math.random() * 255);--%>
+        <%--            var b = Math.floor(Math.random() * 255);--%>
+        <%--            var c = Math.floor(Math.random() * 255);--%>
+        <%--            return "rgb(" + r + "," + g + "," + b + "," + c + ")";--%>
+        <%--        };--%>
+
+
+        <%--    }--%>
 
             function loadFarmerGenderPopulationCount() {
                 am4core.ready(function () {
@@ -146,38 +188,63 @@
                 }); // end am4core.ready()
             }
 
+       function loadRegisteredFarmersPerDistrictChartData() {
+        am4core.ready(function () {
 
-            function loadFarmerRegistrationPerWeekChart(){
+         // Themes begin
+         am4core.useTheme(am4themes_animated);
+         // Themes end
 
-                fetch('<c:url value="data/loadFarmerRegistrationPerWeekChartData.jsp?schemeId=${param.schemeId}"/>')
-                    .then(function(response) {
-                        return response.json();
-                    })
-                    .then(function(ids) {
-                        new Chart(document.getElementById("loadFarmerRegistrationPerWeekChart"), {
-                            type: 'line',
-                            data: {
-                                labels: ids.map(function(id) {
-                                    return id.week;
-                                }),
-                                datasets: [
-                                    {
-                                        label: "Number of Registered Farmers",
-                                        backgroundColor: 'rgba(0, 119, 204, 0.3)',
-                                        data: ids.map(function(id) {
-                                            return id.volume;
-                                        }),
-                                    },
+         // Create chart instance
+         var chart = am4core.create("loadRegisteredFarmersPerDistrictChartData", am4charts.XYChart3D);
 
-                                ]
-                            },
-                            options: {
-                                legend: { display: false },
-                            }
-                        });
+         // Add data
+         chart.dataSource.url = "<c:url value="data/loadRegisteredFarmersPerDistrictChartData.jsp?schemeId=${param.schemeId}"/>";
 
-                    });
-            }
+             let
+         categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+         categoryAxis.dataFields.category = "name";
+         categoryAxis.renderer.labels.template.rotation = 270;
+         categoryAxis.renderer.labels.template.hideOversized = false;
+         categoryAxis.renderer.minGridDistance = 20;
+         categoryAxis.renderer.labels.template.horizontalCenter = "right";
+         categoryAxis.renderer.labels.template.verticalCenter = "middle";
+         categoryAxis.tooltip.label.rotation = 270;
+         categoryAxis.tooltip.label.horizontalCenter = "right";
+         categoryAxis.tooltip.label.verticalCenter = "middle";
+
+         let valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+         valueAxis.title.text = "Population";
+         valueAxis.title.fontWeight = "bold";
+
+         // Create series
+         var series = chart.series.push(new am4charts.ColumnSeries3D());
+         series.dataFields.valueY = "volume";
+         series.dataFields.categoryX = "name";
+         series.name = "Total Count";
+         series.tooltipText = "{categoryX}: [bold]{valueY}[/]";
+         series.columns.template.fillOpacity = .8;
+
+         var columnTemplate = series.columns.template;
+         columnTemplate.strokeWidth = 2;
+         columnTemplate.strokeOpacity = 1;
+         columnTemplate.stroke = am4core.color("#FFFFFF");
+
+         columnTemplate.adapter.add("fill", function (fill, target) {
+             return chart.colors.getIndex(target.dataItem.index);
+         })
+
+         columnTemplate.adapter.add("stroke", function (stroke, target) {
+             return chart.colors.getIndex(target.dataItem.index);
+         })
+
+         chart.cursor = new am4charts.XYCursor();
+         chart.cursor.lineX.strokeOpacity = 0;
+         chart.cursor.lineY.strokeOpacity = 0;
+
+     }); // end am4core.ready()
+
+ }
 
         </script>
 </body>

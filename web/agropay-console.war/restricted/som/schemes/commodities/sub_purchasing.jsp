@@ -84,11 +84,16 @@
     }
 
     function loadAggregationCenterFarmersGrid(centerId) {
-        searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("c").showHeader();
-        dhxLayoutCenter.cells("c").setText("Location Farmers");
-        var url = centerFarmersGridUrl + "?locationId="+centerId+"&searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("c").attachURL(url);
+        if(centerId > 0){
+            searchField = (searchField != null) ? searchField : "";
+            dhxLayoutCenter.cells("c").showHeader();
+            dhxLayoutCenter.cells("c").setText("Location Farmers");
+            var url = centerFarmersGridUrl + "?locationId="+centerId+"&searchField=" + searchField + "&filterText=" + filterText;
+            dhxLayoutCenter.cells("c").attachURL(url);
+        }else {
+            dhxLayoutCenter.cells("c").setText("Location Farmers Dashboard");
+            dhxLayoutCenter.cells("c").attachURL("<c:url value="sub_dashboard_commodity.jsp?schemeId=${param.schemeId}"/>");
+        }
     }
 
     function loadFarmersTransactionsGrid(farmerId,startDate) {

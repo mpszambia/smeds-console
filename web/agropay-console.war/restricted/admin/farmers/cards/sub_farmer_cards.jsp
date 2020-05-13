@@ -155,8 +155,8 @@
             dhxIssuedCardsGridView.setInitWidths("30,110,90,70,150,80,80,70");
             dhxIssuedCardsGridView.setColAlign("center,left,left,left,left,center,left,center");
             /*
-            dhxIssuedCardsGridView.enablePaging(true, 1000, 200, "pagingArea", true, "infoArea");
-              dhxIssuedCardsGridView.setPagingSkin("bricks");
+            dhxProductsGridView.enablePaging(true, 1000, 200, "pagingArea", true, "infoArea");
+              dhxProductsGridView.setPagingSkin("bricks");
               */
             dhxIssuedCardsGridView.init();
             dhxIssuedCardsGridView.attachEvent("onRowSelect", doOnRowSelected);

@@ -45,8 +45,6 @@
         Collections.addAll(organizationTypes, OrganizationType.values());
         organizationTypes.remove(OrganizationType.UNKNOWN);
         pageContext.setAttribute("organizationTypes", organizationTypes);
-
-
         //Organization organization = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(currentUser.getOrganizationId()).getPayload();
         List<Organization> organizations = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.COMMODITY_TRADER.getType()).getPayload().getValues();
         List<Commodity> commodities = ConsoleApplicationCore.getInstance().getCommoditiesResource().getUncommittedCommoditiesForTrader(currentUser.getOrganizationId()).getPayload().getValues();
@@ -157,9 +155,9 @@
 
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             parent.loadNoContext();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             createCatalogEntry();
         }
     }
@@ -189,18 +187,18 @@
 
         var clientIdField = document.getElementById("commodityTrader");
         removeSelectionOptions(clientIdField);
-        var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType=" + organizationType;
+        var submitUrl = "<c:url value="data/retrieveOrganizationsByType.jsp"/>?organizationType=" + organizationType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === 0) {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -248,14 +246,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 parent.moduleProgressOff();
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code == 0) {
+                    if (code === 0) {
                         parent.refreshCommoditiesGrid();
                     } else {
                         alert(resultList[1]);

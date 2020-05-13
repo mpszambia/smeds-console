@@ -41,7 +41,7 @@
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         FinancialProductType financialProductType = FinancialProductType.resolve(request.getParameter("type"));
-        List<LoanProduct> loanProductList = ConsoleApplicationCore.getInstance().getAgroFinResource().getLoanProducts().getPayload().getValues();
+        List<LoanProduct> loanProductList = ConsoleApplicationCore.getInstance().getAgroFinResource().getLoanProducts();
         FinancialProductResource financialProductResource = ConsoleApplicationCore.getInstance().getFinancialProductResource();
         List<LoanProduct> agrofinProductList = new ArrayList<LoanProduct>();
         for (LoanProduct loanProduct : loanProductList) {
@@ -77,7 +77,6 @@
         <table width="60%">
             <tr>
                 <td width="33%" valign="top">
-                    <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                         <legend>Service Registration Form</legend>
                         <hr width="100%" size="1" style="color:green;" align="center">
@@ -102,14 +101,25 @@
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
-                                    <select id="serviceProvider" name="serviceProvider" class="textfield_effect">
+                                    <select onchange="loadOrganizationFinancialServices(this.value);"
+                                    id="serviceProvider" name="serviceProvider" class="textfield_effect">
                                         <c:forEach items="${organizations}" var="provider">
                                             <option value="${provider.organizationId}">${provider.organizationName}</option>
                                         </c:forEach>
                                     </select>
                                 </td>
                             </tr>
-
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="providerServiceId">Provider Services:<em><font
+                                            color="red">*</font></em></label>
+                                </td>
+                                <td align="left">
+                                    <select onchange="adjustFormFields(this);" id="providerServiceId"
+                                            name="providerServiceId" class="textfield_effect">
+                                    </select>
+                                </td>
+                            </tr>
                         </table>
                     </FIELDSET>
                 </td>
@@ -122,10 +132,63 @@
 <script>
 
 
+    function loadOrganizationFinancialServices(organizationId){
+        var providerServiceIdField = document.getElementById("providerServiceId");
+        removeOptions(providerServiceIdField);
+        //document.getElementById("productId").disabled = false;
+        var submitUrl = "<c:url value="actions/retrieveOrganizationServicesData.jsp"/>?organizationId="+organizationId;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        var organizations = JSON.parse(json);
+                        var arr = [];
+                        for(var x in organizations){
+                            arr.push(organizations[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select Services-";
+                        providerServiceIdField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            providerServiceIdField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", submitUrl, true);
+        ajaxRequest.send(null);
+
+    }
+
+    function removeOptions(selectbox) {
+        var i;
+        for(i = selectbox.options.length - 1 ; i >= 0 ; i--)
+        {
+            selectbox.remove(i);
+        }
+    }
+
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             parent.loadNoContext();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             createFinancialProduct();
         }
     }
@@ -151,27 +214,29 @@
     }
 
     function createFinancialProduct() {
-        var agrofinProductId, serviceProvider;
+        var agrofinProductId, serviceProvider,providerServiceId, providerServiceName;
         agrofinProductId = document.getElementById("agrofinProductId").value;
         serviceProvider = document.getElementById("serviceProvider").value;
+        var providerServiceIdField = document.getElementById("providerServiceId");
+        providerServiceName = providerServiceIdField.options[providerServiceIdField.selectedIndex].text;
+        providerServiceId = providerServiceIdField.value;
 
-        var urlParams = "?agrofinProductId=" + agrofinProductId + "&serviceProvider=" + serviceProvider + "&type=${param.type}";
-        var url = '<c:url value="actions/actionRegisterBankProduct.jsp"/>' + urlParams;
+        var urlParams = "?agrofinProductId=" + agrofinProductId + "&serviceProvider=" + serviceProvider +"&providerServiceName="+providerServiceName+"&providerServiceId="+providerServiceId;
+        var url = '<c:url value="actions/actionRegisterFinancialProduct.jsp"/>' + urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 parent.moduleProgressOff();
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code != 0) {
+                    if (code !== 0) {
                         alert(resultList[1]);
                     }
                     parent.loadSchemeLoansGrid('');
-                    ;
                     parent.loadNoContext();
 
                 }
@@ -184,7 +249,7 @@
 
     function adjustFormFields(field) {
         var selectedServiceType = field.value;
-        if (selectedServiceType == '${commodityPurchasing}' || selectedServiceType == '${commoditySupply}') {
+        if (selectedServiceType === '${commodityPurchasing}' || selectedServiceType === '${commoditySupply}') {
             //hide the service unit and price fields
             document.getElementById("unitPrice").disabled = true;
             document.getElementById("serviceUnit").disabled = true;

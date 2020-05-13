@@ -154,7 +154,7 @@
         dhxAssetAttributesGridView.setColSorting("na,str,str,str,str,str");
         dhxAssetAttributesGridView.setInitWidths("20,150,150,150,110,110");
         dhxAssetAttributesGridView.setColAlign("center,left,left,left,left,left");
-        // dhxAssetAttributesGridView.attachEvent("onRowSelect", doOnRowSelected);
+        // dhxAssetAttributesGridView.attachEvent("onRowSelect", doOnGroupSelected);
         dhxAssetAttributesGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxAssetAttributesGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxAssetAttributesGridView.init();
@@ -173,7 +173,7 @@
         dhxAssetYeildsGridView.setColSorting("na,str,str,str,str,str,date");
         dhxAssetYeildsGridView.setInitWidths("20,150,150,150,110,110,110");
         dhxAssetYeildsGridView.setColAlign("center,left,left,left,left,left,left");
-        // dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnRowSelected);
+        // dhxAssetYieldsGridView.attachEvent("onRowSelect", doOnGroupSelected);
         dhxAssetYeildsGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxAssetYeildsGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxAssetYeildsGridView.init();

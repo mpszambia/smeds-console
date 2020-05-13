@@ -123,9 +123,9 @@
 
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             parent.  loadNoContext();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             createFinancialProduct();
         }
     }
@@ -156,21 +156,21 @@
         serviceProvider = document.getElementById("serviceProvider").value;
 
         var urlParams = "?agrofinProductId="+agrofinProductId+"&serviceProvider="+serviceProvider+"&type=${param.type}";
-        var url = '<c:url value="actions/actionRegisterBankProduct.jsp"/>'+urlParams;
+        var url = '<c:url value="actions/actionRegisterCreditProduct.jsp"/>'+urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 parent.moduleProgressOff();
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if(code!=0) {
+                    if(code!==0) {
                         alert(resultList[1]);
                     }
-                    parent.loadSchemeLoansGrid('');;
+                    parent.loadSchemeLoansGrid('');
                     parent.loadNoContext();
 
                 }
@@ -183,7 +183,7 @@
 
     function adjustFormFields(field){
         var selectedServiceType = field.value;
-        if(selectedServiceType=='${commodityPurchasing}' || selectedServiceType=='${commoditySupply}'){
+        if(selectedServiceType==='${commodityPurchasing}' || selectedServiceType==='${commoditySupply}'){
            //hide the service unit and price fields
             document.getElementById("unitPrice").disabled = true;
             document.getElementById("serviceUnit").disabled = true;

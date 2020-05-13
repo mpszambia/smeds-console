@@ -428,7 +428,7 @@
 
         var clientIdField = document.getElementById("clientId");
         removeOptions(clientIdField);
-        var submitUrl = "<c:url value="../../data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
+        var submitUrl = "<c:url value="../commodities-catalog/data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {

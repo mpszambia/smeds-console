@@ -75,8 +75,7 @@
             return true;
         }
 
-        function removeOptions(selectbox)
-        {
+        function removeOptions(selectbox) {
             var i;
             for(i = selectbox.options.length - 1 ; i >= 0 ; i--)
             {
@@ -138,14 +137,14 @@
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var json = resultList[1];
-                        if (code == 0) {
+                        if (code === 0) {
                             //update successful, refresh satellite grid
                             var contracts = JSON.parse(json);
                             var arr = [];
@@ -182,11 +181,11 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnSave') {
+            if (buttonId === 'btnSave') {
                 var contractId = document.getElementById("contractId").value;
                 registerContractOnScheme(contractId);
             }
-            else if (buttonId == 'btnCancel') {
+            else if (buttonId === 'btnCancel') {
                 parent.closeWindow();
             }
         }

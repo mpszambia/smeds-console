@@ -27,6 +27,7 @@
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
 
+    String schemeName = scheme.getSchemeName();
     Long schemeId = scheme.getSchemeId();
     Long farmerCount = scheme.getSchemeFarmerCount();
     Double schemeValue = scheme.getCreditAmount();

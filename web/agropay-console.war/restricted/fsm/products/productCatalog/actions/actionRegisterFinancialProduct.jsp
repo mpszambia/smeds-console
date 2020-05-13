@@ -15,14 +15,23 @@
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         Long agrofinProductId = Long.valueOf(request.getParameter("agrofinProductId"));
-        String type = request.getParameter("type");
+        String type = "";
         Long serviceProvider = Long.valueOf(request.getParameter("serviceProvider"));
+        String providerServiceName = request.getParameter("providerServiceName");
+        String providerServiceShortName = request.getParameter("providerServiceShortName");
+        Long providerServiceId = Long.valueOf(request.getParameter("providerServiceId"));
 
         FinancialProduct financialProduct = new FinancialProduct();
         financialProduct.setAgroFinProductId(agrofinProductId);
         financialProduct.setProviderId(serviceProvider);
         financialProduct.setFinancialProductType(FinancialProductType.resolve(type));
-        financialProduct.setProviderProductId((long) -1);
+        financialProduct.setProviderProductId(providerServiceId);
+        financialProduct.setProductName(providerServiceName);
+        financialProduct.setProductShortName(providerServiceShortName);
+        financialProduct.setInternalContractId((long) -1);
+        financialProduct.setInterestRate(0D);
+        financialProduct.setDuration("0 Weeks");
+        financialProduct.setNumberOfPayments(1);
         financialProduct.setActive(true);
         financialProduct.setCreatedBy(currentUser.getUserId());
 

@@ -43,7 +43,7 @@
         String totalCount = "";
 
         //add order by
-        ordersQuery += " ORDER BY sps.productId ASC  ";
+        ordersQuery += " ORDER BY fp.productName ASC  ";
         //and limit statements
         statement = connection.createStatement();
         preparedStatement = connection.prepareStatement(subscribedQuery);

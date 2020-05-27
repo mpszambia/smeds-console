@@ -311,7 +311,7 @@
         dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
         purchasingCell = dhxPurchasingTab.cells('a');
         purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?moduleIcon=${param.moduleIcon}"/>");
+        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp?moduleIcon=${param.moduleIcon}&schemeId=${scheme.schemeId}"/>");
     }
 
     function setUpServicesTab(name,tabbar) {

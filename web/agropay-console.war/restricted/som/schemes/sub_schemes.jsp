@@ -9,6 +9,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jstl/sql" %>
 <%
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
@@ -27,20 +28,25 @@
 
 <html>
 <head><title>Simple jsp page</title></head>
+<script src="<c:url value ="https://code.jquery.com/jquery-3.2.1.min.js"/>"></script>
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/>">
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/layout/codebase/skins/dhtmlxlayout_dhx_skyblue.css"/>">
 <link rel="stylesheet" type="text/css"
-      href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
-<link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
 
-<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-<script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+
 <script type="text/javascript">
 
     var dhxModuleLayout, dhxLayoutCenter;
@@ -49,7 +55,6 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_schemes_grid.jsp"/>';
 
     function setupLayout() {
         setupInnerLayout();
@@ -68,23 +73,24 @@
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2E");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("1C");
         setupModuleContentPane(dhxLayoutCenter);
         loadSubSchemeGrid();
         return true;
     }
 
     function setupModuleContentPane(layout) {
-        var height = screen.availHeight * 0.15;
-        layout.cells("a").hideHeader();
-        layout.cells("b").hideHeader();
-        layout.cells("a").setHeight(height);
-        layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        // var height = screen.availHeight * 0.15;
+        // layout.cells("a").hideHeader();
+        // layout.cells("b").hideHeader();
+        // layout.cells("a").setHeight(height);
+        layout.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 
     function loadNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        //setFilterMode();
     }
 
     function loadSubSchemeGrid() {
@@ -92,32 +98,37 @@
         dhxLayoutCenter.cells("a").hideHeader();
         dhxLayoutCenter.cells("a").setHeight(40);
         dhxLayoutCenter.cells("a").setText("Registered Schemes");
-        var url = gridUrl + "?moduleIcon=${param.moduleIcon}&searchField=" + searchField + "&filterText=" + filterText;
-        dhxLayoutCenter.cells("a").attachURL(url);
+        dhxLayoutCenter.cells("a").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
+
+
+
+
     function setupToolBar(toolbar) {
+     //gets json response from sql query file
+     $.getJSON("<c:url value ="data/sub_schemes_list_jsondata.jsp"/>", function (opts) {
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
         toolbar.setSkin('dhx_skyblue');
         toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
         toolbar.disableItem("btnSearch");
 
-        toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for a scheme');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
+        toolbar.addButtonSelect('btnSelect', 2, "        - Select Scheme -       ", opts, null, null);
+        toolbar.addButton('btnLabel', 3, "( -Schemes- )", null, null);
+        toolbar.disableItem('btnLabel');
 
         toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+        toolbar.setItemToolTip('btnRefresh', 'Refresh the schemes');
+        toolbar.attachEvent("onClick", function(id) {
+            displaySchemeDetails(id);
+            findselectedsheme(id);
+        });
+         toolbar.attachEvent("onClick", onButtonClick);
+         toolbar.attachEvent("onEnter", handleEnter);
 
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
 
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
-
+     });
 
         return true;
     }
@@ -133,30 +144,46 @@
         }
     }
 
+
+
     /**
      *
-     * @param searchValue
+     * @param findselected scheme
      */
-    function searchSchemes(searchValue) {
-        searchValue = (searchValue != null) ? searchValue : "";
+    function findselectedsheme(id) {
+        $.getJSON("<c:url value ="data/sub_schemes_list_jsondata.jsp"/>", function (opts) {
 
-        var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
+        for (var i = 0; i < opts.length; i++){
+            // look for the entry with a matching `id` value
+            if (opts[i].id == id){
+                // we found it
+                dhxToolbar.setItemText('btnLabel', "( " + opts[i].text + " )");
+            }
+        }
 
-        dhxLayoutCenter.cells("a").attachURL(url);
+
+        });
     }
 
 
-    function onButtonClick(buttonId) {
 
+
+    function onButtonClick(buttonId) {
         switch (buttonId) {
 
             case 'btnRefresh' : {
                 loadSubSchemeGrid();
+                setFilterMode();
+                loadNoContext();
+
+            }
+                break;
+            case 'btnClose' : {
                 loadNoContext();
             }
                 break;
-
-            case 'btnClose' : {
+            case 'btnSelect' : {
+                loadSubSchemeGrid();
                 loadNoContext();
             }
                 break;
@@ -164,7 +191,6 @@
                 filterText = buttonId;
                 var searchValue = dhxToolbar.getValue("searchText");
                 searchSchemes(searchValue);
-                setFilterMode(stateMap[buttonId]);
             }
                 break;
         }
@@ -172,11 +198,12 @@
 
     function displaySchemeDetails(schemeId) {
         var query = "<c:url value="viewSchemeManagementDetails.jsp"/>?moduleIcon=${param.moduleIcon}&schemeId="+schemeId;
-        dhxLayoutCenter.cells("b").attachURL(query);
+        dhxLayoutCenter.cells("a").attachURL(query);
     }
 
-    function setFilterMode(filterMode) {
-        dhxToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+    function setFilterMode() {
+        var text = "-Schemes-";
+        dhxToolbar.setItemText('btnLabel', "( " + text + " )");
     }
 
     function moduleProgressOn() {
@@ -202,5 +229,6 @@
 
     }
 </script>
-<body onload="setupLayout();"></body>
+<body onload="setupLayout();">
+</body>
 </html>

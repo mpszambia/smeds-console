@@ -93,11 +93,12 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupSchemeInputsGrid();
-        displayInputSales();
+        loadNoContext();
+
     }
 
     function loadNoContext() {
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="sub_dashboard.jsp?schemeId=${param.schemeId}"/>");
     }
 
 
@@ -111,7 +112,6 @@
     }
 
     function displayInputSales() {
-
         var dataUrl = '<c:url value="sub_scheme_input_sales_grid_data.jsp"/>';
         dhxProductSalesGridView = dhxLayoutCenter.cells("b").attachGrid();
         dhxProductSalesGridView.preventIECaching(true);
@@ -129,6 +129,7 @@
 
         dhxProductSalesGridView.clearAll();
         dhxProductSalesGridView.loadXML(dataUrl);
+
     }
 
     function inputSalesDataLoadingStarted(grid_obj){

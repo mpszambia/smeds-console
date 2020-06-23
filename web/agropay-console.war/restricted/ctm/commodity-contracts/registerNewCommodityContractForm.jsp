@@ -368,11 +368,11 @@
         contractTypeField.disabled = false;
         var providerIdField = document.getElementById("providerId");
         var thirdPartyLabel = document.getElementById("thirdPartyLabel");
-        if(selectedRole=="client"){
+        if(selectedRole==="client"){
            //this company is the client, so change the provider value to -1;
             thirdPartyLabel.innerHTML = "Select Service Provider";
             contractorIdField.options[contractorIdField.selectedIndex].text = "Select Service Provider";
-        }else if (selectedRole=="contractor"){
+        }else if (selectedRole==="contractor"){
            //this company is the contractor, so change the client value to -1
             thirdPartyLabel.innerHTML = "Select Client";
             contractorIdField.options[contractorIdField.selectedIndex].text = "Select Client";
@@ -388,14 +388,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var contractTypes = JSON.parse(json);
                         var arr = [];
@@ -441,14 +441,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -490,14 +490,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -537,14 +537,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === '0') {
                         //update successful, refresh satellite grid
                         var commodities = JSON.parse(json);
                         var arr = [];
@@ -587,10 +587,10 @@
 
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             parent.loadModuleContext();
             clearFormFields();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             submitForm();
         }
 
@@ -600,10 +600,10 @@
         parent.moduleProgressOn();
         var selectedRole = document.getElementById("selectedRole").value;
         var contractorId, clientId;
-        if(selectedRole=="client"){
+        if(selectedRole==="client"){
             contractorId = document.getElementById("contractorId").value;
              clientId = document.getElementById("clientId").value;
-        }else if(selectedRole=="contractor"){
+        }else if(selectedRole==="contractor"){
             clientId = document.getElementById("contractorId").value;
             contractorId = document.getElementById("clientId").value;
         }
@@ -635,7 +635,7 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');

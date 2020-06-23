@@ -6,11 +6,12 @@
     body{
         width:1060px;
         margin:50px auto;
+        font: 14px "Verdana", "serif";
     }
     path {  stroke: #fff; }
     path:hover {  opacity:0.9; }
     rect:hover {  fill:blue; }
-    .axis {  font: 10px "Cambria", "serif"; }
+    .axis {  font: 12px "Verdana", "serif"; }
     .legend tr{    border-bottom:1px solid grey; }
     .legend tr:first-child{    border-top:1px solid grey; }
 
@@ -27,6 +28,7 @@
         display:inline-block;
         border-collapse: collapse;
         border-spacing: 0px;
+        font: 14px "Verdana", "serif";
     }
     .legend td{
         padding:4px 5px;
@@ -97,7 +99,7 @@
 
             function mouseover(d){  // utility function to be called on mouseover.
                 // filter for selected Province.
-                var st = fData.filter(function(s){ return s.Province == d[0];})[0],
+                var st = fData.filter(function(s){ return s.Province === d[0];})[0],
                         nD = d3.keys(st.stocks).map(function(s){ return {type:s, stocks:st.stocks[s]};});
 
                 // call update functions of pie-chart and legend.

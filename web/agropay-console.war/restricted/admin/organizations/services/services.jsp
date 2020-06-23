@@ -76,7 +76,7 @@
           href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
     <script type="text/javascript">
 
-        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxServicesDataGridView, dhxLayout;
+        var dhxTabbar,applicationLayout,dhxToolbar, dhtmlxWin, dhxWins,dhxServiceContractsGridView ,dhxServicesDataGridView, dhxLocationServiceProviderGridView, dhxLayout;
         var satelliteRecordsPerPage = 200;
         var satellitePagesToDisplay = 10;
 
@@ -89,36 +89,78 @@
             applicationLayout = new dhtmlXLayoutObject(document.body, '2E');
             setupGridToolbar();
             setupServicesGrid(${param.organizationId});
+            setupServiceContractsGrid();
         }
 
 
         function setupServicesGrid(organizationId){
             var qString = "<c:url value="services_grid_data.jsp"/>?organizationId="+organizationId;
-            if(dhxServicesDataGridView){
-                //do nothing
-                dhxServicesDataGridView.clearAll();
-            }else{
-                applicationLayout.cells("a").hideHeader();
-                applicationLayout.cells("a").setHeight(200);
-                //attach a grid to the layout
-                dhxServicesDataGridView = applicationLayout.cells("a").attachGrid();
-                dhxServicesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxServicesDataGridView.setSkin("dhx_skyblue");
-                dhxServicesDataGridView.setHeader("#,&nbsp;,Service,Type,UOM, Price, Catalog,Date");
-                dhxServicesDataGridView.setColSorting("int,na,str,str,str,str,date,str");
-                dhxServicesDataGridView.setInitWidths("45,20,200,100,70,70,120,*");
-                dhxServicesDataGridView.setColAlign("right,left,left,left,center,center,left");
-                dhxServicesDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro");
-                dhxServicesDataGridView.init();
-                dhxServicesDataGridView.attachEvent("onCheck", updateDealerBusinessLink);
-                dhxServicesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxServicesDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            }
-            if(organizationId!==0) {
+            try {
+                if (dhxServicesDataGridView) {
+                    //do nothing
+                    dhxServicesDataGridView.clearAll();
+                } else {
+                    applicationLayout.cells("a").hideHeader();
+                    applicationLayout.cells("a").setHeight(200);
+                    //attach a grid to the layout
+                    dhxServicesDataGridView = applicationLayout.cells("a").attachGrid();
+
+                    dhxServicesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                    dhxServicesDataGridView.setSkin("dhx_skyblue");
+                    dhxServicesDataGridView.setHeader("#,&nbsp;,Service,Type,UOM, Price, Catalog,Date");
+                    dhxServicesDataGridView.setColSorting("int,na,str,str,str,str,date,str");
+                    dhxServicesDataGridView.setInitWidths("45,20,200,100,70,70,120,*");
+                    dhxServicesDataGridView.setColAlign("right,left,left,left,center,center,left");
+                    dhxServicesDataGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro");
+                    dhxServicesDataGridView.init();
+
+                    dhxServicesDataGridView.attachEvent("onRowSelect", displayServiceContracts);
+                    dhxServicesDataGridView.attachEvent("onXLS", dataLoadingStarted);
+                    dhxServicesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+                }
+
                 dhxServicesDataGridView.loadXML(qString);
                 dhxServicesDataGridView.groupBy(3);// the grid is grouped by the 4th column
                 dhxServicesDataGridView.collapseAllGroups();
+            }catch(err) {
+                alert(err.message);
+            }
+        }
 
+        function displayServiceContracts(serviceId){
+            var qString = "<c:url value="service_contracts_grid_data.jsp"/>?serviceId="+serviceId;
+            if(dhxServiceContractsGridView){
+                dhxServiceContractsGridView.loadXML(qString);
+                dhxServiceContractsGridView.groupBy(3);// the grid is grouped by the 4th column
+                dhxServiceContractsGridView.collapseAllGroups();
+            }
+        }
+
+        function setupServiceContractsGrid(){
+            try {
+                if (dhxServiceContractsGridView) {
+                    //do nothing
+                    dhxServiceContractsGridView.clearAll();
+                } else {
+                    //attach a grid to the layout
+                    applicationLayout.cells("b").setText("Service Contracts");
+                    dhxServiceContractsGridView = applicationLayout.cells("b").attachGrid();
+                    dhxServiceContractsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                    dhxServiceContractsGridView.setSkin("dhx_skyblue");
+                    dhxServiceContractsGridView.setHeader("#,&nbsp;,Service,Type,Status, Price, Sundicated,Date");
+                    dhxServiceContractsGridView.setColSorting("int,na,str,str,str,str,date,str");
+                    dhxServiceContractsGridView.setInitWidths("45,20,200,250,70,70,120,*");
+                    dhxServiceContractsGridView.setColAlign("right,left,left,left,center,center,left");
+                    dhxServiceContractsGridView.setColTypes("ro,img,ro,ro,ro,ro,ro,ro");
+                    dhxServiceContractsGridView.init();
+
+                    dhxServiceContractsGridView.attachEvent("onRowSelect", displayServiceContracts);
+                    dhxServiceContractsGridView.attachEvent("onXLS", dataLoadingStarted);
+                    dhxServiceContractsGridView.attachEvent("onXLE", dataLoadingEnded);
+                }
+
+            }catch(err) {
+                alert(err.message);
             }
         }
 
@@ -160,29 +202,29 @@
         function displayLocationFSPGrid(locationId){
 
             var qString = "<c:url value="../locationServiceProvidersGridData.jsp"/>?locationId="+locationId;
-            if(dhxServicesDataGridView){
+            if(dhxLocationServiceProviderGridView){
                 //do nothing
-                dhxServicesDataGridView.clearAll();
+                dhxLocationServiceProviderGridView.clearAll();
             }else{
-                dhxServicesDataGridView = new dhtmlXGridObject('fspGrid');
-                dhxServicesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxServicesDataGridView.setSkin("dhx_skyblue");
-                dhxServicesDataGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
-                dhxServicesDataGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
-                dhxServicesDataGridView.setInitWidths("45,20,100,110,120");
-                dhxServicesDataGridView.setColTypes("ro,img,ro,ro,ro");
-                dhxServicesDataGridView.setColSorting("int,na,str,str,str");
-                dhxServicesDataGridView.setColAlign("right,left,left,left,left");
-                dhxServicesDataGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
-                dhxServicesDataGridView.setPagingSkin("bricks");
-                dhxServicesDataGridView.init();
-                dhxServicesDataGridView.attachEvent("onRowDblClicked", displayLocationEditor);
-                dhxServicesDataGridView.attachEvent("onRowSelect", displayLocationSatellites);
-                dhxServicesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxServicesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+                dhxLocationServiceProviderGridView = new dhtmlXGridObject('fspGrid');
+                dhxLocationServiceProviderGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+                dhxLocationServiceProviderGridView.setSkin("dhx_skyblue");
+                dhxLocationServiceProviderGridView.setHeader("<b>Location Service Providers</b>,#cspan,#cspan,#cspan,#cspan");
+                dhxLocationServiceProviderGridView.attachHeader("#,&nbsp;,Provider,Branch Name,Service");
+                dhxLocationServiceProviderGridView.setInitWidths("45,20,100,110,120");
+                dhxLocationServiceProviderGridView.setColTypes("ro,img,ro,ro,ro");
+                dhxLocationServiceProviderGridView.setColSorting("int,na,str,str,str");
+                dhxLocationServiceProviderGridView.setColAlign("right,left,left,left,left");
+                dhxLocationServiceProviderGridView.enablePaging(true, branchRecordsPerPage, branchPagesToDisplay, "fspPagingArea", true, "fspinfoArea");
+                dhxLocationServiceProviderGridView.setPagingSkin("bricks");
+                dhxLocationServiceProviderGridView.init();
+                dhxLocationServiceProviderGridView.attachEvent("onRowDblClicked", displayLocationEditor);
+                dhxLocationServiceProviderGridView.attachEvent("onRowSelect", displayLocationSatellites);
+                dhxLocationServiceProviderGridView.attachEvent("onXLS", dataLoadingStarted);
+                dhxLocationServiceProviderGridView.attachEvent("onXLE", dataLoadingEnded);
             }
             if(locationId!==0) {
-                dhxServicesDataGridView.loadXML(qString);
+                dhxLocationServiceProviderGridView.loadXML(qString);
             }
         }
 

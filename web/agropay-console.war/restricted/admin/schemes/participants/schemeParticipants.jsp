@@ -106,7 +106,7 @@
         function doOnLoad() {
             applicationLayout = new dhtmlXLayoutObject(document.body, '1C');
             setupPartnerToolbar();
-            setupParticipantsGrid(${param.schemeId});
+            setupParticipantsGrid(${scheme.schemeId});
             //setupBusinessLinkagesDendogram();
         }
 

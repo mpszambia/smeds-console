@@ -47,7 +47,7 @@
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code === 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
                             parent.refreshPartners();
                             parent.closeWindow();
@@ -147,7 +147,7 @@
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         var json = resultList[1];
-                        if (code === 0) {
+                        if (code === '0') {
                             //update successful, refresh satellite grid
                             var contracts = JSON.parse(json);
                             var arr = [];

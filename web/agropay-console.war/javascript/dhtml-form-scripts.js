@@ -37,6 +37,7 @@ function updateHtmlField(field, newValue, suffix) {
 function ifFieldValueChanged(field, tempField) {
     var newValue = field.value;
     var currentValue = document.getElementById(tempField).value;
+    alert(currentValue+" = "+newValue);
     if (currentValue === newValue) {
         return false;
     }

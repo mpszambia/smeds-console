@@ -7,8 +7,10 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.RetailTransactionType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -27,8 +29,15 @@
     Statement statement = null;
     ResultSet resultSet = null;
 
+    Contract contract = (Contract) session.getAttribute(Contract.class.getName());
+
+    System.out.println("contract.toXML() ==> " + contract.toXML());
+
+    ServicesType contractType = contract.getContractType();
+    String transactionsQuery = null;
+
     // define variables from incoming columnValuesArray
-    Long contractId = Long.valueOf(request.getParameter("contractId"));
+    Long contractId = contract.getContractId();
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -41,24 +50,43 @@
 
     GlobalTransactionStatus lineStatus = null;
     String deliveryType = null;
+    String typeColumnName = "saleType";
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String transactionsQuery =
-                "SELECT tt.*,rti.quantity,rti.status AS lineStatus, l.locationName,u.firstName as ufirst, u.lastName as ulast, contractNumber , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
-                        " FROM retail_transactions tt " +
-                        " JOIN retail_transaction_items rti " +
-                        " ON tt.transactionId = rti.transactionId  " +
-                        " LEFT JOIN  beneficiaries b " +
-                        " ON b.beneficiaryId = tt.payeeId " +
-                        " LEFT JOIN  users u " +
-                        " ON u.userId = tt.createdBy " +
-                        " LEFT JOIN  contracts s " +
-                        " ON s.contractId = rti.contractId " +
-                        " LEFT JOIN  locations l " +
-                        " ON l.locationId = tt.locationId " +
-                        " WHERE rti.contractId = '" + contractId + "'" +
-                        " AND rti.transactionId = tt.transactionId ";
+        if(contractType==ServicesType.INPUT_DISTRIBUTION||contractType==ServicesType.INPUT_SUPPLY) {
+            transactionsQuery =
+                    "SELECT tt.*,rti.quantity,rti.status AS lineStatus, l.locationName,u.firstName as ufirst, u.lastName as ulast, contractNumber , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
+                            " FROM retail_transactions tt " +
+                            " JOIN retail_transaction_items rti " +
+                            " ON tt.transactionId = rti.transactionId  " +
+                            " LEFT JOIN  beneficiaries b " +
+                            " ON b.beneficiaryId = tt.payeeId " +
+                            " LEFT JOIN  users u " +
+                            " ON u.userId = tt.createdBy " +
+                            " LEFT JOIN  contracts s " +
+                            " ON s.contractId = rti.contractId " +
+                            " LEFT JOIN  locations l " +
+                            " ON l.locationId = tt.locationId " +
+                            " WHERE rti.contractId = '" + contractId + "'" +
+                            " AND rti.transactionId = tt.transactionId ";
+
+            typeColumnName = "saleType";
+        }else if(contractType==ServicesType.COMMODITY_PURCHASING||contractType==ServicesType.COMMODITY_SUPPLY) {
+            transactionsQuery =
+                    "SELECT cp.terminalId, cp.qtyReceived as quantity, cp.createdBy, cp.creationTime, cp.transactionType, cp.purchaseId as transactionId, cp.valid AS lineStatus,l.locationName, cp.purchaseNumber as receiptNumber,  u.firstName as ufirst, u.lastName as ulast, contractNumber , IFNULL(b.firstName,'-') as firstName, IFNULL(b.lastName,'') as lastName " +
+                            " FROM commodity_purchases cp " +
+                            " LEFT JOIN  beneficiaries b " +
+                            " ON b.beneficiaryId = cp.deliveredBy " +
+                            " LEFT JOIN  users u " +
+                            " ON u.userId = cp.createdBy " +
+                            " LEFT JOIN  contracts s " +
+                            " ON s.contractId = cp.contractId " +
+                            " LEFT JOIN  locations l " +
+                            " ON l.locationId = cp.deliveredTo " +
+                            " WHERE cp.contractId = '" + contractId + "'";
+            typeColumnName = "transactionType";
+        }
         String userConstraint = "";
         transactionsQuery += userConstraint;
 
@@ -104,14 +132,17 @@
             locationName = resultSet.getString("locationName");
             terminalId = resultSet.getString("terminalId");
 
-            contractNumber = resultSet.getString("contractNumber");
-            first = resultSet.getString("firstName");
-            last = resultSet.getString("lastName");
 
-            retailTransactionType = RetailTransactionType.resolve(resultSet.getString("saleType"));
+            retailTransactionType = RetailTransactionType.resolve(resultSet.getString(typeColumnName));
             quantity = resultSet.getInt("quantity");
             ufirst = resultSet.getString("ufirst");
+            if(ufirst==null){
+                ufirst = "-";
+            }
             ulast = resultSet.getString("ulast");
+            if(ulast==null){
+                ulast = "-";
+            }
             lineStatus = GlobalTransactionStatus.resolve(resultSet.getString("lineStatus"));
             receiptDate = new DateTime(resultSet.getTimestamp("creationTime"));
             if (lineStatus == GlobalTransactionStatus.PROCESSED) {

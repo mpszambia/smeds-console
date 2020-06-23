@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.LocationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.Town" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
 <%@ page import="java.util.Objects" %>
@@ -13,6 +14,7 @@
 <%
 
     String output = "-4|Unknown error.";
+    User user = (User) session.getAttribute(User.SessionAttributeName);
 
     try {
 
@@ -85,6 +87,12 @@
                 locationResource.update(location);
                 location = locationResource.getLocation(locationId).getPayload();
                 updateValue = String.valueOf(location.isActive());
+                updated = true;
+            }else if(Objects.equals(fieldName, "payPoint")) {
+                 Boolean status =  Boolean.parseBoolean(fieldValue);
+                locationResource.update(location);
+                updated = locationResource.setPayPointStatus(locationId,status,user.getUserId()).getPayload();
+                updateValue = String.valueOf(updated);
                 updated = true;
             }
             if(updated) {

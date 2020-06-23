@@ -1,4 +1,4 @@
-<%--
+<%@ page import="com.ads.agropay.persistence.views.Contract" %><%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
   Date: Jul 22, 2010
@@ -8,6 +8,10 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
+<%
+    Contract contract = (Contract) session.getAttribute(Contract.class.getName());
+    pageContext.setAttribute("contract",contract);
+%>
 
 <html>
 <head><title>Simple jsp page</title></head>
@@ -57,7 +61,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridData = '<c:url value="sub_retail_transactions_grid_data.jsp?contractId=${param.contractId}"/>';
+    var contractTransactionsData = '<c:url value="sub_contract_transactions_grid_data.jsp"/>';
     var columnGrouping = 2;
 
     function setupLayout() {
@@ -74,16 +78,16 @@
         dhxContractTransactionsDataGridView.setSkin("dhx_skyblue");
         dhxContractTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
         dhxContractTransactionsDataGridView.setColSorting("na,str,str,str,str,int,str,date");
-        dhxContractTransactionsDataGridView.setInitWidths("20,100,180,100,60,40,80,*");
-        dhxContractTransactionsDataGridView.setColAlign("left,left,left,left,left,left,right,right");
+        dhxContractTransactionsDataGridView.setInitWidths("20,100,110,100,60,40,80,*");
+        dhxContractTransactionsDataGridView.setColAlign("left,left,left,left,left,left,right,left");
         dhxContractTransactionsDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxContractTransactionsDataGridView.attachEvent("onXLE", dataLoadingEnded);
         dhxContractTransactionsDataGridView.init();
-        dhxContractTransactionsDataGridView.loadXML(gridData);
+        dhxContractTransactionsDataGridView.loadXML(contractTransactionsData);
 
-        dhxContractTransactionsDataGridView.customGroupFormat = function (text, count) {
+    /*   dhxContractTransactionsDataGridView.customGroupFormat = function (text, count) {
             return text + ", volume sold = " + dhxContractTransactionsDataGridView.groupStat(text, 5, "stat_total")
-        };
+        };*/
 
     }
 
@@ -91,7 +95,7 @@
         if (dhxContractTransactionsDataGridView) {
             dhxContractTransactionsDataGridView.clearAll();
         }
-        dhxContractTransactionsDataGridView.loadXML(gridData);
+        dhxContractTransactionsDataGridView.loadXML(contractTransactionsData);
     }
 
 
@@ -102,10 +106,10 @@
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
         //dhxContractTransactionsDataGridView.groupBy(columnGrouping,["","","#title","","","#stat_total","",""]);
-        dhxContractTransactionsDataGridView.groupBy(columnGrouping);
-        if (dhxContractTransactionsDataGridView.rows() > 25) {
+        /*dhxContractTransactionsDataGridView.groupBy(columnGrouping);
+        if (dhxContractTransactionsDataGridView.rows() < 100) {
             dhxContractTransactionsDataGridView.collapseAllGroups();
-        }
+        }*/
 
     }
 
@@ -198,7 +202,7 @@
      * @param searchValue
      */
     function searchOrders(searchValue) {
-        dhxModuleLayout.cells("a").attachURL(gridData);
+        dhxModuleLayout.cells("a").attachURL(contractTransactionsData);
     }
 
     function onButtonClick(buttonId) {

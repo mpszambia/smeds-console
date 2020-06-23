@@ -275,6 +275,7 @@
         pageContext.setAttribute("organizations", organizationList);
         pageContext.setAttribute("widgetWidth", 100);
         pageContext.setAttribute("active", location.isActive() ? "Yes" : "No");
+        pageContext.setAttribute("payPoint", location.isPayPoint() ? "Yes" : "No");
         List<LocationType> types = new ArrayList<LocationType>();
         Collections.addAll(types, LocationType.values());
         boolean depot = false;
@@ -517,6 +518,34 @@
                                             size="1">
                                         <c:choose>
                                             <c:when test="${location.active}">
+                                                <option value="true" SELECTED>Yes</option>
+                                                <option value="false">No</option>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <option value="false" SELECTED>No</option>
+                                                <option value="true">Yes</option>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20px;"></td>
+                                <td style="width: 20%;"><a style="cursor:hand;"
+                                                           onclick="enableFieldEditing('locationPayPoint')"
+                                                           title="Click here to edit the location paypoint status">Is a Pay-Point:</a>
+                                </td>
+                                <td id="locationPayPointHtml">${payPoint}</td>
+                                <td>
+                                    <select style="display: none;"
+                                            onblur="saveFieldValue(this);"
+                                            onkeypress="saveFieldOnEnter(event);"
+                                            style="width:100px"
+                                            id="locationPayPoint"
+                                            name="locationPayPoint"
+                                            size="1">
+                                        <c:choose>
+                                            <c:when test="${location.payPoint}">
                                                 <option value="true" SELECTED>Yes</option>
                                                 <option value="false">No</option>
                                             </c:when>

@@ -70,7 +70,7 @@
         String contextPath = application.getContextPath();
         String img = null;
         int checked = 0;
-        out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        out.println("<rows>");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         while (resultSet.next()) {
             serviceId = resultSet.getLong("serviceId");

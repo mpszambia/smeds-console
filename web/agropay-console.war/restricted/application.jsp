@@ -196,7 +196,7 @@
                     dhxTabbar.addTab("ctmTab", "Commodity Trading Management", "200px");
                 }
                 if (${moduleCodes.contains(FSM_CODE)}) {
-                    dhxTabbar.addTab("fsmTab", "Credit Services Management", "200px");
+                    dhxTabbar.addTab("fsmTab", "Financial Services Management", "200px");
                 }
                 if (${moduleCodes.contains(SCHEME_CODE)}) {
                     dhxTabbar.addTab("somTab", "Scheme Management", "160px");

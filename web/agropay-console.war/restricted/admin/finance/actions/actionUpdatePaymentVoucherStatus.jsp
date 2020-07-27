@@ -22,10 +22,23 @@
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         PaymentVoucherResource paymentVoucherResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         String compoundId = request.getParameter("voucherId");
-        String[] values = compoundId.split("@");
-        Long voucherId = Long.valueOf(values[0]);
-        GlobalTransactionStatus currentStatus = GlobalTransactionStatus.resolve(values[1]);
-        if(currentStatus == GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT){
+        String status = null;
+        Long voucherId = null;
+        GlobalTransactionStatus currentStatus = null;
+        if(compoundId.contains("@")) {
+            String[] values = compoundId.split("@");
+            voucherId = Long.valueOf(values[0]);
+            status = values[1];
+            currentStatus = GlobalTransactionStatus.resolve(status);
+        }else{
+            voucherId = Long.valueOf(compoundId);
+            currentStatus = GlobalTransactionStatus.VOUCHERED;
+        }
+
+        if(currentStatus == GlobalTransactionStatus.VOUCHERED){
+            //we need to approve it
+            restResponse = paymentVoucherResource.approve(voucherId,currentUser.getUserId());
+        }else if(currentStatus == GlobalTransactionStatus.VOUCHER_PENDING_PAYMENT){
             //we need to move it into the next phase
             restResponse = paymentVoucherResource.pay(voucherId,currentUser.getUserId());
         }else if(currentStatus == GlobalTransactionStatus.PAYMENT_INITIATED){

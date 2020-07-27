@@ -16,7 +16,7 @@
 
 <util:noCache/>
 <%
-    boolean isPendingReview = false;
+    boolean isPendingApproval = false;
     boolean isPendingAuthorization = false;
     boolean isAuthorized = false;
     boolean isSubmittedForPayment = false;
@@ -25,8 +25,8 @@
         long scheduleId = Long.valueOf(request.getParameter("scheduleId"));
         BankPaymentSchedule bankPaymentSchedule = ConsoleApplicationCore.getInstance().getBankPaymentScheduleResource().getById(scheduleId).getPayload();
         pageContext.setAttribute("bankPaymentSchedule", bankPaymentSchedule);
-        isPendingReview = bankPaymentSchedule.isPendingReview();
-        System.out.println("isPendingReview = " + isPendingReview);
+        isPendingApproval = bankPaymentSchedule.isPendingApproval();
+        System.out.println("isPendingApproval = " + isPendingApproval);
         isPendingAuthorization = bankPaymentSchedule.isPendingApproval();
         System.out.println("isPendingAuthorization = " + isPendingAuthorization);
         isAuthorized = bankPaymentSchedule.isApproved();
@@ -39,7 +39,7 @@
     }
 
     pageContext.setAttribute("currentUser", currentUser);
-    pageContext.setAttribute("isPendingReview", isPendingReview);
+    pageContext.setAttribute("isPendingApproval", isPendingApproval);
     pageContext.setAttribute("isPendingAuthorization", isPendingAuthorization);
     pageContext.setAttribute("isAuthorized", isAuthorized);
     pageContext.setAttribute("isSubmittedForPayment", isSubmittedForPayment);

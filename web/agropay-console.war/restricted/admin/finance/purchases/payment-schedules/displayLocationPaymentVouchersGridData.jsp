@@ -7,8 +7,8 @@
 --%>
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.Scheme" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.GlobalTransactionStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.PaymentVoucherType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -26,34 +26,34 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
-    Scheme scheme  = (Scheme) session.getAttribute(Scheme.class.getName());
-    long schemeId = scheme.getSchemeId();
-
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
     }
 
+    String locationId = request.getParameter("locationId");
+    String status = request.getParameter("status");
     String count = request.getParameter("count");
     if (count == null) {
         count = "100";
     }
 
-    String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
-                "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
-                        " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
+                "select pv.voucherId,pv.voucherCode, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, pv.paymentStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
+                        " FROM payment_vouchers pv, commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
-                        " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
+                        " AND pv.parentTransactionId = cp.purchaseId " +
+                        " AND pv.voucherType = '"+PaymentVoucherType.COMMODITY_PAYMENT_VOUCHER.getType()+"' "+
                         " AND cp.deliveredTo = l.locationId " +
                         " AND l.townId = t.townId " +
-                        " AND cp.schemeId = " +schemeId+
                         " AND t.districtId = d.districtId " +
                         " AND cp.purchasingOrganizationId = o.organizationId " +
+                        " AND cp.deliveredTo =  " +locationId+
+                        " AND pv.paymentStatus =  '"+status+"'"+
                         " AND cp.deliveredBy = b.beneficiaryId";
         String userConstraint = "";
         purchasesQuery += userConstraint;
@@ -78,69 +78,62 @@
             resultSet.close();
         }
         //add order by
-        purchasesQuery += " ORDER BY purchaseId DESC  ";
+        purchasesQuery += " ORDER BY locationName ASC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(purchasesQuery);
 
-        long purchaseId = 0;
+
+        long voucherId = 0;
         double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
-        String purchaseNumber, organizationName,commodityName, satellite, districtName, nrc, beneficiaryName;
-        CommodityPurchaseStatus purchaseStatus = null;
+        String purchaseNumber, organizationName,commodityName, satellite, voucherCode, nrc, beneficiaryName;
+        GlobalTransactionStatus paymentStatus = null;
         Timestamp receiptDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
-            purchaseId = resultSet.getLong("purchaseId");
+            voucherId = resultSet.getLong("voucherId");
             qty = resultSet.getDouble("qtyReceived");
-            cyclePurchaseTotal = resultSet.getDouble("cyclePurchaseTotal");
+            voucherCode = resultSet.getString("voucherCode");
             dailyPurchaseTotal = resultSet.getDouble("dailyPurchaseTotal");
             commodityName = resultSet.getString("commodityName");
             uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
             satellite = resultSet.getString("locationName");
-            districtName = resultSet.getString("districtName");
-            organizationName = resultSet.getString("organizationName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
             purchaseNumber = resultSet.getString("purchaseNumber");
-            purchaseStatus = CommodityPurchaseStatus.resolve(resultSet.getString("purchaseStatus").trim());
+            paymentStatus = GlobalTransactionStatus.resolve(resultSet.getString("paymentStatus").trim());
             receiptDate = resultSet.getTimestamp("creationTime");
 
-            if (purchaseStatus==CommodityPurchaseStatus.PAID) {
+            if (paymentStatus==GlobalTransactionStatus.VOUCHER_APPROVED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + purchaseId + "'>");
+            out.println("<row id='" + voucherId + "@"+paymentStatus.getStatus()+"'>");
             out.println("<cell>");
             out.println(img);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(voucherCode);
             out.println("</cell>");
             out.println("<cell>");
             out.println(purchaseNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(organizationName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(purchaseStatus.getReadableValue());
+            out.println(paymentStatus.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(commodityName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty,true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(dailyPurchaseTotal,true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(cyclePurchaseTotal,true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(satellite);
@@ -154,6 +147,7 @@
             out.println("<cell>");
             out.println(dateFormat.format(receiptDate));
             out.println("</cell>");
+            out.println("<cell>"+0+"</cell>");
             out.println("</row>");
             number++;
         }

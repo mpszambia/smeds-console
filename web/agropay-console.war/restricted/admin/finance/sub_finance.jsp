@@ -83,8 +83,9 @@
     var  applicationLayout, dashboardCell,
         paymentProcessingCell, fundsManagementCell, beneficiariesCell, purchasesCell,deliveryNotesTabCell;
 
-    var paymentsTab = "paymentsTab";
-    var purchasesTab = "purchasesTab";
+    var inputSalesPaymentsTab = "salesPaymentsTab";
+    var purchasePaymentsTab = "purchasePaymentsTab";
+    var commodityPurchasesTab = "commodityPurchasesTab";
     var deliveryNotesTab = "deliveryNotesTab";
     var deliveryInvoicesTab = "deliveryInvoicesTab";
     var inputSalesTab = "inputSalesTab";
@@ -113,29 +114,29 @@
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
         //dhxTabbar.addTab(dashboardTab, "Finance Dashboard", "200px");
-        //dhxTabbar.addTab(purchasesTab, "Commodity Purchases", "200px");
+        dhxTabbar.addTab(commodityPurchasesTab, "Commodity Purchases", "200px");
         dhxTabbar.addTab(deliveryNotesTab, "Delivery Notes", "200px");
         dhxTabbar.addTab(deliveryInvoicesTab, "Delivery Invoices", "200px");
         //dhxTabbar.addTab(inputSalesTab, "Input Sales", "200px");
-        dhxTabbar.addTab(paymentsTab, "Payment Processing", "200px");
+        dhxTabbar.addTab(inputSalesPaymentsTab, "Input Sales", "200px");
         //dhxTabbar.addTab(beneficiariesTab, "Registered Farmers", "200px");
 
         //setUpDashboardTab(dashboardTab, dhxTabbar);
-        //setUpPurchasesTab(purchasesTab, dhxTabbar);
+        setUpPurchasesTab(commodityPurchasesTab, dhxTabbar);
         setUpDeliveryNotesTab(deliveryNotesTab, dhxTabbar);
         setUpDeliveryInvoicesTab(deliveryInvoicesTab, dhxTabbar);
         //setupInputSalesTab(inputSalesTab, dhxTabbar);
         //setUpBeneficiariesTab(beneficiariesTab, dhxTabbar);
-        setUpPaymentsTab(paymentsTab, dhxTabbar);
+        setUpPaymentsTab(inputSalesPaymentsTab, dhxTabbar);
 
         /*run the following code to make the tabs look good*/
         //dhxTabbar.setTabActive(dashboardTab);
-        //dhxTabbar.setTabActive(purchasesTab);
+        dhxTabbar.setTabActive(commodityPurchasesTab);
         //dhxTabbar.setTabActive(inputSalesTab);
         dhxTabbar.setTabActive(deliveryNotesTab);
         dhxTabbar.setTabActive(deliveryInvoicesTab);
         //dhxTabbar.setTabActive(beneficiariesTab);
-        dhxTabbar.setTabActive(paymentsTab);
+        dhxTabbar.setTabActive(inputSalesPaymentsTab);
         setActiveTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
 
@@ -205,10 +206,10 @@
         var activeTab = '${cookie.LastViewedAdminFinanceTab.value}';
 
         if (activeTab) {
-            if (activeTab.indexOf(paymentsTab) > -1) {
-                tabbar.setTabActive(paymentsTab);
-            } else if (activeTab.indexOf(purchasesTab) > -1) {
-                tabbar.setTabActive(purchasesTab);
+            if (activeTab.indexOf(inputSalesPaymentsTab) > -1) {
+                tabbar.setTabActive(inputSalesPaymentsTab);
+            } else if (activeTab.indexOf(commodityPurchasesTab) > -1) {
+                tabbar.setTabActive(commodityPurchasesTab);
             }else if (activeTab.indexOf(deliveryNotesTab) > -1) {
                 tabbar.setTabActive(deliveryNotesTab);
             } else if (activeTab.indexOf(deliveryInvoicesTab) > -1) {

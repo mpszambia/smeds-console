@@ -42,10 +42,11 @@
 
     var dhxModuleLayout, dhxLayoutCenter;
     var dhxTabbar;
-    var dhxDashboardTab, dhxPaymentProcessingTab, dhxBeneficiariesTab, dhxFundsManagementTab, dhxPurchasesTab;
+    var dhxDashboardTab, dhxPaymentScheduleTab, dhxBeneficiariesTab, dhxFundsManagementTab, dhxPurchasesTab;
     var  applicationLayout, dashboardCell,
         paymentProcessingCell, fundsManagementCell, beneficiariesCell, purchasesCell;
-
+    var purchasesTab = "purchasesTab";
+    var paymentsTab = "paymentsTab";
     var dhxToolbar, dhxFilterToolbar;
     var dhtmlxWin;
     var searchField;
@@ -59,66 +60,35 @@
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        dhxTabbar.addTab("dashboardTab", "Finance Dashboard", "200px");
-        dhxTabbar.addTab("purchasesTab", "Commodity Purchases", "200px");
-        dhxTabbar.addTab("inputSalesTab", "Input Sales", "200px");
-        dhxTabbar.addTab("paymentsTab", "" +
-            "Payment Processing", "200px");
-        dhxTabbar.addTab("beneficiariesTab", "Registered Farmers", "200px");
+        dhxTabbar.addTab(purchasesTab, "Voucher Approvals", "200px");
+        dhxTabbar.addTab(paymentsTab, "Payment Schedule Generation", "250px");
 
-        setUpDashboardTab('dashboardTab', dhxTabbar);
-        setUpPurchasesTab('purchasesTab', dhxTabbar);
-        setupInputSalesTab('inputSalesTab', dhxTabbar);
-        setUpBeneficiariesTab('beneficiariesTab', dhxTabbar);
-        setUpPaymentsTab('paymentsTab', dhxTabbar);
+        setUpLocationPurchasesTab(purchasesTab, dhxTabbar);
+        setUpPaymentScheduleTab(paymentsTab, dhxTabbar);
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive('dashboardTab');
-        dhxTabbar.setTabActive('purchasesTab');
-        dhxTabbar.setTabActive('inputSalesTab');
-        dhxTabbar.setTabActive('beneficiariesTab');
-        dhxTabbar.setTabActive('paymentsTab');
+        dhxTabbar.setTabActive(purchasesTab);
+        dhxTabbar.setTabActive(paymentsTab);
         setActiveTab(dhxTabbar);
         dhxTabbar.attachEvent("onSelect", setActiveTabCookie);
-
-
     }
 
-    function setUpDashboardTab(name, tabbar) {
-        dhxDashboardTab = tabbar.cells(name).attachLayout("1C");
-        dashboardCell = dhxDashboardTab.cells('a');
-        dashboardCell.hideHeader();
-        dashboardCell.attachURL("<c:url value="dashboard/sub_finance_dashboard.jsp?moduleIcon=people_recipient.png"/>");
-    }
 
-    function setUpPaymentsTab(name, tabbar) {
-        dhxPaymentProcessingTab = tabbar.cells(name).attachLayout("1C");
-        paymentProcessingCell = dhxPaymentProcessingTab.cells('a');
+    function setUpPaymentScheduleTab(name, tabbar) {
+        dhxPaymentScheduleTab = tabbar.cells(name).attachLayout("1C");
+        paymentProcessingCell = dhxPaymentScheduleTab.cells('a');
         paymentProcessingCell.hideHeader();
-        paymentProcessingCell.attachURL("<c:url value="payments/sub_payments.jsp?moduleIcon=money2.gif"/>");
+        paymentProcessingCell.attachURL("<c:url value="payment-schedules/sub_payment_schedules.jsp?moduleIcon=money2.gif"/>");
 
     }
 
-    function setUpBeneficiariesTab(name, tabbar) {
-        dhxBeneficiariesTab = tabbar.cells(name).attachLayout("1C");
-        beneficiariesCell = dhxBeneficiariesTab.cells('a');
-        beneficiariesCell.hideHeader();
-        beneficiariesCell.attachURL("<c:url value="beneficiaries/sub_beneficiaries.jsp?moduleIcon=people_recipient.png"/>");
 
-    }
 
-    function setUpPurchasesTab(name, tabbar) {
+    function setUpLocationPurchasesTab(name, tabbar) {
         dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
         purchasesCell = dhxPurchasesTab.cells('a');
         purchasesCell.hideHeader();
-        purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=cashier.png"/>");
-    }
-
-    function setupInputSalesTab(name, tabbar) {
-        dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
-        purchasesCell = dhxPurchasesTab.cells('a');
-        purchasesCell.hideHeader();
-        purchasesCell.attachURL("<c:url value="input-sales/sub_input_sales.jsp?moduleIcon=cashier.png"/>");
+        purchasesCell.attachURL("<c:url value="voucher-approvals/sub_voucher_approvals.jsp?moduleIcon=cashier.png"/>");
     }
 
     function setUpFundsManagementTab(name, tabbar) {
@@ -132,19 +102,15 @@
         //now let's see what the user was looking at last before we set the active
         var activeTab = '${cookie.LastViewedFinanceTab.value}';
         if (activeTab) {
-            if (activeTab.indexOf('paymentsTab') > -1) {
-                tabbar.setTabActive('paymentsTab');
-            } else if (activeTab.indexOf('purchasesTab') > -1) {
-                tabbar.setTabActive('purchasesTab');
-            } else if (activeTab.indexOf('inputSalesTab') > -1) {
-                tabbar.setTabActive('inputSalesTab');
-            } else if (activeTab.indexOf('beneficiariesTab') > -1) {
-                tabbar.setTabActive('beneficiariesTab');
+            if (activeTab.indexOf(paymentsTab) > -1) {
+                tabbar.setTabActive(paymentsTab);
+            } else if (activeTab.indexOf(purchasesTab) > -1) {
+                tabbar.setTabActive(purchasesTab);
             } else {
-                tabbar.setTabActive('dashboardTab');
+                tabbar.setTabActive(purchasesTab);
             }
         } else {
-            tabbar.setTabActive('dashboardTab');
+            tabbar.setTabActive(purchasesTab);
         }
         return true;
     }
@@ -173,17 +139,14 @@
 
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
+        setupTabBar(dhxModuleLayout);
+        /*dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
         loadSubOrderGrid();
-        return true;
+        return true;*/
     }
 
     function setupModuleContentPane(layout) {
@@ -218,10 +181,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -241,10 +204,10 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-       /* toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
-                "agropay_receipt_add.png");
-        toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
+        /* toolbar.addSeparator("sep", 7);
+         toolbar.addButton('btnCreateReceipt', 8, "&nbsp;Create New Receipt", "agropay_receipt_add.png",
+                 "agropay_receipt_add.png");
+         toolbar.setItemToolTip('btnCreateReceipt', 'Create a Produce Receipt');*/
 
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
@@ -262,7 +225,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }

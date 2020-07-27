@@ -40,7 +40,7 @@
         }
 
         Long createdBy = currentUser.getUserId();
-        RestResponse<Boolean> approvalResponse = bankConfirmationListResource.approve(voucherId,createdBy);
+        RestResponse<Boolean> approvalResponse = bankConfirmationListResource.approvePendingPayment(voucherId,createdBy);
         if (approvalResponse.isSuccess()) {
             output = "0|Success";
             session.setAttribute(RetailTransaction.class.getName(),new ArrayList<RetailTransaction>());

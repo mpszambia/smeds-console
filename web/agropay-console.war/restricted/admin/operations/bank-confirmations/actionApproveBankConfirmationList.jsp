@@ -20,7 +20,7 @@
         Long bclId = Long.valueOf(request.getParameter("bclId"));
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         PaymentVoucherResource bankConfirmationListResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
-        RestResponse<Long> restResponse = bankConfirmationListResource.approve(bclId, currentUser.getUserId());
+        RestResponse<Long> restResponse = bankConfirmationListResource.approvePendingPayment(bclId, currentUser.getUserId());
         if (restResponse.isSuccess()) {
             output = "0|" + restResponse.getMessage();
         }

@@ -62,7 +62,7 @@ public class ConsoleApplicationCore {
     private OrganizationResource organizationResource;
     private StockMovementResource stockMovementResource;
     private ContractResource contractResource;
-    private BankPaymentScheduleResource bankPaymentScheduleResource;
+    private PaymentScheduleResource paymentScheduleResource;
     private ProduceReceiptPaymentResource produceReceiptPaymentResource;
     private SchemeResource schemeResource;
     private InputsResource inputsResource;
@@ -141,7 +141,7 @@ public class ConsoleApplicationCore {
         organizationResource = AgropayPersistenceClientFactory.getInstance().create(OrganizationResource.class, url);
         stockMovementResource = AgropayPersistenceClientFactory.getInstance().create(StockMovementResource.class, url);
         contractResource = AgropayPersistenceClientFactory.getInstance().create(ContractResource.class, url);
-        bankPaymentScheduleResource = AgropayPersistenceClientFactory.getInstance().create(BankPaymentScheduleResource.class, url);
+        paymentScheduleResource = AgropayPersistenceClientFactory.getInstance().create(PaymentScheduleResource.class, url);
         produceReceiptPaymentResource = AgropayPersistenceClientFactory.getInstance().create(ProduceReceiptPaymentResource.class, url);
         schemeResource = AgropayPersistenceClientFactory.getInstance().create(SchemeResource.class, url);
         inputsResource = AgropayPersistenceClientFactory.getInstance().create(InputsResource.class, url);
@@ -270,8 +270,8 @@ public class ConsoleApplicationCore {
         return produceReceiptPaymentResource;
     }
 
-    public BankPaymentScheduleResource getBankPaymentScheduleResource() {
-        return bankPaymentScheduleResource;
+    public PaymentScheduleResource getBankPaymentScheduleResource() {
+        return paymentScheduleResource;
     }
 
     public ContractResource getContractResource() {

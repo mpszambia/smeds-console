@@ -43,7 +43,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery =
-                "select pv.voucherId,pv.voucherCode, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, pv.paymentStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
+                "select pv.voucherId,pv.voucherCode,paymentScheduleId, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cropValue,cp.cyclePurchaseTotal, pv.paymentStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName, cp.creationTime " +
                         " FROM payment_vouchers pv, commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
                         " AND pv.parentTransactionId = cp.purchaseId " +
@@ -84,9 +84,9 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(purchasesQuery);
 
-
-        long voucherId = 0;
-        double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0;
+        int checked = 0;
+        long voucherId = 0,paymentScheduleId = 0;
+        double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0,cropValue=0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
         String purchaseNumber, organizationName,commodityName, satellite, voucherCode, nrc, beneficiaryName;
@@ -101,6 +101,13 @@
             qty = resultSet.getDouble("qtyReceived");
             voucherCode = resultSet.getString("voucherCode");
             dailyPurchaseTotal = resultSet.getDouble("dailyPurchaseTotal");
+            cropValue = resultSet.getDouble("cropValue");
+            paymentScheduleId = resultSet.getLong("paymentScheduleId");
+            if(paymentScheduleId>0){
+                checked = 1;
+            }else{
+                checked = 0;
+            }
             commodityName = resultSet.getString("commodityName");
             uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
             satellite = resultSet.getString("locationName");
@@ -116,14 +123,14 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
-            out.println("<row id='" + voucherId + "@"+paymentStatus.getStatus()+"'>");
+            out.println("<row id='" + voucherId +"'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
             out.println(voucherCode);
             out.println("</cell>");
-            out.println("<cell>"+0+"</cell>");
+            out.println("<cell>"+checked+"</cell>");
             out.println("<cell>");
             out.println(purchaseNumber);
             out.println("</cell>");
@@ -134,7 +141,7 @@
             out.println(commodityName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty,true));
+            out.println(CurrencyFormatter.format(cropValue,true));
             out.println("</cell>");
             out.println("<cell>");
             out.println(satellite);

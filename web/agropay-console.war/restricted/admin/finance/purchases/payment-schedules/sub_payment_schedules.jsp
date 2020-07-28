@@ -90,13 +90,16 @@
         var stateMap;
         var purchasingLocationsDataUrl = "<c:url value="sub_list_buyer_locations_data.jsp"/>?searching=false";
         var displayLocationPaymentVouchersGridDataUrl = '<c:url value="sub_list_payment_vouchers_data.jsp"/>';
-        var locationPaymentSchedulesDataUrl = '<c:url value="displayRetailTransactionsListItemsGridData.jsp"/>';
+        var locationPaymentSchedulesDataUrl = '<c:url value="sub_list_location_payment_schedules_data.jsp"/>';
         var farmerTransactionDataUrl = '<c:url value="displayFarmerTransactionsGridData.jsp"/>';
         var groupByLocation = 3;
 
         var cashTab = "cashTab";
         var agroCashTab = "agroCashTab";
         var schemeTab = "schemeTab";
+
+        var selectedLocationId;
+        var selectedPaymentScheduleId;
 
         function setupLayout() {
 
@@ -123,7 +126,7 @@
             setupApprovedVoucherSelectionGrid();
             dhxLocationVouchersLayout.cells(currentLocationScheduleCell).setText("Current Payment Schedule");
             dhxCurrentPaymentScheduleTransactionsDataGridView = dhxLocationVouchersLayout.cells(currentLocationScheduleCell).attachGrid();
-            //setupSchemeTransactionLineItemsGrid();
+            setupLocationPaymentSchedulesGrid();
             dhxLocationVouchersLayout.cells(existingLocationSchedulesCell).setText("Location Payment Schedules");
             var width = screen.availWidth*0.35;
             dhxLocationVouchersLayout.cells(existingLocationSchedulesCell).setWidth(width);
@@ -159,41 +162,49 @@
 */
         function setupApprovedVoucherSelectionGrid() {
         dhxLocationApprovedVouchersGrid.preventIECaching(true);
-        dhxLocationApprovedVouchersGrid.setHeader("&nbsp;,Voucher #,Approve,Transaction #.,Status,Product,Qty,Location,Farmer, NRC, Date & Time");
+        dhxLocationApprovedVouchersGrid.setHeader("&nbsp;,Voucher #,Add,Transaction #.,Status,Product,Amt,Location,Farmer, NRC, Date & Time");
         dhxLocationApprovedVouchersGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxLocationApprovedVouchersGrid.setSkin("dhx_skyblue");
         dhxLocationApprovedVouchersGrid.setColTypes("img,ro,ch,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxLocationApprovedVouchersGrid.setColSorting("na,str,str,str,str,str,int,int,int,str,date");
-        dhxLocationApprovedVouchersGrid.setInitWidths("20,140,90,110,120,100,80,150,180,80,120");
+        dhxLocationApprovedVouchersGrid.setInitWidths("20,140,40,110,120,100,80,150,180,80,120");
         dhxLocationApprovedVouchersGrid.setColAlign("left,left,center,left,left,left,right,left,left,left,left");
         dhxLocationApprovedVouchersGrid.enableMultiline(true);
 
         dhxLocationApprovedVouchersGrid.init();
-        dhxLocationApprovedVouchersGrid.attachEvent("onCheck", updatePaymentVoucherStatus);
-        //dhxLocationApprovedVouchersGrid.attachEvent("onRowSelect", doOnRowSelected);
+        dhxLocationApprovedVouchersGrid.attachEvent("onCheck", addToSchedule);
+        dhxLocationApprovedVouchersGrid.attachEvent("onRowSelect", deselectRow);
         dhxLocationApprovedVouchersGrid.attachEvent("onXLS", dataLoadingStarted);
         dhxLocationApprovedVouchersGrid.attachEvent("onXLE", dataLoadingEnded);
         }
 
-        function updateVoucherStatus(rId,cInd,state){
-            updatePaymentVoucherStatus(rId,state);
+        function deselectRow(rowId,cellId){
+            dhxLocationApprovedVouchersGrid.clearSelection();
         }
 
-        function updatePaymentVoucherStatus(voucherId,state){
-            dhxLayoutCenter.cells("a").progressOn();
-            var url = "<c:url value="../../actions/actionUpdatePaymentVoucherStatus.jsp"/>?voucherId="+voucherId;
+        function addToSchedule(rId,cInd,state){
+            addPaymentVoucherToPaymentSchedule(rId,state);
+        }
+
+        function addPaymentVoucherToPaymentSchedule(voucherId,state){
+            dhxLayoutCenter.cells(currentLocationScheduleCell).progressOn();
+            if(selectedPaymentScheduleId===null||selectedPaymentScheduleId===''){
+                alert("Please select an existing Payment Schedule to add this Voucher to.");
+                return false;
+            }
+            var url = "<c:url value="../../actions/actionAddPaymentVoucherToPaymentSchedule.jsp"/>?voucherId="+voucherId+"&scheduleId="+selectedPaymentScheduleId+"&state="+state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
                 if (ajaxRequest.readyState === 4) {
-                    dhxLayoutCenter.cells("a").progressOff();
+                    dhxLayoutCenter.cells(currentLocationScheduleCell).progressOff();
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
                         if (code === '0') {
-                            loadVouchersGrid('');
+                            refreshPaymentSchedulesGrid();
                         }else{
                             //not successful with update, notify user
                             alert(resultList[1]);
@@ -205,20 +216,30 @@
             ajaxRequest.send(null);
         }
 
-        function setupSchemeTransactionLineItemsGrid() {
+        function setupLocationPaymentSchedulesGrid() {
             dhxCurrentPaymentScheduleTransactionsDataGridView.preventIECaching(true);
-            dhxCurrentPaymentScheduleTransactionsDataGridView.setHeader("&nbsp;,Product,Vendor,Qty,Price,Total");
+            dhxCurrentPaymentScheduleTransactionsDataGridView.setHeader("&nbsp;,Schedule Code,Type,Count,Total");
             dhxCurrentPaymentScheduleTransactionsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxCurrentPaymentScheduleTransactionsDataGridView.setSkin("dhx_skyblue");
-            dhxCurrentPaymentScheduleTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
-            dhxCurrentPaymentScheduleTransactionsDataGridView.setColSorting("na,str,str,str,int,int");
-            dhxCurrentPaymentScheduleTransactionsDataGridView.setInitWidths("20,200,250,50,80,80");
-            dhxCurrentPaymentScheduleTransactionsDataGridView.setColAlign("left,left,left,center,center,center");
+            dhxCurrentPaymentScheduleTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro");
+            dhxCurrentPaymentScheduleTransactionsDataGridView.setColSorting("na,str,str,str,int");
+            dhxCurrentPaymentScheduleTransactionsDataGridView.setInitWidths("20,200,250,50,80");
+            dhxCurrentPaymentScheduleTransactionsDataGridView.setColAlign("left,left,left,center,center");
             dhxCurrentPaymentScheduleTransactionsDataGridView.enableAlterCss("even","uneven");
             dhxCurrentPaymentScheduleTransactionsDataGridView.init();
-            dhxCurrentPaymentScheduleTransactionsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
-            dhxCurrentPaymentScheduleTransactionsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+            dhxCurrentPaymentScheduleTransactionsDataGridView.attachEvent("onRowSelect", setSelectedPaymentSchedule);
+            dhxCurrentPaymentScheduleTransactionsDataGridView.attachEvent("onXLE", selectCurrentPaymentSchedule);
 
+        }
+
+        function selectCurrentPaymentSchedule(){
+            if(selectedPaymentScheduleId) {
+                dhxCurrentPaymentScheduleTransactionsDataGridView.selectRowById(selectedPaymentScheduleId);
+            }
+        }
+
+        function setSelectedPaymentSchedule(rowId, cellId){
+            selectedPaymentScheduleId = rowId;
         }
 
         function setupSchemeFarmerTransactionsGrid() {
@@ -303,18 +324,19 @@
                 /*searchValue = '';
                 dhxModuleToolbar.setValue('searchText', '');*/
                 refreshVoucherLocationsGrid();
+                refreshPaymentSchedulesGrid();
             }else if(buttonId === 'btnVoucher'){
-
+                createNewPaymentSchedule(selectedLocationId);
             }
         }
 
         function createNewPaymentSchedule(locationId){
-            if(locationId===null){
+            if(locationId===null||locationId===''){
                 alert("Please select a location to generate the payment schedule for.");
                 return false;
             }
             dhxLayoutCenter.cells("a").progressOn();
-            var url = "<c:url value="../../actions/actionCreateLocationPaymentSchedule.jsp"/>?locationId="+locationId;
+            var url = "<c:url value="../../actions/actionCreateLocationCommodityPaymentSchedule.jsp"/>?locationId="+locationId;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function() {
@@ -343,6 +365,7 @@
             if (dhxLocationVouchersGrid) {
                 dhxLocationVouchersGrid.clearAndLoad(url);
             }
+            refreshPaymentSchedulesGrid();
         }
 
         function refreshVoucherLocationsGrid(){
@@ -350,7 +373,14 @@
         }
 
         function refreshPaymentSchedulesGrid(){
-            dhxCurrentPaymentScheduleTransactionsDataGridView.clearAndLoad(locationPaymentSchedulesDataUrl);
+            var url = "";
+            if(selectedLocationId) {
+                url = locationPaymentSchedulesDataUrl + "?locationId=" + selectedLocationId;
+                dhxCurrentPaymentScheduleTransactionsDataGridView.clearAndLoad(url);
+
+            }else{
+                dhxCurrentPaymentScheduleTransactionsDataGridView.clearAll();
+            }
         }
 
         function moduleProgressOn() {
@@ -366,7 +396,6 @@
         function setupVoucherLocationsGrid() {
             searchValue = "${searchValue}";
             var qString;
-
             if (searchValue === "") {
                 qString = purchasingLocationsDataUrl;
             }else {
@@ -394,12 +423,14 @@
         function displayLocationPaymentVouchers(rowId, cellId) {
             var res = rowId.split("@");
             var locationId = res[0];
+            selectedLocationId = locationId;
             var locationName = res[1];
             var queryUrl = displayLocationPaymentVouchersGridDataUrl+"?locationId="+locationId+"&status=${globalTransactionStatus.status}";
             dhxLocationApprovedVouchersGrid.clearAndLoad(queryUrl);
             dhxLocationVouchersLayout.cells(transactionsCell).setText(locationName+" Approved Payment Vouchers");
             dhxLocationVouchersLayout.cells(currentLocationScheduleCell).setText(locationName+" Open Payment Schedule");
             dhxLocationVouchersLayout.cells(existingLocationSchedulesCell).setText(locationName+" Payment Schedule History");
+            refreshPaymentSchedulesGrid();
         }
 
 

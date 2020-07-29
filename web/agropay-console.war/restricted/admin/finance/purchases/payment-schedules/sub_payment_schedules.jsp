@@ -223,7 +223,7 @@
             dhxCurrentPaymentScheduleTransactionsDataGridView.setSkin("dhx_skyblue");
             dhxCurrentPaymentScheduleTransactionsDataGridView.setColTypes("img,ro,ro,ro,ro");
             dhxCurrentPaymentScheduleTransactionsDataGridView.setColSorting("na,str,str,str,int");
-            dhxCurrentPaymentScheduleTransactionsDataGridView.setInitWidths("20,200,250,50,80");
+            dhxCurrentPaymentScheduleTransactionsDataGridView.setInitWidths("20,110,180,50,80");
             dhxCurrentPaymentScheduleTransactionsDataGridView.setColAlign("left,left,left,center,center");
             dhxCurrentPaymentScheduleTransactionsDataGridView.enableAlterCss("even","uneven");
             dhxCurrentPaymentScheduleTransactionsDataGridView.init();

@@ -64,7 +64,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;New Stock Transfer Request</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;Commodity Stock Transfer Request</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>
@@ -78,14 +78,14 @@
                                 <tr>
 
                                     <td width="20%" align="right">
-                                        <label for="commodityId">Product:<em><font
+                                        <label for="commodityId">Commodity:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <sql:query var="productResultSet">
                                         SELECT commodityName, commodityId FROM commodities order by commodityName
                                     </sql:query>
                                     <td width="40%">
-                                        <select onchange="loadCommodityAvailability(this);" id="commodityId" name="commodityId" size="1" tabindex="2">
+                                        <select onchange="loadCommodityAtSourceLocations(this);" id="commodityId" name="commodityId" size="1" tabindex="2">
                                             <option value="" selected></option>
                                             <c:forEach items="${productResultSet.rows}" var="productsData">
                                                 <option
@@ -99,7 +99,7 @@
                                 </tr>
                                 <tr>
                                     <td width="20%" align="right">
-                                        <label for="transferFrom">Ship From::<em><font
+                                        <label for="transferFrom">Ship From:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
                                     <td width="40%">
@@ -169,9 +169,9 @@
 <script>
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
+        if (buttonId === 'btnCancel') {
             parent.loadModuleContext();
-        } else if (buttonId == 'btnSave') {
+        } else if (buttonId === 'btnSave') {
             submitFormAjax();
         }
     }
@@ -193,13 +193,13 @@
 
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code == 0) {
+                    if (code === 0) {
                         parent.refreshAll();
                     } else {
                         //not successful with create, notify user
@@ -250,7 +250,7 @@
     /*
      Returns all locations that have stock of this product
      */
-    function loadCommodityAvailability(field){
+    function loadCommodityAtSourceLocations(field){
 
         var commodityId = field.value;
         var commodityName = field.options[field.selectedIndex].text;
@@ -258,13 +258,14 @@
         var transferFromField = document.getElementById("transferFrom");
         removeSelectBoxOptions(transferFromField);
         var params = 'commodityId='+commodityId;
-        var url = '<c:url value="actions/retrieve_virtual_stock_data.jsp?"/>'+params;
+        var url = '<c:url value="actions/retrieve_location_available_stock_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
             if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
+                alert(response);
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
@@ -279,7 +280,7 @@
                         //now begin to populate the list
                         var opt = document.createElement('option');
                         opt.value = "";
-                        opt.innerHTML = "-Select "+commodityName+" Source-";
+                        opt.innerHTML = "-Select Source Locations-";
                         transferFromField.appendChild(opt);
                         var arrayLength = arr.length;
                         for (var i = 0; i < arrayLength; i++) {

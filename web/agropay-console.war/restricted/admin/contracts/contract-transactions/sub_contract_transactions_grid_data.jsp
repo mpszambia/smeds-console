@@ -31,7 +31,6 @@
 
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
 
-    System.out.println("contract.toXML() ==> " + contract.toXML());
 
     ServicesType contractType = contract.getContractType();
     String transactionsQuery = null;

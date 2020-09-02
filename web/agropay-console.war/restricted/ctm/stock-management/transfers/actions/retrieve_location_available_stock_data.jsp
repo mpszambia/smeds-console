@@ -29,15 +29,16 @@
     VirtualStockLevel virtualStockLevel = null;
     List<Map> jsonData = new ArrayList<Map>();
     try{
+        Long locationId = null;
         Long commodityId = Long.valueOf(request.getParameter("commodityId"));
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-       List<Location> myLocations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(currentUser.getOrganizationId()).getPayload().getValues();
+        List<Location> myLocations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(currentUser.getOrganizationId()).getPayload().getValues();
         for (Location location : myLocations) {
-            Long locationId = location.getLocationId();
+            locationId = location.getLocationId();
             virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, commodityId, ProductType.COMMODITY.getType()).getPayload();
             Map map = null;
             map = new HashMap<String, String>();
-            if (virtualStockLevel.objectValid()&& virtualStockLevel.getActualQty()>0) {
+            if (virtualStockLevel.objectValid()){
                 map.put("id", virtualStockLevel.getLocationId());
                 map.put("name", virtualStockLevel.getLocationName()+" : "+ CurrencyFormatter.format(virtualStockLevel.getActualQty(),false));
                 map.put("actualQty",virtualStockLevel.getActualQty());

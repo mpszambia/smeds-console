@@ -22,7 +22,7 @@
         PaymentVoucherResource paymentVoucherResource = ConsoleApplicationCore.getInstance().getPaymentVoucherResource();
         Long voucherId = Long.valueOf(request.getParameter("voucherId"));
         Long scheduleId = Long.valueOf(request.getParameter("scheduleId"));
-        Boolean state = Boolean.valueOf(request.getParameter("state"));
+        boolean state = Boolean.parseBoolean(request.getParameter("state"));
         if(state) {
             creationResponse = paymentVoucherResource.addPaymentVoucherToPaymentSchedule(voucherId, scheduleId, currentUser.getUserId());
         }else{

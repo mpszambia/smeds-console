@@ -46,15 +46,15 @@
                     <td valign="top" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                      width="32"
                                                      height="32"></td>
-                    <td width="100%"><b>Use to manage Shipment request for existing supply contracts.</b></td>
+                    <td width="100%"><b>Use to view complete details of a Loading Order.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows existing Shipment Requests</li>
-                            <li> Select a Shipment Request you would like to view in detail.</li>
-                            <li> Or search for a specific Shipment Request using the search dialog.</li>
+                            <li> The grid shows Transfer Requests</li>
+                            <li> Select a Transfer Request you would like to view in detail.</li>
+                            <li> Or search for a specific Transfer Request using the search dialog.</li>
                             <br><br>
                             <br><br>
                         </ul>

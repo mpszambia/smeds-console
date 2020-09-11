@@ -36,8 +36,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_loading_order_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_loading_order_grid.jsp"/>';
+    var gridUrl = '<c:url value="sub_transfers_loading_order_grid_data.jsp"/>';
 
 
     function setupLayout() {
@@ -87,7 +86,6 @@
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Loading Orders");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 
@@ -146,7 +144,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }

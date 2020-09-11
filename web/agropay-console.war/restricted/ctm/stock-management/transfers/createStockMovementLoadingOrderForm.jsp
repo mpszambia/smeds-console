@@ -2,8 +2,10 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="java.util.Date" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
@@ -40,10 +42,12 @@
         String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.URI;
         String purchaseType = ServicesType.COMMODITY_PURCHASING.getType();
         pageContext.setAttribute("stockMovementType", StockMovementType.INTER_DEPOT.getType());
+        List<ServicesTypeUOM> weightList = ServicesTypeUOM.byMeasurementType(ServicesTypeUOM.WEIGHT_KG.getTargetMeasurement());
         pageContext.setAttribute("transferCreationURL", transferCreationURL);
         pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("purchaseType", purchaseType);
         pageContext.setAttribute("time", (new Date()).getTime());
+        pageContext.setAttribute("weightList", weightList);
 
     %>
 
@@ -152,8 +156,25 @@
                                                onkeyup="showToolBarItem('btnSave');"
                                                 />
                                     </td>
+
                                     <td width="60%">
                                         <span id="volumeMessageBoard"></span>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td width="20%" align="right">
+                                        <label for="qty">UOM:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <td width="40%" align="left">
+                                        <select onchange="" id="uom" name="uom" size="1" tabindex="2">
+                                            <option value="" selected></option>
+                                            <c:forEach items="${weightList}" var="uom">
+                                                <option
+                                                        value="${uom.type}">${uom.readableValue}</option>
+                                            </c:forEach>
+                                        </select>
                                     </td>
                                 </tr>
                             </table>
@@ -181,7 +202,7 @@
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
         var a,b,c, d, e, f,g;
-        a = document.getElementById("purchaseContractId").value;
+        a = document.getElementById("uom").value;
         b = document.getElementById("transferFrom").value;
         c = document.getElementById("transferTo").value;
         d = document.getElementById("qty").value;
@@ -199,7 +220,7 @@
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
-                    if (code === 0) {
+                    if (code === '0') {
                         parent.refreshAll();
                     } else {
                         //not successful with create, notify user
@@ -265,7 +286,6 @@
             if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
-                alert(response);
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];

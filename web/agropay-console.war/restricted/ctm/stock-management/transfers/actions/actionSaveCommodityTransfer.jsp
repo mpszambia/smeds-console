@@ -18,17 +18,17 @@
     String output = "";
 
     try {
-        Long contractId = Long.valueOf(request.getParameter("a"));
+        String uom = request.getParameter("a");
         Long transferFrom = Long.valueOf(request.getParameter("b"));
         Long transferTo = Long.valueOf(request.getParameter("c"));
-        Integer volume = Integer.valueOf(request.getParameter("d"));
+        Double volume = Double.valueOf(request.getParameter("d"));
         Long commodityId = Long.valueOf(request.getParameter("e"));
         String transferType = request.getParameter("f");
         Long createdBy = Long.valueOf(request.getParameter("g"));
 
         BusinessResource businessResource = ConsoleApplicationCore.getInstance().getBusinessResource();
         RestResponse<StockMovement> restResponse = businessResource.createCommodityTransfer(commodityId,
-                transferType,transferTo,transferFrom,volume,createdBy, true,request);
+                transferType,transferTo,transferFrom,volume,uom,createdBy, true,-1L,request);
         if(restResponse.isSuccess()){
             output ="0|"+restResponse.getMessage();
         }else{

@@ -205,7 +205,6 @@
             </c:forEach>
         }
 
-
         function clearSatelliteCheckBoxes(state){
             dhxDataGridView.forEachRow(function(id){
                 var cell = dhxDataGridView.cells(id,checkBoxColumn);
@@ -215,16 +214,9 @@
             });
         }
 
-
-
-
         function reloadMe(){
             parent.displayCurrentContractForm(${param.contractId});
         }
-
-
-
-
     </script>
 
 

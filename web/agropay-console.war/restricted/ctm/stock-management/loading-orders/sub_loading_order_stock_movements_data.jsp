@@ -6,10 +6,10 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
-<%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -24,11 +24,11 @@
     response.addHeader("Pragma","no-cache");
     response.setContentType("text/xml");//this is an absolute must for Mozilla family.
 
-    Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
 
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -43,18 +43,15 @@
     String status = null;
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transfersQuery =
-                " SELECT t.stockMovementId, cm.commodityName, t.stockMovementNumber,t.stockMovementType,c.contractNumber, t.stockMovementStatus, t.qty,t.dualControlStatus, " +
-                        " lf.locationName AS transferFrom, lt.locationName AS transferTo, t.creationTime " +
-                        " FROM commodities cm, stock_movements t, locations lf, locations lt, contracts c, contract_commodities cc , commodities_catalog cct " +
-                        " WHERE lf.locationId = t.originId " +
-                        " AND  t.stockMovementType IN ('" + StockMovementType.CONTRACT_FULFILLMENT.getType()+"')"+
-                        " AND lt.locationId = t.destinationId  " +
-                        " AND c.contractId = t.contractId  " +
-                        " AND cm.commodityId = cct.commodityId " +
-                        " AND cct.commodityId = cc.commodityId " +
-                        " AND cc.contractId = c.contractId ";
+                "SELECT t.stockMovementId, t.stockMovementNumber,t.stockMovementType, t.stockMovementStatus, t.qty, " +
+                        " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
+                " FROM stock_movements t, locations lf, locations lt " +
+                " WHERE lf.locationId = t.originId " +
+                " AND t.organizationId = " +currentUser.getOrganizationId()+
+                " AND  t.dualControlStatus IN ('" + DualControlStatus.AUTHORIZATION_GRANTED.getStatus()+"','"+DualControlStatus.PROCESSED.getStatus()+"')"+
+                " AND lt.locationId = t.destinationId  ";
         String userConstraint = "";
         transfersQuery += userConstraint;
 
@@ -88,31 +85,26 @@
         long stockMovementId;
         int number = Integer.parseInt(posStart)+1;
         int qty;
-        String stockMovementNumber,contractNumber,transferFrom, transferTo,commodityName;
+        String stockMovementNumber,transferFrom, transferTo;
         DateTime date;
         String contextPath = application.getContextPath();
-        StockMovementStatus currentStatus = null;
         DualControlStatus dualControlStatus = null;
         StockMovementType stockMovementType = null;
+        StockMovementStatus currentStatus = null;
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             stockMovementId = resultSet.getLong("stockMovementId");
             stockMovementNumber = resultSet.getString("stockMovementNumber");
-            commodityName = resultSet.getString("commodityName");
-            contractNumber = resultSet.getString("contractNumber");
-            stockMovementType = StockMovementType.resolve(resultSet.getString("stockMovementType"));
             dualControlStatus = DualControlStatus.resolve(resultSet.getString("dualControlStatus"));
-
+            stockMovementType = StockMovementType.resolve(resultSet.getString("stockMovementType"));
             transferFrom = resultSet.getString("transferFrom");
             transferTo = resultSet.getString("transferTo");
             qty = resultSet.getInt("qty");
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
-
             currentStatus = StockMovementStatus.resolve(status);
-
             if (currentStatus==StockMovementStatus.DELIVERED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
@@ -121,19 +113,13 @@
 
             out.println("<row id='" + stockMovementId + "'>");
             out.println("<cell>");
-            out.println(number);
-            out.println("</cell>");
-            out.println("<cell>");
             out.println(img);
             out.println("</cell>");
             out.println("<cell>");
             out.println(stockMovementNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(contractNumber);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(commodityName);
+            out.println(stockMovementType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(qty);
@@ -145,10 +131,10 @@
             out.println(transferTo);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dualControlStatus.getReadableValue());
+            out.println(currentStatus.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(currentStatus.getReadableValue());
+            out.println(dualControlStatus.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

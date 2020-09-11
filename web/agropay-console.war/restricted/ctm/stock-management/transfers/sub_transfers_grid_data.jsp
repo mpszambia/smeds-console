@@ -6,6 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
@@ -15,6 +16,7 @@
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
 <%@ page import="java.sql.Statement" %>
+<%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -28,6 +30,8 @@
     Connection connection = null;
     Statement statement = null;
     ResultSet resultSet = null;
+    User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+    NumberFormat numberFormat = NumberFormat.getNumberInstance();
 
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
@@ -45,12 +49,13 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transfersQuery =
-                "SELECT stockMovementId, stockMovementNumber,stockMovementType, stockMovementStatus, qty, " +
+                "SELECT stockMovementId, stockMovementNumber,t.requiresLoadingOrder, stockMovementType, stockMovementStatus, qty, " +
                         " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
-                " FROM stock_movements t, locations lf, locations lt " +
-                " WHERE lf.locationId = t.originId " +
-                " AND  t.stockMovementType IN ('" + StockMovementType.INTER_DEPOT.getType()+"','"+StockMovementType.CONTRACT_FULFILLMENT+"')"+
-                " AND lt.locationId = t.destinationId  ";
+                        " FROM stock_movements t, locations lf, locations lt " +
+                        " WHERE lf.locationId = t.originId " +
+                        " AND t.organizationId = " +currentUser.getOrganizationId()+
+                        //" AND  t.stockMovementType IN ('" + StockMovementType.INTER_DEPOT.getType()+"','"+StockMovementType.CONTRACT_FULFILLMENT+"')"+
+                        " AND lt.locationId = t.destinationId  ";
         String userConstraint = "";
         transfersQuery += userConstraint;
 
@@ -90,12 +95,14 @@
         DualControlStatus dualControlStatus = null;
         StockMovementType stockMovementType = null;
         StockMovementStatus currentStatus = null;
-        Boolean active = false;
+        Boolean active = false,requiresLoadingOrder=false;
         String img = null;
+        String autoGenLoadingOrder = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             stockMovementId = resultSet.getLong("stockMovementId");
             stockMovementNumber = resultSet.getString("stockMovementNumber");
+            requiresLoadingOrder = resultSet.getBoolean("requiresLoadingOrder");
             dualControlStatus = DualControlStatus.resolve(resultSet.getString("dualControlStatus"));
             stockMovementType = StockMovementType.resolve(resultSet.getString("stockMovementType"));
             transferFrom = resultSet.getString("transferFrom");
@@ -110,9 +117,15 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
 
+            if (requiresLoadingOrder) {
+                autoGenLoadingOrder = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+            } else {
+                autoGenLoadingOrder = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+            }
+
             out.println("<row id='" + stockMovementId + "'>");
             out.println("<cell>");
-            out.println(number);
+            out.println(autoGenLoadingOrder);
             out.println("</cell>");
             out.println("<cell>");
             out.println(img);
@@ -124,7 +137,7 @@
             out.println(stockMovementType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(numberFormat.format(qty));
             out.println("</cell>");
             out.println("<cell>");
             out.println(transferFrom);

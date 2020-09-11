@@ -40,17 +40,18 @@
     if (count == null) {
         count = "100";
     }
-
+    Long stockMovementId = Long.valueOf(request.getParameter("stockMovementId"));
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
-        String ordersQuery = "SELECT lo.loadOrderId,t.stockMovementNumber, lo.loadOrderNumber, qty, lf.locationName AS source, " +
+        String ordersQuery = "SELECT lo.loadOrderId,t.stockMovementNumber, lo.loadOrderNumber, lo.volumeToLoad , lf.locationName AS source, " +
                 " lt.locationName AS destination, t.creationTime, lo.loadingOrderStatus " +
                 "FROM stock_movements t, locations lf, locations lt, loading_orders lo " +
                 "WHERE lf.locationId = t.originId " +
                 "AND lo.stockMovementId = t.stockMovementId " +
-                "AND lt.locationId = t.destinationId ";
+                "AND lt.locationId = t.destinationId "+
+                "AND t.stockMovementId = "+stockMovementId;
         String userConstraint = "";
         ordersQuery += userConstraint;
 
@@ -62,7 +63,7 @@
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
-            String fieldConstraint = " WHERE transferRequestNumber like '%" + fieldValue + "%' ";
+            String fieldConstraint = " WHERE stockMovementNumber like '%" + fieldValue + "%' ";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;
         }
@@ -81,13 +82,15 @@
         //and limit statements
         ordersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+
         resultSet = statement.executeQuery(ordersQuery);
         long loadOrderId;
-        long transferVolume;
-        String stockMovementNumber, loadOrderNumber, source, destination, loadingOrderStatus;
+        long volumeToLoad;
+        String stockMovementNumber, loadOrderNumber, loadingOrderStatus;
         DateTime date;
         String contextPath = application.getContextPath();
         Boolean active = false;
+        StockMovementStatus stockMovementStatus = null;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
@@ -95,13 +98,10 @@
             loadOrderNumber = resultSet.getString("loadOrderNumber");
             stockMovementNumber = resultSet.getString("stockMovementNumber");
             loadingOrderStatus = resultSet.getString("loadingOrderStatus");
-            StockMovementStatus status = StockMovementStatus.resolve(loadingOrderStatus);
-            source = resultSet.getString("source");
-            destination = resultSet.getString("destination");
-            transferVolume = resultSet.getLong("qty");
+            stockMovementStatus = StockMovementStatus.resolve(loadingOrderStatus);
+            volumeToLoad = resultSet.getLong("volumeToLoad");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
-
-            if (status != StockMovementStatus.IN_TRANSIT) {
+            if (stockMovementStatus != StockMovementStatus.IN_TRANSIT) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -118,16 +118,10 @@
             out.println(stockMovementNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(transferVolume));
+            out.println(CurrencyFormatter.format(volumeToLoad));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(source);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(destination);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(status.toString());
+            out.println(stockMovementStatus.toString());
             out.println("</cell>");
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));

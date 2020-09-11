@@ -20,11 +20,22 @@
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/toolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
 
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
 <script type="text/javascript">
 
@@ -34,8 +45,12 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var gridUrl = '<c:url value="sub_transfers_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_transfers_grid.jsp"/>';
+
+    var dhxStockMovementDataGridView;
+    var filterOn;
+    var mode = true;
+    var displayRows = 100;
+    var brickCount = 30;
 
 
     function setupLayout() {
@@ -75,22 +90,55 @@
 
     }
 
-    function loadNoContext() {
-
+    function displayTransfersNoContext() {
         dhxLayoutCenter.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=delivery_fast-package.png"/>");
     }
 
     function loadTransfersGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Transfers");
-        var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
+        dhxLayoutCenter.cells("a").setText("Generated Transfers");
+        dhxStockMovementDataGridView = dhxLayoutCenter.cells("a").attachGrid();
+        setupActiveStockMovementsGrid();
+    }
+    var dataUrl = '<c:url value="sub_transfers_grid_data.jsp"/>';
+    function setupActiveStockMovementsGrid() {
+        var qString;
+        qString = dataUrl;
+        dhxStockMovementDataGridView.preventIECaching(true);
+        dhxStockMovementDataGridView.setHeader("Gen Lo?,&nbsp;,StockMovement#,Type,Volume,Origin,Destination,Status,Workflow,Request Date");
+        dhxStockMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxStockMovementDataGridView.setSkin("dhx_skyblue");
+        dhxStockMovementDataGridView.setColTypes("img,img,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxStockMovementDataGridView.setColSorting("na,na,str,str,str,str,str,str,str,date");
+        dhxStockMovementDataGridView.setInitWidths("65,20,100,120,70,150,150,100,80,*");
+        dhxStockMovementDataGridView.setColAlign("center,center,left,left,left,left,left,left,left,left");
+        dhxStockMovementDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
+        dhxStockMovementDataGridView.setPagingSkin("bricks");
 
-        dhxLayoutCenter.cells("a").attachURL(url);
+
+        dhxStockMovementDataGridView.init();
+        dhxStockMovementDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        //dhxStockMovementDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        //dhxStockMovementDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxStockMovementDataGridView.loadXML(qString);
+
     }
 
-    function refreshGrid() {
-        loadTransfersGrid();
+    function dataLoadingStarted(grid_obj) {
+        parent.moduleProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        parent.moduleProgressOff();
+    }
+
+    function doOnRowSelected(rowID, cellInd) {
+        displayTransferDetails(rowID);
+    }
+
+    function refreshStockMovementGrid() {
+        dhxStockMovementDataGridView.clearAndLoad(dataUrl);
     }
 
     function setupToolBar(toolbar) {
@@ -148,7 +196,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }
@@ -168,7 +216,7 @@
 
     function refreshAll() {
         loadTransfersGrid();
-        loadNoContext();
+        displayTransfersNoContext();
 
     }
 
@@ -182,12 +230,12 @@
                 break;
 
             case 'btnCreateTransfer' : {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="requestCommodityTransferForm.jsp"/> ");
+                dhxLayoutCenter.cells("b").attachURL("<c:url value="createStockMovementForm.jsp"/> ");
             }
                 break;
 
             case 'btnClose' : {
-                loadNoContext();
+                displayTransfersNoContext();
             }
                 break;
             default: {

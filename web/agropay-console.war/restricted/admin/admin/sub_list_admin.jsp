@@ -129,7 +129,7 @@
         function getTable(el) {
             temp = el;
             while ((temp != null)) {
-                if (temp.tagName == "TABLE")
+                if (temp.tagName === "TABLE")
                     el = temp;
                 temp = temp.parentElement;
             }
@@ -138,8 +138,8 @@
 
         function getReal(el) {
             temp = el;
-            while ((temp != null) && (temp.tagName != "TABLE")) {
-                if (temp.tagName == "TD")
+            while ((temp != null) && (temp.tagName !== "TABLE")) {
+                if (temp.tagName === "TD")
                     el = temp;
                 temp = temp.parentElement;
             }
@@ -148,7 +148,7 @@
 
         function pick(el) {
             if (lastel != null) {
-                if (lastel == el)
+                if (lastel === el)
                     return false;
                 getReal(lastel).className = "nameoff";
                 getTable(lastel).className = "tableoff";

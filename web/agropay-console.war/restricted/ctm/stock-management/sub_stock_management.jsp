@@ -115,11 +115,11 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab(dashboardTab, "Stock Dashboard", "200px");
-        dhxTabbar.addTab(purchaseTab, "Purchases", "200px");
-        dhxTabbar.addTab(transferTab, "Stock Transfers", "200px");
-        dhxTabbar.addTab(fulfillmentTab, "Shipment", "200px");
-        dhxTabbar.addTab(deliveryTab, "Delivery Notes", "200px");
-        dhxTabbar.addTab(loadingTab, "Loading Orders", "200px");
+        dhxTabbar.addTab(purchaseTab, "Purchases", "90px");
+        dhxTabbar.addTab(transferTab, "Stock Transfers", "150px");
+        dhxTabbar.addTab(loadingTab, "Loading Orders", "150px");
+        dhxTabbar.addTab(fulfillmentTab, "Shipments", "120px");
+        dhxTabbar.addTab(deliveryTab, "Delivery Notes", "120px");
         dhxTabbar.addTab(transitTab, "Stock In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
@@ -194,7 +194,7 @@
         dhxLoadingOrdersTab = tabbar.cells(name).attachLayout("1C");
         loadingOrdersCell = dhxLoadingOrdersTab.cells('a');
         loadingOrdersCell.hideHeader();
-        loadingOrdersCell.attachURL("<c:url value="loading_orders/sub_loading_orders.jsp?moduleIcon=trolley.png"/>");
+        loadingOrdersCell.attachURL("<c:url value="loading-orders/sub_loading_orders.jsp?moduleIcon=trolley.png"/>");
     }
 
     function setActiveTab(){

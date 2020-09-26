@@ -47,7 +47,7 @@
 </style>
 
 <body onload="loadCharts();" style="background-color:#e6f5fb;">
-<table>
+<table width="100%">
     <tr>
         <td colspan="2">
             <img style="border:1px solid #a4bed4;"
@@ -65,7 +65,7 @@
     </tr>
     <tr>
         <td>
-            <div id="commodity_sales_chart_container" style="width:800px;height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
+            <div id="commodity_sales_chart_container" style="height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
         </td>
     </tr>
     <tr>
@@ -73,7 +73,7 @@
     </tr>
     <tr>
         <td>
-            <div id="input_purchases_chart_container" style="width:800px;height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
+            <div id="input_purchases_chart_container" style="height:250px;background-color:#ffffff;border:1px solid #A4BED4;"></div>
         </td>
     </tr>
 </table>

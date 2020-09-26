@@ -13,6 +13,7 @@
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 
 
@@ -26,7 +27,10 @@
     Long farmerId = Long.valueOf(request.getParameter("farmerId"));
 
     SavingsAccountTransactions savingsAccountTransactions = (SavingsAccountTransactions) session.getAttribute("farmerTransactions");
-    List<Transaction> transactions = savingsAccountTransactions.getTransactions();
+    List<Transaction> transactions = new ArrayList<>();
+    if(savingsAccountTransactions!=null) {
+        transactions = savingsAccountTransactions.getTransactions();
+    }
 
     Connection connection = null;
     Statement statement = null;

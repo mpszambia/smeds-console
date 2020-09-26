@@ -110,10 +110,7 @@
         %>
         dhxDataView.attachEvent("onItemClick", onItemClick);
         //now load the home module
-        if('${counter}'>0){
-            dhxDataView.select('${homeModule}_${homeModuleDynamic}');
-        }
-        parent.displayApplication('${moduleCode}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
+        setActiveISMApplicationModule();
 
     }
 
@@ -143,7 +140,6 @@
      * @param html
      */
     function onItemClick(itemId, ev, html) {
-
         var moduleCode = dhxDataView.get(itemId).ModuleName;
         var moduleUrl = moduleURLArray[moduleCode];
         var moduleIcon = moduleImageArray[moduleCode];
@@ -155,6 +151,7 @@
         }
         moduleUrl = moduleUrl +"?moduleIcon="+moduleIcon;
         parent.displayApplication('${moduleCode}',itemId, moduleUrl,dynamic);
+
     }
 
     /**
@@ -196,6 +193,29 @@
 
     function applicationProgressOff() {
         parent.applicationProgressOff();
+    }
+
+    function setISMApplicationModuleCookie(moduleId) {
+        alert('setISMApplicationModuleCookie = '+moduleId);
+        document.cookie = 'LastViewedISMApplicationModule=' + moduleId + '; expires=${cookieExpiry}; path=/';
+        return true;
+    }
+
+    function setActiveISMApplicationModule() {
+        var moduleCode;
+        var homeModule;
+        var homeModuleUrl;
+        var homeModuleDynamic;
+        var lastViewedItem = '${cookie.LastViewedISMApplicationModule.value}';
+        if(lastViewedItem){
+
+        }else{
+             if('${counter}'>0){
+                    dhxDataView.select('${homeModule}_${homeModuleDynamic}');
+                }
+        }
+        parent.displayApplication('${moduleCode}','${homeModule}', '${contextPath}${homeModuleUrl}','${homeModuleDynamic}');
+        return true;
     }
 
 

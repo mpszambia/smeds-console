@@ -74,8 +74,8 @@
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
         dhxDataGridView.setColSorting("na,str,str,str,str,str,date,int");
-        dhxDataGridView.setInitWidths("30,130,60,100,120,90,130,100");
-        dhxDataGridView.setColAlign("center,left,center,left,left,left,left,center");
+        dhxDataGridView.setInitWidths("30,130,60,100,120,90,90,90");
+        dhxDataGridView.setColAlign("center,left,center,left,left,left,left,right");
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();

@@ -311,6 +311,20 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
 
     }
 
+    function launchDHXProductEditWindow(w, h, resizable, title) {
+        parent.launchDHXProductEditWindow(w,h,resizable,title);
+    }
+
+
+    function closeEditWindow(reload) {
+        if (dhtmlxWin) {
+            dhtmlxWin.close();
+        }
+        if (reload) {
+            location.reload();
+        }
+    }
+
     function closeWindow() {
         dhtmlxWin.close();
     }

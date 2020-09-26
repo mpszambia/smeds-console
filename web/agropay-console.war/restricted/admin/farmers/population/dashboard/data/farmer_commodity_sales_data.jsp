@@ -15,11 +15,18 @@
 	Connection connection = DatabaseConnector.getConnection();
 	PreparedStatement statement = null;
 	ResultSet rs = null;
-	String purchasesQuery = " SELECT SUM(purchasePrice * qtyReceived)  AS income, MONTH(cp.creationTime) AS saleMonth " +
+	/*String purchasesQuery = " SELECT SUM(purchasePrice * qtyReceived)  AS income, MONTH(cp.creationTime) AS saleMonth " +
 			" FROM commodity_purchases cp " +
 			" WHERE cp.deliveredBy = ? " +
 			" AND cp.purchasePrice > 0 " +
-			" GROUP BY saleMonth ";
+			" GROUP BY saleMonth ";*/
+
+	String purchasesQuery = " SELECT SUM(cp.purchasePrice * cp.qtyReceived) as income, COUNT(cp.purchaseId) AS transactions, MONTH(cp.creationTime) AS saleMonth, YEAR(cp.creationTime) AS saleYear " +
+			 " FROM commodity_purchases cp, beneficiaries b " +
+			" WHERE cp.deliveredBy = b.beneficiaryId " +
+			" AND b.beneficiaryId = ? " +
+			" GROUP BY saleMonth " +
+			" ORDER BY saleYear, saleMonth ASC ";
 	try{
 		statement = connection.prepareStatement(purchasesQuery);
 		statement.setLong(1,farmerId);
@@ -27,10 +34,13 @@
 		rs = statement.executeQuery();
 		Double income;
 		int month;
+		String saleYear;
 		String paymentMonth ="";
 		while(rs.next()){
 			income = rs.getDouble("income");
 			month = rs.getInt("saleMonth");
+			saleYear = rs.getString("saleYear");
+			saleYear = saleYear.substring(2,4);
 			switch (month){
 				case 1:
 					paymentMonth = "Jan";
@@ -79,7 +89,7 @@
 			out.println(CurrencyFormatter.format(income.floatValue()/1000, "###,###.##"));
 			out.println("</sales>");
 			out.println("<month>");
-			out.println(paymentMonth);
+			out.println(paymentMonth+", "+saleYear);
 			out.println("</month>");
 			out.println("</item>");
 		}

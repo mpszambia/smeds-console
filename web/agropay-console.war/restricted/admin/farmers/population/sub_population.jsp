@@ -37,8 +37,6 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_farmers_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_farmers_grid.jsp"/>';
-
 
     function setupLayout() {
         setupInnerLayout();
@@ -79,11 +77,13 @@
     }
 
     function loadFarmersGrid() {
+        var width = screen.availWidth*0.4;
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Farmer Register");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
         dhxLayoutCenter.cells("a").attachURL(url);
+        dhxLayoutCenter.cells("a").setWidth(width);
     }
 
     function setupToolBar(toolbar) {

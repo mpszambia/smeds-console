@@ -179,10 +179,9 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(450, 250, '<c:url
-                                        value="editInputCatalogDialog.jsp"/>', 0, 'Edit ${input.inputName}');"
+                                <td><a onclick="parent.launchDHXProductEditWindow(700, 450, 0, 'Edit ${input.inputName}');"
                                        title="Edit ${input.inputName} details">
-                                    Edit ${input.inputName}</a></td>
+                                    Edit ${input.inputName} Product</a></td>
                                 <td>&nbsp;</td>
                             </tr>
                         </table>

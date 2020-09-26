@@ -127,8 +127,6 @@
             ajaxRequest.send(null);
         }
 
-
-
     </script>
 </head>
 <body onload="doOnLoad();">

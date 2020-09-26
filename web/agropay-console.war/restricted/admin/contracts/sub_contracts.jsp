@@ -73,10 +73,6 @@
         setupToolBar(dhxToolbar);
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
         setupModuleContentPane(dhxLayoutCenter);
-
-        /**
-         * Filter toolbar
-         */
         setupTabbar();
         return true;
     }

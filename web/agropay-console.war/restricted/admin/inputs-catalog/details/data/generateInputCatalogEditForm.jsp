@@ -26,12 +26,16 @@
     Organization distributor = (Organization) session.getAttribute("distributor");
     try{
         out.println("<items>");
-        out.println("<item type=\"settings\"   position=\"label-left\" labelWidth=\"auto\" />");
+        out.println("<item type=\"settings\"   position=\"label-top\" labelWidth=\"auto\" />");
         out.println("<item type=\"label\" label=\"Input: "+input.getInputName()+"\"/>");
         out.println("<item type=\"label\" label=\"Manufacturer: "+input.getAgroInputSupplier().getOrganizationName()+"\"/>");
         out.println("<item type=\"label\" label=\"MSRP: K"+CurrencyFormatter.format(input.getUnitPrice(),true)+"\"/>");
         out.println("<item type=\"label\" label=\"Distributor: "+distributor.getOrganizationName()+"\"/>");
         out.println("<item type=\"input\" inputWidth=\"60\"  name=\"price\"  label=\"Distributor Price: K\"  value=\""+CurrencyFormatter.format(inputCatalog.getCatalogPrice(),true)+"\"  />");
+        out.println("<item type=\"newcolumn\" />");
+        out.println("<item type=\"image\" inputWidth=\"350\" inputHeight=\"350\" imageWidth=\"330\" imageHeight=\"330\" name=\"product_photo\" url=\"http://www.amis-outlook.org/fileadmin/user_upload/amis/img/maize.jpg\"  />");
+
+
         out.write("</items>");
     }catch(Exception ex){
         ex.printStackTrace();

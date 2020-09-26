@@ -46,19 +46,22 @@
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId " +
                 "  AND o2.organizationId = inp.productOwner " +
-                "  AND ic.inputId = inp.inputId "+
-                "  AND ic.distributorId = "+organizationId;
+                "  AND ic.inputId = inp.inputId ";
+
+        if(organizationId!=null && organizationId.length()>0) {
+            catalogQuery = catalogQuery+"  AND ic.distributorId = " + organizationId;
+        }
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
 
 
         String filterText = request.getParameter("filterText");
-        //String filterText = request.getParameter("searchField");
-        filterText = (filterText != null) ? filterText.trim() : "";
+        filterText = (filterText != null) ? filterText.trim() : "*";
         if (!filterText.equals("*")) {
-            String fieldConstraint = " AND inp.inputName like '%" + filterText + "%' OR it.typeName like '%" + filterText + "%' ";
+            String fieldConstraint = " AND (inp.inputName like '%" + filterText + "%' OR it.typeName like '%" + filterText + "%') ";
             catalogQuery += fieldConstraint;
         }
+        System.out.println("catalogQuery = " + catalogQuery);
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + catalogQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result

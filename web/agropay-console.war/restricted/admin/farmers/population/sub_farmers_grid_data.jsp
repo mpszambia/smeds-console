@@ -37,7 +37,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY HH:mm:ss");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY");
         String cardCountQuery = "SELECT count(bc.cardId) as cardCount from beneficiary_cards bc where bc.beneficiaryId = ? ";
         String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId,  " +
                 " lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime, l.locationName " +
@@ -122,7 +122,7 @@
             out.println(fullName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(gender);
+            out.println(gender.substring(0,1));
             out.println("</cell>");
             out.println("<cell>");
             out.println(nrc);

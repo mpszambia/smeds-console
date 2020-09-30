@@ -18,8 +18,8 @@
     pageContext.setAttribute("url",url);
     pageContext.setAttribute("userId",userId);
     pageContext.setAttribute("url",url);
-    pageContext.setAttribute("type", ImageType.PRODUCT.getType());
-    pageContext.setAttribute("fileName", input.getInputId()+"-file.png");
+    pageContext.setAttribute("type", ImageType.INPUT.getType());
+    pageContext.setAttribute("fileName", ImageType.INPUT.getType()+"-"+input.getInputId()+".png");
 %>
 <head>
     <title></title>
@@ -71,7 +71,6 @@
     }
     function initCropper(){
         var image = document.getElementById('imageToCrop');
-
         var cropper = new Cropper(image, {
             aspectRatio: 1 / 1,
             movable: false,
@@ -100,7 +99,6 @@
             var img = document.createElement("img");
             img.src = imgurl;
             document.getElementById("cropped_result").appendChild(img);
-
             cropper.getCroppedCanvas().toBlob(function (blob) {
 
                 var fileName = document.getElementById("fileName").value;
@@ -123,11 +121,10 @@
                     processData: false,
                     contentType: false,
                     success: function () {
-
-                        window.close();
+                        //window.close();
+                        parent.closeImageFormWindow();
                     },
                     error: function () {
-
                         console.log('Upload error');
                     }
                 });

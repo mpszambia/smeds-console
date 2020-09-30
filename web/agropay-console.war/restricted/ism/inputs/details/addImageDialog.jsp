@@ -28,22 +28,22 @@
         var checkOK = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         var myLayout,inputEditForm,toolbar;
 
-
-
         function doOnLoad() {
-
             myLayout = new dhtmlXLayoutObject({
                 parent: document.body,  // parent container
                 pattern: "1C",           // layout's pattern
                 skin: "dhx_skyblue"     // optional, layout's skin
             });
-
             myLayout.cells("a").hideHeader();
             toolbar = myLayout.cells("a").attachToolbar();
-            var Url = "<c:url value="data/addImageForm.jsp"/>";
-            inputEditForm = myLayout.cells("a").attachURL(Url);
+            var url = "<c:url value="data/addImageForm.jsp"/>";
+            inputEditForm = myLayout.cells("a").attachURL(url);
             inputEditForm.setSkin("dhx_skyblue");
 
+        }
+
+        function closeImageFormWindow(){
+            parent.closeEditWindow(true);
         }
 
         function checkAlphaNum(checkStr) {

@@ -55,8 +55,8 @@
 
 <script type="text/javascript">
 
-    var dhxModuleLayout, dhxProductDetailsLayout,dhxProductCatalogLayout, dhxProductSalesGrid, dhxCatalogDataView, dhxInputsDataGridView;
-    var dhxDetailsToolbar, dhxStoreStatusBar,dhxCatalogToolbar, dhxFilterToolbar;
+    var dhxModuleLayout, dhxProductDetailsLayout,dhxProductCatalogLayout, dhxProductSalesGrid, dhxCatalogDataView, dhxInputsCatalogGridView;
+    var dhxInputCatalogToolbar, dhxStoreStatusBar,dhxInputGridToolbar, dhxFilterToolbar;
     var dhxTabbar;
     var productDetails = "productDetails";
     var productCatalog = "productCatalog";
@@ -107,8 +107,8 @@
     }
 
     function setupDetailsContentPane(layout) {
-        dhxDetailsToolbar = dhxProductDetailsLayout.cells("a").attachToolbar();
-        setupDetailsToolBar(dhxDetailsToolbar);
+        dhxInputGridToolbar = dhxProductDetailsLayout.cells("a").attachToolbar();
+        setupInputGridToolBar();
         dhxProductDetailsLayout.cells("b").hideHeader();
         var width = screen.availWidth * 0.625;
         dhxProductDetailsLayout.cells("b").setWidth(width);
@@ -119,9 +119,9 @@
     }
 
     function setupCatalogContentPane(layout) {
-        dhxCatalogToolbar = dhxProductCatalogLayout.cells("a").attachToolbar();
-        setupCatalogToolBar(dhxCatalogToolbar);
-        dhxProductCatalogLayout.cells("a").setText("Input Store");
+        dhxInputCatalogToolbar   = dhxProductCatalogLayout.cells("a").attachToolbar();
+        setupInputCatalogToolBar();
+        dhxProductCatalogLayout.cells("a").setText("Input Catalog");
         loadInputCatalogDataView();
         dhxStoreStatusBar =  dhxProductCatalogLayout.cells("a").attachStatusBar();
 
@@ -184,10 +184,8 @@
 
     var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>';
     function loadInputCatalogDataGrid(organizationId) {
-        if (organizationId > 0 && dhxInputsDataGridView ) {
-            searchField = (searchField != null) ? searchField : "";
-            var url = dataUrl + "?organizationId=" + organizationId + "&searchField=" + searchField + "&filterText=" + filterText;
-            dhxInputsDataGridView.clearAndLoad(dataUrl);
+        if (organizationId > 0 && dhxInputsCatalogGridView ) {
+            dhxInputsCatalogGridView.clearAndLoad(dataUrl);
         }
     }
 
@@ -196,19 +194,19 @@
         dhxProductDetailsLayout.cells("b").showHeader();
         dhxProductDetailsLayout.cells("b").setText("Registered Inputs");
 
-        dhxInputsDataGridView = dhxProductDetailsLayout.cells("b").attachGrid();
-        dhxInputsDataGridView.preventIECaching(true);
-        dhxInputsDataGridView.setHeader("&nbsp;,Product,Retailer,Retail Price,Supplier, MSRP,Active");
-        dhxInputsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
-        dhxInputsDataGridView.setSkin("dhx_skyblue");
-        dhxInputsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch");
-        dhxInputsDataGridView.setColSorting("na,str,str,str,str,str,str");
-        dhxInputsDataGridView.setInitWidths("20,260,260,80,260,80,60");
-        dhxInputsDataGridView.setColAlign("left,left,left,center,left,center,center");
+        dhxInputsCatalogGridView = dhxProductDetailsLayout.cells("b").attachGrid();
+        dhxInputsCatalogGridView.preventIECaching(true);
+        dhxInputsCatalogGridView.setHeader("&nbsp;,Product,Retailer,Retail Price,Supplier, MSRP,Active");
+        dhxInputsCatalogGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
+        dhxInputsCatalogGridView.setSkin("dhx_skyblue");
+        dhxInputsCatalogGridView.setColTypes("img,ro,ro,ro,ro,ro,ch");
+        dhxInputsCatalogGridView.setColSorting("na,str,str,str,str,str,str");
+        dhxInputsCatalogGridView.setInitWidths("20,260,260,80,260,80,60");
+        dhxInputsCatalogGridView.setColAlign("left,left,left,center,left,center,center");
 
-        dhxInputsDataGridView.init();
-        dhxInputsDataGridView.attachEvent("onCheck", updateInputCatalogEntry);
-        dhxInputsDataGridView.attachEvent("onRowSelect", displayInputCatalogDetails);
+        dhxInputsCatalogGridView.init();
+        dhxInputsCatalogGridView.attachEvent("onCheck", updateInputCatalogEntry);
+        dhxInputsCatalogGridView.attachEvent("onRowSelect", displayInputCatalogDetails);
 
     }
 
@@ -252,65 +250,62 @@
     }
 
 
-    function setupDetailsToolBar(toolbar) {
+    function setupInputCatalogToolBar() {
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.setSkin('dhx_skyblue');
-        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
+        dhxInputCatalogToolbar.setIconsPath("<c:url value="/images/icons/" />");
+        dhxInputCatalogToolbar.setSkin('dhx_skyblue');
+        dhxInputCatalogToolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        dhxInputCatalogToolbar.setItemToolTip('btnSearch', 'Search for an input');
+        dhxInputCatalogToolbar.disableItem("btnSearch");
 
 
-        toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for an input');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
+        dhxInputCatalogToolbar.addInput("searchText", 2, "", 200);
+        dhxInputCatalogToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        dhxInputCatalogToolbar.addSeparator("sep", 3);
 
-        toolbar.addButton('btnAdd', 6, "Add", "packages-new.png", "packages-new.png");
-        toolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
-        toolbar.addSeparator("sep", 7);
+        dhxInputCatalogToolbar.addButton('btnAdd', 4, "Add", "packages-new.png", "packages-new.png");
+        dhxInputCatalogToolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
+        dhxInputCatalogToolbar.addSeparator("sep", 5);
 
-        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+        dhxInputCatalogToolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        dhxInputCatalogToolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
+        dhxInputCatalogToolbar.addSeparator("sep3", 6);
+        dhxInputCatalogToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputCatalogToolbar.setItemToolTip('btnClose', 'Close');
 
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
-
+        dhxInputCatalogToolbar.attachEvent("onClick", onInputCatalogButtonClick);
+        dhxInputCatalogToolbar.attachEvent("onEnter", handleCatalogToolbarEnter);
 
         return true;
     }
 
-    function setupCatalogToolBar(toolbar) {
+    function setupInputGridToolBar() {
 
-        toolbar.setIconsPath("<c:url value="/images/icons/" />");
-        toolbar.setSkin('dhx_skyblue');
-        toolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
-        toolbar.disableItem("btnSearch");
-
-
-        toolbar.addInput("searchText", 4, "", 200);
-        toolbar.setItemToolTip('btnSearch', 'Search for an input');
-        toolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
-        toolbar.addSeparator("sep", 5);
-
-        toolbar.addButton('btnAdd', 6, "Add", "packages-new.png", "packages-new.png");
-        toolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
-        toolbar.addSeparator("sep", 7);
-
-        toolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
-        toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
-
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
-        toolbar.setItemToolTip('btnClose', 'Close');
-
-        toolbar.attachEvent("onClick", onButtonClick);
-        toolbar.attachEvent("onEnter", handleEnter);
+        dhxInputGridToolbar.setIconsPath("<c:url value="/images/icons/" />");
+        dhxInputGridToolbar.setSkin('dhx_skyblue');
+        dhxInputGridToolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        dhxInputGridToolbar.disableItem("btnSearch");
 
 
+        dhxInputGridToolbar.addInput("searchText", 4, "", 200);
+        dhxInputGridToolbar.setItemToolTip('btnSearch', 'Search for an input');
+        dhxInputGridToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        dhxInputGridToolbar.addSeparator("sep", 5);
+
+        dhxInputGridToolbar.addButton('btnAdd', 6, "Add", "packages-new.png", "packages-new.png");
+        dhxInputGridToolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
+        dhxInputGridToolbar.addSeparator("sep", 7);
+
+        dhxInputGridToolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
+        dhxInputGridToolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+
+        dhxInputGridToolbar.addSeparator("sep3", 9);
+        dhxInputGridToolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputGridToolbar.setItemToolTip('btnClose', 'Close');
+
+        dhxInputGridToolbar.attachEvent("onClick", onInputGridButtonClick);
+        dhxInputGridToolbar.attachEvent("onEnter", handleGridToolbarEnter);
         return true;
     }
 
@@ -318,10 +313,10 @@
      *
      * @param itemId
      */
-    function handleEnter(itemId) {
+    function handleCatalogToolbarEnter(itemId) {
         if (itemId === 'searchText') {
-            var searchValue = dhxDetailsToolbar.getValue(itemId);
-            searchInputCatalog(searchValue);
+            var inputName = dhxInputCatalogToolbar.getValue(itemId);
+            searchInputCatalog(inputName);
         }
     }
 
@@ -331,11 +326,35 @@
      */
     function searchInputCatalog(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
-
+        var url = inputCatalogDataUrl + "?filterText=" + searchValue;
+        dhxCatalogDataView.clearAll();
+        dhxCatalogDataView.load(url,formatCatalogItems);
     }
 
-    function onButtonClick(buttonId) {
+    /**
+     *
+     * @param itemId
+     */
+    function handleGridToolbarEnter(itemId) {
+        if (itemId === 'searchText') {
+            var inputName = dhxInputGridToolbar.getValue(itemId);
+            searchInputCatalog(inputName);
+        }
+    }
+
+
+
+    /**
+     *
+     * @param searchValue
+     */
+    function searchInputGrid(searchValue) {
+        searchValue = (searchValue != null) ? searchValue : "";
+        var url = dataUrl + "?filterText=" + searchValue;
+        dhxInputsCatalogGridView.clearAndLoad(url);
+    }
+
+    function onInputCatalogButtonClick(buttonId) {
 
         switch (buttonId) {
 
@@ -355,7 +374,35 @@
                 break;
             default: {
                 filterText = buttonId;
-                var searchValue = dhxDetailsToolbar.getValue("searchText");
+                var searchValue = dhxInputCatalogToolbar.getValue("searchText");
+                searchInputCatalog(searchValue);
+                setFilterMode(stateMap[buttonId]);
+            }
+                break;
+        }
+    }
+
+    function onInputGridButtonClick(buttonId) {
+
+        switch (buttonId) {
+
+            case 'btnAdd' : {
+                loadAddInputForm();
+            }
+                break;
+
+            case 'btnRefresh' : {
+                refresh();
+            }
+                break;
+
+            case 'btnClose' : {
+                loadNoContext();
+            }
+                break;
+            default: {
+                filterText = buttonId;
+                var searchValue = dhxInputCatalogToolbar.getValue("searchText");
                 searchInputCatalog(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
@@ -407,7 +454,7 @@
     }
 
     function setFilterMode(filterMode) {
-        dhxDetailsToolbar.setItemText('btnLabel', "( " + filterMode + " )");
+        dhxInputCatalogToolbar.setItemText('btnLabel', "( " + filterMode + " )");
     }
 
     function moduleProgressOn() {

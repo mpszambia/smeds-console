@@ -1,4 +1,6 @@
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ImageType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.NumberFormat" %>
@@ -25,6 +27,8 @@ To change this template use File | Settings | File Templates.
 	SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
 	NumberFormat currencyFormat = NumberFormat.getInstance();
 	currencyFormat.setMinimumFractionDigits(2);
+	String persistenceURL = null;
+	persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
 	// define variables from incoming columnValuesArray
 	String posStart = request.getParameter("posStart");
 	if (posStart == null) {
@@ -49,7 +53,7 @@ To change this template use File | Settings | File Templates.
 		String filterText = request.getParameter("filterText");
 		filterText = (filterText != null) ? filterText.trim() : "*";
 		if (!filterText.equals("*")) {
-			String fieldConstraint = " AND (inp.inputName like '%" + filterText + "%' OR it.typeName like '%" + filterText + "%') ";
+			String fieldConstraint = " AND (inp.inputName like '%" + filterText + "%') ";
 			catalogQuery += fieldConstraint;
 		}
 		//the count query should match the where clause above for discrimination only
@@ -87,7 +91,7 @@ To change this template use File | Settings | File Templates.
 			productName = resultSet.getString("inputName");
 			inputDescription = resultSet.getString("inputDescription");
 			organizationName = resultSet.getString("organizationName");
-			imageUrl = resultSet.getString("imageUrl");
+			imageUrl = persistenceURL +"/download/"+inputId+"/image/"+ ImageType.INPUT.getType();
 			unitPrice = resultSet.getDouble("unitPrice");
 			catalogPrice = resultSet.getDouble("catalogPrice");
 			creationTime = resultSet.getTimestamp("creationTime");

@@ -11,7 +11,6 @@
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
     String persistenceURL = null;
     persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
-    System.out.println("persistenceURL ==> " + persistenceURL);
     Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplierId()).getPayload();
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("inputSupplier", inputSupplier);
@@ -96,10 +95,11 @@
             dhtmlxWin.setText(title);
             dhtmlxWin.button("park").hide();
             dhtmlxWin.centerOnScreen();
-            if (resizable)
+            if (resizable) {
                 dhtmlxWin.allowResize();
-            else
+            }else {
                 dhtmlxWin.denyResize();
+            }
         }
 
         function closeEditWindow(reload){
@@ -174,14 +174,14 @@
                             <tr>
                                 <td>&nbsp;</td>
                                 <td><a onclick="launchDHXWindow(600, 500, '<c:url value="addImageDialog.jsp"/>', 0, 'Add ${input.inputName} image');" title="Add ${input.inputName} image">
-                                    Add Image</a></td>
+                                    Add Input Image </a></td>
                                 <td>&nbsp;</td>
 
                             </tr>
                         </table>
                     </td>
                     <td>
-                        <table><img src="${persistenceURL}${input.imageUri}"/></table>
+                        <table><img alt="" src="${persistenceURL}${input.imageUri}"/></table>
                     </td>
                 </tr>
             </table>

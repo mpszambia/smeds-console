@@ -91,7 +91,7 @@
             searchValue = "${param.searchValue}";
             var qString;
 
-            if (searchValue == null || searchValue === "") {
+            if (searchValue === "") {
                 qString = gridDataUrl+"?count=" + recordsPerPage + "&searching=false";
             }else {
                 qString = gridDataUrl+"?count=" + recordsPerPage + "&searching=true&searchValue=" + searchValue;

@@ -6,6 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 
+<%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
@@ -24,6 +25,9 @@
     Input input = (Input) session.getAttribute(Input.class.getName());
     InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
     Organization distributor = (Organization) session.getAttribute("distributor");
+    String persistenceURL = null;
+    persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    String imageUrl = persistenceURL +input.getImageUri();
     try{
         out.println("<items>");
         out.println("<item type=\"settings\"   position=\"label-top\" labelWidth=\"auto\" />");
@@ -33,8 +37,13 @@
         out.println("<item type=\"label\" label=\"Distributor: "+distributor.getOrganizationName()+"\"/>");
         out.println("<item type=\"input\" inputWidth=\"60\"  name=\"price\"  label=\"Distributor Price: K\"  value=\""+CurrencyFormatter.format(inputCatalog.getCatalogPrice(),true)+"\"  />");
         out.println("<item type=\"newcolumn\" />");
-        out.println("<item type=\"image\" inputWidth=\"350\" inputHeight=\"350\" imageWidth=\"330\" imageHeight=\"330\" name=\"product_photo\" url=\"http://www.amis-outlook.org/fileadmin/user_upload/amis/img/maize.jpg\"  />");
-
+        out.println("<item type=\"image\" " +
+                " inputWidth=\"350\" " +
+                " inputHeight=\"350\" " +
+                " imageWidth=\"330\" " +
+                " imageHeight=\"330\" " +
+                " name=\"product_photo\" " +
+                " url='"+imageUrl+"'/>");
 
         out.write("</items>");
     }catch(Exception ex){

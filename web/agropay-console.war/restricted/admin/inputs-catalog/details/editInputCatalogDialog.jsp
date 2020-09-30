@@ -26,25 +26,25 @@
     <script>
 
         var checkOK = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        var myLayout,inputEditForm,toolbar;
+        var formLayout,inputEditForm,toolbar;
 
 
 
         function doOnLoad() {
 
-            myLayout = new dhtmlXLayoutObject({
+            formLayout = new dhtmlXLayoutObject({
                 parent: document.body,  // parent container
                 pattern: "1C",           // layout's pattern
                 skin: "dhx_skyblue"     // optional, layout's skin
             });
 
-            myLayout.cells("a").hideHeader();
-            toolbar = myLayout.cells("a").attachToolbar();
+            formLayout.cells("a").hideHeader();
+            toolbar = formLayout.cells("a").attachToolbar();
             setupToolBar(toolbar);
-            inputEditForm = myLayout.cells("a").attachForm();
-
-            inputEditForm.loadStruct('<c:url value="data/generateInputCatalogEditForm.jsp"/>',doOnEditFormGenerated);
+            inputEditForm = formLayout.cells("a").attachForm();
             inputEditForm.setSkin("dhx_skyblue");
+            inputEditForm.loadStruct('<c:url value="data/generateInputCatalogEditForm.jsp"/>',doOnEditFormGenerated);
+
 
         }
 
@@ -73,6 +73,7 @@
         }
 
         function doOnEditFormGenerated(){
+            inputEditForm.setItemValue("product_photo", "avatar.jpg");
         }
 
 

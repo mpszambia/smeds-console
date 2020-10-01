@@ -307,7 +307,7 @@
             document.getElementById("total").innerHTML = price;
         }
 
-        function order_selected() {
+        function orderSelected() {
             var ids = [];
             books_selected.data.each(function(book){
                 ids.push(book.id + "=" + book.quantity);
@@ -331,7 +331,7 @@
 
         function onButtonClick(buttonId) {
             if (buttonId === 'btnSave') {
-                order_selected();
+                orderSelected();
             }else if (buttonId === 'btnCancel') {
                 parent.closeEditWindow(false);
             }

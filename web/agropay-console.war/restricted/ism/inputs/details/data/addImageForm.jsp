@@ -121,7 +121,6 @@
                     processData: false,
                     contentType: false,
                     success: function () {
-                        //window.close();
                         parent.closeImageFormWindow();
                     },
                     error: function () {

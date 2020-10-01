@@ -38,6 +38,20 @@
 
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.css"/>">
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlxDataView/codebase/dhtmlxdataview.css"/>">
+
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
+
 <script src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxTabbar/codebase/dhtmlxtabbar_start.js"/>"></script>
@@ -55,11 +69,12 @@
 
 <script type="text/javascript">
 
-    var dhxModuleLayout, dhxProductDetailsLayout,dhxProductCatalogLayout, dhxProductSalesGrid, dhxCatalogDataView, dhxInputsCatalogGridView;
-    var dhxInputCatalogToolbar, dhxStoreStatusBar,dhxInputGridToolbar, dhxFilterToolbar;
-    var dhxTabbar;
+    var dhxModuleLayout, dhxProductDetailsLayout,dhxProductCatalogLayout,dhxProductSalesLayout,dhxProductSalesBuyingPopulationGrid, dhxProductSalesGrid, dhxCatalogDataView, dhxInputsCatalogGridView;
+    var dhxInputCatalogToolbar,dhxInputSalesFarmerToolbar,dhxInputSalesProductToolbar, dhxStoreStatusBar,dhxInputGridToolbar, dhxFilterToolbar;
+    var dhxInputProductsTabbar;
     var productDetails = "productDetails";
     var productCatalog = "productCatalog";
+    var productSales = "productSales";
     var dhtmlxWin;
     var searchField;
     var filterText = "*";
@@ -83,30 +98,34 @@
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "2E");
         setupTabbar();
-        dhxModuleLayout.cells("b").setText("Product Sales")
+        dhxModuleLayout.cells("b").setText("Product Details")
         return true;
     }
 
     function setupTabbar() {
         try {
-            dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
-            dhxTabbar.addTab(productDetails, "Product Details", "130px");
-            dhxTabbar.addTab(productCatalog, "Product Catalog", "130px");
-            dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
-            dhxProductDetailsLayout = dhxTabbar.cells(productDetails).attachLayout("2U");
+            dhxInputProductsTabbar = dhxModuleLayout.cells("a").attachTabbar();
+            dhxInputProductsTabbar.addTab(productDetails, "Product Details", "130px");
+            dhxInputProductsTabbar.addTab(productCatalog, "Product Catalog", "130px");
+            dhxInputProductsTabbar.addTab(productSales, "Product Sales", "130px");
+            dhxInputProductsTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
+            dhxProductDetailsLayout = dhxInputProductsTabbar.cells(productDetails).attachLayout("2U");
             setupDetailsContentPane();
-            dhxProductCatalogLayout = dhxTabbar.cells(productCatalog).attachLayout("1C");
+            dhxProductCatalogLayout = dhxInputProductsTabbar.cells(productCatalog).attachLayout("1C");
             setupCatalogContentPane();
-            dhxTabbar.setTabActive(productCatalog);
-            dhxTabbar.setTabActive(productDetails);
-            //dhxTabbar.attachEvent("onSelect", setLastViewedInputTabCookie);
-            //setLastViewedInputTab(dhxTabbar);
+            dhxProductSalesLayout = dhxInputProductsTabbar.cells(productSales).attachLayout("2U");
+            setupSalesContentPane();
+            dhxInputProductsTabbar.setTabActive(productCatalog);
+            dhxInputProductsTabbar.setTabActive(productDetails);
+            dhxInputProductsTabbar.setTabActive(productSales);
+            dhxInputProductsTabbar.attachEvent("onSelect", setLastViewedInputTabCookie);
+            setLastViewedInputTab(dhxInputProductsTabbar);
         }catch(err){
             alert(err.message);
         }
     }
 
-    function setupDetailsContentPane(layout) {
+    function setupDetailsContentPane() {
         dhxInputGridToolbar = dhxProductDetailsLayout.cells("a").attachToolbar();
         setupInputGridToolBar();
         dhxProductDetailsLayout.cells("b").hideHeader();
@@ -118,7 +137,7 @@
 
     }
 
-    function setupCatalogContentPane(layout) {
+    function setupCatalogContentPane() {
         dhxInputCatalogToolbar   = dhxProductCatalogLayout.cells("a").attachToolbar();
         setupInputCatalogToolBar();
         dhxProductCatalogLayout.cells("a").setText("Input Catalog");
@@ -126,6 +145,64 @@
         dhxStoreStatusBar =  dhxProductCatalogLayout.cells("a").attachStatusBar();
 
     }
+
+    var buyingPopulationGridUrl = '<c:url value="purchasing/buying-population/buying_population_grid_data.jsp"/>';
+    var farmerStoreUrl = "<c:url value="purchasing/buying-population/farmer_store.jsp"/>";
+    function setupSalesContentPane() {
+        try {
+            dhxInputSalesFarmerToolbar = dhxProductSalesLayout.cells("a").attachToolbar();
+            setupInputSalesFarmerToolBar();
+            dhxInputSalesProductToolbar = dhxProductSalesLayout.cells("b").attachToolbar();
+            setupInputSalesProductToolBar();
+            dhxProductSalesLayout.cells("a").setText("Farmers");
+            dhxProductSalesLayout.cells("b").setText("Catalog");
+            dhxProductSalesBuyingPopulationGrid = dhxProductSalesLayout.cells("a").attachGrid();
+            setupProductSalesBuyingPopulationGrid();
+
+
+        }catch(err){
+            alert(err.message);
+        }
+    }
+
+    function setupProductSalesBuyingPopulationGrid(){
+
+        dhxProductSalesBuyingPopulationGrid.preventIECaching(true);
+        dhxProductSalesBuyingPopulationGrid.setHeader("&nbsp;,Name,Gender,NRC#,Location,Town, Date,Mobile");
+        dhxProductSalesBuyingPopulationGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxProductSalesBuyingPopulationGrid.setSkin("dhx_skyblue");
+        dhxProductSalesBuyingPopulationGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+        dhxProductSalesBuyingPopulationGrid.setColSorting("na,str,str,str,str,str,date,int");
+        dhxProductSalesBuyingPopulationGrid.setInitWidths("30,130,60,100,120,90,90,90");
+        dhxProductSalesBuyingPopulationGrid.setColAlign("center,left,center,left,left,left,left,right");
+        dhxProductSalesBuyingPopulationGrid.init();
+        dhxProductSalesBuyingPopulationGrid.attachEvent("onRowSelect", displayProductCatalog);
+    }
+
+    function displayProductCatalog(rowId){
+        var url = farmerStoreUrl+"?beneficiaryId="+rowId;
+        //dhxProductSalesLayout.cells("b").attachURL(url);
+        var width = screen.availWidth*0.425;
+        var height = screen.availHeight*0.575;
+        launchDHXWindow(width,height,url,true,"Farmer Store");
+    }
+
+    var dhxWins;
+    function launchDHXWindow(w, h, srcURL, resizable, title) {
+
+        dhxWins = new dhtmlXWindows();
+        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+        dhtmlxWin.attachURL(srcURL);
+        dhtmlxWin.setText(title);
+        dhtmlxWin.centerOnScreen();
+        if (resizable) {
+            dhtmlxWin.allowResize();
+        }else {
+            dhtmlxWin.denyResize();
+        }
+    }
+
+
 
     function loadNoContext() {
         dhxProductDetailsLayout.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
@@ -146,7 +223,7 @@
         }else {
             dhxCatalogDataView = dhxProductCatalogLayout.cells("a").attachDataView({
                 type: {
-                    template: "<center>#ProductName#<br><br><img src='#Image#' alt='#Description#'><br>#Price#</center>",
+                    template: "<center style='font-weight: normal'>#ProductName#<br><br><img src='#Image#' alt='#Description#' style='width:50px' ><br>#Price#</center>",
                     margin: 5,
                     padding: 15,
                     height: 75,
@@ -280,6 +357,62 @@
         return true;
     }
 
+
+    function setupInputSalesFarmerToolBar() {
+
+        dhxInputSalesFarmerToolbar.setIconsPath("<c:url value="/images/icons/" />");
+        dhxInputSalesFarmerToolbar.setSkin('dhx_skyblue');
+        dhxInputSalesFarmerToolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        dhxInputSalesFarmerToolbar.setItemToolTip('btnSearch', 'Search for a  farmer');
+        dhxInputSalesFarmerToolbar.disableItem("btnSearch");
+
+        dhxInputSalesFarmerToolbar.addInput("searchText", 2, "", 200);
+        dhxInputSalesFarmerToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        dhxInputSalesFarmerToolbar.addSeparator("sep", 3);
+
+        dhxInputSalesFarmerToolbar.addButton('btnAdd', 4, "New Sale", "package_open-new.png", "package_open-new.png");
+        dhxInputSalesFarmerToolbar.setItemToolTip('btnAdd', 'Create a new order');
+        dhxInputSalesFarmerToolbar.addSeparator("sep", 5);
+
+        dhxInputSalesFarmerToolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        dhxInputSalesFarmerToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
+
+        dhxInputSalesFarmerToolbar.addSeparator("sep3", 6);
+        dhxInputSalesFarmerToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputSalesFarmerToolbar.setItemToolTip('btnClose', 'Close');
+
+        dhxInputSalesFarmerToolbar.attachEvent("onClick", onFarmerToolbarButtonClick);
+        dhxInputSalesFarmerToolbar.attachEvent("onEnter", handleSalesToolbarEnter);
+
+        return true;
+    }
+
+    function setupInputSalesProductToolBar() {
+
+        dhxInputSalesProductToolbar.setIconsPath("<c:url value="/images/icons/" />");
+        dhxInputSalesProductToolbar.setSkin('dhx_skyblue');
+        dhxInputSalesProductToolbar.addButton('btnSearch', 1, "", "view.png", "view.png");
+        dhxInputSalesProductToolbar.setItemToolTip('btnSearch', 'Search for a  farmer');
+        dhxInputSalesProductToolbar.disableItem("btnSearch");
+
+        dhxInputSalesProductToolbar.addInput("searchText", 2, "", 200);
+        dhxInputSalesProductToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
+        dhxInputSalesProductToolbar.addSeparator("sep", 3);
+
+
+        dhxInputSalesProductToolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        dhxInputSalesProductToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
+
+        dhxInputSalesProductToolbar.addSeparator("sep3", 6);
+        dhxInputSalesProductToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputSalesProductToolbar.setItemToolTip('btnClose', 'Close');
+
+        dhxInputSalesProductToolbar.attachEvent("onClick", onSalesProductToolbarButtonClick);
+        dhxInputSalesProductToolbar.attachEvent("onEnter", handleInputSalesProductToolbarEnter);
+
+        return true;
+    }
+
     function setupInputGridToolBar() {
 
         dhxInputGridToolbar.setIconsPath("<c:url value="/images/icons/" />");
@@ -309,6 +442,33 @@
         return true;
     }
 
+
+
+    /**
+     *
+     * @param itemId
+     */
+    function handleInputSalesProductToolbarEnter(itemId) {
+        if (itemId === 'searchText') {
+            var searchText = dhxInputSalesProductToolbar.getValue(itemId);
+            var url = inputCatalogDataUrl + "?filterText=" + searchValue;
+            dhxCatalogDataView.clearAll();
+            dhxCatalogDataView.load(url,formatCatalogItems);
+        }
+    }
+
+
+    /**
+     *
+     * @param itemId
+     */
+    function handleSalesToolbarEnter(itemId) {
+        if (itemId === 'searchText') {
+            var searchText = dhxInputSalesFarmerToolbar.getValue(itemId);
+            searchFarmerList(searchText);
+        }
+    }
+
     /**
      *
      * @param itemId
@@ -333,6 +493,17 @@
 
     /**
      *
+     * @param searchValue
+     */
+    function searchFarmerList(searchValue) {
+        searchValue = (searchValue != null) ? searchValue : "";
+        var url = buyingPopulationGridUrl + "?filterText=" + searchValue;
+        dhxProductSalesBuyingPopulationGrid.clearAll();
+        dhxProductSalesBuyingPopulationGrid.loadXML(url,null);
+    }
+
+    /**
+     *
      * @param itemId
      */
     function handleGridToolbarEnter(itemId) {
@@ -341,8 +512,6 @@
             searchInputCatalog(inputName);
         }
     }
-
-
 
     /**
      *
@@ -376,6 +545,57 @@
                 filterText = buttonId;
                 var searchValue = dhxInputCatalogToolbar.getValue("searchText");
                 searchInputCatalog(searchValue);
+                setFilterMode(stateMap[buttonId]);
+            }
+                break;
+        }
+    }
+
+    function onFarmerToolbarButtonClick(buttonId) {
+
+        switch (buttonId) {
+
+            case 'btnAdd' : {
+                loadAddInputForm();
+            }
+                break;
+
+            case 'btnRefresh' : {
+                refresh();
+            }
+                break;
+
+            case 'btnClose' : {
+                loadNoContext();
+            }
+                break;
+            default: {
+                filterText = buttonId;
+                var searchValue = dhxInputSalesFarmerToolbar.getValue("searchText");
+                searchFarmerList(searchValue);
+                setFilterMode(stateMap[buttonId]);
+            }
+                break;
+        }
+    }
+
+    function onSalesProductToolbarButtonClick(buttonId) {
+
+        switch (buttonId) {
+
+            case 'btnRefresh' : {
+                refresh();
+            }
+                break;
+
+            case 'btnClose' : {
+                loadNoContext();
+            }
+                break;
+            default: {
+                filterText = buttonId;
+                var searchValue = dhxInputSalesFarmerToolbar.getValue("searchText");
+                searchFarmerList(searchValue);
                 setFilterMode(stateMap[buttonId]);
             }
                 break;
@@ -481,21 +701,23 @@
     }
 
     function setLastViewedInputTabCookie(tabId,lastId){
-        document.cookie = 'LastViewedInputTabCookie=' + tabId + '; expires=${cookieExpiry}; path=/';
+        document.cookie = 'LastViewedAdminInputTabCookie=' + tabId + '; expires=${cookieExpiry}; path=/';
         return true;
     }
 
     function setLastViewedInputTab(tabbar){
         //now let's see what the user was looking at last before we set the active
-        var activeTab =  '${cookie.LastViewedInputTabCookie.value}';
+        var activeTab =  '${cookie.LastViewedAdminInputTabCookie.value}';
         if(activeTab){
             if(activeTab.indexOf(productDetails)>-1){
                 tabbar.setTabActive(productDetails);
             }else if(activeTab.indexOf(productCatalog)>-1){
                 tabbar.setTabActive(productCatalog);
+            }else if(activeTab.indexOf(productSales)>-1){
+                tabbar.setTabActive(productSales);
             }
         }else{
-            tabbar.setTabActive(productCatalog);
+            tabbar.setTabActive(productSales);
         }
         return true;
     }

@@ -12,7 +12,9 @@
     InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
     Organization inputSupplier = input.getAgroInputSupplier();
     Organization distributor = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(inputCatalog.getDistributorId()).getPayload();
-
+    String persistenceURL = null;
+    persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    pageContext.setAttribute("persistenceURL", persistenceURL);
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("inputCatalog", inputCatalog);
     pageContext.setAttribute("inputSupplier", inputSupplier);
@@ -104,10 +106,11 @@
             dhtmlxWin.setText(title);
             dhtmlxWin.button("park").hide();
             dhtmlxWin.centerOnScreen();
-            if (resizable)
+            if (resizable) {
                 dhtmlxWin.allowResize();
-            else
+            }else {
                 dhtmlxWin.denyResize();
+            }
         }
 
 
@@ -179,15 +182,19 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="parent.launchDHXProductEditWindow(700, 450, 0, 'Edit ${input.inputName}');"
+                                <td colspan="4"><a onclick="parent.launchDHXProductEditWindow(700, 450, 0, 'Edit ${input.inputName}');"
                                        title="Edit ${input.inputName} details">
-                                    Edit ${input.inputName} Product</a></td>
+                                    Edit ${input.inputName} Catalog Price</a></td>
                                 <td>&nbsp;</td>
                             </tr>
                         </table>
                     </td>
+                    <td width="50%">
+                        <table><img style="width: 25%" alt="Missing Image" src="${persistenceURL}${input.imageUri}"/></table>
+                    </td>
                 </tr>
             </table>
+
         </td>
     </tr>
 </table>

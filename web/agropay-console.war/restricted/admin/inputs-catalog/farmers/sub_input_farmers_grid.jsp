@@ -64,7 +64,6 @@
         searchField = "${searchField}";
         filterText = "${filterText}";
         var qString;
-
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         if(!dhxDataGridView){
             dhxDataGridView = new dhtmlXGridObject('gridbox');

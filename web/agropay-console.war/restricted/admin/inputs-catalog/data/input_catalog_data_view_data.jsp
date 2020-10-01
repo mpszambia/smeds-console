@@ -91,7 +91,7 @@ To change this template use File | Settings | File Templates.
 			productName = resultSet.getString("inputName");
 			inputDescription = resultSet.getString("inputDescription");
 			organizationName = resultSet.getString("organizationName");
-			imageUrl = persistenceURL +"/download/"+inputId+"/image/"+ ImageType.INPUT.getType();
+			imageUrl = persistenceURL +"/resources/files/download/"+inputId+"/image/"+ ImageType.INPUT.getType();
 			unitPrice = resultSet.getDouble("unitPrice");
 			catalogPrice = resultSet.getDouble("catalogPrice");
 			creationTime = resultSet.getTimestamp("creationTime");

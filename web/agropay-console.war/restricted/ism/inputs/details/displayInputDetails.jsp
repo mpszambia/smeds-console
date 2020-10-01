@@ -11,10 +11,11 @@
     Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(productId).getPayload();
     String persistenceURL = null;
     persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
+    pageContext.setAttribute("persistenceURL", persistenceURL);
     Organization inputSupplier = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(input.getInputSupplierId()).getPayload();
     pageContext.setAttribute("input", input);
     pageContext.setAttribute("inputSupplier", inputSupplier);
-    pageContext.setAttribute("persistenceURL", persistenceURL);
+
 
 
 
@@ -132,7 +133,7 @@
                             <tr>
                                 <td>&nbsp;</td>
                                 <td valign="top" colspan="4" >
-                                   <b>Input Supplier:</b> ${inputSupplier.organizationName}
+                                    <b>Input Supplier:</b> ${inputSupplier.organizationName}
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
@@ -173,19 +174,24 @@
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
-                                <td><a onclick="launchDHXWindow(600, 500, '<c:url value="addImageDialog.jsp"/>', 0, 'Add ${input.inputName} image');" title="Add ${input.inputName} image">
+                                <td colspan="4"><a onclick="launchDHXWindow(600, 400, '<c:url value="addImageDialog.jsp"/>', 0, 'Add ${input.inputName} image');" title="Add ${input.inputName} image">
                                     Add Input Image </a></td>
                                 <td>&nbsp;</td>
 
                             </tr>
                         </table>
                     </td>
-                    <td>
-                        <table><img alt="" src="${persistenceURL}${input.imageUri}"/></table>
-                    </td>
                 </tr>
             </table>
         </td>
     </tr>
 </table>
+<table>
+    <tr>
+        <td>
+            <img align="center" alt="" src="${persistenceURL}${input.imageUri}"/>
+        </td>
+    </tr>
+</table>
+
 </body>

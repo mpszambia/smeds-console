@@ -54,14 +54,12 @@
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
 
-
         String filterText = request.getParameter("filterText");
         filterText = (filterText != null) ? filterText.trim() : "*";
         if (!filterText.equals("*")) {
             String fieldConstraint = " AND (inp.inputName like '%" + filterText + "%' OR it.typeName like '%" + filterText + "%') ";
             catalogQuery += fieldConstraint;
         }
-        System.out.println("catalogQuery = " + catalogQuery);
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + catalogQuery + ") as tbl ";
         // if this is the first query - get total number of records in the query result

@@ -76,7 +76,7 @@
 
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
-            myToolbar.addButton('btnClose', 1, "Close", "button_close.gif", "button_cancel.gif");
+            myToolbar.addButton('btnClose', 1, "Close", "button_close.gif", "button_close.gif");
             myToolbar.setItemToolTip('btnClose', 'Close');
             myToolbar.addSeparator("sep1", 2);
             myToolbar.attachEvent("onClick", onButtonClick);

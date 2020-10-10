@@ -118,7 +118,7 @@
 			toolbar.addButton('btnSave', 0, "Save", "button_save.gif", null);
 			toolbar.setItemToolTip('btnSave', 'Save new password');
 			toolbar.addSeparator("sep", 1);
-			toolbar.addButton('btnCancel', 2, "Close", "button_cancel.gif", null);
+			toolbar.addButton('btnCancel', 2, "Close", "button_close.gif", null);
 			toolbar.setItemToolTip('btnCancel', 'Close dialog');
 			toolbar.attachEvent("onClick", onButtonClick);
 

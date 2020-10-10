@@ -56,7 +56,7 @@
             toolbar.addButton('btnNext', 0, "Save & Close", "save.png", null);
             toolbar.setItemToolTip('btnNext', 'Save and close the dialog');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel');
 
             toolbar.attachEvent("onClick", onButtonClick);

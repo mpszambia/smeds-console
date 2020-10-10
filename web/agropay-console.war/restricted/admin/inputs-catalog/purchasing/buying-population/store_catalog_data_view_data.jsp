@@ -37,23 +37,25 @@ To change this template use File | Settings | File Templates.
 
 	String count = request.getParameter("count");
 	if (count == null) {
-		count = "100";
+		count = "1000";
 	}
 
 	connection = DatabaseConnector.getConnection();
 	try {
-		String catalogQuery = "SELECT inp.* , ic.inputCatalogId,ic.catalogPrice, pb.imageUrl, o.organizationName  " +
-				" FROM inputs_catalog ic,inputs inp,product_base pb, organizations o   " +
+		String catalogQuery = "SELECT inp.* ,it.typeName, ic.inputCatalogId,ic.catalogPrice, pb.imageUrl, o.organizationName  " +
+				" FROM inputs_catalog ic,inputs inp,input_types it, product_base pb, organizations o   " +
 				" WHERE ic.inputId = inp.inputId   " +
+				" AND inp.inputType = it.typeId   " +
 				" AND inp.productId = pb.productId   " +
 				" AND ic.distributorId = o.organizationId   " +
+				" AND ic.active = true   " +
 				" AND pb.productType = '"+ ProductType.INPUT.getType()+"' " ;
 
 
 		String filterText = request.getParameter("filterText");
 		filterText = (filterText != null) ? filterText.trim() : "*";
 		if (!filterText.equals("*")) {
-			String fieldConstraint = " AND (inp.inputName like '%" + filterText + "%') ";
+			String fieldConstraint = " AND (it.typeName like '%" + filterText + "%') ";
 			catalogQuery += fieldConstraint;
 		}
 		//the count query should match the where clause above for discrimination only
@@ -73,7 +75,7 @@ To change this template use File | Settings | File Templates.
 		catalogQuery += " LIMIT " + posStart + "," + count;
 		statement = connection.createStatement();
 		resultSet = statement.executeQuery(catalogQuery);
-		String productName, inputDescription,imageUrl,organizationName;
+		String productName, inputDescription,imageUrl,supplier,category;
 		long inputId, inputCatalogId;
 		boolean distributing = false;
 		double catalogPrice, unitPrice = 0;
@@ -88,19 +90,22 @@ To change this template use File | Settings | File Templates.
 			inputId = resultSet.getLong("inp.inputId");
 			inputCatalogId = resultSet.getLong("inputCatalogId");
 			productName = resultSet.getString("inputName");
+			category = resultSet.getString("typeName");
 			inputDescription = resultSet.getString("inputDescription");
-			organizationName = resultSet.getString("organizationName");
+			supplier = resultSet.getString("organizationName");
 			imageUrl = persistenceURL +"/resources/files/download/"+inputId+"/image/"+ ImageType.INPUT.getType();
 			unitPrice = resultSet.getDouble("unitPrice");
 			catalogPrice = resultSet.getDouble("catalogPrice");
 			creationTime = resultSet.getTimestamp("creationTime");
-			inputDescription = inputDescription+" supplied by "+organizationName;
-			out.println("<item id='" + inputCatalogId + "'>");
-			out.println("<ProductName>"+productName+"</ProductName>");
-			out.println("<Description>"+inputDescription+"</Description>");
-			out.println("<Image>"+imageUrl+"</Image>");
-			out.println("<Price>"+currencyFormat.format(catalogPrice)+"</Price>");
-			out.println("<Supplier>"+organizationName+"</Supplier>");
+			inputDescription = inputDescription+" supplied by "+supplier;
+			out.println("<item id='" + inputId + "@"+inputCatalogId+"'>");
+			out.println("<productName>"+productName+"</productName>");
+			out.println("<description>"+inputDescription+"</description>");
+			out.println("<image>"+imageUrl+"</image>");
+			out.println("<price>"+currencyFormat.format(catalogPrice)+"</price>");
+			out.println("<supplier>"+supplier+"</supplier>");
+			out.println("<catalogId>"+inputCatalogId+"</catalogId>");
+			out.println("<category>"+category+"</category>");
 			out.println("</item>");
 		}
 

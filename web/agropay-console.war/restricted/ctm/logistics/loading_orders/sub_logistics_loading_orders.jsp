@@ -131,7 +131,7 @@
         toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
 */
         toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);

@@ -257,7 +257,7 @@
         toolbar.addButton('btnSave', 0, "Save", "save.png", null);
         toolbar.setItemToolTip('btnSave', 'Save changes');
         toolbar.addSeparator("sep", 1);
-        toolbar.addButton('btnClose', 2, "Close", "button_cancel.gif", null);
+        toolbar.addButton('btnClose', 2, "Close", "button_close.gif", null);
         toolbar.setItemToolTip('btnClose', 'Close the dialog');
         toolbar.attachEvent("onClick", onButtonClick);
         return true;

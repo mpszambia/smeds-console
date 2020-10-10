@@ -82,7 +82,7 @@
             toolbar.addButton('btnSave', 0, "Save", "save.png", null);
             toolbar.setItemToolTip('btnSave', 'Save input');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnCancel', 2, "Close", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 2, "Close", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Close');
             toolbar.attachEvent("onClick", onButtonClick);
 

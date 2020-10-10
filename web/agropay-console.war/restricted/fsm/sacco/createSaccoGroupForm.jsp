@@ -242,7 +242,7 @@
         toolbar.setItemToolTip('btnSave', 'Save new AssetType');
         toolbar.addSeparator("sep", 1);
 
-        toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
+        toolbar.addButton('btnCancel', 4, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnCancel', 'Close this window');
         toolbar.attachEvent("onClick", onButtonClick);
 

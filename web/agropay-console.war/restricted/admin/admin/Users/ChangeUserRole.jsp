@@ -50,7 +50,7 @@
             toolbar.addButton('btnNext', 0, "Next Step", "button_arrowright.gif", null);
             toolbar.setItemToolTip('btnNext', 'Select a default role for this user');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel');
 
             toolbar.attachEvent("onClick", onButtonClick);

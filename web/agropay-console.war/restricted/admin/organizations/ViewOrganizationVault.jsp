@@ -44,7 +44,7 @@
             <table cellspacing="0">
                 <tr onselectstart="return false;">
                     <td class="ToolBarButtons" id=btnClose onaction="menuHandler(0, 'btnClose');"><img
-                            src="<c:url value="/images/icons/button_cancel.gif"/>" align="absmiddle">&nbsp;Close
+                            src="<c:url value="/images/icons/button_close.gif"/>" align="absmiddle">&nbsp;Close
                     </td>
                 </tr>
             </table>

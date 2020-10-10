@@ -33,7 +33,7 @@ To change this template use File | Settings | File Templates.
 		while (resultSet.next()) {
 			typeId = resultSet.getLong("typeId");
 			typeName = resultSet.getString("typeName");
-			out.println("<option value='" + typeId + "'>"+typeName+"</option>");
+			out.println("<option value='" + typeName + "'>"+typeName+"</option>");
 		}
 		out.write("</complete>");
 	} catch (Exception ex) {

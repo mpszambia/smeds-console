@@ -94,7 +94,7 @@
         toolBar.setItemToolTip('btnExcel', 'Export to Excel');
 
         toolBar.addSeparator("sep3", 10);
-        toolBar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
+        toolBar.addButton('btnClose', 11, "Close", "button_close.gif", "button_close.gif");
         toolBar.setItemToolTip('btnClose', 'Close');
 
         toolBar.attachEvent("onClick", onButtonClick);

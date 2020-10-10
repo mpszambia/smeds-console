@@ -89,7 +89,7 @@
             toolbar.addButton('btnSave', 0, "Save", "save.png", null);
             toolbar.setItemToolTip('btnSave', 'Save new password');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel search');
 
             toolbar.attachEvent("onClick", onButtonClick);
@@ -127,7 +127,7 @@
     <%--<td><img src="<c:url value="/images/icons/button_seperator.gif"/>" align="absmiddle" width="12"--%>
     <%--height="20"></td>--%>
     <%--<td class="toolBarButton" id=btnCancel onaction="window.close();"><img--%>
-    <%--src="<c:url value="/images/icons/button_cancel.gif"/>" align="absmiddle">&nbsp;Cancel--%>
+    <%--src="<c:url value="/images/icons/button_close.gif"/>" align="absmiddle">&nbsp;Cancel--%>
     <%--</td>--%>
     <%--</tr>--%>
     <%--</table>--%>

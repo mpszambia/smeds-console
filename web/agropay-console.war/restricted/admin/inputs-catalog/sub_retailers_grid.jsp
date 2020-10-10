@@ -77,7 +77,7 @@
         dhxDataGridView.setColAlign("left,left,left,center");
 
         dhxDataGridView.init();
-        dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
+        dhxDataGridView.attachEvent("onRowSelect", showDistributorProducts);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
 
@@ -122,9 +122,6 @@
         parent.moduleProgressOff();
     }
 
-    function doOnRowSelected(rowID, cellInd) {
-        showDistributorProducts(rowID);
-    }
 
     function showDistributorProducts(rowId) {
         /**

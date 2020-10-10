@@ -73,10 +73,10 @@
         }
 
         function onButtonClick(buttonId) {
-            if (buttonId == 'btnRun') {
+            if (buttonId === 'btnRun') {
                 runReport()
             }
-            else if (buttonId == 'btnCancel') {
+            else if (buttonId === 'btnCancel') {
                 closeWindow();
             }
         }
@@ -128,7 +128,6 @@
 </body>
 <script>
     var toolbar = new dhtmlXToolbarObject("toolbarObj");
-
     setupToolBar(toolbar);
 </script>
 </html>  

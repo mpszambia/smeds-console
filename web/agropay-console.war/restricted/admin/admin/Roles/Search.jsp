@@ -64,7 +64,7 @@
                             and Close
                         </td>
                         <td class="toolBarButton" id=btnCancel onaction="window.close();"><img
-                                src="<c:url value="/images/icons/button_cancel.gif"/>" align="absmiddle">&nbsp;Cancel
+                                src="<c:url value="/images/icons/button_close.gif"/>" align="absmiddle">&nbsp;Cancel
                         </td>
                     </tr>
                 </table>

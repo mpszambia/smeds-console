@@ -40,7 +40,7 @@
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-            toolbar.addButton('btnCancel', 0, "Cancel", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 0, "Cancel", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel search');
 
             toolbar.attachEvent("onClick", onButtonClick);

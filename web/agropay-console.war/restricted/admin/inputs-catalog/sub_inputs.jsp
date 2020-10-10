@@ -147,7 +147,7 @@
     }
 
     var buyingPopulationGridUrl = '<c:url value="purchasing/buying-population/buying_population_grid_data.jsp"/>';
-    var farmerStoreUrl = "<c:url value="purchasing/buying-population/farmer_store.jsp"/>";
+    var farmerStoreUrl = "<c:url value="purchasing/buying-population/farmer_purchase.jsp?schemeId=-1"/>";
     function setupSalesContentPane() {
         try {
             dhxInputSalesFarmerToolbar = dhxProductSalesLayout.cells("a").attachToolbar();
@@ -159,7 +159,6 @@
             dhxProductSalesBuyingPopulationGrid = dhxProductSalesLayout.cells("a").attachGrid();
             setupProductSalesBuyingPopulationGrid();
 
-
         }catch(err){
             alert(err.message);
         }
@@ -168,28 +167,26 @@
     function setupProductSalesBuyingPopulationGrid(){
 
         dhxProductSalesBuyingPopulationGrid.preventIECaching(true);
-        dhxProductSalesBuyingPopulationGrid.setHeader("&nbsp;,Name,Gender,NRC#,Location,Town, Date,Mobile");
+        dhxProductSalesBuyingPopulationGrid.setHeader("&nbsp;,Name,Gender,NRC#,Location,Town, Registered,Mobile");
         dhxProductSalesBuyingPopulationGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxProductSalesBuyingPopulationGrid.setSkin("dhx_skyblue");
         dhxProductSalesBuyingPopulationGrid.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
         dhxProductSalesBuyingPopulationGrid.setColSorting("na,str,str,str,str,str,date,int");
-        dhxProductSalesBuyingPopulationGrid.setInitWidths("30,130,60,100,120,90,90,90");
+        dhxProductSalesBuyingPopulationGrid.setInitWidths("30,130,50,75,120,90,70,80");
         dhxProductSalesBuyingPopulationGrid.setColAlign("center,left,center,left,left,left,left,right");
         dhxProductSalesBuyingPopulationGrid.init();
         dhxProductSalesBuyingPopulationGrid.attachEvent("onRowSelect", displayProductCatalog);
     }
 
     function displayProductCatalog(rowId){
-        var url = farmerStoreUrl+"?beneficiaryId="+rowId;
-        //dhxProductSalesLayout.cells("b").attachURL(url);
+        var url = farmerStoreUrl+"&beneficiaryId="+rowId;
         var width = screen.availWidth*0.425;
         var height = screen.availHeight*0.575;
-        launchDHXWindow(width,height,url,true,"Farmer Store");
+        launchDHXWindow(width,height,url,true,"Farmer Store Purchase");
     }
 
     var dhxWins;
     function launchDHXWindow(w, h, srcURL, resizable, title) {
-
         dhxWins = new dhtmlXWindows();
         dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
         dhtmlxWin.attachURL(srcURL);
@@ -200,6 +197,7 @@
         }else {
             dhtmlxWin.denyResize();
         }
+
     }
 
 
@@ -262,14 +260,15 @@
     var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>';
     function loadInputCatalogDataGrid(organizationId) {
         if (organizationId > 0 && dhxInputsCatalogGridView ) {
-            dhxInputsCatalogGridView.clearAndLoad(dataUrl);
+            var url = dataUrl+"?organizationId="+organizationId;
+            dhxInputsCatalogGridView.clearAndLoad(url);
         }
     }
 
 
     function setupInputProductsGrid() {
         dhxProductDetailsLayout.cells("b").showHeader();
-        dhxProductDetailsLayout.cells("b").setText("Registered Inputs");
+        dhxProductDetailsLayout.cells("b").setText("Catalog Registered Inputs");
 
         dhxInputsCatalogGridView = dhxProductDetailsLayout.cells("b").attachGrid();
         dhxInputsCatalogGridView.preventIECaching(true);
@@ -290,30 +289,32 @@
 
 
     function updateInputCatalogEntry(rowId, columnId, state) {
-        var url = "<c:url value="./actions/actionUpdateInputCatalogActivation.jsp"/>?inputCatalogId="+rowId+"&state=" + state;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        parent.moduleProgressOn();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState === 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trim();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code === '0') {
-                        //update successful, refresh satellite grid
-                        parent.moduleProgressOff();
-                        parent.loadInputCatalogDataGrid(${param.organizationId});
-                    } else {
-                        //not successful with update, notify user
-                        alert(resultList[1]);
+        try{
+            var url = "<c:url value="./actions/actionUpdateInputCatalogActivation.jsp"/>?inputCatalogId="+rowId+"&state=" + state;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            //update successful, refresh satellite grid
+                            parent.loadInputCatalogDataGrid(${param.organizationId});
+                        } else {
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                        }
                     }
                 }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }catch(err){
+            alert(err.message);
+        }
     }
 
 
@@ -348,7 +349,7 @@
         dhxInputCatalogToolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
         dhxInputCatalogToolbar.addSeparator("sep3", 6);
-        dhxInputCatalogToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputCatalogToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_close.gif");
         dhxInputCatalogToolbar.setItemToolTip('btnClose', 'Close');
 
         dhxInputCatalogToolbar.attachEvent("onClick", onInputCatalogButtonClick);
@@ -378,7 +379,7 @@
         dhxInputSalesFarmerToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
 
         dhxInputSalesFarmerToolbar.addSeparator("sep3", 6);
-        dhxInputSalesFarmerToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputSalesFarmerToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_close.gif");
         dhxInputSalesFarmerToolbar.setItemToolTip('btnClose', 'Close');
 
         dhxInputSalesFarmerToolbar.attachEvent("onClick", onFarmerToolbarButtonClick);
@@ -404,7 +405,7 @@
         dhxInputSalesProductToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
 
         dhxInputSalesProductToolbar.addSeparator("sep3", 6);
-        dhxInputSalesProductToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputSalesProductToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_close.gif");
         dhxInputSalesProductToolbar.setItemToolTip('btnClose', 'Close');
 
         dhxInputSalesProductToolbar.attachEvent("onClick", onSalesProductToolbarButtonClick);
@@ -434,7 +435,7 @@
         dhxInputGridToolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
         dhxInputGridToolbar.addSeparator("sep3", 9);
-        dhxInputGridToolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_cancel.gif");
+        dhxInputGridToolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_close.gif");
         dhxInputGridToolbar.setItemToolTip('btnClose', 'Close');
 
         dhxInputGridToolbar.attachEvent("onClick", onInputGridButtonClick);
@@ -659,8 +660,17 @@
         }
     }
 
-
     function closeEditWindow(reload) {
+        if (dhtmlxWin) {
+            dhtmlxWin.close();
+        }
+        if (reload) {
+            location.reload();
+        }
+    }
+
+
+    function closeProductOrderWindow(reload) {
         if (dhtmlxWin) {
             dhtmlxWin.close();
         }

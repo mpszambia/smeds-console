@@ -129,7 +129,7 @@
             dhxConfirmationListToolbar.setItemToolTip('bntDelete', 'Delete Bank Confirmation List');
             dhxConfirmationListToolbar.disableItem('bntDelete');
             dhxConfirmationListToolbar.addSeparator("sep4", 4);
-            dhxConfirmationListToolbar.addButton('btnClose', 5, "Close", "button_close.gif", "button_cancel.gif");
+            dhxConfirmationListToolbar.addButton('btnClose', 5, "Close", "button_close.gif", "button_close.gif");
             dhxConfirmationListToolbar.setItemToolTip('btnClose', 'Close');
             dhxConfirmationListToolbar.addSeparator("sep6", 6);
             dhxConfirmationListToolbar.addButton('btnMessageBoard', 7, "", null, null);

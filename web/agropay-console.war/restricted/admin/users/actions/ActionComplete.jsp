@@ -40,7 +40,7 @@
             <td>
                <table cellspacing="0">
                   <tr>
-                     <td class="toolBarButton" id=btnCancel onaction="javascript:window.close();"><img src="<c:url value="/images/icons/button_cancel.gif"/>" align="absmiddle">&nbsp;Close</td>
+                     <td class="toolBarButton" id=btnCancel onaction="javascript:window.close();"><img src="<c:url value="/images/icons/button_close.gif"/>" align="absmiddle">&nbsp;Close</td>
                   </tr>
                </table>
             </td>

@@ -110,7 +110,7 @@
             toolbar.addButton('btnSave', 0, "Save and Close", "data_disk.gif", null);
             toolbar.setItemToolTip('btnSave', 'Search for a beneficiary');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel search');
             toolbar.attachEvent("onClick", onButtonClick);
 

@@ -247,7 +247,7 @@
             toolbar.setItemToolTip('btnPrint', 'Print Transfer');
             toolbar.addSeparator("sep5", 5);
 
-            toolbar.addButton('btnClose', 6, "Close", "button_close.gif", "button_cancel.gif");
+            toolbar.addButton('btnClose', 6, "Close", "button_close.gif", "button_close.gif");
             toolbar.setItemToolTip('btnClose', 'Close');
             toolbar.attachEvent("onClick", onButtonClick);
         }

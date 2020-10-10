@@ -27,10 +27,8 @@
 
     Connection connection = null;
     Statement statement = null;
-    PreparedStatement customerPreparedStatement = null;
     PreparedStatement beneficiaryPreparedStatement = null;
     ResultSet customerResultSet = null;
-    String customerQuery = "Select b.firstName, b.lastName from store_customers_xref scx, beneficiaries b where customerId = ? AND b.beneficiaryId = scx.farmerId   ";
     String beneficiaryQuery = "Select firstName,lastName from beneficiaries where beneficiaryId = ? ";
     ResultSet resultSet = null;
 
@@ -54,7 +52,6 @@
 
     try {
 
-        customerPreparedStatement = connection.prepareStatement(customerQuery);
         beneficiaryPreparedStatement = connection.prepareStatement(beneficiaryQuery);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transactionsQuery =
@@ -85,9 +82,7 @@
             sqlCount += fieldConstraint;
         }
 
-
         RetailTransactionType retailTransactionType = RetailTransactionType.resolve(type);
-
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {
@@ -121,27 +116,21 @@
             terminalId = resultSet.getString("terminalId");
             card = resultSet.getString("account");
             if (terminalId.contains(TransactionPlatform.STORE.getType())) {
-                customerPreparedStatement.setLong(1, payeeId);
-                customerResultSet = customerPreparedStatement.executeQuery();
-                while (customerResultSet.next()) {
-                    //the payeeId is not a beneficiary, but a web customer
-                    first = customerResultSet.getString("firstName");
-                    last = customerResultSet.getString("lastName");
-                }
                 terminalId = TransactionPlatform.STORE.getReadableValue();
                 card = StringUtils.leftPad(card, 5, "0");
                 locationName = "Online Store";
             } else {
-
+                if (!Objects.equals(card, "UNKNOWN")) {
+                    card = characterMasker.maskString(4, card, 4, '*');
+                }
+            }
+            if(payeeId>0) {
                 beneficiaryPreparedStatement.setLong(1, payeeId);
                 customerResultSet = beneficiaryPreparedStatement.executeQuery();
                 while (customerResultSet.next()) {
                     //the payeeId is not a beneficiary, but a web customer
                     first = customerResultSet.getString("firstName");
                     last = customerResultSet.getString("lastName");
-                }
-                if (!Objects.equals(card, "UNKNOWN")) {
-                    card = characterMasker.maskString(4, card, 4, '*');
                 }
             }
 
@@ -178,7 +167,7 @@
             out.println(retailTransactionType.getReadableValue());
             out.println("</cell>");
 
-            if (retailTransactionType == RetailTransactionType.E_MONEY) {
+            if (retailTransactionType == RetailTransactionType.E_MONEY ) {
                 out.println("<cell>");
                 out.println(first + " " + last);
                 out.println("</cell>");
@@ -187,7 +176,7 @@
                 out.println("</cell>");
             }
 
-            if (retailTransactionType == RetailTransactionType.SCHEME) {
+            if (retailTransactionType == RetailTransactionType.SCHEME || retailTransactionType==RetailTransactionType.CREDIT) {
                 out.println("<cell>");
                 out.println(schemeName);
                 out.println("</cell>");
@@ -229,10 +218,6 @@
             if (customerResultSet != null) {
                 customerResultSet.close();
             }
-            if (customerPreparedStatement != null) {
-                customerPreparedStatement.close();
-            }
-
 
         } catch (SQLException sqe) {
             sqe.printStackTrace();

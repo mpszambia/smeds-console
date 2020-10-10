@@ -114,7 +114,7 @@ function setupToolBar(toolbar) {
     toolbar.addButton('btnCancel', 3, "Cancel", "cross.gif", "cross-inactive.gif");
     toolbar.setItemToolTip('btnCancel', 'Cancel Work Package');
     toolbar.addSeparator("sep4", 4);
-    toolbar.addButton('btnClose', 5, "Close", "button_close.gif", "button_cancel.gif");
+    toolbar.addButton('btnClose', 5, "Close", "button_close.gif", "button_close.gif");
     toolbar.setItemToolTip('btnClose', 'Close');
     toolbar.addSeparator("sep6", 6);
     toolbar.addButton('btnMessageBoard', 7, "", null, null);

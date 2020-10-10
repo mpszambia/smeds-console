@@ -205,7 +205,7 @@ function setupToolBar(toolbar) {
     toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
     toolbar.addSeparator("sep3", 7);
-    toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_cancel.gif");
+    toolbar.addButton('btnClose', 8, "Close", "button_close.gif", "button_close.gif");
     toolbar.setItemToolTip('btnClose', 'Close');
 
     toolbar.attachEvent("onClick", onButtonClick);

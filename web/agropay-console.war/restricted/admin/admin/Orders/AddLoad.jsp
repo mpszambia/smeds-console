@@ -112,7 +112,7 @@
             toolbar.addButton('btnSave', 0, "Save and Close", "save.png", null);
             toolbar.setItemToolTip('btnSave', 'Save Region of Delivery');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnClose', 2, "Close", "button_cancel.gif", null);
+            toolbar.addButton('btnClose', 2, "Close", "button_close.gif", null);
             toolbar.setItemToolTip('btnClose', 'Close window');
             toolbar.attachEvent("onClick", onButtonClick);
 

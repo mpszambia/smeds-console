@@ -72,7 +72,7 @@
                         <td><img src="<c:url value="/images/icons/button_seperator.gif"/>" align="absmiddle" width="12"
                                  height="20"></td>
                         <td class="ToolBarButtons" id=btnCancel onaction="window.close();"><img
-                                src="<c:url value="/images/icons/button_cancel.gif"/>" align="absmiddle" width="16"
+                                src="<c:url value="/images/icons/button_close.gif"/>" align="absmiddle" width="16"
                                 height="20">&nbsp;Cancel
                         </td>
                     </tr>

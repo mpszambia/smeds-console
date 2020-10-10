@@ -128,7 +128,7 @@
          toolbar.setItemToolTip('btnCreateVehicle', 'Register new vehicle');
          toolbar.addSeparator("sep", 10);*/
 
-        toolbar.addButton('btnClose', 11, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addButton('btnClose', 11, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);

@@ -56,7 +56,7 @@
             toolbar.addButton('btnNext', 0, "Search and Close", "button_search.gif", null);
             toolbar.setItemToolTip('btnNext', 'Click to processed to the next step');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnCancel', 2, "Cancel", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 2, "Cancel", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Cancel');
 
             toolbar.attachEvent("onClick", onButtonClick);

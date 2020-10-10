@@ -238,7 +238,7 @@
         toolbar.setItemToolTip('btnSave', 'Save new scheme');
         toolbar.addSeparator("sep", 1);
 
-        toolbar.addButton('btnCancel', 4, "Clear", "button_cancel.gif", "button_cancel.gif");
+        toolbar.addButton('btnCancel', 4, "Clear", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnCancel', 'Clear this form');
         toolbar.attachEvent("onClick", onButtonClick);
 

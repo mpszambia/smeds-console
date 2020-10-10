@@ -164,7 +164,7 @@
         toolbar.setItemToolTip('btnRefresh', 'Refresh the display');
         toolbar.addSeparator("sep7", 15);
 
-        toolbar.addButton('btnClose', 16, "Close", "button_close.gif", "button_cancel.gif");
+        toolbar.addButton('btnClose', 16, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
         dhxToolbar.disableItem('btnClose');
 

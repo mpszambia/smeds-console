@@ -54,7 +54,7 @@
             toolbar.addButton('btnSave', 0, "Save", "document_ok.gif", "document_ok.gif");
             toolbar.setItemToolTip('btnSave', 'Save task');
             toolbar.addSeparator("sep", 1);
-            toolbar.addButton('btnClose', 2, "Close", "button_close.gif", "button_cancel.gif");
+            toolbar.addButton('btnClose', 2, "Close", "button_close.gif", "button_close.gif");
             toolbar.setItemToolTip('btnClose', 'Close');
 
             toolbar.attachEvent("onClick", onButtonClick);

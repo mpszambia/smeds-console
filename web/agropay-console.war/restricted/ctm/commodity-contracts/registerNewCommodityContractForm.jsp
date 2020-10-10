@@ -670,7 +670,7 @@
         toolbar.addButton('btnSave', 0, "Save", "save.png", "save.png");
         toolbar.setItemToolTip('btnSave', 'Register contract');
         toolbar.addSeparator("sep", 1);
-        toolbar.addButton('btnCancel', 4, "Close", "button_cancel.gif", "button_cancel.gif");
+        toolbar.addButton('btnCancel', 4, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnCancel', 'Close this window');
         toolbar.attachEvent("onClick", onButtonClick);
 

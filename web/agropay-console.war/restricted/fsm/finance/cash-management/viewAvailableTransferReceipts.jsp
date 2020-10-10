@@ -77,7 +77,7 @@
         function setupToolBar(toolbar) {
 
             toolbar.setIconsPath("<c:url value="/images/icons/" />");
-            toolbar.addButton('btnCancel', 0, "Close", "button_cancel.gif", null);
+            toolbar.addButton('btnCancel', 0, "Close", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Close window');
 
             toolbar.attachEvent("onClick", onButtonClick);

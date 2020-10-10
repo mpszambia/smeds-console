@@ -106,7 +106,7 @@
         toolbar.addText('txtGroupName', 0, '${groupName}');
         toolbar.addSeparator("sep", 1);
 
-        if('${param.groupId}'=='${RG4}'){
+        if('${param.groupId}'==='${RG4}'){
             toolbar.addButton('btnDate', 4, "Select Period", "calendar.png", null);
             toolbar.setItemToolTip('btnDate', 'Select the period to execute the report for');
             toolbar.addSeparator("sep1", 5);
@@ -116,7 +116,7 @@
         toolbar.setItemToolTip('btnExport', 'Export to Excel');
         toolbar.addSeparator("sep1", 5);
 
-        toolbar.addButton('btnClose', 6, "Close", "button_cancel.gif", null);
+        toolbar.addButton('btnClose', 6, "Close", "button_close.gif", null);
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -126,19 +126,19 @@
 
     function onButtonClick(buttonId) {
 
-        if (buttonId == 'btnDate') {
+        if (buttonId === 'btnDate') {
 
             displayDateSelectorDialog('${groupName}','${groupId}');
 
-        } else if (buttonId == 'btnSelect') {
+        } else if (buttonId === 'btnSelect') {
 
             runSelectedReport('${groupName}','${groupId}');
 
-        } else if (buttonId == 'btnExport') {
+        } else if (buttonId === 'btnExport') {
 
             exportToExcel();
 
-        } else if (buttonId == 'btnClose') {
+        } else if (buttonId === 'btnClose') {
             loadNoContext();
         }
     }
@@ -190,7 +190,7 @@
         }else  if(reportGroupId==='${RG3}'){
             qString = '<c:url value="./data/detailedLFRReportData.jsp?status=${param.lfrStatus}"/>';
 
-        }else  if(reportGroupId=='${RG4}'){
+        }else  if(reportGroupId==='${RG4}'){
 
             qString = '<c:url value="./data/orderFulfillmentReportData.jsp"/>?startDate='+startDate+'&endDate='+endDate;
             reportGrid.preventIECaching(true);
@@ -223,7 +223,7 @@
 
     function exportToExcel() {
         var r = confirm("Export report data?");
-        if (r == true) {
+        if (r === true) {
             if (reportGrid) {
                 reportGrid.toExcel('/XML2Excel/generate');
             }

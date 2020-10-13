@@ -29,22 +29,28 @@
     connection = DatabaseConnector.getConnection();
     statement = null;
     rs = null;
-    String sql = "  SELECT SUM(rt.transactionTotal)  AS expenditure, MONTH(rt.creationTime) AS purchaseMonth " +
+    String sql = "  SELECT SUM(rt.transactionTotal)  AS expenditure," +
+            " IFNULL(MONTH(rt.transactionDate), MONTH(rt.creationTime))  AS purchaseMonth, " +
+            " IFNULL(YEAR(rt.transactionDate), YEAR(rt.creationTime)) AS purchaseYear " +
             " FROM retail_transactions rt " +
             " WHERE rt.payeeId = ? " +
-            " GROUP BY purchaseMonth";
+            " GROUP BY purchaseMonth ASC"+
+            " ORDER BY purchaseYear, purchaseMonth ASC ";
     // Execute the query
     statement = connection.prepareStatement(sql);
     statement.setLong(1,farmerId);
     rs = statement.executeQuery();
     int month;
     String paymentMonth ="";
+    String purchaseYear;
     Double expenditure = null;
     // output data in XML format
     out.println("<data>");
     int i = 1;
     while (rs.next()) {
       expenditure = rs.getDouble("expenditure");
+      purchaseYear = rs.getString("purchaseYear");
+      purchaseYear = purchaseYear.substring(2,4);
       month = rs.getInt("purchaseMonth");
       switch (month){
         case 1:
@@ -90,17 +96,17 @@
       }
       out.println("<item>");
       out.println("<expenditure>");
-      out.println(CurrencyFormatter.format(expenditure.floatValue(),"###.##")); //show thousands of kwacha
+      out.println(CurrencyFormatter.format(expenditure.floatValue(),"###,###.##")); //show thousands of kwacha
       out.println("</expenditure>");
       out.println("<paymentMonth>");
-      out.println(paymentMonth);
+      out.println(paymentMonth+", "+purchaseYear);
       out.println("</paymentMonth>");
       out.println("</item>");
       i++;
     }
     out.write("</data>");
   }catch(Exception ex){
-
+    ex.printStackTrace();
   }finally{
     try{
       if(rs!=null)

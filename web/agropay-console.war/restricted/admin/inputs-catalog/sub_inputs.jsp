@@ -418,15 +418,15 @@
         dhxInputSalesFarmerToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         dhxInputSalesFarmerToolbar.addSeparator("sep", 3);
 
-        dhxInputSalesFarmerToolbar.addButton('btnAdd', 4, "New Sale", "package_open-new.png", "package_open-new.png");
+      /*  dhxInputSalesFarmerToolbar.addButton('btnAdd', 4, "New Sale", "package_open-new.png", "package_open-new.png");
         dhxInputSalesFarmerToolbar.setItemToolTip('btnAdd', 'Create a new order');
-        dhxInputSalesFarmerToolbar.addSeparator("sep", 5);
+        dhxInputSalesFarmerToolbar.addSeparator("sep", 5);*/
 
-        dhxInputSalesFarmerToolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
+        dhxInputSalesFarmerToolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
         dhxInputSalesFarmerToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
 
-        dhxInputSalesFarmerToolbar.addSeparator("sep3", 6);
-        dhxInputSalesFarmerToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_close.gif");
+        dhxInputSalesFarmerToolbar.addSeparator("sep3", 5);
+        dhxInputSalesFarmerToolbar.addButton('btnClose', 6, "Close", "button_close.gif", "button_close.gif");
         dhxInputSalesFarmerToolbar.setItemToolTip('btnClose', 'Close');
 
         dhxInputSalesFarmerToolbar.attachEvent("onClick", onFarmerToolbarButtonClick);

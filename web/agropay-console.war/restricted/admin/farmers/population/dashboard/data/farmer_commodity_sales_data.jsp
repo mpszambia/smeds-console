@@ -86,7 +86,7 @@
 
 			out.println("<item>");
 			out.println("<sales>");
-			out.println(CurrencyFormatter.format(income.floatValue()/1000, "###,###.##"));
+			out.println(CurrencyFormatter.format(income.floatValue(), "###,###.##"));
 			out.println("</sales>");
 			out.println("<month>");
 			out.println(paymentMonth+", "+saleYear);

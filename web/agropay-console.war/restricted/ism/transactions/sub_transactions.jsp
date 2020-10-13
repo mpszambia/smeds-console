@@ -292,7 +292,7 @@
 
         function setupCreditTransactionsGrid() {
             dhxCreditTransactionDataGridView.preventIECaching(true);
-            dhxCreditTransactionDataGridView.setHeader("&nbsp;,Receipt #,Terminal,Retailer,Location,Transaction Type,Scheme,Buyer,Total,Cashier,Time,Status");
+            dhxCreditTransactionDataGridView.setHeader("&nbsp;,Receipt #,Terminal,Location,Retailer,Transaction Type,Scheme,Buyer,Total,Cashier,Transaction Time,Status");
             dhxCreditTransactionDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxCreditTransactionDataGridView.setSkin("dhx_skyblue");
             dhxCreditTransactionDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");

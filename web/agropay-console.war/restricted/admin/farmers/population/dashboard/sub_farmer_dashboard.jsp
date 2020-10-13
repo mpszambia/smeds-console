@@ -200,8 +200,8 @@
 
             yAxis: {
                 start: 0,
-                end: 100,
-                step: 20,
+                end: 25,
+                step: 5,
                 title: "&nbsp;&nbsp;Kwacha ('000)",
                 lines: true
             }
@@ -269,7 +269,6 @@
         if (schemeActivityChart) {
             schemeActivityChart.destructor();
         }
-
 
         schemeActivityChart = new dhtmlXChart({
             view: "bar",

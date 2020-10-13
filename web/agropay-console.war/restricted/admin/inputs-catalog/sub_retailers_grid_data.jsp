@@ -38,13 +38,14 @@
 
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = " SELECT DISTINCT(o.organizationName), o.organizationId, o.organizationType, COUNT(ic.`distributorId`) AS productCount, o.active " +
+        String catalogQuery = " SELECT DISTINCT(o.organizationName), o.organizationId, o.organizationType, COUNT(ic.`distributorId`) AS productCount, ic.active " +
                 " FROM inputs_catalog ic, organizations o " +
                 " WHERE o.organizationId = ic.distributorId " +
+                " AND o.active = true " +
                 " GROUP BY organizationId ";
 
         String filterText = request.getParameter("filterText");
-        filterText = (filterText != null) ? filterText.trim() : "";
+        filterText = (filterText != null) ? filterText.trim() : "*";
         if (!filterText.equals("*")) {
             String fieldConstraint = " AND o.organizationName like '%" + filterText + "%' ";
             catalogQuery += fieldConstraint;
@@ -65,6 +66,7 @@
         //and limit statements
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        System.out.println("catalogQuery = " + catalogQuery);
         resultSet = statement.executeQuery(catalogQuery);
         String distributor,organizationType;
         long organizationId;
@@ -83,12 +85,14 @@
             distributor = resultSet.getString("o.organizationName");
             productCount = resultSet.getInt("productCount");
             organizationType = OrganizationType.resolve(resultSet.getString("o.organizationType")).getName();
-            active = resultSet.getBoolean("o.active");
+            active = resultSet.getBoolean("ic.active");
 
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                checked = 1;
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                checked = 0;
             }
             out.println("<row id='" + organizationId + "'>");
             out.println("<cell>");
@@ -103,6 +107,7 @@
             out.println("<cell>");
             out.println(productCount);
             out.println("</cell>");
+            out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
         }
 

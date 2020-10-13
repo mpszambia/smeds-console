@@ -68,16 +68,17 @@
         qString = dataUrl + "&searchField=${searchField}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Retailer,Organization Type, Products");
+        dhxDataGridView.setHeader("&nbsp;,Retailer,Organization Type, Products, Include");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str");
-        dhxDataGridView.setInitWidths("20,300, 150,75");
-        dhxDataGridView.setColAlign("left,left,left,center");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ch");
+        dhxDataGridView.setColSorting("na,str,str,str,na");
+        dhxDataGridView.setInitWidths("20,300, 150,75,75");
+        dhxDataGridView.setColAlign("left,left,left,right,center");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", showDistributorProducts);
+        dhxDataGridView.attachEvent("onCheck", updateSupplierCatalogEntry);
         dhxDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxDataGridView.attachEvent("onXLE", dataLoadingEnded);
 
@@ -86,32 +87,7 @@
     }
 
 
-    function updateInputCatalogEntry(rowId, columnId, state) {
-        var url = "<c:url value="./actions/actionUpdateInputCatalogActivation.jsp"/>?inputCatalogId="+rowId+"&state=" + state;
-        var ajaxRequest = GetBrowserXMLHttpRequest();
-        parent.moduleProgressOn();
-        // Create a function that will receive data sent from the server
-        ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState === 4) {
-                var response = ajaxRequest.responseText;
-                response = response.trim();
-                var resultList = response.split('|');
-                if (resultList.length > 1) {
-                    var code = resultList[0];
-                    if (code === '0') {
-                        //update successful, refresh satellite grid
-                        parent.moduleProgressOff();
-                        parent.refresh();
-                    } else {
-                        //not successful with update, notify user
-                        alert(resultList[1]);
-                    }
-                }
-            }
-        };
-        ajaxRequest.open("GET", url, true);
-        ajaxRequest.send(null);
-    }
+
 
 
     function dataLoadingStarted(grid_obj) {
@@ -123,12 +99,7 @@
     }
 
 
-    function showDistributorProducts(rowId) {
-        /**
-         * parent is sub_locations.jsp
-         */
-        parent.displayDistributorProducts(rowId);
-    }
+
 
 </script>
 

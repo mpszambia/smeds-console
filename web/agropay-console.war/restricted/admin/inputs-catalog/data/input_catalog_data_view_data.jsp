@@ -47,6 +47,7 @@ To change this template use File | Settings | File Templates.
 				" WHERE ic.inputId = inp.inputId   " +
 				" AND inp.productId = pb.productId   " +
 				" AND ic.distributorId = o.organizationId   " +
+				" AND ic.active = true   " +
 				" AND pb.productType = '"+ ProductType.INPUT.getType()+"' " ;
 
 

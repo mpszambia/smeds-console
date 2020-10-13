@@ -9,12 +9,13 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.InputsResource" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.RetailTransactionsResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.*" %>
+<%@ page import="com.ads.agropay.persistence.views.Input" %>
+<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
+<%@ page import="com.ads.agropay.persistence.views.RetailTransactionLineItem" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.*" %>
 <%@ page import="com.google.gson.Gson" %>
-<%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html" %>
 <%
@@ -26,14 +27,11 @@
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     RetailTransactionsResource retailTransactionsResource = ConsoleApplicationCore.getInstance().getRetailTransactionsResource();
     InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    RestResponse<ProductOrder> productOrderRestResponse = null;
-    RestResponse<Boolean> deregisterResponse = null;
-    ServicesType servicesType = ServicesType.INPUT_SUPPLY;
     String total = request.getParameter("total");
     String orderDateInput = request.getParameter("orderDateInput");
     String schemeId = request.getParameter("schemeId");
-    Date transactionDate = sdf.parse(orderDateInput);
+
+
     String destinationLocationId = request.getParameter("destinationLocationId");
     String farmerId = request.getParameter("farmerId");
     String orders = request.getParameter("order_list");
@@ -81,8 +79,6 @@
 
     String terminalSaleId = String.valueOf(System.currentTimeMillis());
     String terminalReceiptNumber = String.valueOf(System.currentTimeMillis());
-    String startTime = transactionDate.toString();
-    String endTime = transactionDate.toString();
     String status = "PENDING";
     String saleType = RetailTransactionType.CREDIT.getType();
     String eMoneyType = EMoneyTransactionType.CARD.getType();
@@ -96,8 +92,7 @@
             terminalReceiptNumber,
             schemeId,
             farmerId,
-            startTime,
-            endTime,
+            orderDateInput,
             createdBy,
             status,
             saleType,

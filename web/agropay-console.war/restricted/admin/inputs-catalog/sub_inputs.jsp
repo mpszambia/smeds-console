@@ -79,7 +79,7 @@
     var searchField;
     var filterText = "*";
     var stateMap;
-    var retailersGridUrl = '<c:url value="sub_retailers_grid.jsp"/>';
+    var dhxProductDistributorsGridView;
 
 
     function setupLayout() {
@@ -140,7 +140,7 @@
     function setupCatalogContentPane() {
         dhxInputCatalogToolbar   = dhxProductCatalogLayout.cells("a").attachToolbar();
         setupInputCatalogToolBar();
-        dhxProductCatalogLayout.cells("a").setText("Input Catalog");
+        dhxProductCatalogLayout.cells("a").setText("Product Catalog");
         loadInputCatalogDataView();
         dhxStoreStatusBar =  dhxProductCatalogLayout.cells("a").attachStatusBar();
 
@@ -200,19 +200,67 @@
 
     }
 
-
-
     function loadNoContext() {
         dhxProductDetailsLayout.cells("c").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
+    var filterOn;
+    var displayRows = 20;
+    var distributorsDataUrl = '<c:url value="sub_retailers_grid_data.jsp"/>?count=200';
     function loadRetailersGrid() {
         searchField = (searchField != null) ? searchField : "";
-        dhxProductDetailsLayout.cells("a").showHeader();
-        dhxProductDetailsLayout.cells("a").setText("Retailers");
-        var url = retailersGridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-        dhxProductDetailsLayout.cells("a").attachURL(url);
+        if(dhxProductDistributorsGridView){
+            dhxProductDistributorsGridView.clearAndLoad(distributorsDataUrl);
+        }else {
+            dhxProductDetailsLayout.cells("a").showHeader();
+            dhxProductDetailsLayout.cells("a").setText("Retailers");
+            dhxProductDistributorsGridView = dhxProductDetailsLayout.cells("a").attachGrid();
+            dhxProductDistributorsGridView.preventIECaching(true);
+            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Organization Type, Products, Include");
+            dhxProductDistributorsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
+            dhxProductDistributorsGridView.setSkin("dhx_skyblue");
+            dhxProductDistributorsGridView.setColTypes("img,ro,ro,ro,ch");
+            dhxProductDistributorsGridView.setColSorting("na,str,str,str,na");
+            dhxProductDistributorsGridView.setInitWidths("20,300,150,75,75");
+            dhxProductDistributorsGridView.setColAlign("left,left,left,right,center");
+
+            dhxProductDistributorsGridView.init();
+            dhxProductDistributorsGridView.attachEvent("onRowSelect", displayDistributorProducts);
+            dhxProductDistributorsGridView.attachEvent("onCheck", updateSupplierCatalogEntry);
+            dhxProductDistributorsGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxProductDistributorsGridView.attachEvent("onXLE", dataLoadingEnded);
+
+            dhxProductDistributorsGridView.loadXML(distributorsDataUrl);
+        }
     }
+
+
+    function updateSupplierCatalogEntry(distributorId, columnId, state) {
+        var url = "<c:url value="./actions/actionUpdateDistributorCatalogActivation.jsp"/>?distributorId="+distributorId+"&state=" + state;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        parent.refresh();
+                    } else {
+                        //not successful with update, notify user
+                        alert(resultList[1]);
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+
 
     var inputCatalogDataUrl = "<c:url value="./data/input_catalog_data_view_data.jsp"/>";
     function loadInputCatalogDataView() {
@@ -323,7 +371,6 @@
     }
 
     function dataLoadingEnded(grid_obj) {
-        dhxDataGridView.groupBy(supplierColumn);
         moduleProgressOff();
     }
 
@@ -345,8 +392,8 @@
         dhxInputCatalogToolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
         dhxInputCatalogToolbar.addSeparator("sep", 5);
 
-        dhxInputCatalogToolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
-        dhxInputCatalogToolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+        dhxInputCatalogToolbar.addButton('btnRefreshCatalog', 6, "Refresh", "refresh.png", "refresh.png");
+        dhxInputCatalogToolbar.setItemToolTip('btnRefreshCatalog', 'Refresh the catalog');
 
         dhxInputCatalogToolbar.addSeparator("sep3", 6);
         dhxInputCatalogToolbar.addButton('btnClose', 7, "Close", "button_close.gif", "button_close.gif");
@@ -427,12 +474,12 @@
         dhxInputGridToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         dhxInputGridToolbar.addSeparator("sep", 5);
 
-        dhxInputGridToolbar.addButton('btnAdd', 6, "Add", "packages-new.png", "packages-new.png");
+        dhxInputGridToolbar.addButton('btnAdd', 6, "Add Distributor", "packages-new.png", "packages-new.png");
         dhxInputGridToolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
         dhxInputGridToolbar.addSeparator("sep", 7);
 
-        dhxInputGridToolbar.addButton('btnRefresh', 8, "Refresh", "refresh.png", "refresh.png");
-        dhxInputGridToolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
+        dhxInputGridToolbar.addButton('btnRefreshDistributorGrid', 8, "Refresh", "refresh.png", "refresh.png");
+        dhxInputGridToolbar.setItemToolTip('btnRefreshDistributorGrid', 'Refresh the distributors list');
 
         dhxInputGridToolbar.addSeparator("sep3", 9);
         dhxInputGridToolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_close.gif");
@@ -533,8 +580,8 @@
             }
                 break;
 
-            case 'btnRefresh' : {
-                refresh();
+            case 'btnRefreshCatalog' : {
+                refreshCatalog();
             }
                 break;
 
@@ -612,8 +659,8 @@
             }
                 break;
 
-            case 'btnRefresh' : {
-                refresh();
+            case 'btnRefreshDistributorGrid' : {
+                refreshDistributorsGrid();
             }
                 break;
 
@@ -634,6 +681,14 @@
     function refresh(){
         loadInputCatalogDataGrid(-1);
         loadNoContext();
+    }
+
+    function refreshCatalog(){
+        loadInputCatalogDataView();
+    }
+
+    function refreshDistributorsGrid(){
+        loadRetailersGrid();
     }
 
 

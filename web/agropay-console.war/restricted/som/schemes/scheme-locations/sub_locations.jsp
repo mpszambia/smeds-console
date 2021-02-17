@@ -29,6 +29,11 @@
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.css"/>">
 <link rel="stylesheet" type="text/css"
       href="<c:url value="/dhtmlx/windows/codebase/skins/dhtmlxwindows_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlx.js"/>"></script>
@@ -37,6 +42,17 @@
 
 <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/windows/codebase/dhtmlxwindows.js"/>"></script>
+
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
+<script type="text/javascript"
+        src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
+<script type="text/javascript"
+        src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
 
 <%
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
@@ -52,6 +68,9 @@
 <script type="text/javascript">
     var dhxModuleLayout;
     var dhxLayoutCenter;
+    var dhxDetailsLayout;
+    var dhxInputsDataGridView;
+    var dhxCommoditiesDataGridView;
     var dhxToolbar;
     var dhtmlxWin, dhxWins;
     var stateMap, mode = "0", searchValue;
@@ -102,25 +121,106 @@
     function setupModuleContentPane(layout) {
         layout.cells("a").hideHeader();
         layout.cells("b").hideHeader();
-        layout.cells("a").setWidth(650);
+        var width = screen.availWidth * 0.4;
+        layout.cells("a").setWidth(width);
         var contextUrl = "<c:url value="sub_dashboard.jsp?schemeId=${param.schemeId}"/>";
         loadNoContext(contextUrl);
     }
 
     function loadLocationsGrid(locationType) {
         searchValue = (searchValue != null) ? searchValue : "";
-        dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Registered Locations");
+        dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Participants");
         dhxLayoutCenter.cells("a").showHeader();
         var gridUrl = "<c:url value="sub_locations_grid.jsp"/>?searchValue=" + searchValue + "&locationType=" + locationType;
         dhxLayoutCenter.cells("a").attachURL(gridUrl);
     }
 
-    function displayLocation(locationId) {
+    function displaySchemeLocationDetail(locationId) {
         moduleProgressOn();
         dhxToolbar.enableItem('btnClose');
-        dhxLayoutCenter.cells("b").attachURL("<c:url value="viewSchemeLocationDetails.jsp"/>?locationId=" + locationId);
+        var height = screen.availHeight * 0.18;
+        dhxDetailsLayout =  dhxLayoutCenter.cells("b").attachLayout("3T");
+        dhxDetailsLayout.cells("a").setText("Location Details");
+        dhxDetailsLayout.cells("a").setHeight(height);
+        dhxDetailsLayout.cells("a").attachURL("<c:url value="viewSchemeLocationDetails.jsp"/>?locationId=" + locationId);
+        dhxDetailsLayout.cells("b").setText("Buying Commodities");
+        setupLocationCommoditiesGrid(locationId);
+        dhxDetailsLayout.cells("c").setText("Selling Inputs");
+        setupLocationInputsGrid(locationId);
         moduleProgressOff();
     }
+
+    function setupLocationCommoditiesGrid(locationId) {
+
+        var qString = "<c:url value="scheme_location_commodities_grid_data.jsp"/>?locationId=" + locationId;
+
+        if (dhxCommoditiesDataGridView) {
+            //do nothing
+            dhxCommoditiesDataGridView.clearAll();
+        } else {
+            dhxCommoditiesDataGridView = dhxDetailsLayout.cells("b").attachGrid();
+            dhxCommoditiesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxCommoditiesDataGridView.setSkin("dhx_skyblue");
+            dhxCommoditiesDataGridView.setHeader("<b>Location Commodities</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
+            dhxCommoditiesDataGridView.attachHeader("#,&nbsp;,Contract,Commodity,Price,Registered On");
+            dhxCommoditiesDataGridView.setInitWidths("45,20,120,200,60,*");
+            dhxCommoditiesDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
+            dhxCommoditiesDataGridView.setColSorting("int,na,str,str,str,date");
+            dhxCommoditiesDataGridView.setColAlign("right,left,left,left,left,left");
+
+            dhxCommoditiesDataGridView.init();
+            dhxCommoditiesDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxCommoditiesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        }
+
+        if (locationId !== 0) {
+            //alert(qString);
+            dhxCommoditiesDataGridView.loadXML(qString);
+        }
+    }
+
+    function setupLocationInputsGrid(locationId) {
+
+        var qString = "<c:url value="scheme_location_products_grid_data.jsp"/>?locationId=" + locationId;
+
+        if (dhxInputsDataGridView) {
+            //do nothing
+            dhxInputsDataGridView.clearAll();
+        } else {
+            dhxInputsDataGridView = dhxDetailsLayout.cells("c").attachGrid();
+            dhxInputsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+            dhxInputsDataGridView.setSkin("dhx_skyblue");
+            dhxInputsDataGridView.setHeader("<b>Location Inputs</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
+            dhxInputsDataGridView.attachHeader("#,&nbsp;,Contract,Input,Price,Registered On");
+            dhxInputsDataGridView.setInitWidths("45,20,120,200,60,*");
+            dhxInputsDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
+            dhxInputsDataGridView.setColSorting("int,na,str,str,str,date");
+            dhxInputsDataGridView.setColAlign("right,left,left,left,left,left");
+
+            dhxInputsDataGridView.init();
+            dhxInputsDataGridView.attachEvent("onXLS", dataLoadingStarted);
+            dhxInputsDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        }
+
+        if (locationId !== 0) {
+            dhxInputsDataGridView.loadXML(qString);
+        }
+    }
+
+    function dataLoadingStarted(grid_obj) {
+        //parent is sub_confirmations.jsp
+        moduleProgressOn();
+    }
+
+    function dataLoadingEnded(grid_obj) {
+        //parent is sub_confirmations.jsp
+        //clearSatelliteCheckBoxes(0);
+        //parent is sub_confirmations.jsp
+        moduleProgressOff();
+        //dhxInputsDataGridView.groupBy(productType);
+        //dhxInputsDataGridView.collapseAllGroups();
+    }
+
 
     function setupToolBar(toolbar) {
 
@@ -179,39 +279,39 @@
         var targetURL;
         var windowTitle;
 
-        if (buttonId == 'btnRefresh') {
+        if (buttonId === 'btnRefresh') {
             loadLocationsGrid(mode);
         }
-        else if (buttonId == 'btnSearch') {
+        else if (buttonId === 'btnSearch') {
 
             targetURL = 'Search.jsp';
             windowTitle = 'Location Search';
             launchDHXWindow(400, 240, targetURL, 0, windowTitle);
         }
-        else if (buttonId == 'btnNewLocation') {
+        else if (buttonId === 'btnNewLocation') {
             targetURL = '<c:url value="createLocation.jsp?type=location"/>';
             windowTitle = 'New Location Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);
         }
-        else if (buttonId == 'btnNewTown') {
+        else if (buttonId === 'btnNewTown') {
             targetURL = '<c:url value="CreateTown.jsp?type=town"/>';
             windowTitle = 'New Town Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);
-        } else if (buttonId == 'btnNewDistrict') {
+        } else if (buttonId === 'btnNewDistrict') {
             targetURL = '<c:url value="CreateDistrict.jsp?type=district"/>';
             windowTitle = 'New District Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);
-        } else if (buttonId == 'btnNewProvince') {
+        } else if (buttonId === 'btnNewProvince') {
             targetURL = '<c:url value="CreateProvince.jsp?type=province"/>';
             windowTitle = 'New Province Creation';
             launchDHXWindow(500, 325, targetURL, 0, windowTitle);
         }
-        else if (buttonId == 'btnClose') {
+        else if (buttonId === 'btnClose') {
             var contextUrl = "<c:url value="NoContext.jsp"/>";
             loadNoContext(contextUrl);
             dhxToolbar.disableItem('btnClose');
         }
-        else if (buttonId != 'btnSelect') {
+        else if (buttonId !== 'btnSelect') {
             mode = buttonId;
             searchValue = dhxToolbar.getValue('searchText');
             loadLocationsGrid(mode);
@@ -220,7 +320,7 @@
     }
 
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             searchValue = dhxToolbar.getValue(itemId);
             loadLocationsGrid(mode);
         }

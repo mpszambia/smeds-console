@@ -11,14 +11,14 @@
     User user = null;
     try {
         user = new User();
-        Boolean update = Boolean.valueOf(request.getParameter("update"));
+        boolean update = Boolean.valueOf(request.getParameter("update"));
 
         String fname = request.getParameter("fname");
         String lname = request.getParameter("lname");
         String uname = request.getParameter("uname");
         String cellphone = request.getParameter("cellphone");
         String email = request.getParameter("email");
-        Long organizationId = new Long(request.getParameter("organizationId"));
+        long organizationId = new Long(request.getParameter("organizationId"));
         Long locationId = new Long(request.getParameter("locationId"));
 
         if (update) {

@@ -10,7 +10,6 @@
     <%
         String version = pageContext.getServletContext().getInitParameter("Version");
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        System.out.println("currentUser.toXML() ==> " + currentUser.toXML());
         pageContext.setAttribute("version", version);
         final String context = application.getContextPath();
         pageContext.setAttribute("context", context);

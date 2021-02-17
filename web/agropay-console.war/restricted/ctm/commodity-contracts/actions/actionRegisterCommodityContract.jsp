@@ -33,7 +33,7 @@
             RestResponse<Long> longResponse = null;
             if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.COMMODITY_PURCHASING) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractCommodity(commodityId, contract.getContractId());
+                longResponse = contractResource.registerContractCommodity(commodityId, contract.getContractId(),createdBy);
                 if(!longResponse.isSuccess()){
                     message = longResponse.getMessage();
                 }
@@ -41,7 +41,7 @@
             }
             if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
                 ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractInput(serviceId, contract.getContractId());
+                longResponse = contractResource.registerContractInput(serviceId,unitPrice,null,null, contract.getContractId(),createdBy);
                 if(!longResponse.isSuccess()){
                     message = longResponse.getMessage();
                 }

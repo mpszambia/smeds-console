@@ -159,7 +159,7 @@
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab(dashboardTab, "Dashboard", "100px");
         dhxTabbar.addTab(detailsTab, "Details", "60px");
-        dhxTabbar.addTab(locationsTab, "Locations", "120px");
+        dhxTabbar.addTab(locationsTab, "Participants", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
         dhxTabbar.addTab(agroDealersTab, "Agro-Dealers", "100px");
         if(${scheme.isInputPurchaseScheme()}) {

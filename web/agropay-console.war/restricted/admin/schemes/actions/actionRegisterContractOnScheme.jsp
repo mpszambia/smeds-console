@@ -25,7 +25,7 @@
         SchemeBusinessResource schemeBusinessResource = ConsoleApplicationCore.getInstance().getSchemeBusinessResource();
         Long schemeId = scheme.getSchemeId();
         Long contractId = Long.valueOf(request.getParameter("contractId"));
-        Boolean register = Boolean.valueOf(request.getParameter("state"));
+        boolean register = Boolean.parseBoolean(request.getParameter("state"));
         RestResponse<Long> creationResponse = null;
         if (register) {
             //register this provider on the scheme

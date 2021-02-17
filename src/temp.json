@@ -1,0 +1,48 @@
+[
+  {
+    "lineItemId": -1,
+    "locationId": 1871,
+    "remoteInputId": 1041,
+    "productId": 1041,
+    "commodityId": -1,
+    "contractId": -1,
+    "schemeId": -1,
+    "productType": "INPUT_SUPPLY",
+    "quantity": 1.0,
+    "unitPriceAtSale": 25.0,
+    "pocUserId": 0,
+    "createdBy": 0,
+    "creationTime": "Oct 8, 2020 8:33:47 PM",
+    "active": false,
+    "dataValid": true,
+    "emailSettings": {
+      "reportSenderName": "AgroPay Information System",
+      "reportSender": "agropay@mpszambia.com",
+      "reportRecipient": "marcus.achiume@gmail.com",
+      "reportSubject": "Generic Notification"
+    }
+  },
+  {
+    "lineItemId": -1,
+    "locationId": 1871,
+    "remoteInputId": 1041,
+    "productId": 1041,
+    "commodityId": -1,
+    "contractId": -1,
+    "schemeId": -1,
+    "productType": "INPUT_SUPPLY",
+    "quantity": 1.0,
+    "unitPriceAtSale": 10.0,
+    "pocUserId": 0,
+    "createdBy": 0,
+    "creationTime": "Oct 8, 2020 8:33:47 PM",
+    "active": false,
+    "dataValid": true,
+    "emailSettings": {
+      "reportSenderName": "AgroPay Information System",
+      "reportSender": "agropay@mpszambia.com",
+      "reportRecipient": "marcus.achiume@gmail.com",
+      "reportSubject": "Generic Notification"
+    }
+  }
+]

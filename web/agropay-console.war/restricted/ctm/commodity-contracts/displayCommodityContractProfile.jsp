@@ -98,11 +98,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     var locationVolumeChart;
     var dhxTabbar,applicationLayout, dhtmlxWin, dhxWins,
             dhxSatelliteDataGridView,dhxBranchesDataGridView,
-            dhxDetailsTab,dhxLayout;
+        dhxProductsTab,dhxDetailsTab,dhxLayout;
     var dhxDashboardTab,dhxBeneficiariesTab,dhxPurchasingTab,dhxContractTransactionsTab,dhxLoadingOrdersTab;
     var   registeredOwnersGrid, registeredDriversGrid,
             registerVehicleTab, registerOwnerTab, registerDriverTab, registrationTabbar,
-            detailsCell, dashboardCell,contractTransactionsCell,
+        productsCell,detailsCell, dashboardCell,contractTransactionsCell,
             purchasingCell, foldersCell,beneficiariesCell,loadingOrdersCell,
             titleCell,loadedStockSubModules;
     var satelliteRecordsPerPage = 200;
@@ -163,17 +163,19 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "${contract.contractNumber} Details", "200px");
-        dhxTabbar.addTab("performanceTab", "Dashboard", "180px");
+        //dhxTabbar.addTab("detailsTab", "${contract.contractNumber} Details", "200px");
+        dhxTabbar.addTab("performanceTab", "Contract Dashboard", "180px");
+        dhxTabbar.addTab("commoditiesTab", "Contract Commodities", "220px");
         dhxTabbar.addTab("transactionsTab", "Contract Transactions", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
-        setUpDetailsTab('detailsTab',dhxTabbar);
+        //setUpDetailsTab('detailsTab',dhxTabbar);
         setUpPerformanceDashboardTab('performanceTab',dhxTabbar);
+        setUpContractCommoditiesTab('commoditiesTab',dhxTabbar);
         setUpTransactionsTab('transactionsTab',dhxTabbar);
 
         /*run the following code to make the tabs look good*/
-        dhxTabbar.setTabActive('detailsTab');
+        dhxTabbar.setTabActive('commoditiesTab');
         dhxTabbar.setTabActive('performanceTab');
         dhxTabbar.setTabActive('transactionsTab');
         setLastViewedTab(dhxTabbar);
@@ -188,6 +190,8 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         if(activeTab){
             if(activeTab.indexOf('detailsTab')>-1){
                 tabbar.setTabActive('detailsTab');
+            }else if(activeTab.indexOf('commoditiesTab')>-1){
+                tabbar.setTabActive('commoditiesTab');
             }else if(activeTab.indexOf('performanceTab')>-1){
                 tabbar.setTabActive('performanceTab');
             }else if(activeTab.indexOf('transactionsTab')>-1){
@@ -205,6 +209,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         var cookieEntry = 'LastViewedAdminInputProfileTab='+tabId+'; expires=${cookieExpiry}; path=/';
         document.cookie = cookieEntry;
         return true;
+    }
+
+    function setUpContractCommoditiesTab(name,tabbar) {
+        dhxProductsTab = tabbar.cells(name).attachLayout("1C");
+        productsCell = dhxProductsTab.cells('a');
+        productsCell.hideHeader();
+        productsCell.attachURL("<c:url value="contract-commodities/sub_contract_commodities.jsp"/>");
+
     }
 
     function setUpDetailsTab(name,tabbar) {
@@ -253,10 +265,11 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
         dhtmlxWin.button("park").hide();
         dhtmlxWin.centerOnScreen();
         //        dhtmlxWin.enableAutoViewport(true);
-        if (resizable)
+        if (resizable) {
             dhtmlxWin.allowResize();
-        else
+        }else{
             dhtmlxWin.denyResize();
+            }
     }
 
     function clearSatelliteCheckBoxes(state){
@@ -298,14 +311,14 @@ border:1px solid #A4BED4;float:left;margin-left: 20px;"></div>
                 var ajaxRequest = GetBrowserXMLHttpRequest();
                 // Create a function that will receive data sent from the server
                 ajaxRequest.onreadystatechange = function () {
-                    if (ajaxRequest.readyState == 4) {
+                    if (ajaxRequest.readyState === 4) {
                         var response = ajaxRequest.responseText;
                         response = response.trim();
                         var resultList = response.split('|');
                         if (resultList.length > 1) {
                             var code = resultList[0];
                             var newValue = resultList[1];
-                            if (code == 0) {
+                            if (code === 0) {
                                 //update successful, refresh satellite grid
                                 field.style.display = "none";
                                 updateHtmlField(field,newValue,"Html");

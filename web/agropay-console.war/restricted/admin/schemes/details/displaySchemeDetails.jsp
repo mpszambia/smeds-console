@@ -40,6 +40,7 @@
     pageContext.setAttribute("schemeTypes", schemeTypes);
     pageContext.setAttribute("schemeFarmerVisibilities", schemeFarmerVisibilities);
     pageContext.setAttribute("InputPurchase", SchemeType.INPUT_PURCHASE);
+    pageContext.setAttribute("CommodityPurchase", SchemeType.COMMODITY_PURCHASE);
     pageContext.setAttribute("banks", banks);
     pageContext.setAttribute("suppliers", suppliers);
     pageContext.setAttribute("traders", traders);
@@ -253,15 +254,38 @@
                                 <td><b>Scheme Type:</b></td>
                                 <td colspan="2" >${scheme.schemeType.readableValue}</td>
                             </tr>
-                            <c:if test="${scheme.schemeType == InputPurchase}">
-                                <tr>
-                                    <td style="width: 20px;"></td>
-                                    <td valign="top">
-                                        <b>Funds Allocation:</b>
-                                    </td>
-                                    <td colspan="2"><fmt:formatNumber type="currency" minFractionDigits="2"  value="${scheme.creditAmount}"  currencySymbol="K" /></td>
-                                </tr>
-                            </c:if>
+                            <c:choose>
+                                <c:when test="${scheme.schemeType == InputPurchase}">
+                                    <tr>
+                                        <td style="width: 20px;"></td>
+                                        <td valign="top">
+                                            <b>Funds Allocation:</b>
+                                        </td>
+                                        <td colspan="2"><fmt:formatNumber type="currency" minFractionDigits="2"  value="${scheme.creditAmount}"  currencySymbol="K" /></td>
+                                    </tr>
+                                </c:when>
+                                <c:when test="${scheme.schemeType == CommodityPurchase }">
+                                    <tr>
+                                        <td style="width: 20px;"></td>
+                                        <td valign="top">
+                                            <b>Commodity Selection:</b>
+                                        </td>
+                                        <td colspan="2">
+                                            <select style="display: none;"
+                                                    onblur="saveFieldValue(this);"
+                                                    style="width:100px"
+                                                    id="schemeCommodity"
+                                                    name="schemeCommodity"
+                                                    size="1">
+                                                <option value="">Select Commodity</option>
+                                                <c:forEach items="${schemeFarmerVisibilities}" var="visibility">
+                                                    <option value="${visibility.type}">${visibility.readableValue}</option>
+                                                </c:forEach>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </c:when>
+                            </c:choose>
                             <tr>
                                 <td style="width: 20px;"></td>
                                 <td><a style="cursor:hand;" onclick="enableFieldEditing('schemeFarmerVisibility')"

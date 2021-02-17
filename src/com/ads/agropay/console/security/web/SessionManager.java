@@ -177,7 +177,7 @@ public class SessionManager {
      * @param
      * @return ***********************************************************
      */
-    public  String encryptPassword(String pwd) {
+    public static String encryptPassword(String pwd) {
         String encrypted = "";
         try {
             // Encrypt
@@ -196,11 +196,10 @@ public class SessionManager {
      * @param
      * @return ***********************************************************
      */
-    public  String decryptPassword(String pwd) {
+    public static String decryptPassword(String pwd) {
 
         String decrypted = "";
         try {
-
             // Encrypt
             decrypted = DESEncrypter.getEncrypter().decrypt(pwd);
 

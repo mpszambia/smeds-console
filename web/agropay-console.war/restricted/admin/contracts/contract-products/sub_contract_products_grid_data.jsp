@@ -40,8 +40,8 @@
     InputType inputType = null;
     // define variables from incoming columnValuesArray
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
-    System.out.println("contract.getClass().getName() ==> " + contract.getClass().getName());
-    String contractEngagementsQuery = null;
+    Organization productOwner = null;
+    String productOnContractQuery = null;
     if(contract!=null) {
         List<ProductBase> availableContractProducts = new ArrayList<>();
         //we need to pick up the products that this contract may be associated with
@@ -55,12 +55,9 @@
 
         if (contract instanceof FinancialServiceAbstractContract) {
             //if this is a finance contract, we can go to the financial products table
-            contractEngagementsQuery = "SELECT count(*) AS records FROM contract_financial_products cfp " +
+            productOnContractQuery = "SELECT count(*) AS records FROM contract_financial_products cfp " +
                     " WHERE cfp.contractId = ? " +
                     " AND cfp.productId = ? ";
-
-       
-
 
             //this could either be a banking or financial services product
             //financialProductResource.getAllProductsForOrganization()
@@ -69,25 +66,23 @@
             //if this is a service contract
             if (contract instanceof AgencyServiceContract) {
                 //so it is an agency contract so get the agent and the client
-                Organization productOwner = contract.getClient();
+                productOwner = contract.getClient();
                 if (productOwner instanceof Bank || productOwner instanceof FinancialServiceProvider) {
                     //this is a financial product
-                    contractEngagementsQuery = "SELECT count(*) AS records FROM contract_financial_products cfp " +
+                    productOnContractQuery = "SELECT count(*) AS records FROM contract_financial_products cfp " +
                             " WHERE cfp.contractId = ? " +
                             " AND cfp.productId = ? ";
                     financialProducts = financialProductResource.getAllProductsForOrganization(productOwner.getOrganizationId()).getPayload().getValues();
-                    for (FinancialProduct financialProduct : financialProducts) {
-                        availableContractProducts.add(financialProduct);
-                    }
+                    availableContractProducts.addAll(financialProducts);
                 }
             }
 
         } else if (contract instanceof CommodityAbstractContract) {
             //if this is a commodity contract, we can go to the commodity products table
-            contractEngagementsQuery = "SELECT count(*) AS records FROM contract_commodities cfp " +
+            productOnContractQuery = "SELECT count(*) AS records FROM contract_commodities cfp " +
                     " WHERE cfp.contractId = ? " +
                     " AND cfp.commodityId = ? ";
-            Organization productOwner = null;
+
             if(contract instanceof CommodityPurchaseContract){
                 //With a CommodityPurchaseContract, the product owner is a commodity trader who is buying crops
                 productOwner = contract.getClient();
@@ -98,17 +93,16 @@
             if(productOwner!=null){
                 //now lets get the products that belong to this company as listed in the catalog
                 commodities = commoditiesResource.getAllCommoditiesByTrader(productOwner.getOrganizationId()).getPayload().getValues();
-                for (Commodity commodity : commodities) {
-                    availableContractProducts.add(commodity);
-                }
+                availableContractProducts.addAll(commodities);
             }
+            commodities = commoditiesResource.getAllCommodities().getPayload().getValues();
 
         } else if (contract instanceof InputAbstractContract) {
             //if this is a input contract, we can go to the input products table
-            contractEngagementsQuery = "SELECT count(*) AS records FROM contract_inputs cfp " +
+            productOnContractQuery = "SELECT count(*) AS records FROM contract_inputs cfp " +
                     " WHERE cfp.contractId = ? " +
                     " AND cfp.inputId = ? ";
-            Organization productOwner = null;
+            productOwner = null;
             Long contractId = contract.getContractId();
             Long providerId = contract.getContractorId();
             RestResponse<DataTransferList<Input>> restResponse = contractResource.getContractInputs(contractId,providerId);
@@ -155,25 +149,23 @@
             String img = null;
             int checked = 0;
             connection = DatabaseConnector.getConnection();
-            if (contractEngagementsQuery != null) {
-                preparedStatement = connection.prepareStatement(contractEngagementsQuery);
+            if (productOnContractQuery != null) {
+                preparedStatement = connection.prepareStatement(productOnContractQuery);
                 preparedStatement.setLong(1, contract.getContractId());
             }
             int records = 0;
             out.println("<rows total_count='" + availableContractProducts.size() + "' pos='" + posStart + "'>");
-            for (ProductBase product : availableContractProducts) {
+            for (ProductBase product : commodities) {
                 productId = product.getProductId();
                 checked = 0;
-                if(preparedStatement !=null) {
-                    preparedStatement.setLong(2, productId);
-                    resultSet = preparedStatement.executeQuery();
-                    while (resultSet.next()) {
-                        records = resultSet.getInt("records");
-                        checked = records > 0 ? 1 : 0;
-                    }
-                    resultSet.close();
-                    resultSet = null;
+                preparedStatement.setLong(2, productId);
+                resultSet = preparedStatement.executeQuery();
+                while (resultSet.next()) {
+                    records = resultSet.getInt("records");
+                    checked = records > 0 ? 1 : 0;
                 }
+                resultSet.close();
+                resultSet = null;
                 productName = product.getProductName();
                 registrationDate = new DateTime(product.getCreationTime());
                 if (checked>0) {

@@ -45,7 +45,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYY HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YY HH:mm");
         String farmersQuery = "";
         int checked = 0;
         if (returnRegistered) {
@@ -54,8 +54,7 @@
                     " FROM beneficiaries b "+
                     " LEFT JOIN towns t ON t.townId = b.town "+
                     " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId "+
-                    " WHERE sf.schemeId = "+schemeId+
-                    " AND t.districtId = "+districtId;
+                    " WHERE sf.schemeId = "+schemeId;
 
         } else {
             checked = 0;
@@ -63,10 +62,12 @@
                     " FROM beneficiaries b " +
                     " LEFT JOIN towns t ON t.townId = b.town " +
                     " LEFT JOIN scheme_farmers sf ON sf.farmerId = b.beneficiaryId " +
-                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") "+
-                    " AND t.districtId = "+districtId;
+                    " WHERE b.beneficiaryId NOT IN (SELECT sf.farmerId FROM scheme_farmers sf WHERE sf.schemeId = "+schemeId+") ";
         }
 
+        if(districtId>0){
+            farmersQuery = farmersQuery+" AND t.districtId = "+districtId;
+        }
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("")) {
@@ -90,6 +91,7 @@
         farmersQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
+        System.out.println("farmersQuery = " + farmersQuery);
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId,bankAccountReferenceId;
         String lastName, firstName, nrc, phoneNumber, town, gender,creationTime;

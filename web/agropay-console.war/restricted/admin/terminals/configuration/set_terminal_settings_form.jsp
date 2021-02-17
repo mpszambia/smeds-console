@@ -74,7 +74,7 @@
 
             toolbar.setIconsPath("<c:url value="/images/icons" />");
             toolbar.addButton('btnSave', 0, "Save", "save.png", null);
-            toolbar.setItemToolTip('btnSave', 'Save user');
+            toolbar.setItemToolTip('btnSave', 'Save configuration');
             toolbar.addSeparator("sep", 1);
             toolbar.addButton('btnCancel', 2, "Close", "button_close.gif", null);
             toolbar.setItemToolTip('btnCancel', 'Close');

@@ -22,7 +22,7 @@
     response.setContentType("text/xml");
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-    Long organizationId = currentUser.getOrganizationId();
+    long organizationId = currentUser.getOrganizationId();
 
 
     Connection connection = null;
@@ -39,7 +39,7 @@
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
-    Boolean globalContracts = Boolean.valueOf(request.getParameter("all"));
+    boolean globalContracts = Boolean.parseBoolean(request.getParameter("all"));
 
     if (posStart == null) {
         posStart = "0";
@@ -52,12 +52,12 @@
     int contractVolume = 0;
     int delivered = 0,transferCount =0;
     ContractStatus contractStatus = null;
-    Boolean syndicated,active;
+    boolean syndicated,active;
     String contractNumber = null;
     String productName = null;
     String clientName = "";
     String contractorName = "";
-    long contractId = 0;
+    long contractId = 0, commodityId = 0;
     boolean globalQuery = false;
     String img = null;
     java.util.Date effectiveDate;
@@ -66,30 +66,29 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, yyyy");
 
         String commodityNameQuery = " SELECT cm.commodityName  " +
-                " FROM contracts c,contract_commodities cc, commodities cm  " +
-                " WHERE c.contractId = cc.contractId  " +
-                " AND cc.commodityId = cm.commodityId  " +
-                " AND c.contractId = ? ";
-
+                " FROM commodities cm  " +
+                " WHERE cm.commodityId = ?  ";
 
 
         String contractQuery = null;
 
         if(globalContracts) {
-            contractQuery = "SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
+            contractQuery = "SELECT cc.commodityId,c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON c.clientId = clients.organizationId " +
                     " JOIN organizations contractors ON c.contractorId = contractors.organizationId " +
+                    " JOIN contract_commodities cc on cc.contractId = c.contractId " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
                     " WHERE c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')" +
                     " AND c.internal = FALSE  ";
 
         }else {
 
-            contractQuery = " SELECT c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
+            contractQuery = " SELECT cc.commodityId,c.*, clients.organizationName AS clientName,  contractors.organizationName AS contractorName, s.serviceName " +
                     " FROM contracts c " +
                     " JOIN organizations clients ON clients.organizationId = c.clientId " +
                     " JOIN organizations contractors ON contractors.organizationId = c.contractorId " +
+                    " JOIN contract_commodities cc on cc.contractId = c.contractId " +
                     " LEFT JOIN services s  ON  c.serviceId  = s.serviceId " +
                     " WHERE (c.clientId =   "+organizationId+" OR c.contractorId =  "+organizationId+") " +
                     " AND c.contractType IN ('"+ServicesType.COMMODITY_PURCHASING.getType()+"','"+ServicesType.COMMODITY_SUPPLY.getType()+"')" +
@@ -142,6 +141,7 @@
         ServicesType contractType = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
+            commodityId = resultSet.getLong("commodityId");
             contractId = resultSet.getLong("contractId");
             contractNumber = resultSet.getString("contractNumber");
             clientName = resultSet.getString("clientName");
@@ -152,7 +152,7 @@
             syndicated = resultSet.getBoolean("syndicated");
             active = resultSet.getBoolean("active");
             if(contractType == ServicesType.COMMODITY_PURCHASING || contractType == ServicesType.COMMODITY_SUPPLY) {
-                commodityPreparedStatement.setLong(1, contractId);
+                commodityPreparedStatement.setLong(1, commodityId);
                 commodityNameResultSet = commodityPreparedStatement.executeQuery();
                 if (commodityNameResultSet.next()) {
                     productName = commodityNameResultSet.getString("commodityName");
@@ -179,7 +179,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + contractId + "'>");
+            out.println("<row id='"+commodityId+"@" + contractId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

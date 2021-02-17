@@ -76,10 +76,11 @@
         dhtmlxWin.setText(title);
         dhtmlxWin.button("park").hide();
         dhtmlxWin.centerOnScreen();
-        if (resizable)
+        if (resizable) {
             dhtmlxWin.allowResize();
-        else
+        }else {
             dhtmlxWin.denyResize();
+        }
     }
 
     function reloadUser(userId) {
@@ -178,7 +179,7 @@
                                         src="<c:url value="/images/icons/user1_monitor.gif"/>" width="16" height="16">
                                 </td>
                                 <td>&nbsp;<a
-                                        onclick="launchDHXWindow(400, 245, 'ChangePassword.jsp?id=${param.id}', 0, 'Change Password');"
+                                        onclick="launchDHXWindow(400, 245, '<c:url value="ChangePassword.jsp"/>?id=${param.id}', 0, 'Change Password');"
                                         title="Change the password for this User">Change
                                     Password</a></td>
                             </tr>

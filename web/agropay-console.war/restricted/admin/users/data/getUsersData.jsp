@@ -30,7 +30,7 @@
         if (filterValue.length() > 0) {
             filterQuery = " and (lastName LIKE '%" + filterValue + "%' " +
                     " OR firstName LIKE '%" + filterValue + "%' " +
-                    " OR username LIKE '%" + filterValue + "%') ";
+                    " OR username LIKE '%" + filterValue + "%' OR organizationName LIKE '%"+filterValue+"%') ";
             filterData = true;
         }
     }

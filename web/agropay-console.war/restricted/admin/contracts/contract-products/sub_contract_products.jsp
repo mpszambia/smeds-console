@@ -180,7 +180,7 @@
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
         dhxModuleLayout.cells("a").showHeader();
-        dhxModuleLayout.cells("a").setText("Contract Transactions");
+        dhxModuleLayout.cells("a").setText("Contract Products");
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
         /**

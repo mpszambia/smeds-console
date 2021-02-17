@@ -12,7 +12,7 @@
 	pageContext.setAttribute("decrypted",decrypted);
 %>
 <head>
-	<title>UtiliPay Payment Gateway - Change User Password<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
+	<title>Agropay - Change User Password<c:forEach begin="1" end="200">&nbsp;</c:forEach></title>
 	<link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
 	<style>
 		BODY {
@@ -37,9 +37,13 @@
 		var dhxToolbar,dhxForm;
 
 		function setUpDialog(){
-			dhxToolbar = new dhtmlXToolbarObject("toolbarObj");
-			setupToolBar(dhxToolbar);
-			setUpForm();
+			try {
+				dhxToolbar = new dhtmlXToolbarObject("toolBarObj");
+				setupToolBar(dhxToolbar);
+				setUpForm();
+			}catch(err){
+				alert(err.message);
+			}
 		}
 
 		function setUpForm(){
@@ -56,7 +60,7 @@
 
 		function PasswordMismatch(){
 			var frm = document.forms["form1"];
-			if(frm.password1.value != frm.password2.value)
+			if(frm.password1.value !== frm.password2.value)
 			{
 				frm.password1.value = "";
 				frm.password2.value = "";
@@ -72,7 +76,7 @@
 		function MatchesExpiredPassword(){
 
 			var frm = document.forms["form1"];
-			if(frm.password1.value == frm.currentPassword.value)
+			if(frm.password1.value === frm.currentPassword.value)
 			{
 				frm.password1.value = "";
 				frm.password2.value = "";
@@ -106,7 +110,7 @@
 			if(!PasswordMismatch()){
 				return false;
 			}else{
-				return false != MatchesExpiredPassword();
+				return false !== MatchesExpiredPassword();
 			}
 		}
 
@@ -133,14 +137,14 @@
 					ProcessForm();
 				} break;
 				case "btnCancel":{
-					closeDHXWindow('passwordWindow',parent.parent);
+					parent.closeWindow();
 				} break;
 			}
 
 		}
 	</script>
 </head>
-<body onload="setUpDialog();" bgcolor="#FFFFFF" text="#000000" leftmargin="0" topmargin="0"
+<body onload="" bgcolor="#FFFFFF" text="#000000" leftmargin="0" topmargin="0"
       marginwidth="0" marginheight="0">
 <div id="toolBarObj"></div>
 <form action="<c:url value="actions/ActionSavePassword.jsp"/>" method="post" id="form1" name="form1">
@@ -176,6 +180,9 @@
 </form>
 </body>
 <script type="text/javascript">
+
+	setUpDialog();
+
 	var frmvalidator  = new Validator("form1");
 	frmvalidator.addValidation("password1","req","Please enter a new password");
 	frmvalidator.addValidation("password1","minlen=6","Minimum password length is 6 characters");
@@ -184,6 +191,7 @@
 
 	frmvalidator.setAddnlValidationFunction("ValidatePassword");
 	document.form1.password1.focus();
+
 
 
 </script>

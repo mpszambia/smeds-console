@@ -38,7 +38,7 @@
         locationType = "${param.locationType}";
         searchValue = "${param.searchValue}";
 
-        if (locationType == null || locationType === "") {
+        if (locationType === "") {
             qString = "<c:url value="sub_locations_grid_data.jsp"/>?searching=false";
         }else {
             qString = "<c:url value="sub_locations_grid_data.jsp"/>?searching=true&searchValue=" + searchValue + "&locationType=" + locationType;
@@ -49,7 +49,7 @@
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setHeader("&nbsp;,Organization,Location,Town,Type");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
-        dhxDataGridView.setInitWidths("20,200,175,125,*");
+        dhxDataGridView.setInitWidths("20,200,175,125,150");
         dhxDataGridView.setColAlign("left,center,left,left,left,left");
         dhxDataGridView.setColSorting("str,str,str,str,str,str");
 
@@ -73,7 +73,7 @@
     }
 
     function doOnRowSelected(locationId) {
-        parent.displayLocation(locationId);
+        parent.displaySchemeLocationDetail(locationId);
     }
 
 

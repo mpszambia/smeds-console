@@ -73,23 +73,10 @@
     <script type="text/javascript" language="javascript"
             src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-    <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/datagrid/codebase/skins/dhtmlxgrid_dhx_skyblue.css"/>">
-    <link rel="stylesheet" type="text/css"
-          href="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn_bricks.css"/>">
+
 
     <script type="text/javascript" src="<c:url value="/dhtmlx/codebase/dhtmlxcommon.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgridcell.js"/>"></script>
-    <script type="text/javascript"
-            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_combo.js"/>"></script>
-    <script type="text/javascript"
-            src="<c:url value="/dhtmlx/datagrid/codebase/excells/dhtmlxgrid_excell_grid.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_start.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_group.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_pgn.js"/>"></script>
+
 
     <script language="javascript">
 
@@ -119,36 +106,6 @@
             displayLocationProductsGrid(${param.locationId})
         }
 
-        function displayLocationProductsGrid(locationId) {
-
-            var qString = "<c:url value="scheme_location_products_grid_data.jsp"/>?locationId=" + locationId;
-
-            if (dhxProductsDataGridView) {
-                //do nothing
-                dhxProductsDataGridView.clearAll();
-            } else {
-
-                dhxProductsDataGridView = new dhtmlXGridObject('productsGrid');
-                dhxProductsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-                dhxProductsDataGridView.setSkin("dhx_skyblue");
-                dhxProductsDataGridView.setHeader("<b>${location.locationName} Inputs</b>,#cspan,#cspan,#cspan,#cspan,#cspan");
-                dhxProductsDataGridView.attachHeader("#,&nbsp;,Contract,Input,Price,Registered On");
-                dhxProductsDataGridView.setInitWidths("45,20,120,200,60,*");
-                dhxProductsDataGridView.setColTypes("ro,img,ro,ro,ro,ro");
-                dhxProductsDataGridView.setColSorting("int,na,str,str,str,date");
-                dhxProductsDataGridView.setColAlign("right,left,left,left,left,left");
-
-                dhxProductsDataGridView.init();
-                dhxProductsDataGridView.attachEvent("onXLS", dataLoadingStarted);
-                dhxProductsDataGridView.attachEvent("onXLE", dataLoadingEnded);
-            }
-
-            if (locationId != 0) {
-
-
-                dhxProductsDataGridView.loadXML(qString);
-            }
-        }
 
         function displayLocationEditor(locationId, columnId) {
             var srcURL = "<c:url value="EditLocation.jsp"/>?locationId=" + locationId;
@@ -174,13 +131,13 @@
 
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
-                if (ajaxRequest.readyState == 4) {
+                if (ajaxRequest.readyState === 4) {
                     var response = ajaxRequest.responseText;
                     response = response.trim();
                     var resultList = response.split('|');
                     if (resultList.length > 1) {
                         var code = resultList[0];
-                        if (code == 0) {
+                        if (code === 0) {
                             //update successful, refresh satellite grid
                             displayProductSalesGrid(locationId);
                             moduleProgressOff();
@@ -230,14 +187,14 @@
                     var ajaxRequest = GetBrowserXMLHttpRequest();
                     // Create a function that will receive data sent from the server
                     ajaxRequest.onreadystatechange = function () {
-                        if (ajaxRequest.readyState == 4) {
+                        if (ajaxRequest.readyState === 4) {
                             var response = ajaxRequest.responseText;
                             response = response.trim();
                             var resultList = response.split('|');
                             if (resultList.length > 1) {
                                 var code = resultList[0];
                                 var newValue = resultList[1];
-                                if (code == 0) {
+                                if (code === 0) {
                                     //update successful, refresh satellite grid
                                     field.style.display = "none";
                                     updateHtmlField(field, newValue, "Html");
@@ -256,30 +213,10 @@
             }
         }
 
-        function dataLoadingStarted(grid_obj) {
-            //parent is sub_confirmations.jsp
-            moduleProgressOn();
-        }
-
-        function dataLoadingEnded(grid_obj) {
-            //parent is sub_confirmations.jsp
-            //clearSatelliteCheckBoxes(0);
-            //parent is sub_confirmations.jsp
-            moduleProgressOff();
-            //dhxProductsDataGridView.groupBy(productType);
-            //dhxProductsDataGridView.collapseAllGroups();
-        }
 
 
-        function moduleProgressOn() {
-            //parent is sub_confirmations.jsp
-            parent.moduleProgressOn();
-        }
 
-        function moduleProgressOff() {
-            //parent is sub_confirmations.jsp
-            parent.moduleProgressOff();
-        }
+
     </script>
 </head>
 <body style="cursor:default" leftmargin="8" topmargin="8" marginwidth="0" marginheight="0">
@@ -395,13 +332,7 @@
 
 <BR>
 
-<div id="productsGrid"
-     style="width:${widgetWidth}%;height:50%;background-color:white;position: relative;float: left;"></div>
-<div id="fspPagingArea"></div>
-<div id="fspinfoArea"></div>
-
 </body>
 <script type="text/javascript">
-    displayLocationProductsGrid(${param.locationId});
 </script>
 </html>

@@ -31,22 +31,6 @@
         RestResponse<Contract> restResponse = businessResource.registerContract(contractorId, clientId, productType, serviceId, contractDescription, contractType, contractVolume, unitPrice, transactionType, effectiveDate, duration, isSyndicated, uom, createdBy);
         if(restResponse.isSuccess()){
             message = restResponse.getMessage();
-           /* RestResponse<Long> longResponse = null;
-            if(contract.getContractType()== ServicesType.COMMODITY_SUPPLY || contract.getContractType()==ServicesType.COMMODITY_PURCHASING) {
-                ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractCommodity(commodityCatalogId, contract.getContractId());
-                if(!longResponse.isSuccess()){
-                    message = longResponse.getMessage();
-                }
-
-            }
-            if(contract.getContractType()== ServicesType.INPUT_SUPPLY || contract.getContractType()==ServicesType.INPUT_DISTRIBUTION) {
-                ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
-                longResponse = contractResource.registerContractInput(serviceId, contract.getContractId());
-                if(!longResponse.isSuccess()){
-                    message = longResponse.getMessage();
-                }
-            }*/
         }
         html = html+message;
     } catch (Exception ex) {

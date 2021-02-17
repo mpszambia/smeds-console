@@ -25,6 +25,12 @@
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/ext/dhtmlxgrid_math.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
 
+<%--<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>">
+<link rel="stylesheet" type="text/css"
+      href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/skyblue/dhtmlx.css"/>">
+<script type="text/javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>--%>
+
 <script>
     var dhxDataGridView;
     var searchField;
@@ -33,6 +39,7 @@
     var brickCount = 10;
     var currentContractsGrid;
 
+    var collapseColumn = 3;
     function setupCurrentContractsGrid() {
 
         var searchValue = "${param.searchValue}";
@@ -40,7 +47,7 @@
         searchMode = "";
         var qString;
         qString = '<c:url value="sub_contracts_active_grid_data.jsp"/>';
-        if (searchValue == null || searchValue == "") {
+        if (searchValue === "") {
             qString = qString + "?all=false&searching=false";
         } else {
             qString = qString + "?searching=true&filterText=" + filterText + "&searchValue=" + searchValue;
@@ -68,9 +75,10 @@
         parent.moduleProgressOn();
     }
 
+
     function dataLoadingEnded(grid_obj) {
         parent.moduleProgressOff();
-        currentContractsGrid.groupBy(2);
+        currentContractsGrid.groupBy(collapseColumn);
     }
 
     function exportToExcel() {

@@ -49,7 +49,7 @@
     String assetTypesQuery = null;
     try {
 
-            assetTypesQuery = " SELECT * FROM production_asset_types pat where  pat.assetTypeId =  1 ";
+        assetTypesQuery = " SELECT * FROM production_asset_types pat where  pat.active = true ";
 
         String userConstraint = "";
         assetTypesQuery += userConstraint;

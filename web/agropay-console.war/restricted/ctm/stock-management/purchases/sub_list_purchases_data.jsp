@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -42,7 +43,7 @@
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
         String purchasesQuery =
-                "select purchaseId,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
+                "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                         " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                         " WHERE cp.commodityId = c.commodityId " +
                         " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
@@ -84,7 +85,7 @@
         double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
-        String purchaseNumber, organizationName,commodityName, satellite, districtName, nrc, beneficiaryName,inspectedOn,createdOn;
+        String purchaseNumber, organizationName,commodityName, satellite,districtName, commodityPurchaseType, nrc, beneficiaryName,inspectedOn,createdOn;
         CommodityPurchaseStatus purchaseStatus = null;
         Timestamp creationTime,inspectionDate;
         String contextPath = application.getContextPath();
@@ -96,6 +97,7 @@
             qty = resultSet.getDouble("qtyReceived");
             cyclePurchaseTotal = resultSet.getDouble("cyclePurchaseTotal");
             dailyPurchaseTotal = resultSet.getDouble("dailyPurchaseTotal");
+            commodityPurchaseType = resultSet.getString("commodityPurchaseType");
             commodityName = resultSet.getString("commodityName");
             uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
             satellite = resultSet.getString("locationName");
@@ -124,6 +126,9 @@
             out.println(purchaseNumber);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(CommodityPurchaseType.resolve(commodityPurchaseType).getReadableValue());
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
@@ -143,6 +148,9 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(satellite);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(districtName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(beneficiaryName);

@@ -153,12 +153,12 @@
         qString = dataUrl + "&searchField=${filterText}&filterText=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Purchase #,Purchasing Org.,Status,Product,Qty,Day Total,Month Total,Location,Farmer, NRC, Delivered On,Posted On");
+        dhxDataGridView.setHeader("&nbsp;,Purchase #,Type,Purchasing Org.,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer, NRC, Delivered On,Posted On");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date");
-        dhxDataGridView.setInitWidths("20,140,200,120,100,80,120,120,200,180,80,120,120");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,int,int,int,str,str,str,str,date,date");
+        dhxDataGridView.setInitWidths("20,140,100,180,120,100,80,120,120,120,100,180,80,120,120");
         dhxDataGridView.setColAlign("left");
         dhxDataGridView.enableMultiline(true);
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");

@@ -260,7 +260,7 @@
 
     }
 
-    //Get saved cookies and split by specifc name
+    //Get saved cookies and split by specific name
     function getCookieData(name) {
         var pairs = document.cookie.split("; "),
             count = pairs.length, parts;

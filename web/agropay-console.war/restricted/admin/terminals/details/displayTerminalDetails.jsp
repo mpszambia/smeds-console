@@ -52,6 +52,10 @@
 
 <head>
     <title>No Context</title>
+    <%--<script async defer src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA"></script>--%>
+    <script src="https://www.google.com/jsapi"></script>
+    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
+    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <style>
         .infotable {
@@ -73,13 +77,19 @@
             border-right: 1px #9CBEE7 solid;
         }
     </style>
-    <script type="text/javascript" language="javascript" src="<c:url value="/javascript/dhtml-form-scripts.js"/>"></script>
-    <script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
-    <script src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA"></script>
+
     <script type="text/javascript">
 
-        var terminalLocation = new google.maps.LatLng(${latitude},${longitude});
+        google.load('maps', '3', {
+            other_params: 'key=AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA',
+            callback: function(){
+                doOnLoad();
+            }
+        });
 
+        google.setOnLoadCallback(function() {
+            console.log('Callback')
+        });
 
         function doOnLoad() {
             if(${displayMap}) {
@@ -90,6 +100,8 @@
 
         function initializeTerminalLocationMap(){
             try{
+
+                var terminalLocation = new google.maps.LatLng(${latitude},${longitude});
                 var mapProp = {
                     center:terminalLocation,
                     zoom:7,
@@ -326,7 +338,4 @@
     </ul>
 </div>
 <br>
-<script type="text/javascript">
-    doOnLoad();
-</script>
 </body>

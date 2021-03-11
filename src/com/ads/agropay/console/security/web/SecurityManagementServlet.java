@@ -168,7 +168,7 @@ public class SecurityManagementServlet extends HttpServlet {
                 /**
                  * Lock user account
                  */
-                pwd = sessionManager.encryptPassword(pwd);
+                pwd = SessionManager.encryptPassword(pwd);
                 lockUserAccount(request, pwd, userName, validUser, lockUserAccounts);
             }
         }

@@ -87,9 +87,6 @@
             }
         });
 
-        google.setOnLoadCallback(function() {
-            console.log('Callback')
-        });
 
         function doOnLoad() {
             if(${displayMap}) {

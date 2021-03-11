@@ -35,7 +35,7 @@
             connection.close();
         }
     }catch(Throwable throwable){
-
+        throwable.printStackTrace();
     }
     pageContext.setAttribute("terminal", terminal);
     pageContext.setAttribute("users", users);
@@ -89,22 +89,25 @@
         }
 
         function initializeTerminalLocationMap(){
-            var mapProp = {
-                center:terminalLocation,
-                zoom:7,
-                mapTypeId:google.maps.MapTypeId.ROADMAP
-            };
-            var terminalMap = new google.maps.Map(document.getElementById("terminalMap"),mapProp);
-            var terminalMarker = new google.maps.Marker({
-                position:terminalLocation,
-                animation:google.maps.Animation.DROP
-            });
-            terminalMarker.setMap(terminalMap);
-            var terminalName = new google.maps.InfoWindow({
-                content:"${terminal.imei}"
-            });
-            terminalName.open(terminalMap,terminalMarker);
-
+            try{
+                var mapProp = {
+                    center:terminalLocation,
+                    zoom:7,
+                    mapTypeId:google.maps.MapTypeId.ROADMAP
+                };
+                var terminalMap = new google.maps.Map(document.getElementById("terminalMap"),mapProp);
+                var terminalMarker = new google.maps.Marker({
+                    position:terminalLocation,
+                    animation:google.maps.Animation.DROP
+                });
+                terminalMarker.setMap(terminalMap);
+                var terminalName = new google.maps.InfoWindow({
+                    content:"${terminal.imei}"
+                });
+                terminalName.open(terminalMap,terminalMarker);
+            }catch(err){
+                alert(err.message);
+            }
         }
 
         function setTerminalSynchronization(){
@@ -210,7 +213,7 @@
                     <td valign="top" colspan="1" width="40"><img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>"
                                                                  width="24" height="24"></td>
                     <td> <b>Terminal #: </b></td>
-                    <td colspan="2">${terminal.imei}</td>
+                    <td colspan="2">${terminal.imei} (${terminal.latitude},${terminal.longitude})</td>
                 </tr>
                 <tr>
                     <td style="width: 20px;"></td>
@@ -315,12 +318,11 @@
 </table>
 <div id="terminalMap" style="color:${mapTextColor};width:100%;height:70%;position: relative;float: left;">
     <p>
-        <b>&nbsp;&nbsp;Head Office Location Configuration</b>
+        <b>&nbsp;&nbsp;Terminal GPS Map</b>
     </p>
     <ul>
-        <li>This organization's Head Office is not configured.</li>
-        <li>Please set the Head Office location within Agropay.</li>
-        <li>Assign it location GPS coordinates using the Agropay Terminal assigned to this location.</li>
+        <li>This device's location should be displayed here.</li>
+        <li>Either the device has not been deployed, or the system is unable to contact the GPS service provider.</li>
     </ul>
 </div>
 <br>

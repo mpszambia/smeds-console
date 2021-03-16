@@ -120,8 +120,8 @@
         dhxCommodityPurchasesDataGridView.setSkin("dhx_skyblue");
         dhxCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date");
-        dhxCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,*");
-        dhxCommodityPurchasesDataGridView.setColAlign("left,left,right,right,right,right,right,right,right,right,right,right,right");
+        dhxCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,120");
+        dhxCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right,right,right,right,right");
         dhxCommodityPurchasesDataGridView.enableMultiline(true);
         dhxCommodityPurchasesDataGridView.init();
         dhxCommodityPurchasesDataGridView.attachEvent("onXLS", dataLoadingStarted);

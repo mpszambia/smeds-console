@@ -8,7 +8,6 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -27,6 +26,7 @@
     Statement statement = null;
     ResultSet resultSet = null;
     // define variables from incoming columnValuesArray
+    String commodityId = request.getParameter("commodityId");
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -34,7 +34,7 @@
 
     String count = request.getParameter("count");
     if (count == null) {
-        count = "100";
+        count = "1000";
     }
 
     String deliveryType = null;
@@ -51,7 +51,8 @@
                         " AND l.townId = t.townId " +
                         " AND t.districtId = d.districtId " +
                         " AND cp.purchasingOrganizationId = o.organizationId " +
-                        " AND cp.deliveredBy = b.beneficiaryId";
+                        " AND cp.deliveredBy = b.beneficiaryId"+
+                        " AND c.commodityId = "+commodityId;
         String userConstraint = "";
         purchasesQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -91,13 +92,12 @@
         String contextPath = application.getContextPath();
         Boolean active = false;
         String img = null;
-        out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
+        out.println("<rows>");
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
             qty = resultSet.getDouble("qtyReceived");
             cyclePurchaseTotal = resultSet.getDouble("cyclePurchaseTotal");
             dailyPurchaseTotal = resultSet.getDouble("dailyPurchaseTotal");
-            commodityPurchaseType = resultSet.getString("commodityPurchaseType");
             commodityName = resultSet.getString("commodityName");
             uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
             satellite = resultSet.getString("locationName");
@@ -110,7 +110,7 @@
             inspectionDate = resultSet.getTimestamp("inspectionDate");
             creationTime = resultSet.getTimestamp("creationTime");
             createdOn = dateTimeFormat.format(creationTime);
-            inspectedOn = dateTimeFormat.format(inspectionDate);
+            inspectedOn = dateFormat.format(inspectionDate);
 
             if (purchaseStatus==CommodityPurchaseStatus.PENDING_COLLECTION) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -125,9 +125,7 @@
             out.println("<cell>");
             out.println(purchaseNumber);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(CommodityPurchaseType.resolve(commodityPurchaseType).getReadableValue());
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(organizationName);
             out.println("</cell>");
@@ -151,9 +149,6 @@
             out.println("</cell>");
             out.println("<cell>");
             out.println(districtName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(beneficiaryName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(nrc);

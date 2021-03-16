@@ -27,6 +27,7 @@
     ResultSet resultSet = null;
     // define variables from incoming columnValuesArray
     String commodityId = request.getParameter("commodityId");
+    String organizationId = request.getParameter("organizationId");
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -42,21 +43,38 @@
     try {
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
-        String purchasesQuery =
-                "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
-                        " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
-                        " WHERE cp.commodityId = c.commodityId " +
-                        " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
-                        " AND cp.deliveredTo = l.locationId " +
-                        " AND l.townId = t.townId " +
-                        " AND t.districtId = d.districtId " +
-                        " AND cp.purchasingOrganizationId = o.organizationId " +
-                        " AND cp.deliveredBy = b.beneficiaryId"+
-                        " AND c.commodityId = "+commodityId;
+        String purchasesQuery = null;
+        if(organizationId!=null && organizationId.length()>0) {
+            purchasesQuery =
+                    "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
+                            " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
+                            " WHERE cp.commodityId = c.commodityId " +
+                            " AND cp.deliveredTo = l.locationId " +
+                            " AND l.townId = t.townId " +
+                            " AND t.districtId = d.districtId " +
+                            " AND cp.purchasingOrganizationId = o.organizationId " +
+                            " AND cp.purchasingOrganizationId = "+organizationId+
+                            " AND cp.deliveredBy = b.beneficiaryId" +
+                            " AND c.commodityId = " + commodityId;
+
+        }else{
+                purchasesQuery =
+                        "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
+                                " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
+                                " WHERE cp.commodityId = c.commodityId " +
+                                " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
+                                " AND cp.deliveredTo = l.locationId " +
+                                " AND l.townId = t.townId " +
+                                " AND t.districtId = d.districtId " +
+                                " AND cp.purchasingOrganizationId = o.organizationId " +
+                                " AND cp.deliveredBy = b.beneficiaryId"+
+                                " AND c.commodityId = "+commodityId;
+            }
+
         String userConstraint = "";
         purchasesQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "select count(*) as cnt from (" + purchasesQuery + ") as tbl ";
+
         // sqlCount += userConstraint;
 
         String fieldValue = request.getParameter("searchField");
@@ -64,22 +82,18 @@
         if (!fieldValue.equals("") && !fieldValue.equals("*")) {
             String fieldConstraint = " AND (purchaseNumber like '%" + fieldValue + "%' OR b.NRC LIKE '%" + fieldValue + "%') ";
             purchasesQuery += fieldConstraint;
-            sqlCount += fieldConstraint;
+
         }
         // if this is the first query - get total number of records in the query result
-        String totalCount = "";
-        if (posStart.equals("0")) {
-            statement = connection.createStatement();
-            resultSet = statement.executeQuery(sqlCount);
-            resultSet.next();
-            totalCount = resultSet.getString("cnt");
-            resultSet.close();
-        }
+
         //add order by
         purchasesQuery += " ORDER BY purchaseId DESC  ";
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+
+        System.out.println("purchasesQuery = " + purchasesQuery);
+
         resultSet = statement.executeQuery(purchasesQuery);
 
         long purchaseId = 0;

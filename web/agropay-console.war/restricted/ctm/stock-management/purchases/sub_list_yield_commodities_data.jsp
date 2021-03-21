@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -46,6 +47,7 @@
                 "select  distinct(c.commodityName), sum(cp.qtyReceived) as qtyReceived, max(cp.inspectionDate) as inspectionDate,c.commodityId,cp.purchaseStatus " +
                         " from commodities c, commodity_purchases cp " +
                         " where c.commodityId = cp.commodityId " +
+                        " AND cp.commodityPurchaseType = '" + CommodityPurchaseType.ASSET_YIELD.getType()+"'"+
                         "  group by commodityName ";
         String userConstraint = "";
         purchasesQuery += userConstraint;

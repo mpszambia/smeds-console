@@ -8,7 +8,9 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
+<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -26,7 +28,6 @@
     ResultSet resultSet = null;
     // define variables from incoming columnValuesArray
 
-    String commodityId = request.getParameter("commodityId");
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -43,13 +44,11 @@
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
         String purchasesQuery =
-                "select distinct(o.organizationName), sum(cp.qtyReceived) as qtyReceived, max(cp.inspectionDate) as inspectionDate,c.commodityName, o.organizationId, cp.purchaseStatus " +
-                        " from commodities c, commodity_purchases cp, locations l, organizations o " +
+                "select  distinct(c.commodityName), sum(cp.qtyReceived) as qtyReceived, max(cp.inspectionDate) as inspectionDate,c.commodityId,cp.purchaseStatus " +
+                        " from commodities c, commodity_purchases cp " +
                         " where c.commodityId = cp.commodityId " +
-                        " and cp.deliveredTo = l.locationId " +
-                        " and l.parentOrganizationId = o.organizationId " +
-                        " and c.commodityId = " +commodityId+
-                        " group by organizationName ";
+                        " AND cp.commodityPurchaseType = '" + CommodityPurchaseType.ASSET_CROPPING.getType()+"'"+
+                        "  group by commodityName ";
         String userConstraint = "";
         purchasesQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
@@ -79,11 +78,11 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(purchasesQuery);
 
-        long organizationId = 0;
+        long commodityId = 0;
         double qty = 0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
-        String commodityName, organizationName, satellite,districtName, commodityPurchaseType, nrc, beneficiaryName,inspectedOn,createdOn;
+        String purchaseNumber, organizationName,commodityName, satellite,districtName, commodityPurchaseType, nrc, beneficiaryName,inspectedOn,createdOn;
         CommodityPurchaseStatus purchaseStatus = null;
         Timestamp creationTime,inspectionDate;
         String contextPath = application.getContextPath();
@@ -91,9 +90,8 @@
         String img = null;
         out.println("<rows>");
         while (resultSet.next()) {
-            organizationId = resultSet.getLong("organizationId");
+            commodityId = resultSet.getLong("commodityId");
             qty = resultSet.getDouble("qtyReceived");
-            organizationName = resultSet.getString("organizationName");
             commodityName = resultSet.getString("commodityName");
             inspectionDate = resultSet.getTimestamp("inspectionDate");
             purchaseStatus = CommodityPurchaseStatus.resolve(resultSet.getString("purchaseStatus"));
@@ -105,13 +103,9 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
-            out.println("<row id='" + commodityId + "|"+organizationId+"'>");
+            out.println("<row id='" + commodityId + "'>");
             out.println("<cell>");
             out.println(img);
-            out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(organizationName);
             out.println("</cell>");
 
             out.println("<cell>");
@@ -119,7 +113,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(qty);
+            out.println(CurrencyFormatter.format(qty,true));
             out.println("</cell>");
 
             out.println("<cell>");

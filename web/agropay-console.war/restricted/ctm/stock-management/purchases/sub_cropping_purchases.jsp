@@ -55,12 +55,12 @@
     var filterText = "*";
     var stateMap;
 
-    var purchasesDataUrl = '<c:url value="sub_list_purchases_data.jsp"/>';
-    var commoditiesDataUrl = '<c:url value="sub_list_commodities_data.jsp"/>';
-    var aggregatorsDataUrl = '<c:url value="sub_list_commodity_aggregators_data.jsp"/>';
+    var croppingPurchasesDataUrl = '<c:url value="sub_list_cropping_purchases_data.jsp"/>';
+    var croppingCommoditiesDataUrl = '<c:url value="sub_list_cropping_commodities_data.jsp"/>';
+    var croppingAggregatorsDataUrl = '<c:url value="sub_list_cropping_commodity_aggregators_data.jsp"/>';
 
 
-    var dhxCommoditiesDataGridView, dhxAggregatorsDataGridView, dhxCommodityPurchasesDataGridView;
+    var dhxCroppingCommoditiesDataGridView, dhxCroppingAggregatorsDataGridView, dhxCroppingCommodityPurchasesDataGridView;
     var filterOn;
     var mode = true;
     var displayRows = 200;
@@ -85,57 +85,57 @@
         dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3J");
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("a").setText("Commodities");
-        dhxLayoutCenter.cells("b").setText("Purchases");
-        dhxLayoutCenter.cells("c").setText("Aggregators");
+        dhxLayoutCenter.cells("a").setText("Cropping Commodities");
+        dhxLayoutCenter.cells("b").setText("Cropping Purchases");
+        dhxLayoutCenter.cells("c").setText("Cropping Aggregators");
 
         var width = screen.availWidth * 0.25;
         dhxLayoutCenter.cells("a").setWidth(width);
         dhxLayoutCenter.cells("c").setHeight(width);
         setupCommoditiesGrid();
-        setupAggregatorsGrid();
-        setupCommodityPurchasesGrid();
+        setupCroppingAggregatorsGrid();
+        setupCroppingCommodityPurchasesGrid();
         return true;
     }
 
     function setupCommoditiesGrid() {
-        dhxCommoditiesDataGridView = dhxLayoutCenter.cells("a").attachGrid();
-        dhxCommoditiesDataGridView.preventIECaching(true);
-        dhxCommoditiesDataGridView.setHeader("&nbsp;,Commodity,Volume Purchased,Last Purchase");
-        dhxCommoditiesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxCommoditiesDataGridView.setSkin("dhx_skyblue");
-        dhxCommoditiesDataGridView.setColTypes("img,ro,ro,ro");
-        dhxCommoditiesDataGridView.setColSorting("na,str,str,date");
-        dhxCommoditiesDataGridView.setInitWidths("20,140,120,*");
-        dhxCommoditiesDataGridView.setColAlign("left,left,right,right");
+        dhxCroppingCommoditiesDataGridView = dhxLayoutCenter.cells("a").attachGrid();
+        dhxCroppingCommoditiesDataGridView.preventIECaching(true);
+        dhxCroppingCommoditiesDataGridView.setHeader("&nbsp;,Cropping Commodity,Volume Purchased,Last Purchase");
+        dhxCroppingCommoditiesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxCroppingCommoditiesDataGridView.setSkin("dhx_skyblue");
+        dhxCroppingCommoditiesDataGridView.setColTypes("img,ro,ro,ro");
+        dhxCroppingCommoditiesDataGridView.setColSorting("na,str,str,date");
+        dhxCroppingCommoditiesDataGridView.setInitWidths("20,180,120,*");
+        dhxCroppingCommoditiesDataGridView.setColAlign("left,left,right,right");
 
-        dhxCommoditiesDataGridView.init();
-        dhxCommoditiesDataGridView.attachEvent("onRowSelect", doOnCommodityRowSelected);
-        dhxCommoditiesDataGridView.loadXML(commoditiesDataUrl);
+        dhxCroppingCommoditiesDataGridView.init();
+        dhxCroppingCommoditiesDataGridView.attachEvent("onRowSelect", doOnCroppingCommodityRowSelected);
+        dhxCroppingCommoditiesDataGridView.loadXML(croppingCommoditiesDataUrl);
     }
 
-    function setupAggregatorsGrid() {
-        dhxAggregatorsDataGridView = dhxLayoutCenter.cells("c").attachGrid();
-        dhxAggregatorsDataGridView.preventIECaching(true);
-        dhxAggregatorsDataGridView.setHeader("&nbsp;,Organization,Commodity,Purchased,Last Purchase");
-        dhxAggregatorsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxAggregatorsDataGridView.setSkin("dhx_skyblue");
-        dhxAggregatorsDataGridView.setColTypes("img,ro,ro,ron,ro");
-        dhxAggregatorsDataGridView.setNumberFormat("0,000.00",3,".",",");
-        dhxAggregatorsDataGridView.setColSorting("na,str,str,str,date");
-        dhxAggregatorsDataGridView.setInitWidths("20,180,90,70,100");
-        dhxAggregatorsDataGridView.setColAlign("left,left,right,right");
+    function setupCroppingAggregatorsGrid() {
+        dhxCroppingAggregatorsDataGridView = dhxLayoutCenter.cells("c").attachGrid();
+        dhxCroppingAggregatorsDataGridView.preventIECaching(true);
+        dhxCroppingAggregatorsDataGridView.setHeader("&nbsp;,Organization,Commodity,Purchased,Last Purchase");
+        dhxCroppingAggregatorsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxCroppingAggregatorsDataGridView.setSkin("dhx_skyblue");
+        dhxCroppingAggregatorsDataGridView.setColTypes("img,ro,ro,ron,ro");
+        dhxCroppingAggregatorsDataGridView.setNumberFormat("0,000.00",3,".",",");
+        dhxCroppingAggregatorsDataGridView.setColSorting("na,str,str,str,date");
+        dhxCroppingAggregatorsDataGridView.setInitWidths("20,180,90,70,100");
+        dhxCroppingAggregatorsDataGridView.setColAlign("left,left,right,right");
 
-        dhxAggregatorsDataGridView.init();
-        //dhxAggregatorsDataGridView.attachEvent("onRowSelect", doOnAggregatorRowSelected);
-        dhxAggregatorsDataGridView.attachEvent("onXLE", aggregatorPurchasesDataLoadingEnded);
+        dhxCroppingAggregatorsDataGridView.init();
+        //dhxCroppingAggregatorsDataGridView.attachEvent("onRowSelect", doOnAggregatorRowSelected);
+        dhxCroppingAggregatorsDataGridView.attachEvent("onXLE", aggregatorPurchasesDataLoadingEnded);
 
     }
 
     var commodityColumn = 2;
     function aggregatorPurchasesDataLoadingEnded(grid_obj) {
-        //dhxAggregatorsDataGridView.groupBy(commodityColumn,["","","title","#stat_total",""]);
-        //dhxAggregatorsDataGridView.groupBy(qtyColumn);
+        //dhxCroppingAggregatorsDataGridView.groupBy(commodityColumn,["","","title","#stat_total",""]);
+        //dhxCroppingAggregatorsDataGridView.groupBy(qtyColumn);
         grid_obj.customGroupFormat=function(name,count){
             return name
                 +", Max sales="
@@ -146,21 +146,21 @@
         grid_obj.groupBy(2);
     }
 
-    function setupCommodityPurchasesGrid() {
+    function setupCroppingCommodityPurchasesGrid() {
 
-        dhxCommodityPurchasesDataGridView = dhxLayoutCenter.cells("b").attachGrid();
-        dhxCommodityPurchasesDataGridView.preventIECaching(true);
-        dhxCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Off-Taker,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer NRC, Delivered On,Posted On");
-        dhxCommodityPurchasesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxCommodityPurchasesDataGridView.setSkin("dhx_skyblue");
-        dhxCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date");
-        dhxCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,120");
-        dhxCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right,right,right,right,right");
-        dhxCommodityPurchasesDataGridView.enableMultiline(true);
-        dhxCommodityPurchasesDataGridView.init();
-        dhxCommodityPurchasesDataGridView.attachEvent("onXLS", dataLoadingStarted);
-        dhxCommodityPurchasesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxCroppingCommodityPurchasesDataGridView = dhxLayoutCenter.cells("b").attachGrid();
+        dhxCroppingCommodityPurchasesDataGridView.preventIECaching(true);
+        dhxCroppingCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Off-Taker,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer NRC, Delivered On,Posted On");
+        dhxCroppingCommodityPurchasesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxCroppingCommodityPurchasesDataGridView.setSkin("dhx_skyblue");
+        dhxCroppingCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxCroppingCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date");
+        dhxCroppingCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,120");
+        dhxCroppingCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right,right,right,right,right");
+        dhxCroppingCommodityPurchasesDataGridView.enableMultiline(true);
+        dhxCroppingCommodityPurchasesDataGridView.init();
+        dhxCroppingCommodityPurchasesDataGridView.attachEvent("onXLS", dataLoadingStarted);
+        dhxCroppingCommodityPurchasesDataGridView.attachEvent("onXLE", dataLoadingEnded);
 
 
     }
@@ -173,24 +173,21 @@
         moduleProgressOff();
     }
 
-    function doOnCommodityRowSelected(rowID, cellInd) {
+    function doOnCroppingCommodityRowSelected(rowID, cellInd) {
         loadAggregatorsGrid(rowID);
-        loadCommodityPurchasesGrid(rowID);
+        loadCroppingCommodityPurchasesGrid(rowID);
 
     }
 
-    function doOnAggregatorRowSelected(rowID, cellInd) {
-        loadAggregatorCommodityPurchasesGrid(rowID);
-    }
 
-    function loadCommodityPurchasesGrid(commodityId) {
+    function loadCroppingCommodityPurchasesGrid(commodityId) {
+        dhxLayoutCenter.cells("b").setText("Cropping Commodity Purchases");
         searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("b").setText("Commodity Purchases");
-        var url = purchasesDataUrl + "?commodityId=" + commodityId;
-        dhxCommodityPurchasesDataGridView.clearAndLoad(url);
+        var url = croppingPurchasesDataUrl + "?commodityId=" + commodityId;
+        dhxCroppingCommodityPurchasesDataGridView.clearAndLoad(url);
     }
 
-    function loadAggregatorCommodityPurchasesGrid(rowID) {
+    function loadCroppingAggregatorsGrid(rowID) {
         rowID.split('|');
         var commodityId,organizationId;
         var resultList = rowID.split('|');
@@ -200,16 +197,15 @@
         }
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("b").setText("Aggregator Commodity Purchases");
-        var url = purchasesDataUrl + "?commodityId=" + commodityId+"&organizationId="+organizationId;
+        var url = croppingPurchasesDataUrl + "?commodityId=" + commodityId+"&organizationId="+organizationId;
         alert(url);
-        dhxCommodityPurchasesDataGridView.clearAndLoad(url);
+        dhxCroppingCommodityPurchasesDataGridView.clearAndLoad(url);
     }
 
     function loadAggregatorsGrid(commodityId) {
         searchField = (searchField != null) ? searchField : "";
-        dhxLayoutCenter.cells("b").setText("Commodity Aggregators");
-        var url = aggregatorsDataUrl + "?commodityId=" + commodityId;
-        dhxAggregatorsDataGridView.clearAndLoad(url);
+        var url = croppingAggregatorsDataUrl + "?commodityId=" + commodityId;
+        dhxCroppingAggregatorsDataGridView.clearAndLoad(url);
     }
 
     function displayNoContext(){

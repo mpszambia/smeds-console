@@ -81,12 +81,13 @@
 
     var dhxTabbar;
     var dhxDashboardTab, dhxStockMovementTab,dhxStockDeliveryTab,dhxStockSupplyTab,
-        dhxStockTransferTab,dhxLoadingOrdersTab,dhxPurchasesTab;
+        dhxStockTransferTab,dhxLoadingOrdersTab,dhxYieldPurchasesTab,dhxCroppingPurchasesTab;
     var  applicationLayout, dashboardCell,
-            stockMovementCell, purchasesCell, transfersCell,supplyCell,deliveryCell,loadingOrdersCell;
+            stockMovementCell, yieldPurchasesCell, croppingPurchasesCell,transfersCell,supplyCell,deliveryCell,loadingOrdersCell;
 
     var dashboardTab = "dashboardTab";
-    var purchaseTab = "purchaseTab";
+    var yieldPurchasesTab = "yieldPurchasesTab";
+    var croppingPurchasesTab = "croppingPurchasesTab";
     var transferTab = "transferTab";
     var fulfillmentTab = "fulfillmentTab";
     var deliveryTab = "deliveryTab";
@@ -114,18 +115,20 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab(dashboardTab, "Stock Dashboard", "200px");
-        dhxTabbar.addTab(purchaseTab, "Purchases", "90px");
+        dhxTabbar.addTab(dashboardTab, "Stock Dashboard", "120");
+        dhxTabbar.addTab(yieldPurchasesTab, "Yield Purchases", "150px");
+        dhxTabbar.addTab(croppingPurchasesTab, "Cropping Purchases", "150px");
         dhxTabbar.addTab(transferTab, "Stock Transfers", "150px");
         dhxTabbar.addTab(loadingTab, "Loading Orders", "150px");
         dhxTabbar.addTab(fulfillmentTab, "Shipments", "120px");
         dhxTabbar.addTab(deliveryTab, "Delivery Notes", "120px");
-        dhxTabbar.addTab(transitTab, "Stock In-Transit", "200px");
+        dhxTabbar.addTab(transitTab, "Stock In-Transit", "120px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
 
 
         setUpDashboardTab(dashboardTab,dhxTabbar);
-        setUpPurchasesTab(purchaseTab,dhxTabbar);
+        setUpYieldPurchasesTab(yieldPurchasesTab,dhxTabbar);
+        setUpCroppingPurchasesTab(croppingPurchasesTab,dhxTabbar);
         setUpStockTransferTab(transferTab,dhxTabbar);
         setUpContractFulfillmentTab(fulfillmentTab,dhxTabbar);
         setUpContractDeliveryTab(deliveryTab,dhxTabbar);
@@ -134,7 +137,8 @@
 
         /*run the following code to make the tabs look good*/
         dhxTabbar.setTabActive(dashboardTab);
-        dhxTabbar.setTabActive(purchaseTab);
+        dhxTabbar.setTabActive(yieldPurchasesTab);
+        dhxTabbar.setTabActive(croppingPurchasesTab);
         dhxTabbar.setTabActive(transferTab);
         dhxTabbar.setTabActive(fulfillmentTab);
         dhxTabbar.setTabActive(deliveryTab);
@@ -162,11 +166,18 @@
 
     }
 
-    function setUpPurchasesTab(name,tabbar) {
-        dhxPurchasesTab = tabbar.cells(name).attachLayout("1C");
-        purchasesCell = dhxPurchasesTab.cells('a');
-        purchasesCell.hideHeader();
-        purchasesCell.attachURL("<c:url value="purchases/sub_purchases.jsp?moduleIcon=${param.moduleIcon}"/>");
+    function setUpYieldPurchasesTab(name, tabbar) {
+        dhxYieldPurchasesTab = tabbar.cells(name).attachLayout("1C");
+        yieldPurchasesCell = dhxYieldPurchasesTab.cells('a');
+        yieldPurchasesCell.hideHeader();
+        yieldPurchasesCell.attachURL("<c:url value="purchases/sub_yield_purchases.jsp?moduleIcon=${param.moduleIcon}"/>");
+    }
+
+    function setUpCroppingPurchasesTab(name, tabbar) {
+        dhxCroppingPurchasesTab = tabbar.cells(name).attachLayout("1C");
+        croppingPurchasesCell = dhxCroppingPurchasesTab.cells('a');
+        croppingPurchasesCell.hideHeader();
+        croppingPurchasesCell.attachURL("<c:url value="purchases/sub_cropping_purchases.jsp?moduleIcon=${param.moduleIcon}"/>");
     }
 
     function setUpStockTransferTab(name,tabbar) {
@@ -203,8 +214,10 @@
         if(activeTab){
             if(activeTab.indexOf(dashboardTab)>-1){
                 dhxTabbar.setTabActive(dashboardTab);
-            }else  if(activeTab.indexOf(purchaseTab)>-1){
-                dhxTabbar.setTabActive(purchaseTab);
+            }else  if(activeTab.indexOf(yieldPurchasesTab)>-1){
+                dhxTabbar.setTabActive(yieldPurchasesTab);
+            }else  if(activeTab.indexOf(croppingPurchasesTab)>-1){
+                dhxTabbar.setTabActive(croppingPurchasesTab);
             }else  if(activeTab.indexOf(transferTab)>-1){
                 dhxTabbar.setTabActive(transferTab);
             }else  if(activeTab.indexOf(fulfillmentTab)>-1){

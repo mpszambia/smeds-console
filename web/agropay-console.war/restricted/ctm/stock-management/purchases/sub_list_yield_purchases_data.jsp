@@ -8,6 +8,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -55,6 +56,7 @@
                             " AND cp.purchasingOrganizationId = o.organizationId " +
                             " AND cp.purchasingOrganizationId = "+organizationId+
                             " AND cp.deliveredBy = b.beneficiaryId" +
+                            " AND cp.commodityPurchaseType = '" + CommodityPurchaseType.ASSET_YIELD.getType()+"'"+
                             " AND c.commodityId = " + commodityId;
 
         }else{
@@ -68,6 +70,7 @@
                                 " AND t.districtId = d.districtId " +
                                 " AND cp.purchasingOrganizationId = o.organizationId " +
                                 " AND cp.deliveredBy = b.beneficiaryId"+
+                                " AND cp.commodityPurchaseType = '" + CommodityPurchaseType.ASSET_YIELD.getType()+"'"+
                                 " AND c.commodityId = "+commodityId;
             }
 

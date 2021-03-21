@@ -48,7 +48,7 @@
         String purchasesQuery = null;
         if(organizationId!=null && organizationId.length()>0) {
             purchasesQuery =
-                    "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
+                    "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.inspectedBagWeight,cp.cyclePurchaseTotal,cp.purchasePrice, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                             " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                             " WHERE cp.commodityId = c.commodityId " +
                             " AND cp.deliveredTo = l.locationId " +
@@ -62,7 +62,7 @@
 
         }else{
                 purchasesQuery =
-                        "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
+                        "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.inspectedBagWeight,cp.cyclePurchaseTotal,cp.purchasePrice, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                                 " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                                 " WHERE cp.commodityId = c.commodityId " +
                                 " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
@@ -101,10 +101,10 @@
         resultSet = statement.executeQuery(purchasesQuery);
 
         long purchaseId = 0;
-        double qty = 0,cyclePurchaseTotal = 0,dailyPurchaseTotal=0;
+        double qty = 0,monthTotal = 0,totalWeight=0,averageWeight=0,purchasePrice=0;
         int number = Integer.parseInt(posStart) + 1;
         ServicesTypeUOM uom = ServicesTypeUOM.UNKNOWN;
-        String purchaseNumber, organizationName,commodityName, satellite,districtName, commodityPurchaseType, nrc, beneficiaryName,inspectedOn,createdOn;
+        String purchaseNumber, offTaker,commodityName, supplier,districtName, commodityPurchaseType, nrc, beneficiaryName,inspectedOn,createdOn;
         CommodityPurchaseStatus purchaseStatus = null;
         Timestamp creationTime,inspectionDate;
         String contextPath = application.getContextPath();
@@ -114,13 +114,15 @@
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
             qty = resultSet.getDouble("qtyReceived");
-            cyclePurchaseTotal = resultSet.getDouble("cyclePurchaseTotal");
-            dailyPurchaseTotal = resultSet.getDouble("dailyPurchaseTotal");
+            monthTotal = resultSet.getDouble("cyclePurchaseTotal");
+            totalWeight = resultSet.getDouble("inspectedBagWeight");
+            purchasePrice = resultSet.getDouble("purchasePrice");
+            averageWeight = totalWeight/qty;
             commodityName = resultSet.getString("commodityName");
             uom = ServicesTypeUOM.resolve(resultSet.getString("uom"));
-            satellite = resultSet.getString("locationName");
+            supplier = resultSet.getString("locationName");
             districtName = resultSet.getString("districtName");
-            organizationName = resultSet.getString("organizationName");
+            offTaker = resultSet.getString("organizationName");
             nrc = resultSet.getString("NRC");
             beneficiaryName = resultSet.getString("beneficiaryName");
             purchaseNumber = resultSet.getString("purchaseNumber");
@@ -145,38 +147,43 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(organizationName);
+            out.println(offTaker);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(purchaseStatus.getReadableValue());
+            out.println(supplier);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(commodityName);
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty,true));
             out.println("</cell>");
+
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(dailyPurchaseTotal,true));
+            out.println(CurrencyFormatter.format(monthTotal,true));
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(cyclePurchaseTotal,true));
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(satellite);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(districtName);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(nrc);
-            out.println("</cell>");
+
+
             out.println("<cell>");
             out.println(inspectedOn);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(createdOn);
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(totalWeight,true));
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(averageWeight,true));
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(purchasePrice*averageWeight));
+            out.println("</cell>");
+
+
+
             out.println("</row>");
             number++;
         }

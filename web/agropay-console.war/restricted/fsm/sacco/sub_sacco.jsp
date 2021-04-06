@@ -107,9 +107,9 @@
 
         function setupSaccoMeetingAndMemberTab(saccoMeetingAndMemberTabbar, groupId)
         {
-            saccoMeetingAndMemberTabbar.addTab("viewMeetingTab","Meeting","150px");
-            saccoMeetingAndMemberTabbar.addTab("viewMemberTab","Member","150px");
-            saccoMeetingAndMemberTabbar.addTab(productsTabName,"Product Subscriptions","150px");
+            saccoMeetingAndMemberTabbar.addTab("viewMeetingTab","Meetings","150px");
+            saccoMeetingAndMemberTabbar.addTab("viewMemberTab","Members","150px");
+            saccoMeetingAndMemberTabbar.addTab(productsTabName,"Subscriptions","150px");
             saccoMeetingAndMemberTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupMeetingTab('viewMeetingTab',saccoMeetingAndMemberTabbar,groupId);
             setupMemberTab('viewMemberTab',saccoMeetingAndMemberTabbar,groupId);

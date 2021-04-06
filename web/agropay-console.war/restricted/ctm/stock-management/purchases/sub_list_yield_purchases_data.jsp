@@ -50,6 +50,7 @@
                     "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                             " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                             " WHERE cp.commodityId = c.commodityId " +
+                            " AND cp.purchaseStatus = '"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"' " +
                             " AND cp.deliveredTo = l.locationId " +
                             " AND l.townId = t.townId " +
                             " AND t.districtId = d.districtId " +
@@ -64,7 +65,7 @@
                         "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                                 " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
                                 " WHERE cp.commodityId = c.commodityId " +
-                                " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
+                                " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"') " +
                                 " AND cp.deliveredTo = l.locationId " +
                                 " AND l.townId = t.townId " +
                                 " AND t.districtId = d.districtId " +
@@ -108,7 +109,9 @@
         Timestamp creationTime,inspectionDate;
         String contextPath = application.getContextPath();
         Boolean active = false;
+        String checked = "0";
         String img = null;
+
         out.println("<rows>");
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
@@ -131,8 +134,10 @@
 
             if (purchaseStatus==CommodityPurchaseStatus.PENDING_COLLECTION) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                checked = "0";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                checked = "1";
             }
 
             out.println("<row id='" + purchaseId + "'>");
@@ -176,6 +181,7 @@
             out.println("<cell>");
             out.println(createdOn);
             out.println("</cell>");
+            out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
             number++;
         }

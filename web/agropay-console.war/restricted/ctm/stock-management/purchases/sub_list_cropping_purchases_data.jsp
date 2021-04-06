@@ -25,7 +25,9 @@
     Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement preparedStatement = null;
     ResultSet resultSet = null;
+    ResultSet weighingsResultSet = null;
     // define variables from incoming columnValuesArray
     String commodityId = request.getParameter("commodityId");
     String organizationId = request.getParameter("organizationId");
@@ -39,6 +41,7 @@
         count = "1000";
     }
 
+    String weighingsQuery = "SELECT * FROM livestock_weighing lw WHERE lw.croppingId = ? ";
     String deliveryType = null;
     String croppingType = CommodityPurchaseType.ASSET_CROPPING.getType();
     connection = DatabaseConnector.getConnection();
@@ -61,19 +64,19 @@
                             " AND c.commodityId = " + commodityId;
 
         }else{
-                purchasesQuery =
-                        "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.inspectedBagWeight,cp.cyclePurchaseTotal,cp.purchasePrice, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
-                                " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
-                                " WHERE cp.commodityId = c.commodityId " +
-                                " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
-                                " AND cp.deliveredTo = l.locationId " +
-                                " AND l.townId = t.townId " +
-                                " AND t.districtId = d.districtId " +
-                                " AND cp.purchasingOrganizationId = o.organizationId " +
-                                " AND cp.deliveredBy = b.beneficiaryId"+
-                                " AND cp.commodityPurchaseType = '" + croppingType+"'"+
-                                " AND c.commodityId = "+commodityId;
-            }
+            purchasesQuery =
+                    "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.inspectedBagWeight,cp.cyclePurchaseTotal,cp.purchasePrice, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
+                            " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
+                            " WHERE cp.commodityId = c.commodityId " +
+                            " AND cp.purchaseStatus IN ('"+CommodityPurchaseStatus.PENDING_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.SCHEDULED_FOR_COLLECTION.getStatus()+"','"+CommodityPurchaseStatus.COLLECTED.getStatus()+"') " +
+                            " AND cp.deliveredTo = l.locationId " +
+                            " AND l.townId = t.townId " +
+                            " AND t.districtId = d.districtId " +
+                            " AND cp.purchasingOrganizationId = o.organizationId " +
+                            " AND cp.deliveredBy = b.beneficiaryId"+
+                            " AND cp.commodityPurchaseType = '" + croppingType+"'"+
+                            " AND c.commodityId = "+commodityId;
+        }
 
         String userConstraint = "";
         purchasesQuery += userConstraint;
@@ -95,11 +98,14 @@
         //and limit statements
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
+        preparedStatement = connection.prepareStatement(weighingsQuery);
 
-        System.out.println("purchasesQuery = " + purchasesQuery);
 
         resultSet = statement.executeQuery(purchasesQuery);
 
+        long weighingId = 0;
+        int unitCount = 0;
+        double weight = 0;
         long purchaseId = 0;
         double qty = 0,monthTotal = 0,totalWeight=0,averageWeight=0,purchasePrice=0;
         int number = Integer.parseInt(posStart) + 1;
@@ -108,11 +114,21 @@
         CommodityPurchaseStatus purchaseStatus = null;
         Timestamp creationTime,inspectionDate;
         String contextPath = application.getContextPath();
+        String folderImage = contextPath + "/dhtmlx/datagrid/codebase/imgs/folder.gif";;
+        String leafImage = contextPath + "/dhtmlx/datagrid/codebase/imgs/leaf.gif";;
         Boolean active = false;
         String img = null;
+
         out.println("<rows>");
+        out.println("<head>");
+        out.println("<column width=\"80\" type=\"ro\" align=\"left\"  sort=\"str\">Units</column>");
+        out.println("<column width=\"80\" type=\"ro\" align=\"right\"  sort=\"str\">Weight</column>");
+        out.println("<column width=\"110\" type=\"ro\" align=\"right\" sort=\"str\">Av. Weight</column>");
+        out.println("</head>");
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
+            preparedStatement.setLong(1,purchaseId);
+            weighingsResultSet =  preparedStatement.executeQuery();
             qty = resultSet.getDouble("qtyReceived");
             monthTotal = resultSet.getDouble("cyclePurchaseTotal");
             totalWeight = resultSet.getDouble("inspectedBagWeight");
@@ -138,7 +154,7 @@
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             }
 
-            out.println("<row id='" + purchaseId + "'>");
+            out.println("<row id='" + purchaseId + "' >");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
@@ -153,9 +169,6 @@
             out.println(supplier);
             out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty,true));
-            out.println("</cell>");
 
             out.println("<cell>");
             out.println(CurrencyFormatter.format(monthTotal,true));
@@ -171,19 +184,29 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(totalWeight,true));
+            out.println(CurrencyFormatter.format(qty,true));
             out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(averageWeight,true));
-            out.println("</cell>");
+            out.println("<cell image='"+folderImage+"'>"+CurrencyFormatter.format(totalWeight,true)+"</cell>");
+            while(weighingsResultSet.next()) {
+                weighingId = weighingsResultSet.getLong("weighingId");
+                weight = weighingsResultSet.getDouble("totalWeight");
+                unitCount = weighingsResultSet.getInt("unitCount");
+                out.println("<row id='" + weighingId + "'>");
+                out.println("<cell image='" + leafImage + "'>187</cell>");
+                out.println("<cell>");
+                out.println(CurrencyFormatter.format(unitCount, true));
+                out.println("</cell>");
+                out.println("<cell>");
+                out.println(CurrencyFormatter.format(weight, true));
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(purchasePrice*averageWeight));
-            out.println("</cell>");
-
-
-
+                out.println("<cell>");
+                out.println(CurrencyFormatter.format(weight / unitCount, true));
+                out.println("</cell>");
+                out.println("</row>");
+            }
+            //out.println("</cell>");
             out.println("</row>");
             number++;
         }
@@ -196,6 +219,8 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if(weighingsResultSet!=null)
+                weighingsResultSet.close();
             if (statement != null)
                 statement.close();
             if (connection != null)

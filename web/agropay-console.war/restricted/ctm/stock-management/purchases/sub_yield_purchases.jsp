@@ -45,6 +45,7 @@
 <script  type="text/javascript" src="<c:url value="/dhtmlx/toolbar/codebase/dhtmlxtoolbar.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/layout/codebase/dhtmlxcontainer.js"/>"></script>
 <script type="text/javascript" src="<c:url value="/dhtmlx/datagrid/codebase/dhtmlxgrid_export.js"/>"></script>
+<script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
 
 <script type="text/javascript">
 
@@ -133,6 +134,8 @@
 
     }
 
+
+
     var commodityColumn = 2;
     function aggregatorPurchasesDataLoadingEnded(grid_obj) {
         //dhxYieldAggregatorsDataGridView.groupBy(commodityColumn,["","","title","#stat_total",""]);
@@ -151,19 +154,52 @@
 
         dhxYieldCommodityPurchasesDataGridView = dhxLayoutCenter.cells("b").attachGrid();
         dhxYieldCommodityPurchasesDataGridView.preventIECaching(true);
-        dhxYieldCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Off-Taker,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer NRC, Delivered On,Posted On");
+        dhxYieldCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Off-Taker,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer NRC, Delivered,Posted,Collected");
         dhxYieldCommodityPurchasesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxYieldCommodityPurchasesDataGridView.setSkin("dhx_skyblue");
-        dhxYieldCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");
-        dhxYieldCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date");
-        dhxYieldCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,120");
-        dhxYieldCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right,right,right,right,right");
+        dhxYieldCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
+        dhxYieldCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date,str");
+        dhxYieldCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,120,60");
+        dhxYieldCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right,right,right,right,right,center");
         dhxYieldCommodityPurchasesDataGridView.enableMultiline(true);
         dhxYieldCommodityPurchasesDataGridView.init();
         dhxYieldCommodityPurchasesDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxYieldCommodityPurchasesDataGridView.attachEvent("onXLE", dataLoadingEnded);
+        dhxYieldCommodityPurchasesDataGridView.attachEvent("onCheck", markTransactionCollected);
 
 
+    }
+
+
+    function markTransactionCollected(purchaseId, columnId, state){
+        if(state) {
+            moduleProgressOn();
+            var url = '<c:url value="actions/actionMarkPurchaseCollected.jsp?purchaseId="/>' + purchaseId;
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function () {
+                if (ajaxRequest.readyState === 4) {
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            try {
+                                moduleProgressOff();
+                                dhxYieldCommodityPurchasesDataGridView.deleteRow(purchaseId);
+                            }catch(err){
+                                alert(err.message);
+                            }
+                        } else {
+                            alert(resultList[1]);
+                        }
+                    }
+                }
+            };
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
+        }
     }
 
     function dataLoadingStarted(grid_obj) {

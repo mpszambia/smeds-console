@@ -18,11 +18,10 @@
     try {
 
         String compositeIdentifier = request.getParameter("configId");
-        Boolean state = Boolean.valueOf(request.getParameter("state"));
+        boolean state = Boolean.valueOf(request.getParameter("state"));
         if (compositeIdentifier != null && compositeIdentifier.contains("_")) {
             String[] values = compositeIdentifier.split("_");
-            for (int i = 0; i < values.length; i++) {
-                String value = values[i];
+            for (String value : values) {
                 System.out.println("value = " + value);
             }
             System.out.println("state = " + state);
@@ -67,6 +66,28 @@
 
                     } else {
                         RestResponse<Boolean> restResponse = terminalResource.clearTerminalSubConfiguration(terminalId, settingId,subConfigId);
+                        success = restResponse.isSuccess();
+                        message = restResponse.getMessage();
+                        payLoad = restResponse.getPayload().toString();
+                    }
+                }else if(configType.contains(TerminalTertiaryConfiguration.class.getName())){
+                    long tertiaryId = Long.parseLong(values[1]);
+                    long subConfigId = Long.parseLong(values[2]);
+                    long parentSettingId = Long.parseLong(values[3]);
+                    if (state) {
+                        TerminalConfigurationXRef terminalConfigurationXRef = new TerminalConfigurationXRef();
+                        terminalConfigurationXRef.setTerminalId(terminalId);
+                        terminalConfigurationXRef.setTertiaryId(tertiaryId);
+                        terminalConfigurationXRef.setSettingId(parentSettingId);
+                        terminalConfigurationXRef.setSubConfigId(subConfigId);
+                        terminalConfigurationXRef.setCreatedBy(user.getUserId());
+                        RestResponse<Long> restResponse = terminalResource.setTerminalConfiguration(terminalConfigurationXRef);
+                        success = restResponse.isSuccess();
+                        message = restResponse.getMessage();
+                        payLoad = restResponse.getPayload().toString();
+
+                    } else {
+                        RestResponse<Boolean> restResponse = terminalResource.clearTerminalTertiaryConfiguration(terminalId, tertiaryId,subConfigId);
                         success = restResponse.isSuccess();
                         message = restResponse.getMessage();
                         payLoad = restResponse.getPayload().toString();

@@ -45,15 +45,8 @@
         saccoGroupQuery = "SELECT b.firstName,b.lastName, b.NRC,sm.beneficiaryId, sm.creationTime FROM sacco_members sm, beneficiaries b where" +
                 " b.beneficiaryId = sm.beneficiaryId and groupId = " +groupId;
 
-
-
-
-
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+ saccoGroupQuery +") as tbl ";
-
-
-
         // if this is the first query - get total number of records in the query result
         String totalCount = "";
         if (posStart.equals("0")) {

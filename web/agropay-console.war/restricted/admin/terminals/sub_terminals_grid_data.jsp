@@ -68,7 +68,7 @@
             resultSet.close();
         }
         //add order by
-        terminalQuery += " ORDER BY creationTime DESC  ";
+        terminalQuery += " ORDER BY lastSynchronized DESC  ";
         //and limit statements
         terminalQuery += " LIMIT " + posStart + "," + count;
 
@@ -80,9 +80,9 @@
         long terminalId;
         String imeiNumber;
         String simNumber;
-        String carrier;
+        String appVersion;
         String organizationName;
-        Timestamp creationTime;
+        Timestamp lastSynchronized;
         String contextPath = application.getContextPath();
         String img = null;
         boolean active = true;
@@ -95,9 +95,10 @@
             imeiNumber = resultSet.getString("t.imei");
             simNumber = resultSet.getString("t.simNumber");
             deployedAt = resultSet.getString("deployedAt");
-            creationTime = resultSet.getTimestamp("t.creationTime");
+            lastSynchronized = resultSet.getTimestamp("t.lastSynchronized");
             active = resultSet.getBoolean("t.active");
             locationName = resultSet.getString("locationName");
+            appVersion = resultSet.getString("appVersion");
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
@@ -121,7 +122,10 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dateFormat.format(creationTime));
+            out.println(dateFormat.format(lastSynchronized));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(appVersion);
             out.println("</cell>");
             out.println("</row>");
             number++;

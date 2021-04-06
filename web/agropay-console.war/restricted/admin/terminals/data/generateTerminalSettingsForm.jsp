@@ -26,6 +26,7 @@
     Terminal terminal = (Terminal) session.getAttribute(Terminal.class.getName());
     List<TerminalConfiguration> currentTerminalConfigurations = new ArrayList<>();
     List<TerminalSubConfiguration> currentTerminalSubConfigurations = new ArrayList<>();
+    List<TerminalTertiaryConfiguration> currentTerminalTertiaryConfigurations = new ArrayList<>();
     List<Long> currentTerminalConfigurationTypes = new ArrayList<>();
 
     List<TerminalConfigurationType> terminalConfigurationTypes = terminalResource.getAllTerminalConfigurationTypes().getPayload().getValues();
@@ -41,6 +42,11 @@
                 if (terminalSubConfig != null) {
                     currentTerminalSubConfigurations.add(terminalSubConfig);
                 }
+                if(configurationXRef.getTerminalTertiaryConfiguration()!=null){
+                    //we have tertiary setting for this subconfiguration
+                   TerminalTertiaryConfiguration terminalTertiaryConfiguration =  configurationXRef.getTerminalTertiaryConfiguration();
+                    currentTerminalTertiaryConfigurations.add(terminalTertiaryConfiguration);
+                }
             }
 
         }
@@ -53,6 +59,7 @@
 
     List<TerminalConfiguration> typeConfigurations = null;
     List<TerminalSubConfiguration> terminalSubConfigurations = null;
+    List<TerminalTertiaryConfiguration> terminalTertiaryConfigurations = null;
     boolean checked = false;
     int rows = 0;
     try {
@@ -89,6 +96,22 @@
                                 }
                                 out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\" "+TerminalSubConfiguration.class.getName()+"_" +terminalConfiguration.getConfigId()+"_"+ terminalSubConfiguration.getSubConfigId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalSubConfiguration.getConfigName() + "\"/>");
                                 rows++;
+                            }
+                            terminalTertiaryConfigurations = terminalSubConfiguration.getTerminalTertiaryConfigurations();
+                            if(terminalTertiaryConfigurations!=null && terminalTertiaryConfigurations.size()>0){
+                                out.println("<item type=\"newcolumn\" />");
+                                out.println("<item type=\"block\" inputWidth=\"200\" >");
+                                for (TerminalTertiaryConfiguration terminalTertiaryConfiguration : terminalTertiaryConfigurations) {
+                                    if (terminalTertiaryConfiguration.isActive()) {
+                                        checked = false;
+                                        if(currentTerminalTertiaryConfigurations.contains(terminalTertiaryConfiguration)){
+                                            checked = true;
+                                        }
+                                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\" "+TerminalTertiaryConfiguration.class.getName()+"_" +terminalTertiaryConfiguration.getTertiaryId()+"_"+terminalTertiaryConfiguration.getSubConfigId()+"_"+terminalSubConfiguration.getParentSettingId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalTertiaryConfiguration.getConfigName() + "\"/>");
+                                        rows++;
+                                    }
+                                }
+                                out.println("</item>");
                             }
                         }
                         out.println("</item>");

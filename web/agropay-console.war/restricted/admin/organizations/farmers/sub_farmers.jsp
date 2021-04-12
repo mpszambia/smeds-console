@@ -138,7 +138,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchFarmers(searchValue);
         }
@@ -150,9 +150,7 @@
      */
     function searchFarmers(searchValue) {
         searchValue = (searchValue != null) ? searchValue : "";
-
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 

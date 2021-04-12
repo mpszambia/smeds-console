@@ -39,22 +39,20 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM, YYYY");
-        String farmersQuery =
-                "select b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime " +
-                        " from beneficiaries b, towns t, beneficiary_mobile_numbers bmn" +
-                        " where b.town = t.townId " +
-                        " AND bmn.beneficiaryId = b.beneficiaryId";
+        String farmersQuery = null;
 
-        farmersQuery = "  SELECT b.beneficiaryId, schemeName, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime" +
-                " FROM scheme_farmers sf, schemes sch, organizations o, beneficiaries b, towns t,beneficiary_mobile_numbers bmn  " +
-                "  WHERE sf.schemeId = sch.schemeId " +
-                "  AND sch.schemeOwnerId = o.organizationId " +
-                "  AND b.beneficiaryId = sf.farmerId " +
+        farmersQuery = "  SELECT l.locationName, b.beneficiaryId, firstName,b.bankAccountReferenceId, lastName,gender, NRC, phoneNumber, t.townName as town, b.active,b.creationTime" +
+                " FROM beneficiary_organizations bo, organizations o, beneficiaries b, towns t,beneficiary_mobile_numbers bmn, locations l  " +
+                "  WHERE bo.organizationId = o.organizationId " +
+                "  AND bo.beneficiaryId = b.beneficiaryId " +
                 "  AND b.town = t.townId " +
+                "  AND bo.registrationLocation = l.locationId " +
                 "  AND bmn.beneficiaryId = b.beneficiaryId " +
-                "  AND o.organizationId = " + organizationId;
+                "  AND bo.organizationId = " + organizationId;
         String userConstraint = "";
         farmersQuery += userConstraint;
+
+        System.out.println("farmersQuery = " + farmersQuery);
 
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM (" + farmersQuery + ") as tbl ";
@@ -84,7 +82,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
-        String lastName, schemeName, firstName, nrc, phoneNumber, town, gender;
+        String lastName, firstName, nrc, phoneNumber, town, gender,locationName;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
         String img = null;
@@ -98,7 +96,7 @@
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
-            schemeName = resultSet.getString("schemeName");
+            locationName = resultSet.getString("locationName");
             String creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
 
             if (phoneNumber == null || phoneNumber.length() < 1) {
@@ -141,7 +139,7 @@
             out.println(town);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(schemeName);
+            out.println(locationName);
             out.println("</cell>");
             out.println("</row>");
         }

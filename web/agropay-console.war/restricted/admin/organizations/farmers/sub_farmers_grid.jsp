@@ -66,7 +66,7 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town,Scheme");
+        dhxDataGridView.setHeader("&nbsp;,Name,NRC,Phone#,Gender,Town,Registered At");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
         dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");

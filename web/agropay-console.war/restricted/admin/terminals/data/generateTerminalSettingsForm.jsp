@@ -107,7 +107,7 @@
                                         if(currentTerminalTertiaryConfigurations.contains(terminalTertiaryConfiguration)){
                                             checked = true;
                                         }
-                                        out.println("<item type=\"checkbox\" checked=\"" + checked + "\" name=\" "+TerminalTertiaryConfiguration.class.getName()+"_" +terminalTertiaryConfiguration.getTertiaryId()+"_"+terminalTertiaryConfiguration.getSubConfigId()+"_"+terminalSubConfiguration.getParentSettingId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalTertiaryConfiguration.getConfigName() + "\"/>");
+                                        out.println("<item type=\""+terminalTertiaryConfiguration.getConfigurationScope().getType()+"\" checked=\"" + checked + "\" name=\" "+TerminalTertiaryConfiguration.class.getName()+"_" +terminalTertiaryConfiguration.getTertiaryId()+"_"+terminalTertiaryConfiguration.getSubConfigId()+"_"+terminalSubConfiguration.getParentSettingId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalTertiaryConfiguration.getConfigName() + "\"/>");
                                         rows++;
                                     }
                                 }

@@ -77,7 +77,7 @@
     }
 
     function loadFarmersGrid() {
-        var width = screen.availWidth*0.4;
+        var width = screen.availWidth*0.5;
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Farmer Register");

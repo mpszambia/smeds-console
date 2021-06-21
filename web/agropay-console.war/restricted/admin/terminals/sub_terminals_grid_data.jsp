@@ -83,6 +83,7 @@
         String appVersion;
         String organizationName;
         Timestamp lastSynchronized;
+        String lastSeen = null;
         String contextPath = application.getContextPath();
         String img = null;
         boolean active = true;
@@ -96,6 +97,11 @@
             simNumber = resultSet.getString("t.simNumber");
             deployedAt = resultSet.getString("deployedAt");
             lastSynchronized = resultSet.getTimestamp("t.lastSynchronized");
+            if(lastSynchronized==null){
+                lastSeen = "-";
+            }else{
+                lastSeen = dateFormat.format(lastSynchronized);
+            }
             active = resultSet.getBoolean("t.active");
             locationName = resultSet.getString("locationName");
             appVersion = resultSet.getString("appVersion");
@@ -122,7 +128,7 @@
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(dateFormat.format(lastSynchronized));
+            out.println(lastSeen);
             out.println("</cell>");
             out.println("<cell>");
             out.println(appVersion);

@@ -69,13 +69,13 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Name,Gender,NRC#,Location,Town,Registration Date,Mobile");
+        dhxDataGridView.setHeader("&nbsp;,Name,Gender,NRC#,Member Organization,Registered At,Town,Registration Date,Mobile");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,str,str,str,str,str,date,int");
-        dhxDataGridView.setInitWidths("30,130,60,100,120,90,110,90");
-        dhxDataGridView.setColAlign("center,left,center,left,left,left,left,right");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str,str,str,,str,date,int");
+        dhxDataGridView.setInitWidths("30,130,60,100,160,160,90,110,90");
+        dhxDataGridView.setColAlign("center,left,center,left,left,left,left,left,right");
         dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxDataGridView.setPagingSkin("bricks");
         dhxDataGridView.init();

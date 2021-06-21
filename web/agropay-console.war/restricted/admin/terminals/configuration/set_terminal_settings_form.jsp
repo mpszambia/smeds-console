@@ -44,6 +44,7 @@
 
 
         function updateTerminalConfiguration(configId, value, state){
+
                 if(configId.indexOf('_') > -1) {
                     var url = "<c:url value="../actions/actionUpdateConfigurationAttribute.jsp"/>?configId=" + configId + "&state=" + state;
                     var ajaxRequest = GetBrowserXMLHttpRequest();
@@ -65,6 +66,7 @@
                             }
                         }
                     };
+                    //alert(url);
                     ajaxRequest.open("GET", url, true);
                     ajaxRequest.send(null);
                 }

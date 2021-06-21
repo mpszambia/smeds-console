@@ -39,11 +39,13 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
         String cardCountQuery = "SELECT count(bc.cardId) as cardCount from beneficiary_cards bc where bc.beneficiaryId = ? ";
-        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId,  " +
+        String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId, IFNULL(o.organizationName,l.locationName) as groupOrganization,  " +
                 " lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime,IFNULL(b.registrationDate,b.creationTime) as registrationDate, l.locationName " +
                 " FROM beneficiaries b " +
                 " LEFT JOIN beneficiary_mobile_numbers bmn ON bmn.beneficiaryId = b.beneficiaryId " +
                 " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
+                " left join beneficiary_organizations bo on b.beneficiaryId = bo.beneficiaryId " +
+                " left join organizations o on bo.organizationId = o.organizationId " +
                 " LEFT JOIN towns t ON  t.townId  = b.town ";
 
 
@@ -76,7 +78,7 @@
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmersQuery);
         long beneficiaryId, bankAccountReferenceId;
-        String lastName, firstName, nrc, phoneNumber, town, gender, locationName;
+        String lastName, firstName, nrc, phoneNumber, town, gender, locationName,groupOrganization;
         String contextPath = application.getContextPath();
         Boolean hasBankAccount = false;
         String registrationDate = null;
@@ -92,6 +94,7 @@
             nrc = resultSet.getString("nrc");
             town = resultSet.getString("town");
             phoneNumber = resultSet.getString("phoneNumber");
+            groupOrganization = resultSet.getString("groupOrganization");
             registrationDate = dateFormat.format(resultSet.getTimestamp("registrationDate"));
 
             if (phoneNumber == null || phoneNumber.length() < 1) {
@@ -118,14 +121,21 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(fullName);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(gender.substring(0,1));
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(nrc);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(groupOrganization);
             out.println("</cell>");
 
             out.println("<cell>");

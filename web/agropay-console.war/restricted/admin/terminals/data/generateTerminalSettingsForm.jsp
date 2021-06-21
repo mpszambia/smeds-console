@@ -9,6 +9,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.TerminalResource" %>
 <%@ page import="com.ads.agropay.persistence.views.*" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ConfigurationScope" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
 <%@ taglib prefix="util" uri="mps-util" %>
@@ -28,6 +29,7 @@
     List<TerminalSubConfiguration> currentTerminalSubConfigurations = new ArrayList<>();
     List<TerminalTertiaryConfiguration> currentTerminalTertiaryConfigurations = new ArrayList<>();
     List<Long> currentTerminalConfigurationTypes = new ArrayList<>();
+    String type = null;
 
     List<TerminalConfigurationType> terminalConfigurationTypes = terminalResource.getAllTerminalConfigurationTypes().getPayload().getValues();
     TerminalSubConfiguration terminalSubConfig = null;
@@ -61,6 +63,8 @@
     List<TerminalSubConfiguration> terminalSubConfigurations = null;
     List<TerminalTertiaryConfiguration> terminalTertiaryConfigurations = null;
     boolean checked = false;
+    boolean initiated = false;
+    String name, value;
     int rows = 0;
     try {
         out.println("<items>");
@@ -103,11 +107,21 @@
                                 out.println("<item type=\"block\" inputWidth=\"200\" >");
                                 for (TerminalTertiaryConfiguration terminalTertiaryConfiguration : terminalTertiaryConfigurations) {
                                     if (terminalTertiaryConfiguration.isActive()) {
+                                        type = terminalTertiaryConfiguration.getConfigurationScope().getType();
+                                        if (type.equals(ConfigurationScope.EXCLUSIVE.getType())) {
+                                            name = terminalSubConfiguration.getConfigName();
+                                            value = TerminalTertiaryConfiguration.class.getName() + "_" + terminalTertiaryConfiguration.getTertiaryId() + "_" + terminalTertiaryConfiguration.getSubConfigId() + "_" + terminalSubConfiguration.getParentSettingId();
+                                        } else {
+                                            value = TerminalTertiaryConfiguration.class.getName() + "_" + terminalTertiaryConfiguration.getTertiaryId() + "_" + terminalTertiaryConfiguration.getSubConfigId() + "_" + terminalSubConfiguration.getParentSettingId();
+                                            name = value;
+                                        }
+                                        type = type.toLowerCase();
                                         checked = false;
                                         if(currentTerminalTertiaryConfigurations.contains(terminalTertiaryConfiguration)){
                                             checked = true;
                                         }
-                                        out.println("<item type=\""+terminalTertiaryConfiguration.getConfigurationScope().getType()+"\" checked=\"" + checked + "\" name=\" "+TerminalTertiaryConfiguration.class.getName()+"_" +terminalTertiaryConfiguration.getTertiaryId()+"_"+terminalTertiaryConfiguration.getSubConfigId()+"_"+terminalSubConfiguration.getParentSettingId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalTertiaryConfiguration.getConfigName() + "\"/>");
+                                        //out.println("<item type=\"" + type + "\" checked=\"" + checked + "\" name=\"" + name + "\" value=\" " + value + "\" position=\"label-right\" labelWidth=\"auto\" label=\" " + terminalTertiaryConfiguration.getConfigName() + "\"/>");
+                                        out.println("<item type=\""+type+"\" checked=\"" + checked + "\" name=\" "+TerminalTertiaryConfiguration.class.getName()+"_" +terminalTertiaryConfiguration.getTertiaryId()+"_"+terminalTertiaryConfiguration.getSubConfigId()+"_"+terminalSubConfiguration.getParentSettingId()+"\" position=\"label-right\" labelWidth=\"auto\" label=\"  " + terminalTertiaryConfiguration.getConfigName() + "\"/>");
                                         rows++;
                                     }
                                 }

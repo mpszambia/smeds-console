@@ -149,9 +149,9 @@
             inspectedOn = dateFormat.format(inspectionDate);
 
             if (purchaseStatus==CommodityPurchaseStatus.PENDING_COLLECTION) {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
+                img = "red.gif";
             } else {
-                img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
+                img = "green.gif";
             }
 
             out.println("<row id='" + purchaseId + "' >");

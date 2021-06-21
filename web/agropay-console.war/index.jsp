@@ -197,7 +197,8 @@
                                                 <td colspan=2 style="padding-top: 2.5px">
                                                     <div align="center">
                                                         <img title="send OTP to mobile" alt="send OTP to mobile"
-                                                             src="<c:url value="/images/otp-mobile.png"/>"
+                                                             width="65" height="65"
+                                                             src="<c:url value="/images/phone.png"/>"
                                                              onmousedown="buttonDown(this);" onmouseup="buttonUp(this);"
                                                              onClick="submitCredentials('${context}');">&nbsp;
                                                     </div>

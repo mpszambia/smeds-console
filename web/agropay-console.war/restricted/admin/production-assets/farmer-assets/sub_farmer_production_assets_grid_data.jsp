@@ -7,6 +7,8 @@
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="java.sql.*" %>
+<%@ page import="java.text.DecimalFormat" %>
+<%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 <%
@@ -35,10 +37,11 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
+        NumberFormat numberFormat = new DecimalFormat("###,###");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         String farmerAssetsQuery = "";
 
-        farmerAssetsQuery = "SELECT CONCAT(b.firstName,' ',b.lastName) AS NAMES, MAX(pay.yieldDate) AS yieldDate, " +
+        farmerAssetsQuery = "SELECT COUNT(pay.`assetId`) AS frequency,CONCAT(b.firstName,' ',b.lastName) AS NAMES, MAX(pay.yieldDate) AS yieldDate, " +
                 " pfa.assetId, pat.assetTypeName,pfa.assetReference, l.locationName, pfa.units, pfa.`creationTime`,pfa.active  " +
                 " FROM production_assets pfa " +
                 " LEFT JOIN beneficiaries b ON b.`beneficiaryId` = pfa.`farmerId` " +
@@ -57,6 +60,8 @@
             farmerAssetsQuery += fieldConstraint;
         }
 
+        System.out.println("farmerAssetsQuery = " + farmerAssetsQuery);
+
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+farmerAssetsQuery+") as tbl ";
 
@@ -70,12 +75,13 @@
             resultSet.close();
         }
         //add order by
-       // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
+        // farmerAssetsQuery += " ORDER BY creationTime DESC  ";
         //and limit statements
         statement = connection.createStatement();
         resultSet = statement.executeQuery(farmerAssetsQuery);
         long assetId;
         double units;
+        int frequency = 0;
         String assetName,assetTypeName, names, locationName, gender,yieldDate,creationTime;
         String contextPath = application.getContextPath();
         boolean active = false;
@@ -87,18 +93,19 @@
             units = resultSet.getDouble("units");
             names = resultSet.getString("names");
             assetName = resultSet.getString("assetReference");
+            frequency = resultSet.getInt("frequency");
             creationTime = dateFormat.format(resultSet.getTimestamp("creationTime"));
             temp = resultSet.getTimestamp("yieldDate");
-            if(temp==null) {
+            if (temp == null) {
                 yieldDate = "-";
-            }else{
+            } else {
                 yieldDate = dateFormat.format(temp);
             }
 
             active = resultSet.getBoolean("active");
             locationName = resultSet.getString("locationName");
             assetTypeName = resultSet.getString("assetTypeName");
-            if(locationName==null){
+            if (locationName == null) {
                 locationName = "-";
             }
 
@@ -107,43 +114,46 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
+                out.println("<row id='" + assetId + "'>");
 
-            out.println("<row id='" + assetId + "'>");
+                out.println("<cell>");
+                out.println(img);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(img);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(assetName);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(assetName);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(assetTypeName);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(assetTypeName);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(units);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(units);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(locationName);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(locationName);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(names);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(names);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(creationTime);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(creationTime);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(yieldDate);
+                out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(yieldDate);
-            out.println("</cell>");
+                out.println("<cell>");
+                out.println(frequency);
+                out.println("</cell>");
 
-            out.println("</row>");
-        }
+                out.println("</row>");
+            }
 
         out.write("</rows>");
     } catch (Exception ex) {

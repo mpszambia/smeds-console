@@ -32,7 +32,7 @@
 
 <body onload="loadCharts();" style="background-color:${pageColor};">
 <sql:setDataSource dataSource="jdbc/ads"/>
-<div  style="display: block; width:25%;height:85%;background-color:#ffffff;
+<div  style="display: block; width:20%;height:85%;background-color:#ffffff;
 border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bottom: 20px;">
 
     <table>
@@ -124,7 +124,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
 
 </div>
 <%--adjacent--%>
-<div id="farmer_volume_chart_container" style=" display: block; width:70%;height:85%;background-color:#ffffff;
+<div id="farmer_volume_chart_container" style=" display: block; width:75%;height:85%;background-color:#ffffff;
 border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -140,7 +140,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
     }
 
     function loadFarmerDataUrlChart(){
-        var farmerDataUrl = '<c:url value="../data/farmer_assets_yeild_volume_data.jsp"/>?farmerId=${param.farmerId}&assetTypeID=${param.assetTypeID}';
+        var farmerDataUrl = '<c:url value="../data/farmer_assets_yield_volume_data.jsp"/>?farmerId=${param.farmerId}&assetTypeID=${param.assetTypeID}';
         var farmerVolumeChart =  new dhtmlXChart({
             view:"line",
             container:"farmer_volume_chart_container",
@@ -160,7 +160,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
                 template:"#week#"
             },
             yAxis:{
-                title:"Liters per week"
+                title:"Units/week"
             },
         });
 

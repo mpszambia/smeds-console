@@ -104,7 +104,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
                                 <table  border="0" cellspacing="0" cellpadding="1">
                                     <tr>
                                         <td><b>Attribute Name</b></td>
-                                        <td><b>Attribute Value</b></td>
+                                        <td><b>Value</b></td>
                                     </tr>
                                     <sql:query var="assetAttributeData">
                                         SELECT concat(u.firstName,' ',u.lastName) as inspector, pa.assetReference, pfa.attributeId, pfa.assetId,pfa.attributeName, pfa.attributeValue,pfa.creationTime,pfa.createdBy
@@ -140,7 +140,7 @@ border:1px solid #A4BED4;float:left;margin-right:10px;margin-left:10px;margin-bo
     </form>
     </div>
 <%--adjacent--%>
-<div id="yeild_volume_chart_container" style=" display: block; width:67%;height:100%;background-color:#ffffff;
+<div id="yield_volume_chart_container" style=" display: block; width:67%;height:100%;background-color:#ffffff;
 border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 <script type="text/javascript">
 
@@ -152,14 +152,14 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
      *
      */
     function loadCharts(){
-        loadAssetYeildDataUrlChart();
+        loadAssetYieldDataUrlChart();
     }
 
-    function loadAssetYeildDataUrlChart(){
-        var yeildDataUrl = '<c:url value="../data/asset_yeild_volume_data.jsp"/>?assetId='+${param.assetId};
-        var yeildVolumeChart =  new dhtmlXChart({
+    function loadAssetYieldDataUrlChart(){
+        var yieldDataUrl = '<c:url value="../data/asset_yield_volume_data.jsp"/>?assetId='+${param.assetId};
+        var yieldVolumeChart =  new dhtmlXChart({
             view:"line",
-            container:"yeild_volume_chart_container",
+            container:"yield_volume_chart_container",
             value:"#volume#",
             label:"#volume#",
             tooltip: "#week#",
@@ -176,11 +176,11 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
                 template:"#week#"
             },
             yAxis:{
-                title:"Liters per week"
+                title:"Units/week"
             },
         });
 
-        yeildVolumeChart.load(yeildDataUrl,"json");
+        yieldVolumeChart.load(yieldDataUrl,"json");
     }
 
 

@@ -452,13 +452,13 @@
 
         if (farmerId > 0) {
             dhxFarmerAssetsGridView = dhxFarmerAssetsView.cells("a").attachGrid();
-            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units, Cooperative,Owner,Registered,Last yield");
+            dhxFarmerAssetsGridView.setHeader("&nbsp;,Asset Reference,Asset Type,Units, Cooperative,Owner,Registered,Last yield,Yield#");
             dhxFarmerAssetsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxFarmerAssetsGridView.setSkin("dhx_skyblue");
-            dhxFarmerAssetsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
-            dhxFarmerAssetsGridView.setColSorting("na,str,str,str,str,str,str,str");
-            dhxFarmerAssetsGridView.setInitWidths("20,150,150,50,150,150,110,100");
-            dhxFarmerAssetsGridView.setColAlign("center,left,left,left,left,left,left,left");
+            dhxFarmerAssetsGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
+            dhxFarmerAssetsGridView.setColSorting("na,str,str,str,str,str,str,str,int");
+            dhxFarmerAssetsGridView.setInitWidths("20,150,150,50,150,150,110,100,50");
+            dhxFarmerAssetsGridView.setColAlign("center,left,left,left,left,left,left,left,right");
             dhxFarmerAssetsGridView.attachEvent("onRowSelect", doOnFarmerSelected);
             dhxFarmerAssetsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxFarmerAssetsGridView.attachEvent("onXLE", dataLoadingEnded);
@@ -600,7 +600,7 @@
 
     function setupAssetAttributesTab(name, tabbar, assetId) {
         if(assetId > 0) {
-            dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="dashboard/sub_farmer_assets_dashboard.jsp"/>?assetId=" + assetId);
+            dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="dashboard/sub_farmer_asset_dashboard.jsp"/>?assetId=" + assetId);
         }else {
             dhxAssetAttributesGridView = tabbar.cells(name).attachURL("<c:url value="NoContext.jsp"/>?moduleIcon=${param.moduleIcon}");
         }

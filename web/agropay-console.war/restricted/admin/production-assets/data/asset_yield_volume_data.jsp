@@ -3,20 +3,20 @@
 <%@ taglib prefix="json" uri="http://www.atg.com/taglibs/json" %>
 
 <sql:query var="rs" dataSource="jdbc/ads">
-    SELECT { fn WEEK(yieldDate) } AS WEEK, SUM(pay.units) AS units
+    SELECT WEEK(yieldDate)+1  AS yieldWeek, SUBSTRING(YEAR(yieldDate),3,4) AS yieldYear, SUM(pay.units) AS units
     FROM production_asset_yields pay
     LEFT JOIN production_assets pa ON pay.assetId = pa.assetId
     LEFT JOIN commodities c ON c.commodityId = pay.commodityId
     WHERE pay.assetId = ?
-    GROUP BY { fn WEEK(yieldDate) }
-    ORDER BY { fn WEEK(yieldDate) }
+    GROUP BY yieldWeek,yieldYear
+    ORDER BY yieldYear,yieldWeek ASC
     <sql:param value="${param.assetId}" />
 </sql:query>
 <json:array name="rows" prettyPrint="true">
     <c:forEach var="row" items="${rs.rows}">
         <json:object>
                     <json:property name="volume" value="${row.units}"/>
-                    <json:property name="week" value="${row.WEEK}"/>
+                    <json:property name="week" value="${row.yieldWeek}/${row.yieldYear}"/>
         </json:object>
     </c:forEach>
 </json:array>;

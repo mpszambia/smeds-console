@@ -153,13 +153,13 @@
 
         dhxCroppingCommodityPurchasesDataGridView = dhxLayoutCenter.cells("b").attachGrid();
         dhxCroppingCommodityPurchasesDataGridView.preventIECaching(true);
-        dhxCroppingCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Off-Taker,Supplier,Month Total,Delivered On,Posted On,Qty,Total Weight");
+        dhxCroppingCommodityPurchasesDataGridView.setHeader("&nbsp;");
         dhxCroppingCommodityPurchasesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxCroppingCommodityPurchasesDataGridView.setSkin("dhx_skyblue");
-        dhxCroppingCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,sub_row_grid");
-        dhxCroppingCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,date,date,int,int");
-        dhxCroppingCommodityPurchasesDataGridView.setInitWidths("20,100,180,100,120,80,120,80,80");
-        dhxCroppingCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right");
+        dhxCroppingCommodityPurchasesDataGridView.setColTypes("img");
+        dhxCroppingCommodityPurchasesDataGridView.setColSorting("nt");
+        dhxCroppingCommodityPurchasesDataGridView.setInitWidths("20");
+        dhxCroppingCommodityPurchasesDataGridView.setColAlign("left");
         dhxCroppingCommodityPurchasesDataGridView.init();
         dhxCroppingCommodityPurchasesDataGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxCroppingCommodityPurchasesDataGridView.attachEvent("onXLE", dataLoadingEnded);

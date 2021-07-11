@@ -10,9 +10,10 @@
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.CommodityPurchaseType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="java.sql.*" %>
+<%@ page import="java.text.DecimalFormat" %>
+<%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -27,11 +28,11 @@
     Statement statement = null;
     PreparedStatement preparedStatement = null;
     ResultSet resultSet = null;
-    ResultSet weighingsResultSet = null;
     // define variables from incoming columnValuesArray
     String commodityId = request.getParameter("commodityId");
     String organizationId = request.getParameter("organizationId");
     String posStart = request.getParameter("posStart");
+    NumberFormat  decimalFormat =  new DecimalFormat("###,###.##");
     if (posStart == null) {
         posStart = "0";
     }
@@ -121,14 +122,20 @@
 
         out.println("<rows>");
         out.println("<head>");
-        out.println("<column width=\"80\" type=\"ro\" align=\"left\"  sort=\"str\">Units</column>");
-        out.println("<column width=\"80\" type=\"ro\" align=\"right\"  sort=\"str\">Weight</column>");
-        out.println("<column width=\"110\" type=\"ro\" align=\"right\" sort=\"str\">Av. Weight</column>");
+        out.println("<column width=\"100\" type=\"ro\" align=\"left\"  sort=\"str\">Reference</column>");
+        out.println("<column width=\"60\" type=\"ro\" align=\"right\"  sort=\"str\">Units</column>");
+        out.println("<column width=\"60\" type=\"ro\" align=\"right\" sort=\"str\">Av. Wt</column>");
+        out.println("<column width=\"60\" type=\"ro\" align=\"right\"  sort=\"str\">Total Wt.</column>");
+        out.println("<column width=\"180\" type=\"ro\" align=\"left\" sort=\"str\">Off-Taker</column>");
+        out.println("<column width=\"180\" type=\"ro\" align=\"left\" sort=\"str\">Supplier</column>");
+        out.println("<column width=\"180\" type=\"ro\" align=\"left\" sort=\"str\">Farmer</column>");
+        out.println("<column width=\"90\" type=\"ro\" align=\"left\" sort=\"str\">Inspected</column>");
+        out.println("<column width=\"120\" type=\"ro\" align=\"left\" sort=\"str\">Uploaded</column>");
+        out.println("<column width=\"60\" type=\"sub_row_grid\" align=\"left\" sort=\"str\">Weighings</column>");
         out.println("</head>");
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
-            preparedStatement.setLong(1,purchaseId);
-            weighingsResultSet =  preparedStatement.executeQuery();
+
             qty = resultSet.getDouble("qtyReceived");
             monthTotal = resultSet.getDouble("cyclePurchaseTotal");
             totalWeight = resultSet.getDouble("inspectedBagWeight");
@@ -155,25 +162,36 @@
             }
 
             out.println("<row id='" + purchaseId + "' >");
-            out.println("<cell>");
-            out.println(img);
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(purchaseNumber);
             out.println("</cell>");
 
             out.println("<cell>");
+            out.println(qty);
+            out.println("</cell>");
+
+
+            out.println("<cell>");
+            out.println(decimalFormat.format(averageWeight));
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(decimalFormat.format(totalWeight));
+            out.println("</cell>");
+
+
+            out.println("<cell>");
             out.println(offTaker);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(supplier);
             out.println("</cell>");
 
-
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(monthTotal,true));
+            out.println(beneficiaryName);
             out.println("</cell>");
-
 
             out.println("<cell>");
             out.println(inspectedOn);
@@ -182,30 +200,7 @@
             out.println("<cell>");
             out.println(createdOn);
             out.println("</cell>");
-
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty,true));
-            out.println("</cell>");
-
-            out.println("<cell image='"+folderImage+"'>"+CurrencyFormatter.format(totalWeight,true)+"</cell>");
-            while(weighingsResultSet.next()) {
-                weighingId = weighingsResultSet.getLong("weighingId");
-                weight = weighingsResultSet.getDouble("totalWeight");
-                unitCount = weighingsResultSet.getInt("unitCount");
-                out.println("<row id='" + weighingId + "'>");
-                out.println("<cell image='" + leafImage + "'>187</cell>");
-                out.println("<cell>");
-                out.println(CurrencyFormatter.format(unitCount, true));
-                out.println("</cell>");
-                out.println("<cell>");
-                out.println(CurrencyFormatter.format(weight, true));
-                out.println("</cell>");
-
-                out.println("<cell>");
-                out.println(CurrencyFormatter.format(weight / unitCount, true));
-                out.println("</cell>");
-                out.println("</row>");
-            }
+            out.println("<cell>sub_list_cropping_weighings_data.jsp?purchaseId="+purchaseId+"</cell>");
             //out.println("</cell>");
             out.println("</row>");
             number++;
@@ -219,8 +214,6 @@
         try {
             if (resultSet != null)
                 resultSet.close();
-            if(weighingsResultSet!=null)
-                weighingsResultSet.close();
             if (statement != null)
                 statement.close();
             if (connection != null)

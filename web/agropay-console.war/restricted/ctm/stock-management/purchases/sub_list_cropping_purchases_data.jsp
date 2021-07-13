@@ -122,16 +122,17 @@
 
         out.println("<rows>");
         out.println("<head>");
-        out.println("<column width=\"100\" type=\"ro\" align=\"left\"  sort=\"str\">Reference</column>");
+        out.println("<column width=\"80\" type=\"sub_row_grid\" align=\"left\" sort=\"str\">Weighings</column>");
+        out.println("<column width=\"100\" type=\"ro\" align=\"right\"  sort=\"str\">Reference</column>");
+        out.println("<column width=\"60\" type=\"ro\" align=\"right\"  sort=\"str\">Total Wt.</column>");
         out.println("<column width=\"60\" type=\"ro\" align=\"right\"  sort=\"str\">Units</column>");
         out.println("<column width=\"60\" type=\"ro\" align=\"right\" sort=\"str\">Av. Wt</column>");
-        out.println("<column width=\"60\" type=\"ro\" align=\"right\"  sort=\"str\">Total Wt.</column>");
         out.println("<column width=\"180\" type=\"ro\" align=\"left\" sort=\"str\">Off-Taker</column>");
         out.println("<column width=\"180\" type=\"ro\" align=\"left\" sort=\"str\">Supplier</column>");
         out.println("<column width=\"180\" type=\"ro\" align=\"left\" sort=\"str\">Farmer</column>");
         out.println("<column width=\"90\" type=\"ro\" align=\"left\" sort=\"str\">Inspected</column>");
         out.println("<column width=\"120\" type=\"ro\" align=\"left\" sort=\"str\">Uploaded</column>");
-        out.println("<column width=\"60\" type=\"sub_row_grid\" align=\"left\" sort=\"str\">Weighings</column>");
+
         out.println("</head>");
         while (resultSet.next()) {
             purchaseId = resultSet.getLong("purchaseId");
@@ -163,8 +164,14 @@
 
             out.println("<row id='" + purchaseId + "' >");
 
+            out.println("<cell>sub_list_cropping_weighings_data.jsp?croppingId="+purchaseId+"</cell>");
+
             out.println("<cell>");
             out.println(purchaseNumber);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(decimalFormat.format(totalWeight));
             out.println("</cell>");
 
             out.println("<cell>");
@@ -176,9 +183,7 @@
             out.println(decimalFormat.format(averageWeight));
             out.println("</cell>");
 
-            out.println("<cell>");
-            out.println(decimalFormat.format(totalWeight));
-            out.println("</cell>");
+
 
 
             out.println("<cell>");
@@ -200,8 +205,7 @@
             out.println("<cell>");
             out.println(createdOn);
             out.println("</cell>");
-            out.println("<cell>sub_list_cropping_weighings_data.jsp?purchaseId="+purchaseId+"</cell>");
-            //out.println("</cell>");
+
             out.println("</row>");
             number++;
         }

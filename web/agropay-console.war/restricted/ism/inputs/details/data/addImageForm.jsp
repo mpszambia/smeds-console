@@ -72,7 +72,7 @@
     function initCropper(){
         var image = document.getElementById('imageToCrop');
         var cropper = new Cropper(image, {
-            aspectRatio: 1 / 1,
+            aspectRatio: 1/1,
             movable: false,
             scalable: false,
             zoomable: false,

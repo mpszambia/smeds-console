@@ -98,7 +98,7 @@
     function setupInnerLayout() {
         dhxModuleLayout = new dhtmlXLayoutObject(document.body, "2E");
         setupTabbar();
-        dhxModuleLayout.cells("b").setText("Product Details")
+        dhxModuleLayout.cells("b").setText("Product Details");
         return true;
     }
 
@@ -216,13 +216,13 @@
             dhxProductDetailsLayout.cells("a").setText("Retailers");
             dhxProductDistributorsGridView = dhxProductDetailsLayout.cells("a").attachGrid();
             dhxProductDistributorsGridView.preventIECaching(true);
-            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Organization Type, Products, Include");
+            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Type, Products, Add To Catalog");
             dhxProductDistributorsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
             dhxProductDistributorsGridView.setSkin("dhx_skyblue");
             dhxProductDistributorsGridView.setColTypes("img,ro,ro,ro,ch");
             dhxProductDistributorsGridView.setColSorting("na,str,str,str,na");
-            dhxProductDistributorsGridView.setInitWidths("20,300,150,75,75");
-            dhxProductDistributorsGridView.setColAlign("left,left,left,right,center");
+            dhxProductDistributorsGridView.setInitWidths("20,300,120,75,100");
+            dhxProductDistributorsGridView.setColAlign("left,left,right,right,center");
 
             dhxProductDistributorsGridView.init();
             dhxProductDistributorsGridView.attachEvent("onRowSelect", displayDistributorProducts);
@@ -320,12 +320,12 @@
 
         dhxInputsCatalogGridView = dhxProductDetailsLayout.cells("b").attachGrid();
         dhxInputsCatalogGridView.preventIECaching(true);
-        dhxInputsCatalogGridView.setHeader("&nbsp;,Product,Retailer,Retail Price,Supplier, MSRP,Active");
+        dhxInputsCatalogGridView.setHeader("&nbsp;,Product,Retailer,Retail Price,Supplier, MSRP,In Catalog");
         dhxInputsCatalogGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
         dhxInputsCatalogGridView.setSkin("dhx_skyblue");
         dhxInputsCatalogGridView.setColTypes("img,ro,ro,ro,ro,ro,ch");
         dhxInputsCatalogGridView.setColSorting("na,str,str,str,str,str,str");
-        dhxInputsCatalogGridView.setInitWidths("20,260,260,80,260,80,60");
+        dhxInputsCatalogGridView.setInitWidths("20,260,260,80,260,80,100");
         dhxInputsCatalogGridView.setColAlign("left,left,left,center,left,center,center");
 
         dhxInputsCatalogGridView.init();
@@ -388,9 +388,9 @@
         dhxInputCatalogToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         dhxInputCatalogToolbar.addSeparator("sep", 3);
 
-        dhxInputCatalogToolbar.addButton('btnAdd', 4, "Add", "packages-new.png", "packages-new.png");
-        dhxInputCatalogToolbar.setItemToolTip('btnAdd', 'Add an input into the catalog');
-        dhxInputCatalogToolbar.addSeparator("sep", 5);
+        /*dhxInputCatalogToolbar.addButton('btnCatalogAdd', 4, "Add To Catalog", "packages-new.png", "packages-new.png");
+        dhxInputCatalogToolbar.setItemToolTip('btnCatalogAdd', 'Add an input into the catalog');
+        dhxInputCatalogToolbar.addSeparator("sep", 5);*/
 
         dhxInputCatalogToolbar.addButton('btnRefreshCatalog', 6, "Refresh", "refresh.png", "refresh.png");
         dhxInputCatalogToolbar.setItemToolTip('btnRefreshCatalog', 'Refresh the catalog');
@@ -418,9 +418,9 @@
         dhxInputSalesFarmerToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         dhxInputSalesFarmerToolbar.addSeparator("sep", 3);
 
-      /*  dhxInputSalesFarmerToolbar.addButton('btnAdd', 4, "New Sale", "package_open-new.png", "package_open-new.png");
-        dhxInputSalesFarmerToolbar.setItemToolTip('btnAdd', 'Create a new order');
-        dhxInputSalesFarmerToolbar.addSeparator("sep", 5);*/
+        /*  dhxInputSalesFarmerToolbar.addButton('btnAdd', 4, "New Sale", "package_open-new.png", "package_open-new.png");
+          dhxInputSalesFarmerToolbar.setItemToolTip('btnAdd', 'Create a new order');
+          dhxInputSalesFarmerToolbar.addSeparator("sep", 5);*/
 
         dhxInputSalesFarmerToolbar.addButton('btnRefresh', 4, "Refresh", "refresh.png", "refresh.png");
         dhxInputSalesFarmerToolbar.setItemToolTip('btnRefresh', 'Refresh the list');
@@ -575,7 +575,7 @@
 
         switch (buttonId) {
 
-            case 'btnAdd' : {
+            case 'btnCatalogAdd' : {
                 loadAddInputForm();
             }
                 break;
@@ -734,8 +734,27 @@
         }
     }
 
+    var loadAddInputWins;
+    var loadAddInputDhtmlxWin;
+
     function loadAddInputForm() {
-        dhxProductDetailsLayout.cells("b").attachURL("<c:url value="registerInputCatalogForm.jsp"/>");
+        try {
+            var title = "Input Catalog Registration";
+            var srcURL = '<c:url value="registerInputCatalogForm.jsp"/>';
+            var width = screen.availWidth*0.3;
+            var height = screen.availHeight*0.4;
+
+            loadAddInputWins = new dhtmlXWindows();
+            loadAddInputDhtmlxWin = loadAddInputWins.createWindow("loadAddInputFormWinDialog", 0, 0, width, height);
+            loadAddInputDhtmlxWin.attachURL(srcURL);
+            loadAddInputDhtmlxWin.setText(title);
+            //loadAddInputDhtmlxWin.button("park").hide();
+            loadAddInputDhtmlxWin.centerOnScreen();
+            loadAddInputDhtmlxWin.denyResize();
+        }catch(err){
+            alert( err.message);
+        }
+
     }
 
     function setFilterMode(filterMode) {

@@ -111,7 +111,8 @@
             while (schemeFarmerSet.next()) {
                 stockTotal = schemeFarmerSet.getDouble("stockTotal");
             }
-            if (stockTotal > 0) {
+            //if (stockTotal > 0) {
+            if (checked > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

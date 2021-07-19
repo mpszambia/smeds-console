@@ -1,8 +1,13 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.InputsResource" %>
+<%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.DataTransferList" %>
 <%@ page import="com.ads.agropay.persistence.views.InputType" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -37,9 +42,30 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        List<Organization> distributors =  ConsoleApplicationCore.getInstance().getOrganizationResource().getAllInputDistributors().getPayload().getValues();
-        List<Organization> inputSuppliers = ConsoleApplicationCore.getInstance().getOrganizationResource().getAllOrganizationsOfType(OrganizationType.AIS.getType()).getPayload().getValues();
-        List<InputType> inputTypes = ConsoleApplicationCore.getInstance().getInputsResource().getAllInputTypes().getPayload().getValues();
+        List<InputType> inputTypes = new ArrayList<>();
+        List<Organization> distributors = new ArrayList<>();
+        List<Organization> inputSuppliers = new ArrayList<>();
+
+        OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
+
+        RestResponse<DataTransferList<Organization>> organizationResourceAllInputDistributors = organizationResource.getAllInputDistributors();
+        if(organizationResourceAllInputDistributors!=null && organizationResourceAllInputDistributors.isSuccess()) {
+            distributors = organizationResourceAllInputDistributors.getPayload().getValues();
+        }
+
+        RestResponse<DataTransferList<Organization>> organizationResourceAllOrganizationsOfType = organizationResource.getAllOrganizationsOfType(OrganizationType.AIS.getType());
+        if(organizationResourceAllOrganizationsOfType!=null && organizationResourceAllOrganizationsOfType.isSuccess()) {
+            inputSuppliers = organizationResourceAllOrganizationsOfType.getPayload().getValues();
+        }
+
+
+        InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
+        RestResponse<DataTransferList<InputType>> restResponse = inputsResource.getAllInputTypes();
+        if(restResponse!=null && restResponse.isSuccess()){
+            DataTransferList<InputType> dataTransferList =  restResponse.getPayload();
+            inputTypes = dataTransferList.getValues();
+        }
+
 
         pageContext.setAttribute("distributors", distributors);
         pageContext.setAttribute("inputSuppliers", inputSuppliers);
@@ -52,7 +78,7 @@
 </head>
 <body onload="refreshForm();">
 <div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="#" name="createInputForm" id="createInputForm" class="mpsform">
+    <form method="POST" action="#" name="catalogAdditionForm" id="catalogAdditionForm" class="mpsform">
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
         <c:set var="iFrameSrc" value="/html/blank.html"/>
         <iframe name="codeframe" src="<c:url value="${iFrameSrc}" />"
@@ -61,9 +87,9 @@
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
         <div id="toolBarObj"></div>
-        <table width="60%">
+        <table width="90%">
             <tr>
-                <td width="33%" valign="top">
+                <td width="90%" valign="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
                         <legend>Input Catalog Data Entry Form</legend>
@@ -125,7 +151,7 @@
 
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="catalogPrice">Catalog Price:<em><font
+                                    <label for="catalogPrice">Enter Catalog Price:<em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
@@ -139,23 +165,6 @@
                                     />
                                 </td>
                             </tr>
-                            <%--<tr>
-                                <td width="40%" align="right">
-                                    <label for="inputDescription">Input Description:<em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td align="left">
-                                    <textarea
-                                            tabindex="2"
-                                            rows="4" cols="50"
-                                            class="textfield_effect"
-                                            name="inputDescription"
-                                            id="inputDescription"
-                                            onfocus="highlight(event);"></textarea>
-                                </td>
-                            </tr>
-                                                        --%>
-
                         </table>
                     </FIELDSET>
                 </td>
@@ -184,14 +193,14 @@
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
                 var response = ajaxRequest.responseText;
                 response = response.trim();
                 var resultList = response.split('|');
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     var json = resultList[1];
-                    if (code == 0) {
+                    if (code === 0) {
                         //update successful, refresh satellite grid
                         var organizations = JSON.parse(json);
                         var arr = [];
@@ -223,9 +232,10 @@
     }
 
     function onButtonClick(buttonId) {
-        if (buttonId == 'btnCancel') {
-            parent.loadNoContext();
-        } else if (buttonId == 'btnSave') {
+        if (buttonId === 'btnClose') {
+            alert("Close me from parent");
+            //parent.loadNoContext();
+        } else if (buttonId === 'btnSave') {
             registerInputInCatalog();
         }
     }
@@ -237,8 +247,8 @@
         toolbar.setItemToolTip('btnSave', 'Add input to catalog');
         toolbar.addSeparator("sep", 1);
 
-        toolbar.addButton('btnCancel', 4, "Close", "button_close.gif", "button_close.gif");
-        toolbar.setItemToolTip('btnCancel', 'Close this window');
+        toolbar.addButton('btnClose', 4, "Close", "button_close.gif", "button_close.gif");
+        toolbar.setItemToolTip('btnClose', 'Close this window');
         toolbar.attachEvent("onClick", onButtonClick);
 
         return true;

@@ -8,7 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
-<%@ page import="com.ads.agropay.persistence.views.StockMovementStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.hibernate.Session" %>
@@ -46,10 +46,10 @@
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String ordersQuery = "SELECT lo.loadOrderId, lo.loadOrderNumber, t.qty, lf.locationName AS source, " +
                 " lt.locationName AS destination, t.creationTime, lo.loadingOrderStatus, p.productName " +
-                "FROM stock_movements t, locations lf, locations lt, loading_orders lo, products p " +
+                "FROM stock_movements t, locations lf, locations lt, loading_orders lo, product_base p " +
                 "WHERE lf.locationId = t.originId " +
                 "AND lo.stockMovementId = t.stockMovementId " +
-                "AND p.productId = t.productId " +
+                "AND p.productId = t.commodityId " +
                 "AND lt.locationId = t.destinationId ";
         String userConstraint = "";
         ordersQuery += userConstraint;

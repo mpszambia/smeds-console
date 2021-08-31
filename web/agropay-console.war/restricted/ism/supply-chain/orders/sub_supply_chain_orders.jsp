@@ -1,4 +1,4 @@
-<%@ page import="com.ads.agropay.persistence.views.enums.InputOrderStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductOrderStatus" %>
 <%--
   Created by IntelliJ IDEA.
   User: marcus.achiume
@@ -8,8 +8,6 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
-
 <html>
 <head><title>Simple jsp page</title></head>
 <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
@@ -99,17 +97,17 @@
         stateMap = new Array();
 
         stateMap["*"] = "ALL";
-        stateMap["<%=InputOrderStatus.GENERATED.getStatus()%>"] = "<%=InputOrderStatus.GENERATED.getReadableValue()%>";
-        stateMap["<%=InputOrderStatus.REQUEST_PLACED.getStatus()%>"] = "<%=InputOrderStatus.REQUEST_PLACED.getReadableValue()%>";
-        stateMap["<%=InputOrderStatus.REQUEST_APPROVED.getStatus()%>"] = "<%=InputOrderStatus.REQUEST_APPROVED.getReadableValue()%>";
-        stateMap["<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>"] = "<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>";
+        stateMap["<%=ProductOrderStatus.GENERATED.getStatus()%>"] = "<%=ProductOrderStatus.GENERATED.getReadableValue()%>";
+        stateMap["<%=ProductOrderStatus.REQUEST_PLACED.getStatus()%>"] = "<%=ProductOrderStatus.REQUEST_PLACED.getReadableValue()%>";
+        stateMap["<%=ProductOrderStatus.REQUEST_APPROVED.getStatus()%>"] = "<%=ProductOrderStatus.REQUEST_APPROVED.getReadableValue()%>";
+        stateMap["<%=ProductOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>"] = "<%=ProductOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>";
 
         var opts = new Array(
             new Array('*', 'obj', 'ALL'),
-            new Array('<%=InputOrderStatus.GENERATED.getStatus()%>', 'obj', '<%=InputOrderStatus.GENERATED.getReadableValue()%>'),
-            new Array('<%=InputOrderStatus.REQUEST_PLACED.getStatus()%>', 'obj', '<%=InputOrderStatus.REQUEST_PLACED.getReadableValue()%>'),
-            new Array('<%=InputOrderStatus.REQUEST_APPROVED.getStatus()%>', 'obj', '<%=InputOrderStatus.REQUEST_APPROVED.getReadableValue()%>'),
-            new Array('<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>', 'obj', '<%=InputOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>')
+            new Array('<%=ProductOrderStatus.GENERATED.getStatus()%>', 'obj', '<%=ProductOrderStatus.GENERATED.getReadableValue()%>'),
+            new Array('<%=ProductOrderStatus.REQUEST_PLACED.getStatus()%>', 'obj', '<%=ProductOrderStatus.REQUEST_PLACED.getReadableValue()%>'),
+            new Array('<%=ProductOrderStatus.REQUEST_APPROVED.getStatus()%>', 'obj', '<%=ProductOrderStatus.REQUEST_APPROVED.getReadableValue()%>'),
+            new Array('<%=ProductOrderStatus.STOCK_MOVEMENT_PLACED.getStatus()%>', 'obj', '<%=ProductOrderStatus.STOCK_MOVEMENT_PLACED.getReadableValue()%>')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");

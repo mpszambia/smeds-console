@@ -86,12 +86,12 @@
 
         String licensePlateNumber;
         long vehicleId;
-        String truckId;
         String tareWeight;
         String grossWeight;
         Timestamp creationTime;
         String contextPath = application.getContextPath();
         String img = null;
+        String vehicleType = null;
         boolean on_site = true;
         boolean loading = true;
         long hoursOnSite = 0;
@@ -99,7 +99,7 @@
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             vehicleId = resultSet.getLong("vc.vehicleId");
-            truckId = resultSet.getString("vc.truckId");
+            vehicleType = resultSet.getString("vc.vehicleType");
             vehicleOwner = resultSet.getString("vc.description");
             tareWeight = resultSet.getString("vc.tareWeight");
             grossWeight = resultSet.getString("vc.grossWeight");
@@ -132,13 +132,13 @@
             out.println(number);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(licensePlateNumber));
+            out.println(licensePlateNumber);
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(vehicleOwner));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(StringEscaper.escapeXMLForMozilla(truckId));
+            out.println(StringEscaper.escapeXMLForMozilla(vehicleType));
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(tareWeight));

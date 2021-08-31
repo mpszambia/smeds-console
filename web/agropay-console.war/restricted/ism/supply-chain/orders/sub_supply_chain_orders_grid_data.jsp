@@ -10,7 +10,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.InputOrderStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductOrderStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="com.mps.util.strings.StringEscaper" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -52,11 +52,12 @@
 
         stockMovementsQuery = "SELECT po.inputOrderId, inp.inputName,it.typeName, " +
                 " o.organizationName,l.locationName,  " +
-                " po.qty, po.inputOrderStatus, po.creationTime " +
-                " FROM input_orders po, inputs inp, organizations o, locations l, input_types it " +
-                " WHERE po.inputId = inp.inputId " +
+                " poi.quantity, po.productOrderStatus, po.creationTime " +
+                " FROM product_orders po,product_order_items poi, inputs inp, organizations o, locations l, input_types it " +
+                " WHERE po.inputOrderId = inp.inputId " +
                 " AND po.destLocationId = l.locationId " +
                 " AND it.typeId = inp.inputType " +
+                " AND po.inputOrderId = poi.inputOrderId " +
                 " AND o.organizationId = l.parentOrganizationId "+
                 " AND inp.productOwner = "+currentUser.getOrganizationId();
         String userConstraint = "";
@@ -91,11 +92,11 @@
         resultSet = statement.executeQuery(stockMovementsQuery);
         long productOrderId;
         int number = Integer.parseInt(posStart)+1;
-        int qty;
+        int quantity;
         String inputName,typeName,organizationName,locationName;
         DateTime date;
         String contextPath = application.getContextPath();
-        InputOrderStatus InputOrderStatus = null;
+        ProductOrderStatus productOrderStatus = null;
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -105,14 +106,14 @@
             typeName = resultSet.getString("typeName");
             organizationName = resultSet.getString("organizationName");
             locationName = resultSet.getString("locationName");
-            qty = resultSet.getInt("qty");
+            quantity = resultSet.getInt("quantity");
             status = resultSet.getString("inputOrderStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
 
-            InputOrderStatus = InputOrderStatus.resolve(status);
+            productOrderStatus = productOrderStatus.resolve(status);
 
-            if (InputOrderStatus==InputOrderStatus.REQUEST_APPROVED ||
-                    InputOrderStatus==InputOrderStatus.STOCK_MOVEMENT_PLACED) {
+            if (productOrderStatus==productOrderStatus.REQUEST_APPROVED ||
+                    productOrderStatus==productOrderStatus.STOCK_MOVEMENT_PLACED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -132,7 +133,7 @@
             out.println(StringEscaper.escapeXMLForMozilla(typeName));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty));
+            out.println(CurrencyFormatter.format(quantity));
             out.println("</cell>");
             out.println("<cell>");
             out.println(StringEscaper.escapeXMLForMozilla(locationName));
@@ -144,7 +145,7 @@
             out.println(dateFormat.format(date.toDate()));
             out.println("</cell>");
             out.println("<cell>");
-            out.println(InputOrderStatus.getReadableValue());
+            out.println(productOrderStatus.getReadableValue());
             out.println("</cell>");
             out.println("</row>");
             number++;

@@ -110,7 +110,7 @@
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
         dhxTabbar.addTab("dashboardTab", "Logistics Dashboard", "200px");
-        dhxTabbar.addTab("loadingTab", "Loading Orders", "200px");
+        dhxTabbar.addTab("loadingTab", "Loading Orders", "150px");
         dhxTabbar.addTab("transportersTab", "Transporters", "200px");
         dhxTabbar.addTab("transitTab", "Vehicles In-Transit", "200px");
         dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");

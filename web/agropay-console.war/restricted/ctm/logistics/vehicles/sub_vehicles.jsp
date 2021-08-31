@@ -127,8 +127,7 @@
         toolbar.setItemToolTip('btnCreateVehicle', 'Register new vehicle');
         toolbar.addSeparator("sep", 8);
 
-        toolbar.addSeparator("sep3", 9);
-        toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_close.gif");
+        toolbar.addButton('btnClose', 9, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
 
         toolbar.attachEvent("onClick", onButtonClick);
@@ -143,7 +142,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }

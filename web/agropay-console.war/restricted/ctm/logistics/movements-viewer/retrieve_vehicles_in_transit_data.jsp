@@ -12,7 +12,8 @@
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.LoadingOrder" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.Product" %>
+<%@ page import="com.ads.agropay.persistence.views.ProductBase" %>
+<%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.text.SimpleDateFormat" %>
@@ -46,21 +47,31 @@
         String loadingOrderNumber,creationTime,status,identifier;
         String contextPath = application.getContextPath();
         Boolean active = true;
-        Product product;
+        ProductBase product = null;
+        String productName = "";
         Location origin,destination;
         User reviewedBy;
-        long qty = 0;
+        Double qty = 0d;
         String img = null;
+        StockMovement stockMovement = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         for (LoadingOrder loadingOrder : loadingOrders) {
             loadOrderId = loadingOrder.getLoadOrderId();
             loadingOrderNumber = loadingOrder.getLoadingOrderNumber();
-            owner = loadingOrder.getStockMovement().getStockOwner();
-            product = loadingOrder.getStockMovement().getProduct();
+            stockMovement = loadingOrder.getStockMovement();
+            owner = stockMovement.getStockOwner();
+            if(stockMovement.isForACommodity()){
+                product = stockMovement.getCommodity();
+                productName = product.getProductName();
+            }
+            if(stockMovement.isForAnInput()){
+                product = stockMovement.getInput();
+                productName = product.getProductName();
+            }
             qty = loadingOrder.getVolumeLoaded();
-            origin = loadingOrder.getStockMovement().getOrigin();
-            destination = loadingOrder.getStockMovement().getDestination();
-            reviewedBy = loadingOrder.getStockMovement().getReviewedBy();
+            origin = stockMovement.getOrigin();
+            destination = stockMovement.getDestination();
+            reviewedBy = stockMovement.getAuthorizedBy();
             creationTime = dateFormat.format(loadingOrder.getCreationTime());
             status = loadingOrder.getLoadingOrderStatus().toString();
             identifier = loadOrderId+"|"+origin.getLocationId()+"|"+destination.getLocationId();
@@ -85,7 +96,7 @@
             out.println(owner.getOrganizationName());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(product.getProductName());
+            out.println(productName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(qty));

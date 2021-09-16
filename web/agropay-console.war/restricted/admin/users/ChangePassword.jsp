@@ -22,16 +22,12 @@
 		}
 	</style>
 
-	<script type="text/javascript" src="<c:url value="/dhtmlx/common/dhtmlxcommon.js"/>"></script>
-	<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/dhtmlxtoolbar.js"/>"></script>
-	<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxForm/codebase/dhtmlxform.js"/>"></script>
-	<%--<script type="text/javascript" src="<c:url value="/dhtmlx/dhtmlxForm/codebase/dhtmlxdataprocessor.js"/>"></script>--%>
-	<script type="text/javascript" src="<c:url value="/javascript/gen_validatorv31.js"/>" ></script>
-	<script type="text/javascript" src="<c:url value="/javascript/PasswordStrength.js"/>" ></script>
-	<script type="text/javascript" src="<c:url value="/javascript/popup-window.js"/>" ></script>
-	<link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
-	<link rel="stylesheet" type="text/css"  href="<c:url value="/dhtmlx/dhtmlxToolbar/codebase/skins/dhtmlxtoolbar_dhx_skyblue.css"/>">
-	<link rel="stylesheet" type="text/css"  href="<c:url value="/dhtmlx/dhtmlxForm/codebase/skins/dhtmlxform_dhx_skyblue.css"/>">
+	<link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.css"/>" type="text/css">
+	<link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/material/dhtmlx.css"/>" type="text/css">
+	<link rel=stylesheet href="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/skins/skyblue/dhtmlx.css"/>" type="text/css">
+	<script language="javascript" src="<c:url value="/dhtmlx_v51/dhtmlxSuite_v51_std/codebase/dhtmlx.js"/>"></script>
+	<script type="text/javascript" src="<c:url value="/javascript/ajax.js"/>"></script>
+	<script type="text/javascript" src="<c:url value="/javascript/scripts.js"/>"></script>
 	<script language="javascript">
 
 		var dhxToolbar,dhxForm;
@@ -110,7 +106,7 @@
 			if(!PasswordMismatch()){
 				return false;
 			}else{
-				return false !== MatchesExpiredPassword();
+				return false !=== MatchesExpiredPassword();
 			}
 		}
 
@@ -119,7 +115,7 @@
 		function setupToolBar(toolbar) {
 
 			toolbar.setIconsPath("<c:url value="/images/icons/" />");
-			toolbar.addButton('btnSave', 0, "Save", "button_save.gif", null);
+			toolbar.addButton('btnSave', 0, "Save", "data_disk.gif", null);
 			toolbar.setItemToolTip('btnSave', 'Save new password');
 			toolbar.addSeparator("sep", 1);
 			toolbar.addButton('btnCancel', 2, "Close", "button_close.gif", null);

@@ -20,9 +20,10 @@
         Long schemeId = scheme.getSchemeId();
         Long commodityId = Long.valueOf(request.getParameter("commodityId"));
         String contractId = request.getParameter("contractId");
+        Double purchasePrice = Double.valueOf(request.getParameter("purchasePrice"));
         boolean state = Boolean.parseBoolean(request.getParameter("state"));
         if(state) {
-            RestResponse<Long> restResponse = schemeResource.registerCommodity(commodityId, 0L, schemeId, 0D, currentUser.getUserId());
+            RestResponse<Long> restResponse = schemeResource.registerCommodity(commodityId, 0L, schemeId, purchasePrice, currentUser.getUserId());
             success = restResponse.isSuccess();
             message = restResponse.getMessage();
         }else{

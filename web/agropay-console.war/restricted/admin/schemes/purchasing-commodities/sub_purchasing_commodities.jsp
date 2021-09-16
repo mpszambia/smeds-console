@@ -107,24 +107,6 @@
     }
 
 
-    function setupCommodityPurchasesGrid() {
-        dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Purchase Commodities");
-        dhxCommodityPurchasesGrid = dhxLayoutCenter.cells("b").attachGrid();
-        dhxCommodityPurchasesGrid.preventIECaching(true);
-        dhxCommodityPurchasesGrid.setHeader("&nbsp;,Commodity,Code,Purchase Price,Active,Include");
-        dhxCommodityPurchasesGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
-        dhxCommodityPurchasesGrid.setSkin("dhx_skyblue");
-        dhxCommodityPurchasesGrid.setColTypes("img,ro,ro,ro,ro,ch");
-        dhxCommodityPurchasesGrid.setColSorting("na,str,str,str,str,na");
-        dhxCommodityPurchasesGrid.setInitWidths("20,140,60,100,45,50");
-        dhxCommodityPurchasesGrid.setColAlign("left,left,center,center,center,center");
-        dhxCommodityPurchasesGrid.init();
-        dhxCommodityPurchasesGrid.attachEvent("onRowSelect", displayPurchaseDetails);
-        dhxCommodityPurchasesGrid.attachEvent("onCheck", addCommodityToScheme);
-
-
-    }
 
     var dataUrl = '<c:url value="sub_commodities_data.jsp"/>';
     function setupCommoditiesGrid() {
@@ -132,7 +114,7 @@
         dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Scheme Purchase Commodities");
         dhxCommoditiesGrid = dhxLayoutCenter.cells("a").attachGrid();
         dhxCommoditiesGrid.preventIECaching(true);
-        dhxCommoditiesGrid.setHeader("&nbsp;,Commodity,Code,Purchase Price,Active,Include");
+        dhxCommoditiesGrid.setHeader("&nbsp;,Commodity,Code,Purchase Price,Active,Add");
         dhxCommoditiesGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxCommoditiesGrid.setSkin("dhx_skyblue");
         dhxCommoditiesGrid.setColTypes("img,ro,ro,ro,ro,ch");
@@ -141,13 +123,27 @@
         dhxCommoditiesGrid.setColAlign("left,left,center,center,center,center");
         dhxCommoditiesGrid.init();
         dhxCommoditiesGrid.attachEvent("onRowSelect", displayPurchaseDetails);
-        dhxCommoditiesGrid.attachEvent("onCheck", addCommodityToScheme);
+        dhxCommoditiesGrid.attachEvent("onCheck", displayCommodityPriceDialog);
         dhxCommoditiesGrid.loadXML(dataUrl);
 
     }
 
-    function addCommodityToScheme(commodityId,cInd,state){
-        var url = "<c:url value="../actions/actionRegisterCommodityOnScheme.jsp"/>?commodityId="+commodityId+"&state=" + state;
+    function refreshGrid(){
+        dhxCommoditiesGrid.clearAndLoad(dataUrl,null);
+    }
+
+    function displayCommodityPriceDialog(commodityId,cInd,state){
+        if(state) {
+            var url = '<c:url value="capture_scheme_commodity_price.jsp"/>?commodityId=' + commodityId + '&state=' + state;
+            launchDHXWindow(400, 150, url, 0, 'Enter Scheme Commodity Price');
+        }else{
+            handleCommodityRegistrationOnScheme(commodityId,cInd,state,0);
+        }
+    }
+
+
+    function handleCommodityRegistrationOnScheme(commodityId,cInd,state,purchasePrice){
+        var url = "<c:url value="../actions/actionRegisterCommodityOnScheme.jsp"/>?purchasePrice="+purchasePrice+"&commodityId="+commodityId+"&state="+state;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
@@ -158,8 +154,7 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if (code === '0') {
-                        //update successful, refresh satellite grid
-                        dhxCommoditiesGrid.clearAndLoad(dataUrl);
+                        refreshGrid();
                     } else {
                         //not successful with update, notify user
                         alert(resultList[1]);
@@ -172,9 +167,23 @@
         ajaxRequest.send(null);
     }
 
-    function searchCommodities(searchValue){
+    var dhxWins;
 
+    function launchDHXWindow(w, h, srcURL, resizable, title) {
+
+        dhxWins = new dhtmlXWindows();
+        dhtmlxWin = dhxWins.createWindow("launchWinDialog", 0, 0, w, h);
+        dhtmlxWin.attachURL(srcURL);
+        dhtmlxWin.setText(title);
+        dhtmlxWin.button("park").hide();
+        dhtmlxWin.centerOnScreen();
+        if (resizable) {
+            dhtmlxWin.allowResize();
+        }else {
+            dhtmlxWin.denyResize();
+        }
     }
+
 
 
     function dataLoadingStarted(grid_obj) {
@@ -295,10 +304,6 @@
 
     }
 
-    function reloadOrderGrid(params) {
-
-
-    }
 
 </script>
 

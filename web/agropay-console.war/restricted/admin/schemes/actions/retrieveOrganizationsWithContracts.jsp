@@ -1,9 +1,11 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.ContractResource" %>
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
-<%@ page import="com.ads.agropay.persistence.views.Organization" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType"%>
-<%@ page import="com.ads.agropay.persistence.views.enums.SchemeParticipationType"%><%@ page import="com.google.gson.Gson"%>
+<%@ page import="com.ads.agropay.persistence.views.DataTransferList" %>
+<%@ page import="com.ads.agropay.persistence.views.Organization"%>
+<%@ page import="com.ads.agropay.persistence.views.RestResponse"%><%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType"%>
+<%@ page import="com.ads.agropay.persistence.views.enums.SchemeParticipationType" %>
+<%@ page import="com.google.gson.Gson" %>
 <%@ page import="java.util.*" %>
 <%--
   Created by IntelliJ IDEA.
@@ -23,37 +25,71 @@
     OrganizationType organizationType = OrganizationType.resolve(request.getParameter("organizationType"));
     Long schemeOwnerId = Long.valueOf(request.getParameter("schemeOwnerId"));
     Long schemeId = Long.valueOf(request.getParameter("schemeId"));
-    Boolean global = Boolean.valueOf(request.getParameter("global"));
+    boolean global = Boolean.parseBoolean(request.getParameter("global"));
     SchemeParticipationType roleType = SchemeParticipationType.resolve(request.getParameter("roleType"));
     Map<Long,Organization> organizations = new HashMap<Long,Organization>();
     Organization contractor = null;
     Organization client = null;
-    List<Contract> contractList = null;
+    List<Contract> contractList = new ArrayList<>();
+    RestResponse<DataTransferList<Contract>> restResponse = null;
+    DataTransferList<Contract> dataTransferList = null;
+    Contract contract = null;
 
     if (roleType == SchemeParticipationType.SUPPLIER) {
       if(global){
-        contractList = contractResource.getClientContractsNotOnScheme((long)0, schemeId).getPayload().getValues();
+        restResponse = contractResource.getClientContractsNotOnScheme((long) 0, schemeId);
+        if(restResponse.isSuccess()) {
+          dataTransferList = restResponse.getPayload();
+          String type = dataTransferList.getListType();
+          contractList = dataTransferList.getValues();
+          Object object = contractList.get(0);
+        }
       }else {
         //here, the organization running the scheme is a client on this contract, like an input supplier
-        contractList = contractResource.getClientContractsNotOnScheme(schemeOwnerId, schemeId).getPayload().getValues();
+        restResponse = contractResource.getClientContractsNotOnScheme(schemeOwnerId, schemeId);
+        if(restResponse.isSuccess()) {
+          dataTransferList = restResponse.getPayload();
+          String type = dataTransferList.getListType();
+          contractList = dataTransferList.getValues();
+          Object object = contractList.get(0);
+        }
       }
-      for (Contract contract : contractList) {
-        contractor = contract.getContractor();
-        if (contractor.getOrganizationType() == organizationType) {
-            organizations.put(contractor.getOrganizationId(),contractor);
+      for (Object object : contractList) {
+        if (object instanceof Contract) {
+          contract = (Contract) object;
+          contractor = contract.getContractor();
+          if (contractor.getOrganizationType() == organizationType) {
+            organizations.put(contractor.getOrganizationId(), contractor);
+          }
         }
       }
     } else if (roleType == SchemeParticipationType.BUYER) {
       if(global) {
         //here, the organization running the scheme is a service provider on this contract, like a parmalat
-        contractList = contractResource.getProviderContractsNotOnScheme((long)0, schemeId).getPayload().getValues();
+        restResponse = contractResource.getProviderContractsNotOnScheme((long)0, schemeId);
+        if(restResponse.isSuccess()) {
+          dataTransferList = restResponse.getPayload();
+          String type = dataTransferList.getListType();
+          contractList = dataTransferList.getValues();
+          Object object = contractList.get(0);
+        }
       }else{
-        contractList = contractResource.getProviderContractsNotOnScheme(schemeOwnerId, schemeId).getPayload().getValues();
+        restResponse = contractResource.getProviderContractsNotOnScheme(schemeOwnerId, schemeId);
+        if(restResponse.isSuccess()) {
+          dataTransferList = restResponse.getPayload();
+          String type = dataTransferList.getListType();
+          contractList = dataTransferList.getValues();
+          Object object = contractList.get(0);
+
+        }
       }
-      for (Contract contract : contractList) {
-        client = contract.getClient();
-        if (client.getOrganizationType() == organizationType) {
+      for (Object object : contractList) {
+        if (object instanceof Contract) {
+          contract = (Contract) object;
+          client = contract.getClient();
+          if (client.getOrganizationType() == organizationType) {
             organizations.put(client.getOrganizationId(), client);
+          }
         }
       }
     }

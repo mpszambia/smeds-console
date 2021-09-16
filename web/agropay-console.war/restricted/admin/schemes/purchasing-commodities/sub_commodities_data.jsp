@@ -34,26 +34,26 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        String purchasesQuery =
+        String schemeCommodityQuery =
                 "SELECT c.commodityId,c.commodityName,c.commodityCode,sc.active, IFNULL(sc.schemeId,0) as schemeId, IFNULL(sc.purchasePrice,0) as purchasePrice " +
                         " FROM commodities c " +
                         " LEFT JOIN  scheme_commodities sc ON c.commodityId = sc.commodityId ";
         String userConstraint = "";
-        purchasesQuery += userConstraint;
+        schemeCommodityQuery += userConstraint;
         //the count query should match the where clause above for discrimination only
-        String sqlCount = "select count(*) as cnt from (" + purchasesQuery + ") as tbl ";
+        String sqlCount = "select count(*) as cnt from (" + schemeCommodityQuery + ") as tbl ";
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
         if (!fieldValue.equals("") && !fieldValue.equals("*")) {
             String fieldConstraint = " AND ( c.commodityName  like '%" + fieldValue + "%' ) ";
-            purchasesQuery += fieldConstraint;
+            schemeCommodityQuery += fieldConstraint;
         }
         //add order by
-        purchasesQuery += " ORDER BY commodityName ASC  ";
+        schemeCommodityQuery += " ORDER BY commodityName ASC  ";
         //and limit statements
         statement = connection.createStatement();
 
-        resultSet = statement.executeQuery(purchasesQuery);
+        resultSet = statement.executeQuery(schemeCommodityQuery);
 
         long commodityId = 0;
         double purchasePrice = 0;
@@ -72,7 +72,7 @@
             purchasePrice = resultSet.getDouble("purchasePrice");
             active = resultSet.getBoolean("sc.active");
             schemeId = resultSet.getLong("schemeId");
-            if (schemeId>0 && active) {
+            if (schemeId>0 && active && schemeId.equals(scheme.getSchemeId())) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 check = 1;
             } else {

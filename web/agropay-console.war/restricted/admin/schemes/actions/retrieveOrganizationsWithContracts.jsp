@@ -40,18 +40,14 @@
         restResponse = contractResource.getClientContractsNotOnScheme((long) 0, schemeId);
         if(restResponse.isSuccess()) {
           dataTransferList = restResponse.getPayload();
-          String type = dataTransferList.getListType();
           contractList = dataTransferList.getValues();
-          Object object = contractList.get(0);
         }
       }else {
         //here, the organization running the scheme is a client on this contract, like an input supplier
         restResponse = contractResource.getClientContractsNotOnScheme(schemeOwnerId, schemeId);
         if(restResponse.isSuccess()) {
           dataTransferList = restResponse.getPayload();
-          String type = dataTransferList.getListType();
           contractList = dataTransferList.getValues();
-          Object object = contractList.get(0);
         }
       }
       for (Object object : contractList) {
@@ -69,17 +65,13 @@
         restResponse = contractResource.getProviderContractsNotOnScheme((long)0, schemeId);
         if(restResponse.isSuccess()) {
           dataTransferList = restResponse.getPayload();
-          String type = dataTransferList.getListType();
           contractList = dataTransferList.getValues();
-          Object object = contractList.get(0);
         }
       }else{
         restResponse = contractResource.getProviderContractsNotOnScheme(schemeOwnerId, schemeId);
         if(restResponse.isSuccess()) {
           dataTransferList = restResponse.getPayload();
-          String type = dataTransferList.getListType();
           contractList = dataTransferList.getValues();
-          Object object = contractList.get(0);
 
         }
       }

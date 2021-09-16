@@ -120,7 +120,7 @@ function displayTaskModule(w, h, srcURL, title) {
     if (moduleWindow) {
         moduleWindow.style.width = w;
         moduleWindow.style.height = h;
-        if (moduleWindow.style.display == 'none') {
+        if (moduleWindow.style.display === 'none') {
             divViewUser.style.display = 'none';
             moduleWindow.style.display = 'block';
         }
@@ -158,7 +158,7 @@ function makeServerCall(url) {
     // Create a function that will receive data sent from the server
     ajaxRequest.onreadystatechange = function () {
 
-        if (ajaxRequest.readyState == 4) {
+        if (ajaxRequest.readyState === 4) {
             tempParent.reloadUser(userAccountId);
             tempParent.modulePaneProgressOff();
         }
@@ -172,11 +172,11 @@ function quickServerCall(url) {
     // Create a function that will receive data sent from the server
     ajaxRequest.onreadystatechange = function () {
 
-        if (ajaxRequest.readyState == 4) {
+        if (ajaxRequest.readyState === 4) {
             var response = ajaxRequest.responseText;
             response = response.trim();
 
-            if (response == "true") {
+            if (response === "true") {
                 document.getElementById("showLocationChange").style.display = "block";
                 document.getElementById("hideLocationChange").style.display = "none";
             }
@@ -215,18 +215,16 @@ function progressOff() {
 }
 
 function closeOtherMenuItems(menuId) {
-    if (menuId == 'userServiceNumber') {
+    if (menuId === 'userServiceNumber') {
         document.getElementById('showLocationChange').style.display = 'none';
         return;
     }
-    if (menuId == 'showLocationChange') {
+    if (menuId === 'showLocationChange') {
 
         var serviceNumberRow = document.getElementById('userServiceNumber');
         if (serviceNumberRow != null) {
             serviceNumberRow.style.display = 'none';
         }
-
-
         return;
     }
 }
@@ -235,10 +233,10 @@ function closeOtherMenuItems(menuId) {
 function displayServiceNumberChangeForm() {
     var showForm = document.getElementById("userServiceNumber");
 
-    if (showForm.style.display == "block") {
+    if (showForm.style.display === "block") {
         showForm.style.display = "none";
     }
-    else if (showForm.style.display == "none") {
+    else if (showForm.style.display === "none") {
         showForm.style.display = "block";
         document.getElementById('serviceNumberUpdateMessage').style.display = 'none';
         document.getElementById('serviceNumberReassignment').style.display = 'none';
@@ -271,7 +269,7 @@ function verifyServiceNumber() {
         // Create a function that will receive data sent from the server
         ajaxRequest.onreadystatechange = function () {
 
-            if (ajaxRequest.readyState == 4) {
+            if (ajaxRequest.readyState === 4) {
 
                 var response = ajaxRequest.responseText;
                 response = response.trim();
@@ -281,15 +279,15 @@ function verifyServiceNumber() {
                     var result = columns[0];
                     var message = columns[1];
 
-                    if (result == 0) {
+                    if (result === 0) {
                         //Phone number is not assigned. Process assignment.
                         processServiceNumberChange();
                     }
-                    else if (result == 1) {
+                    else if (result === 1) {
                         //Phone number is already assigned to client.
                         showServiceNumberUpdateMessage(message);
                     }
-                    else if (result == 2) {
+                    else if (result === 2) {
                         showServiceNumberReassignmentForm(message);
                     }
                 }
@@ -315,7 +313,7 @@ function processServiceNumberChange() {
     // Create a function that will receive data sent from the server
     ajaxRequest.onreadystatechange = function () {
 
-        if (ajaxRequest.readyState == 4) {
+        if (ajaxRequest.readyState === 4) {
 
             var response = ajaxRequest.responseText;
 

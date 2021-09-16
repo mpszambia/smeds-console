@@ -109,7 +109,7 @@
 
     function setupCommodityPurchasesGrid() {
         dhxLayoutCenter.cells("b").showHeader();
-        dhxLayoutCenter.cells("b").setText("Scheme Purchase Commodities");
+        dhxLayoutCenter.cells("b").setText("${scheme.schemeName} Purchase Commodities");
         dhxCommodityPurchasesGrid = dhxLayoutCenter.cells("b").attachGrid();
         dhxCommodityPurchasesGrid.preventIECaching(true);
         dhxCommodityPurchasesGrid.setHeader("&nbsp;,Commodity,Code,Purchase Price,Active,Include");
@@ -129,7 +129,7 @@
     var dataUrl = '<c:url value="sub_commodities_data.jsp"/>';
     function setupCommoditiesGrid() {
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Scheme Purchase Commodities");
+        dhxLayoutCenter.cells("a").setText("${scheme.schemeName} Scheme Purchase Commodities");
         dhxCommoditiesGrid = dhxLayoutCenter.cells("a").attachGrid();
         dhxCommoditiesGrid.preventIECaching(true);
         dhxCommoditiesGrid.setHeader("&nbsp;,Commodity,Code,Purchase Price,Active,Include");

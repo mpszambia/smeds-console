@@ -171,8 +171,16 @@
                                 </td>
                                 <td>&nbsp;<a onclick="launchDHXWindow(420, 290, '<c:url
                                         value="EditUser.jsp?id=${param.id}"/>', 0, 'Edit User');"
-                                             title="Edit/view the personal information for this user.">Edit
-                                    User Information</a></td>
+                                             title="Edit/view the personal information for this user.">Edit User Information</a></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right: 1px #9CBEE7 solid;" width=20><img
+                                        src="<c:url value="/images/icons/office-building.gif"/>" width="16"
+                                        height="16">
+                                </td>
+                                <td>&nbsp;<a onclick="launchDHXWindow(420, 290, '<c:url
+                                        value="ChangeOrganization.jsp?id=${param.id}"/>', 0, 'Edit Organization');"
+                                             title="Edit/view the personal information for this user.">Edit Organization</a></td>
                             </tr>
                             <tr>
                                 <td style="border-right: 1px #9CBEE7 solid;" width=20><img
@@ -180,8 +188,7 @@
                                 </td>
                                 <td>&nbsp;<a
                                         onclick="launchDHXWindow(400, 245, '<c:url value="ChangePassword.jsp"/>?id=${param.id}', 0, 'Change Password');"
-                                        title="Change the password for this User">Change
-                                    Password</a></td>
+                                        title="Change the password for this User">Change Password</a></td>
                             </tr>
                             <c:if test="${user.active}">
                                 <tr>
@@ -189,8 +196,7 @@
                                             src="<c:url value="/images/icons/user1_lock.gif"/>" width="16" height="16">
                                     </td>
                                     <td>&nbsp;<a href="actions/ActionSetUserState.jsp?id=${param.id}&state=0"
-                                                 title="Remove this user's system access">De-active
-                                        account</a></td>
+                                                 title="Remove this user's system access">De-active account</a></td>
                                 </tr>
                             </c:if>
                             <c:if test="${user.accountLocked || ! user.accountEnabled}">
@@ -199,8 +205,7 @@
                                             src="<c:url value="/images/icons/user1_back.gif"/>" width="16" height="16">
                                     </td>
                                     <td>&nbsp;<a href="actions/ActionSetUserState.jsp?id=${param.id}&state=1"
-                                                 title="Allow this user to access the system">Activate
-                                        account</a></td>
+                                                 title="Allow this user to access the system">Activate account</a></td>
                                 </tr>
                             </c:if>
                         </table>

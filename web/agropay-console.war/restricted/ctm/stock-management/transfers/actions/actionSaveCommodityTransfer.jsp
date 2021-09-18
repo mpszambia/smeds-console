@@ -40,7 +40,6 @@
         output = "-4|Internal server error.";
         ex.printStackTrace();
     }
-
     out.print(output);
 
 %>

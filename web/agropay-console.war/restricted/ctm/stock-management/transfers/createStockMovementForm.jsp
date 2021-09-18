@@ -1,6 +1,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.rest.resources.BusinessResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
@@ -38,6 +39,7 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
+
         String serverIp = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString();
         String transferCreationURL = serverIp + BusinessResource.URI + BusinessResource.URI;
         String purchaseType = ServicesType.COMMODITY_PURCHASING.getType();
@@ -49,6 +51,7 @@
         pageContext.setAttribute("purchaseType", purchaseType);
         pageContext.setAttribute("time", (new Date()).getTime());
         pageContext.setAttribute("weightList", weightList);
+        pageContext.setAttribute("organizationType", OrganizationType.COMMODITY_TRADER);
 
     %>
 
@@ -83,19 +86,37 @@
                                 <tr>
 
                                     <td width="20%" align="right">
+                                        <label for="organization">Commodity Trader:<em><font
+                                                color="red">*</font></em></label>
+                                    </td>
+                                    <sql:query var="organizationResultSet">
+                                        SELECT organizationName, organizationId
+                                        FROM organizations o
+                                        where o.organizationType = '${organizationType}'
+                                        ORDER BY organizationName
+                                    </sql:query>
+                                    <td width="40%">
+                                        <select onchange="loadOrganizationCommodities(this);" id="organization" name="organization" size="1" tabindex="2">
+                                            <option value="" selected></option>
+                                            <c:forEach items="${organizationResultSet.rows}" var="organization">
+                                                <option
+                                                        value="${organization.organizationId}">${organization.organizationName}</option>
+                                            </c:forEach>
+                                        </select>
+                                    </td>
+                                    <td width="40%">
+                                        <span id="organizationMessageBoard"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td width="20%" align="right">
                                         <label for="commodityId">Commodity:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <sql:query var="productResultSet">
-                                        SELECT commodityName, commodityId FROM commodities order by commodityName
-                                    </sql:query>
                                     <td width="40%">
                                         <select onchange="loadCommodityAtSourceLocations(this);" id="commodityId" name="commodityId" size="1" tabindex="2">
                                             <option value="" selected></option>
-                                            <c:forEach items="${productResultSet.rows}" var="productsData">
-                                                <option
-                                                        value="${productsData.commodityId}">${productsData.commodityName}</option>
-                                            </c:forEach>
                                         </select>
                                     </td>
                                     <td width="40%">
@@ -121,21 +142,9 @@
                                         <label for="transferTo">Ship To:<em><font
                                                 color="red">*</font></em></label>
                                     </td>
-                                    <sql:query var="transferToResultSet">
-                                        SELECT  t.townName,locationName, locationId
-                                        FROM locations l, towns t
-                                        WHERE l.parentOrganizationId = ?
-                                        and l.townId =  t.townId
-                                        order by townName,locationName
-                                        <sql:param value="${currentUser.organizationId}"/>
-                                    </sql:query>
                                     <td width="40%">
                                         <select id="transferTo" name="transferTo" size="1" tabindex="2"
                                                 onchange="">
-                                            <option value="" selected></option>
-                                            <c:forEach items="${transferToResultSet.rows}" var="locationsData">
-                                                <option value="${locationsData.locationId}">${locationsData.townName} | ${locationsData.locationName}</option>
-                                            </c:forEach>
                                         </select>
                                     </td>
                                     <td width="40%">
@@ -202,7 +211,7 @@
     function submitFormAjax(){
 
         var ajaxRequest = GetBrowserXMLHttpRequest();
-        var a,b,c, d, e, f,g;
+        var a,b,c, d, e, f,g,h;
         a = document.getElementById("uom").value;
         b = document.getElementById("transferFrom").value;
         c = document.getElementById("transferTo").value;
@@ -222,7 +231,7 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if (code === '0') {
-                        parent.refreshAll();
+                        closeForm();
                     } else {
                         //not successful with create, notify user
                         alert(resultList[1]);
@@ -235,7 +244,8 @@
     }
 
     function closeForm(){
-        parent.loadNoContext();
+        parent.loadTransfersGrid();
+        parent.displayTransfersNoContext();
     }
 
 
@@ -270,6 +280,57 @@
 
 
     /*
+     Returns all commodity trader organizations
+     */
+    function loadOrganizationCommodities(field){
+
+        var organizationId = field.value;
+        var organizationName = field.options[field.selectedIndex].text;
+        //now get the data we need
+        var commodityField = document.getElementById("commodityId");
+        removeSelectBoxOptions(commodityField);
+        var params = 'organizationId='+organizationId;
+        var url = '<c:url value="actions/retrieve_organization_commodities.jsp?"/>'+params;
+        var ajaxRequest = GetBrowserXMLHttpRequest();
+        // Create a function that will receive data sent from the server
+        ajaxRequest.onreadystatechange = function () {
+            if (ajaxRequest.readyState === 4) {
+                var response = ajaxRequest.responseText;
+                response = response.trim();
+                var resultList = response.split('|');
+                if (resultList.length > 1) {
+                    var code = resultList[0];
+                    var json = resultList[1];
+                    if (code === '0') {
+                        //update successful, refresh satellite grid
+                        var commodities = JSON.parse(json);
+                        var arr = [];
+                        for(var x in commodities){
+                            arr.push(commodities[x]);
+                        }
+                        //now begin to populate the list
+                        var opt = document.createElement('option');
+                        opt.value = "";
+                        opt.innerHTML = "-Select "+organizationName+" Commodity-";
+                        commodityField.appendChild(opt);
+                        var arrayLength = arr.length;
+                        for (var i = 0; i < arrayLength; i++) {
+                            opt = document.createElement('option');
+                            opt.value = arr[i].id;
+                            opt.innerHTML = arr[i].name;
+                            commodityField.appendChild(opt);
+                        }
+                    }else{
+                        //not successful with update, notify user
+                    }
+                }
+            }
+        };
+        ajaxRequest.open("GET", url, true);
+        ajaxRequest.send(null);
+    }
+
+    /*
      Returns all locations that have stock of this product
      */
     function loadCommodityAtSourceLocations(field){
@@ -277,9 +338,12 @@
         var commodityId = field.value;
         var commodityName = field.options[field.selectedIndex].text;
         //now get the data we need
+        var organizationId = document.getElementById("organization").value;
+        var transferToField = document.getElementById("transferTo");
         var transferFromField = document.getElementById("transferFrom");
+        removeSelectBoxOptions(transferToField);
         removeSelectBoxOptions(transferFromField);
-        var params = 'commodityId='+commodityId;
+        var params = 'commodityId='+commodityId+'&organizationId='+organizationId;
         var url = '<c:url value="actions/retrieve_location_available_stock_data.jsp?"/>'+params;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -298,7 +362,7 @@
                         for(var x in organizations){
                             arr.push(organizations[x]);
                         }
-                        //now begin to populate the list
+                        //now begin to populate the first list
                         var opt = document.createElement('option');
                         opt.value = "";
                         opt.innerHTML = "-Select Source Locations-";
@@ -310,6 +374,19 @@
                             opt.innerHTML = arr[i].name;
                             transferFromField.appendChild(opt);
                         }
+
+                        //now begin to populate the second list
+                        var opt2 = document.createElement('option');
+                        opt2.value = "";
+                        opt2.innerHTML = "-Select Destination Locations-";
+                        transferToField.appendChild(opt2);
+                        arrayLength = arr.length;
+                        for (var j = 0; j < arrayLength; j++) {
+                            opt2 = document.createElement('option');
+                            opt2.value = arr[j].id;
+                            opt2.innerHTML = arr[j].name;
+                            transferToField.appendChild(opt2);
+                        }
                     }else{
                         //not successful with update, notify user
                     }
@@ -318,7 +395,6 @@
         };
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
-
     }
 
 

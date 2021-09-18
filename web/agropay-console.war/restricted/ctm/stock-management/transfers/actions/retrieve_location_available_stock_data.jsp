@@ -8,7 +8,6 @@
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
-<%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.VirtualStockLevel" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.google.gson.Gson" %>
@@ -31,8 +30,8 @@
     try{
         Long locationId = null;
         Long commodityId = Long.valueOf(request.getParameter("commodityId"));
-        User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        List<Location> myLocations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(currentUser.getOrganizationId()).getPayload().getValues();
+        Long organizationId = Long.valueOf(request.getParameter("organizationId"));
+        List<Location> myLocations = ConsoleApplicationCore.getInstance().getLocationResource().getOrganizationLocations(organizationId).getPayload().getValues();
         for (Location location : myLocations) {
             locationId = location.getLocationId();
             virtualStockLevel = ConsoleApplicationCore.getInstance().getBusinessResource().getVirtualStockLevelForProductByLocationId(locationId, commodityId, ProductType.COMMODITY.getType()).getPayload();

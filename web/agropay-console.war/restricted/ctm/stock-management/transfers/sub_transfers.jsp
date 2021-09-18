@@ -230,7 +230,7 @@
                 break;
 
             case 'btnCreateTransfer' : {
-                dhxLayoutCenter.cells("b").attachURL("<c:url value="createStockMovementForm.jsp"/> ");
+                displayCreateForm();
             }
                 break;
 
@@ -246,6 +246,10 @@
             }
                 break;
         }
+    }
+
+    function displayCreateForm(){
+        dhxLayoutCenter.cells("b").attachURL("<c:url value="createStockMovementForm.jsp"/> ");
     }
 
     function displayTransferDetails(stockMovementId) {

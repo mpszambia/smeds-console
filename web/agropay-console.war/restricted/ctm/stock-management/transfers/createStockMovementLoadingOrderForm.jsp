@@ -68,7 +68,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <label style="font-size: 12px;font-weight: bold">&nbsp;Commodity Stock Transfer Request</label>
+                    <label style="font-size: 12px;font-weight: bold">&nbsp;Commodity Loading Order Request</label>
                     <hr width="100%" size="1" style="color:green;" align="center">
                 </td>
             </tr>

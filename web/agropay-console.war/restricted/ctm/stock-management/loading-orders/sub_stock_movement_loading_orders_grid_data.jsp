@@ -10,6 +10,7 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -51,7 +52,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String ordersQuery = "SELECT lo.loadOrderId,t.stockMovementNumber, lo.loadOrderNumber, t.qty, lo.volumeToLoad, lf.locationName AS source, " +
-                " lt.locationName AS destination, lo.creationTime, lo.loadingOrderStatus " +
+                " lt.locationName AS destination, lo.creationTime, lo.loadingOrderStatus, t.uom " +
                 " FROM stock_movements t, locations lf, locations lt, loading_orders lo " +
                 " WHERE lf.locationId = t.originId " +
                 " AND lo.stockMovementId = t.stockMovementId " +
@@ -90,7 +91,7 @@
         resultSet = statement.executeQuery(ordersQuery);
         long loadOrderId;
         long transferVolume;
-        String stockMovementNumber, loadOrderNumber, source, destination, loadingOrderStatus;
+        String stockMovementNumber, loadOrderNumber, uom, destination, loadingOrderStatus;
         DateTime date;
         String contextPath = application.getContextPath();
         Boolean active = false;
@@ -103,8 +104,8 @@
             stockMovementNumber = resultSet.getString("stockMovementNumber");
             loadingOrderStatus = resultSet.getString("loadingOrderStatus");
             volumeToLoad = resultSet.getDouble("volumeToLoad");
+            uom = ServicesTypeUOM.resolve(resultSet.getString("uom")).getAbbreviation();
             StockMovementStatus status = StockMovementStatus.resolve(loadingOrderStatus);
-            source = resultSet.getString("source");
             destination = resultSet.getString("destination");
             transferVolume = resultSet.getLong("qty");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
@@ -126,7 +127,7 @@
             out.println(stockMovementNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(volumeToLoad));
+            out.println(CurrencyFormatter.format(volumeToLoad)+" "+uom);
             out.println("</cell>");
             out.println("<cell>");
             out.println(status.toString());

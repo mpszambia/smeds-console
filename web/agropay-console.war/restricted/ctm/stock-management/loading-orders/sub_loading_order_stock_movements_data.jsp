@@ -8,6 +8,7 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
 <%@ page import="org.joda.time.DateTime" %>
@@ -45,7 +46,7 @@
     try {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transfersQuery =
-                "SELECT t.stockMovementId, t.stockMovementNumber,t.stockMovementType, t.stockMovementStatus, t.qty, " +
+                "SELECT t.stockMovementId, t.stockMovementNumber,t.stockMovementType, t.stockMovementStatus, t.qty,t.uom, " +
                         " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
                 " FROM stock_movements t, locations lf, locations lt " +
                 " WHERE lf.locationId = t.originId " +
@@ -85,6 +86,7 @@
         long stockMovementId;
         int number = Integer.parseInt(posStart)+1;
         int qty;
+        String uom;
         String stockMovementNumber,transferFrom, transferTo;
         DateTime date;
         String contextPath = application.getContextPath();
@@ -102,6 +104,7 @@
             transferFrom = resultSet.getString("transferFrom");
             transferTo = resultSet.getString("transferTo");
             qty = resultSet.getInt("qty");
+            uom = ServicesTypeUOM.resolve(resultSet.getString("uom")).getAbbreviation();
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
             currentStatus = StockMovementStatus.resolve(status);
@@ -122,7 +125,7 @@
             out.println(stockMovementType.getReadableValue());
             out.println("</cell>");
             out.println("<cell>");
-            out.println(qty);
+            out.println(qty+" "+uom);
             out.println("</cell>");
             out.println("<cell>");
             out.println(transferFrom);

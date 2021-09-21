@@ -154,13 +154,13 @@
 
         dhxYieldCommodityPurchasesDataGridView = dhxLayoutCenter.cells("b").attachGrid();
         dhxYieldCommodityPurchasesDataGridView.preventIECaching(true);
-        dhxYieldCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Off-Taker,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer NRC, Delivered,Posted,Collected");
         dhxYieldCommodityPurchasesDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxYieldCommodityPurchasesDataGridView.setSkin("dhx_skyblue");
+        dhxYieldCommodityPurchasesDataGridView.setHeader("&nbsp;,Purchase #,Farmer,Status,Product,Qty,Day Total,Month Total,Location,District,Farmer NRC, Delivered,Posted,Collected");
         dhxYieldCommodityPurchasesDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro,ch");
         dhxYieldCommodityPurchasesDataGridView.setColSorting("na,str,str,str,str,int,int,int,str,str,str,date,date,str");
-        dhxYieldCommodityPurchasesDataGridView.setInitWidths("20,100,180,120,100,80,70,90,120,100,80,80,120,60");
-        dhxYieldCommodityPurchasesDataGridView.setColAlign("left,left,center,right,right,right,right,right,right,right,right,right,right,center");
+        dhxYieldCommodityPurchasesDataGridView.setInitWidths("20,100,130,130,100,80,70,90,120,100,80,80,120,60");
+        dhxYieldCommodityPurchasesDataGridView.setColAlign("left,left,right,right,right,right,right,right,right,right,right,right,right,center");
         dhxYieldCommodityPurchasesDataGridView.enableMultiline(true);
         dhxYieldCommodityPurchasesDataGridView.init();
         dhxYieldCommodityPurchasesDataGridView.attachEvent("onXLS", dataLoadingStarted);

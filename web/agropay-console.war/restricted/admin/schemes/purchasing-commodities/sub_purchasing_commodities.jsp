@@ -74,7 +74,6 @@
 
     function remoteLoad(field) {
         searchField = field;
-
         setupLayout();
     }
 
@@ -83,13 +82,18 @@
     }
 
     function setupInnerLayout() {
-        dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
-        dhxModuleLayout.cells("a").hideHeader();
-        dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
-        setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
-        setupModuleContentPane();
-        setupCommoditiesGrid();
+        try {
+            dhxModuleLayout = new dhtmlXLayoutObject(document.body, "1C");
+            dhxModuleLayout.cells("a").hideHeader();
+            dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
+            setupToolBar(dhxToolbar);
+            dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+            setupModuleContentPane();
+            setupCommoditiesGrid();
+            setupCommodityPurchasesGrid();
+        }catch(err) {
+            alert(err.message);
+        }
         return true;
     }
 
@@ -125,6 +129,23 @@
         dhxCommoditiesGrid.attachEvent("onRowSelect", displayPurchaseDetails);
         dhxCommoditiesGrid.attachEvent("onCheck", displayCommodityPriceDialog);
         dhxCommoditiesGrid.loadXML(dataUrl);
+
+    }
+
+    function setupCommodityPurchasesGrid() {
+        dhxCommodityPurchasesGrid = dhxLayoutCenter.cells("b").attachGrid();
+        dhxCommodityPurchasesGrid.preventIECaching(true);
+        dhxCommodityPurchasesGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
+        dhxCommodityPurchasesGrid.setSkin("dhx_skyblue");
+        dhxCommodityPurchasesGrid.setHeader("&nbsp;,Purchase #,Farmer,Qty,Location,District");
+        dhxCommodityPurchasesGrid.setColTypes("img,ro,ro,ro,ro,ro");
+        dhxCommodityPurchasesGrid.setColSorting("na,str,str,int,str,str");
+        dhxCommodityPurchasesGrid.setInitWidths("20,100,130,80,*,*");
+        dhxCommodityPurchasesGrid.setColAlign("left,left,right,right,left,left");
+        dhxCommodityPurchasesGrid.enableMultiline(true);
+        dhxCommodityPurchasesGrid.init();
+        dhxCommodityPurchasesGrid.attachEvent("onXLS", childProgressOn);
+        dhxCommodityPurchasesGrid.attachEvent("onXLE", childProgressOff);
 
     }
 
@@ -273,7 +294,7 @@
         }
     }
 
-    var purchasesDataUrl = '<c:url value="sub_purchasing_commodities_data.jsp"/>?commodityId=';
+    var purchasesDataUrl = '<c:url value="../data/scheme_farmer_commodity_purchases_data.jsp"/>?schemeId=${scheme.schemeId}&commodityId=';
     function displayPurchaseDetails(commodityId) {
         var url = purchasesDataUrl+commodityId;
         dhxCommodityPurchasesGrid.clearAndLoad(url);

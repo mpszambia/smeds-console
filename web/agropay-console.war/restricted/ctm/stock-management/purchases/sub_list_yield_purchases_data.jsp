@@ -96,8 +96,6 @@
         purchasesQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
 
-        System.out.println("purchasesQuery = " + purchasesQuery);
-
         resultSet = statement.executeQuery(purchasesQuery);
 
         long purchaseId = 0;
@@ -149,7 +147,7 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(organizationName);
+            out.println(beneficiaryName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(purchaseStatus.getReadableValue());

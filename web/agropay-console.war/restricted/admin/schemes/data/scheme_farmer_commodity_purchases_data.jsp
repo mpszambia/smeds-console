@@ -141,11 +141,18 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(satellite);
+            out.println(satellite.substring(0, 15)+"...");
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(districtName);
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(inspectedOn);
+            out.println("</cell>");
+
+
             out.println("</row>");
             number++;
         }

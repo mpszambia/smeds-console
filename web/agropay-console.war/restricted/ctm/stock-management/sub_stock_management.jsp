@@ -115,7 +115,7 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab(dashboardTab, "Stock Dashboard", "120");
+        dhxTabbar.addTab(dashboardTab, "Purchases Dashboard", "150");
         dhxTabbar.addTab(yieldPurchasesTab, "Yield Purchases", "150px");
         dhxTabbar.addTab(croppingPurchasesTab, "Cropping Purchases", "150px");
         dhxTabbar.addTab(transferTab, "Stock Transfers", "150px");

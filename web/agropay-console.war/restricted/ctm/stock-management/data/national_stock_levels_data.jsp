@@ -25,7 +25,6 @@
                         " AND d.provinceId = p.provinceId " +
                         " AND l.townId = t.townId " +
                         " AND t.districtId = d.districtId " +
-                        " AND cp.`commodityId` = 24 " +
                         " GROUP BY p.provinceName";
         // Execute the query
         statement = connection.prepareStatement(nationalCommodityPurchasesSql);

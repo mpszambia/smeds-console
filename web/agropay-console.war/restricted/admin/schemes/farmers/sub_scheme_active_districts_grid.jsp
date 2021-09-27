@@ -29,14 +29,14 @@
 <%
     String searchField;
     Boolean filterOn;
-    Boolean registered;
+    boolean registered;
     String filterText;
     String filter;
 
     Scheme scheme = (Scheme) session.getAttribute(Scheme.class.getName());
 
     searchField = request.getParameter("searchField");
-    registered = Boolean.valueOf(request.getParameter("registered"));
+    registered = Boolean.parseBoolean(request.getParameter("registered"));
     searchField = (searchField != null) ? searchField : "";
     boolean searching = false;
     if(searchField.length()>0){

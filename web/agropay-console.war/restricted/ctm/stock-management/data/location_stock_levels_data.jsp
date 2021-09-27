@@ -23,10 +23,8 @@
         statement = null;
         rs = null;
 
-        Long locationId = Long.valueOf(request.getParameter("locationId"));
-        Long productId = Long.valueOf(request.getParameter("productId"));
-        System.out.println("productId = " + productId);
-        System.out.println("locationId = " + locationId);
+        long locationId = Long.parseLong(request.getParameter("locationId"));
+        long productId = Long.parseLong(request.getParameter("productId"));
 
         String locationCommodityStatus = " SELECT DISTINCT(cp.purchaseStatus), SUM(cp.`qtyReceived`) as volume,  COUNT(cp.`purchaseId`) AS numbers" +
                 " FROM commodity_purchases cp " +
@@ -36,8 +34,6 @@
                 "'"+CommodityPurchaseStatus.COLLECTED.getStatus()+"'," +
                 "'"+CommodityPurchaseStatus.PAID.getStatus()+"')" +
                 " GROUP BY purchaseStatus ";
-
-        System.out.println("locationCommodityStatus ==> " + locationCommodityStatus);
 
         statement = connection.prepareStatement(locationCommodityStatus);
         rs = statement.executeQuery();

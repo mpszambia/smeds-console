@@ -144,8 +144,8 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:10000,
-                step:1000,
+                end:100000,
+                step:10000,
                 title:"&nbsp;&nbsp;Units",
                 lines:true
             }
@@ -191,7 +191,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
             yAxis:{
                 start:0,
-                end:500000,
+                end:1000000,
                 step:100000,
                 title:"&nbsp;&nbsp;Units",
                 lines:true
@@ -220,7 +220,7 @@ border:1px solid #A4BED4;float:right;margin-bottom: 20px;"></div>
 
         if(nationalVolumeChart){
 //            alert('What color is '+provinceName+'? Color-code my bar graph to the same color for intuitive user-experience');
-            //alert(yeildVolumeChart.item[id].color.value);
+            //alert(yieldVolumeChart.item[id].color.value);
         }
 
         provinceVolumeChart =  new dhtmlXChart({

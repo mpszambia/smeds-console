@@ -29,7 +29,6 @@
                         " AND l.townId = t.townId " +
                         " AND t.districtId = d.districtId " +
                         " AND d.provinceId = " +provinceId+
-                        " AND cp.`commodityId` = 24 " +
                         " AND cp.qtyReceived > 0 " +
                         " GROUP BY locationName";
 

@@ -114,7 +114,8 @@
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
             currentStatus = StockMovementStatus.resolve(status);
-            if (currentStatus==StockMovementStatus.DELIVERED) {
+            if (currentStatus==StockMovementStatus.DELIVERED ||
+                    currentStatus==StockMovementStatus.FULFILLED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";

@@ -9,6 +9,7 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -28,18 +29,16 @@
     ResultSet resultSet = null;
     // define variables from incoming columnValuesArray
     String locationId = request.getParameter("locationId");
-
     String[] values =  locationId.split("@");
-
     locationId = values[0];
-
     connection = DatabaseConnector.getConnection();
     try {
         String locationQuery =
-                " SELECT l.locationId,l.locationName,l.locationType, SUM(cp.`qtyReceived`) as qty, c.commodityName, c.commodityId " +
-                        " FROM locations l, commodity_purchases cp, commodities c  " +
-                        " WHERE l.locationId = cp.deliveredTo " +
-                        " AND cp.commodityId = c.commodityId " +
+                " SELECT l.locationId,l.locationName,l.locationType, sl.qty , c.commodityName, c.commodityId " +
+                        " FROM locations l, stock_levels sl, commodities c  " +
+                        " WHERE l.locationId = sl.locationId " +
+                        " AND sl.productId = c.commodityId " +
+                        " AND sl.productType = '" + ProductType.COMMODITY.getType()+"'"+
                         " AND l.locationId = "+locationId;
         String userConstraint = "";
         locationQuery += userConstraint;
@@ -60,14 +59,13 @@
         //locationQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
 
-        System.out.println("locationQuery = " + locationQuery);
-
         resultSet = statement.executeQuery(locationQuery);
         String locationName,commodity;
         String commodityId = null;
         long loadId;
         boolean active = false;
-        int qty;
+        double availableVolume;
+        double qty;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows>");
@@ -77,7 +75,8 @@
             locationName = resultSet.getString("locationName");
             commodity = resultSet.getString("commodityName");
             locationName = StringCaseTag.title(locationName);
-            qty = resultSet.getInt("qty");
+            qty = resultSet.getDouble("qty");
+            availableVolume = resultSet.getDouble("qty");
             if (qty > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
@@ -94,7 +93,10 @@
             out.println(commodity);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty));
+            out.println(CurrencyFormatter.format(qty,false));
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(availableVolume,false));
             out.println("</cell>");
             out.println("</row>");
         }

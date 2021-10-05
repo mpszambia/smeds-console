@@ -42,12 +42,12 @@
 
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Location,Commodity,Purchased Volume");
+        dhxDataGridView.setHeader("&nbsp;,Location,Commodity,Purchased Volume,Available");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,int,str,str");
-        dhxDataGridView.setInitWidths("20,200,100,110");
+        dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,int,str,str,str");
+        dhxDataGridView.setInitWidths("20,200,100,110,110");
         dhxDataGridView.setColAlign("left,left,left,center");
 
         dhxDataGridView.init();

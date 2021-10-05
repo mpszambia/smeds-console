@@ -9,6 +9,7 @@
 	String[] values = selection.split("@");
 	String locationId = values[0];
 	String month = values[1];
+	String commodityId = values[2];
 	// set content type and xml tag
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");

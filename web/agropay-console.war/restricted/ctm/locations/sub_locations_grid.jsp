@@ -66,13 +66,13 @@
         qString = dataUrl + "&searchField=${searchField}&state=${filterText}";
         dhxDataGridView = new dhtmlXGridObject('gridbox');
         dhxDataGridView.preventIECaching(true);
-        dhxDataGridView.setHeader("&nbsp;,Location,Type,Commodity,Purchased Volume");
+        dhxDataGridView.setHeader("&nbsp;,Organization,Location,Type");
         dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxDataGridView.setSkin("dhx_skyblue");
-        dhxDataGridView.setColTypes("img,ro,ro,ro,ro");
-        dhxDataGridView.setColSorting("na,int,str,str,str");
-        dhxDataGridView.setInitWidths("20,200,110,100,110");
-        dhxDataGridView.setColAlign("left,left,left,left,center");
+        dhxDataGridView.setColTypes("img,ro,ro,ro");
+        dhxDataGridView.setColSorting("na,str,str,str");
+        dhxDataGridView.setInitWidths("20,200,200,110");
+        dhxDataGridView.setColAlign("left,left,left,left");
 
         dhxDataGridView.init();
         dhxDataGridView.attachEvent("onRowSelect", doOnRowSelected);
@@ -98,7 +98,7 @@
         /**
          * parent is sub_locations.jsp
          */
-        parent.displayLocationDetails(rowId);
+        parent.loadSubLocationProductsGrid(rowId);
     }
 
 </script>

@@ -10,7 +10,6 @@
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.LocationType" %>
-<%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.ResultSet" %>
 <%@ page import="java.sql.SQLException" %>
@@ -30,8 +29,6 @@
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     String uri = request.getRequestURI();
-    System.out.println("uri = " + uri);
-    System.out.println("posStart = " + posStart);
     if (posStart == null) {
         posStart = "0";
     }
@@ -46,9 +43,11 @@
     connection = DatabaseConnector.getConnection();
     try {
         String locationQuery =
-                " SELECT l.locationId,l.locationName,l.locationType, SUM(cp.`qtyReceived`) as qty, c.commodityName " +
-                        " FROM locations l, commodity_purchases cp, commodities c  " +
-                        " WHERE l.locationId = cp.deliveredTo and cp.commodityId = c.commodityId ";
+                " SELECT l.locationId,o.organizationName,l.locationName,l.locationType, SUM(cp.`qtyReceived`) as qty, c.commodityName " +
+                        " FROM locations l, commodity_purchases cp, commodities c, organizations o  " +
+                        " WHERE l.locationId = cp.deliveredTo " +
+                        " and cp.commodityId = c.commodityId "+
+                        " and l.parentOrganizationId = o.organizationId ";
         String userConstraint = "";
         locationQuery += userConstraint;
 
@@ -70,7 +69,7 @@
 
         resultSet = statement.executeQuery(locationQuery);
         String locationId = null;
-        String locationName,commodity;
+        String locationName,organizationName;
         long loadId;
         boolean active = false;
         int qty;
@@ -81,7 +80,7 @@
 
             locationId = resultSet.getString("locationId");
             locationName = resultSet.getString("locationName");
-            commodity = resultSet.getString("commodityName");
+            organizationName = resultSet.getString("organizationName");
             locationName = StringCaseTag.title(locationName);
             locationType = resultSet.getString("locationType");
             qty = resultSet.getInt("qty");
@@ -90,21 +89,18 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + locationId + "@"+commodity+"'>");
+            out.println("<row id='" + locationId + "@"+organizationName+"'>");
             out.println("<cell>");
             out.println(img);
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(locationName);
             out.println("</cell>");
             out.println("<cell>");
             out.println(LocationType.resolve(locationType).getName());
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(commodity);
-            out.println("</cell>");
-            out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty));
             out.println("</cell>");
             out.println("</row>");
         }

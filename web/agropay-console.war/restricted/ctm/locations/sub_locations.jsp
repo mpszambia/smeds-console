@@ -34,7 +34,7 @@
     var filterText = "*";
     var stateMap;
     var gridUrl = '<c:url value="sub_locations_grid.jsp"/>';
-    var harvestedGridUrl = '<c:url value="sub_locations_grid.jsp"/>';
+    var harvestedGridUrl = '<c:url value="sub_location_products_grid.jsp"/>';
 
 
     function setupLayout() {
@@ -56,7 +56,7 @@
         dhxModuleLayout.cells("a").hideHeader();
         dhxToolbar = dhxModuleLayout.cells("a").attachToolbar();
         setupToolBar(dhxToolbar);
-        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("2U");
+        dhxLayoutCenter = dhxModuleLayout.cells("a").attachLayout("3J");
         setupModuleContentPane(dhxLayoutCenter);
 
         /**
@@ -72,6 +72,7 @@
         var width = screen.width * 0.3;
         layout.cells("a").setWidth(width);
         layout.cells("b").attachURL("<c:url value="NoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
+        layout.cells("c").attachURL("<c:url value="ProductNoContext.jsp?moduleIcon=${param.moduleIcon}"/>");
 
     }
 
@@ -85,13 +86,20 @@
         dhxLayoutCenter.cells("a").showHeader();
         dhxLayoutCenter.cells("a").setText("Registered Locations");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
+    }
+
+    function loadSubLocationProductsGrid(locationId) {
+        searchField = (searchField != null) ? searchField : "";
+        dhxLayoutCenter.cells("c").showHeader();
+        dhxLayoutCenter.cells("c").setText("Location Products");
+        var url = harvestedGridUrl + "?locationId=" + locationId;
+        dhxLayoutCenter.cells("c").attachURL(url);
     }
 
     function setupToolBar(toolbar) {
 
-        stateMap = new Array();
+        stateMap = [];
 
         stateMap["*"] = "ALL";
         stateMap["PROVINCE"] = "Provincial";
@@ -138,7 +146,7 @@
      * @param itemId
      */
     function handleEnter(itemId) {
-        if (itemId == 'searchText') {
+        if (itemId === 'searchText') {
             var searchValue = dhxToolbar.getValue(itemId);
             searchOrders(searchValue);
         }
@@ -152,7 +160,6 @@
         searchValue = (searchValue != null) ? searchValue : "";
 
         var url = gridUrl + "?searchField=" + searchValue + "&filterText=" + filterText;
-
         dhxLayoutCenter.cells("a").attachURL(url);
     }
 

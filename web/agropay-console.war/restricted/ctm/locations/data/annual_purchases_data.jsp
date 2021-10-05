@@ -5,7 +5,7 @@
 <%@ page import="java.sql.SQLException" %>
 <%
 	String locationId = request.getParameter("locationId");
-	System.out.println("locationId = " + locationId);
+	String commodityId = request.getParameter("productId");
 	// set content type and xml tag
 	response.addHeader("Expires","-1");
 	response.addHeader("Pragma","no-cache");
@@ -16,10 +16,12 @@
 	String purchasesQuery = " SELECT SUM(qtyReceived)  AS volume, MONTH(cp.creationTime) AS saleMonth " +
 			" FROM commodity_purchases cp " +
 			" WHERE cp.deliveredTo = ? " +
+			" AND cp.commodityId = ? " +
 			" GROUP BY saleMonth ";
 	try{
 		statement = connection.prepareStatement(purchasesQuery);
 		statement.setLong(1, Long.parseLong(locationId));
+		statement.setLong(2, Long.parseLong(commodityId));
 		out.println("<data>");
 		rs = statement.executeQuery();
 		int volume;
@@ -71,7 +73,7 @@
 
 			}
 
-			out.println("<item id='"+locationId+"@"+month+"'>");
+			out.println("<item id='"+locationId+"@"+month+"@"+commodityId+"'>");
 			out.println("<sales>");
 			out.println(volume);
 			out.println("</sales>");

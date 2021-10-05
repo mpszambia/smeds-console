@@ -1,6 +1,7 @@
 
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.security.views.Location" %>
+<%@ page import="com.ads.agropay.persistence.views.Commodity" %>
 <%@ page import="java.util.Calendar" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -17,8 +18,9 @@
         String value = request.getParameter("locationId");
         String[] values = value.split("@");
         String locationId = values[0];
-        String commodity = values[1];
+        String commodityId = values[1];
         Location location = ConsoleApplicationCore.getInstance().getLocationResource().getLocation(Long.parseLong(locationId)).getPayload();
+        Commodity commodity = ConsoleApplicationCore.getInstance().getCommoditiesResource().getById(Long.parseLong(commodityId)).getPayload();
         pageContext.setAttribute("location", location);
         String[] monthName = {"January", "February",
                 "March", "April", "May", "June", "July",
@@ -98,7 +100,7 @@
 
 
             xAxis: {
-                title: "Annual ${commodity} Purchases at ${location.locationName} ",
+                title: "Annual ${commodity.commodityName} Purchases at ${location.locationName} ",
                 template: "#month#",
                 lines: true
 
@@ -112,7 +114,7 @@
                 lines: true
             }
         });
-        annualProductionChart.load("<c:url value="data/annual_purchases_data.jsp?locationId=${location.locationId}&productId=1"/>", "xml");
+        annualProductionChart.load("<c:url value="data/annual_purchases_data.jsp?locationId=${location.locationId}&productId=${commodity.commodityId}"/>", "xml");
         annualProductionChart.attachEvent("onItemClick", loadMonthProductionChart);
 
     }
@@ -142,7 +144,7 @@
 
 
             xAxis: {
-                title: "Daily ${commodity} Purchases at ${location.locationName} ",
+                title: "Daily ${commodity.commodityName} Purchases at ${location.locationName} ",
                 template: "#saleDay#",
                 lines: true
 

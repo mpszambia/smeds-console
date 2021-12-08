@@ -98,9 +98,8 @@
                 width: 3
             },
 
-
             xAxis: {
-                title: "Annual ${commodity.commodityName} Purchases at ${location.locationName} ",
+                title: "Monthly ${commodity.commodityName} Purchases at ${location.locationName} ",
                 template: "#month#",
                 lines: true
 
@@ -112,7 +111,19 @@
                 step: 20000,
                 title: "&nbsp;&nbsp;Units",
                 lines: true
+            },
+
+            legend:{
+                values:[
+                    {text:"Type A",color:"#58dccd"},
+                    {text:"Type B",color:"#a7ee70"},
+                    {text:"Type C",color:"#36abee"}
+                ],
+                valign:"middle",
+                width:20,
+                layout:"y"
             }
+
         });
         annualProductionChart.load("<c:url value="data/annual_purchases_data.jsp?locationId=${location.locationId}&productId=${commodity.commodityId}"/>", "xml");
         annualProductionChart.attachEvent("onItemClick", loadMonthProductionChart);
@@ -152,8 +163,8 @@
 
             yAxis: {
                 start: 0,
-                end: 4000,
-                step: 500,
+                end: 30000,
+                step: 5000,
                 title: "&nbsp;&nbsp;Units",
                 lines: true
             }

@@ -11,10 +11,7 @@
 <%@ page import="com.ads.agropay.console.tags.util.StringCaseTag" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 
 
 <%
@@ -26,13 +23,23 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement preparedStatement = null;
     ResultSet resultSet = null;
+    ResultSet purchaseResultSet = null;
     // define variables from incoming columnValuesArray
     String locationId = request.getParameter("locationId");
     String[] values =  locationId.split("@");
     locationId = values[0];
     connection = DatabaseConnector.getConnection();
     try {
+
+        String purchasedVolumeQuery = " SELECT SUM(cp.`qtyReceived`) AS volumes " +
+                " FROM commodity_purchases cp " +
+                " WHERE cp.deliveredTo = " +locationId+
+                " AND cp.commodityId = ? ";
+
+        preparedStatement = connection.prepareStatement(purchasedVolumeQuery);
+
         String locationQuery =
                 " SELECT l.locationId,l.locationName,l.locationType, sl.qty , c.commodityName, c.commodityId " +
                         " FROM locations l, stock_levels sl, commodities c  " +
@@ -65,19 +72,25 @@
         long loadId;
         boolean active = false;
         double availableVolume;
-        double qty;
+        double purchasedQty;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows>");
         while (resultSet.next()) {
-
+            purchasedQty = 0;
             commodityId = resultSet.getString("commodityId");
+
+            preparedStatement.setLong(1, Long.parseLong(commodityId));
+            purchaseResultSet = preparedStatement.executeQuery();
+            while(purchaseResultSet.next()){
+                purchasedQty = purchaseResultSet.getDouble("volumes");
+            }
+
             locationName = resultSet.getString("locationName");
             commodity = resultSet.getString("commodityName");
             locationName = StringCaseTag.title(locationName);
-            qty = resultSet.getDouble("qty");
             availableVolume = resultSet.getDouble("qty");
-            if (qty > 0) {
+            if (purchasedQty > 0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -93,7 +106,7 @@
             out.println(commodity);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(qty,false));
+            out.println(CurrencyFormatter.format(purchasedQty,false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(availableVolume,false));
@@ -109,8 +122,12 @@
         try {
             if (resultSet != null)
                 resultSet.close();
+            if (purchaseResultSet != null)
+                purchaseResultSet.close();
             if (statement != null)
                 statement.close();
+            if (preparedStatement != null)
+                preparedStatement.close();
             if (connection != null)
                 connection.close();
 

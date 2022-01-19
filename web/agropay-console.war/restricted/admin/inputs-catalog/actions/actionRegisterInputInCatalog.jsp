@@ -14,10 +14,10 @@
     try {
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
-        Boolean create = Boolean.valueOf(request.getParameter("create"));
+        boolean create = Boolean.valueOf(request.getParameter("create"));
         Double catalogPrice = Double.valueOf(request.getParameter("catalogPrice"));
         if (create) {
-            Long inputId = Long.valueOf(request.getParameter("productId"));
+            Long inputId = Long.valueOf(request.getParameter("inputId"));
             String inputDistributor = request.getParameter("inputDistributor");
             InputCatalog inputCatalog = new InputCatalog();
             inputCatalog.setInputId(inputId);

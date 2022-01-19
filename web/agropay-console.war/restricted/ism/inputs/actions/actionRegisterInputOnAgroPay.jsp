@@ -30,6 +30,7 @@
             Double unitPrice = Double.valueOf(request.getParameter("unitPrice"));
 
             input.setInputTypeId(inputType);
+            input.setProductId(inputType);
             input.setInputName(inputName);
             input.setInputSupplierId(inputOwner);
             input.setCreatedBy(currentUser.getUserId());

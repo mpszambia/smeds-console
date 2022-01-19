@@ -3,16 +3,18 @@
 <%@ page import="com.ads.agropay.persistence.rest.resources.OrganizationResource" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
 <%@ page import="com.ads.agropay.persistence.views.DataTransferList" %>
-<%@ page import="com.ads.agropay.persistence.views.InputType" %>
+<%@ page import="com.ads.agropay.persistence.views.Input" %>
 <%@ page import="com.ads.agropay.persistence.views.Organization" %>
 <%@ page import="com.ads.agropay.persistence.views.RestResponse" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Date" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.util.TreeSet" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <html>
 <head>
     <title></title>
@@ -42,15 +44,15 @@
 
     <%
         User currentUser = (User) session.getAttribute(User.SessionAttributeName);
-        List<InputType> inputTypes = new ArrayList<>();
-        List<Organization> distributors = new ArrayList<>();
+
+        List<Organization> distributorsTemp = new ArrayList<>();
         List<Organization> inputSuppliers = new ArrayList<>();
 
         OrganizationResource organizationResource = ConsoleApplicationCore.getInstance().getOrganizationResource();
 
         RestResponse<DataTransferList<Organization>> organizationResourceAllInputDistributors = organizationResource.getAllInputDistributors();
         if(organizationResourceAllInputDistributors!=null && organizationResourceAllInputDistributors.isSuccess()) {
-            distributors = organizationResourceAllInputDistributors.getPayload().getValues();
+            distributorsTemp = organizationResourceAllInputDistributors.getPayload().getValues();
         }
 
         RestResponse<DataTransferList<Organization>> organizationResourceAllOrganizationsOfType = organizationResource.getAllOrganizationsOfType(OrganizationType.AIS.getType());
@@ -58,28 +60,32 @@
             inputSuppliers = organizationResourceAllOrganizationsOfType.getPayload().getValues();
         }
 
+        distributorsTemp.addAll(inputSuppliers);
+
+        TreeSet<Organization> distributors = new TreeSet<>(distributorsTemp);
 
         InputsResource inputsResource = ConsoleApplicationCore.getInstance().getInputsResource();
-        RestResponse<DataTransferList<InputType>> restResponse = inputsResource.getAllInputTypes();
-        if(restResponse!=null && restResponse.isSuccess()){
-            DataTransferList<InputType> dataTransferList =  restResponse.getPayload();
-            inputTypes = dataTransferList.getValues();
+
+        Long inputId = Long.valueOf(request.getParameter("inputId"));
+        Input input = null;
+        RestResponse<Input> payloadResponse = inputsResource.getById(inputId);
+        if(payloadResponse.isSuccess()){
+            input = payloadResponse.getPayload();
+            pageContext.setAttribute("input", input);
         }
 
-
-        pageContext.setAttribute("distributors", distributors);
-        pageContext.setAttribute("inputSuppliers", inputSuppliers);
-        pageContext.setAttribute("inputTypes", inputTypes);
-        pageContext.setAttribute("currentUser", currentUser);
         pageContext.setAttribute("time", (new Date()).getTime());
+        pageContext.setAttribute("distributors", distributors);
+        pageContext.setAttribute("currentUser", currentUser);
 
     %>
 
 </head>
 <body onload="refreshForm();">
-<div id="form1" style="position:absolute; width:100%; height:90%; overflow:auto">
-    <form method="POST" action="#" name="catalogAdditionForm" id="catalogAdditionForm" class="mpsform">
+<div id="form1">
+    <form method="POST" action="#" name="createInputForm" id="createInputForm" class="mpsform">
         <input type="hidden" name="createdBy" id="createdBy" value="${currentUser.userId}"/>
+        <input type="hidden" name="inputId" id="inputId" value="${input.inputId}"/>
         <c:set var="iFrameSrc" value="/html/blank.html"/>
         <iframe name="codeframe" src="<c:url value="${iFrameSrc}" />"
                 style="position: absolute; top: 0; left: 0; width: 0; height: 0; display:none"></iframe>
@@ -87,76 +93,72 @@
         <%--place toolbar here--%>
         <div id="mainToolBarObj"></div>
         <div id="toolBarObj"></div>
-        <table width="90%">
+        <table width="60%">
             <tr>
-                <td width="90%" valign="top">
+                <td width="33%" valign="top">
                     <%--this section is displayed if the vehicle already exists within the system--%>
                     <FIELDSET style="width:100%;height: 100%;  vertical-align:top">
-                        <legend>Input Catalog Data Entry Form</legend>
+                        <legend>Input Catalog Entry Form</legend>
                         <ul>
-                            <li>Add an input to the Input Catalog that an agent or distributor may carry and sell to other organizations on Agropay.</li>
-                            <li>The organization may carry and sell this input to other organizations on Agropay.</li>
-                            <li>Select the manufacturer from the list.</li>
-                            <li>Select the input from the list.</li>
-                            <li>This will place the input in the Catalog for sale.</li>
+                            <li>Enter the distributor and price which this product will be sold on Agropay
+                            </li>
                         </ul>
-
                         <hr width="100%" size="1" style="color:green;" align="center">
                         <table>
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="inputDistributor">Select Input Distributor:<em><font
+                                    <label><b>Name:</b></label>
+                                </td>
+                                <td width="60%" align="left">
+                                    <label>${input.inputName}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label><b>Type:</b></label>
+                                </td>
+                                <td width="60%" align="left">
+                                    <label>${input.inputType.typeName}</label>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label><b>Description:</b></label>
+                                </td>
+                                <td width="60%" align="left">
+                                    <label>${input.inputDescription}</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%" align="right">
+                                    <label for="inputDistributor"><b>Distributor:</b><em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
-                                    <select  id="inputDistributor" name="inputDistributor" >
+                                    <select id="inputDistributor" name="inputDistributor" class="textfield_effect">
                                         <c:forEach items="${distributors}" var="distributor">
                                             <option value="${distributor.organizationId}">${distributor.organizationName}</option>
                                         </c:forEach>
-                                        <option value="" selected>-Select Distributor-</option>
                                     </select>
                                 </td>
                             </tr>
-
                             <tr>
                                 <td width="40%" align="right">
-                                    <label for="inputOwner">Select Input Manufacturer:<em><font
-                                            color="red">*</font></em></label>
+                                    <label><b>MSRP:</b></label>
                                 </td>
-                                <td align="left">
-                                    <select onchange="loadManufacturerInputs(this.value);" id="inputOwner" name="inputOwner" >
-                                        <option value="" selected>-Select Manufacturer-</option>
-                                        <c:forEach items="${inputSuppliers}" var="supplier">
-                                            <option value="${supplier.organizationId}">${supplier.organizationName}</option>
-                                        </c:forEach>
-                                    </select>
+                                <td width="60%" align="left">
+                                    K<fmt:formatNumber value="${input.unitPrice}"/>
                                 </td>
                             </tr>
-
-
                             <tr>
                                 <td width="40%" align="right">
-                                    <label  for="productId"><span id="productIdLabel">Select Input:</span><em><font
-                                            color="red">*</font></em></label>
-                                </td>
-                                <td width="40%">
-                                    <select id="productId"
-                                            name="productId"
-                                            size="1"
-                                            tabindex="2">
-                                        <option value="" selected>-Select Input-</option>
-                                    </select>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td width="40%" align="right">
-                                    <label for="catalogPrice">Enter Catalog Price:<em><font
+                                    <label for="catalogPrice"><b>Catalog Price:</b><em><font
                                             color="red">*</font></em></label>
                                 </td>
                                 <td align="left">
                                     <input tabindex="3"
-                                           size="30"
+                                           size="15"
                                            class="textfield_effect"
                                            name="catalogPrice"
                                            id="catalogPrice"
@@ -165,6 +167,7 @@
                                     />
                                 </td>
                             </tr>
+
                         </table>
                     </FIELDSET>
                 </td>
@@ -233,8 +236,8 @@
 
     function onButtonClick(buttonId) {
         if (buttonId === 'btnClose') {
-            alert("Close me from parent");
             //parent.loadNoContext();
+            parent.closeWindow();
         } else if (buttonId === 'btnSave') {
             registerInputInCatalog();
         }
@@ -261,11 +264,11 @@
     }
 
     function registerInputInCatalog(){
-        var productId,inputDistributor,catalogPrice;
-        productId = document.getElementById("productId").value;
+        var inputId,inputDistributor,catalogPrice;
+        inputId = document.getElementById("inputId").value;
         inputDistributor = document.getElementById("inputDistributor").value;
         catalogPrice = document.getElementById("catalogPrice").value;
-        var urlParams = "?create=true&catalogPrice="+catalogPrice+"&productId="+productId+"&inputDistributor="+inputDistributor;
+        var urlParams = "?create=true&catalogPrice="+catalogPrice+"&inputId="+inputId+"&inputDistributor="+inputDistributor;
         var url = '<c:url value="actions/actionRegisterInputInCatalog.jsp"/>'+urlParams;
         var ajaxRequest = GetBrowserXMLHttpRequest();
         // Create a function that will receive data sent from the server
@@ -278,17 +281,16 @@
                 if (resultList.length > 1) {
                     var code = resultList[0];
                     if(code==='0') {
-
+                        parent.refreshCatalogGrid();
+                        parent.closeWindow();
                     }else{
                         alert(resultList[1]);
+                        parent.closeWindow();
                     }
-                    parent.loadInputCatalogGrid();
-                    parent.loadNoContext();
 
                 }
             }
         };
-        parent.moduleProgressOn();
         ajaxRequest.open("GET", url, true);
         ajaxRequest.send(null);
     }

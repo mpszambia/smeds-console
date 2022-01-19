@@ -72,6 +72,7 @@
     var dhxModuleLayout, dhxProductDetailsLayout,dhxProductCatalogLayout,dhxProductSalesLayout,dhxProductSalesBuyingPopulationGrid, dhxProductSalesGrid, dhxCatalogDataView, dhxInputsCatalogGridView;
     var dhxInputCatalogToolbar,dhxInputSalesFarmerToolbar,dhxInputSalesProductToolbar, dhxStoreStatusBar,dhxInputGridToolbar, dhxFilterToolbar;
     var dhxInputProductsTabbar;
+    var selectedOrganizationId;
     var productDetails = "productDetails";
     var productCatalog = "productCatalog";
     var productSales = "productSales";
@@ -92,7 +93,9 @@
     }
 
     function closeWindow() {
-        dhtmlxWin.close();
+        if(loadAddInputWins) {
+            loadAddInputWins.window("loadAddInputFormWinDialog").close();
+        }
     }
 
     function setupInnerLayout() {
@@ -216,17 +219,17 @@
             dhxProductDetailsLayout.cells("a").setText("Retailers");
             dhxProductDistributorsGridView = dhxProductDetailsLayout.cells("a").attachGrid();
             dhxProductDistributorsGridView.preventIECaching(true);
-            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Type, Products, Add To Catalog");
+            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Type, Product Count");
             dhxProductDistributorsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
             dhxProductDistributorsGridView.setSkin("dhx_skyblue");
-            dhxProductDistributorsGridView.setColTypes("img,ro,ro,ro,ch");
-            dhxProductDistributorsGridView.setColSorting("na,str,str,str,na");
-            dhxProductDistributorsGridView.setInitWidths("20,300,120,75,100");
-            dhxProductDistributorsGridView.setColAlign("left,left,right,right,center");
+            dhxProductDistributorsGridView.setColTypes("img,ro,ro,ro");
+            dhxProductDistributorsGridView.setColSorting("na,str,str,str");
+            dhxProductDistributorsGridView.setInitWidths("20,300,120,120");
+            dhxProductDistributorsGridView.setColAlign("left,left,right,right");
 
             dhxProductDistributorsGridView.init();
             dhxProductDistributorsGridView.attachEvent("onRowSelect", displayDistributorProducts);
-            dhxProductDistributorsGridView.attachEvent("onCheck", updateSupplierCatalogEntry);
+            //dhxProductDistributorsGridView.attachEvent("onCheck", updateSupplierCatalogEntry);
             dhxProductDistributorsGridView.attachEvent("onXLS", dataLoadingStarted);
             dhxProductDistributorsGridView.attachEvent("onXLE", dataLoadingEnded);
 
@@ -305,10 +308,11 @@
         //alert("formatCatalogItems");
     }
 
-    var dataUrl = '<c:url value="sub_inputs_grid_data.jsp"/>';
+    var dataUrl = '<c:url value="sub_inputs_catalog_grid_data.jsp"/>';
     function loadInputCatalogDataGrid(organizationId) {
         if (organizationId > 0 && dhxInputsCatalogGridView ) {
             var url = dataUrl+"?organizationId="+organizationId;
+            selectedOrganizationId = organizationId;
             dhxInputsCatalogGridView.clearAndLoad(url);
         }
     }
@@ -329,16 +333,16 @@
         dhxInputsCatalogGridView.setColAlign("left,left,left,center,left,center,center");
 
         dhxInputsCatalogGridView.init();
-        dhxInputsCatalogGridView.attachEvent("onCheck", updateInputCatalogEntry);
+        //dhxInputsCatalogGridView.attachEvent("onCheck", updateInputCatalogEntry);
+        dhxInputsCatalogGridView.attachEvent("onCheck", loadInputCatalogAddForm);
         dhxInputsCatalogGridView.attachEvent("onRowSelect", displayInputCatalogDetails);
 
     }
 
 
-
     function updateInputCatalogEntry(rowId, columnId, state) {
         try{
-            var url = "<c:url value="./actions/actionUpdateInputCatalogActivation.jsp"/>?inputCatalogId="+rowId+"&state=" + state;
+            var url = "<c:url value="./actions/actionUpdateInputCatalogActivation.jsp"/>?inputId="+rowId+"&state=" + state;
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
             ajaxRequest.onreadystatechange = function () {
@@ -388,9 +392,9 @@
         dhxInputCatalogToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         dhxInputCatalogToolbar.addSeparator("sep", 3);
 
-        /*dhxInputCatalogToolbar.addButton('btnCatalogAdd', 4, "Add To Catalog", "packages-new.png", "packages-new.png");
+        dhxInputCatalogToolbar.addButton('btnCatalogAdd', 4, "Add To Catalog", "packages-new.png", "packages-new.png");
         dhxInputCatalogToolbar.setItemToolTip('btnCatalogAdd', 'Add an input into the catalog');
-        dhxInputCatalogToolbar.addSeparator("sep", 5);*/
+        dhxInputCatalogToolbar.addSeparator("sep", 5);
 
         dhxInputCatalogToolbar.addButton('btnRefreshCatalog', 6, "Refresh", "refresh.png", "refresh.png");
         dhxInputCatalogToolbar.setItemToolTip('btnRefreshCatalog', 'Refresh the catalog');
@@ -571,12 +575,16 @@
         dhxInputsCatalogGridView.clearAndLoad(url);
     }
 
+    function refreshCatalogGrid(){
+        loadInputCatalogDataGrid(selectedOrganizationId);
+    }
+
     function onInputCatalogButtonClick(buttonId) {
 
         switch (buttonId) {
 
             case 'btnCatalogAdd' : {
-                loadAddInputForm();
+                loadInputCatalogAddForm();
             }
                 break;
 
@@ -604,7 +612,7 @@
         switch (buttonId) {
 
             case 'btnAdd' : {
-                loadAddInputForm();
+                loadInputCatalogAddForm();
             }
                 break;
 
@@ -655,7 +663,7 @@
         switch (buttonId) {
 
             case 'btnAdd' : {
-                loadAddInputForm();
+                loadInputCatalogAddForm();
             }
                 break;
 
@@ -737,12 +745,12 @@
     var loadAddInputWins;
     var loadAddInputDhtmlxWin;
 
-    function loadAddInputForm() {
+    function loadInputCatalogAddForm(rId,cInd,state) {
         try {
             var title = "Input Catalog Registration";
-            var srcURL = '<c:url value="registerInputCatalogForm.jsp"/>';
-            var width = screen.availWidth*0.3;
-            var height = screen.availHeight*0.4;
+            var srcURL = '<c:url value="registerInputInCatalogForm.jsp?inputId="/>'+rId;
+            var width = screen.availWidth*0.20334;
+            var height = screen.availHeight*0.28;
 
             loadAddInputWins = new dhtmlXWindows();
             loadAddInputDhtmlxWin = loadAddInputWins.createWindow("loadAddInputFormWinDialog", 0, 0, width, height);

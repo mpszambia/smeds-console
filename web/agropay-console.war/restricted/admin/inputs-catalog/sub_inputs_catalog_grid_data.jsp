@@ -41,15 +41,23 @@
 
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = "SELECT inp.*,ic.catalogPrice,ic.inputCatalogId, it.typeName as productTypeName, o.organizationName, o2.organizationName as supplier, ic.active as distributing " +
+      /*  String catalogQuery = "SELECT inp.*,ic.catalogPrice,ic.inputCatalogId, it.typeName as productTypeName, o.organizationName, o2.organizationName as supplier, ic.active as distributing " +
                 "  FROM inputs_catalog ic,inputs inp, input_types it, organizations o, organizations o2 " +
                 "  WHERE inp.inputType = it.typeId " +
                 "  AND o.organizationId = ic.distributorId " +
                 "  AND o2.organizationId = inp.productOwner " +
-                "  AND ic.inputId = inp.inputId ";
+                "  AND ic.inputId = inp.inputId ";*/
+
+        String catalogQuery = "  SELECT inp.*, o2.`organizationName` AS supplier, IFNULL(o.`organizationName`,'Pending') AS distributor, " +
+                " IFNULL(ic.active,0) as distributing, IFNULL(ic.`inputCatalogId`,-1) as inputCatalogId, IFNULL(ic.`catalogPrice` ,0) as catalogPrice , it.typeName as productTypeName " +
+                " FROM inputs inp " +
+                " LEFT JOIN inputs_catalog ic ON inp.`inputId` = ic.`inputId` " +
+                " LEFT JOIN input_types it ON inp.inputType = it.typeId " +
+                " LEFT JOIN organizations o2 ON inp.productOwner = o2.organizationId " +
+                " LEFT JOIN organizations o ON ic.`distributorId` = o.`organizationId` ";
 
         if(organizationId!=null && organizationId.length()>0) {
-            catalogQuery = catalogQuery+"  AND ic.distributorId = " + organizationId;
+            catalogQuery = catalogQuery+"  WHERE inp.`productOwner` = " + organizationId;
         }
 
         String stockTotalQuery = "SELECT sum(sl.qty) AS stockTotal FROM stock_levels sl WHERE sl.productId = ?";
@@ -77,6 +85,7 @@
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         schemeFarmerCntStatement = connection.prepareStatement(stockTotalQuery);
+        System.out.println("Distributor CatalogQuery = " + catalogQuery);
         resultSet = statement.executeQuery(catalogQuery);
         String productName, productType, schemeAccountId, distributor, supplier;
         long productId, inputCatalogId;
@@ -95,7 +104,7 @@
             inputCatalogId = resultSet.getLong("inputCatalogId");
             productName = resultSet.getString("inputName");
             productType = resultSet.getString("productTypeName");
-            distributor = resultSet.getString("o.organizationName");
+            distributor = resultSet.getString("distributor");
             supplier = resultSet.getString("supplier");
             unitPrice = resultSet.getDouble("unitPrice");
             catalogPrice = resultSet.getDouble("catalogPrice");
@@ -117,7 +126,7 @@
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
             }
-            out.println("<row id='" + inputCatalogId + "'>");
+            out.println("<row id='" + productId + "'>");
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");

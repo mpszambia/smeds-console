@@ -38,11 +38,11 @@
 
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = " SELECT DISTINCT(o.organizationName), o.organizationId, o.organizationType, COUNT(ic.`distributorId`) AS productCount, ic.active " +
-                " FROM inputs_catalog ic, organizations o " +
-                " WHERE o.organizationId = ic.distributorId " +
-                " AND o.active = true " +
-                " GROUP BY organizationId ";
+        String catalogQuery = " SELECT DISTINCT(o.organizationName), o.organizationId, o.organizationType, COUNT(inp.`productOwner`) AS catalogProductCount, inp.active  " +
+                " FROM organizations o,  inputs inp  " +
+                " WHERE o.organizationId = inp.`productOwner` " +
+                " AND o.active = TRUE  " +
+                " GROUP BY organizationId  ";
 
         String filterText = request.getParameter("filterText");
         filterText = (filterText != null) ? filterText.trim() : "*";
@@ -66,33 +66,30 @@
         //and limit statements
         catalogQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
-        System.out.println("catalogQuery = " + catalogQuery);
+        System.out.println("Retailers CatalogQuery = " + catalogQuery);
         resultSet = statement.executeQuery(catalogQuery);
         String distributor,organizationType;
         long organizationId;
         boolean active = false;
         double catalogPrice, unitPrice = 0;
-        int productCount;
+        int catalogProductCount;
         double stockTotal = 0;
         Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
-        int checked = 0;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
 
             organizationId = resultSet.getLong("organizationId");
             distributor = resultSet.getString("o.organizationName");
-            productCount = resultSet.getInt("productCount");
+            catalogProductCount = resultSet.getInt("catalogProductCount");
             organizationType = OrganizationType.resolve(resultSet.getString("o.organizationType")).getName();
-            active = resultSet.getBoolean("ic.active");
+            active = resultSet.getBoolean("inp.active");
 
             if (active) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
-                checked = 1;
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
-                checked = 0;
             }
             out.println("<row id='" + organizationId + "'>");
             out.println("<cell>");
@@ -105,9 +102,9 @@
             out.println(organizationType);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(productCount);
+            out.println(catalogProductCount);
             out.println("</cell>");
-            out.println("<cell>"+checked+"</cell>");
+            //out.println("<cell>"+checked+"</cell>");
             out.println("</row>");
         }
 

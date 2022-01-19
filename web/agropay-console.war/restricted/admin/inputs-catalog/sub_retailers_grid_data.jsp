@@ -9,7 +9,10 @@
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.OrganizationType" %>
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.sql.Statement" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -38,8 +41,9 @@
 
     connection = DatabaseConnector.getConnection();
     try {
-        String catalogQuery = " SELECT DISTINCT(o.organizationName), o.organizationId, o.organizationType, COUNT(inp.`productOwner`) AS catalogProductCount, inp.active  " +
+        String catalogQuery = " SELECT DISTINCT(o.organizationName), o.organizationId, o.organizationType, COUNT(inp.`productOwner`) AS registerProductCount, COUNT(ic.`inputCatalogId`) AS catalogProductCount,  inp.active  " +
                 " FROM organizations o,  inputs inp  " +
+                " LEFT JOIN  inputs_catalog ic   ON inp.`inputId` = ic.`inputId`  " +
                 " WHERE o.organizationId = inp.`productOwner` " +
                 " AND o.active = TRUE  " +
                 " GROUP BY organizationId  ";
@@ -72,9 +76,8 @@
         long organizationId;
         boolean active = false;
         double catalogPrice, unitPrice = 0;
-        int catalogProductCount;
+        int catalogProductCount,registerProductCount;
         double stockTotal = 0;
-        Timestamp creationTime = null;
         String contextPath = application.getContextPath();
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
@@ -83,10 +86,11 @@
             organizationId = resultSet.getLong("organizationId");
             distributor = resultSet.getString("o.organizationName");
             catalogProductCount = resultSet.getInt("catalogProductCount");
+            registerProductCount = resultSet.getInt("registerProductCount");
             organizationType = OrganizationType.resolve(resultSet.getString("o.organizationType")).getName();
             active = resultSet.getBoolean("inp.active");
 
-            if (active) {
+            if (catalogProductCount>0) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -102,9 +106,14 @@
             out.println(organizationType);
             out.println("</cell>");
             out.println("<cell>");
+            out.println(registerProductCount);
+            out.println("</cell>");
+            out.println("<cell>");
             out.println(catalogProductCount);
             out.println("</cell>");
-            //out.println("<cell>"+checked+"</cell>");
+            out.println("<cell>");
+            out.println(catalogProductCount);
+            out.println("</cell>");
             out.println("</row>");
         }
 

@@ -219,13 +219,13 @@
             dhxProductDetailsLayout.cells("a").setText("Retailers");
             dhxProductDistributorsGridView = dhxProductDetailsLayout.cells("a").attachGrid();
             dhxProductDistributorsGridView.preventIECaching(true);
-            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Type, Product Count");
+            dhxProductDistributorsGridView.setHeader("&nbsp;,Retailer,Type, Products,Catalog Products");
             dhxProductDistributorsGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/"/>");
             dhxProductDistributorsGridView.setSkin("dhx_skyblue");
-            dhxProductDistributorsGridView.setColTypes("img,ro,ro,ro");
-            dhxProductDistributorsGridView.setColSorting("na,str,str,str");
-            dhxProductDistributorsGridView.setInitWidths("20,300,120,120");
-            dhxProductDistributorsGridView.setColAlign("left,left,right,right");
+            dhxProductDistributorsGridView.setColTypes("img,ro,ro,ro,ro");
+            dhxProductDistributorsGridView.setColSorting("na,str,str,str,str");
+            dhxProductDistributorsGridView.setInitWidths("20,300,120,70,120");
+            dhxProductDistributorsGridView.setColAlign("left,left,right,right,right");
 
             dhxProductDistributorsGridView.init();
             dhxProductDistributorsGridView.attachEvent("onRowSelect", displayDistributorProducts);

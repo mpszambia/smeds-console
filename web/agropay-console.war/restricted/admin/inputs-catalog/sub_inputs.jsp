@@ -293,7 +293,7 @@
     }
 
     function displayProductDetails(id, ev, html){
-        displayInputCatalogDetails(id,null)
+        displayInputDetails(id,null)
     }
 
     function displayProductSales(productId){
@@ -335,7 +335,7 @@
         dhxInputsCatalogGridView.init();
         //dhxInputsCatalogGridView.attachEvent("onCheck", updateInputCatalogEntry);
         dhxInputsCatalogGridView.attachEvent("onCheck", loadInputCatalogAddForm);
-        dhxInputsCatalogGridView.attachEvent("onRowSelect", displayInputCatalogDetails);
+        dhxInputsCatalogGridView.attachEvent("onRowSelect", displayInputDetails);
 
     }
 
@@ -392,9 +392,9 @@
         dhxInputCatalogToolbar.setItemToolTip('searchText', 'Type in search value and hit enter');
         dhxInputCatalogToolbar.addSeparator("sep", 3);
 
-        dhxInputCatalogToolbar.addButton('btnCatalogAdd', 4, "Add To Catalog", "packages-new.png", "packages-new.png");
+        /*dhxInputCatalogToolbar.addButton('btnCatalogAdd', 4, "Add To Catalog", "packages-new.png", "packages-new.png");
         dhxInputCatalogToolbar.setItemToolTip('btnCatalogAdd', 'Add an input into the catalog');
-        dhxInputCatalogToolbar.addSeparator("sep", 5);
+        dhxInputCatalogToolbar.addSeparator("sep", 5);*/
 
         dhxInputCatalogToolbar.addButton('btnRefreshCatalog', 6, "Refresh", "refresh.png", "refresh.png");
         dhxInputCatalogToolbar.setItemToolTip('btnRefreshCatalog', 'Refresh the catalog');
@@ -704,8 +704,8 @@
         loadInputCatalogDataGrid(organizationId);
     }
 
-    function displayInputCatalogDetails(inputCatalogId,cellInd) {
-        dhxModuleLayout.cells("b").attachURL("<c:url value="displayInputCatalogProfile.jsp"/>?inputCatalogId=" + inputCatalogId);
+    function displayInputDetails(inputId, cellInd) {
+        dhxModuleLayout.cells("b").attachURL("<c:url value="displayInputCatalogProfile.jsp"/>?inputId=" + inputId);
     }
 
     function launchDHXProductEditWindow(w, h, resizable, title) {

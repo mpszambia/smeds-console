@@ -91,7 +91,7 @@
             resultSet.close();
         }
         //add order by
-        inputsQuery += " ORDER BY  inp.inputType DESC  ";
+        inputsQuery += " ORDER BY  inp.inputName ASC  ";
         //and limit statements
         inputsQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();

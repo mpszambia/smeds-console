@@ -35,7 +35,7 @@
 
     filter = request.getParameter("filterOn");
     filter = (filter != null) ? filter : "false";
-    filterOn = new Boolean(filter);
+    filterOn = Boolean.valueOf(filter);
 
     filterText = request.getParameter("filterText");
     filterText = (filterText != null) ? filterText : "";

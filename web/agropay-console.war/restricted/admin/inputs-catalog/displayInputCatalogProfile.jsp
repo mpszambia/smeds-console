@@ -1,6 +1,5 @@
 <%@ page import="com.ads.agropay.console.services.ConsoleApplicationCore" %>
 <%@ page import="com.ads.agropay.persistence.views.Input" %>
-<%@ page import="com.ads.agropay.persistence.views.InputCatalog" %>
 <%@ page contentType="text/html" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -12,12 +11,10 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        Long inputCatalogId = Long.valueOf(request.getParameter("inputCatalogId"));
-        InputCatalog inputCatalog = ConsoleApplicationCore.getInstance().getInputsResource().getInputCatalogById(inputCatalogId).getPayload();
-        Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(inputCatalog.getInputId()).getPayload();
+        Long inputId = Long.valueOf(request.getParameter("inputId"));
+        Input input = ConsoleApplicationCore.getInstance().getInputsResource().getById(inputId).getPayload();
         pageContext.setAttribute("input", input);
         session.setAttribute(Input.class.getName(), input);
-        session.setAttribute(InputCatalog.class.getName(), inputCatalog);
     %>
 
     <style>

@@ -10,16 +10,20 @@
 <%
     Input input = (Input) session.getAttribute(Input.class.getName());
     InputCatalog inputCatalog = (InputCatalog) session.getAttribute(InputCatalog.class.getName());
-    Organization inputSupplier = input.getAgroInputSupplier();
-    Organization distributor = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(inputCatalog.getDistributorId()).getPayload();
+    if(input.isInCatalog()) {
+        Organization inputSupplier = input.getAgroInputSupplier();
+        Organization distributor = ConsoleApplicationCore.getInstance().getOrganizationResource().getOrganizationById(inputCatalog.getDistributorId()).getPayload();
+        pageContext.setAttribute("inputCatalog", inputCatalog);
+        pageContext.setAttribute("inputSupplier", inputSupplier);
+        pageContext.setAttribute("distributor", distributor);
+        session.setAttribute("distributor", distributor);
+    }
     String persistenceURL = null;
     persistenceURL = ConsoleApplicationCore.getInstance().generateApplicationExternalAddress(request);
     pageContext.setAttribute("persistenceURL", persistenceURL);
     pageContext.setAttribute("input", input);
-    pageContext.setAttribute("inputCatalog", inputCatalog);
-    pageContext.setAttribute("inputSupplier", inputSupplier);
-    pageContext.setAttribute("distributor", distributor);
-    session.setAttribute("distributor", distributor);
+
+
 
 
 %>
@@ -164,29 +168,30 @@
                                 </td>
                                 <td>&nbsp;</td>
                             </tr>
-
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td valign="top" colspan="4">
-                                    <b>Catalog Distributor:</b>&nbsp; ${distributor.organizationName}
-                                </td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td valign="top" colspan="4">
-                                    <b>Distributor Price:</b>&nbsp;K<fmt:formatNumber
-                                        value="${inputCatalog.catalogPrice}" minFractionDigits="2"/>
-                                </td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td colspan="4"><a onclick="parent.launchDHXProductEditWindow(700, 450, 0, 'Edit ${input.inputName}');"
-                                       title="Edit ${input.inputName} details">
-                                    Edit ${input.inputName} Catalog Price</a></td>
-                                <td>&nbsp;</td>
-                            </tr>
+                            <c:if test="${input.inCatalog}">
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td valign="top" colspan="4">
+                                        <b>Catalog Distributor:</b>&nbsp; ${distributor.organizationName}
+                                    </td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td valign="top" colspan="4">
+                                        <b>Distributor Price:</b>&nbsp;K<fmt:formatNumber
+                                            value="${inputCatalog.catalogPrice}" minFractionDigits="2"/>
+                                    </td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td colspan="4"><a onclick="parent.launchDHXProductEditWindow(700, 450, 0, 'Edit ${input.inputName}');"
+                                                       title="Edit ${input.inputName} details">
+                                        Edit ${input.inputName} Catalog Price</a></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </c:if>
                         </table>
                     </td>
                     <td width="50%">

@@ -327,8 +327,8 @@
             dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
             dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
             dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
-            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
-            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
+            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,80,80");
+            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,right,right,right");
             dhxSchemeTransactionLineItemsDataGridView.init();
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
@@ -341,7 +341,7 @@
             dhxCreditTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
             dhxCreditTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
             dhxCreditTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
-            dhxCreditTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,120,120");
+            dhxCreditTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,80,80");
             dhxCreditTransactionLineItemsDataGridView.setColAlign("left,left,left,center,center,center");
             dhxCreditTransactionLineItemsDataGridView.init();
             dhxCreditTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
@@ -355,8 +355,8 @@
             grid.setSkin("dhx_skyblue");
             grid.setColTypes("img,ro,ro,ro,ro,ro");
             grid.setColSorting("na,str,str,str,int,int");
-            grid.setInitWidths("20,200,350,80,120,120");
-            grid.setColAlign("left,left,left,center,center,center");
+            grid.setInitWidths("20,200,350,80,80,80");
+            grid.setColAlign("left,left,left,center,left,left");
             grid.init();
             grid.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
             grid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
@@ -369,8 +369,8 @@
             grid.setSkin("dhx_skyblue");
             grid.setColTypes("img,ro,ro,ro,ro,ro");
             grid.setColSorting("na,str,str,str,int,int");
-            grid.setInitWidths("20,200,350,80,120,120");
-            grid.setColAlign("left,left,left,center,center,center");
+            grid.setInitWidths("20,200,350,80,80,80");
+            grid.setColAlign("left,left,left,center,left,left");
             grid.init();
             grid.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
             grid.attachEvent("onXLE", transactionLineItemDataLoadingEnded);

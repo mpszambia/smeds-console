@@ -135,7 +135,7 @@
             out.println(organizationName);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(quantity);
+            out.println(CurrencyFormatter.format(quantity,false));
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(unitPriceAtSale,true));

@@ -143,6 +143,10 @@
             out.println("<cell>");
             out.println(CurrencyFormatter.format(unitPriceAtSale*quantity,true));
             out.println("</cell>");
+            out.println("<cell>");
+            out.println(status.getReadableValue());
+            out.println("</cell>");
+            out.println("<cell>0</cell>");
             out.println("</row>");
         }
 

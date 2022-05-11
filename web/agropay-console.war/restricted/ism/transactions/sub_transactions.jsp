@@ -322,16 +322,44 @@
 
         function setupSchemeTransactionLineItemsGrid() {
             dhxSchemeTransactionLineItemsDataGridView.preventIECaching(true);
-            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Quantity,Unit Price,Total");
+            dhxSchemeTransactionLineItemsDataGridView.setHeader("&nbsp;,Product,Vendor,Qty,Unit Price,Total, Status,Confirmed");
             dhxSchemeTransactionLineItemsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeTransactionLineItemsDataGridView.setSkin("dhx_skyblue");
-            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro");
-            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int");
-            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,350,80,80,80");
-            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,right,right,right");
+            dhxSchemeTransactionLineItemsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ch");
+            dhxSchemeTransactionLineItemsDataGridView.setColSorting("na,str,str,str,int,int,str,str");
+            dhxSchemeTransactionLineItemsDataGridView.setInitWidths("20,200,280,60,80,80,100,60");
+            dhxSchemeTransactionLineItemsDataGridView.setColAlign("left,left,left,right,right,right,right,center");
             dhxSchemeTransactionLineItemsDataGridView.init();
+            dhxSchemeTransactionLineItemsDataGridView.attachEvent("onCheck", confirmRetailItemPurchase);
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLS", transactionLineItemDataLoadingStarted);
             dhxSchemeTransactionLineItemsDataGridView.attachEvent("onXLE", transactionLineItemDataLoadingEnded);
+        }
+
+        var createUrl = '<c:url value="../inputs/actions/actionCreateInputOrder.jsp"/>?lineItemId=';
+        function confirmRetailItemPurchase(rId,cInd,state){
+            var ajaxRequest = GetBrowserXMLHttpRequest();
+            var url = createUrl+rId;
+            // Create a function that will receive data sent from the server
+            ajaxRequest.onreadystatechange = function() {
+                if (ajaxRequest.readyState === 4) {
+                    dhxLayoutCenter.cells("a").progressOff();
+                    var response = ajaxRequest.responseText;
+                    response = response.trim();
+                    var resultList = response.split('|');
+                    if (resultList.length > 1) {
+                        var code = resultList[0];
+                        if (code === '0') {
+                            //loadVouchersGrid('');
+                        }else{
+                            //not successful with update, notify user
+                            alert(resultList[1]);
+                        }
+                    }
+                }
+            };
+
+            ajaxRequest.open("GET", url, true);
+            ajaxRequest.send(null);
         }
 
         function setupCreditTransactionLineItemsGrid() {

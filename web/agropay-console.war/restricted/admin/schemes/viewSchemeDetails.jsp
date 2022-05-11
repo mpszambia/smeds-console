@@ -145,9 +145,12 @@
         dhxTabbar.addTab(detailsTab, "Details", "90px");
         dhxTabbar.addTab(dashboardTab, "Dashboard", "90px");
 
-        if(${scheme.isInputPurchaseScheme() || scheme.isCreditScheme()}){
+        if(${scheme.isCreditScheme()}){
             dhxTabbar.addTab(inputsTab, "Inputs", "90px");
             dhxTabbar.addTab(creditTab, "Scheme Credit", "130px");
+        }
+        if(${scheme.isInputPurchaseScheme()}){
+            dhxTabbar.addTab(inputsTab, "Input Sales", "90px");
         }
         if(${scheme.isInputAllocationScheme()}){
             dhxTabbar.addTab(inputAllocationsTab, "Input Allocations", "120px");

@@ -36,7 +36,6 @@
     // define variables from incoming columnValuesArray
     Long stockMovementId = Long.valueOf(request.getParameter("stockMovementId"));
     StockMovement stockMovement = ConsoleApplicationCore.getInstance().getStockMovementResource().getStockMovementById(stockMovementId).getPayload();
-    session.setAttribute(StockMovement.class.getName(),stockMovement);
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";
@@ -124,7 +123,13 @@
             out.println(loadOrderNumber);
             out.println("</cell>");
             out.println("<cell>");
-            out.println(stockMovementNumber);
+            out.println(stockMovement.getCommodity().getCommodityName());
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(stockMovement.getOrigin().getLocationName());
+            out.println("</cell>");
+            out.println("<cell>");
+            out.println(stockMovement.getDestination().getLocationName());
             out.println("</cell>");
             out.println("<cell>");
             out.println(CurrencyFormatter.format(volumeToLoad)+" "+uom);

@@ -7,15 +7,9 @@
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.*" %>
 <%@ page import="org.joda.time.DateTime" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
 
@@ -27,7 +21,10 @@
 
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement inputStatement = null;
+    PreparedStatement commodityStatement = null;
     ResultSet resultSet = null;
+    ResultSet productResultSet = null;
 
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     // define variables from incoming columnValuesArray
@@ -44,19 +41,26 @@
     String status = null;
     connection = DatabaseConnector.getConnection();
     try {
+
+        String inputNameQuery = "SELECT inputName as product FROM inputs inp WHERE inp.inputId = ?";
+        String commodityNameQuery = "SELECT commodityName as product FROM commodities cm WHERE cm.commodityId = ?";
+        inputStatement = connection.prepareStatement(inputNameQuery);
+        commodityStatement = connection.prepareStatement(commodityNameQuery);
+
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transfersQuery =
                 "SELECT t.stockMovementId, t.stockMovementNumber,t.stockMovementType, t.stockMovementStatus, t.qty,t.uom, " +
-                        " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
-                " FROM stock_movements t, locations lf, locations lt " +
-                " WHERE lf.locationId = t.originId " +
-                " AND t.organizationId = " +currentUser.getOrganizationId()+
-                " AND  t.dualControlStatus IN ('" + DualControlStatus.AUTHORIZATION_GRANTED.getStatus()+"','"+DualControlStatus.PROCESSED.getStatus()+"')"+
-                " AND lt.locationId = t.destinationId  ";
+                        " t.productType, t.inputId, t.commodityId, lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
+                        " FROM stock_movements t, locations lf, locations lt " +
+                        " WHERE lf.locationId = t.originId " +
+                        " AND t.organizationId = " +currentUser.getOrganizationId()+
+                        " AND  t.dualControlStatus IN ('" + DualControlStatus.AUTHORIZATION_GRANTED.getStatus()+"','"+DualControlStatus.PROCESSED.getStatus()+"')"+
+                        " AND lt.locationId = t.destinationId  ";
         String userConstraint = "";
         transfersQuery += userConstraint;
 
         //the count query should match the where clause above for discrimination only
+
         String sqlCount = "SELECT COUNT(*) as cnt FROM ("+transfersQuery+") as tbl";
         // sqlCount += userConstraint;
 
@@ -79,11 +83,12 @@
         }
         //add order by
         transfersQuery += " ORDER BY stockMovementId DESC  ";
+
         //and limit statements
         transfersQuery += " LIMIT " + posStart + "," + count;
         statement = connection.createStatement();
         resultSet = statement.executeQuery(transfersQuery);
-        long stockMovementId;
+        long stockMovementId,commodityId,inputId;
         int number = Integer.parseInt(posStart)+1;
         int qty;
         String uom;
@@ -91,13 +96,37 @@
         DateTime date;
         String contextPath = application.getContextPath();
         DualControlStatus dualControlStatus = null;
+        String product = "Product";
         StockMovementType stockMovementType = null;
         StockMovementStatus currentStatus = null;
+        ProductType productType = null;
         Boolean active = false;
         String img = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             stockMovementId = resultSet.getLong("stockMovementId");
+
+            productType = ProductType.resolve(resultSet.getString("productType"));
+            if(productType==ProductType.INPUT) {
+                inputId = resultSet.getLong("inputId");
+                inputStatement.setLong(1,inputId);
+                productResultSet = inputStatement.executeQuery();
+                while(productResultSet.next()){
+                    product = productResultSet.getString("product");
+                }
+            }else  if(productType==ProductType.COMMODITY) {
+                commodityId = resultSet.getLong("commodityId");
+                commodityStatement.setLong(1,commodityId);
+                productResultSet = commodityStatement.executeQuery();
+                while(productResultSet.next()){
+                    product = productResultSet.getString("product");
+                }
+            }
+            if(productResultSet!=null){
+                productResultSet.close();
+            }
+
+
             stockMovementNumber = resultSet.getString("stockMovementNumber");
             dualControlStatus = DualControlStatus.resolve(resultSet.getString("dualControlStatus"));
             stockMovementType = StockMovementType.resolve(resultSet.getString("stockMovementType"));
@@ -108,7 +137,7 @@
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
             currentStatus = StockMovementStatus.resolve(status);
-            if (currentStatus==StockMovementStatus.DELIVERED) {
+            if (currentStatus==StockMovementStatus.DELIVERED || currentStatus==StockMovementStatus.FULFILLED ) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
             } else {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/red.gif";
@@ -118,9 +147,15 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(stockMovementNumber);
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(product);
+            out.println("</cell>");
+
             out.println("<cell>");
             out.println(stockMovementType.getReadableValue());
             out.println("</cell>");
@@ -136,9 +171,9 @@
             out.println("<cell>");
             out.println(currentStatus.getReadableValue());
             out.println("</cell>");
-            out.println("<cell>");
+           /* out.println("<cell>");
             out.println(dualControlStatus.getReadableValue());
-            out.println("</cell>");
+            out.println("</cell>");*/
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));
             out.println("</cell>");
@@ -156,6 +191,10 @@
                 resultSet.close();
             if (statement != null)
                 statement.close();
+            if(inputStatement!=null)
+                inputStatement.close();
+            if(commodityStatement!=null)
+                commodityStatement.close();
             if (connection != null)
                 connection.close();
 

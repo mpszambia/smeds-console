@@ -110,12 +110,12 @@
         var qString;
         qString = stockMovementsDataUrl;
         dhxStockMovementDataGridView.preventIECaching(true);
-        dhxStockMovementDataGridView.setHeader("&nbsp;,StockMovement#,Type,Volume,Origin,Destination,Status,Workflow,Request Date");
+        dhxStockMovementDataGridView.setHeader("&nbsp;,StockMovement#,Commodity,Type,Volume,Origin,Destination,Status,Request Date");
         dhxStockMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxStockMovementDataGridView.setSkin("dhx_skyblue");
         dhxStockMovementDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxStockMovementDataGridView.setColSorting("na,str,str,str,str,str,str,str,date");
-        dhxStockMovementDataGridView.setInitWidths("20,100,120,70,150,150,100.80,*");
+        dhxStockMovementDataGridView.setInitWidths("20,120,100,120,70,150,150,80,*");
         dhxStockMovementDataGridView.setColAlign("left");
         dhxStockMovementDataGridView.enableMultiline(true);
         dhxStockMovementDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
@@ -137,13 +137,14 @@
     function setupStockMovementLoadingOrdersGrid() {
         var qString;
         dhxLoadingOrdersDataGridView.preventIECaching(true);
-        dhxLoadingOrdersDataGridView.setHeader("&nbsp;,Loading Order#,StockMovement,Volume,Status, Request Date");
+
+        dhxLoadingOrdersDataGridView.setHeader("&nbsp;,Loading Order#,Commodity,Origin, Destination,Volume,Status, Request Date");
         dhxLoadingOrdersDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxLoadingOrdersDataGridView.setSkin("dhx_skyblue");
-        dhxLoadingOrdersDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-        dhxLoadingOrdersDataGridView.setColSorting("na,str,str,str,str,date");
-        dhxLoadingOrdersDataGridView.setInitWidths("20,150,150,60,100,*");
-        dhxLoadingOrdersDataGridView.setColAlign("left,left,left,right,center,left,left");
+        dhxLoadingOrdersDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro");
+        dhxLoadingOrdersDataGridView.setColSorting("na,str,str,str,str,str,str,str,date");
+        dhxLoadingOrdersDataGridView.setInitWidths("20,100,150,150,150,80,100,100,*");
+        dhxLoadingOrdersDataGridView.setColAlign("left,left,left,left,left,left,left");
         dhxLoadingOrdersDataGridView.enableMultiline(true);
         dhxLoadingOrdersDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxLoadingOrdersDataGridView.setPagingSkin("bricks");
@@ -168,10 +169,10 @@
         stateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         toolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -191,12 +192,12 @@
         toolbar.addButton('btnRefresh', 6, "Refresh", "refresh.png", "refresh.png");
         toolbar.setItemToolTip('btnRefresh', 'Refresh the inbox');
 
-     /*
-        toolbar.addSeparator("sep", 7);
-        toolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
-                "label_shipment-add.png");
-        toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
-*/
+        /*
+           toolbar.addSeparator("sep", 7);
+           toolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
+                   "label_shipment-add.png");
+           toolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
+   */
         toolbar.addSeparator("sep3", 9);
         toolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_close.gif");
         toolbar.setItemToolTip('btnClose', 'Close');
@@ -217,10 +218,10 @@
         loadingOrderStateMap["FULFILLED"] = "Fulfilled";
 
         var opts = new Array(
-                new Array('*', 'obj', 'ALL'),
-                new Array('PENDING', 'obj', 'Pending'),
-                new Array('COMMITTED', 'obj', 'Committed'),
-                new Array('FULFILLED', 'obj', 'Fulfilled')
+            new Array('*', 'obj', 'ALL'),
+            new Array('PENDING', 'obj', 'Pending'),
+            new Array('COMMITTED', 'obj', 'Committed'),
+            new Array('FULFILLED', 'obj', 'Fulfilled')
         );
 
         dhxLoadingOrderToolbar.setIconsPath("<c:url value="/images/icons/"/>");
@@ -238,20 +239,20 @@
 
         dhxLoadingOrderToolbar.addSeparator("sep", 5);
 
-       /* dhxLoadingOrderToolbar.addButton('btnNew', 6, "Create New", "add_button.png", "add_button_off.png");
-        dhxLoadingOrderToolbar.setItemToolTip('btnNew', 'Create new loading order');
+        /* dhxLoadingOrderToolbar.addButton('btnNew', 6, "Create New", "add_button.png", "add_button_off.png");
+         dhxLoadingOrderToolbar.setItemToolTip('btnNew', 'Create new loading order');
 
-        dhxLoadingOrderToolbar.addSeparator("sep", 7);*/
+         dhxLoadingOrderToolbar.addSeparator("sep", 7);*/
 
         dhxLoadingOrderToolbar.addButton('btnRefreshLoadingOrderGrid', 6, "Refresh", "refresh.png", "refresh.png");
         dhxLoadingOrderToolbar.setItemToolTip('btnRefreshLoadingOrderGrid', 'Refresh loading orders');
 
-     /*
-        dhxLoadingOrderToolbar.addSeparator("sep", 7);
-        dhxLoadingOrderToolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
-                "label_shipment-add.png");
-        dhxLoadingOrderToolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
-*/
+        /*
+           dhxLoadingOrderToolbar.addSeparator("sep", 7);
+           dhxLoadingOrderToolbar.addButton('btnCreateTransfer', 8, "&nbsp;Create New Transfer", "label_shipment-add.png",
+                   "label_shipment-add.png");
+           dhxLoadingOrderToolbar.setItemToolTip('btnCreateTransfer', 'Create a Transfer Request');
+   */
         dhxLoadingOrderToolbar.addSeparator("sep3", 9);
         dhxLoadingOrderToolbar.addButton('btnClose', 10, "Close", "button_close.gif", "button_close.gif");
         dhxLoadingOrderToolbar.setItemToolTip('btnClose', 'Close');

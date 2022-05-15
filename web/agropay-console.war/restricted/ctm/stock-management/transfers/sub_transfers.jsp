@@ -106,7 +106,7 @@
         var qString;
         qString = dataUrl;
         dhxStockMovementDataGridView.preventIECaching(true);
-        dhxStockMovementDataGridView.setHeader("Gen Lo?,&nbsp;,StockMovement#,Type,Volume,Origin,Destination,Status,Workflow,Request Date");
+        dhxStockMovementDataGridView.setHeader("Gen Lo?,&nbsp;,StockMovement#,Commodity,Type,Volume,Origin,Destination,Status,Request Date");
         dhxStockMovementDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxStockMovementDataGridView.setSkin("dhx_skyblue");
         dhxStockMovementDataGridView.setColTypes("img,img,ro,ro,ro,ro,ro,ro,ro,ro");

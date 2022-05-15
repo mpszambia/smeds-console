@@ -24,11 +24,14 @@
     pageContext.setAttribute("formattedRequestDate", dateFormat.format(transferDate.toDate()));
     pageContext.setAttribute("formattedAuthorizationDate", dateFormat.format(authorizationDate.toDate()));
     pageContext.setAttribute("stockMovementNumber", stockMovementNumber);
+
     pageContext.setAttribute("stockMovement", stockMovement);
     pageContext.setAttribute("reviewApproved", DualControlStatus.APPROVAL_GRANTED);
     pageContext.setAttribute("reviewRejected", DualControlStatus.APPROVAL_DENIED);
     pageContext.setAttribute("approvalGranted", DualControlStatus.AUTHORIZATION_GRANTED);
     pageContext.setAttribute("approvalDenied", DualControlStatus.AUTHORIZATION_DENIED);
+
+    session.setAttribute(StockMovement.class.getName(), stockMovement);
 
 
 %>

@@ -114,9 +114,7 @@
             out.println("<cell>");
             out.println(loadOrderNumber);
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(stockMovementNumber);
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(CurrencyFormatter.format(volumeToLoad));
             out.println("</cell>");

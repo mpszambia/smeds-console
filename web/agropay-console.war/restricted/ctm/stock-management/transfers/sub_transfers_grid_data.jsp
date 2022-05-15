@@ -7,16 +7,10 @@
 --%>
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
 <%@ page import="com.ads.agropay.persistence.security.views.User" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.DualControlStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.ServicesTypeUOM" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
-<%@ page import="com.ads.agropay.persistence.views.enums.StockMovementType" %>
+<%@ page import="com.ads.agropay.persistence.views.enums.*" %>
 <%@ page import="org.hibernate.Session" %>
 <%@ page import="org.joda.time.DateTime" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
-<%@ page import="java.sql.Statement" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 
@@ -30,10 +24,17 @@
     Session hbmSession = null;
     Connection connection = null;
     Statement statement = null;
+    PreparedStatement inputStatement = null;
+    PreparedStatement commodityStatement = null;
     ResultSet resultSet = null;
+    ResultSet productResultSet = null;
+
+
+    long commodityId,inputId;
     User currentUser = (User) session.getAttribute(User.SessionAttributeName);
     NumberFormat numberFormat = NumberFormat.getNumberInstance();
-
+    ProductType productType = null;
+    String product = "Product";
     // define variables from incoming columnValuesArray
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
@@ -48,10 +49,18 @@
     String status = null;
     connection = DatabaseConnector.getConnection();
     try {
+
+        String inputNameQuery = "SELECT inputName as product FROM inputs inp WHERE inp.inputId = ?";
+        String commodityNameQuery = "SELECT commodityName as product FROM commodities cm WHERE cm.commodityId = ?";
+        inputStatement = connection.prepareStatement(inputNameQuery);
+        commodityStatement = connection.prepareStatement(commodityNameQuery);
+
+
+
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
         String transfersQuery =
                 "SELECT stockMovementId, stockMovementNumber,t.requiresLoadingOrder, stockMovementType, stockMovementStatus, qty,uom, " +
-                        " lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
+                        " t.productType, t.inputId, t.commodityId, lf.locationName as transferFrom, lt.locationName as transferTo, t.creationTime, t.dualControlStatus " +
                         " FROM stock_movements t, locations lf, locations lt " +
                         " WHERE lf.locationId = t.originId " +
                         " AND t.organizationId = " +currentUser.getOrganizationId()+
@@ -114,6 +123,28 @@
             status = resultSet.getString("stockMovementStatus");
             date = new DateTime(resultSet.getTimestamp("creationTime"));
             currentStatus = StockMovementStatus.resolve(status);
+
+
+            productType = ProductType.resolve(resultSet.getString("productType"));
+            if(productType==ProductType.INPUT) {
+                inputId = resultSet.getLong("inputId");
+                inputStatement.setLong(1,inputId);
+                productResultSet = inputStatement.executeQuery();
+                while(productResultSet.next()){
+                    product = productResultSet.getString("product");
+                }
+            }else  if(productType==ProductType.COMMODITY) {
+                commodityId = resultSet.getLong("commodityId");
+                commodityStatement.setLong(1,commodityId);
+                productResultSet = commodityStatement.executeQuery();
+                while(productResultSet.next()){
+                    product = productResultSet.getString("product");
+                }
+            }
+            if(productResultSet!=null){
+                productResultSet.close();
+            }
+
             if (currentStatus==StockMovementStatus.DELIVERED ||
                     currentStatus==StockMovementStatus.FULFILLED) {
                 img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
@@ -134,27 +165,35 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(stockMovementNumber);
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(product);
+            out.println("</cell>");
+
             out.println("<cell>");
             out.println(stockMovementType.getReadableValue());
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(numberFormat.format(qty)+" "+uom);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(transferFrom);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(transferTo);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(currentStatus.getReadableValue());
             out.println("</cell>");
-            out.println("<cell>");
-            out.println(dualControlStatus.getReadableValue());
-            out.println("</cell>");
+
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));
             out.println("</cell>");
@@ -172,6 +211,10 @@
                 resultSet.close();
             if (statement != null)
                 statement.close();
+            if(inputStatement!=null)
+                inputStatement.close();
+            if(commodityStatement!=null)
+                commodityStatement.close();
             if (connection != null)
                 connection.close();
 

@@ -31,7 +31,7 @@
     PreparedStatement customerPreparedStatement = null;
     PreparedStatement beneficiaryPreparedStatement = null;
     ResultSet customerResultSet = null;
-    String customerQuery = "Select firstName,lastName from store_customers_xref where customerId = ? ";
+    String customerQuery = "Select * from store_customers_xref where customerId = ? ";
     String beneficiaryQuery = "Select firstName,lastName,nrc from beneficiaries where beneficiaryId = ? ";
     ResultSet resultSet = null;
     ResultSet expenditureResultSet = null;

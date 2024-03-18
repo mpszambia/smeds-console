@@ -8,6 +8,7 @@
 
 
 <%@ page import="com.ads.agropay.console.services.DatabaseConnector" %>
+<%@ page import="com.ads.agropay.persistence.views.StockMovement" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.StockMovementStatus" %>
 <%@ page import="com.mps.util.CurrencyFormatter" %>
 <%@ page import="org.hibernate.Session" %>
@@ -41,6 +42,8 @@
         count = "100";
     }
     Long stockMovementId = Long.valueOf(request.getParameter("stockMovementId"));
+    StockMovement stockMovement = (StockMovement) session.getAttribute(StockMovement.class.getName());
+
     String deliveryType = null;
     connection = DatabaseConnector.getConnection();
     try {
@@ -92,11 +95,14 @@
         Boolean active = false;
         StockMovementStatus stockMovementStatus = null;
         String img = null;
+        String source = null;
+        String destination = null;
         out.println("<rows total_count='" + totalCount + "' pos='" + posStart + "'>");
         while (resultSet.next()) {
             loadOrderId = resultSet.getLong("loadOrderId");
             loadOrderNumber = resultSet.getString("loadOrderNumber");
-            stockMovementNumber = resultSet.getString("stockMovementNumber");
+            source = resultSet.getString("source");
+            destination = resultSet.getString("destination");
             loadingOrderStatus = resultSet.getString("loadingOrderStatus");
             stockMovementStatus = StockMovementStatus.resolve(loadingOrderStatus);
             volumeToLoad = resultSet.getLong("volumeToLoad");
@@ -111,16 +117,31 @@
             out.println("<cell>");
             out.println(img);
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(loadOrderNumber);
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(CurrencyFormatter.format(volumeToLoad));
+            out.println(stockMovement.getCommodity().getCommodityName());
             out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(CurrencyFormatter.format(volumeToLoad)+" "+stockMovement.getUom().getAbbreviation());
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(source);
+            out.println("</cell>");
+
+            out.println("<cell>");
+            out.println(destination);
+            out.println("</cell>");
+
             out.println("<cell>");
             out.println(stockMovementStatus.toString());
             out.println("</cell>");
+
             out.println("<cell>");
             out.println(dateFormat.format(date.toDate()));
             out.println("</cell>");

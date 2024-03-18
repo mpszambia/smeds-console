@@ -70,7 +70,7 @@
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro");
-            dhxDataGridView.setInitWidths("20,250,40,70");
+            dhxDataGridView.setInitWidths("20,250,50,*");
             dhxDataGridView.setColAlign("left,left,right,right");
             dhxDataGridView.setColSorting("str,str,str,str");
             dhxDataGridView.enablePaging(true, recordsPerPage, pagesToDisplay, "pagingArea", true, "infoArea");

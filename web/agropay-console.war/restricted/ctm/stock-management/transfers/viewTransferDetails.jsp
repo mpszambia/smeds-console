@@ -13,6 +13,8 @@
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
     Long stockMovementId = Long.parseLong(request.getParameter("stockMovementId"));
     StockMovement stockMovement = ConsoleApplicationCore.getInstance().getStockMovementResource().getStockMovementById(stockMovementId).getPayload();
+    session.setAttribute(StockMovement.class.getName(),stockMovement);
+
     String stockMovementNumber = stockMovement.getStockMovementNumber();
     DateTime transferDate, authorizationDate;
     Timestamp creationTime = stockMovement.getCreationTime();
@@ -124,13 +126,13 @@
             qString = dataUrl;
             dhxDataGridView = new dhtmlXGridObject('gridbox');
             dhxDataGridView.preventIECaching(true);
-            dhxDataGridView.setHeader("&nbsp;,Loading Order#,StockMovement,Volume,Status, Generated On");
+            dhxDataGridView.setHeader("&nbsp;,Loading Order#,Product,Volume,From,To,Status,Date");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
-            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro");
-            dhxDataGridView.setColSorting("na,str,str,str,str,date");
+            dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro");
+            dhxDataGridView.setColSorting("na,str,str,str,str,str,str,date");
             dhxDataGridView.setInitWidths("20,150,150,70,100,*");
-            dhxDataGridView.setColAlign("left,left,left,center,left");
+            dhxDataGridView.setColAlign("left,left,left,left,left");
             dhxDataGridView.enableMultiline(true);
             dhxDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
             dhxDataGridView.setPagingSkin("bricks");

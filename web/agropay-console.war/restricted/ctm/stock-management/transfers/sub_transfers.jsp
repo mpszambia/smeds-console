@@ -111,7 +111,7 @@
         dhxStockMovementDataGridView.setSkin("dhx_skyblue");
         dhxStockMovementDataGridView.setColTypes("img,img,ro,ro,ro,ro,ro,ro,ro,ro");
         dhxStockMovementDataGridView.setColSorting("na,na,str,str,str,str,str,str,str,date");
-        dhxStockMovementDataGridView.setInitWidths("65,20,100,120,70,150,150,100,80,*");
+        dhxStockMovementDataGridView.setInitWidths("65,20,100,120,70,90,150,100,120,*");
         dhxStockMovementDataGridView.setColAlign("center,center,left,left,left,left,left,left,left,left");
         dhxStockMovementDataGridView.enablePaging(true, displayRows, brickCount, "pagingArea", true, "infoArea");
         dhxStockMovementDataGridView.setPagingSkin("bricks");

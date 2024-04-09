@@ -41,7 +41,7 @@
     if (count == null) {
         count = "100";
     }
-    Long stockMovementId = Long.valueOf(request.getParameter("stockMovementId"));
+    long stockMovementId = Long.valueOf(request.getParameter("stockMovementId"));
     StockMovement stockMovement = (StockMovement) session.getAttribute(StockMovement.class.getName());
 
     String deliveryType = null;
@@ -65,7 +65,7 @@
 
         String fieldValue = request.getParameter("searchField");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-        if (!fieldValue.equals("")) {
+        if (!fieldValue.isEmpty()) {
             String fieldConstraint = " WHERE stockMovementNumber like '%" + fieldValue + "%' ";
             ordersQuery += fieldConstraint;
             sqlCount += fieldConstraint;

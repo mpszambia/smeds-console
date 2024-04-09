@@ -37,7 +37,7 @@
     }
     connection = DatabaseConnector.getConnection();
     try {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/YYYY HH:mm");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm");
         String cardCountQuery = "SELECT count(bc.cardId) as cardCount from beneficiary_cards bc where bc.beneficiaryId = ? ";
         String farmersQuery = "SELECT b.beneficiaryId, firstName, b.bankAccountReferenceId, IFNULL(o.organizationName,l.locationName) as groupOrganization,  " +
                 " lastName,gender, NRC, phoneNumber, t.townName AS town, b.active,b.creationTime,IFNULL(b.registrationDate,b.creationTime) as registrationDate, l.locationName " +
@@ -46,7 +46,7 @@
                 " LEFT JOIN locations l ON l.locationId = b.registrationLocationId " +
                 " left join beneficiary_organizations bo on b.beneficiaryId = bo.beneficiaryId " +
                 " left join organizations o on bo.organizationId = o.organizationId " +
-                " LEFT JOIN towns t ON  t.townId  = b.town ";
+                " LEFT JOIN towns t ON  t.townName  = b.town ";
 
 
         String userConstraint = "";
@@ -71,7 +71,7 @@
             resultSet.close();
         }
         //add order by
-        farmersQuery += " GROUP BY beneficiaryId  ";
+        //farmersQuery += " GROUP BY beneficiaryId  ";
         farmersQuery += " ORDER BY beneficiaryId DESC  ";
         //and limit statements
         farmersQuery += " LIMIT " + posStart + "," + count;

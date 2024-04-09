@@ -44,7 +44,7 @@
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
         String purchasesQuery = null;
-        if(schemeId!=null && schemeId.length()>0) {
+        if(schemeId!=null && !schemeId.isEmpty()) {
             purchasesQuery =
                     "select purchaseId,commodityPurchaseType,o.organizationName, purchaseNumber,cp.uom,cp.dailyPurchaseTotal,cp.cyclePurchaseTotal, purchaseStatus, c.commodityName, qtyReceived, l.locationName,d.districtName, b.NRC, concat(b.firstName,' ',b.lastName) as beneficiaryName,cp.inspectionDate, cp.creationTime " +
                             " FROM commodity_purchases cp, commodities c, locations l, beneficiaries b,towns t, districts d, organizations o " +
@@ -141,7 +141,10 @@
             out.println("</cell>");
 
             out.println("<cell>");
-            out.println(satellite.substring(0, 15)+"...");
+            if(satellite.length()>15) {
+                satellite = satellite.substring(0, 15) + "...";
+            }
+            out.println(satellite);
             out.println("</cell>");
 
             out.println("<cell>");

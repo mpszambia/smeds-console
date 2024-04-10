@@ -137,11 +137,11 @@
         dhxCommodityPurchasesGrid.preventIECaching(true);
         dhxCommodityPurchasesGrid.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
         dhxCommodityPurchasesGrid.setSkin("dhx_skyblue");
-        dhxCommodityPurchasesGrid.setHeader("&nbsp;,Purchase #,Farmer,Qty,Location,District,Date");
+        dhxCommodityPurchasesGrid.setHeader("&nbsp;,Purchase #,Farmer,Qty,Location,District,Date & Time");
         dhxCommodityPurchasesGrid.setColTypes("img,ro,ro,ro,ro,ro,ro");
         dhxCommodityPurchasesGrid.setColSorting("na,str,str,int,str,str,str");
-        dhxCommodityPurchasesGrid.setInitWidths("20,100,130,80,120,110,80");
-        dhxCommodityPurchasesGrid.setColAlign("left,left,right,right,right,right,left");
+        dhxCommodityPurchasesGrid.setInitWidths("20,130,130,80,120,110,150");
+        dhxCommodityPurchasesGrid.setColAlign("left,left,left,right,left,left,left");
         dhxCommodityPurchasesGrid.enableMultiline(true);
         dhxCommodityPurchasesGrid.init();
         dhxCommodityPurchasesGrid.attachEvent("onXLS", childProgressOn);

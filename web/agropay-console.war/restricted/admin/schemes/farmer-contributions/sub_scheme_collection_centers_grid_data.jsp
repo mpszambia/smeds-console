@@ -45,11 +45,6 @@
         String contributionsQuery = "";
         int checked = 0;
         checked = 1;
-     /*   contributionsQuery = "SELECT DISTINCT(slc.terminalIMEI),s.schemeName,slc.`locationId`,l.`townId`, l.`locationName`, COUNT(slc.`contributionId`) AS submissions, SUM(slc.amount) as amount " +
-                " FROM scheme_loan_contributions slc " +
-                " LEFT JOIN terminals t ON t.`imei` = slc.`terminalIMEI`  " +
-                " LEFT JOIN schemes s ON s.`schemeId` = slc.`schemeId`  " +
-                " LEFT JOIN locations l ON l.`locationId` = t.`locationId` ";*/
 
         contributionsQuery = "SELECT DISTINCT(sl.`locationId`),s.schemeName, IFNULL(slc.`terminalIMEI`,'-') AS terminalIMEI, l.`locationName`,l.`townId`,COUNT(slc.`contributionId`) AS submissions, IFNULL(SUM(slc.amount),0) AS amount  " +
                 " FROM scheme_locations sl " +

@@ -42,7 +42,7 @@
     connection = DatabaseConnector.getConnection();
     try {
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy, HH:mm");
         String purchasesQuery = null;
         if(schemeId!=null && !schemeId.isEmpty()) {
             purchasesQuery =

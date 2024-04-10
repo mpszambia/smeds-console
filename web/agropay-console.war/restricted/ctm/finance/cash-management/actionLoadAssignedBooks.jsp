@@ -32,7 +32,7 @@
                 "JOIN transfer_receipts tr ON tr.bookSerialNumber = ba.bookSerialNumber " +
                 "JOIN receipt_books b ON b.serialNumber = tr.bookSerialNumber " +
                 "WHERE ba.active = true and b.open = true AND ba.agentId = " + agentId +
-                " GROUP BY ba.bookSerialNumber;";
+                " GROUP BY ba.assignmentId,ba.bookSerialNumber,b.startPage,b.endPage";
 
         // Execute the query
         statement = connection.createStatement();

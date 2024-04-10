@@ -170,7 +170,7 @@
         setUpDashboardTab(dashboardTab,dhxTabbar);
 
         if(${scheme.isInputPurchaseScheme() || scheme.isCreditScheme() }) {
-            setUpInputsTab(inputsTab, dhxTabbar);
+            setUpSellingInputsTab(inputsTab, dhxTabbar);
             setUpCardCreditTab(creditTab, dhxTabbar);
         }
         if(${scheme.isInputAllocationScheme()}) {
@@ -323,11 +323,13 @@
 
     }
 
-    function setUpInputsTab(name,tabbar) {
-        dhxPurchasingTab = tabbar.cells(name).attachLayout("1C");
-        purchasingCell = dhxPurchasingTab.cells('a');
-        purchasingCell.hideHeader();
-        purchasingCell.attachURL("<c:url value="inputs/sub_scheme_inputs.jsp"/>");
+    var dhxSellingInputsTab;
+    var dhxSellingInputsCell;
+    function setUpSellingInputsTab(name, tabbar) {
+        dhxSellingInputsTab = tabbar.cells(name).attachLayout("1C");
+        dhxSellingInputsCell = dhxSellingInputsTab.cells('a');
+        dhxSellingInputsCell.hideHeader();
+        dhxSellingInputsCell.attachURL("<c:url value="input-sales/sub_selling_inputs.jsp"/>");
     }
 
     function setUpCardCreditTab(name,tabbar) {

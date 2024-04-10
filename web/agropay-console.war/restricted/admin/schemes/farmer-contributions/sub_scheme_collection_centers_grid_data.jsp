@@ -68,7 +68,7 @@
 
         String fieldValue = request.getParameter("searchValue");
         fieldValue = (fieldValue != null) ? fieldValue.trim() : "";
-        if (!fieldValue.equals("")) {
+        if (!fieldValue.isEmpty()) {
             String fieldConstraint = " AND ( l.locationName like '%"+fieldValue+"%' OR slc.terminalIMEI like '%" + fieldValue + "%' )";
             contributionsQuery += fieldConstraint;
         }

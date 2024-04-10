@@ -156,7 +156,7 @@
     function displayCommodityPriceDialog(commodityId,cInd,state){
         if(state) {
             var url = '<c:url value="capture_scheme_commodity_price.jsp"/>?commodityId=' + commodityId + '&state=' + state;
-            launchDHXWindow(400, 150, url, 0, 'Enter Scheme Commodity Price');
+            launchDHXWindow(550, 225, url, 0, 'Enter Scheme Commodity Price');
         }else{
             handleCommodityRegistrationOnScheme(commodityId,cInd,state,0);
         }

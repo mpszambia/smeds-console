@@ -48,7 +48,7 @@
 
 			toolbar.setIconsPath("<c:url value="/images/icons/" />");
 			toolbar.addButton('btnSave', 0, "Save", "data_disk.gif", null);
-			toolbar.setItemToolTip('btnSave', 'Save new password');
+			toolbar.setItemToolTip('btnSave', 'Save commodity price');
 			toolbar.addSeparator("sep", 1);
 			toolbar.addButton('btnCancel', 2, "Close", "button_close.gif", null);
 			toolbar.setItemToolTip('btnCancel', 'Close dialog');

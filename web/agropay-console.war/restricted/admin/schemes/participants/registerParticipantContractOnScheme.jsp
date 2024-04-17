@@ -36,7 +36,7 @@
 
 
         function registerContractOnScheme(contractId) {
-
+            moduleProgressOn();
             var url = "<c:url value="../actions/actionRegisterContractOnScheme.jsp"/>?schemeId=${param.schemeId}&contractId=" + contractId + "&state=true";
             var ajaxRequest = GetBrowserXMLHttpRequest();
             // Create a function that will receive data sent from the server
@@ -50,6 +50,7 @@
                         if (code === '0') {
                             //update successful, refresh satellite grid
                             parent.refreshPartners();
+                            moduleProgressOff();
                             parent.closeWindow();
                         } else {
                             //not successful with update, notify user
@@ -60,6 +61,16 @@
             };
             ajaxRequest.open("GET", url, true);
             ajaxRequest.send(null);
+        }
+
+        function moduleProgressOn() {
+            //parent is sub_confirmations.jsp
+            parent.moduleProgressOn();
+        }
+
+        function moduleProgressOff() {
+            //parent is sub_confirmations.jsp
+            parent.moduleProgressOff();
         }
 
         function setupToolBar(toolbar) {
@@ -84,6 +95,7 @@
         }
 
         function loadOrganizationsTypesWithContracts(organizationType) {
+            moduleProgressOn();
             //save this field
             var organizationIdField = document.getElementById("organizationId");
             var roleTypeField = document.getElementById("roleType");
@@ -122,6 +134,7 @@
                         } else {
                             //not successful with update, notify user
                         }
+                        moduleProgressOff();
                     }
 
                 }
@@ -132,7 +145,7 @@
         }
 
         function loadOrganizationContracts(providerId) {
-
+            moduleProgressOn();
             //save this field
             var contractIdField = document.getElementById("contractId");
             removeOptions(contractIdField);
@@ -169,6 +182,7 @@
                         } else {
                             //not successful with update, notify user
                         }
+                        moduleProgressOff();
                     }
 
                 }
@@ -293,11 +307,9 @@
     var validator = new Validator("form1");
     validator.EnableMsgsTogether();
     validator.addValidation("contractId", "req", "Please select a contract");
-    /*validator.addValidation("organizationId", "req", "Please select an organization");
-    validator.addValidation("organizationType", "req", "Please select an organization type");*/
     var toolbar = new dhtmlXToolbarObject("toolBarObj");
     setupToolBar(toolbar);
-    document.getElementById("organizationType").focus();
+    document.getElementById("roleType").focus();
 
 </script>
 </body>

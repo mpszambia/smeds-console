@@ -23,13 +23,13 @@
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     ContractResource contractResource = ConsoleApplicationCore.getInstance().getContractResource();
     Long productId = Long.valueOf(request.getParameter("productId"));
-    Double commissionValue = Double.valueOf(0);
-    Double inputPrice = Double.valueOf(0);
+    Double commissionValue = (double) 0;
+    Double inputPrice = (double) 0;
     CommissionType commissionType = CommissionType.FIXED;
     ProductType productType = contract.getProductType();
     System.out.println("productType.getType() ==> " + productType.getType());
     try {
-        Boolean state = Boolean.valueOf(request.getParameter("state"));
+        boolean state = Boolean.parseBoolean(request.getParameter("state"));
 
         if(state) {
             //create a new entry

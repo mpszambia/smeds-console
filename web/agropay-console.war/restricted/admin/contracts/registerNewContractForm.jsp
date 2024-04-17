@@ -425,7 +425,7 @@
     }
 
     function loadOrganizationsOfType(organizationType){
-
+        parent.moduleProgressOn();
         var clientIdField = document.getElementById("clientId");
         removeOptions(clientIdField);
         var submitUrl = "<c:url value="../commodities-catalog/data/retrieveOrganizationsByType.jsp"/>?organizationType="+organizationType;
@@ -461,6 +461,7 @@
                     }else{
                         //not successful with update, notify user
                     }
+                    parent.moduleProgressOff();
                 }
 
             }
@@ -471,6 +472,7 @@
     }
 
     function loadProductContractTypes(field){
+        parent.moduleProgressOn();
         //adjust the labels relating to the selected value
         var contractType = field.options[field.selectedIndex].innerHTML;
         var contractTypeLabel = document.getElementById("contractTypeLabel");
@@ -503,7 +505,6 @@
                         for(var j in contractTypes){
                             arr.push(contractTypes[j]);
                         }
-
                         //now begin to populate the list
                         var opt = document.createElement('option');
                         opt.value = "";
@@ -519,9 +520,11 @@
                     }else{
                         //not successful with update, notify user
                     }
+                    parent.moduleProgressOff();
                 }
 
             }
+
         };
         ajaxRequest.open("GET", dataUrl, true);
         ajaxRequest.send(null);
@@ -530,7 +533,7 @@
     }
 
     function loadContractTypeOrganizations(serviceType){
-
+        parent.moduleProgressOn();
         var contractorIdField = document.getElementById("contractorId");
         removeOptions(contractorIdField);
         document.getElementById("productId").disabled = false;
@@ -570,6 +573,7 @@
                     }else{
                         //not successful with update, notify user
                     }
+                    parent.moduleProgressOff();
                 }
 
             }
@@ -580,6 +584,7 @@
     }
 
     function loadOrganizationServices(organizationId){
+        parent.moduleProgressOn();
         //save this field
         var productIdField = document.getElementById("productId");
         var productIdLabel = document.getElementById("productIdLabel");
@@ -622,6 +627,7 @@
                     }else{
                         //not successful with update, notify user
                     }
+                    parent.moduleProgressOff();
                 }
 
             }
@@ -632,6 +638,7 @@
     }
 
     function loadOrganizationProducts(organizationId){
+        parent.moduleProgressOn();
         //save this field
         var productIdField = document.getElementById("productId");
         var productIdLabel = document.getElementById("productIdLabel");
@@ -674,6 +681,7 @@
                     }else{
                         //not successful with update, notify user
                     }
+                    parent.moduleProgressOff();
                 }
 
             }

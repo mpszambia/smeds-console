@@ -15,11 +15,7 @@
 <%@ page import="com.ads.agropay.persistence.views.*" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ProductType" %>
 <%@ page import="com.ads.agropay.persistence.views.enums.ServicesType" %>
-<%@ page import="org.joda.time.DateTime" %>
-<%@ page import="java.sql.Connection" %>
-<%@ page import="java.sql.PreparedStatement" %>
-<%@ page import="java.sql.ResultSet" %>
-<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.List" %>
@@ -32,7 +28,7 @@
     response.setContentType("text/xml");
 
     Connection connection = null;
-    PreparedStatement preparedStatement = null;
+    PreparedStatement productOnContractStatement = null;
     ResultSet resultSet = null;
     List<FinancialProduct> financialProducts = new ArrayList<>();
     List<Commodity> commodities = new ArrayList<>();
@@ -42,8 +38,9 @@
     Contract contract = (Contract) session.getAttribute(Contract.class.getName());
     Organization productOwner = null;
     String productOnContractQuery = null;
+    String supplierProductsQuery = null;
     if(contract!=null) {
-        List<ProductBase> availableContractProducts = new ArrayList<>();
+        List<ProductBase> availableProducts = new ArrayList<>();
         //we need to pick up the products that this contract may be associated with
         //the contractor or client may be the one providing the products. How do we deduce which products to bring up?
         ServicesType servicesType = contract.getContractType();
@@ -73,7 +70,7 @@
                             " WHERE cfp.contractId = ? " +
                             " AND cfp.productId = ? ";
                     financialProducts = financialProductResource.getAllProductsForOrganization(productOwner.getOrganizationId()).getPayload().getValues();
-                    availableContractProducts.addAll(financialProducts);
+                    availableProducts.addAll(financialProducts);
                 }
             }
 
@@ -93,42 +90,25 @@
             if(productOwner!=null){
                 //now lets get the products that belong to this company as listed in the catalog
                 commodities = commoditiesResource.getAllCommoditiesByTrader(productOwner.getOrganizationId()).getPayload().getValues();
-                availableContractProducts.addAll(commodities);
+                availableProducts.addAll(commodities);
             }
             commodities = commoditiesResource.getAllCommodities().getPayload().getValues();
 
         } else if (contract instanceof InputAbstractContract) {
             //if this is a input contract, we can go to the input products table
-            productOnContractQuery = "SELECT count(*) AS records FROM contract_inputs cfp " +
+            productOnContractQuery = "SELECT creationTime, count(*) AS records FROM contract_inputs cfp " +
                     " WHERE cfp.contractId = ? " +
-                    " AND cfp.inputId = ? ";
+                    " AND cfp.inputId = ? " +
+                    " AND cfp.active = TRUE " +
+                    " group by creationTime";
+
             productOwner = null;
             Long contractId = contract.getContractId();
             Long providerId = contract.getContractorId();
-            RestResponse<DataTransferList<Input>> restResponse = contractResource.getContractInputs(contractId,providerId);
+            RestResponse<DataTransferList<ProductBase>> restResponse = inputsResource.getAllProductsBySupplier(providerId);
             if(restResponse!=null && restResponse.isSuccess()) {
-                List<Input> inputList = restResponse.getPayload().getValues();
-              /*  for (Input input : inputList) {
-                    ProductBase productBase = new ProductBase();
-                    productBase.setProductId(input.getProductId());
-                    productBase.setProductName(input.getProductName());
-                    availableContractProducts.add(productBase);
-                }*/
-                if (contract instanceof InputDistributionContract) {
-                    //With an InputDistributionContract, the product owner is a company who receives distribution services from other companies. He is the client.
-                    productOwner = contract.getClient();
-                } else if (contract instanceof InputSupplyContract) {
-                    //With an InputSupplyContract, the product owner is supplying products to other companies.
-                    productOwner = contract.getContractor();
-                }
-                availableContractProducts.addAll(inputList);
+                availableProducts = restResponse.getPayload().getValues();
             }
-            /*if(productOwner!=null){
-                inputs = inputsResource.getAllInputsBySupplier(productOwner.getOrganizationId()).getPayload().getValues();
-                for (Input input : inputs) {
-                    availableContractProducts.add(input);
-                }
-            }*/
         }
         String posStart = request.getParameter("posStart");
         if (posStart == null) {
@@ -143,31 +123,34 @@
         try {
             SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yy HH:mm:ss");
             String productName;
-            DateTime registrationDate;
+            Timestamp registrationDate;
             String contextPath = application.getContextPath();
             Long productId = null;
             String img = null;
+            String addedOn = "-";
             int checked = 0;
             connection = DatabaseConnector.getConnection();
             if (productOnContractQuery != null) {
-                preparedStatement = connection.prepareStatement(productOnContractQuery);
-                preparedStatement.setLong(1, contract.getContractId());
+                productOnContractStatement = connection.prepareStatement(productOnContractQuery);
+                productOnContractStatement.setLong(1, contract.getContractId());
             }
             int records = 0;
-            out.println("<rows total_count='" + availableContractProducts.size() + "' pos='" + posStart + "'>");
-            for (ProductBase product : commodities) {
+            out.println("<rows total_count='" + availableProducts.size() + "' pos='" + posStart + "'>");
+            for (ProductBase product : availableProducts) {
                 productId = product.getProductId();
+                addedOn = "-";
                 checked = 0;
-                preparedStatement.setLong(2, productId);
-                resultSet = preparedStatement.executeQuery();
+                productOnContractStatement.setLong(2, productId);
+                resultSet = productOnContractStatement.executeQuery();
                 while (resultSet.next()) {
                     records = resultSet.getInt("records");
+                    registrationDate = resultSet.getTimestamp("creationTime");
+                    addedOn = dateFormat.format(registrationDate);
                     checked = records > 0 ? 1 : 0;
                 }
                 resultSet.close();
                 resultSet = null;
                 productName = product.getProductName();
-                registrationDate = new DateTime(product.getCreationTime());
                 if (checked>0) {
                     img = contextPath + "/dhtmlx/datagrid/codebase/imgs/green.gif";
                 } else {
@@ -185,7 +168,7 @@
                 out.println(productType.getReadableValue());
                 out.println("</cell>");
                 out.println("<cell>");
-                out.println(dateFormat.format(registrationDate.toDate()));
+                out.println(addedOn);
                 out.println("</cell>");
                 out.println("<cell>" + checked + "</cell>");
                 out.println("</row>");
@@ -199,8 +182,8 @@
             try {
                 if (resultSet != null)
                     resultSet.close();
-                if (preparedStatement != null)
-                    preparedStatement.close();
+                if (productOnContractStatement != null)
+                    productOnContractStatement.close();
                 if (connection != null)
                     connection.close();
 

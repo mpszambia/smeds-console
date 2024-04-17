@@ -50,14 +50,14 @@
         String stockMovementsQuery = null;
 
 
-        stockMovementsQuery = "SELECT po.inputOrderId, inp.inputName,it.typeName, " +
+        stockMovementsQuery = "SELECT po.productOrderId, inp.inputName,it.typeName, " +
                 " o.organizationName,l.locationName,  " +
                 " poi.quantity, po.productOrderStatus, po.creationTime " +
                 " FROM product_orders po,product_order_items poi, inputs inp, organizations o, locations l, input_types it " +
-                " WHERE po.inputOrderId = inp.inputId " +
+                " WHERE po.productOrderId = inp.inputId " +
                 " AND po.destLocationId = l.locationId " +
                 " AND it.typeId = inp.inputType " +
-                " AND po.inputOrderId = poi.inputOrderId " +
+                " AND po.productOrderId = poi.inputOrderId " +
                 " AND o.organizationId = l.parentOrganizationId "+
                 " AND inp.productOwner = "+currentUser.getOrganizationId();
         String userConstraint = "";

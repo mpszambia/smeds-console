@@ -104,7 +104,7 @@
         dhxVendorProductsGridView.setColTypes("img,ro,ro,ro,ch");
         dhxVendorProductsGridView.setColSorting("na,str,str,str,date,str");
         dhxVendorProductsGridView.setInitWidths("20,240,130,105,*");
-        dhxVendorProductsGridView.setColAlign("left,left,left,right,center");
+        dhxVendorProductsGridView.setColAlign("left,left,left,left,center");
         dhxVendorProductsGridView.attachEvent("onCheck", updateContractProductLink);
         dhxVendorProductsGridView.attachEvent("onXLS", dataLoadingStarted);
         dhxVendorProductsGridView.attachEvent("onXLE", dataLoadingEnded);

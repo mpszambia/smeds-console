@@ -24,7 +24,12 @@
     ResultSet resultSet = null;
 
     // define variables from incoming columnValuesArray
-    String contractId = request.getParameter("contractId");
+    String compoundValue = request.getParameter("contractId");
+    String[] values = compoundValue.split("@");
+    long contractId = -1L;
+    if(values.length>1){
+        contractId = Long.parseLong(values[1]);
+    }
     String posStart = request.getParameter("posStart");
     if (posStart == null) {
         posStart = "0";

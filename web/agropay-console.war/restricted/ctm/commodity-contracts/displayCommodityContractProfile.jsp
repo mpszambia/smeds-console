@@ -12,8 +12,14 @@
     <link rel="STYLESHEET" type="text/css" href="<c:url value="/dhtmlx/dhtmlxChart/codebase/dhtmlxchart.css"/>"/>
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
     <%
-        Long contractId = Long.valueOf(request.getParameter("contractId"));
+        String compoundValue = request.getParameter("contractId");
+        String[] values = compoundValue.split("@");
+        long contractId = -1L;
+        if(values.length>1){
+            contractId = Long.parseLong(values[1]);
+        }
         Contract contract  = ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
+        System.out.println("contract.toXML() = " + contract.toXML());
         pageContext.setAttribute("contract",contract);
 
         ServicesType commodityPurchasing = ServicesType.COMMODITY_PURCHASING;

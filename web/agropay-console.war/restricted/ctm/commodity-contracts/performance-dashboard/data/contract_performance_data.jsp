@@ -2,7 +2,12 @@
 <%@ page import="com.ads.agropay.persistence.views.Contract" %>
 <%@ page import="org.joda.time.DateTime" %>
 <%
-	Long contractId = Long.valueOf(request.getParameter("contractId"));
+	String compoundValue = request.getParameter("contractId");
+	String[] values = compoundValue.split("@");
+	long contractId = -1L;
+	if(values.length>1){
+		contractId = Long.parseLong(values[1]);
+	}
 	Contract contract =	ConsoleApplicationCore.getInstance().getContractResource().getById(contractId).getPayload();
 
 	// set content type and xml tag

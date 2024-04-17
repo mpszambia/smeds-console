@@ -58,8 +58,8 @@
 
     %>
     <TITLE>${applicationName}</TITLE>
-    <link rel="shortcut icon" href="<c:url value="/images/icons/mps-icon.jpg"/>">
-    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/mps-icon.jpg"/>">
+    <link rel="shortcut icon" href="<c:url value="/images/icons/icon-image-rounded.png"/>">
+    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/icon-image-rounded.png"/>">
     <link rel=stylesheet href="<c:url value="/css/login.css"/>" type="text/css">
     <script type="text/javascript" src="<c:url value="/javascript/gen_Validatorv31.js"/>"></script>
     <script type="text/javascript" src="<c:url value="/javascript/OnLoadEvents.js"/>"></script>

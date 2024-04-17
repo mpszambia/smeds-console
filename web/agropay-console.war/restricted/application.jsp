@@ -36,8 +36,8 @@
 <html>
 <head>
     <TITLE>AIMS</TITLE>
-    <link rel="shortcut icon" href="<c:url value="/images/icons/mps-icon.jpg"/>">
-    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/mps-icon.jpg"/>">
+    <link rel="shortcut icon" href="<c:url value="/images/icons/icon-image-rounded.png"/>">
+    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/icon-image-rounded.png"/>">
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/dhtmlx.css"/> ">
     <link rel="stylesheet" type="text/css" href="<c:url value="/dhtmlx/layout/codebase/dhtmlxlayout.css"/>">
     <script src="<c:url value="/dhtmlx/codebase/dhtmlxcontainer.js"/>"></script>

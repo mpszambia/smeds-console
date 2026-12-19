@@ -1,0 +1,8 @@
+# SMEDS console on WildFly 39 - server settings
+# Run: %JBOSS_HOME_39%\bin\jboss-cli.bat --connect --file=wf39-console-setup.cli
+batch
+/subsystem=naming/binding="java:global/ads-urls/agro-pay-persistence-url":write-attribute(name=value,value="http://127.0.0.1/smeds-platform-api")
+/subsystem=naming/binding="java:global/mps-agrofin/tenant/default":add(binding-type=simple,type=java.net.URL,value="https://127.0.0.1:8443/fineract-provider/api/v1")
+/subsystem=undertow/server=default-server/host=default-host/location=\/:remove
+run-batch
+reload

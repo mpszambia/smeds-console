@@ -1,7 +1,8 @@
 package com.ads.agropay.console.services;
 
 import com.ads.agropay.console.spring.SpringAppContext;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -16,7 +17,7 @@ import java.sql.Connection;
  */
 public class DatabaseConnector {
 
-    private static final Logger log = Logger.getLogger(DatabaseConnector.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(DatabaseConnector.class.getName());
 
     private static DataSource dataSource;
 

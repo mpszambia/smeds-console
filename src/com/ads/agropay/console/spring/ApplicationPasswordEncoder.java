@@ -13,19 +13,19 @@ package com.ads.agropay.console.spring;
  */
 
 import com.ads.agropay.console.security.web.SessionManager;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
-import org.springframework.security.authentication.encoding.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 public class ApplicationPasswordEncoder extends SessionManager
         implements PasswordEncoder {
 
-    private static final Logger log = Logger.getLogger(ApplicationPasswordEncoder.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(ApplicationPasswordEncoder.class.getName());
 
     public ApplicationPasswordEncoder() {
     }
 
-    @Override
     public String encodePassword(String rawPassword, Object salt) throws DataAccessException {
         log.info("ApplicationPasswordEncoder.encodePassword");
         return encryptPassword(rawPassword);
@@ -36,12 +36,21 @@ public class ApplicationPasswordEncoder extends SessionManager
     }
 
 
-    @Override
     public boolean isPasswordValid(String encodedPassword, String candidatePassword, Object salt)
             throws DataAccessException {
         log.info("ApplicationPasswordEncoder.isPasswordValid");
         boolean passwordValid = candidatePassword.equals(encodedPassword);
         log.info("passwordValid = " + passwordValid);
         return true;
+    }
+
+    @Override
+    public String encode(CharSequence rawPassword) {
+        return "";
+    }
+
+    @Override
+    public boolean matches(CharSequence rawPassword, String encodedPassword) {
+        return false;
     }
 }

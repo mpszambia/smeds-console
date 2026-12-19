@@ -23,10 +23,11 @@ import com.ads.agropay.persistence.security.views.LoginAttempt;
 import com.ads.agropay.persistence.security.views.User;
 import com.ads.agropay.persistence.security.views.UserAccessLog;
 import com.ads.agropay.persistence.views.RestResponse;
-import org.apache.log4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
 
 import javax.annotation.PostConstruct;
 import java.util.ArrayList;
@@ -36,7 +37,7 @@ import java.util.ArrayList;
 public class UserLoginServiceBean implements UserLoginServiceInterface {
 
     private static final String internalHashKey = "magicInternalHashKeyForAutomaticLoginAfterRegistration";
-    private static final Logger log = Logger.getLogger(UserLoginServiceBean.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(UserLoginServiceBean.class.getName());
 
     private UserResource userResource;
     private UserRoleResource userRoleResource;

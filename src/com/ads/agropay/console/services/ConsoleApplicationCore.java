@@ -17,6 +17,7 @@ import javax.naming.Context;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.servlet.http.HttpServletRequest;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -32,9 +33,6 @@ public class ConsoleApplicationCore {
     private static ConsoleApplicationCore ourInstance = new ConsoleApplicationCore();
 
 
-    @Autowired
-    @Qualifier("externalIPAddress")
-    private URL externalIPAddress;
 
     private URL agroPayPersistenceURL;
 
@@ -97,9 +95,12 @@ public class ConsoleApplicationCore {
         Context ctx = null;
         try {
             ctx = new InitialContext();
-            agroPayPersistenceURL = (URL) ctx.lookup("java:global/ads-urls/agro-pay-persistence-url");
+            //agroPayPersistenceURL = (URL) ctx.lookup("java:global/ads-urls/agro-pay-persistence-url");
+            agroPayPersistenceURL = new URL("http://127.0.0.1/agropay-persistence");
         } catch (NamingException e) {
             e.printStackTrace();
+        } catch (MalformedURLException e) {
+            throw new RuntimeException(e);
         }
         initializeResources();
     }
@@ -110,9 +111,6 @@ public class ConsoleApplicationCore {
     }
 
 
-    public URL getExternalIPAddress() {
-        return externalIPAddress;
-    }
 
     private void initializeResources() {
         System.out.println("ConsoleApplicationCore.initializeResources");
@@ -369,7 +367,7 @@ public class ConsoleApplicationCore {
             Role role = null;
             while (tokenizer.hasMoreTokens()) {
                 String temp = tokenizer.nextToken();
-                roleId = new Long(temp);
+                roleId =  Long.parseLong(temp);
 
                 RestResponse<Role> restResponse = roleResource.getRole(roleId);
                 if(restResponse.isSuccess()){

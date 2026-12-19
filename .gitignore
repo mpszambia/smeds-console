@@ -1,3 +1,21 @@
 # Created by .gitignore support plugin (hsz.mobi)
 .idea
 agro-pay-console.iml
+
+# Build output
+target/
+out/
+
+# Legacy exploded WildFly 22 war (still deployed from here; no longer tracked)
+web/
+
+# Local backups made during the WildFly 39 migration
+refactor-holding/
+
+*.iml
+nul
+/*.zip
+
+# Never commit credentials
+documentation/infrastructure-credentials.txt
+*credentials*.txt

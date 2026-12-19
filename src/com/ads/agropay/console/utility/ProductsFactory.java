@@ -1,6 +1,7 @@
 package com.ads.agropay.console.utility;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Mobile Payment Solutions Ltd.
@@ -14,7 +15,7 @@ import org.apache.log4j.Logger;
  */
 public class ProductsFactory {
 
-    private static final Logger log = Logger.getLogger(ProductsFactory.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(ProductsFactory.class.getName());
 
 
 }

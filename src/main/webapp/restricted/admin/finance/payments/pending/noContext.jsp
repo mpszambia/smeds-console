@@ -48,7 +48,7 @@
                             <img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" width="32" height="32">
                         </c:if>
                     </td>
-                    <td width="100%"><b>Use to generate vouchers for payments to agro-dealers (SMEs) and agents.</b></td>
+                    <td width="100%"><b>Use to generate vouchers for payments to SME retailers and agents.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">

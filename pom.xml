@@ -26,6 +26,10 @@
         <wildfly.port>9990</wildfly.port>
         <wildfly.username>wildfly-user</wildfly.username>
         <wildfly.password>${env.WILDFLY_PASSWORD}</wildfly.password>
+        <!-- React pages in frontend/: Node is downloaded into frontend/node on first build.
+             Skip the React build with -Dskip.npm -Dskip.installnodenpm -->
+        <frontend.node.version>v22.12.0</frontend.node.version>
+        <frontend.plugin.version>1.15.1</frontend.plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -298,6 +302,33 @@
                 </configuration>
             </plugin>
             <plugin>
+                <groupId>com.github.eirslett</groupId>
+                <artifactId>frontend-maven-plugin</artifactId>
+                <version>${frontend.plugin.version}</version>
+                <configuration>
+                    <workingDirectory>frontend</workingDirectory>
+                    <installDirectory>frontend</installDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>install-node-and-npm</id>
+                        <goals><goal>install-node-and-npm</goal></goals>
+                        <configuration><nodeVersion>${frontend.node.version}</nodeVersion></configuration>
+                    </execution>
+                    <execution>
+                        <id>npm-install</id>
+                        <goals><goal>npm</goal></goals>
+                        <!-- install, not ci: ci deletes node_modules, which Windows refuses while the dev server has files open -->
+                        <configuration><arguments>install --no-audit --no-fund</arguments></configuration>
+                    </execution>
+                    <execution>
+                        <id>npm-build</id>
+                        <goals><goal>npm</goal></goals>
+                        <configuration><arguments>run build</arguments></configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.4.0</version>
@@ -305,6 +336,11 @@
                     <failOnMissingWebXml>true</failOnMissingWebXml>
                     <!-- System-scope jars are not packaged by default: copy them into WEB-INF/lib -->
                     <webResources>
+                        <!-- React pages built by frontend-maven-plugin -->
+                        <resource>
+                            <directory>${project.basedir}/frontend/dist</directory>
+                            <targetPath>app</targetPath>
+                        </resource>
                         <resource>
                             <directory>${project.basedir}/lib-jakarta</directory>
                             <targetPath>WEB-INF/lib</targetPath>

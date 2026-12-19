@@ -52,7 +52,7 @@
                 " WHERE c.contractorId = ? " +
                 " OR c.clientId = ? ";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
+         /*query for number of linkages that the SME retailer is providing to an organization*/
         String myLinkages = "SELECT COUNT(*) as myLinkageCnt FROM contracts cn " +
                 " WHERE cn.contractorId = ? "+
                 " AND cn.clientId = ? ";

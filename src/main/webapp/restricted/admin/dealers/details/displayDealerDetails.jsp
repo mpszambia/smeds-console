@@ -145,7 +145,7 @@
             myToolbar.setIconsPath("<c:url value="/images/icons/" />");
             myToolbar.setSkin('dhx_skyblue');
             myToolbar.addButton("btnDelete", 0, "&nbsp;Delete", "delete.gif", "delete.gif");
-            myToolbar.setItemToolTip('btnDelete', 'Delete this agro-dealer');
+            myToolbar.setItemToolTip('btnDelete', 'Delete this SME retailer');
             myToolbar.addSeparator("sep1", 1);
             myToolbar.attachEvent("onClick", onButtonClick);
 
@@ -163,7 +163,7 @@
         }
 
         function deleteAgroDealer(){
-            alert("Attempt deletion of agro-dealer #"+${agroDealer.organizationId});
+            alert("Attempt deletion of SME retailer #"+${agroDealer.organizationId});
         }
 
 
@@ -286,7 +286,7 @@
                     <td style="width: 20px;"></td>
                     <td style="width: 15%;" ><label for="organizationName">
                         <a style="cursor:hand;" onclick="enableFieldEditing('organizationName')"
-                           title="Click here to edit the agro-dealer name">Agro-Dealer Name:</a></label></td>
+                           title="Click here to edit the SME retailer name">SME Retailer Name:</a></label></td>
                     <td id="organizationNameHtml">${agroDealer.organizationName}</td>
                     <td>
                         <input style="display: none;"
@@ -304,7 +304,7 @@
                     <td style="width: 20px;"></td>
                     <td style="width: 15%;" ><label for="organizationCode">
                         <a style="cursor:hand;" onclick="enableFieldEditing('organizationCode')"
-                           title="Click here to edit the agro-dealer code">Agro-Dealer Code:</a></label></td>
+                           title="Click here to edit the SME retailer code">SME Retailer Code:</a></label></td>
                     <td id="locationCodeHtml">${agroDealer.organizationCode}</td>
                     <td>
                         <input style="display: none;"
@@ -400,7 +400,7 @@
                             <td style="width: 15%;">
                                 <a style="cursor:hand;"
                                    onclick="enableFieldEditing('townId')"
-                                   title="Click here to select the agro-dealer's town">Town:</a></td>
+                                   title="Click here to select the SME retailer's town">Town:</a></td>
                             <td id="townIdHtml">
                                     ${headOffice.townName}
                             </td>

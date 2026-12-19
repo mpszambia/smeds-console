@@ -112,7 +112,7 @@
             dhxSchemeCreditsDataGridView = dhxLayoutCenter.cells("a").attachGrid();
 
             dhxSchemeCreditsDataGridView.preventIECaching(true);
-            dhxSchemeCreditsDataGridView.setHeader("&nbsp;,Scheme Amt.,Aggregate,Disbursal,ZMW Issued,#Issued,Issue");
+            dhxSchemeCreditsDataGridView.setHeader("&nbsp;,Scheme Amt.,Aggregate,Disbursal,K Issued,#Issued,Issue");
             dhxSchemeCreditsDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxSchemeCreditsDataGridView.setSkin("dhx_skyblue");
             dhxSchemeCreditsDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ch");

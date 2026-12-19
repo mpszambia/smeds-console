@@ -79,7 +79,7 @@
                 .writeEnd();//close the CT object
         /*End the Commodity Traders*/
         generator.writeEnd()//close the children array
-                .writeEnd();//close the agro-dealer object
+                .writeEnd();//close the SME retailer object
         System.out.println("agroDealerId = " + schemeId);
         generator.close();
 

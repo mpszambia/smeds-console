@@ -52,7 +52,7 @@
         //the count query should match the where clause above for discrimination only
         String sqlCountQuery = "SELECT count(*) as cnt  FROM (" + configQuery + ") as tbl";
 
-        /*query for number of linkages that the agro-dealer is providing to an organization*/
+        /*query for number of linkages that the SME retailer is providing to an organization*/
         myConfigurationPreparedStatement = connection.prepareStatement(myConfigurationsQuery);
 
 

@@ -115,7 +115,7 @@
             setupToolBar(dhxToolbar);
 
             dhxTabbar = dhxModuleLayout.cells("a").attachTabbar();
-            dhxTabbar.addTab(schemeTab, "Agro-Dealer Pending Transactions", "260px");
+            dhxTabbar.addTab(schemeTab, "SME Retailer Pending Transactions", "260px");
             dhxTabbar.setImagePath("<c:url value="/dhtmlx/dhtmlxTabbar/codebase/imgs/"/>");
             setupAgroDealerTransactionsTab();
 

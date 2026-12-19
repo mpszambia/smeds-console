@@ -355,9 +355,9 @@
 
                         if (${managesVault}) {
                             document.getElementById("locationCash").value = formatCurrency(difference);
-                            document.getElementById("drillDownTitle").innerHTML = "<b><a onclick=\"hideCashBoxSummary();\" title=\"Click here to close summary\" style=\"cursor: hand;\">" + cashBoxOwner + "</a></b>'s " + cashBoxType + " Transaction Account (ZMW)";
+                            document.getElementById("drillDownTitle").innerHTML = "<b><a onclick=\"hideCashBoxSummary();\" title=\"Click here to close summary\" style=\"cursor: hand;\">" + cashBoxOwner + "</a></b>'s " + cashBoxType + " Transaction Account (K)";
                         } else {
-                            document.getElementById("drillDownTitle").innerHTML = "<b>" + cashBoxOwner + "</b>'s " + cashBoxType + " Transaction Account (ZMW)";
+                            document.getElementById("drillDownTitle").innerHTML = "<b>" + cashBoxOwner + "</b>'s " + cashBoxType + " Transaction Account (K)";
                         }
                     }
                 }
@@ -728,7 +728,7 @@
                                                                 <td align="left">
                                                                     <fieldset id="locationCashBoxes"
                                                                               style="margin-left:8pt;display:block;position:relative;left:auto;top:auto">
-                                                                        <legend>&nbsp;Location Float Account (ZMW)</legend>
+                                                                        <legend>&nbsp;Location Float Account (K)</legend>
                                                                         <table width="100%" cellpadding="3">
                                                                             <tr>
                                                                                 <td>&nbsp;</td>

@@ -61,16 +61,38 @@
             Authorization code for the account used to send mail
         </description>
         <param-name>SMTPAuthorizationCode</param-name>
-        <!--<param-value>QOzL5t9a</param-value>-->
-        <param-value>kamp*321</param-value>
+        <!-- Set as WildFly system property smeds.smtp.authorization; never stored here -->
+        <param-value></param-value>
     </context-param>
-    <context-param>
-        <description>
-            Google maps API Key
-        </description>
-        <param-name>google-api-key</param-name>
-        <param-value>AIzaSyBtRZYLOsn5Z9CYixjt9j2NgPyeqkUL8zA</param-value>
-    </context-param>
+    <!-- React pages (frontend/), built into /app/: addresses without a file name get index.html -->
+    <filter>
+        <filter-name>SpaFallbackFilter</filter-name>
+        <filter-class>com.ads.agropay.console.web.SpaFallbackFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>SpaFallbackFilter</filter-name>
+        <url-pattern>/app/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <!-- Console API for the React pages: /api/* (com.ads.agropay.console.api). Needs a signed-in session. -->
+    <servlet>
+        <servlet-name>api</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextClass</param-name>
+            <param-value>org.springframework.web.context.support.AnnotationConfigWebApplicationContext</param-value>
+        </init-param>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <param-value>com.ads.agropay.console.api.ApiConfig</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>api</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping>
     <welcome-file-list>
         <welcome-file>/landing.jsp</welcome-file>
         <welcome-file>/login.jsp</welcome-file>

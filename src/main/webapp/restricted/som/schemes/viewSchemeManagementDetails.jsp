@@ -161,7 +161,7 @@
         dhxTabbar.addTab(detailsTab, "Details", "60px");
         dhxTabbar.addTab(locationsTab, "Participants", "120px");
         dhxTabbar.addTab(beneficiariesTab, "Farmers", "100px");
-        dhxTabbar.addTab(agroDealersTab, "Agro-Dealers", "100px");
+        dhxTabbar.addTab(agroDealersTab, "SME Retailers", "100px");
         if(${scheme.isInputPurchaseScheme()}) {
             dhxTabbar.addTab(inputsTab, "Inputs", "100px");
             dhxTabbar.addTab(servicesTab, "Services", "100px");

@@ -49,17 +49,17 @@
                             <img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" width="32" height="32">
                         </c:if>
                     </td>
-                    <td width="100%"><b>Use to view complete details of an Agro-Dealer.</b></td>
+                    <td width="100%"><b>Use to view complete details of an SME Retailer.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">
                         <BR>
                         <ul>
-                            <li> The grid shows Agro-Dealers registered on Agropay.</li>
-                            <li> You can sort the Agro-Dealers using the column header.</li>
-                            <li> A green icon shows the Agro-Dealer is active.</li>
-                            <li> Select an Agro-Dealer you would like to view in detail.</li>
-                            <li> Or search for a specific Agro-Dealer using the search field.</li>
+                            <li> The grid shows SME Retailers registered on Agropay.</li>
+                            <li> You can sort the SME Retailers using the column header.</li>
+                            <li> A green icon shows the SME Retailer is active.</li>
+                            <li> Select an SME Retailer you would like to view in detail.</li>
+                            <li> Or search for a specific SME Retailer using the search field.</li>
                             <br><br>
                             <br><br>
                         </ul>

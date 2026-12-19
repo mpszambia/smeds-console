@@ -274,7 +274,7 @@
                     * no labels
                     * shop is unkept and unclean
                     not well ventilated, dark, without proper storage facilities
-                    but has dedicated agro-dealer shop (not mixed with groceries)
+                    but has dedicated SME retailer shop (not mixed with groceries)
                 </td>
             </tr>
             <tr>

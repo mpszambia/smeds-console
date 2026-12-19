@@ -1,0 +1,22 @@
+.root { height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: #F3F5F6; color: #1F2933; }
+
+.topBar { flex: 0 0 48px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #0B2530; color: #fff; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo { width: 26px; height: 26px; border-radius: 8px; }
+.moduleTabs { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.moduleTab { padding: 13px 10px 11px; color: #B9C7CE; text-decoration: none; font-size: 14px; white-space: nowrap; border-bottom: 2px solid transparent; }
+.moduleTab:hover { color: #fff; }
+.moduleTabActive { color: #fff; font-weight: 600; border-bottom-color: #DE6800; }
+.search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; background: #163845; border: 1px solid #24495A; color: #B9C7CE; flex: 0 1 230px; }
+.searchText { flex: 1; font-size: 13px; text-align: left; white-space: nowrap; overflow: hidden; }
+.kbd { font-family: var(--mantine-font-family-monospace); font-size: 11px; border: 1px solid #3A5F70; border-radius: 4px; padding: 0 5px; }
+.user { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: #24495A; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+
+.body { flex: 1; min-height: 0; display: flex; }
+.sidebar { flex: 0 0 220px; overflow-y: auto; background: #fff; border-right: 1px solid #E3E7EA; padding: 10px; box-sizing: border-box; }
+.sidebarHeading { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1F5F8B; padding: 10px 10px 3px; }
+.sidebarLink { display: block; padding: 6px 10px; border-radius: 8px; color: #1F2933; text-decoration: none; font-size: 13.5px; }
+.sidebarLink:hover { background: #F3F5F6; }
+.sidebarLinkActive { background: #FCEBE8; color: #A3101E; font-weight: 600; }
+.main { flex: 1; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }

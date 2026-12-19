@@ -7,7 +7,7 @@ target/
 out/
 
 # Legacy exploded WildFly 22 war (still deployed from here; no longer tracked)
-web/
+/web/
 
 # Local backups made during the WildFly 39 migration
 refactor-holding/
@@ -19,3 +19,8 @@ nul
 # Never commit credentials
 documentation/infrastructure-credentials.txt
 *credentials*.txt
+
+# React pages: dependencies, local Node and build output
+frontend/node_modules/
+frontend/node/
+frontend/dist/

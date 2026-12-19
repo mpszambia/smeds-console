@@ -21,7 +21,7 @@
         agroDealerId = contract.getContractorId();
     }
 
-    // An agro-dealer (SME) contract carries a list of products (inputs), not a single one
+    // An SME retailer (SME) contract carries a list of products (inputs), not a single one
     java.util.List<com.ads.agropay.persistence.views.Input> products =
             contract.getInputs() == null ? new java.util.ArrayList<>() : contract.getInputs();
 
@@ -124,7 +124,7 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Agro-Dealer Details", "120px");
+        dhxTabbar.addTab("detailsTab", "SME Retailer Details", "120px");
         dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
         dhxTabbar.addTab("monitoringTab", "Scorecard", "120px");
         dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");

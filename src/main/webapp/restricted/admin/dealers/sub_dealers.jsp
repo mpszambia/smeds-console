@@ -84,7 +84,7 @@
     function loadSubOrderGrid() {
         searchField = (searchField != null) ? searchField : "";
         dhxLayoutCenter.cells("a").showHeader();
-        dhxLayoutCenter.cells("a").setText("Registered Agro-Dealers");
+        dhxLayoutCenter.cells("a").setText("Registered SME Retailers");
         var url = gridUrl + "?searchField=" + searchField + "&filterText=" + filterText;
 
         dhxLayoutCenter.cells("a").attachURL(url);

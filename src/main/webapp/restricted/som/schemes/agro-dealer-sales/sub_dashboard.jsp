@@ -77,7 +77,7 @@
             <div class="col-lg-12">
                 <div class="card nestable-cart">
                     <div class="card-title">
-                        <h5><b>Total Pending Retailer Sales Per Agro-Dealers</b></h5>
+                        <h5><b>Total Pending Retailer Sales Per SME Retailers</b></h5>
                     </div>
                     <div id="loadFarmerGenderPopulationCount"></div>
 

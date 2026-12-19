@@ -127,7 +127,7 @@
     function setupTabBar(dhxLayoutCenter) {
 
         dhxTabbar = dhxLayoutCenter.cells("a").attachTabbar();
-        dhxTabbar.addTab("detailsTab", "Agro-Dealer Details", "120px");
+        dhxTabbar.addTab("detailsTab", "SME Retailer Details", "120px");
         dhxTabbar.addTab("linkagesTab", "Linkages", "120px");
         dhxTabbar.addTab("monitoringTab", "Scorecard", "120px");
         dhxTabbar.addTab("purchasingTab", "Commodity Purchases", "130px");

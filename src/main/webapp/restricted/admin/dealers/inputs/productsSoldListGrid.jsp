@@ -99,7 +99,7 @@
 
             dhxDataGridView = new dhtmlXGridObject('gridbox');
 
-            dhxDataGridView.setHeader("&nbsp;,Agro-Dealer,Outlet,Product,Price,Sales,Qty Sold,Voids,Total,Voided");
+            dhxDataGridView.setHeader("&nbsp;,SME Retailer,Outlet,Product,Price,Sales,Qty Sold,Voids,Total,Voided");
             dhxDataGridView.setImagePath("<c:url value="/dhtmlx/datagrid/codebase/imgs/" />");
             dhxDataGridView.setSkin("dhx_skyblue");
             dhxDataGridView.setColTypes("img,ro,ro,ro,ro,ro,ro,ro,ro,ro,ro");

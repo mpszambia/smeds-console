@@ -45,7 +45,7 @@
                             <img src="<c:url value="/images/modIcons/${param.moduleIcon}"/>" width="32" height="32">
                         </c:if>
                     </td>
-                    <td width="100%"><b>Used to manage approval and movement of Product Orders from Retail Outlets and Agro-Dealers.</b></td>
+                    <td width="100%"><b>Used to manage approval and movement of Product Orders from Retail Outlets and SME Retailers.</b></td>
                 </tr>
                 <tr>
                     <td valign="top" colspan="2">

@@ -1,0 +1,38 @@
+.page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 16px; }
+.header { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.title { margin: 0; font-size: 19px; font-weight: 700; }
+.switch { display: flex; gap: 2px; background: #E6EAEC; border-radius: 8px; padding: 2px; }
+.switchItem { padding: 5px 12px; border-radius: 6px; font-size: 13px; color: #4B5560; text-decoration: none; }
+.switchItemActive { background: #fff; color: #1F2933; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.filters { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.chip { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 12px; padding: 2px 9px; white-space: nowrap; }
+
+.tile { background: #fff; border: 1px solid #E3E7EA; border-radius: 8px; padding: 9px 14px; display: flex; flex-direction: column; gap: 1px; color: inherit; text-decoration: none; }
+.tileLabel { font-size: 12.5px; color: #5B6770; }
+.tileValue { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tileNote { font-size: 12px; color: #5B6770; }
+
+.tableFrame { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid #E3E7EA; border-radius: 8px; overflow: hidden; }
+.tableScroll { flex: 1; min-height: 0; overflow: auto; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.table th, .table td { padding: 8px 12px; border-bottom: 1px solid #E3E7EA; text-align: left; vertical-align: middle; }
+.table thead th { position: sticky; top: 0; z-index: 1; background: #F8FAFB; font-size: 12px; font-weight: 600; color: #4B5560; box-shadow: 0 1px 0 #E3E7EA; white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:nth-child(even) td { background: #F4F7F9; }
+.table tbody tr.clickable { cursor: pointer; }
+.table tbody tr.clickable:hover td { background: #E9F0F4; }
+.table tbody tr.selected td, .table tbody tr.selected:hover td { background: #FDEDEA; }
+.sortButton { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.sortButton:focus-visible { outline: 2px solid #D40924; outline-offset: 2px; border-radius: 4px; }
+.right { text-align: right !important; }
+.mono { font-variant-numeric: tabular-nums; }
+.tableFooter { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-top: 1px solid #E3E7EA; font-size: 12.5px; color: #5B6770; }
+.empty { padding: 32px 12px; text-align: center; color: #5B6770; }
+
+/* Active / inactive marker (legacy console's green / red square). */
+.table th.markerCell, .table td.markerCell { width: 1%; min-width: 22px; padding-left: 12px; padding-right: 2px; }
+.markerOn, .markerOff { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; }
+.markerOn { background: #2E9E44; }
+.markerOff { background: #D40924; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -109,3 +109,8 @@ div.gridbox_dhx_skyblue .odd_dhx_skyblue {
 }
 
 0
+/* SMEDS: alternating row colour, matching the React console's tables (2026-12-19).
+   Skipped for grids that set their own alternating classes, and for the selected row. */
+div.gridbox_dhx_skyblue table.obj tr:nth-child(even):not(.even):not(.uneven):not(.green-even):not(.green-uneven):not(.rowselected) td {
+    background-color: #F4F7F9;
+}

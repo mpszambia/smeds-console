@@ -428,6 +428,8 @@
                         type="text"
                         name="username"
                         class="form-control"
+                        <%-- Development convenience: prefilled only when the console is opened on this machine. --%>
+                        value="<c:if test="${pageContext.request.serverName == 'localhost' or pageContext.request.serverName == '127.0.0.1'}">machiume</c:if>"
                         placeholder="Enter your username"
                         autocomplete="username"
                         tabindex="1"

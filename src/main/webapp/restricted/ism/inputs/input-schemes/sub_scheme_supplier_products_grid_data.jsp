@@ -50,7 +50,7 @@
         //the count query should match the where clause above for discrimination only
         String sqlCount = "SELECT count(*) as cnt  FROM ("+organizationsQuery+") as tbl";
 
-         /*query for number of linkages that the agro-dealer is providing to an organization*/
+         /*query for number of linkages that the SME retailer is providing to an organization*/
         String mySchemeLinkagesQuery = "SELECT COUNT(*) as myLinkageCnt " +
                 " FROM scheme_contracts sc, contracts cn " +
                 " WHERE sc.schemeId = ? "+

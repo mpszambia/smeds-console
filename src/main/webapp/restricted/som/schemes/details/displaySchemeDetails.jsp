@@ -232,7 +232,7 @@
                                 </td>
                                 <td valign="top" >
                                     <BR>
-                                    <b>Agro-Dealers:</b>
+                                    <b>SME Retailers:</b>
                                     <ul>
                                         <c:forEach items="${agroDealers}" var="agroDealer">
                                             <li>${agroDealer.organizationName}</li>

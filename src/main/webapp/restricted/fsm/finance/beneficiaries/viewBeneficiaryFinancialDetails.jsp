@@ -420,7 +420,7 @@
                             </div>
                             <div class="info-item">
                                 <div class="info-label">Account Balance</div>
-                                <div class="info-value">ZMW ${account.summary.accountBalance}</div>
+                                <div class="info-value">K${account.summary.accountBalance}</div>
                             </div>
                             <div class="info-item">
                                 <div class="info-label">Transaction Count</div>
@@ -428,11 +428,11 @@
                             </div>
                             <div class="info-item">
                                 <div class="info-label">Total Deposits</div>
-                                <div class="info-value">ZMW ${account.summary.totalDeposits}</div>
+                                <div class="info-value">K${account.summary.totalDeposits}</div>
                             </div>
                             <div class="info-item">
                                 <div class="info-label">Total Withdrawals</div>
-                                <div class="info-value">ZMW ${account.summary.totalWithdrawals}</div>
+                                <div class="info-value">K${account.summary.totalWithdrawals}</div>
                             </div>
                         </div>
                     </c:when>
@@ -465,7 +465,7 @@
                                         <div class="transaction-date">${transaction.date}</div>
                                         <div class="transaction-description">${transaction.transactionType.value} - ${transaction.transfer.transferDescription}</div>
                                     </div>
-                                    <div class="transaction-amount">ZMW ${transaction.amount}</div>
+                                    <div class="transaction-amount">K${transaction.amount}</div>
                                 </li>
                             </c:forEach>
                         </ul>

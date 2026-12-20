@@ -48,7 +48,7 @@ public class ContractController {
     }
 
     /** Visibility rule as SQL on alias c. */
-    private static String scope(User user, MapSqlParameterSource p) {
+    static String scope(User user, MapSqlParameterSource p) {
         boolean admin = user.getRole() != null && user.getRole().getRoleType() == RoleType.ADMIN;
         if (admin) return " c.internal = 0 ";
         p.addValue("org", user.getOrganizationId());

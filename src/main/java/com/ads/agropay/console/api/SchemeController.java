@@ -54,7 +54,7 @@ public class SchemeController {
     }
 
     /** The visibility rule as SQL on alias sc, adding the owner parameter when needed. */
-    private static String scope(User user, MapSqlParameterSource p) {
+    static String scope(User user, MapSqlParameterSource p) {
         boolean admin = user.getRole() != null && user.getRole().getRoleType() == RoleType.ADMIN;
         if (admin) return " 1 = 1 ";
         p.addValue("owner", user.getOrganizationId());

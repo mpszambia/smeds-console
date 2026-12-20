@@ -22,8 +22,8 @@ export interface Bar {
 }
 
 /** Horizontal bars, biggest first; the leader in brand red. Rows past `max` are summed as "Other …". */
-export function BarList({ bars, max = 8, otherNoun = 'items', empty = 'Nothing recorded.' }:
-  { bars: Bar[] | undefined; max?: number; otherNoun?: string; empty?: string }) {
+export function BarList({ bars, max = 8, otherNoun = 'items', empty = 'Nothing recorded.', format = (v) => v.toLocaleString('en-GB') }:
+  { bars: Bar[] | undefined; max?: number; otherNoun?: string; empty?: string; format?: (v: number) => string }) {
   if (bars === undefined) return null; // still loading
   const shown = bars.length > max ? [...bars.slice(0, max - 1), {
     label: `Other ${bars.length - (max - 1)} ${otherNoun}`,
@@ -38,7 +38,7 @@ export function BarList({ bars, max = 8, otherNoun = 'items', empty = 'Nothing r
           <>
             <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{b.label}</span>
             <span style={{ height: 11, borderRadius: 4, width: `${(b.count / top) * 100}%`, background: i === 0 ? '#D40924' : '#9FB3BD' }} />
-            <span style={{ textAlign: 'right', fontWeight: 600 }}>{b.count.toLocaleString('en-GB')}</span>
+            <span style={{ textAlign: 'right', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{format(b.count)}</span>
           </>
         );
         const style = { display: 'grid', gridTemplateColumns: 'minmax(64px, 42%) minmax(24px, 1fr) auto', alignItems: 'center', gap: 10, fontSize: 12.5, color: 'inherit', textDecoration: 'none' } as const;

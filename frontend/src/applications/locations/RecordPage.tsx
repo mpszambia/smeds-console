@@ -96,6 +96,7 @@ function Details({ d, orgs }: { d: LocationRecord; orgs?: string }) {
     : d.latitude != null ? 'Not recorded (the form\'s default point)' : 'Not recorded';
   const [editing, setEditing] = useState(false);
   const [picked, setPicked] = useState<{ lat: number; lng: number } | null>(null);
+  const [gpsError, setGpsError] = useState<string | null>(null);
   const save = useSetPosition(d.id);
   const approx = !has && d.approxLatitude != null && d.approxLongitude != null;
   const pins = useMemo(() => {
@@ -109,12 +110,19 @@ function Details({ d, orgs }: { d: LocationRecord; orgs?: string }) {
 
   const start = () => {
     setPicked(has ? { lat: d.latitude!, lng: d.longitude! } : null);
+    setGpsError(null);
     save.reset();
     setEditing(true);
   };
-  const useDeviceGps = () => navigator.geolocation?.getCurrentPosition(
-    (p) => setPicked({ lat: p.coords.latitude, lng: p.coords.longitude }),
-    () => undefined, { enableHighAccuracy: true, timeout: 15000 });
+  const useDeviceGps = () => {
+    setGpsError(null);
+    navigator.geolocation?.getCurrentPosition(
+      (p) => setPicked({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      (e) => setGpsError(e.code === 1
+        ? 'Location access was refused by this browser. Allow it in the browser\'s site settings, or click the map instead.'
+        : 'This device\'s position could not be found. Click the map or type the coordinates instead.'),
+      { enableHighAccuracy: true, timeout: 15000 });
+  };
   const submit = () => picked && save.mutate({ latitude: picked.lat, longitude: picked.lng }, { onSuccess: () => setEditing(false) });
 
   return (
@@ -159,6 +167,7 @@ function Details({ d, orgs }: { d: LocationRecord; orgs?: string }) {
             <div style={{ flex: 1 }} />
             <Button size="xs" variant="default" onClick={() => setEditing(false)} disabled={save.isPending}>Cancel</Button>
             <Button size="xs" color="navy.8" onClick={submit} disabled={!picked} loading={save.isPending}>Save position</Button>
+            {gpsError && <Text fz={12} c="orange.8" w="100%">{gpsError}</Text>}
             {save.isError && <Text fz={12} c="red" w="100%">{(save.error as Error).message}</Text>}
           </Group>
         )}

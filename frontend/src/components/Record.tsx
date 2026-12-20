@@ -68,11 +68,11 @@ export function RecordTabs({ base, tabs, more = [] }:
   );
 }
 
-/** Label / value pairs in two columns. */
-export function DetailList({ items }: { items: [string, ReactNode, boolean?][] }) {
+/** Label / value pairs, two pairs per row (one per row with `single`, for narrow spaces). */
+export function DetailList({ items, single }: { items: [string, ReactNode, boolean?][]; single?: boolean }) {
   return (
     <Paper withBorder p="sm" px="md" style={{ flex: '0 0 auto' }}>
-      <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(120px, auto) 1fr minmax(120px, auto) 1fr', gap: '6px 16px', fontSize: 13.5 }}>
+      <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: single ? 'minmax(120px, auto) 1fr' : 'minmax(120px, auto) 1fr minmax(120px, auto) 1fr', gap: '6px 16px', fontSize: 13.5 }}>
         {items.map(([k, v, m]) => [
           <dt key={`${k}-t`} style={{ color: '#5B6770' }}>{k}</dt>,
           <dd key={`${k}-d`} style={{ margin: 0, ...(m ? mono : {}) }}>{v ?? '–'}</dd>,

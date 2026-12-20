@@ -39,7 +39,10 @@
     String posStart = request.getParameter("posStart");
     String searchValue = request.getParameter("searchValue");
     String count = request.getParameter("count");
-    boolean globalContracts = Boolean.parseBoolean(request.getParameter("all"));
+    boolean globalContracts = Boolean.parseBoolean(request.getParameter("all"))
+            // all=true lists every organisation's contracts: administrators only (any user could add it to the address).
+            && currentUser.getRole() != null
+            && currentUser.getRole().getRoleType() == com.ads.agropay.persistence.security.views.RoleType.ADMIN;
 
     if (posStart == null) {
         posStart = "0";

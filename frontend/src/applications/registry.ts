@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import { ContractsApp } from './contracts';
 import { FarmersApp } from './farmers';
+import { LocationsApp } from './locations';
+import { OrganizationsApp } from './organizations';
 import { SchemesApp } from './schemes';
 import { SmeRetailersApp } from './sme-retailers';
 
@@ -13,6 +15,8 @@ export const reactApplications: Record<string, ComponentType> = {
   farmers: FarmersApp,
   schemes: SchemesApp,
   contracts: ContractsApp,
+  organizations: OrganizationsApp,
+  locations: LocationsApp,
 };
 
 export function reactApplicationFor(moduleCode: string, appSlug: string): ComponentType | undefined {

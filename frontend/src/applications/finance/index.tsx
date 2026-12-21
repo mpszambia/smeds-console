@@ -1,4 +1,6 @@
-import { Anchor, Select, Text, TextInput } from '@mantine/core';
+import { Anchor, Button, Group, SegmentedControl, Select, Text, TextInput } from '@mantine/core';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/api/client';
 import { IconSearch, IconX } from '@tabler/icons-react';
 import { createColumnHelper, type ColumnDef } from '@tanstack/react-table';
 import { useMemo } from 'react';
@@ -6,7 +8,6 @@ import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { BarList, ChartPanel, MonthBars } from '@/components/Charts';
 import { DataTable } from '@/components/DataTable';
 import { FigureTile } from '@/components/FigureTile';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
 import { FilterBar, Page, PageHeader, ViewSwitch } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
@@ -15,7 +16,7 @@ import { AppLink, fmtCount, fmtNumber, pager, query, subText, useBase, useGet, u
 
 /**
  * Finance. Addresses inside /app/<module>/finance: (none) dashboard · purchases · delivery-notes[/<id>] · invoices[/<id>]
- * · vouchers[/<id>] · approvals (the legacy Finance page, where vouchers are approved, authorised and paid).
+ * · vouchers[/<id>] · approvals (the queue of vouchers waiting for an approval, an authorisation or a payment).
  */
 export function FinanceApp() {
   return (
@@ -131,13 +132,13 @@ function Dashboard() {
 }
 
 /** One searchable, filterable, paged list. */
-function ListView<T>({ title, path, filterKeys, filters, placeholder, columns, getRowId, onRowClick, empty }: {
-  title: string; path: string; filterKeys: string[];
+function ListView<T>({ title, path, filterKeys, filters, placeholder, columns, getRowId, onRowClick, empty, defaults }: {
+  title: string; path: string; filterKeys: string[]; defaults?: Record<string, string>;
   filters: (values: Record<string, string>, update: (c: Record<string, string | null>) => void) => React.ReactNode;
   placeholder: string; columns: ColumnDef<T, any>[]; getRowId: (r: T) => string; onRowClick?: (r: T) => void; empty: string; // eslint-disable-line @typescript-eslint/no-explicit-any
 }) {
   const { values, search, page, typed, setTyped, update } = useListState(filterKeys);
-  const list = useGet<Paged<T>>(`${path}?${query({ search, ...values, offset: page * 100, limit: 100 })}`);
+  const list = useGet<Paged<T>>(`${path}?${query({ search, ...defaults, ...Object.fromEntries(Object.entries(values).filter(([, x]) => x)), offset: page * 100, limit: 100 })}`);
   const pg = pager(list.data?.total ?? 0, page, 100, (p) => update({ page: p ? String(p) : null }));
   return (
     <Page>
@@ -368,12 +369,14 @@ function VoucherRecordPage() {
   const v = r.data?.voucher;
   const sc = r.data?.schedule;
   const columns = useVoucherColumns();
+  const control = useGet<VoucherControl>(Number.isFinite(id) ? `/finance/vouchers/${id}/control` : undefined);
   if (r.isError) return <Page><Text c="dimmed">{(r.error as Error).message}. <Anchor component={Link} to={`${base}/vouchers`}>Back to vouchers</Anchor></Text></Page>;
   return (
     <Page>
       <RecordHeader backTo={`${base}/vouchers`} backLabel="Payment vouchers" title={v?.code ?? (v ? `Voucher ${v.id}` : 'Loading…')}
         status={v && <StatusChip label={label(CONTROL, v.control)} tone={v.control === 'PROCESSED' || v.control === 'AUTHORIZATION_GRANTED' ? 'good' : 'neutral'} />}
         facts={v && <>{label(VOUCHER_TYPE, v.type)} · to <AppLink base={v.payeeType === 'PERSON' ? links.farmers : links.organizations} id={v.payeeId}>{v.payee ?? '–'}</AppLink></>}
+        actions={v && control.data && <VoucherSteps id={id} value={Number(v.value ?? 0)} c={control.data} />}
         figures={<>
           <Figure label="Value" value={v ? formatMoney(v.value) : '…'} mono />
           <Figure label="Paid out" value={v ? formatMoney(v.disbursed) : '…'} mono />
@@ -385,7 +388,10 @@ function VoucherRecordPage() {
         <Route index element={v ? <DetailList items={[
           ['Voucher', v.code ?? '–', true], ['Type', label(VOUCHER_TYPE, v.type)], ['Payee', v.payee ?? '–'], ['Payee type', humanize(v.payeeType)],
           ['Value', formatMoney(v.value), true], ['Paid out', formatMoney(v.disbursed), true], ['Payment status', humanize(v.paymentStatus)],
-          ['Approval', label(CONTROL, v.control)], ['Created', formatDateTime(v.created)],
+          ['Approval', label(CONTROL, v.control)], ['Created', `${formatDateTime(v.created)}${control.data?.createdBy ? ` by ${control.data.createdBy}` : ''}`],
+          ['Approved by', control.data?.approvedBy ? `${control.data.approvedBy}, ${formatDateTime(control.data.approved)}` : v.control === 'GENERATED' ? '–' : 'Not recorded (before December 2026)'],
+          ['Authorised by', control.data?.authorizedBy ? `${control.data.authorizedBy}, ${formatDateTime(control.data.authorized)}` : '–'],
+          ['Your next step', control.data ? (control.data.allowed.length ? control.data.allowed.map((a) => STEP_LABEL[a] ?? a).join(', ') : control.data.reason ?? 'None') : '…'],
           ['Schedule', sc?.code ?? '–', true], ['Paying branch', sc?.branch ?? '–'], ['Disbursement date', formatDate(sc?.disbursementDate)],
           ['Schedule status', humanize(sc?.status)], ['Schedule approval', label(CONTROL, sc?.control)], ['Reviewed', formatDate(sc?.reviewed)],
           ['Approved', formatDate(sc?.approved)],
@@ -398,12 +404,53 @@ function VoucherRecordPage() {
   );
 }
 
-function Approvals() {
-  const module = useParams().module;
+interface VoucherControl {
+  voucherId: number; paymentStatus?: string; control?: string; createdById?: number; createdBy?: string; created?: string;
+  approvedById?: number; approvedBy?: string; approved?: string; authorizedById?: number; authorizedBy?: string; authorized?: string;
+  allowed: string[]; reason?: string;
+}
+
+const STEP_LABEL: Record<string, string> = {
+  approve: 'Approve', authorise: 'Authorise payment', 'payment-sent': 'Payment sent', 'payment-confirmed': 'Confirm paid',
+};
+const STEP_CONFIRM: Record<string, string> = {
+  approve: 'Approve this voucher? Another person (an administrator) will then authorise payment.',
+  authorise: 'Authorise payment of this voucher? It then goes to be paid.',
+  'payment-sent': 'Record that payment of this voucher has been sent from the bank or wallet?',
+  'payment-confirmed': 'Record that this payment has been confirmed and reconciled? The voucher will be closed as paid.',
+};
+
+/** The steps the signed-in user may take on a voucher, each confirmed before it is sent. */
+function VoucherSteps({ id, value, c }: { id: number; value: number; c: VoucherControl }) {
+  const qc = useQueryClient();
+  const step = useMutation({ mutationFn: (s: string) => api.post(`/finance/vouchers/${id}/${s}`), onSuccess: () => qc.invalidateQueries() });
+  if (!c.allowed.length) return null;
   return (
-    <Page>
-      <PageHeader title="Finance" description="Approving, authorising and paying vouchers still happens in the legacy Finance page, shown here." beside={<Views />} />
-      <LegacyEmbed url={module === 'fsm' ? '/restricted/fsm/finance/sub_finance.jsp' : '/restricted/admin/finance/sub_finance.jsp'} title="Finance approvals (legacy page)" />
-    </Page>
+    <Group gap={6}>
+      {step.isError && <Text fz={12} c="red.8" maw={320}>{(step.error as Error).message}</Text>}
+      {c.allowed.map((s) => (
+        <Button key={s} size="compact-sm" color="navy.8" loading={step.isPending}
+                onClick={() => { if (window.confirm(`${STEP_CONFIRM[s] ?? s}\n\nAmount: ${formatMoney(value)}`)) step.mutate(s); }}>
+          {STEP_LABEL[s] ?? s}
+        </Button>
+      ))}
+    </Group>
+  );
+}
+
+/** Vouchers waiting for the next step: approval, authorisation, or payment. Each voucher shows who may act and why. */
+function Approvals() {
+  const columns = useVoucherColumns();
+  const navigate = useNavigate();
+  const base = useBase();
+  return (
+    <ListView<Voucher> title="Approvals" path="/finance/vouchers" filterKeys={['control']} placeholder="Voucher, payee or schedule"
+      columns={columns} getRowId={(v) => String(v.id)} onRowClick={(v) => navigate(`${base}/vouchers/${v.id}`)}
+      empty="Nothing is waiting at this step."
+      filters={(v, update) => (
+        <SegmentedControl size="xs" value={v.control || 'GENERATED'} onChange={(x) => update({ control: x })}
+          data={[{ label: 'To approve', value: 'GENERATED' }, { label: 'To authorise', value: 'APPROVAL_GRANTED' }, { label: 'To pay', value: 'AUTHORIZATION_GRANTED' }]} />
+      )}
+      defaults={{ control: 'GENERATED' }} />
   );
 }

@@ -2,9 +2,16 @@ import type { ComponentType } from 'react';
 import { CommoditiesApp } from './commodities';
 import { ContractsApp } from './contracts';
 import { FarmersApp } from './farmers';
+import { InputsApp } from './inputs';
 import { LocationsApp } from './locations';
 import { OrganizationsApp } from './organizations';
 import { SchemesApp } from './schemes';
+import { ServicesApp } from './services';
+import { AssetsApp } from './assets';
+import { TerminalsApp } from './terminals';
+import { MobilesApp } from './mobiles';
+import { UsersApp } from './users';
+import { FinanceApp } from './finance';
 import { SmeRetailersApp } from './sme-retailers';
 
 /**
@@ -19,6 +26,14 @@ export const reactApplications: Record<string, ComponentType> = {
   organizations: OrganizationsApp,
   locations: LocationsApp,
   commodities: CommoditiesApp,
+  inputs: InputsApp,
+  services: ServicesApp,
+  assets: AssetsApp,
+  terminals: TerminalsApp,
+  mobiles: MobilesApp,
+  users: UsersApp,
+  // Administration's Finance only: Financial Services has its own Finance application.
+  'admin/finance': FinanceApp,
 };
 
 export function reactApplicationFor(moduleCode: string, appSlug: string): ComponentType | undefined {

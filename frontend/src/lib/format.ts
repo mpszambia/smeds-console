@@ -36,6 +36,6 @@ export function formatQuantity(value: number | null | undefined, unit: string): 
 export function humanize(code: string | null | undefined): string {
   if (!code) return '–';
   const words = code.replace(/[_-]+/g, ' ').trim().toLowerCase()
-    .replace(/\b(eft|sms|otp|nrc|pos|id|zmw)\b/g, (w) => w.toUpperCase());
+    .replace(/\b(eft|sms|otp|nrc|pos|id|zmw|ais|ngo|sme|mcc|fisp)\b/g, (w) => w.toUpperCase());
   return words.charAt(0).toUpperCase() + words.slice(1);
 }

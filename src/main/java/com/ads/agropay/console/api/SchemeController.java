@@ -216,6 +216,7 @@ public class SchemeController {
         if (bool(s.get("inputAllocationScheme"))) kinds.add("input-allocation");
         if (bool(s.get("commodityPurchaseScheme"))) kinds.add("commodity-purchase");
         if (bool(s.get("outGrower"))) kinds.add("out-grower");
+        if (bool(s.get("contributionCollectionScheme"))) kinds.add("contributions");
 
         Map<String, Object> cp = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(cp.purchasePrice * cp.qtyReceived), 0) AS v, " +
                 " MAX(cp.creationTime) AS last FROM commodity_purchases cp WHERE cp.schemeId = :id", p);

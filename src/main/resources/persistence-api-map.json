@@ -416,12 +416,10 @@
  "BankBranchResource": {
   "create": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/bank/branch/create",
     "oldVerb": "POST",
-    "path": "/resources/bank/branch/resources/update",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    },
    {
     "oldPath": "/resources/bank/branch/create/form",
@@ -463,12 +461,10 @@
  "BankResource": {
   "create": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/bank/create",
     "oldVerb": "POST",
-    "path": "/resources/bank/resources/all",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    },
    {
     "oldPath": "/resources/bank/create/form",
@@ -499,12 +495,10 @@
   ],
   "update": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/bank/update",
     "oldVerb": "POST",
-    "path": "/resources/bank/resources/all",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    }
   ]
  },
@@ -5556,12 +5550,10 @@
   ],
   "create": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/scheme/create",
     "oldVerb": "POST",
-    "path": "/resources/scheme/all",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    },
    {
     "oldPath": "/resources/scheme/create/form",
@@ -6206,12 +6198,10 @@
   ],
   "update": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/scheme/update",
     "oldVerb": "PUT",
-    "path": "/resources/scheme/all",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    },
    {
     "oldPath": "/resources/scheme/update/organization",
@@ -6967,12 +6957,10 @@
   ],
   "create": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/transporters/create",
     "oldVerb": "POST",
-    "path": "/resources/transporters/resources/all",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    }
   ],
   "getAllTransporters": [
@@ -7037,12 +7025,10 @@
   ],
   "update": [
    {
-    "note": "server uses GET fuzzy match, check",
+    "note": "was matched to a GET read by guesswork, so the write silently did nothing; no platform endpoint yet",
     "oldPath": "/resources/transporters/update",
     "oldVerb": "PUT",
-    "path": "/resources/transporters/resources/all",
-    "status": "renamed",
-    "verb": "GET"
+    "status": "missing"
    }
   ]
  },

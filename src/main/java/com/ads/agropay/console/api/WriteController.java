@@ -105,6 +105,38 @@ public class WriteController {
         }
     }
 
+    /**
+     * Posts a form to a platform endpoint the console's client library cannot reach (its call map has no usable entry),
+     * and returns the platform's JSON answer.
+     */
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> platformForm(String path, Map<String, Object> form) {
+        String base = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString().replaceAll("/+$", "");
+        StringBuilder body = new StringBuilder();
+        form.forEach((k, v) -> {
+            if (v == null) return;
+            if (body.length() > 0) body.append('&');
+            body.append(java.net.URLEncoder.encode(k, java.nio.charset.StandardCharsets.UTF_8)).append('=')
+                .append(java.net.URLEncoder.encode(String.valueOf(v), java.nio.charset.StandardCharsets.UTF_8));
+        });
+        try {
+            var response = HTTP.send(java.net.http.HttpRequest.newBuilder()
+                            .uri(java.net.URI.create(base + path)).timeout(java.time.Duration.ofSeconds(30))
+                            .header("Content-Type", "application/x-www-form-urlencoded").header("Accept", "application/json")
+                            .POST(java.net.http.HttpRequest.BodyPublishers.ofString(body.toString())).build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+            Map<String, Object> result = response.body() == null || response.body().isBlank() ? Map.of() : JSON.readValue(response.body(), Map.class);
+            if (response.statusCode() >= 300) {
+                throw new ApiErrors.ApiException(502, "The platform refused the request: " + result.getOrDefault("message", response.statusCode()));
+            }
+            return result;
+        } catch (ApiErrors.ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiErrors.ApiException(502, "Could not reach the platform: " + e.getMessage());
+        }
+    }
+
     static long created(RestResponse<Long> r, String what) {
         if (r == null || !r.isSuccess() || r.getPayload() == null || r.getPayload() <= 0) {
             throw new ApiErrors.ApiException(400, "The platform did not create the " + what + (r != null && r.getMessage() != null ? ": " + r.getMessage() : ""));
@@ -420,7 +452,15 @@ public class WriteController {
                 "inputTypes", db.query("SELECT typeId, TRIM(typeName) AS x FROM input_types ORDER BY x", p,
                         (rs, i) -> new Choice(rs.getString("typeId"), rs.getString("x"))),
                 "organizations", db.query("SELECT organizationId, TRIM(organizationName) AS x FROM organizations WHERE active = 1 ORDER BY x", p,
-                        (rs, i) -> new Choice(rs.getString("organizationId"), rs.getString("x"))));
+                        (rs, i) -> new Choice(rs.getString("organizationId"), rs.getString("x"))),
+                "districts", db.query("SELECT d.districtId, CONCAT(TRIM(d.districtName), ' (', TRIM(pr.provinceName), ')') AS x FROM districts d " +
+                        " LEFT JOIN provinces pr ON pr.provinceId = d.provinceId ORDER BY d.districtName", p,
+                        (rs, i) -> new Choice(rs.getString("districtId"), rs.getString("x"))),
+                "inputs", db.query("SELECT i.inputId, CONCAT(TRIM(i.inputName), ' (', COALESCE(TRIM(o.organizationName), 'no supplier'), ')') AS x " +
+                        " FROM inputs i LEFT JOIN organizations o ON o.organizationId = i.productOwner WHERE i.active = 1 ORDER BY x", p,
+                        (rs, i) -> new Choice(rs.getString("inputId"), rs.getString("x"))),
+                "commodities", db.query("SELECT commodityId, TRIM(commodityName) AS x FROM commodities WHERE active = 1 ORDER BY x", p,
+                        (rs, i) -> new Choice(rs.getString("commodityId"), rs.getString("x"))));
     }
     // ---------- an organisation's catalogue (replaces the legacy Services / Inputs / Commodities tabs) ----------
 

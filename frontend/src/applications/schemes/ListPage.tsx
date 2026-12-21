@@ -3,7 +3,9 @@ import { useDebouncedValue } from '@mantine/hooks';
 import { IconSearch, IconX } from '@tabler/icons-react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { FormDialog } from '@/components/FormDialog';
+import { KIND_OPTIONS, SCHEME_TYPES, VISIBILITY } from './RecordPage';
 import { DataTable } from '@/components/DataTable';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { Figure, mono } from '@/components/Record';
@@ -16,6 +18,8 @@ const col = createColumnHelper<SchemeRow>();
 
 /** Schemes › List. Search, filters, page and the selected scheme are in the address. */
 export function ListPage() {
+  const navigate = useNavigate();
+  const listBase = useBase();
   const [params, setParams] = useSearchParams();
   const search = params.get('q') ?? '';
   const kind = params.get('kind') ?? '';
@@ -64,7 +68,18 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="Schemes" description="Programmes that enrol farmers for inputs, credit or produce purchases" beside={<AppViews />} />
+      <PageHeader title="Schemes" description="Programmes that enrol farmers for inputs, credit or produce purchases" beside={<AppViews />}
+                  actions={<FormDialog mode="create" title="Create a scheme" path="/schemes" submitLabel="Create"
+                                       onSaved={(r) => navigate(`${listBase}/${(r as { id: number }).id}`)}
+                                       trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Create scheme</Button>}
+                                       fields={[
+                                         { name: 'name', label: 'Name', required: true },
+                                         { name: 'ownerId', label: 'Owner', kind: 'select', options: 'organizations', description: 'Leave empty for your own organisation' },
+                                         { name: 'type', label: 'Main type', kind: 'select', options: SCHEME_TYPES, required: true },
+                                         { name: 'kinds', label: 'What the scheme does', kind: 'multiselect', options: KIND_OPTIONS },
+                                         { name: 'farmerVisibility', label: 'Farmer visibility', kind: 'select', options: VISIBILITY, required: true },
+                                         { name: 'capital', label: 'Capital', kind: 'money' },
+                                       ]} />} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name, code or owner"
                    leftSection={<IconSearch size={15} />} w={240} aria-label="Search schemes"

@@ -1,5 +1,5 @@
 import { humanize } from '../lib/format';
-import { Alert, Button, Group, Modal, NumberInput, Select, Stack, Switch, Textarea, TextInput } from '@mantine/core';
+import { Alert, Button, Group, Modal, MultiSelect, NumberInput, Select, Stack, Switch, Textarea, TextInput } from '@mantine/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { IconPencil, IconPlus } from '@tabler/icons-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -10,7 +10,7 @@ import { api } from '@/api/client';
  * form is a short list. Edits send only the fields that changed; creates send everything filled in.
  */
 
-export type FieldKind = 'text' | 'textarea' | 'number' | 'money' | 'select' | 'switch' | 'date';
+export type FieldKind = 'text' | 'textarea' | 'number' | 'money' | 'select' | 'multiselect' | 'switch' | 'date';
 
 export interface Field {
   name: string;
@@ -23,7 +23,7 @@ export interface Field {
   placeholder?: string;
 }
 
-export type ChoiceList = 'towns' | 'organizationTypes' | 'locationTypes' | 'serviceTypes' | 'inputTypes' | 'organizations';
+export type ChoiceList = 'towns' | 'organizationTypes' | 'locationTypes' | 'serviceTypes' | 'inputTypes' | 'organizations' | 'districts' | 'inputs' | 'commodities';
 
 type Values = Record<string, unknown>;
 
@@ -63,7 +63,10 @@ export function FormDialog({ title, fields, initial = {}, mode, path, onSaved, t
       const now = values[f.name];
       const before = initial[f.name];
       if (mode === 'create') {
-        if (now !== undefined && now !== null && now !== '') out[f.name] = now;
+        if (now !== undefined && now !== null && now !== '' && !(Array.isArray(now) && now.length === 0)) out[f.name] = now;
+      } else if (Array.isArray(now) || Array.isArray(before)) {
+        const a = [...((now as string[]) ?? [])].sort().join(','), b = [...((before as string[]) ?? [])].sort().join(',');
+        if (a !== b) out[f.name] = now ?? [];
       } else if (String(now ?? '') !== String(before ?? '')) {
         out[f.name] = now === '' ? null : now;
       }
@@ -114,6 +117,8 @@ export function FormDialog({ title, fields, initial = {}, mode, path, onSaved, t
                                  onChange={(x) => set(f.name, x ?? '')} nothingFoundMessage="No match" />;
                 case 'date':
                   return <TextInput key={f.name} {...common} type="date" value={typeof v === 'string' ? v.slice(0, 10) : ''} onChange={(e) => set(f.name, e.currentTarget.value)} />;
+                case 'multiselect':
+                  return <MultiSelect key={f.name} {...common} data={opts} value={Array.isArray(v) ? (v as string[]) : []} onChange={(x) => set(f.name, x)} />;
                 case 'switch':
                   return <Switch key={f.name} label={f.label} description={f.description} checked={!!v && v !== 'false'} onChange={(e) => set(f.name, e.currentTarget.checked)} />;
                 default:

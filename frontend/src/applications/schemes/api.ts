@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '@/api/client';
 
-export type Kind = 'credit' | 'input-purchase' | 'input-allocation' | 'commodity-purchase' | 'out-grower';
+export type Kind = 'credit' | 'input-purchase' | 'input-allocation' | 'commodity-purchase' | 'out-grower' | 'contributions';
 
 export const KIND_LABELS: Record<Kind, string> = {
   'input-purchase': 'Input purchase',
@@ -9,6 +9,7 @@ export const KIND_LABELS: Record<Kind, string> = {
   'commodity-purchase': 'Commodity purchase',
   credit: 'Credit',
   'out-grower': 'Out-grower',
+  contributions: 'Farmer contributions',
 };
 
 export interface SchemeRow {
@@ -152,3 +153,14 @@ export const useInputs = (id: number) =>
   useQuery({ queryKey: ['schemes', id, 'inputs'], queryFn: () => api.get<SchemeInput[]>(`${BASE}/${id}/inputs`) });
 export const useCommodities = (id: number) =>
   useQuery({ queryKey: ['schemes', id, 'commodities'], queryFn: () => api.get<SchemeCommodity[]>(`${BASE}/${id}/commodities`) });
+
+export interface Participant {
+  contractId: number; contractNumber?: string; contractType?: string; contractorId?: number; contractor?: string;
+  contractorType?: string; clientId?: number; client?: string; onScheme: boolean; since?: string;
+}
+export interface ConfigOption { configId: number; name: string; label: string; description?: string; enabled: boolean; since?: string }
+
+export const useParticipants = (id: number) =>
+  useQuery({ queryKey: ['schemes', id, 'participants'], queryFn: () => api.get<Participant[]>(`/schemes/${id}/participants`) });
+export const useConfiguration = (id: number) =>
+  useQuery({ queryKey: ['schemes', id, 'configuration'], queryFn: () => api.get<ConfigOption[]>(`/schemes/${id}/configuration`) });

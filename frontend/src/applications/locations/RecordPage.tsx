@@ -8,7 +8,6 @@ import { genderLabel } from '@/applications/farmers/shared';
 import { typeLabel as orgTypeLabel } from '@/applications/organizations/api';
 import { DataTable } from '@/components/DataTable';
 import { LazyMap } from '@/components/LazyMap';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
 import { FormDialog, type Field } from '@/components/FormDialog';
 import { FilterBar, Page } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
@@ -21,7 +20,6 @@ import {
 } from './api';
 import { useBase } from './shared';
 
-const LEGACY = '/restricted/admin/locations';
 
 /** One location: header with figures, then its views. */
 export function RecordPage() {
@@ -35,7 +33,6 @@ export function RecordPage() {
   if (r.isError) {
     return <Page><Text c="dimmed">{(r.error as Error).message}. <Anchor component={Link} to={`${base}/list`}>Back to the list</Anchor></Text></Page>;
   }
-  const legacy = (url: string, title: string) => <LegacyEmbed url={`${LEGACY}/${url}`} title={`${title} (legacy page)`} />;
 
   return (
     <Page>
@@ -73,9 +70,6 @@ export function RecordPage() {
           { path: 'users', label: 'Users' },
         ]}
         more={[
-          { path: 'float', label: 'Float account' },
-          { path: 'day-end', label: 'Day-end reports' },
-          { path: 'receipt-books', label: 'Receipt books' },
         ]} />
       <Routes>
         <Route index element={d ? <Details d={d} orgs={orgs} /> : null} />
@@ -84,9 +78,6 @@ export function RecordPage() {
         <Route path="purchases" element={<Purchases id={id} />} />
         <Route path="farmers" element={<Farmers id={id} />} />
         <Route path="users" element={<Users id={id} />} />
-        <Route path="float" element={d ? legacy(`ViewLocationVault.jsp?id=${id}&loc=${encodeURIComponent(d.name)}`, 'Float account') : null} />
-        <Route path="day-end" element={legacy(`DayEndReports.jsp?id=${id}`, 'Day-end reports')} />
-        <Route path="receipt-books" element={legacy(`viewAssignedReceiptBooks.jsp?locationId=${id}`, 'Receipt books')} />
       </Routes>
     </Page>
   );

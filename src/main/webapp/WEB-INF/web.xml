@@ -153,7 +153,7 @@
         </init-param>
         <init-param>
             <param-name>applicationHome</param-name>
-            <param-value>/restricted/application.jsp</param-value>
+            <param-value>/app/</param-value>
         </init-param>
         <init-param>
             <param-name>loginPage</param-name>

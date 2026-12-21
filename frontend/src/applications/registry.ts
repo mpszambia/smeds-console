@@ -16,12 +16,14 @@ import { LogisticsApp, StocksApp, SupplyChainApp } from './stocks';
 import { TransactionsApp } from './transactions';
 import { CreditApp } from './credit';
 import { SmeRetailersApp } from './sme-retailers';
+import { HomeApp } from './home';
 
 /**
  * Applications already ported to React, keyed by "<application slug>" (all modules) or
  * "<module code>/<application slug>" (one module only). Anything not listed opens its legacy page.
  */
 export const reactApplications: Record<string, ComponentType> = {
+  home: HomeApp,
   'sme-retailers': SmeRetailersApp,
   farmers: FarmersApp,
   schemes: SchemesApp,

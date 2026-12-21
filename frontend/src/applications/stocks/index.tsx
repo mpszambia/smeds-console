@@ -6,7 +6,6 @@ import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { BarList, ChartPanel } from '@/components/Charts';
 import { DataTable } from '@/components/DataTable';
 import { FigureTile } from '@/components/FigureTile';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
 import { FilterBar, Page, PageHeader, ViewSwitch } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
@@ -15,7 +14,7 @@ import { AppLink, fmtCount, fmtNumber, pager, query, subText, useBase, useGet, u
 
 /**
  * Stocks (Commodity Trading). Addresses inside /app/<module>/stocks: (none) dashboard · stock · movements[/<id>]
- * · loading-orders · purchases · workbench (the legacy Stocks page, where transfers and loading orders are created).
+ * · loading-orders · purchases. Read-only: the legacy workbench pages are retired.
  */
 export function StocksApp() {
   return <StockModeApp mode={MODES.stocks} />;
@@ -37,7 +36,6 @@ interface Mode {
   description: string;
   productType?: 'COMMODITY' | 'INPUT';
   views: { label: string; path: string }[];
-  workbench: string;
 }
 
 const MODES: Record<Mode['key'], Mode> = {
@@ -45,22 +43,19 @@ const MODES: Record<Mode['key'], Mode> = {
     key: 'stocks', title: 'Stocks', productType: 'COMMODITY',
     description: 'Commodity stock held by location, movements between depots and to buyers, loading orders and produce purchases',
     views: [{ label: 'Dashboard', path: '' }, { label: 'Stock', path: 'stock' }, { label: 'Movements', path: 'movements' },
-      { label: 'Loading orders', path: 'loading-orders' }, { label: 'Purchases', path: 'purchases' }, { label: 'Workbench', path: 'workbench' }],
-    workbench: '/restricted/ctm/stock-management/sub_stock_management.jsp',
+      { label: 'Loading orders', path: 'loading-orders' }, { label: 'Purchases', path: 'purchases' }],
   },
   supply: {
     key: 'supply', title: 'Supply Chain', productType: 'INPUT',
     description: 'Input stock held by suppliers, distributors and outlets, input orders and stock movements between them',
     views: [{ label: 'Dashboard', path: '' }, { label: 'Stock', path: 'stock' }, { label: 'Orders', path: 'orders' },
-      { label: 'Movements', path: 'movements' }, { label: 'Workbench', path: 'workbench' }],
-    workbench: '/restricted/ism/supply-chain/supply_chain.jsp',
+      { label: 'Movements', path: 'movements' }],
   },
   logistics: {
     key: 'logistics', title: 'Logistics',
     description: 'Vehicles, loading orders and stock in transit',
     views: [{ label: 'Dashboard', path: '' }, { label: 'Vehicles', path: 'vehicles' }, { label: 'Loading orders', path: 'loading-orders' },
-      { label: 'In transit', path: 'in-transit' }, { label: 'Workbench', path: 'workbench' }],
-    workbench: '/restricted/ctm/logistics/sub_logistics.jsp',
+      { label: 'In transit', path: 'in-transit' }],
   },
 };
 
@@ -81,7 +76,6 @@ function StockModeApp({ mode }: { mode: Mode }) {
         <Route path="orders" element={<Orders />} />
         <Route path="orders/:id/*" element={<OrderRecordPage />} />
         <Route path="vehicles" element={<Vehicles />} />
-        <Route path="workbench" element={<Workbench />} />
       </Routes>
     </ModeContext.Provider>
   );
@@ -352,16 +346,6 @@ function Purchases() {
       filters={(v, update) => <Select placeholder="Any kind" value={v.purchaseType || null} clearable w={180} aria-label="Kind of purchase"
                                       data={[{ value: 'ASSET_YIELD', label: 'Yield purchases' }, { value: 'ASSET_CROPPING', label: 'Cropping purchases' }]}
                                       onChange={(x) => update({ purchaseType: x })} />} />
-  );
-}
-
-function Workbench() {
-  const mode = useMode();
-  return (
-    <Page>
-      <Header description={`Creating and changing ${mode.title.toLowerCase()} records still happens in the legacy page, shown here.`} />
-      <LegacyEmbed url={mode.workbench} title={`${mode.title} workbench (legacy page)`} />
-    </Page>
   );
 }
 

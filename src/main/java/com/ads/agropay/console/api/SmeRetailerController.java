@@ -238,6 +238,28 @@ public class SmeRetailerController {
                         rs.getBigDecimal("qty"), rs.getBigDecimal("value"), toTime(rs.getTimestamp("lastSold"))));
     }
 
+    public record Purchase(long id, String number, LocalDateTime time, String purchaseType, Long farmerId, String farmer, String nrc,
+                           String location, String commodity, BigDecimal quantity, String uom, BigDecimal value, String status) {
+    }
+
+    /** Produce bought from farmers at this retailer's outlets (commodity purchases delivered to its locations), newest first. */
+    @GetMapping("/{id}/purchases")
+    public List<Purchase> purchases(HttpServletRequest request, @PathVariable long id) {
+        ApplicationAccess.require(request, APP);
+        return db.query(
+                "SELECT cp.purchaseId, cp.purchaseNumber, cp.creationTime, cp.commodityPurchaseType, b.beneficiaryId, " +
+                "       TRIM(CONCAT_WS(' ', b.firstName, b.lastName)) AS farmer, b.nrc, TRIM(l.locationName) AS loc, TRIM(cm.commodityName) AS commodity, " +
+                "       cp.qtyReceived, cp.uom, cp.purchasePrice * cp.qtyReceived AS v, cp.purchaseStatus " +
+                "FROM commodity_purchases cp JOIN locations l ON l.locationId = cp.deliveredTo " +
+                "LEFT JOIN beneficiaries b ON b.beneficiaryId = cp.deliveredBy LEFT JOIN commodities cm ON cm.commodityId = cp.commodityId " +
+                "WHERE l.parentOrganizationId = :id ORDER BY cp.creationTime DESC, cp.purchaseId DESC LIMIT 1000", Map.of("id", id),
+                (rs, i) -> new Purchase(rs.getLong("purchaseId"), rs.getString("purchaseNumber"), toTime(rs.getTimestamp("creationTime")),
+                        str(rs.getObject("commodityPurchaseType")), rs.getObject("beneficiaryId") == null ? null : rs.getLong("beneficiaryId"),
+                        rs.getString("farmer"), rs.getString("nrc"), rs.getString("loc"), rs.getString("commodity"),
+                        rs.getObject("qtyReceived") == null ? null : dec(rs.getObject("qtyReceived")), str(rs.getObject("uom")),
+                        rs.getObject("v") == null ? null : dec(rs.getObject("v")), str(rs.getObject("purchaseStatus"))));
+    }
+
     // ---------- helpers ----------
 
     private static String str(Object o) {

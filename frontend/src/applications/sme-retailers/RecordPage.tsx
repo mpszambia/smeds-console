@@ -3,11 +3,10 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
 import { Page, PageHeader } from '@/components/Page';
 import { StatusChip } from '@/components/StatusChip';
 import { formatDate, formatMoney, formatMoneyShort } from '@/lib/format';
-import { useFarmers, useProducts, useRetailer, type Farmer, type Outlet, type Product, type RetailerRecord } from './api';
+import { useFarmers, useProducts, usePurchases, useRetailer, type Farmer, type Outlet, type Product, type Purchase, type RetailerRecord } from './api';
 import { ActiveChip, mono, useBase } from './shared';
 
 const TABS = [
@@ -67,7 +66,7 @@ export function RecordPage() {
         <Route index element={d ? <Details d={d} /> : null} />
         <Route path="farmers" element={<Farmers id={id} />} />
         <Route path="products" element={<Products id={id} />} />
-        <Route path="purchases" element={<LegacyEmbed url={`/restricted/admin/dealers/purchasing/sub_purchasing.jsp?agroDealerId=${id}`} title="Commodity purchases (legacy page)" />} />
+        <Route path="purchases" element={<Purchases id={id} />} />
       </Routes>
     </Page>
   );
@@ -130,6 +129,32 @@ function Farmers({ id }: { id: number }) {
 }
 
 const productCol = createColumnHelper<Product>();
+
+const purchaseCol = createColumnHelper<Purchase>();
+const PURCHASE_TYPE: Record<string, string> = { ASSET_YIELD: 'Yield purchase', ASSET_CROPPING: 'Cropping purchase' };
+
+function Purchases({ id }: { id: number }) {
+  const q = usePurchases(id);
+  const columns = useMemo(() => [
+    purchaseCol.accessor((p) => p.number ?? String(p.id), { id: 'number', header: 'Purchase · date', meta: { width: '18%' },
+      cell: (c) => <div style={{ minWidth: 0 }}><b style={mono}>{c.getValue()}</b><div style={{ fontSize: 11.5, color: '#5B6770' }}>{formatDate(c.row.original.time)}</div></div> }),
+    purchaseCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Farmer · NRC', meta: { width: '24%' },
+      cell: (c) => <div style={{ minWidth: 0 }}>{c.getValue()}<div style={{ fontSize: 11.5, color: '#5B6770' }}>{c.row.original.nrc ?? ''}</div></div> }),
+    purchaseCol.accessor((p) => p.commodity ?? '–', { id: 'commodity', header: 'Commodity', meta: { width: '14%' } }),
+    purchaseCol.accessor((p) => p.location ?? '–', { id: 'location', header: 'Outlet', meta: { width: '16%' } }),
+    purchaseCol.accessor((p) => p.quantity, { id: 'qty', header: 'Quantity', meta: { width: '12%', align: 'right' },
+      cell: (c) => (c.getValue() == null ? '–' : `${Number(c.getValue()).toLocaleString('en-GB')} ${c.row.original.uom ?? ''}`.trim()) }),
+    purchaseCol.accessor((p) => p.value, { id: 'value', header: 'Value (K)', meta: { width: '12%', align: 'right', mono: true },
+      cell: (c) => (c.getValue() == null ? '–' : formatMoney(c.getValue() as number, false)) }),
+  ], []);
+  return (
+    <DataTable label="Commodity purchases" data={q.data ?? []} columns={columns} getRowId={(p) => String(p.id)} loading={q.isLoading}
+               footer={q.isError ? `Could not load: ${(q.error as Error).message}`
+                 : `${q.data?.length ?? 0} purchases at this retailer's outlets${(q.data?.length ?? 0) >= 1000 ? ' (latest 1,000)' : ''}${
+                   q.data?.some((p) => p.purchaseType) ? ` · ${[...new Set(q.data.map((p) => PURCHASE_TYPE[p.purchaseType ?? ''] ?? '').filter(Boolean))].join(', ')}` : ''}`}
+               emptyMessage="No produce bought at this retailer's outlets." />
+  );
+}
 
 function Products({ id }: { id: number }) {
   const q = useProducts(id);

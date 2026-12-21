@@ -2,6 +2,7 @@ import { Anchor, Menu, Paper, Text, UnstyledButton } from '@mantine/core';
 import { IconChevronDown } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useRecordCrumb } from '@/shell/Breadcrumbs';
 import { PageHeader } from './Page';
 
 /** Equal-width digits in the main font, so amounts and codes line up (the console's figure style). */
@@ -10,6 +11,9 @@ export const mono = { fontVariantNumeric: 'tabular-nums' } as const;
 /** The summary card at the top of a record: back link, title, status, one line of facts, and figures. */
 export function RecordHeader({ backTo, backLabel, title, status, facts, figures, actions }:
   { backTo: string; backLabel: string; title: string; status?: ReactNode; facts?: ReactNode; figures: ReactNode; actions?: ReactNode }) {
+  const { pathname } = useLocation();
+  const m = pathname.match(/^(.*?\/\d+)(\/|$)/);
+  useRecordCrumb(m?.[1], title);
   return (
     <Paper withBorder p="sm" px="md" style={{ flex: '0 0 auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <PageHeader back={<Anchor component={Link} to={backTo} fz={13} c="dimmed">‹ {backLabel}</Anchor>} title={title} beside={status} actions={actions} />

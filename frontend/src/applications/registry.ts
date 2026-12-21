@@ -17,6 +17,7 @@ import { TransactionsApp } from './transactions';
 import { CreditApp } from './credit';
 import { SmeRetailersApp } from './sme-retailers';
 import { HomeApp } from './home';
+import { CardsApp } from './cards';
 
 /**
  * Applications already ported to React, keyed by "<application slug>" (all modules) or
@@ -24,6 +25,7 @@ import { HomeApp } from './home';
  */
 export const reactApplications: Record<string, ComponentType> = {
   home: HomeApp,
+  cards: CardsApp,
   'sme-retailers': SmeRetailersApp,
   farmers: FarmersApp,
   schemes: SchemesApp,

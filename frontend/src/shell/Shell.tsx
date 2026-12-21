@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useMenu } from '@/api/menu';
 import { useSession } from '@/api/session';
+import { BreadcrumbProvider, Breadcrumbs } from './Breadcrumbs';
 import { findModule, slugOf } from './menuModel';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
@@ -45,7 +46,10 @@ export function Shell() {
       <div className={classes.body}>
         {module && <Sidebar module={module} />}
         <main className={classes.main}>
-          <Outlet />
+          <BreadcrumbProvider>
+            {module && <Breadcrumbs module={module} />}
+            <Outlet />
+          </BreadcrumbProvider>
         </main>
       </div>
       <Spotlight actions={actions} shortcut={['mod + K']} nothingFound="No application by that name"

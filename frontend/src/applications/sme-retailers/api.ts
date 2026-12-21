@@ -114,3 +114,12 @@ export const useFarmers = (id: number) =>
 
 export const useProducts = (id: number) =>
   useQuery({ queryKey: ['sme-retailers', id, 'products'], queryFn: () => api.get<Product[]>(`${BASE}/${id}/products`) });
+
+export interface Purchase {
+  id: number; number?: string; time?: string; purchaseType?: string; farmerId?: number; farmer?: string; nrc?: string;
+  location?: string; commodity?: string; quantity?: number; uom?: string; value?: number; status?: string;
+}
+
+/** Produce bought from farmers at this retailer's outlets (latest 1,000). */
+export const usePurchases = (id: number) =>
+  useQuery({ queryKey: ['sme-retailers', id, 'purchases'], queryFn: () => api.get<Purchase[]>(`${BASE}/${id}/purchases`) });

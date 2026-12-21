@@ -56,7 +56,7 @@ export function ListPage() {
     }),
     col.accessor((r) => r.owner ?? '–', { id: 'owner', header: 'Owner', meta: { width: '22%' } }),
     col.accessor('kinds', { header: 'Kind', meta: { width: '20%' }, cell: (c) => <KindChips kinds={c.getValue()} /> }),
-    col.accessor('farmers', { header: 'Farmers', meta: { width: '9%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
+    col.accessor('farmers', { header: 'Beneficiaries', meta: { width: '9%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
     col.accessor('created', { header: 'Since', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
   ], []);
   const narrowColumns = useMemo(() => columns.filter((c) => c.id !== 'owner' && c.id !== 'created'), [columns]);
@@ -68,7 +68,7 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="Schemes" description="Programmes that enrol farmers for inputs, credit or produce purchases" beside={<AppViews />}
+      <PageHeader title="Schemes" description="Programmes that enrol beneficiaries for inputs, credit or produce purchases" beside={<AppViews />}
                   actions={<FormDialog mode="create" title="Create a scheme" path="/schemes" submitLabel="Create"
                                        onSaved={(r) => navigate(`${listBase}/${(r as { id: number }).id}`)}
                                        trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Create scheme</Button>}
@@ -77,7 +77,7 @@ export function ListPage() {
                                          { name: 'ownerId', label: 'Owner', kind: 'select', options: 'organizations', description: 'Leave empty for your own organisation' },
                                          { name: 'type', label: 'Main type', kind: 'select', options: SCHEME_TYPES, required: true },
                                          { name: 'kinds', label: 'What the scheme does', kind: 'multiselect', options: KIND_OPTIONS },
-                                         { name: 'farmerVisibility', label: 'Farmer visibility', kind: 'select', options: VISIBILITY, required: true },
+                                         { name: 'farmerVisibility', label: 'Beneficiary visibility', kind: 'select', options: VISIBILITY, required: true },
                                          { name: 'capital', label: 'Capital', kind: 'money' },
                                        ]} />} />
       <FilterBar>
@@ -130,7 +130,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
           </Group>
           <Group gap={6}><ActiveChip active={d.active} /><KindChips kinds={d.kinds} /></Group>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <Figure label="Farmers" value={d.figures.farmers.toLocaleString('en-GB')} />
+            <Figure label="Beneficiaries" value={d.figures.farmers.toLocaleString('en-GB')} />
             <Figure label="Locations" value={String(d.figures.locations)} />
             <Figure label="Inputs" value={String(d.figures.inputs)} />
             <Figure label="Commodities" value={String(d.figures.commodities)} />

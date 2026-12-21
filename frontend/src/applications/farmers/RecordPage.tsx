@@ -47,8 +47,8 @@ export function RecordPage() {
   return (
     <Page>
       <RecordHeader
-        backTo={`${base}/list`} backLabel="Farmers"
-        title={d ? d.name || `Farmer ${d.id}` : 'Loading…'}
+        backTo={`${base}/list`} backLabel="Beneficiaries"
+        title={d ? d.name || `Beneficiary ${d.id}` : 'Loading…'}
         status={d && <Group gap={6}><ActiveChip active={d.active} />{d.verified ? <StatusChip label="Verified" tone="good" /> : <StatusChip label="Pre-registered" tone="neutral" />}</Group>}
         actions={d && <FormDialog mode="edit" title={`Edit ${d.name || 'farmer'}`} path={`/farmers/${id}`} fields={EDIT_FIELDS}
                                   initial={{ salutation: known(d.salutation) ?? '', firstName: d.firstName ?? '', lastName: d.lastName ?? '', NRC: d.nrc ?? '',
@@ -210,7 +210,7 @@ function Wallet({ id }: { id: number }) {
       cell: (c) => <StatusChip label={c.getValue()} tone={c.getValue() === 'Posted' ? 'good' : 'bad'} /> }),
   ], []);
   const a = q.data;
-  if (a && a.status === 'NOT_REGISTERED') return <Text c="dimmed">This farmer has no wallet account.</Text>;
+  if (a && a.status === 'NOT_REGISTERED') return <Text c="dimmed">This beneficiary has no wallet account.</Text>;
   if (a && a.status === 'UNAVAILABLE') return <Alert color="yellow" variant="light">The wallet service could not be reached{a.message ? `: ${a.message}` : ''}.</Alert>;
   return (
     <DataTable label="Wallet transactions" isActive={(l) => !l.reversed} data={a?.lines ?? []} columns={columns} getRowId={(l) => String(l.id)} loading={q.isLoading}
@@ -244,7 +244,7 @@ function Purchases({ id }: { id: number }) {
   return (
     <DataTable label="Input purchases" data={q.data ?? []} columns={columns} getRowId={(p) => String(p.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} purchases · ${formatMoney(total)}`}
-               emptyMessage="This farmer has not bought inputs at a retail outlet." />
+               emptyMessage="This beneficiary has not bought inputs at a retail outlet." />
   );
 }
 
@@ -266,7 +266,7 @@ function Sales({ id }: { id: number }) {
   return (
     <DataTable label="Produce sales" data={q.data ?? []} columns={columns} getRowId={(s) => String(s.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} deliveries · ${formatMoney(total)}`}
-               emptyMessage="This farmer has not sold produce through SMEDS." />
+               emptyMessage="This beneficiary has not sold produce through SMEDS." />
   );
 }
 
@@ -284,7 +284,7 @@ function Schemes({ id }: { id: number }) {
   return (
     <DataTable label="Schemes" data={q.data ?? []} columns={columns} getRowId={(s) => String(s.schemeId)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} schemes`}
-               emptyMessage="This farmer is not on any scheme." />
+               emptyMessage="This beneficiary is not on any scheme." />
   );
 }
 
@@ -308,7 +308,7 @@ function Cards({ id }: { id: number }) {
   return (
     <DataTable label="Cards" data={q.data ?? []} columns={columns} getRowId={(c) => String(c.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} cards`}
-               emptyMessage="No card has been issued to this farmer." />
+               emptyMessage="No card has been issued to this beneficiary." />
   );
 }
 
@@ -326,6 +326,6 @@ function Assets({ id }: { id: number }) {
   return (
     <DataTable label="Production assets" data={q.data ?? []} columns={columns} getRowId={(a) => String(a.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} assets`}
-               emptyMessage="No production assets recorded for this farmer." />
+               emptyMessage="No production assets recorded for this beneficiary." />
   );
 }

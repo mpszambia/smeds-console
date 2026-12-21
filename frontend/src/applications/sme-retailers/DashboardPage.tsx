@@ -36,7 +36,7 @@ export function DashboardPage() {
 
   return (
     <Page>
-      <PageHeader title="SME Retailers" description="Small businesses that sell inputs to farmers and buy their produce" beside={<AppViews />} />
+      <PageHeader title="SME Retailers" description="Small businesses that sell inputs to beneficiaries and buy their produce" beside={<AppViews />} />
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
 
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>

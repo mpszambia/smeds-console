@@ -15,12 +15,12 @@ const GROUPS: Record<string, string> = {
   Contracts: 'Operations', Schemes: 'Operations', Logistics: 'Operations', Locations: 'Operations',
   Assets: 'Operations', Terminals: 'Operations', Stocks: 'Operations', 'Supply Chain': 'Operations',
   Transactions: 'Operations', Livestock: 'Operations',
-  Farmers: 'Farmers', Cards: 'Farmers', Mobiles: 'Farmers',
+  Beneficiaries: 'Beneficiaries', Farmers: 'Beneficiaries', Cards: 'Beneficiaries', Mobiles: 'Beneficiaries',
   Finance: 'Finance and Reports', Financials: 'Finance and Reports', Credit: 'Finance and Reports',
   Sacco: 'Finance and Reports', Reports: 'Finance and Reports',
   Users: 'System', Administration: 'System',
 };
-const GROUP_ORDER = ['Partners', 'Catalogue', 'Operations', 'Farmers', 'Finance and Reports', 'System'];
+const GROUP_ORDER = ['Partners', 'Catalogue', 'Operations', 'Beneficiaries', 'Finance and Reports', 'System'];
 
 /** Headings only help in a long list; short modules show their applications flat. */
 const GROUP_THRESHOLD = 9;
@@ -56,8 +56,18 @@ export function findModule(menu: MenuModule[] | undefined, code: string | undefi
   return menu?.find((m) => m.code === code);
 }
 
+/**
+ * Applications renamed in the menu keep their old address working: "Farmers" became "Beneficiaries" (Dec 2026), so
+ * /farmers and /beneficiaries open the same application whichever name the database holds.
+ */
+const SAME_APPLICATION: Record<string, string> = { farmers: 'beneficiaries', beneficiaries: 'farmers' };
+
+export function sameApplication(slug: string, appSlug: string | undefined) {
+  return !!appSlug && (slug === appSlug || SAME_APPLICATION[slug] === appSlug);
+}
+
 export function findApplication(module: MenuModule | undefined, slug: string | undefined) {
-  return module?.applications.find((a) => slugOf(a.name) === slug);
+  return module?.applications.find((a) => sameApplication(slugOf(a.name), slug));
 }
 
 export function homeApplication(module: MenuModule): MenuApplication {

@@ -56,7 +56,7 @@ export function RecordPage() {
           <Figure label="Retail sales" value={d ? formatMoneyShort(d.figures.salesValue) : '…'} mono />
           <Figure label="Produce bought" value={d ? formatMoneyShort(d.figures.purchasesValue) : '…'} mono />
           <Figure label="Last activity" value={d ? formatDate([d.figures.lastSale, d.figures.lastPurchase].filter(Boolean).sort().at(-1)) : '…'} />
-          <Figure label="Farmers registered" value={d ? d.figures.farmersRegistered.toLocaleString('en-GB') : '…'} />
+          <Figure label="Beneficiaries registered" value={d ? d.figures.farmersRegistered.toLocaleString('en-GB') : '…'} />
           <Figure label="Users" value={d ? String(d.figures.users) : '…'} />
         </>}
       />
@@ -66,7 +66,7 @@ export function RecordPage() {
           { path: 'products', label: 'Products' },
           { path: 'sales', label: 'Sales' },
           { path: 'purchases', label: 'Produce bought' },
-          { path: 'farmers', label: 'Farmers' },
+          { path: 'farmers', label: 'Beneficiaries' },
           { path: 'users', label: 'Users' },
         ]}
         more={[
@@ -213,7 +213,7 @@ function Products({ id }: { id: number }) {
 function FarmerCell({ id, name }: { id?: number; name?: string }) {
   const farmers = useAppPath('farmers', useParams().module);
   return id && farmers
-    ? <Anchor component={Link} to={`${farmers}/${id}`} fw={600} c="dark.8" underline="hover">{name || `Farmer ${id}`}</Anchor>
+    ? <Anchor component={Link} to={`${farmers}/${id}`} fw={600} c="dark.8" underline="hover">{name || `Beneficiary ${id}`}</Anchor>
     : <>{name || '–'}</>;
 }
 
@@ -223,7 +223,7 @@ function Sales({ id }: { id: number }) {
   const q = useSales(id);
   const columns = useMemo(() => [
     saleCol.accessor('date', { header: 'Date', meta: { width: '16%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
-    saleCol.accessor((s) => s.farmer ?? '', { id: 'farmer', header: 'Farmer', meta: { width: '32%' }, cell: (c) => <FarmerCell id={c.row.original.farmerId} name={c.getValue()} /> }),
+    saleCol.accessor((s) => s.farmer ?? '', { id: 'farmer', header: 'Beneficiary', meta: { width: '32%' }, cell: (c) => <FarmerCell id={c.row.original.farmerId} name={c.getValue()} /> }),
     saleCol.accessor('items', { header: 'Items', meta: { width: '10%', align: 'right' } }),
     saleCol.accessor('total', { header: 'Total (K)', meta: { width: '18%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     saleCol.accessor((s) => humanize(s.status), { id: 'status', header: 'Status', meta: { width: '24%', nowrap: true } }),
@@ -243,7 +243,7 @@ function Purchases({ id }: { id: number }) {
   const columns = useMemo(() => [
     purchaseCol.accessor('date', { header: 'Date', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     purchaseCol.accessor((p) => p.commodity ?? '–', { id: 'commodity', header: 'Commodity', meta: { width: '16%' }, cell: (c) => <b>{c.getValue()}</b> }),
-    purchaseCol.accessor((p) => p.farmer ?? '', { id: 'farmer', header: 'Farmer', meta: { width: '26%' }, cell: (c) => <FarmerCell id={c.row.original.farmerId} name={c.getValue()} /> }),
+    purchaseCol.accessor((p) => p.farmer ?? '', { id: 'farmer', header: 'Beneficiary', meta: { width: '26%' }, cell: (c) => <FarmerCell id={c.row.original.farmerId} name={c.getValue()} /> }),
     purchaseCol.accessor('quantity', { header: 'Quantity', meta: { width: '14%', align: 'right' }, cell: (c) => formatQuantity(Number(c.getValue()), c.row.original.uom ? humanize(c.row.original.uom) : '') }),
     purchaseCol.accessor('value', { header: 'Value (K)', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     purchaseCol.accessor((p) => humanize(p.status), { id: 'status', header: 'Status', meta: { width: '16%', nowrap: true } }),
@@ -264,7 +264,7 @@ function Farmers({ id }: { id: number }) {
   const [page, setPage] = useState(0);
   const q = useFarmers(id, search, page * 100);
   const columns = useMemo(() => [
-    farmerCol.accessor('name', { header: 'Farmer', meta: { width: '34%' }, cell: (c) => <FarmerCell id={c.row.original.id} name={c.getValue()} /> }),
+    farmerCol.accessor('name', { header: 'Beneficiary', meta: { width: '34%' }, cell: (c) => <FarmerCell id={c.row.original.id} name={c.getValue()} /> }),
     farmerCol.accessor((f) => f.nrc ?? '–', { id: 'nrc', header: 'NRC', meta: { width: '22%', mono: true } }),
     farmerCol.accessor((f) => genderLabel(f.gender), { id: 'gender', header: 'Gender', meta: { width: '18%' } }),
     farmerCol.accessor('registered', { header: 'Registered', meta: { width: '26%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
@@ -275,10 +275,10 @@ function Farmers({ id }: { id: number }) {
     <>
       <FilterBar>
         <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Name or NRC"
-                   leftSection={<IconSearch size={15} />} w={260} aria-label="Search farmers registered here" />
+                   leftSection={<IconSearch size={15} />} w={260} aria-label="Search beneficiaries registered here" />
       </FilterBar>
-      <DataTable label="Farmers registered here" data={q.data?.rows ?? []} columns={columns} getRowId={(f) => String(f.id)} isActive={(f) => f.active}
-                 loading={q.isLoading} emptyMessage={search ? 'No farmers registered here match.' : 'No farmers were registered at this location.'}
+      <DataTable label="Beneficiaries registered here" data={q.data?.rows ?? []} columns={columns} getRowId={(f) => String(f.id)} isActive={(f) => f.active}
+                 loading={q.isLoading} emptyMessage={search ? 'No beneficiaries registered here match.' : 'No beneficiaries were registered at this location.'}
                  footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `Rows ${total ? page * 100 + 1 : 0}–${to} of ${total.toLocaleString('en-GB')}`}
                  footerRight={
                    <Group gap={4}>

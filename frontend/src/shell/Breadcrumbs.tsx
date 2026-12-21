@@ -26,7 +26,7 @@ export function useRecordCrumb(path: string | undefined, title: string | undefin
   }, [path, title, set]);
 }
 
-const VIEW_LABELS: Record<string, string> = { list: 'List', 'loading-orders': 'Loading orders', 'in-transit': 'In transit', 'sign-ins': 'Sign-ins' };
+const VIEW_LABELS: Record<string, string> = { list: 'List', farmers: 'Beneficiaries', 'loading-orders': 'Loading orders', 'in-transit': 'In transit', 'sign-ins': 'Sign-ins' };
 
 export function Breadcrumbs({ module }: { module: MenuModule }) {
   const { pathname } = useLocation();

@@ -220,7 +220,7 @@ function RoleAccessEditor({ id }: { id: number }) {
   if (q.isError) return <ErrorLine error={q.error} />;
   const ticked = (q.data ?? []).reduce((n, m) => n + m.applications.filter((a) => a.granted).length, 0);
   return (
-    <Stack gap="sm" mt="xs">
+    <Stack gap="sm" mt="xs" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
       {!q.isLoading && ticked === 0 && (
         <Alert color="orange" variant="light" p="xs"><Text fz={13}>Nothing is ticked yet, so this role's users keep their older individual permissions.
           Once you tick an application, the role decides access for all its users.</Text></Alert>

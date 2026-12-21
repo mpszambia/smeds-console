@@ -11,7 +11,7 @@ export function useBase() {
 
 export function AppViews() {
   const base = useBase();
-  return <ViewSwitch label="Farmers views" views={[{ label: 'Dashboard', to: base }, { label: 'List', to: `${base}/list` }]} />;
+  return <ViewSwitch label="Beneficiaries views" views={[{ label: 'Dashboard', to: base }, { label: 'List', to: `${base}/list` }]} />;
 }
 
 export function ActiveChip({ active }: { active: boolean }) {
@@ -20,7 +20,7 @@ export function ActiveChip({ active }: { active: boolean }) {
 
 export function FarmerLink({ id, name }: { id: number; name: string }) {
   const base = useBase();
-  return <Anchor component={Link} to={`${base}/${id}`} fw={600} c="dark.8" underline="hover">{name || `Farmer ${id}`}</Anchor>;
+  return <Anchor component={Link} to={`${base}/${id}`} fw={600} c="dark.8" underline="hover">{name || `Beneficiary ${id}`}</Anchor>;
 }
 
 /** "MALE" / "male" / "M" → "Male". */

@@ -331,7 +331,7 @@ function Purchases() {
       id: 'number', header: 'Purchase · kind', meta: { width: '18%' },
       cell: (c) => <div style={{ minWidth: 0 }}><b style={{ fontVariantNumeric: 'tabular-nums' }}>{c.getValue()}</b><div style={subText}>{label(PURCHASE_TYPE, c.row.original.purchaseType)}</div></div>,
     }),
-    pCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '18%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    pCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '18%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     pCol.accessor((p) => p.location ?? '–', { id: 'loc', header: 'Delivered to', meta: { width: '17%' } }),
     pCol.accessor((p) => p.commodity ?? '–', {
       id: 'commodity', header: 'Commodity · quantity', meta: { width: '16%' },
@@ -341,7 +341,7 @@ function Purchases() {
     pCol.accessor((p) => humanize(p.status), { id: 'status', header: 'Status', meta: { width: '10%' } }),
   ], [links.farmers]);
   return (
-    <ListView<Purchase> title="Produce purchases" path="/stocks/purchases" filterKeys={['purchaseType']} placeholder="Number, farmer, location or commodity"
+    <ListView<Purchase> title="Produce purchases" path="/stocks/purchases" filterKeys={['purchaseType']} placeholder="Number, beneficiary, location or commodity"
       columns={columns} getRowId={(p) => String(p.id)} empty="No produce purchases match."
       filters={(v, update) => <Select placeholder="Any kind" value={v.purchaseType || null} clearable w={180} aria-label="Kind of purchase"
                                       data={[{ value: 'ASSET_YIELD', label: 'Yield purchases' }, { value: 'ASSET_CROPPING', label: 'Cropping purchases' }]}

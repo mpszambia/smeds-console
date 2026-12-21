@@ -87,7 +87,7 @@ function Transactions({ id }: { id: number }) {
     txCol.accessor('date', { header: 'Date', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     txCol.accessor((t) => t.product ?? '–', { id: 'product', header: 'Product', meta: { width: '20%' } }),
     txCol.accessor((t) => t.farmer || '–', {
-      id: 'farmer', header: 'Farmer', meta: { width: '20%' },
+      id: 'farmer', header: 'Beneficiary', meta: { width: '20%' },
       cell: (c) => c.row.original.farmerId && farmers
         ? <Anchor component={Link} to={`${farmers}/${c.row.original.farmerId}`} fw={600} c="dark.8" underline="hover">{c.getValue()}</Anchor>
         : c.getValue(),

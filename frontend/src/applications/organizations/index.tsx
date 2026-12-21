@@ -33,5 +33,5 @@ export const SuppliersApp = () => (
 );
 
 export const OffTakersApp = () => (
-  <OrgTypeApp type="COMMODITY_TRADER" title="Off-Takers" description="Commodity traders and processors that buy produce from farmers and aggregators" />
+  <OrgTypeApp type="COMMODITY_TRADER" title="Off-Takers" description="Commodity traders and processors that buy produce from beneficiaries and aggregators" />
 );

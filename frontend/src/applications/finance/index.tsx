@@ -72,7 +72,7 @@ const unit = (u?: string) => (!u ? '' : /^weight_kg$/i.test(u) ? 'kg' : /^unknow
 
 // ---------- views ----------
 
-const DESCRIPTION = 'Produce bought from farmers, delivery notes, invoices and payment vouchers, from purchase to payment';
+const DESCRIPTION = 'Produce bought from beneficiaries, delivery notes, invoices and payment vouchers, from purchase to payment';
 
 function Views() {
   const base = useBase();
@@ -103,7 +103,7 @@ function Dashboard() {
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
         <FigureTile label="Produce bought" value={d ? formatMoneyShort(d.produceBought) : '…'} mono to={`${base}/purchases`} />
-        <FigureTile label="Owed to farmers" value={d ? formatMoneyShort(d.owedToFarmers) : '…'} note={d ? `${fmtCount(d.unpaidPurchases)} purchases not yet paid` : undefined} mono
+        <FigureTile label="Owed to beneficiaries" value={d ? formatMoneyShort(d.owedToFarmers) : '…'} note={d ? `${fmtCount(d.unpaidPurchases)} purchases not yet paid` : undefined} mono
                     to={`${base}/purchases?stage=unpaid`} />
         <FigureTile label="Delivery notes" value={fmtCount(d?.deliveryNotes)} note={d ? `${formatMoneyShort(d.deliveredValue)} assessed` : undefined} to={`${base}/delivery-notes`} />
         <FigureTile label="Invoices" value={fmtCount(d?.invoices)} note={d ? formatMoneyShort(d.invoicedValue) : undefined} to={`${base}/invoices`} />
@@ -173,7 +173,7 @@ function usePurchaseColumns(withNote = true) {
   return useMemo(() => [
     pCol.accessor('time', { header: 'Date', meta: { width: '10%', nowrap: true }, cell: (c) => <span title={formatDateTime(c.getValue())}>{formatDate(c.getValue())}</span> }),
     pCol.accessor((p) => p.number ?? `#${p.id}`, { id: 'number', header: 'Number', meta: { width: '13%', mono: true, nowrap: true } }),
-    pCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '15%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    pCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '15%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     pCol.accessor((p) => p.buyer ?? '–', {
       id: 'buyer', header: 'Buyer · delivered to', meta: { width: '21%' },
       cell: (c) => <div style={{ minWidth: 0 }}><AppLink base={links.organizations} id={c.row.original.buyerId}>{c.getValue()}</AppLink><div style={subText}>{c.row.original.location ?? ''}</div></div>,
@@ -195,7 +195,7 @@ function usePurchaseColumns(withNote = true) {
 function Purchases() {
   const columns = usePurchaseColumns();
   return (
-    <ListView<Purchase> title="Produce purchases" path="/finance/purchases" filterKeys={['status', 'stage']} placeholder="Number, farmer, buyer, outlet or commodity"
+    <ListView<Purchase> title="Produce purchases" path="/finance/purchases" filterKeys={['status', 'stage']} placeholder="Number, beneficiary, buyer, outlet or commodity"
       columns={columns} getRowId={(p) => String(p.id)} empty="No purchases match."
       filters={(v, update) => <>
         <Select placeholder="Any status" value={v.status || null} clearable w={190} aria-label="Status" data={options(PURCHASE_STATUS)} onChange={(x) => update({ status: x })} />
@@ -539,7 +539,7 @@ function RetailerSales() {
     sel.column,
     col.accessor('time', { header: 'Date', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     col.accessor((x) => x.receipt ?? `#${x.id}`, { id: 'receipt', header: 'Receipt', meta: { width: '14%', mono: true, nowrap: true } }),
-    col.accessor((x) => x.farmer ?? '–', { id: 'farmer', header: 'Farmer', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    col.accessor((x) => x.farmer ?? '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     col.accessor((x) => x.location ?? '–', { id: 'location', header: 'Location', meta: { width: '20%' } }),
     col.accessor((x) => x.scheme ?? '–', { id: 'scheme', header: 'Scheme', meta: { width: '14%' } }),
     col.accessor('total', { header: 'Value (K)', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
@@ -568,7 +568,7 @@ function RetailerSales() {
       <FilterBar>
         <SegmentedControl size="xs" value={status} onChange={(x) => { sel.clear(); setStatus(x as typeof status); }}
           data={[{ label: 'Awaiting approval', value: 'OPEN' }, { label: 'Approved for payment', value: 'APPROVED_FOR_PAYMENT' }]} />
-        <TextInput value={search} onChange={(e) => setSearch(e.currentTarget.value)} placeholder="Receipt, farmer, NRC or location" leftSection={<IconSearch size={15} />} w={260} aria-label="Search sales" />
+        <TextInput value={search} onChange={(e) => setSearch(e.currentTarget.value)} placeholder="Receipt, beneficiary, NRC or location" leftSection={<IconSearch size={15} />} w={260} aria-label="Search sales" />
         {act.isError && <Text fz={12} c="red.8">{(act.error as Error).message}</Text>}
       </FilterBar>
       <DataTable label="Input sales" data={rows} columns={columns} getRowId={(x) => String(x.id)} loading={r.isLoading}

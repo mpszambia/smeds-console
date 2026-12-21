@@ -37,7 +37,7 @@ export function RecordPage() {
   const has = (k: string) => !!d?.kinds.includes(k as never);
   const tabs = [
     { path: '', label: 'Details' },
-    { path: 'farmers', label: 'Farmers' },
+    { path: 'farmers', label: 'Beneficiaries' },
     { path: 'locations', label: 'Locations' },
     ...(has('credit') || has('input-purchase') || has('input-allocation') || (d?.figures.inputs ?? 0) > 0 ? [{ path: 'inputs', label: 'Inputs' }] : []),
     ...(has('commodity-purchase') || (d?.figures.commodities ?? 0) > 0 ? [{ path: 'commodities', label: 'Commodities' }] : []),
@@ -47,7 +47,7 @@ export function RecordPage() {
   ];
   const more = [
     { path: 'participants', label: 'Participants' },
-    { path: 'contributions', label: 'Farmer contributions' },
+    { path: 'contributions', label: 'Beneficiary contributions' },
     { path: 'biometrics', label: 'Biometric cards' },
     { path: 'configuration', label: 'Configuration' },
   ];
@@ -64,7 +64,7 @@ export function RecordPage() {
                                              autoGeneratePaymentVoucher: d.autoGeneratePaymentVoucher, active: d.active }} />}
         facts={d && <>{d.code && <span style={mono}>{d.code} · </span>}Owner: {d.owner ?? '–'} · since {formatDate(d.created)}</>}
         figures={<>
-          <Figure label="Farmers" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
+          <Figure label="Beneficiaries" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
           <Figure label="Locations" value={d ? String(d.figures.locations) : '…'} />
           <Figure label="Capital" value={d ? formatMoneyShort(d.capital) : '…'} mono />
           <Figure label="Produce bought" value={d ? formatMoneyShort(d.figures.commodityPurchasesValue) : '…'} mono />
@@ -102,7 +102,7 @@ function Details({ d }: { d: SchemeRecord }) {
       ['Scheme type', humanize(d.type)],
       ['Capital', formatMoney(d.capital), true],
       ['Credit amount', formatMoney(d.creditAmount), true],
-      ['Farmer visibility', humanize(d.farmerVisibility)],
+      ['Beneficiary visibility', humanize(d.farmerVisibility)],
       ['Payment vouchers', d.autoGeneratePaymentVoucher ? 'Generated automatically' : 'Raised by hand'],
       ['Created', formatDate(d.created)],
       ['Status', d.active ? 'Active' : 'Inactive'],
@@ -122,9 +122,9 @@ function Farmers({ id }: { id: number }) {
   const remove = useAction();
   const columns = useMemo(() => [
     farmerCol.accessor('name', {
-      header: 'Farmer', meta: { width: '26%' },
+      header: 'Beneficiary', meta: { width: '26%' },
       cell: (c) => farmers
-        ? <Anchor component={Link} to={`${farmers}/${c.row.original.id}`} fw={600} c="dark.8" underline="hover">{c.getValue() || `Farmer ${c.row.original.id}`}</Anchor>
+        ? <Anchor component={Link} to={`${farmers}/${c.row.original.id}`} fw={600} c="dark.8" underline="hover">{c.getValue() || `Beneficiary ${c.row.original.id}`}</Anchor>
         : <b>{c.getValue()}</b>,
     }),
     farmerCol.accessor((f) => f.nrc ?? '–', { id: 'nrc', header: 'NRC', meta: { width: '15%', mono: true } }),
@@ -143,22 +143,22 @@ function Farmers({ id }: { id: number }) {
     <>
       <FilterBar>
         <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Name or NRC"
-                   leftSection={<IconSearch size={15} />} w={260} aria-label="Search the scheme's farmers" />
+                   leftSection={<IconSearch size={15} />} w={260} aria-label="Search the scheme's beneficiaries" />
         <Group gap={8} ml="auto">
-          <FormDialog mode="create" title="Enrol a farmer" path={`/schemes/${id}/farmers`} submitLabel="Enrol"
-                      fields={[{ name: 'nrc', label: 'Farmer NRC', required: true, placeholder: '123456/12/1' }]}
-                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Enrol farmer</Button>} />
-          <FormDialog mode="create" title="Enrol a district's farmers" path={`/schemes/${id}/farmers/district`} submitLabel="Enrol all"
+          <FormDialog mode="create" title="Enrol a beneficiary" path={`/schemes/${id}/farmers`} submitLabel="Enrol"
+                      fields={[{ name: 'nrc', label: 'Beneficiary NRC', required: true, placeholder: '123456/12/1' }]}
+                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Enrol beneficiary</Button>} />
+          <FormDialog mode="create" title="Enrol a district's beneficiaries" path={`/schemes/${id}/farmers/district`} submitLabel="Enrol all"
                       fields={[{ name: 'districtId', label: 'District', kind: 'select', options: 'districts', required: true,
-                                 description: 'Every farmer registered in the district who is not yet on the scheme. Runs in the background.' }]}
-                      onSaved={(r) => setNote(`${(r as { queued: number }).queued.toLocaleString('en-GB')} farmers are being enrolled; the count updates over a few minutes.`)}
+                                 description: 'Every beneficiary registered in the district who is not yet on the scheme. Runs in the background.' }]}
+                      onSaved={(r) => setNote(`${(r as { queued: number }).queued.toLocaleString('en-GB')} beneficiaries are being enrolled; the count updates over a few minutes.`)}
                       trigger={(open) => <Button size="compact-sm" variant="default" onClick={open}>Enrol a district</Button>} />
         </Group>
       </FilterBar>
       {note && <Alert color="blue" variant="light" mb="xs" withCloseButton onClose={() => setNote(undefined)}>{note}</Alert>}
       {remove.isError && <Alert color="red" variant="light" mb="xs">{(remove.error as Error).message}</Alert>}
-      <DataTable label="Scheme farmers" isActive={(r) => r.active} data={q.data?.rows ?? []} columns={columns} getRowId={(f) => String(f.id)} loading={q.isLoading}
-                 emptyMessage={search ? 'No farmers on this scheme match.' : 'No farmers enrolled on this scheme yet.'}
+      <DataTable label="Scheme beneficiaries" isActive={(r) => r.active} data={q.data?.rows ?? []} columns={columns} getRowId={(f) => String(f.id)} loading={q.isLoading}
+                 emptyMessage={search ? 'No beneficiaries on this scheme match.' : 'No beneficiaries enrolled on this scheme yet.'}
                  footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `Rows ${total ? page * 100 + 1 : 0}–${to} of ${total.toLocaleString('en-GB')}`}
                  footerRight={
                    <Group gap={4}>
@@ -194,7 +194,7 @@ function Inputs({ id }: { id: number }) {
   const toggle = useAction();
   const columns = useMemo(() => [
     inputCol.accessor((i) => i.name ?? `Input ${i.inputId}`, { id: 'name', header: 'Input', meta: { width: '40%' }, cell: (c) => <b>{c.getValue()}</b> }),
-    inputCol.accessor('allocation', { header: 'Allocation per farmer', meta: { width: '18%', align: 'right' }, cell: (c) => Number(c.getValue()).toLocaleString('en-GB') }),
+    inputCol.accessor('allocation', { header: 'Allocation per beneficiary', meta: { width: '18%', align: 'right' }, cell: (c) => Number(c.getValue()).toLocaleString('en-GB') }),
     inputCol.accessor('cost', { header: 'Scheme cost (K)', meta: { width: '16%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     inputCol.accessor('added', { header: 'Added', meta: { width: '13%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     inputCol.display({ id: 'actions', header: '', meta: { width: '13%', align: 'right' }, cell: (c) => {
@@ -202,7 +202,7 @@ function Inputs({ id }: { id: number }) {
       return (
         <Group gap={4} justify="flex-end" wrap="nowrap">
           <FormDialog mode="edit" title={`${r.name ?? 'Input'} on this scheme`} path={`/schemes/${id}/inputs/${r.id}`}
-                      fields={[{ name: 'schemeCost', label: 'Scheme cost', kind: 'money', required: true }, { name: 'allocationQty', label: 'Allocation per farmer', kind: 'number' }]}
+                      fields={[{ name: 'schemeCost', label: 'Scheme cost', kind: 'money', required: true }, { name: 'allocationQty', label: 'Allocation per beneficiary', kind: 'number' }]}
                       initial={{ schemeCost: r.cost, allocationQty: r.allocation }}
                       trigger={(open) => <Button size="compact-xs" variant="light" color="navy.8" onClick={open}>Edit</Button>} />
           <Button size="compact-xs" variant="subtle" color={r.active ? 'red' : 'green'} loading={toggle.isPending}
@@ -217,7 +217,7 @@ function Inputs({ id }: { id: number }) {
                footerRight={<FormDialog mode="create" title="Add an input to the scheme" path={`/schemes/${id}/inputs`} submitLabel="Add"
                                         fields={[{ name: 'inputId', label: 'Input', kind: 'select', options: 'inputs', required: true },
                                                  { name: 'price', label: 'Scheme cost', kind: 'money', required: true },
-                                                 { name: 'allocation', label: 'Allocation per farmer', kind: 'number', description: 'For input-allocation schemes' }]} />}
+                                                 { name: 'allocation', label: 'Allocation per beneficiary', kind: 'number', description: 'For input-allocation schemes' }]} />}
                emptyMessage="No inputs are set up for this scheme." />
   );
 }
@@ -267,9 +267,9 @@ const SCHEME_EDIT_FIELDS: Field[] = [
   { name: 'schemeName', label: 'Name', required: true },
   { name: 'schemeType', label: 'Main type', kind: 'select', options: SCHEME_TYPES, required: true },
   { name: 'kinds', label: 'What the scheme does', kind: 'multiselect', options: KIND_OPTIONS, description: 'Decides which tabs and POS functions the scheme has' },
-  { name: 'farmerVisibility', label: 'Farmer visibility', kind: 'select', options: VISIBILITY, required: true },
+  { name: 'farmerVisibility', label: 'Beneficiary visibility', kind: 'select', options: VISIBILITY, required: true },
   { name: 'schemeCapital', label: 'Capital', kind: 'money' },
-  { name: 'creditAmount', label: 'Credit amount per farmer', kind: 'money' },
+  { name: 'creditAmount', label: 'Credit amount per beneficiary', kind: 'money' },
   { name: 'autoGeneratePaymentVoucher', label: 'Raise payment vouchers automatically', kind: 'switch' },
   { name: 'active', label: 'Active', kind: 'switch' },
 ];

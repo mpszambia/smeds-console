@@ -70,7 +70,7 @@ export function RecordPage() {
           <Figure label="Traders" value={d ? String(d.figures.traders) : '…'} />
           <Figure label="Stock" value={d ? quantity(d.figures.stock) : '…'} mono />
           <Figure label="Produce bought" value={d ? formatMoneyShort(d.figures.valueBought) : '…'} mono />
-          <Figure label="Farmers selling" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
+          <Figure label="Beneficiaries selling" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
           <Figure label="Last purchase" value={d ? formatDate(d.figures.lastPurchase) : '…'} />
         </>}
       />
@@ -183,7 +183,7 @@ function Purchases({ id }: { id: number }) {
     purchaseCol.accessor('time', { header: 'Date', meta: { width: '11%', nowrap: true }, cell: (c) => <span title={formatDateTime(c.getValue())}>{formatDate(c.getValue())}</span> }),
     purchaseCol.accessor((p) => p.number ?? '–', { id: 'number', header: 'Number', meta: { width: '14%', mono: true, nowrap: true } }),
     purchaseCol.accessor((p) => p.farmer || '–', {
-      id: 'farmer', header: 'Farmer', meta: { width: '15%' },
+      id: 'farmer', header: 'Beneficiary', meta: { width: '15%' },
       cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink>,
     }),
     purchaseCol.accessor((p) => p.buyer ?? '–', {
@@ -208,7 +208,7 @@ function Purchases({ id }: { id: number }) {
   return (
     <>
       <FilterBar>
-        <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Number, farmer, buyer or location"
+        <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Number, beneficiary, buyer or location"
                    leftSection={<IconSearch size={15} />} w={290} aria-label="Search purchases" />
       </FilterBar>
       <DataTable label="Purchases" data={q.data?.rows ?? []} columns={columns} getRowId={(p) => String(p.id)} loading={q.isLoading}

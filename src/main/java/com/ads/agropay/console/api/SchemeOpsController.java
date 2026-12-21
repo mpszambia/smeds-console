@@ -258,10 +258,10 @@ public class SchemeOpsController {
         if (value <= 0) throw new ApiErrors.ApiException(400, "The amount must be more than zero");
         Long onScheme = db.queryForObject("SELECT COUNT(*) FROM scheme_farmers sf JOIN beneficiaries b ON b.beneficiaryId = sf.farmerId " +
                 " WHERE sf.schemeId = :id AND b.NRC = :nrc", new MapSqlParameterSource("id", id).addValue("nrc", nrc), Long.class);
-        if (onScheme == null || onScheme == 0) throw new ApiErrors.ApiException(400, "No farmer with NRC " + nrc + " is on this scheme");
+        if (onScheme == null || onScheme == 0) throw new ApiErrors.ApiException(400, "No beneficiary with NRC " + nrc + " is on this scheme");
         Long card = db.queryForObject("SELECT COUNT(*) FROM beneficiary_cards bc JOIN beneficiaries b ON b.beneficiaryId = bc.beneficiaryId WHERE b.NRC = :nrc",
                 Map.of("nrc", nrc), Long.class);
-        if (card == null || card == 0) throw new ApiErrors.ApiException(400, "That farmer has no card to credit; a card is issued at a POS");
+        if (card == null || card == 0) throw new ApiErrors.ApiException(400, "That beneficiary has no card to credit; a card is issued at a POS");
         Map<String, Object> form = new LinkedHashMap<>();
         form.put("nrc", nrc);
         form.put("schemeId", id);

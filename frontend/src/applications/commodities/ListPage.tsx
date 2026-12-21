@@ -17,7 +17,7 @@ const PAGE_SIZE = 100;
 const col = createColumnHelper<CommodityRow>();
 
 const TRADING = [
-  { value: 'bought', label: 'Bought from farmers' },
+  { value: 'bought', label: 'Bought from beneficiaries' },
   { value: 'listed', label: 'Listed by a trader' },
   { value: 'unused', label: 'Not traded yet' },
 ];
@@ -85,7 +85,7 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="Commodities" description="Produce traded on the platform: who lists it, stock held and what is bought from farmers" beside={<AppViews />} />
+      <PageHeader title="Commodities" description="Produce traded on the platform: who lists it, stock held and what is bought from beneficiaries" beside={<AppViews />} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name or description"
                    leftSection={<IconSearch size={15} />} w={230} aria-label="Search commodities"
@@ -144,7 +144,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
             <Figure label="Traders" value={String(d.figures.traders)} />
             <Figure label="Stock" value={quantity(d.figures.stock)} mono />
             <Figure label="Produce bought" value={formatMoneyShort(d.figures.valueBought)} mono />
-            <Figure label="Farmers selling" value={d.figures.farmers.toLocaleString('en-GB')} />
+            <Figure label="Beneficiaries selling" value={d.figures.farmers.toLocaleString('en-GB')} />
           </div>
           <Text fz={13}><Text span c="dimmed">Catalogue price </Text>{priceRange(d.minPrice, d.maxPrice)}</Text>
           <Text fz={13}><Text span c="dimmed">Quantity bought </Text>{quantity(d.figures.quantityBought, d.figures.uom)}</Text>

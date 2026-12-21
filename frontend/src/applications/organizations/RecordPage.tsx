@@ -54,7 +54,7 @@ export function RecordPage() {
         facts={d && <>{typeLabel(d.type)}{d.code ? ` · ${d.code}` : ''}{d.district || d.town ? ` · ${[d.town, d.district].filter(Boolean).join(', ')}` : ''}{d.contact ? ` · Contact: ${d.contact}` : ''}</>}
         figures={<>
           <Figure label="Locations" value={d ? String(d.figures.locations) : '…'} />
-          <Figure label="Affiliated farmers" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
+          <Figure label="Affiliated beneficiaries" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
           <Figure label="Sales at its outlets" value={d ? formatMoneyShort(d.figures.salesValue) : '…'} mono />
           <Figure label="Produce bought" value={d ? formatMoneyShort(d.figures.produceBought) : '…'} mono />
           <Figure label="Schemes owned" value={d ? String(d.figures.schemesOwned) : '…'} />
@@ -64,7 +64,7 @@ export function RecordPage() {
         tabs={[
           { path: '', label: 'Details' },
           { path: 'locations', label: 'Locations' },
-          { path: 'farmers', label: 'Farmers' },
+          { path: 'farmers', label: 'Beneficiaries' },
           ...((d?.figures.schemesOwned ?? 0) > 0 ? [{ path: 'schemes', label: 'Schemes' }] : []),
           { path: 'linkages', label: 'Linkages' },
           { path: 'sales', label: 'Sales' },
@@ -143,9 +143,9 @@ function Farmers({ id }: { id: number }) {
   const farmers = useAppPath('farmers', useParams().module);
   const columns = useMemo(() => [
     memberCol.accessor('name', {
-      header: 'Farmer', meta: { width: '30%' },
+      header: 'Beneficiary', meta: { width: '30%' },
       cell: (c) => farmers
-        ? <Anchor component={Link} to={`${farmers}/${c.row.original.id}`} fw={600} c="dark.8" underline="hover">{c.getValue() || `Farmer ${c.row.original.id}`}</Anchor>
+        ? <Anchor component={Link} to={`${farmers}/${c.row.original.id}`} fw={600} c="dark.8" underline="hover">{c.getValue() || `Beneficiary ${c.row.original.id}`}</Anchor>
         : <b>{c.getValue()}</b>,
     }),
     memberCol.accessor((f) => f.nrc ?? '–', { id: 'nrc', header: 'NRC', meta: { width: '18%', mono: true } }),
@@ -159,10 +159,10 @@ function Farmers({ id }: { id: number }) {
     <>
       <FilterBar>
         <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Name or NRC"
-                   leftSection={<IconSearch size={15} />} w={260} aria-label="Search the organisation's farmers" />
+                   leftSection={<IconSearch size={15} />} w={260} aria-label="Search the organisation's beneficiaries" />
       </FilterBar>
-      <DataTable label="Affiliated farmers" data={q.data?.rows ?? []} columns={columns} getRowId={(f) => String(f.id)} isActive={(f) => f.active}
-                 loading={q.isLoading} emptyMessage={search ? 'No member farmers match.' : 'No farmers are affiliated with this organisation.'}
+      <DataTable label="Affiliated beneficiaries" data={q.data?.rows ?? []} columns={columns} getRowId={(f) => String(f.id)} isActive={(f) => f.active}
+                 loading={q.isLoading} emptyMessage={search ? 'No member beneficiaries match.' : 'No beneficiaries are affiliated with this organisation.'}
                  footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `Rows ${total ? page * 100 + 1 : 0}–${to} of ${total.toLocaleString('en-GB')}`}
                  footerRight={
                    <Group gap={4}>
@@ -187,7 +187,7 @@ function Schemes({ id }: { id: number }) {
         : <b>{c.getValue()}</b>,
     }),
     schemeCol.accessor((s) => s.code ?? '–', { id: 'code', header: 'Code', meta: { width: '22%', mono: true } }),
-    schemeCol.accessor('farmers', { header: 'Farmers', meta: { width: '16%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
+    schemeCol.accessor('farmers', { header: 'Beneficiaries', meta: { width: '16%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
     schemeCol.accessor('created', { header: 'Since', meta: { width: '22%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
   ], [schemes]);
   return (
@@ -252,7 +252,7 @@ function Sales({ id }: { id: number }) {
     saleCol.accessor('date', { header: 'Date', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     saleCol.accessor((s) => s.outlet ?? '–', { id: 'outlet', header: 'Outlet', meta: { width: '22%' } }),
     saleCol.accessor((s) => s.farmer || '–', {
-      id: 'farmer', header: 'Farmer', meta: { width: '24%' },
+      id: 'farmer', header: 'Beneficiary', meta: { width: '24%' },
       cell: (c) => c.row.original.farmerId && farmers
         ? <Anchor component={Link} to={`${farmers}/${c.row.original.farmerId}`} fw={600} c="dark.8" underline="hover">{c.getValue()}</Anchor>
         : c.getValue(),

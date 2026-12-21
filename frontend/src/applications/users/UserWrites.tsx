@@ -182,7 +182,7 @@ export function EffectiveAccess({ id }: { id: number }) {
   const modules = (d?.modules ?? []).filter((m) => m.applications.some((a) => a.granted));
   const role = d?.roleId ? <Anchor component={Link} to={`${base}/roles/${d.roleId}/applications`}>{d.roleName ?? `role ${d.roleId}`}</Anchor> : 'no role';
   return (
-    <Stack gap="sm" mt="xs">
+    <Stack gap="sm" mt="xs" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
       {d && (d.source === 'ROLE'
         ? <Text fz={13} c="dimmed">From the role {role}. To change what this user can open, change the role or give the user another role.</Text>
         : <Alert color="orange" variant="light" p="xs"><Text fz={13}>The role {role} is not configured yet, so these are the user&apos;s older individual

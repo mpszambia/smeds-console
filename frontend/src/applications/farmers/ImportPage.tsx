@@ -67,7 +67,7 @@ async function downloadTemplate() {
   const head: Row = COLUMNS.map((c) => ({ value: c.title, fontWeight: 'bold' as const }));
   const example: Row = COLUMNS.map((c) => ({ value: c.example, type: String }));
   const data: Row[] = [head, example];
-  await writeXlsxFile(data, { columns: COLUMNS.map(() => ({ width: 20 })) }).toFile('SMEDS farmer import template.xlsx');
+  await writeXlsxFile(data, { columns: COLUMNS.map(() => ({ width: 20 })) }).toFile('SMEDS beneficiary import template.xlsx');
 }
 
 const col = createColumnHelper<ImportRow>();
@@ -93,7 +93,7 @@ export function ImportPage() {
     try {
       const { rows: read, missing } = await readFarmers(f);
       if (missing.length) { setReadError(`The first row must name the columns. Missing: ${missing.join(', ')}.`); return; }
-      if (!read.length) { setReadError('The sheet has no farmer rows under the header row.'); return; }
+      if (!read.length) { setReadError('The sheet has no beneficiary rows under the header row.'); return; }
       setRows(read);
       run.mutate({ commit: false, list: read });
     } catch (e) {
@@ -104,7 +104,7 @@ export function ImportPage() {
   const shown = done ?? checked;
   const columns = useMemo(() => [
     col.accessor('row', { header: 'Row', meta: { width: '7%', align: 'right' } }),
-    col.accessor('name', { header: 'Farmer', meta: { width: '22%' },
+    col.accessor('name', { header: 'Beneficiary', meta: { width: '22%' },
       cell: (c) => (c.row.original.farmerId ? <FarmerLink id={c.row.original.farmerId} name={c.getValue()} /> : <b>{c.getValue() || '–'}</b>) }),
     col.accessor((r) => r.nrc ?? '–', { id: 'nrc', header: 'NRC', meta: { width: '14%', mono: true } }),
     col.accessor((r) => r.phone ?? '–', { id: 'phone', header: 'Mobile', meta: { width: '13%', mono: true } }),
@@ -116,12 +116,12 @@ export function ImportPage() {
 
   return (
     <Page>
-      <PageHeader title="Import farmers" description="Register farmers from an Excel file" />
+      <PageHeader title="Import beneficiaries" description="Register beneficiaries from an Excel file" />
       <Paper withBorder p="md" mb="md">
         <Stack gap="sm">
           <Text fz={14}>
-            Use the template: one farmer per row, column names in the first row. Required: first name, last name, NRC (123456/12/1),
-            gender and mobile number. Farmers take the town of the organisation's head office. Verify the data and click Register to complete the import process.
+            Use the template: one beneficiary per row, column names in the first row. Required: first name, last name, NRC (123456/12/1),
+            gender and mobile number. Beneficiaries take the town of the organisation's head office. Verify the data and click Register to complete the import process.
           </Text>
           <Group align="flex-end">
             <Button variant="default" leftSection={<IconDownload size={15} />} onClick={() => void downloadTemplate()}>Download template</Button>
@@ -137,11 +137,11 @@ export function ImportPage() {
               <Text fz={14}><b>{checked.valid}</b> of {checked.rows} rows ready{checked.failed ? <>, <b>{checked.failed}</b> with problems (fix them in the file and choose it again, or register the ready ones now)</> : ''}.</Text>
               <Button color="navy.8" disabled={!ready.length} loading={run.isPending}
                       onClick={() => run.mutate({ commit: true, list: rows.filter((r) => ready.includes(r.row)) })}>
-                Register {ready.length} farmer{ready.length === 1 ? '' : 's'}
+                Register {ready.length} {ready.length === 1 ? 'beneficiary' : 'beneficiaries'}
               </Button>
             </Group>
           )}
-          {done && <Alert color={done.failed ? 'yellow' : 'green'} variant="light">Registered {done.registered} of {done.rows} farmers{done.failed ? `; ${done.failed} could not be registered (see below)` : ''}.</Alert>}
+          {done && <Alert color={done.failed ? 'yellow' : 'green'} variant="light">Registered {done.registered} of {done.rows} beneficiaries{done.failed ? `; ${done.failed} could not be registered (see below)` : ''}.</Alert>}
         </Stack>
       </Paper>
       {shown && (

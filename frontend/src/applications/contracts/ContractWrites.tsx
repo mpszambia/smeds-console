@@ -158,7 +158,7 @@ export function ContractDashboard({ id }: { id: number }) {
           <Figure label="Delivered" value={d ? `${Number(d.delivered).toLocaleString('en-GB')}${unit}${Number(d.volume) ? ` (${Math.round((Number(d.delivered) / Number(d.volume)) * 100)}%)` : ''}` : '…'} />
           <Figure label="Value" value={d ? formatMoneyShort(d.value) : '…'} mono />
           <Figure label="Transactions" value={d ? d.transactions.toLocaleString('en-GB') : '…'} />
-          <Figure label="Farmers" value={d ? d.farmers.toLocaleString('en-GB') : '…'} />
+          <Figure label="Beneficiaries" value={d ? d.farmers.toLocaleString('en-GB') : '…'} />
           <Figure label="Runs" value={d ? `${formatDate(d.effective)} – ${formatDate(d.ends)}` : '…'} />
         </Group>
       </Paper>

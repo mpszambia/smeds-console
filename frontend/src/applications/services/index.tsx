@@ -186,7 +186,7 @@ function Record() {
           <Figure label="Catalogue listings" value={s ? String(s.listings) : '…'} />
           <Figure label="Contracts" value={s ? String(s.contracts) : '…'} />
           <Figure label="Sold at outlets" value={s ? formatMoneyShort(s.valueSold) : '…'} mono />
-          <Figure label="Farmers served" value={r.data ? fmtCount(r.data.farmers) : '…'} />
+          <Figure label="Beneficiaries served" value={r.data ? fmtCount(r.data.farmers) : '…'} />
         </>} />
       <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Details' }, { path: 'providers', label: 'Catalogue' },
         { path: 'contracts', label: 'Contracts' }, { path: 'sales', label: 'Sales' }]} />
@@ -259,7 +259,7 @@ function Sales({ id }: { id: number }) {
   const columns = useMemo(() => [
     saleCol.accessor('time', { header: 'Date', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     saleCol.accessor('transactionId', { header: 'Sale', meta: { width: '9%', mono: true } }),
-    saleCol.accessor((s) => s.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    saleCol.accessor((s) => s.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     saleCol.accessor((s) => s.location ?? '–', { id: 'loc', header: 'Outlet', meta: { width: '25%' }, cell: (c) => <AppLink base={links.locations} id={c.row.original.locationId}>{c.getValue()}</AppLink> }),
     saleCol.accessor('quantity', { header: 'Quantity', meta: { width: '9%', align: 'right', mono: true }, cell: (c) => fmtNumber(c.getValue()) }),
     saleCol.accessor('value', { header: 'Value (K)', meta: { width: '11%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),

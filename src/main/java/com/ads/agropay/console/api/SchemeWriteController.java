@@ -101,7 +101,7 @@ public class SchemeWriteController {
         Long exists = db.queryForObject("SELECT COUNT(*) FROM organizations WHERE organizationId = :o", Map.of("o", owner), Long.class);
         if (exists == null || exists == 0) throw new ApiErrors.ApiException(400, "Unknown organisation " + owner);
         String type = oneOf(text(body, "type", true), TYPES, "Scheme type");
-        String visibility = oneOf(text(body, "farmerVisibility", true), VISIBILITY, "Farmer visibility");
+        String visibility = oneOf(text(body, "farmerVisibility", true), VISIBILITY, "Beneficiary visibility");
         Double capital = amount(body, "capital", false);
         List<String> kinds = body.get("kinds") instanceof List<?> l ? (List<String>) l : List.of();
 
@@ -133,7 +133,7 @@ public class SchemeWriteController {
         requireOwner(user, id);
         Map<String, Object> v = new LinkedHashMap<>(only(values, FIELDS));
         if (v.containsKey("schemeName")) requireNameFree(String.valueOf(v.get("schemeName")), id);
-        if (v.containsKey("farmerVisibility")) v.put("farmerVisibility", oneOf(String.valueOf(v.get("farmerVisibility")), VISIBILITY, "Farmer visibility"));
+        if (v.containsKey("farmerVisibility")) v.put("farmerVisibility", oneOf(String.valueOf(v.get("farmerVisibility")), VISIBILITY, "Beneficiary visibility"));
         if (v.containsKey("schemeType")) v.put("schemeType", oneOf(String.valueOf(v.get("schemeType")), TYPES, "Scheme type"));
         Object kinds = v.remove("kinds");
         if (kinds instanceof List<?> l) KINDS.forEach((kind, column) -> v.put(column, l.contains(kind)));
@@ -148,18 +148,18 @@ public class SchemeWriteController {
         requireOwner(user, id);
         Long farmer = number(body, "farmerId", false);
         String nrc = text(body, "nrc", false);
-        if (farmer == null && nrc == null) throw new ApiErrors.ApiException(400, "Give the farmer's NRC");
+        if (farmer == null && nrc == null) throw new ApiErrors.ApiException(400, "Give the beneficiary's NRC");
         if (farmer == null) {
             List<Long> found = db.queryForList("SELECT beneficiaryId FROM beneficiaries WHERE NRC = :n", Map.of("n", nrc.trim()), Long.class);
-            if (found.isEmpty()) throw new ApiErrors.ApiException(400, "No farmer is registered with NRC " + nrc.trim());
+            if (found.isEmpty()) throw new ApiErrors.ApiException(400, "No beneficiary is registered with NRC " + nrc.trim());
             farmer = found.get(0);
         }
         Long exists = db.queryForObject("SELECT COUNT(*) FROM beneficiaries WHERE beneficiaryId = :f", Map.of("f", farmer), Long.class);
-        if (exists == null || exists == 0) throw new ApiErrors.ApiException(400, "Unknown farmer " + farmer);
+        if (exists == null || exists == 0) throw new ApiErrors.ApiException(400, "Unknown beneficiary " + farmer);
         Long on = db.queryForObject("SELECT COUNT(*) FROM scheme_farmers WHERE schemeId = :s AND farmerId = :f",
                 new MapSqlParameterSource("s", id).addValue("f", farmer), Long.class);
-        if (on != null && on > 0) throw new ApiErrors.ApiException(400, "That farmer is already on this scheme");
-        long row = payload(ConsoleApplicationCore.getInstance().getSchemeResource().registerFarmer(farmer, id, user.getUserId()), "enrol the farmer");
+        if (on != null && on > 0) throw new ApiErrors.ApiException(400, "That beneficiary is already on this scheme");
+        long row = payload(ConsoleApplicationCore.getInstance().getSchemeResource().registerFarmer(farmer, id, user.getUserId()), "enrol the beneficiary");
         return Map.of("id", row);
     }
 
@@ -172,8 +172,8 @@ public class SchemeWriteController {
         Long farmers = db.queryForObject("SELECT COUNT(*) FROM beneficiaries b JOIN towns t ON t.townId = b.town WHERE t.districtId = :d " +
                 " AND NOT EXISTS (SELECT 1 FROM scheme_farmers sf WHERE sf.schemeId = :s AND sf.farmerId = b.beneficiaryId)",
                 new MapSqlParameterSource("d", district).addValue("s", id), Long.class);
-        if (farmers == null || farmers == 0) throw new ApiErrors.ApiException(400, "No farmers in that district are waiting to be enrolled");
-        payload(ConsoleApplicationCore.getInstance().getSchemeResource().registerDistrictFarmers(district, id, user.getUserId()), "enrol the district's farmers");
+        if (farmers == null || farmers == 0) throw new ApiErrors.ApiException(400, "No beneficiaries in that district are waiting to be enrolled");
+        payload(ConsoleApplicationCore.getInstance().getSchemeResource().registerDistrictFarmers(district, id, user.getUserId()), "enrol the district's beneficiaries");
         return Map.of("queued", farmers);
     }
 
@@ -181,7 +181,7 @@ public class SchemeWriteController {
     public Map<String, Object> remove(HttpServletRequest request, @PathVariable long id, @PathVariable long farmerId) {
         User user = ApplicationAccess.require(request, APP);
         requireOwner(user, id);
-        payload(ConsoleApplicationCore.getInstance().getSchemeResource().deRegisterFarmer(farmerId, id), "remove the farmer");
+        payload(ConsoleApplicationCore.getInstance().getSchemeResource().deRegisterFarmer(farmerId, id), "remove the beneficiary");
         return Map.of("removed", farmerId);
     }
 

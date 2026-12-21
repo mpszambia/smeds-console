@@ -56,8 +56,8 @@ export function ListPage() {
 
   const columns = useMemo(() => [
     col.accessor('name', {
-      header: 'Farmer', meta: { width: '24%' },
-      cell: (c) => <div><b>{c.getValue() || `Farmer ${c.row.original.id}`}</b>{!c.row.original.verified && <Text span fz={11} c="orange.8" fw={600}> · Pre-registered</Text>}<div style={{ ...mono, fontSize: 11.5, color: '#5B6770' }}>{c.row.original.nrc ?? ''}</div></div>,
+      header: 'Beneficiary', meta: { width: '24%' },
+      cell: (c) => <div><b>{c.getValue() || `Beneficiary ${c.row.original.id}`}</b>{!c.row.original.verified && <Text span fz={11} c="orange.8" fw={600}> · Pre-registered</Text>}<div style={{ ...mono, fontSize: 11.5, color: '#5B6770' }}>{c.row.original.nrc ?? ''}</div></div>,
     }),
     col.accessor('gender', { header: 'Gender', meta: { width: '9%' }, cell: (c) => genderLabel(c.getValue()) }),
     col.accessor((r) => r.district ?? r.town ?? '–', { id: 'district', header: 'District', meta: { width: '13%' } }),
@@ -75,13 +75,13 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="Farmers" description="Farmers registered on SMEDS" beside={<AppViews />}
-                  actions={<><Button component={Link} to={`${base}/import`} size="compact-sm" variant="default">Import from Excel</Button><FormDialog mode="create" title="Register a farmer" path="/farmers" fields={REGISTER_FIELDS} submitLabel="Register"
+      <PageHeader title="Beneficiaries" description="Beneficiaries registered on SMEDS" beside={<AppViews />}
+                  actions={<><Button component={Link} to={`${base}/import`} size="compact-sm" variant="default">Import from Excel</Button><FormDialog mode="create" title="Register a beneficiary" path="/farmers" fields={REGISTER_FIELDS} submitLabel="Register"
                                        initial={{ gender: '' }} onSaved={(r) => navigate(`${base}/${(r as { id: number }).id}`)}
-                                       trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Register farmer</Button>} /></>} />
+                                       trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Register beneficiary</Button>} /></>} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name, NRC or mobile number"
-                   leftSection={<IconSearch size={15} />} w={280} aria-label="Search farmers"
+                   leftSection={<IconSearch size={15} />} w={280} aria-label="Search beneficiaries"
                    rightSection={typed ? <IconX size={14} style={{ cursor: 'pointer' }} onClick={() => setTyped('')} aria-label="Clear search" /> : null} />
         <Select placeholder="All districts" data={options.data?.districts ?? []} value={district || null} searchable clearable w={180}
                 onChange={(v) => update({ district: v, page: null })} aria-label="District" />
@@ -94,10 +94,10 @@ export function ListPage() {
                           data={[{ label: 'Any', value: 'all' }, { label: 'Verified', value: 'yes' }, { label: 'Pre-registered', value: 'no' }]} />
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
-        <DataTable label="Farmers" isActive={(r) => r.active} data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : columns} getRowId={(r) => String(r.id)}
+        <DataTable label="Beneficiaries" isActive={(r) => r.active} data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : columns} getRowId={(r) => String(r.id)}
                    loading={list.isLoading} selectedId={selected !== undefined ? String(selected) : undefined}
                    onRowClick={(r) => update({ selected: String(r.id) })}
-                   emptyMessage={filtered ? 'No farmers match these filters.' : 'No farmers registered yet.'}
+                   emptyMessage={filtered ? 'No beneficiaries match these filters.' : 'No beneficiaries registered yet.'}
                    footer={list.isError ? `Could not load: ${(list.error as Error).message}`
                      : `Rows ${from.toLocaleString('en-GB')}–${to.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')}${list.isFetching && !list.isLoading ? ' · updating…' : ''}`}
                    footerRight={
@@ -139,7 +139,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
         <Stack gap="sm">
           <Group justify="space-between" align="flex-start" wrap="nowrap">
             <div style={{ minWidth: 0 }}>
-              <Text fw={700} fz={16}>{d.name || `Farmer ${d.id}`}</Text>
+              <Text fw={700} fz={16}>{d.name || `Beneficiary ${d.id}`}</Text>
               <Text fz={12} c="dimmed" style={mono}>{[d.nrc, d.district ?? d.town].filter(Boolean).join(' · ')}</Text>
             </div>
             <Button variant="subtle" color="gray" size="compact-sm" onClick={onClose} aria-label="Close quick view"><IconX size={16} /></Button>

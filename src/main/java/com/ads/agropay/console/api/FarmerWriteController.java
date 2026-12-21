@@ -74,7 +74,7 @@ public class FarmerWriteController {
         // Older records hold numbers as 2609XXXXXXXX; newer ones as 09XXXXXXXX.
         Long n = db.queryForObject("SELECT COUNT(*) FROM beneficiary_mobile_numbers WHERE phoneNumber IN (:p, :intl)",
                 Map.of("p", p, "intl", "26" + p), Long.class);
-        if (n != null && n > 0) throw new ApiErrors.ApiException(400, "The number " + p + " is already registered to a farmer");
+        if (n != null && n > 0) throw new ApiErrors.ApiException(400, "The number " + p + " is already registered to a beneficiary");
     }
 
     private static String nrc(String raw) {
@@ -97,11 +97,11 @@ public class FarmerWriteController {
     /** Admins may change any farmer; others only farmers affiliated with their organisation. */
     private void requireFarmerAccess(User user, long farmerId) {
         Long n = db.queryForObject("SELECT COUNT(*) FROM beneficiaries WHERE beneficiaryId = :id", Map.of("id", farmerId), Long.class);
-        if (n == null || n == 0) throw new ApiErrors.ApiException(404, "No farmer with id " + farmerId);
+        if (n == null || n == 0) throw new ApiErrors.ApiException(404, "No beneficiary with id " + farmerId);
         if (admin(user)) return;
         Long mine = db.queryForObject("SELECT COUNT(*) FROM beneficiary_organizations WHERE beneficiaryId = :id AND organizationId = :org",
                 new MapSqlParameterSource("id", farmerId).addValue("org", user.getOrganizationId()), Long.class);
-        if (mine == null || mine == 0) throw new ApiErrors.ApiException(403, "You can only change farmers affiliated with your organisation");
+        if (mine == null || mine == 0) throw new ApiErrors.ApiException(403, "You can only change beneficiaries affiliated with your organisation");
     }
 
     private static String gender(String g) {
@@ -146,7 +146,7 @@ public class FarmerWriteController {
 
     long organisationFor(User user, Long org) {
         if (org == null) org = user.getOrganizationId();
-        if (!admin(user) && org != user.getOrganizationId()) throw new ApiErrors.ApiException(403, "You can only register farmers for your own organisation");
+        if (!admin(user) && org != user.getOrganizationId()) throw new ApiErrors.ApiException(403, "You can only register beneficiaries for your own organisation");
         Long n = db.queryForObject("SELECT COUNT(*) FROM organizations WHERE organizationId = :o", Map.of("o", org), Long.class);
         if (n == null || n == 0) throw new ApiErrors.ApiException(400, "Unknown organisation " + org);
         return org;
@@ -170,7 +170,7 @@ public class FarmerWriteController {
         b.setActive(true);
         RestResponse<Beneficiary> res = ConsoleApplicationCore.getInstance().getBeneficiaryResource().createBeneficiary(b);
         if (res == null || !res.isSuccess() || res.getPayload() == null || res.getPayload().getBeneficiaryId() <= 0) {
-            throw new ApiErrors.ApiException(400, "The platform did not register the farmer" + (res != null && res.getMessage() != null ? ": " + res.getMessage() : ""));
+            throw new ApiErrors.ApiException(400, "The platform did not register the beneficiary" + (res != null && res.getMessage() != null ? ": " + res.getMessage() : ""));
         }
         long id = res.getPayload().getBeneficiaryId();
         // The platform stores today's date when no date of birth is given; an unknown date stays empty.
@@ -191,7 +191,7 @@ public class FarmerWriteController {
         if (location != null) {
             Long ok = db.queryForObject("SELECT COUNT(*) FROM locations WHERE locationId = :l AND parentOrganizationId = :o",
                     new MapSqlParameterSource("l", location).addValue("o", org), Long.class);
-            if (ok == null || ok == 0) throw new ApiErrors.ApiException(400, "The registration location must belong to the farmer's organisation");
+            if (ok == null || ok == 0) throw new ApiErrors.ApiException(400, "The registration location must belong to the beneficiary's organisation");
         }
         return new WriteController.Created(registerOne(user, r, org, location));
     }
@@ -216,8 +216,8 @@ public class FarmerWriteController {
         long org = organisationFor(user, number(body, "organizationId", false));
         boolean commit = Boolean.parseBoolean(String.valueOf(body.getOrDefault("commit", "false")));
         List<Map<String, Object>> rows = body.get("rows") instanceof List<?> l ? (List<Map<String, Object>>) l : List.of();
-        if (rows.isEmpty()) throw new ApiErrors.ApiException(400, "The file has no farmer rows");
-        if (rows.size() > 2000) throw new ApiErrors.ApiException(400, "Import at most 2,000 farmers at a time");
+        if (rows.isEmpty()) throw new ApiErrors.ApiException(400, "The file has no beneficiary rows");
+        if (rows.size() > 2000) throw new ApiErrors.ApiException(400, "Import at most 2,000 beneficiaries at a time");
 
         // Farmers take the town of the organisation's main location (its head office, else its first location),
         // which is also recorded as where they were registered.
@@ -225,7 +225,7 @@ public class FarmerWriteController {
                 " LEFT JOIN towns t ON t.townId = l.townId WHERE l.parentOrganizationId = :o " +
                 " ORDER BY (l.locationType = 'HEAD_OFFICE') DESC, l.locationId LIMIT 1", Map.of("o", org));
         if (main.isEmpty() || main.get(0).get("townName") == null) {
-            throw new ApiErrors.ApiException(400, "The organisation needs a head office with a town before farmers can be imported for it");
+            throw new ApiErrors.ApiException(400, "The organisation needs a head office with a town before beneficiaries can be imported for it");
         }
         Long town = ((Number) main.get(0).get("townId")).longValue();
         Long location = ((Number) main.get(0).get("locationId")).longValue();
@@ -271,7 +271,7 @@ public class FarmerWriteController {
         User user = ApplicationAccess.require(request, APP);
         requireFarmerAccess(user, id);
         Map<String, Object> v = new LinkedHashMap<>(only(values, FIELDS));
-        if (v.containsKey("active") && !admin(user)) throw new ApiErrors.ApiException(403, "Only administrators can activate or deactivate farmers");
+        if (v.containsKey("active") && !admin(user)) throw new ApiErrors.ApiException(403, "Only administrators can activate or deactivate beneficiaries");
         if (v.containsKey("NRC")) {
             String n = nrc(String.valueOf(v.get("NRC")));
             requireNrcFree(n, id);
@@ -319,7 +319,7 @@ public class FarmerWriteController {
         requireFarmerAccess(user, id);
         Long owner = db.queryForList("SELECT beneficiaryId FROM beneficiary_mobile_numbers WHERE phoneNumberId = :p", Map.of("p", phoneId), Long.class)
                 .stream().findFirst().orElse(null);
-        if (owner == null || owner != id) throw new ApiErrors.ApiException(404, "That number is not on this farmer's record");
+        if (owner == null || owner != id) throw new ApiErrors.ApiException(404, "That number is not on this beneficiary's record");
         Map<String, Object> v = only(values, Set.of("primary", "active"));
         Map<String, Object> result = new LinkedHashMap<>();
         if (Boolean.FALSE.equals(bool(v.get("active")))) {

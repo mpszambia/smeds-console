@@ -11,7 +11,7 @@ import { ActiveChip, mono, useBase } from './shared';
 
 const TABS = [
   { path: '', label: 'Details' },
-  { path: 'farmers', label: 'Farmers' },
+  { path: 'farmers', label: 'Beneficiaries' },
   { path: 'products', label: 'Products' },
   { path: 'purchases', label: 'Commodity purchases' },
 ];
@@ -44,7 +44,7 @@ export function RecordPage() {
           </Text>
         )}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 10 }}>
-          <Figure label="Farmers served" value={d ? String(d.figures.farmersServed) : '…'} />
+          <Figure label="Beneficiaries served" value={d ? String(d.figures.farmersServed) : '…'} />
           <Figure label="Products sold" value={d ? String(d.figures.productsSold) : '…'} />
           <Figure label="Sales, all time" value={d ? formatMoneyShort(d.figures.salesValue) : '…'} mono />
           <Figure label="Last sale" value={d ? formatDate(d.figures.lastSale) : '…'} />
@@ -114,7 +114,7 @@ const farmerCol = createColumnHelper<Farmer>();
 function Farmers({ id }: { id: number }) {
   const q = useFarmers(id);
   const columns = useMemo(() => [
-    farmerCol.accessor('name', { header: 'Farmer', meta: { width: '26%' }, cell: (c) => <b>{c.getValue()}</b> }),
+    farmerCol.accessor('name', { header: 'Beneficiary', meta: { width: '26%' }, cell: (c) => <b>{c.getValue()}</b> }),
     farmerCol.accessor((f) => f.nrc ?? '–', { id: 'nrc', header: 'NRC', meta: { width: '14%', mono: true } }),
     farmerCol.accessor((f) => f.town ?? '–', { id: 'town', header: 'Town', meta: { width: '16%' } }),
     farmerCol.accessor('purchases', { header: 'Purchases', meta: { width: '11%', align: 'right' } }),
@@ -122,9 +122,9 @@ function Farmers({ id }: { id: number }) {
     farmerCol.accessor('lastPurchase', { header: 'Last purchase', meta: { width: '17%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
   ], []);
   return (
-    <DataTable label="Farmers served" data={q.data ?? []} columns={columns} getRowId={(f) => String(f.id)} loading={q.isLoading}
-               footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} farmers have bought at this retailer's outlets`}
-               emptyMessage="No farmer has bought at this retailer's outlets yet." />
+    <DataTable label="Beneficiaries served" data={q.data ?? []} columns={columns} getRowId={(f) => String(f.id)} loading={q.isLoading}
+               footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} beneficiaries have bought at this retailer's outlets`}
+               emptyMessage="No beneficiary has bought at this retailer's outlets yet." />
   );
 }
 
@@ -138,7 +138,7 @@ function Purchases({ id }: { id: number }) {
   const columns = useMemo(() => [
     purchaseCol.accessor((p) => p.number ?? String(p.id), { id: 'number', header: 'Purchase · date', meta: { width: '18%' },
       cell: (c) => <div style={{ minWidth: 0 }}><b style={mono}>{c.getValue()}</b><div style={{ fontSize: 11.5, color: '#5B6770' }}>{formatDate(c.row.original.time)}</div></div> }),
-    purchaseCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Farmer · NRC', meta: { width: '24%' },
+    purchaseCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Beneficiary · NRC', meta: { width: '24%' },
       cell: (c) => <div style={{ minWidth: 0 }}>{c.getValue()}<div style={{ fontSize: 11.5, color: '#5B6770' }}>{c.row.original.nrc ?? ''}</div></div> }),
     purchaseCol.accessor((p) => p.commodity ?? '–', { id: 'commodity', header: 'Commodity', meta: { width: '14%' } }),
     purchaseCol.accessor((p) => p.location ?? '–', { id: 'location', header: 'Outlet', meta: { width: '16%' } }),

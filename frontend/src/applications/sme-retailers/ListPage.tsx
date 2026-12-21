@@ -65,7 +65,7 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="SME Retailers" description="Small businesses that sell inputs to farmers and buy their produce" beside={<AppViews />} />
+      <PageHeader title="SME Retailers" description="Small businesses that sell inputs to beneficiaries and buy their produce" beside={<AppViews />} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name, code, contact or outlet"
                    leftSection={<IconSearch size={15} />} w={300} aria-label="Search SME retailers"
@@ -112,7 +112,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
           </Group>
           <div><ActiveChip active={d.active} /></div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <Mini label="Farmers served" value={String(d.figures.farmersServed)} />
+            <Mini label="Beneficiaries served" value={String(d.figures.farmersServed)} />
             <Mini label="Products sold" value={String(d.figures.productsSold)} />
             <div style={{ gridColumn: 'span 2' }}><Mini label="Sales, all time" value={formatMoneyShort(d.figures.salesValue)} mono /></div>
           </div>

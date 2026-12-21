@@ -32,7 +32,7 @@ export function DashboardPage() {
 
   return (
     <Page>
-      <PageHeader title="Commodities" description="Produce traded on the platform: who lists it, stock held and what is bought from farmers" beside={<AppViews />} />
+      <PageHeader title="Commodities" description="Produce traded on the platform: who lists it, stock held and what is bought from beneficiaries" beside={<AppViews />} />
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
 
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
@@ -41,7 +41,7 @@ export function DashboardPage() {
         <FigureTile label="Produce bought" value={d ? formatMoneyShort(d.valueBought) : '…'} note={d ? `${n(d.purchases)} purchases` : undefined} mono
                     to={`${base}/list?trading=bought&sort=bought`} />
         <FigureTile label="Bought this year" value={d ? formatMoneyShort(d.valueThisYear) : '…'} mono />
-        <FigureTile label="Farmers selling" value={n(d?.farmersSelling)} note="sold produce at least once" />
+        <FigureTile label="Beneficiaries selling" value={n(d?.farmersSelling)} note="sold produce at least once" />
       </div>
 
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>

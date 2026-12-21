@@ -35,7 +35,7 @@ export function DashboardPage() {
         <FigureTile label="Organisations" value={n(d?.organizations)} note={d ? `${n(d.onboardedThisYear)} onboarded this year` : undefined} to={`${base}/list`} />
         <FigureTile label="Active" value={n(d?.active)} to={`${base}/list?status=active`} />
         <FigureTile label="Locations" value={n(d?.locations)} note="offices, outlets and depots" />
-        <FigureTile label="Affiliated farmers" value={n(d?.affiliatedFarmers)} note="members of an organisation" />
+        <FigureTile label="Affiliated beneficiaries" value={n(d?.affiliatedFarmers)} note="members of an organisation" />
       </div>
 
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>

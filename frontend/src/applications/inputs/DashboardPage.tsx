@@ -29,16 +29,16 @@ export function DashboardPage() {
 
   return (
     <Page>
-      <PageHeader title="Inputs" description="Seed, fertiliser and other products: suppliers, distributors, stock held and sales to farmers" beside={<AppViews />} />
+      <PageHeader title="Inputs" description="Seed, fertiliser and other products: suppliers, distributors, stock held and sales to beneficiaries" beside={<AppViews />} />
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
 
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
         <FigureTile label="Inputs" value={n(d?.inputs)} note={d ? `${n(d.active)} active · ${n(d.types)} types` : undefined} to={`${base}/list`} />
         <FigureTile label="Suppliers" value={n(d?.suppliers)} note={d ? `${n(d.distributors)} distributor${d.distributors === 1 ? '' : 's'}` : undefined} />
-        <FigureTile label="Sold to farmers" value={d ? formatMoneyShort(d.valueSold) : '…'} note={d ? `${n(d.sales)} sales` : undefined} mono
+        <FigureTile label="Sold to beneficiaries" value={d ? formatMoneyShort(d.valueSold) : '…'} note={d ? `${n(d.sales)} sales` : undefined} mono
                     to={`${base}/list?trading=sold&sort=sold`} />
         <FigureTile label="Sold this year" value={d ? formatMoneyShort(d.valueThisYear) : '…'} mono />
-        <FigureTile label="Farmers buying" value={n(d?.farmersBuying)} note="bought at least once" />
+        <FigureTile label="Beneficiaries buying" value={n(d?.farmersBuying)} note="bought at least once" />
       </div>
 
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>

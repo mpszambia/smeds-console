@@ -9,6 +9,12 @@ import jakarta.servlet.http.HttpServletRequest;
  */
 final class ApplicationAccess {
 
+    /** Applications renamed in the menu: "Farmers" became "Beneficiaries" (Dec 2026); either name grants the other. */
+    private static String canonical(String name) {
+        String n = name == null ? "" : name.trim().toLowerCase();
+        return n.equals("beneficiaries") ? "farmers" : n;
+    }
+
     private ApplicationAccess() {
     }
 
@@ -16,7 +22,7 @@ final class ApplicationAccess {
         User user = ApiSecurityInterceptor.currentUser(request);
         boolean allowed = MenuController.menuFor(user).stream()
                 .flatMap(m -> m.applications().stream())
-                .anyMatch(a -> applicationName.equalsIgnoreCase(a.name()));
+                .anyMatch(a -> canonical(applicationName).equals(canonical(a.name())));
         if (!allowed) {
             throw new ApiErrors.ApiException(403, "Your role does not give access to " + applicationName);
         }
@@ -27,9 +33,9 @@ final class ApplicationAccess {
     static User requireAny(HttpServletRequest request, String... applicationNames) {
         User user = ApiSecurityInterceptor.currentUser(request);
         java.util.Set<String> names = MenuController.menuFor(user).stream()
-                .flatMap(m -> m.applications().stream()).map(a -> a.name().toLowerCase()).collect(java.util.stream.Collectors.toSet());
+                .flatMap(m -> m.applications().stream()).map(a -> canonical(a.name())).collect(java.util.stream.Collectors.toSet());
         for (String n : applicationNames) {
-            if (names.contains(n.toLowerCase())) return user;
+            if (names.contains(canonical(n))) return user;
         }
         throw new ApiErrors.ApiException(403, "Your role does not give access to " + applicationNames[0]);
     }

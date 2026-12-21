@@ -58,7 +58,7 @@ export function RecordPage() {
           <Figure label="Distributors" value={d ? String(d.figures.distributors) : '…'} />
           <Figure label="Stock" value={d ? quantity(d.figures.stock) : '…'} mono />
           <Figure label="Sold" value={d ? formatMoneyShort(d.figures.valueSold) : '…'} mono />
-          <Figure label="Farmers buying" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
+          <Figure label="Beneficiaries buying" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} />
           <Figure label="Last sale" value={d ? formatDate(d.figures.lastSale) : '…'} />
         </>}
       />
@@ -177,7 +177,7 @@ function Sales({ id, uom }: { id: number; uom?: string }) {
     saleCol.accessor('time', { header: 'Date', meta: { width: '11%', nowrap: true }, cell: (c) => <span title={formatDateTime(c.getValue())}>{formatDate(c.getValue())}</span> }),
     saleCol.accessor('transactionId', { header: 'Sale', meta: { width: '9%', mono: true } }),
     saleCol.accessor((p) => p.farmer || '–', {
-      id: 'farmer', header: 'Farmer', meta: { width: '19%' },
+      id: 'farmer', header: 'Beneficiary', meta: { width: '19%' },
       cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink>,
     }),
     saleCol.accessor((p) => p.retailer ?? '–', {
@@ -202,7 +202,7 @@ function Sales({ id, uom }: { id: number; uom?: string }) {
   return (
     <>
       <FilterBar>
-        <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Farmer, retailer, outlet or sale number"
+        <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Beneficiary, retailer, outlet or sale number"
                    leftSection={<IconSearch size={15} />} w={300} aria-label="Search sales" />
       </FilterBar>
       <DataTable label="Sales" data={q.data?.rows ?? []} columns={columns} getRowId={(p) => String(p.id)} loading={q.isLoading}
@@ -258,7 +258,7 @@ function Schemes({ id, uom }: { id: number; uom?: string }) {
       cell: (c) => <b><AppLink base={links.schemes} id={c.row.original.schemeId}>{c.getValue()}</AppLink></b>,
     }),
     schemeCol.accessor((s) => s.owner ?? '–', { id: 'owner', header: 'Owner', meta: { width: '26%' } }),
-    schemeCol.accessor((s) => quantity(s.allocation, uom), { id: 'alloc', header: 'Allocation per farmer', meta: { width: '16%', align: 'right', mono: true, nowrap: true } }),
+    schemeCol.accessor((s) => quantity(s.allocation, uom), { id: 'alloc', header: 'Allocation per beneficiary', meta: { width: '16%', align: 'right', mono: true, nowrap: true } }),
     schemeCol.accessor('cost', { header: 'Scheme cost (K)', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     schemeCol.accessor('added', { header: 'Added', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
   ], [links.schemes, uom]);

@@ -191,7 +191,7 @@ function Record() {
           <Figure label="Sales" value={t ? fmtCount(t.sales) : '…'} />
           <Figure label="Sold" value={t ? formatMoneyShort(t.valueSold) : '…'} mono />
           <Figure label="Produce bought" value={t ? formatMoneyShort(t.valueBought) : '…'} mono />
-          <Figure label="Farmers served" value={d ? fmtCount(d.farmers) : '…'} />
+          <Figure label="Beneficiaries served" value={d ? fmtCount(d.farmers) : '…'} />
         </>}
         actions={t && <TerminalActions id={t.id} active={t.active} organizationId={t.locationOrganizationId} locationId={t.locationId} />} />
       <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Details' }, { path: 'sales', label: 'Sales' }, { path: 'purchases', label: 'Produce bought' }, { path: 'settings', label: 'Settings' }]} />
@@ -228,7 +228,7 @@ function Sales({ id }: { id: number }) {
   const columns = useMemo(() => [
     saleCol.accessor('time', { header: 'Date', meta: { width: '13%', nowrap: true }, cell: (c) => <span title={formatDateTime(c.getValue())}>{formatDate(c.getValue())}</span> }),
     saleCol.accessor((s) => s.receipt || String(s.id), { id: 'receipt', header: 'Receipt', meta: { width: '14%', mono: true, nowrap: true } }),
-    saleCol.accessor((s) => s.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '24%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    saleCol.accessor((s) => s.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '24%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     saleCol.accessor((s) => s.location ?? '–', { id: 'loc', header: 'Outlet', meta: { width: '20%' } }),
     saleCol.accessor('total', { header: 'Total (K)', meta: { width: '13%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     saleCol.accessor((s) => humanize(s.status), { id: 'status', header: 'Status', meta: { width: '14%' } }),
@@ -246,7 +246,7 @@ function Purchases({ id }: { id: number }) {
   const columns = useMemo(() => [
     purchaseCol.accessor('time', { header: 'Date', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     purchaseCol.accessor((p) => p.number ?? '–', { id: 'number', header: 'Number', meta: { width: '15%', mono: true, nowrap: true } }),
-    purchaseCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    purchaseCol.accessor((p) => p.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     purchaseCol.accessor((p) => p.commodity ?? '–', { id: 'commodity', header: 'Commodity', meta: { width: '16%' } }),
     purchaseCol.accessor((p) => `${fmtNumber(p.quantity)} ${p.uom ? humanize(p.uom).toLowerCase().replace('weight kg', 'kg') : ''}`.trim(), { id: 'qty', header: 'Quantity', meta: { width: '11%', align: 'right', mono: true, nowrap: true } }),
     purchaseCol.accessor('value', { header: 'Value (K)', meta: { width: '11%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),

@@ -60,7 +60,7 @@ export function ListPage() {
     col.accessor((r) => r.district ?? r.town ?? '–', { id: 'district', header: 'District', meta: { width: '13%' } }),
     col.accessor((r) => r.contact ?? '–', { id: 'contact', header: 'Point of contact', meta: { width: '16%' } }),
     col.accessor('locations', { header: 'Locations', meta: { width: '8%', align: 'right' } }),
-    col.accessor('farmers', { header: 'Farmers', meta: { width: '8%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
+    col.accessor('farmers', { header: 'Beneficiaries', meta: { width: '8%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
     col.accessor('onboarded', { header: 'Onboarded', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
   ], []);
   const shownColumns = useMemo(() => (preset ? columns.filter((c) => c.id !== 'type') : columns), [columns, preset]);
@@ -128,7 +128,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
           </Group>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <Figure label="Locations" value={String(d.figures.locations)} />
-            <Figure label="Farmers" value={d.figures.farmers.toLocaleString('en-GB')} />
+            <Figure label="Beneficiaries" value={d.figures.farmers.toLocaleString('en-GB')} />
             <Figure label="Sales" value={formatMoneyShort(d.figures.salesValue)} mono />
             <Figure label="Produce bought" value={formatMoneyShort(d.figures.produceBought)} mono />
           </div>

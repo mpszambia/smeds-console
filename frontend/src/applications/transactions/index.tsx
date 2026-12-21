@@ -50,7 +50,7 @@ function Dashboard() {
         <FigureTile label="Sales" value={fmtCount(d?.transactions)} note={d ? `last ${formatDate(d.lastSale)}` : undefined} to={`${base}/list`} />
         <FigureTile label="Value" value={d ? formatMoneyShort(d.value) : '…'} mono />
         <FigureTile label="This year" value={d ? formatMoneyShort(d.valueThisYear) : '…'} mono />
-        <FigureTile label="Farmers" value={fmtCount(d?.farmers)} note="bought at least once" />
+        <FigureTile label="Beneficiaries" value={fmtCount(d?.farmers)} note="bought at least once" />
         <FigureTile label="Outlets" value={fmtCount(d?.outlets)} note="with sales" />
       </div>
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>
@@ -90,7 +90,7 @@ function List() {
       id: 'receipt', header: 'Receipt · kind', meta: { width: '16%' },
       cell: (c) => <div style={{ minWidth: 0 }}><b style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{c.getValue()}</b><div style={subText}>{saleType(c.row.original.saleType)}</div></div>,
     }),
-    col.accessor((r) => r.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '19%' },
+    col.accessor((r) => r.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '19%' },
       cell: (c) => <span onClick={(e) => e.stopPropagation()}><AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink></span> }),
     col.accessor((r) => r.location ?? '–', {
       id: 'outlet', header: 'Outlet · retailer', meta: { width: '26%' },
@@ -107,7 +107,7 @@ function List() {
     <Page>
       <PageHeader title="Transactions" description={DESCRIPTION} beside={<AppViews name="Transactions" />} />
       <FilterBar>
-        <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Receipt, farmer or outlet" leftSection={<IconSearch size={15} />} w={220}
+        <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Receipt, beneficiary or outlet" leftSection={<IconSearch size={15} />} w={220}
                    aria-label="Search sales" rightSection={typed ? <IconX size={14} style={{ cursor: 'pointer' }} onClick={() => setTyped('')} aria-label="Clear search" /> : null} />
         <Select placeholder="Any kind" value={values.saleType || null} clearable w={160} aria-label="Kind of sale"
                 data={(opts?.saleType ?? []).map((k) => ({ value: k, label: saleType(k) }))} onChange={(v) => update({ saleType: v, page: null })} />
@@ -154,7 +154,7 @@ function Record() {
         figures={<>
           <Figure label="Total" value={t ? formatMoney(t.total) : '…'} mono />
           <Figure label="Items" value={t ? String(t.items) : '…'} />
-          <Figure label="Farmer" value={t ? t.farmer || '–' : '…'} />
+          <Figure label="Beneficiary" value={t ? t.farmer || '–' : '…'} />
           <Figure label="Payment voucher" value={r.data ? r.data.voucherCode ?? '–' : '…'} mono />
         </>} />
       <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Items' }, { path: 'details', label: 'Details' }]} />
@@ -164,7 +164,7 @@ function Record() {
         <Route path="details" element={t ? <DetailList items={[
           ['Sale', String(t.id), true], ['Receipt', t.receipt || '–', true], ['Kind', saleType(t.saleType)], ['E-money type', humanize(t.eMoneyType)],
           ['Date', formatDateTime(t.time)], ['Outlet', t.location ?? '–'], ['Retailer', t.organization ?? '–'],
-          ['Farmer', t.farmer ? <AppLink base={links.farmers} id={t.farmerId}>{t.farmer}</AppLink> : '–'],
+          ['Beneficiary', t.farmer ? <AppLink base={links.farmers} id={t.farmerId}>{t.farmer}</AppLink> : '–'],
           ['Scheme', t.scheme ? <AppLink base={links.schemes} id={t.schemeId}>{t.scheme}</AppLink> : '–'], ['Terminal (IMEI)', t.terminal || '–', true],
           ['Total', formatMoney(t.total), true], ['Status', humanize(t.status)], ['Payment voucher', r.data?.voucherCode ?? '–', true],
         ]} /> : null} />

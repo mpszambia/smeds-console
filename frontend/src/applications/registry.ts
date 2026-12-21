@@ -28,6 +28,7 @@ export const reactApplications: Record<string, ComponentType> = {
   cards: CardsApp,
   'sme-retailers': SmeRetailersApp,
   farmers: FarmersApp,
+  beneficiaries: FarmersApp,
   schemes: SchemesApp,
   contracts: ContractsApp,
   organizations: OrganizationsApp,

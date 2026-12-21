@@ -35,7 +35,7 @@ interface Summary {
   byStorage: Count[]; byDistrict: Count[]; byYear: Count[];
 }
 
-const DESCRIPTION = 'Farmer cards issued at the POS: physical cards and cards held online';
+const DESCRIPTION = 'Beneficiary cards issued at the POS: physical cards and cards held online';
 const STORAGE: Record<string, string> = { ONLINE: 'Online', CARD: 'Physical card' };
 const storageLabel = (s?: string) => (s ? STORAGE[s.toUpperCase()] ?? s : '–');
 const col = createColumnHelper<CardRow>();
@@ -49,7 +49,7 @@ function Dashboard() {
       <PageHeader title="Cards" description={DESCRIPTION} beside={<AppViews name="Cards" />} />
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
-        <FigureTile label="Cards" value={fmtCount(d?.cards)} note={d ? `${fmtCount(d.holders)} farmers` : undefined} to={`${base}/list`} />
+        <FigureTile label="Cards" value={fmtCount(d?.cards)} note={d ? `${fmtCount(d.holders)} beneficiaries` : undefined} to={`${base}/list`} />
         <FigureTile label="Online" value={fmtCount(d?.online)} to={`${base}/list?storage=ONLINE`} />
         <FigureTile label="Physical cards" value={fmtCount(d?.physical)} to={`${base}/list?storage=CARD`} />
         <FigureTile label="Issued" value={fmtCount(d?.issued)} to={`${base}/list?status=issued`} />

@@ -212,7 +212,7 @@ public class FarmerController {
             b = db.queryForMap("SELECT b.*, " + GENDER + " AS genderLabel, " + REGISTERED + " AS registered, TRIM(t.townName) AS townName, TRIM(d.districtName) AS districtName, TRIM(p.provinceName) AS provinceName, " +
                     " rl.locationName AS registeredAt FROM beneficiaries b " + PLACE + " WHERE b.beneficiaryId = :id", p);
         } catch (EmptyResultDataAccessException e) {
-            throw new ApiErrors.ApiException(404, "No farmer with id " + id);
+            throw new ApiErrors.ApiException(404, "No beneficiary with id " + id);
         }
 
         List<Phone> phones = db.query("SELECT phoneNumberId, phoneNumber, isPrimary, active, creationTime FROM beneficiary_mobile_numbers " +

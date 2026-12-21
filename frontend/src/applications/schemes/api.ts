@@ -9,7 +9,7 @@ export const KIND_LABELS: Record<Kind, string> = {
   'commodity-purchase': 'Commodity purchase',
   credit: 'Credit',
   'out-grower': 'Out-grower',
-  contributions: 'Farmer contributions',
+  contributions: 'Beneficiary contributions',
 };
 
 export interface SchemeRow {

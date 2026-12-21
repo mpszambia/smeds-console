@@ -36,7 +36,7 @@ interface Summary {
   addedByMonth: MonthCount[]; pins: Pin[];
 }
 
-const DESCRIPTION = "Farmers' production assets — fields, livestock and equipment — by type";
+const DESCRIPTION = "Beneficiaries' production assets — fields, livestock and equipment — by type";
 const unit = (u?: string) => (!u || /^unknown$/i.test(u) ? '' : /^units?$/i.test(u) ? 'units' : humanize(u).toLowerCase().replace('weight kg', 'kg'));
 const col = createColumnHelper<TypeRow>();
 
@@ -52,7 +52,7 @@ function Dashboard() {
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
         <FigureTile label="Asset types" value={fmtCount(d?.types)} to={`${base}/list`} />
         <FigureTile label="Assets registered" value={fmtCount(d?.assets)} />
-        <FigureTile label="Farmers with assets" value={fmtCount(d?.farmers)} />
+        <FigureTile label="Beneficiaries with assets" value={fmtCount(d?.farmers)} />
         <FigureTile label="Yields recorded" value={fmtCount(d?.yields)} />
         <FigureTile label="On the map" value={fmtCount(d?.mapped)} note="assets with a position" />
       </div>
@@ -60,7 +60,7 @@ function Dashboard() {
         <ChartPanel title="Assets by type">
           <BarList bars={d?.byType.map((t) => ({ label: t.label, count: t.count, to: t.key ? `${base}/${t.key}` : undefined }))} max={8} otherNoun="types" />
         </ChartPanel>
-        <ChartPanel title="Assets by farmer's district">
+        <ChartPanel title="Assets by beneficiary's district">
           <BarList bars={d?.byDistrict.map((t) => ({ label: t.label, count: t.count }))} max={8} otherNoun="districts" />
         </ChartPanel>
         <ChartPanel title="Assets registered by month">
@@ -69,7 +69,7 @@ function Dashboard() {
       </div>
       <ChartPanel title={`Map${d ? ` · ${fmtCount(Math.min(d.mapped, 3000))} most recent assets with a position` : ''}`}>
         <div style={{ height: 320, borderRadius: 6, overflow: 'hidden', border: '1px solid #E3E7EA' }}>
-          <LazyMap pins={pins} label="Map of farmers' assets" />
+          <LazyMap pins={pins} label="Map of beneficiaries' assets" />
         </div>
       </ChartPanel>
     </Page>
@@ -89,7 +89,7 @@ function List() {
         ? <div title={c.row.original.description} style={subText}>{c.row.original.description}</div> : null}</div>,
     }),
     col.accessor('assets', { header: 'Assets', meta: { width: '11%', align: 'right' }, cell: (c) => fmtCount(c.getValue()) }),
-    col.accessor('farmers', { header: 'Farmers', meta: { width: '11%', align: 'right' }, cell: (c) => fmtCount(c.getValue()) }),
+    col.accessor('farmers', { header: 'Beneficiaries', meta: { width: '11%', align: 'right' }, cell: (c) => fmtCount(c.getValue()) }),
     col.accessor((r) => `${fmtNumber(r.units)} ${unit(r.uom)}`.trim(), { id: 'units', header: 'Units', meta: { width: '15%', align: 'right', mono: true, nowrap: true } }),
     col.accessor('yields', { header: 'Yields', meta: { width: '10%', align: 'right' }, cell: (c) => fmtCount(c.getValue()) }),
     col.accessor('lastAdded', { header: 'Last added', meta: { width: '13%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
@@ -126,7 +126,7 @@ function Record() {
         facts={t && <>{t.code ? `${t.code} · ` : ''}measured in {unit(t.uom) || 'units'} · since {formatDate(t.created)}</>}
         figures={<>
           <Figure label="Assets" value={t ? fmtCount(t.assets) : '…'} />
-          <Figure label="Farmers" value={t ? fmtCount(t.farmers) : '…'} />
+          <Figure label="Beneficiaries" value={t ? fmtCount(t.farmers) : '…'} />
           <Figure label="Units" value={t ? `${fmtNumber(t.units)} ${unit(t.uom)}`.trim() : '…'} mono />
           <Figure label="Yields" value={t ? fmtCount(t.yields) : '…'} />
           <Figure label="On the map" value={r.data ? fmtCount(r.data.mapped) : '…'} />
@@ -138,7 +138,7 @@ function Record() {
         <Route path="yields" element={<Yields id={id} />} />
         <Route path="details" element={t ? <DetailList items={[
           ['Asset type', t.name], ['Code', t.code || '–', true], ['Description', t.description || '–'], ['Unit', unit(t.uom) || '–'],
-          ['Assets', fmtCount(t.assets)], ['Farmers', fmtCount(t.farmers)], ['Units', fmtNumber(t.units), true], ['Yields recorded', fmtCount(t.yields)],
+          ['Assets', fmtCount(t.assets)], ['Beneficiaries', fmtCount(t.farmers)], ['Units', fmtNumber(t.units), true], ['Yields recorded', fmtCount(t.yields)],
           ['Last asset added', formatDate(t.lastAdded)], ['Added', formatDate(t.created)], ['Status', t.active ? 'Active' : 'Inactive'],
         ]} /> : null} />
       </Routes>
@@ -156,7 +156,7 @@ function Assets({ id, uom }: { id: number; uom?: string }) {
   const links = useLinks();
   const columns = useMemo(() => [
     assetCol.accessor((a) => a.reference || `Asset ${a.id}`, { id: 'ref', header: 'Asset', meta: { width: '18%' }, cell: (c) => <b>{c.getValue()}</b> }),
-    assetCol.accessor((a) => a.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '24%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    assetCol.accessor((a) => a.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '24%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     assetCol.accessor((a) => a.district ?? '–', { id: 'district', header: 'District', meta: { width: '15%' } }),
     assetCol.accessor((a) => a.location ?? '–', { id: 'loc', header: 'Location', meta: { width: '17%' }, cell: (c) => <AppLink base={links.locations} id={c.row.original.locationId}>{c.getValue()}</AppLink> }),
     assetCol.accessor((a) => `${fmtNumber(a.units)} ${unit(uom)}`.trim(), { id: 'units', header: 'Units', meta: { width: '10%', align: 'right', mono: true, nowrap: true } }),
@@ -167,7 +167,7 @@ function Assets({ id, uom }: { id: number; uom?: string }) {
   return (
     <>
       <FilterBar>
-        <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Reference, farmer or NRC"
+        <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Reference, beneficiary or NRC"
                    leftSection={<IconSearch size={15} />} w={260} aria-label="Search assets" />
       </FilterBar>
       <DataTable label="Assets" isActive={(r) => r.active} data={q.data?.rows ?? []} columns={columns} getRowId={(a) => String(a.id)} loading={q.isLoading}
@@ -197,7 +197,7 @@ function Yields({ id }: { id: number }) {
   const columns = useMemo(() => [
     yieldCol.accessor('date', { header: 'Date', meta: { width: '13%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     yieldCol.accessor((y) => y.reference || (y.assetId ? `Asset ${y.assetId}` : '–'), { id: 'asset', header: 'Asset', meta: { width: '18%' } }),
-    yieldCol.accessor((y) => y.farmer || '–', { id: 'farmer', header: 'Farmer', meta: { width: '27%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    yieldCol.accessor((y) => y.farmer || '–', { id: 'farmer', header: 'Beneficiary', meta: { width: '27%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
     yieldCol.accessor((y) => y.commodity ?? '–', { id: 'commodity', header: 'Commodity', meta: { width: '22%' } }),
     yieldCol.accessor((y) => `${fmtNumber(y.units)} ${unit(y.uom)}`.trim(), { id: 'units', header: 'Yield', meta: { width: '16%', align: 'right', mono: true, nowrap: true } }),
   ], [links.farmers]);

@@ -118,7 +118,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
             <Figure label="Sales" value={formatMoneyShort(d.figures.salesValue)} mono />
             <Figure label="Produce bought" value={formatMoneyShort(d.figures.purchasesValue)} mono />
             <Figure label="Users" value={String(d.figures.users)} />
-            <Figure label="Farmers registered" value={d.figures.farmersRegistered.toLocaleString('en-GB')} />
+            <Figure label="Beneficiaries registered" value={d.figures.farmersRegistered.toLocaleString('en-GB')} />
           </div>
           <Text fz={13}><Text span c="dimmed">Place </Text>{[d.street, d.town, d.district].filter(Boolean).join(', ') || '–'}</Text>
           <Text fz={13}><Text span c="dimmed">Last sale </Text>{formatDate(d.figures.lastSale)}</Text>

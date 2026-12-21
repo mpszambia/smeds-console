@@ -1,5 +1,5 @@
 import { useMenu } from '@/api/menu';
-import { slugOf } from './menuModel';
+import { sameApplication, slugOf } from './menuModel';
 
 /**
  * Address of another application, for links across applications (a farmer's purchase → the retailer).
@@ -9,7 +9,7 @@ import { slugOf } from './menuModel';
 export function useAppPath(appSlug: string, currentModule?: string): string | undefined {
   const menu = useMenu().data;
   if (!menu) return undefined;
-  const has = (code: string) => menu.find((m) => m.code === code)?.applications.some((a) => slugOf(a.name) === appSlug);
-  const module = currentModule && has(currentModule) ? currentModule : menu.find((m) => has(m.code))?.code;
-  return module ? `/${module}/${appSlug}` : undefined;
+  const find = (code: string) => menu.find((m) => m.code === code)?.applications.find((a) => sameApplication(slugOf(a.name), appSlug));
+  const module = currentModule && find(currentModule) ? currentModule : menu.find((m) => find(m.code))?.code;
+  return module ? `/${module}/${slugOf(find(module)!.name)}` : undefined;
 }

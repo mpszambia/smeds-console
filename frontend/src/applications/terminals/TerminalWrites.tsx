@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Group, Modal, Paper, Select, Stack, Switch, Text, TextInput } from '@mantine/core';
+import { Alert, Box, Button, Group, Modal, Paper, Select, SimpleGrid, Stack, Switch, Text, TextInput } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -109,14 +109,16 @@ export function SettingsEditor({ id }: { id: number }) {
   );
   if (q.isError) return <ErrorLine error={q.error} />;
   return (
-    <Stack gap="sm" mt="xs">
+    <Stack gap="sm" mt="xs" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
       <ErrorLine error={toggle.error} />
-      {(q.data ?? []).map((g) => (
-        <Paper key={g.type} withBorder p="sm" radius="sm">
-          <Text fw={600} fz={14} mb={4}>{g.type}</Text>
-          {g.settings.map((s) => row(s, 0))}
-        </Paper>
-      ))}
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3, xl: 4 }} spacing="sm" verticalSpacing="sm">
+        {(q.data ?? []).map((g) => (
+          <Paper key={g.type} withBorder p="sm" radius="sm">
+            <Text fw={600} fz={14} mb={4}>{g.type}</Text>
+            {g.settings.map((s) => row(s, 0))}
+          </Paper>
+        ))}
+      </SimpleGrid>
       {q.isLoading && <Text c="dimmed" fz={13}>Loading…</Text>}
       {!q.isLoading && (q.data ?? []).length === 0 && <Text c="dimmed" fz={13}>No terminal settings are defined.</Text>}
     </Stack>

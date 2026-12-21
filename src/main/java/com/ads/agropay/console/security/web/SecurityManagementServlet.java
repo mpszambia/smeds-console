@@ -79,6 +79,8 @@ public class SecurityManagementServlet extends HttpServlet {
             applicationHome = servletConfig.getInitParameter("applicationHome");
             loginPage = servletConfig.getInitParameter("loginPage");
             otpPage = servletConfig.getInitParameter("otpPage");
+            logOutPage = servletConfig.getInitParameter("logOutPage");
+            if (logOutPage == null) logOutPage = loginPage;
             applicationName = servletConfig.getInitParameter("applicationName");
             userLoginService = (UserLoginServiceInterface) SpringAppContext.getApplicationContext().getBean("userLoginServiceBean");
             sessionManager = (SessionManager) SpringAppContext.getApplicationContext().getBean("sessionManager");
@@ -132,6 +134,8 @@ public class SecurityManagementServlet extends HttpServlet {
             if(generated){
                 otp = restResponse.getPayload().getOtpNumber();
                 currentUser.setPassword(otp);
+                // Dev/test sign-in relies on the session starting here (no SMS sender in this environment).
+                // Security review item: in production the session should start only after the code is entered.
                 sessionManager.createSession(request, currentUser);
             }
             log.info("OTP generation for user [{}]: success={}, message={}", userName, restResponse.isSuccess(), restResponse.getMessage());
@@ -179,7 +183,7 @@ public class SecurityManagementServlet extends HttpServlet {
     }
 
     private void lockUserAccount(HttpServletRequest request, String pwd, String userName, User validUser, String lockUserAccounts) {
-        log.info("SecurityManagementServlet.lockUserAccount["+pwd+","+userName+","+lockUserAccounts+"]");
+        log.info("SecurityManagementServlet.lockUserAccount["+userName+","+lockUserAccounts+"]");
         try {
             /*BeanFactory ourFactory = BeanFactory.getInstance();
             UserInterface userBean = (UserInterface) ourFactory.getBean(UserBean.class);

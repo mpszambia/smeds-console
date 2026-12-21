@@ -172,7 +172,7 @@ public class UserController {
         return found.get(0);
     }
 
-    public record Record(Row user, LocalDateTime modified, long applications) {
+    public record Record(Row user, LocalDateTime modified, long applications, String firstName, String lastName) {
     }
 
     @GetMapping("/{id}")
@@ -180,9 +180,12 @@ public class UserController {
         User me = ApplicationAccess.require(request, APP);
         Row row = visible(me, id);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
-        Object modified = db.queryForObject("SELECT modifiedDate FROM users WHERE userId = :id", p, Object.class);
-        long apps = num(db.queryForObject("SELECT COUNT(*) FROM user_permissions WHERE userId = :id AND active = 1", p, Long.class));
-        return new Record(row, time(modified), apps);
+        Map<String, Object> u = db.queryForMap("SELECT modifiedDate, firstName, lastName FROM users WHERE userId = :id", p);
+        Long roleId = db.queryForObject("SELECT roleId FROM users WHERE userId = :id", p, Long.class);
+        java.util.Set<Long> fromRole = RoleApplications.forRole(roleId); // access is held by the role once it is configured
+        long apps = fromRole != null ? fromRole.size()
+                : num(db.queryForObject("SELECT COUNT(*) FROM user_permissions WHERE userId = :id AND active = 1", p, Long.class));
+        return new Record(row, time(u.get("modifiedDate")), apps, str(u.get("firstName")), str(u.get("lastName")));
     }
 
     public record Application(long id, String module, String application, String description, boolean active, LocalDateTime granted) {

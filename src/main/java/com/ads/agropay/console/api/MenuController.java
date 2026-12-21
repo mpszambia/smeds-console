@@ -16,8 +16,9 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * GET /api/menu: the modules and applications this user may open, from module_applications,
- * filtered by role exactly as the legacy console does (User.getModuleCodes / getModuleApplicationCodes).
+ * GET /api/menu: the modules and applications this user may open, from module_applications.
+ * Access is held by the user's role (role_applications). While the role has nothing ticked yet, the older per-user
+ * permissions apply, as in the legacy console (User.getModuleCodes / getModuleApplicationCodes).
  */
 @RestController
 public class MenuController {
@@ -51,18 +52,21 @@ public class MenuController {
 
     /** The menu for one user; also used by ApplicationAccess to check an application is allowed. */
     static List<ModuleView> menuFor(User user) {
+        java.util.Set<Long> roleApps = RoleApplications.forRole(user.getRoleId());
         String moduleCodes = Objects.toString(user.getModuleCodes(), "");
         List<ModuleView> result = new ArrayList<>();
         for (String[] m : MODULES) {
             String code = m[0];
-            if (!moduleCodes.contains(code)) continue;
+            if (roleApps == null && !moduleCodes.contains(code)) continue;
             Module module = module(code);
             if (module == null || Boolean.FALSE.equals(module.isActive())) continue;
-            String allowed = Objects.toString(user.getModuleApplicationCodes(code), "");
+            String allowed = roleApps != null ? "" : Objects.toString(user.getModuleApplicationCodes(code), "");
             List<ApplicationView> apps = new ArrayList<>();
             for (ModuleApplication a : module.getModuleApplications()) {
                 if (a == null || !Boolean.TRUE.equals(a.isActive())) continue;
-                if (a.getCode() == null || !allowed.contains(a.getCode())) continue;
+                if (roleApps != null) {
+                    if (!roleApps.contains(a.getApplicationId())) continue;
+                } else if (a.getCode() == null || !allowed.contains(a.getCode())) continue;
                 apps.add(new ApplicationView(a.getApplicationId(), a.getCode(), a.getName(), a.getDescription(),
                         a.getIcon(), a.getDisplayOrder(), a.getDisplayOrder() == 0, a.getUrl(),
                         "legacy", null));

@@ -11,16 +11,20 @@ import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Recor
 import { StatusChip } from '@/components/StatusChip';
 import { formatDate, formatDateTime, humanize } from '@/lib/format';
 import {
-  AppLink, AppViews, fmtCount, pager, query, subText, useBase, useGet, useLinks, useListState,
+  AppLink, fmtCount, pager, query, subText, useBase, useGet, useLinks, useListState,
   type Count, type MonthCount, type Page as Paged,
 } from '../common';
+import { EffectiveAccess, NewUserButton, UserActions } from './UserWrites';
+import { RolesApp } from './Roles';
+import { UsersViews } from './UsersViews';
 
-/** Users (console and terminal accounts). Addresses: (none) dashboard · list · <id> user and its views. */
+/** Users (console and terminal accounts). Addresses: (none) dashboard · list · roles[/<id>] · <id> user and its views. */
 export function UsersApp() {
   return (
     <Routes>
       <Route index element={<Dashboard />} />
       <Route path="list" element={<List />} />
+      <Route path="roles/*" element={<RolesApp />} />
       <Route path=":id/*" element={<Record />} />
     </Routes>
   );
@@ -60,7 +64,7 @@ function Dashboard() {
   ], [base]);
   return (
     <Page>
-      <PageHeader title="Users" description={DESCRIPTION} beside={<AppViews name="Users" />} />
+      <PageHeader title="Users" description={DESCRIPTION} beside={<UsersViews />} actions={<NewUserButton />} />
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
         <FigureTile label="Users" value={fmtCount(d?.users)} note={d ? `${fmtCount(d.enabled)} enabled` : undefined} to={`${base}/list`} />
@@ -112,7 +116,7 @@ function List() {
   const pg = pager(list.data?.total ?? 0, page, 100, (p) => update({ page: p ? String(p) : null }));
   return (
     <Page>
-      <PageHeader title="Users" description={DESCRIPTION} beside={<AppViews name="Users" />} />
+      <PageHeader title="Users" description={DESCRIPTION} beside={<UsersViews />} actions={<NewUserButton />} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name, user name, email or phone" leftSection={<IconSearch size={15} />} w={230}
                    aria-label="Search users" rightSection={typed ? <IconX size={14} style={{ cursor: 'pointer' }} onClick={() => setTyped('')} aria-label="Clear search" /> : null} />
@@ -132,7 +136,7 @@ function List() {
   );
 }
 
-interface UserRecord { user: UserRow; modified?: string; applications: number }
+interface UserRecord { user: UserRow; modified?: string; applications: number; firstName?: string; lastName?: string }
 
 function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
   const base = useBase();
@@ -176,7 +180,9 @@ function Record() {
           <Figure label="Sign-ins" value={u ? fmtCount(u.logins) : '…'} />
           <Figure label="Last sign-in" value={u ? formatDate(u.lastLogin) : '…'} />
           <Figure label="Since" value={u ? formatDate(u.created) : '…'} />
-        </>} />
+        </>}
+        actions={u && d && <UserActions u={{ id: u.id, firstName: d.firstName, lastName: d.lastName, phone: u.phone, email: u.email, roleId: u.roleId,
+          organizationId: u.organizationId, locationId: u.locationId, enabled: u.enabled }} />} />
       <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Details' }, { path: 'applications', label: 'Applications' }, { path: 'sign-ins', label: 'Sign-ins' }]} />
       <Routes>
         <Route index element={u && d ? <DetailList items={[
@@ -186,26 +192,11 @@ function Record() {
           ['Account', u.locked ? 'Locked' : u.enabled ? 'Enabled' : 'Disabled'], ['Expired', u.expired ? 'Yes' : 'No'],
           ['Created', formatDate(u.created)], ['Last changed', formatDate(d.modified)],
         ]} /> : null} />
-        <Route path="applications" element={<Applications id={id} />} />
+        <Route path="applications" element={<EffectiveAccess id={id} />} />
         <Route path="sign-ins" element={<SignIns id={id} />} />
       </Routes>
     </Page>
   );
-}
-
-interface Application { id: number; module?: string; application?: string; description?: string; active: boolean; granted?: string }
-const appCol = createColumnHelper<Application>();
-
-function Applications({ id }: { id: number }) {
-  const q = useGet<Application[]>(`/users/${id}/applications`);
-  const columns = useMemo(() => [
-    appCol.accessor((a) => (a.module ?? '–').toUpperCase(), { id: 'module', header: 'Module', meta: { width: '14%', mono: true } }),
-    appCol.accessor((a) => a.application ?? '–', { id: 'app', header: 'Application', meta: { width: '30%' }, cell: (c) => <b>{c.getValue()}</b> }),
-    appCol.accessor((a) => a.description ?? '', { id: 'desc', header: 'Description', meta: { width: '40%' } }),
-    appCol.accessor('granted', { header: 'Granted', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
-  ], []);
-  return <DataTable label="Applications" isActive={(r) => r.active} data={q.data ?? []} columns={columns} getRowId={(a) => String(a.id)} loading={q.isLoading}
-                    footer={`${q.data?.length ?? 0} applications · change access in the legacy Users page for now`} emptyMessage="This user has no applications." />;
 }
 
 interface SignIn { id: number; in?: string; out?: string; host?: string }

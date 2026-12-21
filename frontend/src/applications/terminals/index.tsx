@@ -15,6 +15,7 @@ import {
   ActiveChip, AppLink, AppViews, fmtCount, fmtNumber, pager, query, subText, useBase, useGet, useLinks, useListState, usePaged,
   type Count, type MonthCount, type Page as Paged,
 } from '../common';
+import { RegisterTerminalButton, SettingsEditor, TerminalActions } from './TerminalWrites';
 
 /** Terminals (POS devices). Addresses: (none) dashboard · list · <id> terminal and its views. */
 export function TerminalsApp() {
@@ -60,7 +61,7 @@ function Dashboard() {
   const pins = useMemo(() => (d?.pins ?? []).map((t) => ({ id: t.id, lat: t.latitude!, lng: t.longitude!, title: `${name(t)} · ${t.location ?? 'not deployed'}` })), [d]);
   return (
     <Page>
-      <PageHeader title="Terminals" description={DESCRIPTION} beside={<AppViews name="Terminals" />} />
+      <PageHeader title="Terminals" description={DESCRIPTION} beside={<AppViews name="Terminals" />} actions={<RegisterTerminalButton />} />
       {s.isError && <Text c="red">Could not load the dashboard: {(s.error as Error).message}</Text>}
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))', gap: 12 }}>
         <FigureTile label="Terminals" value={fmtCount(d?.terminals)} note={d ? `${fmtCount(d.active)} active` : undefined} to={`${base}/list`} />
@@ -118,7 +119,7 @@ function List() {
   const pg = pager(list.data?.total ?? 0, page, 100, (p) => update({ page: p ? String(p) : null }));
   return (
     <Page>
-      <PageHeader title="Terminals" description={DESCRIPTION} beside={<AppViews name="Terminals" />} />
+      <PageHeader title="Terminals" description={DESCRIPTION} beside={<AppViews name="Terminals" />} actions={<RegisterTerminalButton />} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Code, IMEI, SIM or outlet" leftSection={<IconSearch size={15} />} w={210}
                    aria-label="Search terminals" rightSection={typed ? <IconX size={14} style={{ cursor: 'pointer' }} onClick={() => setTyped('')} aria-label="Clear search" /> : null} />
@@ -191,7 +192,8 @@ function Record() {
           <Figure label="Sold" value={t ? formatMoneyShort(t.valueSold) : '…'} mono />
           <Figure label="Produce bought" value={t ? formatMoneyShort(t.valueBought) : '…'} mono />
           <Figure label="Farmers served" value={d ? fmtCount(d.farmers) : '…'} />
-        </>} />
+        </>}
+        actions={t && <TerminalActions id={t.id} active={t.active} organizationId={t.locationOrganizationId} locationId={t.locationId} />} />
       <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Details' }, { path: 'sales', label: 'Sales' }, { path: 'purchases', label: 'Produce bought' }, { path: 'settings', label: 'Settings' }]} />
       <Routes>
         <Route index element={t && d ? (
@@ -211,7 +213,7 @@ function Record() {
         ) : null} />
         <Route path="sales" element={<Sales id={id} />} />
         <Route path="purchases" element={<Purchases id={id} />} />
-        <Route path="settings" element={<Settings id={id} />} />
+        <Route path="settings" element={<SettingsEditor id={id} />} />
       </Routes>
     </Page>
   );
@@ -254,17 +256,4 @@ function Purchases({ id }: { id: number }) {
                     footer={footer} footerRight={footerRight} emptyMessage="No produce bought on this terminal." />;
 }
 
-interface Setting { id: number; type?: string; name?: string; setBy?: string; set?: string }
-const settingCol = createColumnHelper<Setting>();
 
-function Settings({ id }: { id: number }) {
-  const q = useGet<Setting[]>(`/terminals/${id}/settings`);
-  const columns = useMemo(() => [
-    settingCol.accessor((s) => s.type ?? '–', { id: 'type', header: 'Setting', meta: { width: '30%' } }),
-    settingCol.accessor((s) => s.name ?? '–', { id: 'name', header: 'Value', meta: { width: '34%' }, cell: (c) => <b>{c.getValue()}</b> }),
-    settingCol.accessor((s) => s.setBy ?? '–', { id: 'who', header: 'Set by', meta: { width: '20%' } }),
-    settingCol.accessor('set', { header: 'Set on', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
-  ], []);
-  return <DataTable label="Terminal settings" data={q.data ?? []} columns={columns} getRowId={(s) => String(s.id)} loading={q.isLoading}
-                    footer={`${q.data?.length ?? 0} settings · change settings in the legacy Terminals page for now`} emptyMessage="No settings assigned to this terminal." />;
-}

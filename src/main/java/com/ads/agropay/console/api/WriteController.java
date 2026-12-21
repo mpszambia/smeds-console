@@ -140,27 +140,56 @@ public class WriteController {
     /** Sends parameters in the query string with the given method (for platform endpoints that read @RequestParam on PUT). */
     @SuppressWarnings("unchecked")
     static Map<String, Object> platformRequest(String method, String path, Map<String, Object> params) {
+        Object result = platformCall(method, path, params, null);
+        if (result == null) return Map.of();
+        if (result instanceof Map<?, ?> m) {
+            @SuppressWarnings("unchecked") Map<String, Object> map = (Map<String, Object>) m;
+            return map;
+        }
+        return Map.of("value", result);
+    }
+
+    /**
+     * Calls the platform and returns its JSON reply as parsed (an object, list, number, true/false or text), or null for
+     * an empty reply. params go in the query string; jsonBody, when not null, is sent as JSON.
+     */
+    static Object platformCall(String method, String path, Map<String, Object> params, Object jsonBody) {
         String base = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString().replaceAll("/+$", "");
         StringBuilder q = new StringBuilder();
-        params.forEach((k, v) -> {
+        if (params != null) params.forEach((k, v) -> {
             if (v == null) return;
             q.append(q.length() == 0 ? '?' : '&').append(java.net.URLEncoder.encode(k, java.nio.charset.StandardCharsets.UTF_8)).append('=')
              .append(java.net.URLEncoder.encode(String.valueOf(v), java.nio.charset.StandardCharsets.UTF_8));
         });
         try {
-            var response = HTTP.send(java.net.http.HttpRequest.newBuilder().uri(java.net.URI.create(base + path + q))
-                            .timeout(java.time.Duration.ofSeconds(30)).header("Accept", "application/json")
-                            .method(method, java.net.http.HttpRequest.BodyPublishers.noBody()).build(),
-                    java.net.http.HttpResponse.BodyHandlers.ofString());
-            Map<String, Object> result = response.body() == null || response.body().isBlank() ? Map.of() : JSON.readValue(response.body(), Map.class);
+            var builder = java.net.http.HttpRequest.newBuilder().uri(java.net.URI.create(base + path + q))
+                    .timeout(java.time.Duration.ofSeconds(30)).header("Accept", "application/json");
+            if (jsonBody != null) {
+                builder.header("Content-Type", "application/json")
+                        .method(method, java.net.http.HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(jsonBody)));
+            } else {
+                builder.method(method, java.net.http.HttpRequest.BodyPublishers.noBody());
+            }
+            var response = HTTP.send(builder.build(), java.net.http.HttpResponse.BodyHandlers.ofString());
+            String body = response.body();
+            Object result = body == null || body.isBlank() ? null : parse(body);
             if (response.statusCode() >= 300) {
-                throw new ApiErrors.ApiException(502, "The platform refused the request: " + result.getOrDefault("message", response.statusCode()));
+                Object message = result instanceof Map<?, ?> m ? m.get("message") : null;
+                throw new ApiErrors.ApiException(502, "The platform refused the request: " + (message != null ? message : response.statusCode()));
             }
             return result;
         } catch (ApiErrors.ApiException e) {
             throw e;
         } catch (Exception e) {
             throw new ApiErrors.ApiException(502, "Could not reach the platform: " + e.getMessage());
+        }
+    }
+
+    private static Object parse(String body) {
+        try {
+            return JSON.readValue(body, Object.class);
+        } catch (Exception e) {
+            return body;
         }
     }
 

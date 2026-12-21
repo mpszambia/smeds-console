@@ -74,7 +74,7 @@ public class AssetController {
                           @RequestParam(required = false) String status,
                           @RequestParam(defaultValue = "0") int offset,
                           @RequestParam(defaultValue = "100") int limit) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Livestock");
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
@@ -124,7 +124,7 @@ public class AssetController {
 
     @GetMapping("/summary")
     public Summary summary(HttpServletRequest request) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Livestock");
         MapSqlParameterSource p = new MapSqlParameterSource();
         Map<String, Object> c = db.queryForMap("SELECT (SELECT COUNT(*) FROM production_asset_types) AS types, COUNT(*) AS assets, " +
                 " COUNT(DISTINCT farmerId) AS farmers FROM production_assets", p);
@@ -154,7 +154,7 @@ public class AssetController {
 
     @GetMapping("/{id}")
     public Record record(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Livestock");
         requireExists(id);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
         Row row = db.queryForObject(ROW_COLUMNS + " FROM production_asset_types t " + AGGREGATES + " WHERE t.assetTypeId = :id", p, (rs, i) -> row(rs));
@@ -171,7 +171,7 @@ public class AssetController {
                               @RequestParam(required = false) String search,
                               @RequestParam(defaultValue = "0") int offset,
                               @RequestParam(defaultValue = "100") int limit) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Livestock");
         requireExists(id);
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
@@ -195,7 +195,7 @@ public class AssetController {
 
     @GetMapping("/{id}/map")
     public List<Pin> map(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Livestock");
         requireExists(id);
         return db.query(PIN_COLUMNS + " WHERE a.assetTypeId = :id AND " + MAPPED + " ORDER BY a.assetId DESC LIMIT 3000",
                 Map.of("id", id), (rs, i) -> pin(rs));
@@ -207,7 +207,7 @@ public class AssetController {
 
     @GetMapping("/{id}/yields")
     public List<Yield> yields(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Livestock");
         requireExists(id);
         return db.query("SELECT y.yieldId, a.assetId, a.assetReference, b.beneficiaryId, TRIM(CONCAT_WS(' ', b.firstName, b.lastName)) AS farmer, " +
                 " TRIM(c.commodityName) AS commodity, y.units, y.uom, COALESCE(y.yieldDate, y.creationTime) AS d " +

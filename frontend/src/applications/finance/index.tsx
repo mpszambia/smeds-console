@@ -399,10 +399,11 @@ function VoucherRecordPage() {
 }
 
 function Approvals() {
+  const module = useParams().module;
   return (
     <Page>
       <PageHeader title="Finance" description="Approving, authorising and paying vouchers still happens in the legacy Finance page, shown here." beside={<Views />} />
-      <LegacyEmbed url="/restricted/admin/finance/sub_finance.jsp" title="Finance approvals (legacy page)" />
+      <LegacyEmbed url={module === 'fsm' ? '/restricted/fsm/finance/sub_finance.jsp' : '/restricted/admin/finance/sub_finance.jsp'} title="Finance approvals (legacy page)" />
     </Page>
   );
 }

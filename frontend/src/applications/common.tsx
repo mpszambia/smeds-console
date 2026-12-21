@@ -57,6 +57,7 @@ export function useLinks() {
     contracts: useAppPath('contracts', module),
     schemes: useAppPath('schemes', module),
     commodities: useAppPath('commodities', module),
+    inputs: useAppPath('inputs', module),
     mobiles: useAppPath('mobiles', module),
   };
 }

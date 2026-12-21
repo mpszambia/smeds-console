@@ -22,4 +22,15 @@ final class ApplicationAccess {
         }
         return user;
     }
+
+    /** As require, for endpoints shared by several applications (e.g. Stocks, Supply Chain and Logistics). */
+    static User requireAny(HttpServletRequest request, String... applicationNames) {
+        User user = ApiSecurityInterceptor.currentUser(request);
+        java.util.Set<String> names = MenuController.menuFor(user).stream()
+                .flatMap(m -> m.applications().stream()).map(a -> a.name().toLowerCase()).collect(java.util.stream.Collectors.toSet());
+        for (String n : applicationNames) {
+            if (names.contains(n.toLowerCase())) return user;
+        }
+        throw new ApiErrors.ApiException(403, "Your role does not give access to " + applicationNames[0]);
+    }
 }

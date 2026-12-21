@@ -12,7 +12,9 @@ import { TerminalsApp } from './terminals';
 import { MobilesApp } from './mobiles';
 import { UsersApp } from './users';
 import { FinanceApp } from './finance';
-import { StocksApp } from './stocks';
+import { LogisticsApp, StocksApp, SupplyChainApp } from './stocks';
+import { TransactionsApp } from './transactions';
+import { CreditApp } from './credit';
 import { SmeRetailersApp } from './sme-retailers';
 
 /**
@@ -38,6 +40,12 @@ export const reactApplications: Record<string, ComponentType> = {
   'ism/suppliers': SuppliersApp,
   'ctm/off-takers': OffTakersApp,
   stocks: StocksApp,
+  'ism/supply-chain': SupplyChainApp,
+  'ism/transactions': TransactionsApp,
+  'ctm/logistics': LogisticsApp,
+  'fsm/credit': CreditApp,
+  'fsm/finance': FinanceApp,
+  'lsm/livestock': AssetsApp,
 };
 
 export function reactApplicationFor(moduleCode: string, appSlug: string): ComponentType | undefined {

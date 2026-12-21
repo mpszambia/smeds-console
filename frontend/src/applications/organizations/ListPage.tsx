@@ -59,6 +59,7 @@ export function ListPage() {
     col.accessor('farmers', { header: 'Farmers', meta: { width: '8%', align: 'right' }, cell: (c) => c.getValue().toLocaleString('en-GB') }),
     col.accessor('onboarded', { header: 'Onboarded', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
   ], []);
+  const shownColumns = useMemo(() => (preset ? columns.filter((c) => c.id !== 'type') : columns), [columns, preset]);
   const narrowColumns = useMemo(() => columns.filter((c) => c.id !== 'contact' && c.id !== 'locations' && c.id !== 'onboarded'), [columns]);
 
   const total = list.data?.total ?? 0;
@@ -82,7 +83,7 @@ export function ListPage() {
                           data={[{ label: 'All', value: 'all' }, { label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
-        <DataTable label="Organisations" data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : columns} getRowId={(r) => String(r.id)}
+        <DataTable label="Organisations" data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : shownColumns} getRowId={(r) => String(r.id)}
                    isActive={(r) => r.active} loading={list.isLoading} selectedId={selected !== undefined ? String(selected) : undefined}
                    onRowClick={(r) => update({ selected: String(r.id) })}
                    emptyMessage={filtered ? 'No organisations match these filters.' : 'No organisations yet.'}

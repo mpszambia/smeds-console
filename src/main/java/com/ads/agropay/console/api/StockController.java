@@ -81,6 +81,11 @@ public class StockController {
 
     private static final String PRODUCT = " COALESCE(TRIM(cm.commodityName), TRIM(ip.inputName)) ";
 
+    /** A movement's product type, from the id it carries (its productType column is not reliable). */
+    private static String movementIs(String pt) {
+        return "INPUT".equals(pt) ? " (m.inputId > 0 AND (m.commodityId IS NULL OR m.commodityId = 0)) " : " m.commodityId > 0 ";
+    }
+
     // ---------- dashboard ----------
 
     public record Amount(String label, BigDecimal value, String key) {
@@ -103,24 +108,26 @@ public class StockController {
             " LEFT JOIN commodities cm ON cm.commodityId = m.commodityId LEFT JOIN inputs ip ON ip.inputId = m.inputId ";
 
     @GetMapping("/summary")
-    public Summary summary(HttpServletRequest request) {
-        User user = ApplicationAccess.require(request, APP);
-        MapSqlParameterSource p = new MapSqlParameterSource();
+    public Summary summary(HttpServletRequest request, @RequestParam(defaultValue = "COMMODITY") String productType) {
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
+        String pt = "INPUT".equals(productType) ? "INPUT" : "ALL".equals(productType) ? "ALL" : "COMMODITY";
+        MapSqlParameterSource p = new MapSqlParameterSource("pt", pt);
         String ls = locationScope(user, p, "l");
         String ms = movementScope(user, p);
         String ps = purchaseScope(user, p);
-        Map<String, Object> st = db.queryForMap("SELECT COUNT(DISTINCT x.locationId) AS locs, COUNT(*) AS pos, " +
-                " COALESCE(SUM(IF(x.productType = 'COMMODITY', x.q, 0)), 0) AS cq FROM (SELECT sl.locationId, sl.productType, sl.productId, SUM(sl.qty) AS q " +
+        Map<String, Object> st = db.queryForMap("SELECT COUNT(DISTINCT IF(x.productType = :pt, x.locationId, NULL)) AS locs, COUNT(*) AS pos, " +
+                " COALESCE(SUM(IF(x.productType = :pt, x.q, 0)), 0) AS cq FROM (SELECT sl.locationId, sl.productType, sl.productId, SUM(sl.qty) AS q " +
                 " FROM stock_levels sl JOIN locations l ON l.locationId = sl.locationId WHERE " + ls +
                 " GROUP BY sl.locationId, sl.productType, sl.productId HAVING q <> 0) x", p);
-        List<Amount> byCommodity = db.query("SELECT sl.productId AS k, COALESCE(TRIM(cm.commodityName), CONCAT('Commodity ', sl.productId)) AS x, SUM(sl.qty) AS q " +
-                " FROM stock_levels sl JOIN locations l ON l.locationId = sl.locationId LEFT JOIN commodities cm ON cm.commodityId = sl.productId " +
-                " WHERE sl.productType = 'COMMODITY' AND " + ls + " GROUP BY k, x HAVING q > 0 ORDER BY q DESC", p,
+        List<Amount> byCommodity = db.query("SELECT sl.productId AS k, COALESCE(" + PRODUCT + ", CONCAT('Product ', sl.productId)) AS x, SUM(sl.qty) AS q " +
+                " FROM stock_levels sl JOIN locations l ON l.locationId = sl.locationId " + productJoins("sl.productType", "sl.productId") +
+                " WHERE sl.productType = :pt AND " + ls + " GROUP BY k, x HAVING q > 0 ORDER BY q DESC", p,
                 (rs, i) -> new Amount(rs.getString("x"), dec(rs.getObject("q")), rs.getString("k")));
         List<Amount> byOrg = db.query("SELECT l.parentOrganizationId AS k, COALESCE(TRIM(o.organizationName), 'Unknown') AS x, SUM(sl.qty) AS q " +
                 " FROM stock_levels sl JOIN locations l ON l.locationId = sl.locationId LEFT JOIN organizations o ON o.organizationId = l.parentOrganizationId " +
-                " WHERE sl.productType = 'COMMODITY' AND " + ls + " GROUP BY k, x HAVING q > 0 ORDER BY q DESC", p,
+                " WHERE sl.productType = :pt AND " + ls + " GROUP BY k, x HAVING q > 0 ORDER BY q DESC", p,
                 (rs, i) -> new Amount(rs.getString("x"), dec(rs.getObject("q")), rs.getString("k")));
+        if (!"ALL".equals(pt)) ms = ms + " AND " + movementIs(pt);
         Map<String, Object> mv = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(" + IN_TRANSIT + "), 0) AS t, " +
                 " COALESCE(SUM(IF(" + IN_TRANSIT + ", m.qty, 0)), 0) AS tq " + MOVEMENT_FROM + " WHERE " + ms, p);
         List<Stage> byStatus = db.query("SELECT COALESCE(m.stockMovementStatus, 'UNKNOWN') AS k, COUNT(*) AS n, COALESCE(SUM(m.qty), 0) AS q " + MOVEMENT_FROM +
@@ -150,7 +157,7 @@ public class StockController {
                                     @RequestParam(required = false) String productType,
                                     @RequestParam(defaultValue = "0") int offset,
                                     @RequestParam(defaultValue = "100") int limit) {
-        User user = ApplicationAccess.require(request, APP);
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
@@ -204,13 +211,15 @@ public class StockController {
                                     @RequestParam(required = false) String type,
                                     @RequestParam(required = false) String status,
                                     @RequestParam(required = false) String stage,
+                                    @RequestParam(required = false) String productType,
                                     @RequestParam(defaultValue = "0") int offset,
                                     @RequestParam(defaultValue = "100") int limit) {
-        User user = ApplicationAccess.require(request, APP);
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
         StringBuilder where = new StringBuilder(" WHERE " + movementScope(user, p));
+        if (productType != null && List.of("COMMODITY", "INPUT").contains(productType)) where.append(" AND ").append(movementIs(productType));
         if (search != null && !search.isBlank()) {
             where.append(" AND (m.stockMovementNumber LIKE :like OR c.contractNumber LIKE :like OR lf.locationName LIKE :like OR lt.locationName LIKE :like " +
                     " OR o.organizationName LIKE :like OR cm.commodityName LIKE :like OR ip.inputName LIKE :like) ");
@@ -231,23 +240,24 @@ public class StockController {
         return new Page<>(total == null ? 0 : total, safeOffset, safeLimit, rows);
     }
 
-    public record LoadingOrder(long id, String number, Long transporterId, String transporter, Long vehicleId, String driver, String driverNrc,
+    public record LoadingOrder(long id, String number, Long transporterId, String transporter, Long vehicleId, String plate, String driver, String driverNrc,
                                BigDecimal toLoad, BigDecimal loaded, Long contractId, String contractNumber, Long movementId, String movementNumber,
                                String status) {
     }
 
     private static final String LO_COLUMNS =
-            "SELECT lo.loadOrderId, lo.loadOrderNumber, lo.transporterId, TRIM(tr.organizationName) AS transporter, lo.vehicleId, lo.driverName, lo.driverNRC, " +
+            "SELECT lo.loadOrderId, lo.loadOrderNumber, lo.transporterId, TRIM(tr.organizationName) AS transporter, lo.vehicleId, " +
+            " TRIM(v.licensePlateNumber) AS plate, lo.driverName, lo.driverNRC, " +
             " lo.volumeToLoad, lo.volumeLoaded, lo.contractId, c.contractNumber, lo.stockMovementId, m.stockMovementNumber, lo.loadingOrderStatus ";
 
     private static final String LO_FROM =
-            " FROM loading_orders lo LEFT JOIN organizations tr ON tr.organizationId = lo.transporterId " +
+            " FROM loading_orders lo LEFT JOIN organizations tr ON tr.organizationId = lo.transporterId LEFT JOIN vehicles v ON v.vehicleId = lo.vehicleId " +
             " LEFT JOIN stock_movements m ON m.stockMovementId = lo.stockMovementId LEFT JOIN contracts c ON c.contractId = lo.contractId " +
             " LEFT JOIN locations lf ON lf.locationId = m.originId LEFT JOIN locations lt ON lt.locationId = m.destinationId ";
 
     private static LoadingOrder loadingOrder(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new LoadingOrder(rs.getLong("loadOrderId"), rs.getString("loadOrderNumber"), id(rs, "transporterId"), rs.getString("transporter"),
-                id(rs, "vehicleId"), rs.getString("driverName"), rs.getString("driverNRC"), dec(rs.getObject("volumeToLoad")), dec(rs.getObject("volumeLoaded")),
+                id(rs, "vehicleId"), rs.getString("plate"), rs.getString("driverName"), rs.getString("driverNRC"), dec(rs.getObject("volumeToLoad")), dec(rs.getObject("volumeLoaded")),
                 id(rs, "contractId"), rs.getString("contractNumber"), id(rs, "stockMovementId"), rs.getString("stockMovementNumber"),
                 str(rs.getObject("loadingOrderStatus")));
     }
@@ -257,7 +267,7 @@ public class StockController {
 
     @GetMapping("/movements/{id}")
     public MovementRecord movement(HttpServletRequest request, @PathVariable long id) {
-        User user = ApplicationAccess.require(request, APP);
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
         List<Movement> found = db.query(MOVEMENT_COLUMNS + MOVEMENT_FROM + " WHERE m.stockMovementId = :id AND " + movementScope(user, p), p, (rs, i) -> movement(rs));
         if (found.isEmpty()) throw new ApiErrors.ApiException(404, "No stock movement with id " + id);
@@ -269,13 +279,18 @@ public class StockController {
     public Page<LoadingOrder> loadingOrders(HttpServletRequest request,
                                             @RequestParam(required = false) String search,
                                             @RequestParam(required = false) String status,
+                                            @RequestParam(required = false) Long vehicle,
                                             @RequestParam(defaultValue = "0") int offset,
                                             @RequestParam(defaultValue = "100") int limit) {
-        User user = ApplicationAccess.require(request, APP);
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
         StringBuilder where = new StringBuilder(" WHERE " + movementScope(user, p));
+        if (vehicle != null) {
+            where.append(" AND lo.vehicleId = :vehicle ");
+            p.addValue("vehicle", vehicle);
+        }
         if (search != null && !search.isBlank()) {
             where.append(" AND (lo.loadOrderNumber LIKE :like OR lo.driverName LIKE :like OR tr.organizationName LIKE :like OR c.contractNumber LIKE :like " +
                     " OR m.stockMovementNumber LIKE :like) ");
@@ -296,7 +311,7 @@ public class StockController {
     /** Status values actually present, for the filters. */
     @GetMapping("/options")
     public Map<String, List<Option>> options(HttpServletRequest request) {
-        ApplicationAccess.require(request, APP);
+        ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
         MapSqlParameterSource p = new MapSqlParameterSource();
         return Map.of(
                 "movementStatus", db.query("SELECT stockMovementStatus AS k, COUNT(*) AS n FROM stock_movements WHERE stockMovementStatus IS NOT NULL GROUP BY k ORDER BY k", p,
@@ -319,7 +334,7 @@ public class StockController {
                                     @RequestParam(required = false) String purchaseType,
                                     @RequestParam(defaultValue = "0") int offset,
                                     @RequestParam(defaultValue = "100") int limit) {
-        User user = ApplicationAccess.require(request, APP);
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
@@ -344,5 +359,106 @@ public class StockController {
                         id(rs, "commodityId"), rs.getString("commodity"), dec(rs.getObject("qtyReceived")), str(rs.getObject("uom")), dec(rs.getObject("v")),
                         str(rs.getObject("purchaseStatus"))));
         return new Page<>(total == null ? 0 : total, safeOffset, safeLimit, rows);
+    }
+    // ---------- input orders (Supply Chain) ----------
+
+    public record Order(long id, String number, String status, String control, Long contractId, String contractNumber, Long sourceId, String source,
+                        Long destinationId, String destination, Long movementId, String movementNumber, long items, BigDecimal value,
+                        String orderedBy, String device, LocalDateTime created) {
+    }
+
+    private static final String ORDER_FROM =
+            " FROM product_orders po LEFT JOIN locations lf ON lf.locationId = po.srcLocationId LEFT JOIN locations lt ON lt.locationId = po.destLocationId " +
+            " LEFT JOIN contracts c ON c.contractId = po.contractId LEFT JOIN stock_movements m ON m.stockMovementId = po.stockMovementId " +
+            " LEFT JOIN users u ON u.userId = po.orderedBy ";
+
+    private static final String ORDER_COLUMNS =
+            "SELECT po.productOrderId, po.orderNumber, po.productOrderStatus, po.dualControlStatus, po.contractId, c.contractNumber, po.srcLocationId, " +
+            " TRIM(lf.locationName) AS src, po.destLocationId, TRIM(lt.locationName) AS dst, po.stockMovementId, m.stockMovementNumber, " +
+            " (SELECT COUNT(*) FROM product_order_items x WHERE x.inputOrderId = po.productOrderId) AS items, " +
+            " (SELECT COALESCE(SUM(x.quantity * x.unitPriceAtSale), 0) FROM product_order_items x WHERE x.inputOrderId = po.productOrderId) AS v, " +
+            " TRIM(CONCAT_WS(' ', u.firstName, u.lastName)) AS who, po.sourceDevice, po.creationTime ";
+
+    /** Orders: the organisation at either end. */
+    private static String orderScope(User user, MapSqlParameterSource p) {
+        if (admin(user)) return " 1 = 1 ";
+        p.addValue("myOrg", user.getOrganizationId());
+        return " (lf.parentOrganizationId = :myOrg OR lt.parentOrganizationId = :myOrg) ";
+    }
+
+    private static Order order(java.sql.ResultSet rs) throws java.sql.SQLException {
+        return new Order(rs.getLong("productOrderId"), rs.getString("orderNumber"), str(rs.getObject("productOrderStatus")), str(rs.getObject("dualControlStatus")),
+                id(rs, "contractId"), rs.getString("contractNumber"), id(rs, "srcLocationId"), rs.getString("src"), id(rs, "destLocationId"), rs.getString("dst"),
+                id(rs, "stockMovementId"), rs.getString("stockMovementNumber"), rs.getLong("items"), dec(rs.getObject("v")), rs.getString("who"),
+                str(rs.getObject("sourceDevice")), time(rs.getObject("creationTime")));
+    }
+
+    @GetMapping("/orders")
+    public Page<Order> orders(HttpServletRequest request,
+                              @RequestParam(required = false) String search,
+                              @RequestParam(required = false) String status,
+                              @RequestParam(defaultValue = "0") int offset,
+                              @RequestParam(defaultValue = "100") int limit) {
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
+        int safeLimit = Math.max(1, Math.min(limit, 500));
+        int safeOffset = Math.max(0, offset);
+        MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
+        StringBuilder where = new StringBuilder(" WHERE " + orderScope(user, p));
+        if (search != null && !search.isBlank()) {
+            where.append(" AND (po.orderNumber LIKE :like OR lf.locationName LIKE :like OR lt.locationName LIKE :like OR c.contractNumber LIKE :like) ");
+            p.addValue("like", "%" + search.trim() + "%");
+        }
+        if (status != null && !status.isBlank()) {
+            where.append(" AND po.productOrderStatus = :status ");
+            p.addValue("status", status);
+        }
+        Long total = db.queryForObject("SELECT COUNT(*)" + ORDER_FROM + where, p, Long.class);
+        List<Order> rows = db.query(ORDER_COLUMNS + ORDER_FROM + where + " ORDER BY po.productOrderId DESC LIMIT :limit OFFSET :offset", p, (rs, i) -> order(rs));
+        return new Page<>(total == null ? 0 : total, safeOffset, safeLimit, rows);
+    }
+
+    public record OrderItem(long id, String product, String productType, BigDecimal quantity, BigDecimal price, BigDecimal value, String status) {
+    }
+
+    public record OrderRecord(Order order, List<OrderItem> items) {
+    }
+
+    @GetMapping("/orders/{id}")
+    public OrderRecord order(HttpServletRequest request, @PathVariable long id) {
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
+        MapSqlParameterSource p = new MapSqlParameterSource("id", id);
+        List<Order> found = db.query(ORDER_COLUMNS + ORDER_FROM + " WHERE po.productOrderId = :id AND " + orderScope(user, p), p, (rs, i) -> order(rs));
+        if (found.isEmpty()) throw new ApiErrors.ApiException(404, "No order with id " + id);
+        List<OrderItem> items = db.query("SELECT x.itemId, " + PRODUCT + " AS product, x.productType, x.quantity, x.unitPriceAtSale, " +
+                " x.quantity * x.unitPriceAtSale AS v, x.status FROM product_order_items x " + productJoins("x.productType", "x.productId") +
+                " WHERE x.inputOrderId = :id ORDER BY x.itemId", Map.of("id", id),
+                (rs, i) -> new OrderItem(rs.getLong("itemId"), rs.getString("product"), str(rs.getObject("productType")), dec(rs.getObject("quantity")),
+                        dec(rs.getObject("unitPriceAtSale")), dec(rs.getObject("v")), str(rs.getObject("status"))));
+        return new OrderRecord(found.get(0), items);
+    }
+
+    // ---------- vehicles (Logistics) ----------
+
+    public record Vehicle(long id, String plate, String type, String contact, String description, BigDecimal tare, BigDecimal gross,
+                          boolean committed, Long organizationId, String organization, long loadingOrders, long openLoadingOrders,
+                          LocalDateTime registered) {
+    }
+
+    @GetMapping("/vehicles")
+    public List<Vehicle> vehicles(HttpServletRequest request) {
+        User user = ApplicationAccess.requireAny(request, APP, "Supply Chain", "Logistics");
+        MapSqlParameterSource p = new MapSqlParameterSource();
+        String scope = admin(user) ? " 1 = 1 " : " v.parentOrganizationId = :myOrg ";
+        if (!admin(user)) p.addValue("myOrg", user.getOrganizationId());
+        return db.query("SELECT v.vehicleId, TRIM(v.licensePlateNumber) AS plate, v.vehicleType, v.contactPerson, v.description, v.tareWeight, v.grossWeight, " +
+                " v.committed, v.parentOrganizationId, TRIM(o.organizationName) AS org, " +
+                " (SELECT COUNT(*) FROM loading_orders x WHERE x.vehicleId = v.vehicleId) AS los, " +
+                " (SELECT COUNT(*) FROM loading_orders x WHERE x.vehicleId = v.vehicleId AND x.loadingOrderStatus NOT IN ('DELIVERED', 'FULFILLED', 'CANCELLED')) AS openLos, " +
+                " v.creationTime FROM vehicles v LEFT JOIN organizations o ON o.organizationId = v.parentOrganizationId WHERE " + scope +
+                " ORDER BY openLos DESC, plate", p,
+                (rs, i) -> new Vehicle(rs.getLong("vehicleId"), rs.getString("plate"), str(rs.getObject("vehicleType")), rs.getString("contactPerson"),
+                        rs.getString("description"), dec(rs.getObject("tareWeight")), dec(rs.getObject("grossWeight")),
+                        Sql.bool(rs.getObject("committed")), id(rs, "parentOrganizationId"), rs.getString("org"), rs.getLong("los"), rs.getLong("openLos"),
+                        time(rs.getObject("creationTime"))));
     }
 }

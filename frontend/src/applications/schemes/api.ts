@@ -164,3 +164,47 @@ export const useParticipants = (id: number) =>
   useQuery({ queryKey: ['schemes', id, 'participants'], queryFn: () => api.get<Participant[]>(`/schemes/${id}/participants`) });
 export const useConfiguration = (id: number) =>
   useQuery({ queryKey: ['schemes', id, 'configuration'], queryFn: () => api.get<ConfigOption[]>(`/schemes/${id}/configuration`) });
+
+export interface Paged<T> { total: number; offset: number; limit: number; rows: T[] }
+export interface Allocation {
+  id: number; farmerId: number; farmer: string; nrc?: string; district?: string; input?: string;
+  allocated: number; collected?: number | null; lastCollected?: string | null; collectedAt?: string | null;
+}
+export interface Deposit { reference: string; location?: string; collected?: string; contributions: number; amount: number; statuses: Record<string, number> }
+export interface Contribution {
+  id: number; farmerId: number; farmer?: string; nrc?: string; amount: number; status: string; location?: string;
+  terminal?: string; collected?: string; recordedBy?: string;
+}
+export interface CardHolder { cardId: number; farmerId: number; farmer?: string; nrc?: string; cardNumber?: string; storage?: string; town?: string; issued?: string }
+export interface CreditRun { id: number; amount: number; reference?: string; status?: string; credited: boolean; creditedOn?: string; created?: string; cards: number; issued: number }
+export interface CardCredit {
+  id: number; runId?: number | null; farmerId: number; farmer?: string; nrc?: string; amount: number; type?: string;
+  disbursed: boolean; disbursedOn?: string; disbursedAt?: string; active: boolean; created?: string;
+}
+export interface CreditView { runs: CreditRun[]; credits: CardCredit[]; total: number; value: number }
+export interface CountItem { label: string; count: number; value?: number | null }
+export interface SchemeDashboard {
+  farmers: number; withCards: number; verifiedFarmers: number; farmersByDistrict: CountItem[]; enrolmentsByYear: CountItem[];
+  contributionsByStatus: CountItem[]; allocations: number; allocated: number; collected: number;
+  cardCredits: number; cardCreditValue: number; cardCreditSpent: number; purchasesByYear: CountItem[]; salesByYear: CountItem[];
+}
+
+const qs = (o: Record<string, string | number | undefined>) =>
+  Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`).join('&');
+
+export const useAllocations = (id: number, search: string, offset: number) =>
+  useQuery({ queryKey: ['schemes', id, 'allocations', search, offset], placeholderData: keepPreviousData,
+             queryFn: () => api.get<Paged<Allocation>>(`/schemes/${id}/allocations?${qs({ search, offset })}`) });
+export const useDeposits = (id: number) =>
+  useQuery({ queryKey: ['schemes', id, 'deposits'], queryFn: () => api.get<Deposit[]>(`/schemes/${id}/deposits`) });
+export const useContributions = (id: number, reference?: string) =>
+  useQuery({ queryKey: ['schemes', id, 'deposits', reference], enabled: reference !== undefined,
+             queryFn: () => api.get<Contribution[]>(`/schemes/${id}/deposits/${encodeURIComponent(reference ?? '')}/contributions`) });
+export const useCardHolders = (id: number, search: string, offset: number) =>
+  useQuery({ queryKey: ['schemes', id, 'cards', search, offset], placeholderData: keepPreviousData,
+             queryFn: () => api.get<Paged<CardHolder>>(`/schemes/${id}/cards?${qs({ search, offset })}`) });
+export const useCredit = (id: number, run?: number) =>
+  useQuery({ queryKey: ['schemes', id, 'credit', run], placeholderData: keepPreviousData,
+             queryFn: () => api.get<CreditView>(`/schemes/${id}/credit?${qs({ run })}`) });
+export const useSchemeDashboard = (id: number) =>
+  useQuery({ queryKey: ['schemes', id, 'dashboard'], queryFn: () => api.get<SchemeDashboard>(`/schemes/${id}/dashboard`) });

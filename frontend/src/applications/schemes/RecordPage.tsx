@@ -9,7 +9,7 @@ import { useMemo, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
 import { StatusChip } from '@/components/StatusChip';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
+import { Allocations, Biometrics, Contributions, Credit, SchemeDashboardTab } from './OpsTabs';
 import { FilterBar, Page } from '@/components/Page';
 import { DetailList, Figure, mono, RecordHeader, RecordTabs } from '@/components/Record';
 import { formatDate, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
@@ -21,10 +21,7 @@ import {
 import { genderLabel } from '@/applications/farmers/shared';
 import { ActiveChip, KindChips, useBase } from './shared';
 
-const LEGACY = '/restricted/admin/schemes';
 
-/** Opens the scheme in the legacy session so the legacy tabs below show this scheme. */
-const primeFor = (id: number) => `${LEGACY}/viewSchemeDetails.jsp?schemeId=${id}`;
 
 /** One scheme: header, then its views. Which operational tabs appear depends on the scheme's kinds. */
 export function RecordPage() {
@@ -51,10 +48,9 @@ export function RecordPage() {
   const more = [
     { path: 'participants', label: 'Participants' },
     { path: 'contributions', label: 'Farmer contributions' },
-    { path: 'biometrics', label: 'Biometrics' },
+    { path: 'biometrics', label: 'Biometric cards' },
     { path: 'configuration', label: 'Configuration' },
   ];
-  const legacy = (url: string, title: string) => <LegacyEmbed url={`${LEGACY}/${url}`} title={`${title} (legacy page)`} prime={primeFor(id)} />;
 
   return (
     <Page>
@@ -83,12 +79,12 @@ export function RecordPage() {
         <Route path="locations" element={<Locations id={id} />} />
         <Route path="inputs" element={<Inputs id={id} />} />
         <Route path="commodities" element={<Commodities id={id} />} />
-        <Route path="allocations" element={legacy(`input-allocations/sub_allocations.jsp?schemeId=${id}`, 'Input allocations')} />
-        <Route path="credit" element={legacy('card-credit/sub_scheme_card_credit.jsp', 'Scheme credit')} />
-        <Route path="dashboard" element={legacy(`dashboard/dashboard.jsp?schemeId=${id}`, 'Scheme dashboard')} />
+        <Route path="allocations" element={<Allocations id={id} />} />
+        <Route path="credit" element={<Credit id={id} />} />
+        <Route path="dashboard" element={<SchemeDashboardTab id={id} />} />
         <Route path="participants" element={<Participants id={id} />} />
-        <Route path="contributions" element={legacy('farmer-contributions/sub_scheme_farmer_contributions.jsp', 'Farmer contributions')} />
-        <Route path="biometrics" element={legacy('farmer-biometrics/sub_scheme_farmer_biometrics.jsp', 'Biometrics')} />
+        <Route path="contributions" element={<Contributions id={id} />} />
+        <Route path="biometrics" element={<Biometrics id={id} />} />
         <Route path="configuration" element={<Configuration id={id} />} />
       </Routes>
     </Page>

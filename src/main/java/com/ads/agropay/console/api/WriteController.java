@@ -137,6 +137,33 @@ public class WriteController {
         }
     }
 
+    /** Sends parameters in the query string with the given method (for platform endpoints that read @RequestParam on PUT). */
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> platformRequest(String method, String path, Map<String, Object> params) {
+        String base = ConsoleApplicationCore.getInstance().getAgroPayPersistenceURL().toString().replaceAll("/+$", "");
+        StringBuilder q = new StringBuilder();
+        params.forEach((k, v) -> {
+            if (v == null) return;
+            q.append(q.length() == 0 ? '?' : '&').append(java.net.URLEncoder.encode(k, java.nio.charset.StandardCharsets.UTF_8)).append('=')
+             .append(java.net.URLEncoder.encode(String.valueOf(v), java.nio.charset.StandardCharsets.UTF_8));
+        });
+        try {
+            var response = HTTP.send(java.net.http.HttpRequest.newBuilder().uri(java.net.URI.create(base + path + q))
+                            .timeout(java.time.Duration.ofSeconds(30)).header("Accept", "application/json")
+                            .method(method, java.net.http.HttpRequest.BodyPublishers.noBody()).build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+            Map<String, Object> result = response.body() == null || response.body().isBlank() ? Map.of() : JSON.readValue(response.body(), Map.class);
+            if (response.statusCode() >= 300) {
+                throw new ApiErrors.ApiException(502, "The platform refused the request: " + result.getOrDefault("message", response.statusCode()));
+            }
+            return result;
+        } catch (ApiErrors.ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiErrors.ApiException(502, "Could not reach the platform: " + e.getMessage());
+        }
+    }
+
     static long created(RestResponse<Long> r, String what) {
         if (r == null || !r.isSuccess() || r.getPayload() == null || r.getPayload() <= 0) {
             throw new ApiErrors.ApiException(400, "The platform did not create the " + what + (r != null && r.getMessage() != null ? ": " + r.getMessage() : ""));

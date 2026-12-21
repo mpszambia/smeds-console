@@ -49,7 +49,7 @@ export function RecordPage() {
       <RecordHeader
         backTo={`${base}/list`} backLabel="Farmers"
         title={d ? d.name || `Farmer ${d.id}` : 'Loading…'}
-        status={d && <ActiveChip active={d.active} />}
+        status={d && <Group gap={6}><ActiveChip active={d.active} />{d.verified ? <StatusChip label="Verified" tone="good" /> : <StatusChip label="Pre-registered" tone="neutral" />}</Group>}
         actions={d && <FormDialog mode="edit" title={`Edit ${d.name || 'farmer'}`} path={`/farmers/${id}`} fields={EDIT_FIELDS}
                                   initial={{ salutation: known(d.salutation) ?? '', firstName: d.firstName ?? '', lastName: d.lastName ?? '', NRC: d.nrc ?? '',
                                              gender: d.gender ?? '', DOB: d.dateOfBirth?.slice(0, 10) ?? '', coopId: d.coopId ?? '',
@@ -107,6 +107,9 @@ function Profile({ d }: { d: FarmerRecord }) {
         ['Town', [...new Set([d.town, d.district, d.province].filter(Boolean))].join(', ') || '–'],
         ['Registered at', d.registeredAt],
         ['Registered', formatDate(d.registered)],
+        ['Verification', d.verified
+          ? `Verified at a POS${d.verifiedOn ? ` on ${formatDate(d.verifiedOn)}` : ''}${d.fingerprints ? ` · ${d.fingerprints} fingerprint record${d.fingerprints === 1 ? '' : 's'}` : ''}`
+          : 'Pre-registered: awaiting NRC check, photos and fingerprints at a POS'],
       ]} />
       <Phones d={d} />
       <DataTable label="Member organisations" isActive={(r) => r.active} data={d.organizations} columns={columns} getRowId={(o) => String(o.organizationId)}

@@ -206,7 +206,7 @@ public class FarmerWriteController {
 
     /**
      * Farmers from a spreadsheet (parsed in the browser): each row is checked like a single registration, plus duplicates
-     * within the file and the town by name. With commit=false nothing is saved; with commit=true the valid rows are
+     * within the file. Every farmer takes the town of the organisation's head office. With commit=false nothing is saved; with commit=true the valid rows are
      * registered one by one and every row reports its outcome.
      */
     @PostMapping("/farmers/import")
@@ -219,12 +219,17 @@ public class FarmerWriteController {
         if (rows.isEmpty()) throw new ApiErrors.ApiException(400, "The file has no farmer rows");
         if (rows.size() > 2000) throw new ApiErrors.ApiException(400, "Import at most 2,000 farmers at a time");
 
-        Map<String, List<Long>> towns = new java.util.HashMap<>();
-        db.query("SELECT t.townId, LOWER(TRIM(t.townName)) AS t, LOWER(CONCAT(TRIM(t.townName), ' (', TRIM(d.districtName), ')')) AS td " +
-                "FROM towns t LEFT JOIN districts d ON d.districtId = t.districtId", rs -> {
-            towns.computeIfAbsent(rs.getString("t"), k -> new ArrayList<>()).add(rs.getLong("townId"));
-            towns.computeIfAbsent(rs.getString("td"), k -> new ArrayList<>()).add(rs.getLong("townId"));
-        });
+        // Farmers take the town of the organisation's main location (its head office, else its first location),
+        // which is also recorded as where they were registered.
+        List<Map<String, Object>> main = db.queryForList("SELECT l.locationId, l.townId, TRIM(t.townName) AS townName FROM locations l " +
+                " LEFT JOIN towns t ON t.townId = l.townId WHERE l.parentOrganizationId = :o " +
+                " ORDER BY (l.locationType = 'HEAD_OFFICE') DESC, l.locationId LIMIT 1", Map.of("o", org));
+        if (main.isEmpty() || main.get(0).get("townName") == null) {
+            throw new ApiErrors.ApiException(400, "The organisation needs a head office with a town before farmers can be imported for it");
+        }
+        Long town = ((Number) main.get(0).get("townId")).longValue();
+        Long location = ((Number) main.get(0).get("locationId")).longValue();
+        String townName = (String) main.get(0).get("townName");
         Set<String> nrcs = new java.util.HashSet<>(), phones = new java.util.HashSet<>();
         List<ImportRow> out = new ArrayList<>();
         int valid = 0, registered = 0, failed = 0;
@@ -232,20 +237,15 @@ public class FarmerWriteController {
             Map<String, Object> raw = new LinkedHashMap<>(rows.get(i));
             int rowNo = raw.get("row") instanceof Number n ? n.intValue() : i + 2;
             String name = (String.valueOf(raw.getOrDefault("firstName", "")) + " " + raw.getOrDefault("lastName", "")).trim();
-            String townName = raw.get("town") == null ? null : String.valueOf(raw.get("town")).trim();
             try {
-                if (townName == null || townName.isEmpty()) throw new ApiErrors.ApiException(400, "Town is required");
-                List<Long> match = towns.getOrDefault(townName.toLowerCase(), List.of());
-                if (match.isEmpty()) throw new ApiErrors.ApiException(400, "Unknown town '" + townName + "'");
-                if (match.size() > 1) throw new ApiErrors.ApiException(400, "More than one town is called '" + townName + "': write it as Town (District)");
-                raw.put("townId", match.get(0));
+                raw.put("townId", town);
                 Registration r = check(raw);
                 if (!nrcs.add(r.nrc())) throw new ApiErrors.ApiException(400, "NRC " + r.nrc() + " appears twice in the file");
                 if (!phones.add(r.phone())) throw new ApiErrors.ApiException(400, "Number " + r.phone() + " appears twice in the file");
                 valid++;
                 Long id = null;
                 if (commit) {
-                    id = registerOne(user, r, org, null);
+                    id = registerOne(user, r, org, location);
                     registered++;
                 }
                 out.add(new ImportRow(rowNo, true, commit ? "Registered" : "Ready", id, name, r.nrc(), r.phone(), townName));

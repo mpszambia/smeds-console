@@ -13,6 +13,7 @@ export interface FarmerRow {
   district?: string;
   registered?: string;
   active: boolean;
+  verified: boolean;
 }
 
 export interface Page<T> {
@@ -27,6 +28,7 @@ export interface ListParams {
   district?: string;
   gender?: string;
   status?: string;
+  verified?: string;
   offset: number;
   limit: number;
 }
@@ -76,6 +78,9 @@ export interface FarmerRecord {
   townId?: number | null;
   registrationLocationId?: number | null;
   coopId?: string | null;
+  verified: boolean;
+  fingerprints: number;
+  verifiedOn?: string | null;
 }
 
 export interface Purchase {
@@ -137,7 +142,7 @@ const BASE = '/farmers';
 
 function query(params: ListParams) {
   const q = new URLSearchParams();
-  for (const k of ['search', 'district', 'gender', 'status'] as const) {
+  for (const k of ['search', 'district', 'gender', 'status', 'verified'] as const) {
     if (params[k]) q.set(k, params[k]!);
   }
   q.set('offset', String(params.offset));

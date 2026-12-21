@@ -49,6 +49,13 @@ public class FarmerController {
             " LEFT JOIN districts d ON d.districtId = t.districtId " +
             " LEFT JOIN provinces p ON p.provinceId = d.provinceId " +
             " LEFT JOIN locations rl ON rl.locationId = b.registrationLocationId ";
+    /**
+     * Verified: the farmer's identity was checked in person at a POS (NRC, photos and fingerprints), which issues a
+     * biometric card and stores fingerprints. Farmers registered from the web or an Excel file are pre-registered until then
+     * (the eVoucher flow: pre-register by upload, verify at the POS, which updates the farmer found by NRC).
+     */
+    static final String VERIFIED = "(b.cardIssued = 1 OR EXISTS (SELECT 1 FROM beneficiary_cards vc WHERE vc.beneficiaryId = b.beneficiaryId) " +
+            " OR EXISTS (SELECT 1 FROM beneficiary_finger_prints vf WHERE vf.beneficiaryId = b.beneficiaryId))";
     private static final String REGISTERED = "COALESCE(b.registrationDate, b.creationTime)";
     /** Gender as one spelling: the data holds both "F" and "Female" (and "M"/"Male"). */
     private static final String GENDER =
@@ -64,21 +71,21 @@ public class FarmerController {
     // ---------- list ----------
 
     public record Row(long id, String name, String gender, String nrc, String phone, String organization,
-                      String registeredAt, String town, String district, LocalDateTime registered, boolean active) {
+                      String registeredAt, String town, String district, LocalDateTime registered, boolean active, boolean verified) {
     }
 
     public record Page<T>(long total, int offset, int limit, List<T> rows) {
     }
 
     private static final String ROW_COLUMNS =
-            "SELECT b.beneficiaryId, " + NAME + " AS name, " + GENDER + " AS gender, b.nrc, b.active, " + REGISTERED + " AS registered, " +
+            "SELECT b.beneficiaryId, " + VERIFIED + " AS verified, " + NAME + " AS name, " + GENDER + " AS gender, b.nrc, b.active, " + REGISTERED + " AS registered, " +
             PHONE + " AS phone, " + ORGANIZATION + " AS organization, rl.locationName AS registeredAt, TRIM(t.townName) AS townName, TRIM(d.districtName) AS districtName ";
 
     private static Row row(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new Row(rs.getLong("beneficiaryId"), rs.getString("name"), rs.getString("gender"), rs.getString("nrc"),
                 rs.getString("phone"), rs.getString("organization"), rs.getString("registeredAt"),
                 rs.getString("townName"), rs.getString("districtName"), time(rs.getObject("registered")),
-                bool(rs.getObject("active")));
+                bool(rs.getObject("active")), bool(rs.getObject("verified")));
     }
 
     @GetMapping
@@ -87,6 +94,7 @@ public class FarmerController {
                           @RequestParam(required = false) String district,
                           @RequestParam(required = false) String gender,
                           @RequestParam(required = false) String status,
+                          @RequestParam(required = false) String verified,
                           @RequestParam(defaultValue = "0") int offset,
                           @RequestParam(defaultValue = "100") int limit) {
         ApplicationAccess.require(request, APP);
@@ -110,6 +118,8 @@ public class FarmerController {
         }
         if ("active".equalsIgnoreCase(status)) where.append(" AND b.active = 1 ");
         if ("inactive".equalsIgnoreCase(status)) where.append(" AND b.active = 0 ");
+        if ("yes".equalsIgnoreCase(verified)) where.append(" AND " + VERIFIED);
+        if ("no".equalsIgnoreCase(verified)) where.append(" AND NOT " + VERIFIED);
 
         String from = " FROM beneficiaries b " + PLACE + where;
         Long total = db.queryForObject("SELECT COUNT(*)" + from, p, Long.class);
@@ -189,7 +199,8 @@ public class FarmerController {
                          String town, String district, String province, String registeredAt,
                          LocalDateTime registered, boolean active, List<Phone> phones,
                          List<Membership> organizations, Figures figures,
-                         Long townId, Long registrationLocationId, String coopId) {
+                         Long townId, Long registrationLocationId, String coopId,
+                         boolean verified, long fingerprints, LocalDateTime verifiedOn) {
     }
 
     @GetMapping("/{id}")
@@ -221,6 +232,15 @@ public class FarmerController {
         Map<String, Object> sell = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(cp.purchasePrice * cp.qtyReceived), 0) AS v, " +
                 " MAX(cp.creationTime) AS last FROM commodity_purchases cp WHERE cp.deliveredBy = :id", p);
 
+        // Verification evidence: first card issued or fingerprint stored marks when the farmer was verified at a POS.
+        Map<String, Object> v = db.queryForMap("SELECT " + VERIFIED + " AS verified, " +
+                " (SELECT COUNT(*) FROM beneficiary_finger_prints f WHERE f.beneficiaryId = b.beneficiaryId) AS fingerprints, " +
+                " LEAST(COALESCE((SELECT MIN(c.creationTime) FROM beneficiary_cards c WHERE c.beneficiaryId = b.beneficiaryId), '9999-12-31'), " +
+                "       COALESCE((SELECT MIN(f.creationTime) FROM beneficiary_finger_prints f WHERE f.beneficiaryId = b.beneficiaryId), '9999-12-31')) AS firstEvidence " +
+                " FROM beneficiaries b WHERE b.beneficiaryId = :id", p);
+        Object first = v.get("firstEvidence");
+        v = new java.util.HashMap<>(v);
+        v.put("verifiedOn", first == null || String.valueOf(first).startsWith("9999") ? null : first);
         return new Record(id, str(b.get("salutation")), str(b.get("firstName")), str(b.get("lastName")),
                 String.join(" ", nz(str(b.get("firstName"))), nz(str(b.get("lastName")))).trim(),
                 str(b.get("genderLabel")), str(b.get("nrc")), time(b.get("DOB")), str(b.get("email")), str(b.get("address")),
@@ -229,7 +249,8 @@ public class FarmerController {
                 new Figures(schemes == null ? 0 : schemes, cards == null ? 0 : cards,
                         num(buy.get("n")), dec(buy.get("v")), time(buy.get("last")),
                         num(sell.get("n")), dec(sell.get("v")), time(sell.get("last"))),
-                townId(b.get("town")), positive(b.get("registrationLocationId")), str(b.get("coopId")));
+                townId(b.get("town")), positive(b.get("registrationLocationId")), str(b.get("coopId")),
+                bool(v.get("verified")), num(v.get("fingerprints")), time(v.get("verifiedOn")));
     }
 
     private static Long townId(Object town) {

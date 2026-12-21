@@ -24,6 +24,7 @@ export function ListPage() {
   const district = params.get('district') ?? '';
   const gender = params.get('gender') ?? '';
   const status = params.get('status') ?? 'all';
+  const verified = params.get('verified') ?? 'all';
   const page = Math.max(0, Number(params.get('page') ?? 0));
   const selected = params.get('selected') ? Number(params.get('selected')) : undefined;
 
@@ -47,6 +48,7 @@ export function ListPage() {
     district: district || undefined,
     gender: gender || undefined,
     status: status === 'all' ? undefined : status,
+    verified: verified === 'all' ? undefined : verified,
     offset: page * PAGE_SIZE,
     limit: PAGE_SIZE,
   });
@@ -55,7 +57,7 @@ export function ListPage() {
   const columns = useMemo(() => [
     col.accessor('name', {
       header: 'Farmer', meta: { width: '24%' },
-      cell: (c) => <div><b>{c.getValue() || `Farmer ${c.row.original.id}`}</b><div style={{ ...mono, fontSize: 11.5, color: '#5B6770' }}>{c.row.original.nrc ?? ''}</div></div>,
+      cell: (c) => <div><b>{c.getValue() || `Farmer ${c.row.original.id}`}</b>{!c.row.original.verified && <Text span fz={11} c="orange.8" fw={600}> · Pre-registered</Text>}<div style={{ ...mono, fontSize: 11.5, color: '#5B6770' }}>{c.row.original.nrc ?? ''}</div></div>,
     }),
     col.accessor('gender', { header: 'Gender', meta: { width: '9%' }, cell: (c) => genderLabel(c.getValue()) }),
     col.accessor((r) => r.district ?? r.town ?? '–', { id: 'district', header: 'District', meta: { width: '13%' } }),
@@ -69,7 +71,7 @@ export function ListPage() {
   const total = list.data?.total ?? 0;
   const from = total === 0 ? 0 : page * PAGE_SIZE + 1;
   const to = Math.min(total, (page + 1) * PAGE_SIZE);
-  const filtered = !!(search || district || gender || status !== 'all');
+  const filtered = !!(search || district || gender || status !== 'all' || verified !== 'all');
 
   return (
     <Page>
@@ -88,6 +90,8 @@ export function ListPage() {
                 onChange={(v) => update({ gender: v, page: null })} aria-label="Gender" />
         <SegmentedControl size="xs" value={status} onChange={(v) => update({ status: v === 'all' ? null : v, page: null })}
                           data={[{ label: 'All', value: 'all' }, { label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
+        <SegmentedControl size="xs" value={verified} onChange={(v) => update({ verified: v === 'all' ? null : v, page: null })}
+                          data={[{ label: 'Any', value: 'all' }, { label: 'Verified', value: 'yes' }, { label: 'Pre-registered', value: 'no' }]} />
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
         <DataTable label="Farmers" isActive={(r) => r.active} data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : columns} getRowId={(r) => String(r.id)}

@@ -24,7 +24,6 @@ const COLUMNS: { key: string; title: string; example: string }[] = [
   { key: 'gender', title: 'Gender', example: 'Female' },
   { key: 'dob', title: 'Date of birth', example: '1985-03-14' },
   { key: 'phone', title: 'Mobile number', example: '0971234567' },
-  { key: 'town', title: 'Town', example: 'Chisamba' },
   { key: 'address', title: 'Address', example: 'Plot 12, Chisamba' },
   { key: 'email', title: 'Email', example: '' },
   { key: 'coopId', title: 'Co-op member number', example: '' },
@@ -34,7 +33,7 @@ const COLUMNS: { key: string; title: string; example: string }[] = [
 const ALIASES: Record<string, string> = {
   firstname: 'firstName', givenname: 'firstName', lastname: 'lastName', surname: 'lastName', nrc: 'nrc', nrcnumber: 'nrc',
   gender: 'gender', sex: 'gender', dateofbirth: 'dob', dob: 'dob', birthdate: 'dob', mobilenumber: 'phone', mobile: 'phone',
-  phone: 'phone', phonenumber: 'phone', town: 'town', address: 'address', email: 'email', coopmembernumber: 'coopId', coopid: 'coopId',
+  phone: 'phone', phonenumber: 'phone', address: 'address', email: 'email', coopmembernumber: 'coopId', coopid: 'coopId',
 };
 
 type Raw = Record<string, string> & { row: number };
@@ -53,7 +52,7 @@ function cellText(v: unknown): string {
 async function readFarmers(file: File): Promise<{ rows: Raw[]; missing: string[] }> {
   const sheet = await readSheet(file);
   const header = (sheet[0] ?? []).map((h) => ALIASES[cellText(h).toLowerCase().replace(/[^a-z]/g, '')]);
-  const missing = ['firstName', 'lastName', 'nrc', 'gender', 'phone', 'town']
+  const missing = ['firstName', 'lastName', 'nrc', 'gender', 'phone']
     .filter((k) => !header.includes(k)).map((k) => COLUMNS.find((c) => c.key === k)!.title);
   const rows: Raw[] = [];
   sheet.slice(1).forEach((cells, i) => {
@@ -122,7 +121,7 @@ export function ImportPage() {
         <Stack gap="sm">
           <Text fz={14}>
             Use the template: one farmer per row, column names in the first row. Required: first name, last name, NRC (123456/12/1),
-            gender, mobile number and town. Nothing is saved until you have seen the check and pressed Register.
+            gender and mobile number. Farmers take the town of the organisation's head office. Verify the data and click Register to complete the import process.
           </Text>
           <Group align="flex-end">
             <Button variant="default" leftSection={<IconDownload size={15} />} onClick={() => void downloadTemplate()}>Download template</Button>

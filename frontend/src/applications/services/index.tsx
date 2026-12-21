@@ -5,6 +5,10 @@ import { useMemo } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { BarList, ChartPanel } from '@/components/Charts';
 import { DataTable } from '@/components/DataTable';
+import { ActionIcon } from '@mantine/core';
+import { IconPencil } from '@tabler/icons-react';
+import { FormDialog } from '@/components/FormDialog';
+import { useNavigate } from 'react-router-dom';
 import { FigureTile } from '@/components/FigureTile';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
@@ -76,6 +80,8 @@ function Dashboard() {
 }
 
 function List() {
+  const navigate = useNavigate();
+  const base = useBase();
   const { values, search, page, selected, typed, setTyped, update } = useListState(['type', 'provider', 'status']);
   const status = values.status || 'all';
   const list = useGet<Paged<ServiceRow>>(`/services?${query({ search, type: values.type, provider: values.provider,
@@ -106,6 +112,15 @@ function List() {
                 data={(options.data?.providers ?? []).map((o) => ({ value: o.key, label: o.name }))} onChange={(v) => update({ provider: v, page: null })} />
         <SegmentedControl size="xs" value={status} onChange={(v) => update({ status: v === 'all' ? null : v, page: null })}
                           data={[{ label: 'All', value: 'all' }, { label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
+        <div style={{ marginLeft: 'auto' }}>
+          <FormDialog mode="create" title="Add a service" path="/services" submitLabel="Add service"
+                      fields={[{ name: 'name', label: 'Name', required: true }, { name: 'description', label: 'Description', kind: 'textarea' },
+                               { name: 'type', label: 'Type', kind: 'select', options: 'serviceTypes', required: true },
+                               { name: 'providerId', label: 'Provider', kind: 'select', options: 'organizations', required: true },
+                               { name: 'unitPrice', label: 'Price', kind: 'money' }]}
+                      onSaved={(r) => navigate(`${base}/${(r as { id: number }).id}`)}
+                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Add service</Button>} />
+        </div>
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
         <DataTable label="Services" isActive={(r) => r.active} data={list.data?.rows ?? []} columns={columns} getRowId={(r) => String(r.id)}
@@ -158,6 +173,13 @@ function Record() {
   return (
     <Page>
       <RecordHeader backTo={`${base}/list`} backLabel="Services" title={s?.name ?? 'Loading…'} status={s && <ActiveChip active={s.active} />}
+        actions={s && <FormDialog mode="edit" title={`Edit ${s.name}`} path={`/services/${id}`}
+                                  fields={[{ name: 'serviceName', label: 'Name', required: true }, { name: 'serviceDescription', label: 'Description', kind: 'textarea' },
+                                           { name: 'servicesType', label: 'Type', kind: 'select', options: 'serviceTypes', required: true },
+                                           { name: 'unitPrice', label: 'Price', kind: 'money' }, { name: 'inCatalog', label: 'In the catalogue', kind: 'switch' },
+                                           { name: 'active', label: 'Active', kind: 'switch' }]}
+                                  initial={{ serviceName: s.name, serviceDescription: s.description ?? '', servicesType: s.type ?? '', unitPrice: s.unitPrice ?? '',
+                                             inCatalog: s.inCatalog, active: s.active }} />}
         facts={s && <>{typeLabel(s.type)} · provided by <AppLink base={links.organizations} id={s.providerId}>{s.provider ?? '–'}</AppLink> · since {formatDate(s.created)}</>}
         figures={<>
           <Figure label="Price" value={s?.unitPrice ? formatMoney(s.unitPrice) : '–'} mono />
@@ -196,7 +218,15 @@ function Providers({ id }: { id: number }) {
     listingCol.accessor('cost', { header: 'Cost (K)', meta: { width: '13%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     listingCol.accessor('volume', { header: 'Volume', meta: { width: '11%', align: 'right', mono: true }, cell: (c) => fmtNumber(c.getValue()) }),
     listingCol.accessor((l) => humanize(l.register), { id: 'register', header: 'Register', meta: { width: '12%' } }),
-    listingCol.accessor('listed', { header: 'Listed', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    listingCol.accessor('listed', { header: 'Listed', meta: { width: '10%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    listingCol.display({
+      id: 'edit', header: '', meta: { width: '4%' },
+      cell: (c) => <FormDialog mode="edit" title={`Listing: ${c.row.original.organization ?? ''}`} path={`/services/catalog/${c.row.original.id}`}
+                               fields={[{ name: 'serviceCost', label: 'Cost', kind: 'money' }, { name: 'purchaseVolume', label: 'Volume', kind: 'number' },
+                                        { name: 'active', label: 'Listed (active)', kind: 'switch' }]}
+                               initial={{ serviceCost: c.row.original.cost ?? '', purchaseVolume: c.row.original.volume ?? '', active: c.row.original.active }}
+                               trigger={(open) => <ActionIcon variant="subtle" color="gray" size="sm" onClick={(e) => { e.stopPropagation(); open(); }} aria-label="Change listing"><IconPencil size={14} /></ActionIcon>} />,
+    }),
   ], [links.organizations]);
   return <DataTable label="Catalogue listings" isActive={(r) => r.active} data={q.data ?? []} columns={columns} getRowId={(l) => String(l.id)} loading={q.isLoading}
                     footer={`${q.data?.length ?? 0} listings`} emptyMessage="No organisation lists this service in the catalogue." />;

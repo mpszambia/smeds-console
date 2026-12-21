@@ -5,6 +5,9 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
+import { ActionIcon, Button as MButton } from '@mantine/core';
+import { IconPencil } from '@tabler/icons-react';
+import { FormDialog } from '@/components/FormDialog';
 import { FilterBar, Page } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { formatDate, formatDateTime, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
@@ -42,6 +45,14 @@ export function RecordPage() {
         backTo={`${base}/list`} backLabel="Inputs"
         title={i?.name ?? 'Loading…'}
         status={i && <ActiveChip active={i.active} />}
+        actions={i && <FormDialog mode="edit" title={`Edit ${i.name}`} path={`/inputs/${id}`}
+                                  fields={[{ name: 'inputName', label: 'Name', required: true }, { name: 'inputDescription', label: 'Description', kind: 'textarea' },
+                                           { name: 'inputType', label: 'Type', kind: 'select', options: 'inputTypes', required: true },
+                                           { name: 'unitPrice', label: "Supplier's price", kind: 'money' },
+                                           { name: 'uom', label: 'Unit', kind: 'select', options: [{ value: 'UNIT', label: 'Units' }, { value: 'WEIGHT_KG', label: 'Kilograms' }, { value: 'LITRES', label: 'Litres' }, { value: 'BAGS', label: 'Bags' }, { value: 'TONNES', label: 'Tonnes' }] },
+                                           { name: 'vendorProductId', label: "Supplier's product code" }, { name: 'active', label: 'Active', kind: 'switch' }]}
+                                  initial={{ inputName: i.name, inputDescription: i.description ?? '', inputType: i.typeId ? String(i.typeId) : '', unitPrice: i.unitPrice ?? '',
+                                             uom: i.uom ?? '', vendorProductId: d?.vendorProductId ?? '', active: i.active }} />}
         facts={i && <>{i.type ?? 'No type'} · supplied by <AppLink base={links.organizations} id={i.supplierId}>{i.supplier ?? '–'}</AppLink> · since {formatDate(i.created)}</>}
         figures={<>
           <Figure label="Distributors" value={d ? String(d.figures.distributors) : '…'} />
@@ -104,12 +115,27 @@ function Distributors({ id }: { id: number }) {
     distCol.accessor((t) => humanize(t.organizationType), { id: 'type', header: 'Organisation type', meta: { width: '18%' } }),
     distCol.accessor('price', { header: 'Catalogue price (K)', meta: { width: '16%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     distCol.accessor('stock', { header: 'Stock held', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => quantity(c.getValue()) }),
-    distCol.accessor('listed', { header: 'Listed', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    distCol.accessor('listed', { header: 'Listed', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    distCol.display({
+      id: 'edit', header: '', meta: { width: '5%' },
+      cell: (c) => <FormDialog mode="edit" title={`Listing: ${c.row.original.organization ?? ''}`} path={`/inputs/catalog/${c.row.original.id}`}
+                               fields={[{ name: 'catalogPrice', label: 'Catalogue price', kind: 'money', required: true }, { name: 'active', label: 'Listed (active)', kind: 'switch' }]}
+                               initial={{ catalogPrice: c.row.original.price ?? '', active: c.row.original.active }}
+                               trigger={(open) => <ActionIcon variant="subtle" color="gray" size="sm" onClick={(e) => { e.stopPropagation(); open(); }} aria-label="Change listing"><IconPencil size={14} /></ActionIcon>} />,
+    }),
   ], [links.organizations]);
   return (
+    <>
+    <FilterBar>
+      <FormDialog mode="create" title="List for a distributor" path={`/inputs/${id}/distributors`} submitLabel="List"
+                  fields={[{ name: 'organizationId', label: 'Distributor', kind: 'select', options: 'organizations', required: true },
+                           { name: 'price', label: 'Catalogue price', kind: 'money', required: true }]}
+                  trigger={(open) => <MButton size="compact-sm" variant="light" color="navy.8" onClick={open}>List for a distributor</MButton>} />
+    </FilterBar>
     <DataTable label="Distributors" isActive={(r) => r.active} data={q.data ?? []} columns={columns} getRowId={(t) => String(t.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} distributors · stock is held at the distributor's own locations`}
                emptyMessage="No distributor lists this input in the catalogue." />
+    </>
   );
 }
 

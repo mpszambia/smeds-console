@@ -9,6 +9,7 @@ import { typeLabel as orgTypeLabel } from '@/applications/organizations/api';
 import { DataTable } from '@/components/DataTable';
 import { LazyMap } from '@/components/LazyMap';
 import { LegacyEmbed } from '@/components/LegacyEmbed';
+import { FormDialog, type Field } from '@/components/FormDialog';
 import { FilterBar, Page } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
@@ -42,6 +43,9 @@ export function RecordPage() {
         backTo={`${base}/list`} backLabel="Locations"
         title={d?.name ?? 'Loading…'}
         status={d && (d.active ? <StatusChip label="Active" tone="good" /> : <StatusChip label="Inactive" tone="neutral" />)}
+        actions={d && <FormDialog mode="edit" title={`Edit ${d.name}`} path={`/locations/${id}`} fields={LOCATION_FIELDS}
+                                  initial={{ locationName: d.name, locationCode: d.code ?? '', locationPhone: d.phone ?? '', street: d.street ?? '',
+                                             capacity: d.capacity, minLevel: d.minLevel, maxLevel: d.maxLevel, active: d.active }} />}
         facts={d && (
           <>
             {typeLabel(d.type)}
@@ -72,7 +76,6 @@ export function RecordPage() {
           { path: 'float', label: 'Float account' },
           { path: 'day-end', label: 'Day-end reports' },
           { path: 'receipt-books', label: 'Receipt books' },
-          { path: 'edit', label: 'Edit details' },
         ]} />
       <Routes>
         <Route index element={d ? <Details d={d} orgs={orgs} /> : null} />
@@ -84,7 +87,6 @@ export function RecordPage() {
         <Route path="float" element={d ? legacy(`ViewLocationVault.jsp?id=${id}&loc=${encodeURIComponent(d.name)}`, 'Float account') : null} />
         <Route path="day-end" element={legacy(`DayEndReports.jsp?id=${id}`, 'Day-end reports')} />
         <Route path="receipt-books" element={legacy(`viewAssignedReceiptBooks.jsp?locationId=${id}`, 'Receipt books')} />
-        <Route path="edit" element={legacy(`viewLocationDetails.jsp?locationId=${id}`, 'Edit location')} />
       </Routes>
     </Page>
   );
@@ -313,3 +315,14 @@ function Users({ id }: { id: number }) {
                emptyMessage="No users work at this location." />
   );
 }
+
+const LOCATION_FIELDS: Field[] = [
+  { name: 'locationName', label: 'Name', required: true },
+  { name: 'locationCode', label: 'Code', required: true },
+  { name: 'locationPhone', label: 'Phone' },
+  { name: 'street', label: 'Street' },
+  { name: 'capacity', label: 'Storage capacity', kind: 'number' },
+  { name: 'minLevel', label: 'Minimum stock level', kind: 'number' },
+  { name: 'maxLevel', label: 'Maximum stock level', kind: 'number' },
+  { name: 'active', label: 'Active', kind: 'switch' },
+];

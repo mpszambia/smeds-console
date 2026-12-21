@@ -5,6 +5,9 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
+import { ActionIcon, Button as MButton } from '@mantine/core';
+import { IconPencil } from '@tabler/icons-react';
+import { FormDialog } from '@/components/FormDialog';
 import { FilterBar, Page } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { formatDate, formatDateTime, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
@@ -58,7 +61,11 @@ export function RecordPage() {
         backTo={`${base}/list`} backLabel="Commodities"
         title={d?.name ?? 'Loading…'}
         status={d && <ActiveChip active={d.active} />}
-        facts={d && <>Catalogue price {priceRange(d.minPrice, d.maxPrice)} · since {formatDate(d.created)}</>}
+        actions={d && <FormDialog mode="edit" title={`Edit ${d.name}`} path={`/commodities/${id}`}
+                                  fields={[{ name: 'commodityName', label: 'Name', required: true }, { name: 'commodityCode', label: 'Code', required: true }, { name: 'commodityDescription', label: 'Description', kind: 'textarea' },
+                                           { name: 'batchedInspection', label: 'Inspected in batches', kind: 'switch' }, { name: 'active', label: 'Active', kind: 'switch' }]}
+                                  initial={{ commodityName: d.name, commodityCode: d.code ?? '', commodityDescription: d.description ?? '', batchedInspection: d.batchedInspection, active: d.active }} />}
+        facts={d && <>{d.code ? <>Code {d.code} · </> : null}Catalogue price {priceRange(d.minPrice, d.maxPrice)} · since {formatDate(d.created)}</>}
         figures={<>
           <Figure label="Traders" value={d ? String(d.figures.traders) : '…'} />
           <Figure label="Stock" value={d ? quantity(d.figures.stock) : '…'} mono />
@@ -114,12 +121,27 @@ function Traders({ id }: { id: number }) {
     traderCol.accessor((t) => humanize(t.organizationType), { id: 'type', header: 'Organisation type', meta: { width: '18%' } }),
     traderCol.accessor('price', { header: 'Catalogue price (K)', meta: { width: '16%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     traderCol.accessor('stock', { header: 'Stock held', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => quantity(c.getValue()) }),
-    traderCol.accessor('listed', { header: 'Listed', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    traderCol.accessor('listed', { header: 'Listed', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    traderCol.display({
+      id: 'edit', header: '', meta: { width: '5%' },
+      cell: (c) => <FormDialog mode="edit" title={`Listing: ${c.row.original.organization ?? ''}`} path={`/commodities/catalog/${c.row.original.id}`}
+                               fields={[{ name: 'catalogPrice', label: 'Catalogue price', kind: 'money', required: true }, { name: 'active', label: 'Listed (active)', kind: 'switch' }]}
+                               initial={{ catalogPrice: c.row.original.price ?? '', active: c.row.original.active }}
+                               trigger={(open) => <ActionIcon variant="subtle" color="gray" size="sm" onClick={(e) => { e.stopPropagation(); open(); }} aria-label="Change listing"><IconPencil size={14} /></ActionIcon>} />,
+    }),
   ], [links.organizations]);
   return (
+    <>
+    <FilterBar>
+      <FormDialog mode="create" title="List for a trader" path={`/commodities/${id}/traders`} submitLabel="List"
+                  fields={[{ name: 'organizationId', label: 'Trader', kind: 'select', options: 'organizations', required: true },
+                           { name: 'price', label: 'Catalogue price', kind: 'money', required: true }]}
+                  trigger={(open) => <MButton size="compact-sm" variant="light" color="navy.8" onClick={open}>List for a trader</MButton>} />
+    </FilterBar>
     <DataTable label="Traders" isActive={(r) => r.active} data={q.data ?? []} columns={columns} getRowId={(t) => String(t.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} traders · stock is held at the trader's own locations`}
                emptyMessage="No trader lists this commodity in the catalogue." />
+    </>
   );
 }
 

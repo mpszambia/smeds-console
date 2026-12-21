@@ -10,6 +10,8 @@ import { Figure, mono } from '@/components/Record';
 import { formatDate, formatMoneyShort } from '@/lib/format';
 import { typeLabel, useOptions, useOrg, useOrgList, type OrgRow } from './api';
 import { AppViews, useBase } from './shared';
+import { FormDialog, type Field } from '@/components/FormDialog';
+import { useNavigate } from 'react-router-dom';
 import { useOrgPreset } from './preset';
 
 const PAGE_SIZE = 100;
@@ -17,6 +19,8 @@ const col = createColumnHelper<OrgRow>();
 
 /** Organizations › List. Search, filters, page and the selected organisation are in the address. */
 export function ListPage() {
+  const navigate = useNavigate();
+  const listBase = useBase();
   const [params, setParams] = useSearchParams();
   const search = params.get('q') ?? '';
   const preset = useOrgPreset();
@@ -81,6 +85,11 @@ export function ListPage() {
                 data={options.data?.districts ?? []} onChange={(v) => update({ district: v, page: null })} />
         <SegmentedControl size="xs" value={status} onChange={(v) => update({ status: v === 'all' ? null : v, page: null })}
                           data={[{ label: 'All', value: 'all' }, { label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
+        <div style={{ marginLeft: 'auto' }}>
+          <FormDialog mode="create" title="Register an organisation" path="/organizations" fields={NEW_ORG_FIELDS} submitLabel="Register"
+                      initial={preset ? { type: preset.type } : {}} onSaved={(r) => navigate(`${listBase}/${(r as { id: number }).id}`)}
+                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Register organisation</Button>} />
+        </div>
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
         <DataTable label="Organisations" data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : shownColumns} getRowId={(r) => String(r.id)}
@@ -131,3 +140,16 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
     </Paper>
   );
 }
+
+const NEW_ORG_FIELDS: Field[] = [
+  { name: 'name', label: 'Name', required: true },
+  { name: 'code', label: 'Code', required: true, description: 'Short unique code, e.g. MPS. The head office is created as <code>-HO.' },
+  { name: 'type', label: 'Type', kind: 'select', options: 'organizationTypes', required: true },
+  { name: 'shortName', label: 'Short name' },
+  { name: 'description', label: 'Description', kind: 'textarea' },
+  { name: 'pointOfContact', label: 'Point of contact' },
+  { name: 'pocNumber', label: 'Contact phone' },
+  { name: 'pocEmail', label: 'Contact email' },
+  { name: 'townId', label: 'Head office town', kind: 'select', options: 'towns', required: true },
+  { name: 'street', label: 'Head office street' },
+];

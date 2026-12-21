@@ -156,7 +156,7 @@ public class CommodityController {
                           BigDecimal quantityBought, String uom, BigDecimal valueBought, long farmers, LocalDateTime lastPurchase) {
     }
 
-    public record Record(long id, String name, String description, BigDecimal minPrice, BigDecimal maxPrice,
+    public record Record(long id, String name, String code, String description, BigDecimal minPrice, BigDecimal maxPrice,
                          boolean batchedInspection, boolean active, LocalDateTime created, Figures figures) {
     }
 
@@ -170,7 +170,7 @@ public class CommodityController {
         User user = ApplicationAccess.require(request, APP);
         requireExists(id);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
-        Map<String, Object> r = db.queryForMap(ROW_COLUMNS + ", c.batchedInspection FROM commodities c " + AGGREGATES +
+        Map<String, Object> r = db.queryForMap(ROW_COLUMNS + ", c.batchedInspection, TRIM(c.commodityCode) AS code FROM commodities c " + AGGREGATES +
                 " WHERE c.commodityId = :id", p);
         long farmers = count("SELECT COUNT(DISTINCT NULLIF(deliveredBy, 0)) FROM commodity_purchases WHERE commodityId = :id", p);
         MapSqlParameterSource cp = new MapSqlParameterSource("id", id);
@@ -181,7 +181,7 @@ public class CommodityController {
                 " WHERE x.commodityId = :id AND " + SchemeController.scope(user, sp), sp);
         Figures figures = new Figures(num(r.get("listings")), dec(r.get("stock")), schemes, contracts, num(r.get("purchases")),
                 dec(r.get("qty")), str(r.get("uom")), dec(r.get("bought")), farmers, time(r.get("lastPurchase")));
-        return new Record(id, str(r.get("name")), str(r.get("description")), dec(r.get("minPrice")), dec(r.get("maxPrice")),
+        return new Record(id, str(r.get("name")), str(r.get("code")), str(r.get("description")), dec(r.get("minPrice")), dec(r.get("maxPrice")),
                 bool(r.get("batchedInspection")), bool(r.get("active")), time(r.get("creationTime")), figures);
     }
 

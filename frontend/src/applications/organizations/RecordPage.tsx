@@ -7,7 +7,9 @@ import { useOrgPreset } from './preset';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { genderLabel } from '@/applications/farmers/shared';
 import { DataTable } from '@/components/DataTable';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
+import { FormDialog, type Field } from '@/components/FormDialog';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/api/client';
 import { FilterBar, Page } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
@@ -20,8 +22,6 @@ import {
 import { typeLabel as contractTypeLabel } from '@/applications/contracts/api';
 import { LinkageMap } from './LinkageMap';
 import { useBase } from './shared';
-
-const LEGACY = '/restricted/admin/organizations';
 
 /** One organisation: header with figures, then its views. */
 export function RecordPage() {
@@ -36,8 +36,6 @@ export function RecordPage() {
   if (r.isError) {
     return <Page><Text c="dimmed">{(r.error as Error).message}. <Anchor component={Link} to={`${base}/list`}>Back to the list</Anchor></Text></Page>;
   }
-  const legacy = (url: string, title: string) =>
-    <LegacyEmbed url={`${LEGACY}/${url}`} title={`${title} (legacy page)`} prime={`${LEGACY}/viewOrganizationProfile.jsp?organizationId=${id}`} />;
 
   return (
     <Page>
@@ -45,8 +43,14 @@ export function RecordPage() {
         backTo={`${base}/list`} backLabel={preset?.title ?? 'Organizations'}
         title={d?.name ?? 'Loading…'}
         status={d && (d.active ? <StatusChip label="Active" tone="good" /> : <StatusChip label="Inactive" tone="neutral" />)}
-        actions={d?.type === 'AGRO_DEALER' && retailers &&
-          <Button component={Link} to={`${retailers}/${id}`} size="compact-sm" variant="default" leftSection={<IconBuildingStore size={14} />}>Open as SME retailer</Button>}
+        actions={d && <Group gap={6}>
+          {d.type === 'AGRO_DEALER' && retailers &&
+            <Button component={Link} to={`${retailers}/${id}`} size="compact-sm" variant="default" leftSection={<IconBuildingStore size={14} />}>Open as SME retailer</Button>}
+          <FormDialog mode="edit" title={`Edit ${d.name}`} path={`/organizations/${id}`} fields={ORG_FIELDS}
+                      initial={{ organizationName: d.name, shortName: d.shortName ?? '', organizationCode: d.code ?? '', description: d.description ?? '',
+                                 pointOfContact: d.contact ?? '', pocNumber: d.contactPhone ?? '', pocEmail: d.contactEmail ?? '',
+                                 companyRegistration: d.companyRegistration ?? '', active: d.active }} />
+        </Group>}
         facts={d && <>{typeLabel(d.type)}{d.code ? ` · ${d.code}` : ''}{d.district || d.town ? ` · ${[d.town, d.district].filter(Boolean).join(', ')}` : ''}{d.contact ? ` · Contact: ${d.contact}` : ''}</>}
         figures={<>
           <Figure label="Locations" value={d ? String(d.figures.locations) : '…'} />
@@ -64,12 +68,7 @@ export function RecordPage() {
           ...((d?.figures.schemesOwned ?? 0) > 0 ? [{ path: 'schemes', label: 'Schemes' }] : []),
           { path: 'linkages', label: 'Linkages' },
           { path: 'sales', label: 'Sales' },
-          { path: 'dashboard', label: 'Dashboard' },
-        ]}
-        more={[
-          { path: 'services', label: 'Services' },
-          { path: 'inputs', label: 'Inputs' },
-          { path: 'commodities', label: 'Commodities' },
+          { path: 'catalogue', label: 'Catalogue' },
         ]} />
       <Routes>
         <Route index element={d ? <Details d={d} /> : null} />
@@ -78,10 +77,7 @@ export function RecordPage() {
         <Route path="schemes" element={<Schemes id={id} />} />
         <Route path="linkages" element={d ? <Linkages org={d} /> : null} />
         <Route path="sales" element={<Sales id={id} />} />
-        <Route path="dashboard" element={legacy(`dashboard/sub_operations_dashboard.jsp?organizationId=${id}`, 'Organisation dashboard')} />
-        <Route path="services" element={legacy(`services/services.jsp?organizationId=${id}`, 'Services')} />
-        <Route path="inputs" element={legacy(`inputs/inputs.jsp?organizationId=${id}`, 'Inputs')} />
-        <Route path="commodities" element={legacy(`commodities/commodities.jsp?organizationId=${id}`, 'Commodities')} />
+        <Route path="catalogue" element={<Catalogue id={id} />} />
       </Routes>
     </Page>
   );
@@ -124,9 +120,16 @@ function Locations({ id }: { id: number }) {
     locCol.accessor((l) => l.street ?? '–', { id: 'street', header: 'Street', meta: { width: '24%' } }),
   ], [locations]);
   return (
-    <DataTable label="Locations" data={q.data ?? []} columns={columns} getRowId={(l) => String(l.id)} isActive={(l) => l.active} loading={q.isLoading}
-               footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} locations`}
-               emptyMessage="No locations registered for this organisation." />
+    <>
+      <FilterBar>
+        <FormDialog mode="create" title="Add a location" path={`/organizations/${id}/locations`} fields={LOCATION_FIELDS}
+                    initial={{ type: 'RETAIL_OUTLET' }} submitLabel="Add location"
+                    trigger={(open) => <Button size="compact-sm" variant="light" color="navy.8" onClick={open}>Add location</Button>} />
+      </FilterBar>
+      <DataTable label="Locations" data={q.data ?? []} columns={columns} getRowId={(l) => String(l.id)} isActive={(l) => l.active} loading={q.isLoading}
+                 footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} locations · edit a location from its own record`}
+                 emptyMessage="No locations registered for this organisation." />
+    </>
   );
 }
 
@@ -263,5 +266,62 @@ function Sales({ id }: { id: number }) {
     <DataTable label="Sales at the organisation's outlets" data={q.data ?? []} columns={columns} getRowId={(s) => String(s.id)} loading={q.isLoading}
                footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} sales · ${formatMoney(total)}${(q.data?.length ?? 0) >= 1000 ? ' · latest 1,000 shown' : ''}`}
                emptyMessage="No retail sales at this organisation's outlets." />
+  );
+}
+
+const ORG_FIELDS: Field[] = [
+  { name: 'organizationName', label: 'Name', required: true },
+  { name: 'shortName', label: 'Short name' },
+  { name: 'organizationCode', label: 'Code', required: true, description: 'Must be unique' },
+  { name: 'description', label: 'Description', kind: 'textarea' },
+  { name: 'pointOfContact', label: 'Point of contact' },
+  { name: 'pocNumber', label: 'Contact phone' },
+  { name: 'pocEmail', label: 'Contact email' },
+  { name: 'companyRegistration', label: 'Company registration' },
+  { name: 'active', label: 'Active', kind: 'switch' },
+];
+
+const LOCATION_FIELDS: Field[] = [
+  { name: 'name', label: 'Location name', required: true },
+  { name: 'code', label: 'Code', required: true },
+  { name: 'type', label: 'Type', kind: 'select', options: 'locationTypes', required: true },
+  { name: 'townId', label: 'Town', kind: 'select', options: 'towns', required: true },
+  { name: 'street', label: 'Street' },
+  { name: 'phone', label: 'Phone' },
+];
+
+interface CatalogueItem { id: number; productId: number; product?: string; detail?: string; price?: number; active: boolean }
+interface CatalogueData { services: CatalogueItem[]; inputsSupplied: CatalogueItem[]; inputsDistributed: CatalogueItem[]; commodities: CatalogueItem[] }
+const catCol = createColumnHelper<CatalogueItem>();
+
+/** What the organisation offers: services it provides, inputs it supplies or distributes, commodities it trades. */
+function Catalogue({ id }: { id: number }) {
+  const q = useQuery({ queryKey: ['organizations', id, 'catalogue'], queryFn: () => api.get<CatalogueData>(`/organizations/${id}/catalogue`) });
+  const module = useParams().module;
+  const links = { services: useAppPath('services', module), inputs: useAppPath('inputs', module), commodities: useAppPath('commodities', module) };
+  const table = (title: string, rows: CatalogueItem[] | undefined, base: string | undefined, detail: string, empty: string) => {
+    const columns = [
+      catCol.accessor((c) => c.product ?? `#${c.productId}`, {
+        id: 'product', header: title, meta: { width: '45%' },
+        cell: (c) => base ? <Anchor component={Link} to={`${base}/${c.row.original.productId}`} fw={600} c="dark.8" underline="hover">{c.getValue()}</Anchor> : <b>{c.getValue()}</b>,
+      }),
+      catCol.accessor((c) => (detail === 'type' ? humanize(c.detail) : c.detail ?? '–'), { id: 'detail', header: detail === 'type' ? 'Type' : detail, meta: { width: '33%' } }),
+      catCol.accessor('price', { header: 'Price (K)', meta: { width: '20%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+    ];
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', minHeight: 180 }}>
+        <DataTable label={title} data={rows ?? []} columns={columns} getRowId={(c) => String(c.id)} isActive={(c) => c.active} loading={q.isLoading}
+                   footer={`${rows?.length ?? 0} · change prices from the product's own record`} emptyMessage={empty} />
+      </div>
+    );
+  };
+  const d = q.data;
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: 12, flex: 1, minHeight: 0, overflowY: 'auto' }}>
+      {table('Services provided', d?.services, links.services, 'type', 'Provides no services.')}
+      {table('Inputs supplied', d?.inputsSupplied, links.inputs, 'Input type', 'Supplies no inputs.')}
+      {table('Inputs distributed', d?.inputsDistributed, links.inputs, 'Supplier', 'Distributes no inputs.')}
+      {table('Commodities traded', d?.commodities, links.commodities, 'Description', 'Trades no commodities.')}
+    </div>
   );
 }

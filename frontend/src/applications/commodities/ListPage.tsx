@@ -5,6 +5,8 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
+import { FormDialog } from '@/components/FormDialog';
+import { useNavigate } from 'react-router-dom';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { Figure } from '@/components/Record';
 import { formatDate, formatMoney, formatMoneyShort } from '@/lib/format';
@@ -28,6 +30,8 @@ const SORTS = [
 
 /** Commodities › List. Search, filters, sort, page and the selected commodity are in the address. */
 export function ListPage() {
+  const navigate = useNavigate();
+  const listBase = useBase();
   const [params, setParams] = useSearchParams();
   const search = params.get('q') ?? '';
   const trading = params.get('trading') ?? '';
@@ -93,6 +97,12 @@ export function ListPage() {
                 onChange={(v) => update({ sort: v === 'name' ? null : v, page: null })} />
         <SegmentedControl size="xs" value={status} onChange={(v) => update({ status: v === 'all' ? null : v, page: null })}
                           data={[{ label: 'All', value: 'all' }, { label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
+        <div style={{ marginLeft: 'auto' }}>
+          <FormDialog mode="create" title="Add a commodity" path="/commodities" submitLabel="Add commodity"
+                      fields={[{ name: 'name', label: 'Name', required: true }, { name: 'code', label: 'Code', required: true, description: 'Short code, e.g. MZE for White Maize' }, { name: 'description', label: 'Description', kind: 'textarea' }]}
+                      onSaved={(r) => navigate(`${listBase}/${(r as { id: number }).id}`)}
+                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Add commodity</Button>} />
+        </div>
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
         <DataTable label="Commodities" isActive={(r) => r.active} data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : columns}

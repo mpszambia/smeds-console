@@ -14,7 +14,6 @@ const TABS = [
   { path: '', label: 'Details' },
   { path: 'farmers', label: 'Farmers' },
   { path: 'products', label: 'Products' },
-  { path: 'dashboard', label: 'Dashboard' },
   { path: 'purchases', label: 'Commodity purchases' },
 ];
 
@@ -68,7 +67,6 @@ export function RecordPage() {
         <Route index element={d ? <Details d={d} /> : null} />
         <Route path="farmers" element={<Farmers id={id} />} />
         <Route path="products" element={<Products id={id} />} />
-        <Route path="dashboard" element={<LegacyEmbed url={`/restricted/admin/dealers/dashboard/sub_operations_dashboard.jsp?agroDealerId=${id}`} title="SME retailer dashboard (legacy page)" />} />
         <Route path="purchases" element={<LegacyEmbed url={`/restricted/admin/dealers/purchasing/sub_purchasing.jsp?agroDealerId=${id}`} title="Commodity purchases (legacy page)" />} />
       </Routes>
     </Page>

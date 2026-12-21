@@ -57,6 +57,7 @@ export interface Summary {
 }
 
 export interface CommodityRecord {
+  code: string | null;
   id: number;
   name: string;
   description?: string;

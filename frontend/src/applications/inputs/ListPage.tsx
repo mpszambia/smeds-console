@@ -5,6 +5,8 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
+import { FormDialog } from '@/components/FormDialog';
+import { useNavigate } from 'react-router-dom';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { Figure } from '@/components/Record';
 import { formatDate, formatMoney, formatMoneyShort } from '@/lib/format';
@@ -28,6 +30,8 @@ const SORTS = [
 
 /** Inputs › List. Search, filters, sort, page and the selected input are in the address. */
 export function ListPage() {
+  const navigate = useNavigate();
+  const listBase = useBase();
   const [params, setParams] = useSearchParams();
   const search = params.get('q') ?? '';
   const type = params.get('type') ?? '';
@@ -102,6 +106,17 @@ export function ListPage() {
                 onChange={(v) => update({ sort: v === 'name' ? null : v, page: null })} />
         <SegmentedControl size="xs" value={status} onChange={(v) => update({ status: v === 'all' ? null : v, page: null })}
                           data={[{ label: 'All', value: 'all' }, { label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }]} />
+        <div style={{ marginLeft: 'auto' }}>
+          <FormDialog mode="create" title="Add an input" path="/inputs" submitLabel="Add input" initial={{ uom: 'UNIT' }}
+                      fields={[{ name: 'name', label: 'Name', required: true }, { name: 'description', label: 'Description', kind: 'textarea' },
+                               { name: 'typeId', label: 'Type', kind: 'select', options: 'inputTypes', required: true },
+                               { name: 'supplierId', label: 'Supplier', kind: 'select', options: 'organizations', required: true },
+                               { name: 'unitPrice', label: "Supplier's price", kind: 'money' },
+                               { name: 'uom', label: 'Unit', kind: 'select', options: [{ value: 'UNIT', label: 'Units' }, { value: 'WEIGHT_KG', label: 'Kilograms' }, { value: 'LITRES', label: 'Litres' }, { value: 'BAGS', label: 'Bags' }, { value: 'TONNES', label: 'Tonnes' }] },
+                               { name: 'vendorProductId', label: "Supplier's product code" }]}
+                      onSaved={(r) => navigate(`${listBase}/${(r as { id: number }).id}`)}
+                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Add input</Button>} />
+        </div>
       </FilterBar>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12 }}>
         <DataTable label="Inputs" isActive={(r) => r.active} data={list.data?.rows ?? []} columns={selected !== undefined ? narrowColumns : columns}

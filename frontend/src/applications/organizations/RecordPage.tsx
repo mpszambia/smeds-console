@@ -3,6 +3,7 @@ import { useDebouncedValue } from '@mantine/hooks';
 import { IconBuildingStore, IconSearch } from '@tabler/icons-react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
+import { useOrgPreset } from './preset';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { genderLabel } from '@/applications/farmers/shared';
 import { DataTable } from '@/components/DataTable';
@@ -24,6 +25,7 @@ const LEGACY = '/restricted/admin/organizations';
 
 /** One organisation: header with figures, then its views. */
 export function RecordPage() {
+  const preset = useOrgPreset();
   const base = useBase();
   const { module } = useParams();
   const id = Number(useParams().id);
@@ -40,7 +42,7 @@ export function RecordPage() {
   return (
     <Page>
       <RecordHeader
-        backTo={`${base}/list`} backLabel="Organizations"
+        backTo={`${base}/list`} backLabel={preset?.title ?? 'Organizations'}
         title={d?.name ?? 'Loading…'}
         status={d && (d.active ? <StatusChip label="Active" tone="good" /> : <StatusChip label="Inactive" tone="neutral" />)}
         actions={d?.type === 'AGRO_DEALER' && retailers &&

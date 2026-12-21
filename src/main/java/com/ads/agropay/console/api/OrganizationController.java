@@ -78,11 +78,15 @@ public class OrganizationController {
                           @RequestParam(required = false) String status,
                           @RequestParam(defaultValue = "0") int offset,
                           @RequestParam(defaultValue = "100") int limit) {
-        ApplicationAccess.require(request, APP);
+        java.util.Set<String> allowed = allowedTypes(access(request, null));
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
         MapSqlParameterSource p = new MapSqlParameterSource().addValue("limit", safeLimit).addValue("offset", safeOffset);
         StringBuilder where = new StringBuilder(" WHERE 1 = 1 ");
+        if (allowed != null) {
+            where.append(" AND o.organizationType IN (:allowed) ");
+            p.addValue("allowed", allowed);
+        }
         if (search != null && !search.isBlank()) {
             where.append(" AND (o.organizationName LIKE :like OR o.organizationCode LIKE :like OR o.shortName LIKE :like OR o.pointOfContact LIKE :like) ");
             p.addValue("like", "%" + search.trim() + "%");
@@ -108,7 +112,7 @@ public class OrganizationController {
 
     @GetMapping("/options")
     public Options options(HttpServletRequest request) {
-        ApplicationAccess.require(request, APP);
+        access(request, null);
         return new Options(
                 db.queryForList("SELECT DISTINCT o.organizationType FROM organizations o WHERE o.organizationType IS NOT NULL ORDER BY 1", Map.of(), String.class),
                 db.queryForList("SELECT DISTINCT TRIM(d.districtName) AS x FROM organizations o " + MAIN_LOCATION +
@@ -157,7 +161,7 @@ public class OrganizationController {
 
     @GetMapping("/{id}")
     public Record record(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        access(request, id);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
         Map<String, Object> o;
         try {
@@ -181,6 +185,31 @@ public class OrganizationController {
                 time(o.get("creationTime")), bool(o.get("active")), figures);
     }
 
+    /** Applications that show one organisation type through these endpoints: Input Supply's Suppliers, Commodity Trading's Off-Takers. */
+    private static final Map<String, String> TYPE_APPS = Map.of("suppliers", "AIS", "off-takers", "COMMODITY_TRADER");
+
+    /** null when the user has Organizations (every type); otherwise the types their Suppliers / Off-Takers applications show. */
+    private static java.util.Set<String> allowedTypes(User user) {
+        java.util.Set<String> names = MenuController.menuFor(user).stream().flatMap(m -> m.applications().stream())
+                .map(a -> a.name().toLowerCase()).collect(java.util.stream.Collectors.toSet());
+        if (names.contains(APP.toLowerCase())) return null;
+        java.util.Set<String> types = TYPE_APPS.entrySet().stream().filter(e -> names.contains(e.getKey()))
+                .map(Map.Entry::getValue).collect(java.util.stream.Collectors.toSet());
+        if (types.isEmpty()) throw new ApiErrors.ApiException(403, "Your role does not give access to " + APP);
+        return types;
+    }
+
+    /** Access check: Organizations, or a type-limited application whose type this organisation has (404 otherwise). */
+    private User access(HttpServletRequest request, Long id) {
+        User user = ApiSecurityInterceptor.currentUser(request);
+        java.util.Set<String> types = allowedTypes(user);
+        if (id != null && types != null) {
+            List<String> t = db.queryForList("SELECT organizationType FROM organizations WHERE organizationId = :id", Map.of("id", id), String.class);
+            if (t.isEmpty() || !types.contains(t.get(0))) throw new ApiErrors.ApiException(404, "No organisation with id " + id);
+        }
+        return user;
+    }
+
     private long count(String sql, MapSqlParameterSource p) {
         Long n = db.queryForObject(sql, p, Long.class);
         return n == null ? 0 : n;
@@ -199,7 +228,7 @@ public class OrganizationController {
 
     @GetMapping("/{id}/locations")
     public List<Location> locations(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        access(request, id);
         requireExists(id);
         return db.query("SELECT l.locationId, l.locationName, l.locationType, TRIM(t.townName) AS town, TRIM(d.districtName) AS district, " +
                 " l.street, l.active FROM locations l LEFT JOIN towns t ON t.townId = l.townId " +
@@ -218,7 +247,7 @@ public class OrganizationController {
                                 @RequestParam(required = false) String search,
                                 @RequestParam(defaultValue = "0") int offset,
                                 @RequestParam(defaultValue = "100") int limit) {
-        ApplicationAccess.require(request, APP);
+        access(request, id);
         requireExists(id);
         int safeLimit = Math.max(1, Math.min(limit, 500));
         int safeOffset = Math.max(0, offset);
@@ -244,7 +273,7 @@ public class OrganizationController {
 
     @GetMapping("/{id}/schemes")
     public List<SchemeOwned> schemes(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        access(request, id);
         requireExists(id);
         return db.query("SELECT sc.schemeId, sc.schemeName, sc.schemeCode, sc.active, sc.creationTime, " +
                 " (SELECT COUNT(*) FROM scheme_farmers sf WHERE sf.schemeId = sc.schemeId) AS farmers " +
@@ -285,7 +314,7 @@ public class OrganizationController {
 
     @GetMapping("/{id}/linkages")
     public List<Linkage> linkages(HttpServletRequest request, @PathVariable long id) {
-        User user = ApplicationAccess.require(request, APP);
+        User user = access(request, id);
         requireExists(id);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
         String scope = " c.internal = 0 ";
@@ -317,7 +346,7 @@ public class OrganizationController {
     /** Retail sales at the organisation's locations, latest 1,000. */
     @GetMapping("/{id}/sales")
     public List<Sale> sales(HttpServletRequest request, @PathVariable long id) {
-        ApplicationAccess.require(request, APP);
+        access(request, id);
         requireExists(id);
         return db.query("SELECT rt.transactionId, " + SALE_TIME + " AS d, l.locationName, b.beneficiaryId, " +
                 " TRIM(CONCAT_WS(' ', b.firstName, b.lastName)) AS farmer, rt.transactionTotal, rt.status, " +

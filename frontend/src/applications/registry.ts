@@ -4,7 +4,7 @@ import { ContractsApp } from './contracts';
 import { FarmersApp } from './farmers';
 import { InputsApp } from './inputs';
 import { LocationsApp } from './locations';
-import { OrganizationsApp } from './organizations';
+import { OffTakersApp, OrganizationsApp, SuppliersApp } from './organizations';
 import { SchemesApp } from './schemes';
 import { ServicesApp } from './services';
 import { AssetsApp } from './assets';
@@ -12,6 +12,7 @@ import { TerminalsApp } from './terminals';
 import { MobilesApp } from './mobiles';
 import { UsersApp } from './users';
 import { FinanceApp } from './finance';
+import { StocksApp } from './stocks';
 import { SmeRetailersApp } from './sme-retailers';
 
 /**
@@ -34,6 +35,9 @@ export const reactApplications: Record<string, ComponentType> = {
   users: UsersApp,
   // Administration's Finance only: Financial Services has its own Finance application.
   'admin/finance': FinanceApp,
+  'ism/suppliers': SuppliersApp,
+  'ctm/off-takers': OffTakersApp,
+  stocks: StocksApp,
 };
 
 export function reactApplicationFor(moduleCode: string, appSlug: string): ComponentType | undefined {

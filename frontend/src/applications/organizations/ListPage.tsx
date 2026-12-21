@@ -10,6 +10,7 @@ import { Figure, mono } from '@/components/Record';
 import { formatDate, formatMoneyShort } from '@/lib/format';
 import { typeLabel, useOptions, useOrg, useOrgList, type OrgRow } from './api';
 import { AppViews, useBase } from './shared';
+import { useOrgPreset } from './preset';
 
 const PAGE_SIZE = 100;
 const col = createColumnHelper<OrgRow>();
@@ -18,7 +19,8 @@ const col = createColumnHelper<OrgRow>();
 export function ListPage() {
   const [params, setParams] = useSearchParams();
   const search = params.get('q') ?? '';
-  const type = params.get('type') ?? '';
+  const preset = useOrgPreset();
+  const type = preset?.type ?? params.get('type') ?? '';
   const district = params.get('district') ?? '';
   const status = params.get('status') ?? 'all';
   const page = Math.max(0, Number(params.get('page') ?? 0));
@@ -62,18 +64,18 @@ export function ListPage() {
   const total = list.data?.total ?? 0;
   const from = total === 0 ? 0 : page * PAGE_SIZE + 1;
   const to = Math.min(total, (page + 1) * PAGE_SIZE);
-  const filtered = !!(search || type || district || status !== 'all');
+  const filtered = !!(search || (!preset && type) || district || status !== 'all');
 
   return (
     <Page>
-      <PageHeader title="Organizations" description="Businesses and institutions on SMEDS" beside={<AppViews />} />
+      <PageHeader title={preset?.title ?? 'Organizations'} description={preset?.description ?? 'Businesses and institutions on SMEDS'} beside={preset ? undefined : <AppViews />} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name, code or contact"
                    leftSection={<IconSearch size={15} />} w={250} aria-label="Search organisations"
                    rightSection={typed ? <IconX size={14} style={{ cursor: 'pointer' }} onClick={() => setTyped('')} aria-label="Clear search" /> : null} />
-        <Select placeholder="Any type" value={type || null} clearable w={190} aria-label="Organisation type"
+        {!preset && <Select placeholder="Any type" value={type || null} clearable w={190} aria-label="Organisation type"
                 data={(options.data?.types ?? []).map((t) => ({ value: t, label: typeLabel(t) }))}
-                onChange={(v) => update({ type: v, page: null })} />
+                onChange={(v) => update({ type: v, page: null })} />}
         <Select placeholder="All districts" value={district || null} clearable searchable w={170} aria-label="District"
                 data={options.data?.districts ?? []} onChange={(v) => update({ district: v, page: null })} />
         <SegmentedControl size="xs" value={status} onChange={(v) => update({ status: v === 'all' ? null : v, page: null })}

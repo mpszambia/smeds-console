@@ -278,13 +278,13 @@ function Invoices() {
     iCol.accessor('created', { header: 'Date', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     iCol.accessor((i) => i.number ?? `#${i.id}`, { id: 'number', header: 'Invoice', meta: { width: '15%', mono: true, nowrap: true }, cell: (c) => <b>{c.getValue()}</b> }),
     iCol.accessor((i) => i.contractor ?? '–', {
-      id: 'parties', header: 'Contractor → client', meta: { width: '30%' },
-      cell: (c) => <div style={{ minWidth: 0 }}>{c.getValue()}<div style={subText}>→ {c.row.original.client ?? '–'}</div></div>,
+      id: 'parties', header: 'Contractor → client', meta: { width: '30%', nowrap: true },
+      cell: (c) => <div style={{ minWidth: 0 }}><div style={subText}>{c.getValue()}</div><div style={subText}>→ {c.row.original.client ?? '–'}</div></div>,
     }),
-    iCol.accessor((i) => i.contractNumber ?? '–', { id: 'contract', header: 'Contract', meta: { width: '13%', mono: true, nowrap: true } }),
-    iCol.accessor('deliveryNotes', { header: 'Notes', meta: { width: '7%', align: 'right' } }),
+    iCol.accessor((i) => i.contractNumber ?? '–', { id: 'contract', header: 'Contract', meta: { width: '14%', mono: true, nowrap: true } }),
+    iCol.accessor('deliveryNotes', { header: 'Notes', meta: { width: '6%', align: 'right' } }),
     iCol.accessor('value', { header: 'Value (K)', meta: { width: '11%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
-    iCol.accessor((i) => label(INVOICE_STATUS, i.status), { id: 'status', header: 'Status', meta: { width: '12%' } }),
+    iCol.accessor((i) => label(INVOICE_STATUS, i.status), { id: 'status', header: 'Status', meta: { width: '12%', nowrap: true } }),
   ], []);
   return (
     <ListView<Invoice> title="Invoices" path="/finance/invoices" filterKeys={['status']} placeholder="Invoice, contract, client or contractor"
@@ -332,7 +332,7 @@ function useVoucherColumns() {
   return useMemo(() => [
     vCol.accessor('created', { header: 'Date', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
     vCol.accessor((v) => v.code ?? `#${v.id}`, { id: 'code', header: 'Voucher', meta: { width: '15%', mono: true, nowrap: true }, cell: (c) => <b>{c.getValue()}</b> }),
-    vCol.accessor((v) => label(VOUCHER_TYPE, v.type), { id: 'type', header: 'Type', meta: { width: '14%' } }),
+    vCol.accessor((v) => label(VOUCHER_TYPE, v.type), { id: 'type', header: 'Type', meta: { width: '14%', nowrap: true } }),
     vCol.accessor((v) => v.payee ?? '–', {
       id: 'payee', header: 'Payee', meta: { width: '22%' },
       cell: (c) => <AppLink base={c.row.original.payeeType === 'PERSON' ? links.farmers : links.organizations} id={c.row.original.payeeId}>{c.getValue()}</AppLink>,

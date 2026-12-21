@@ -3,17 +3,15 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
+import { ContractDashboard, EditContractButton, ProductsTab } from './ContractWrites';
 import { Page } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { formatDate, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
 import { useAppPath } from '@/shell/appLinks';
-import { typeLabel, useContract, useProducts, useTransactions, type ContractRecord, type Product, type Transaction } from './api';
+import { typeLabel, useContract, useTransactions, type ContractRecord, type Transaction } from './api';
 import { contractValue, ContractStatusChip, useBase } from './shared';
 
-const LEGACY = '/restricted/admin/contracts';
-
-/** One contract: header with its terms and progress, then Details, Products, Transactions and the legacy dashboard. */
+/** One contract: header with its terms and progress, then Details, Products, Transactions and the dashboard. */
 export function RecordPage() {
   const base = useBase();
   const id = Number(useParams().id);
@@ -31,6 +29,7 @@ export function RecordPage() {
         backTo={`${base}/list`} backLabel="Contracts"
         title={c ? c.number : 'Loading…'}
         status={c && <ContractStatusChip status={c.status} />}
+        actions={d && <EditContractButton id={id} d={d} />}
         facts={c && <>{typeLabel(c.type)} · {c.client ?? '–'} (client) with {c.contractor ?? '–'} (contractor) · effective {formatDate(c.effective)}</>}
         figures={<>
           <Figure label="Agreed volume" value={c ? (Number(c.volume) ? `${Number(c.volume).toLocaleString('en-GB')} ${c.uom ? humanize(c.uom) : ''}`.trim() : '–') : '…'} />
@@ -48,10 +47,9 @@ export function RecordPage() {
       ]} />
       <Routes>
         <Route index element={d ? <Details d={d} /> : null} />
-        <Route path="products" element={<Products id={id} />} />
+        <Route path="products" element={<ProductsTab id={id} />} />
         <Route path="transactions" element={<Transactions id={id} />} />
-        <Route path="dashboard" element={<LegacyEmbed url={`${LEGACY}/performance-dashboard/sub_contract_dashboard.jsp?contractId=${id}`}
-                                                      title="Contract dashboard (legacy page)" prime={`${LEGACY}/displayContractProfile.jsp?contractId=${id}`} />} />
+        <Route path="dashboard" element={<ContractDashboard id={id} />} />
       </Routes>
     </Page>
   );
@@ -77,27 +75,6 @@ function Details({ d }: { d: ContractRecord }) {
       ['Registered', formatDate(d.created)],
       ['Description', c.description],
     ]} />
-  );
-}
-
-const productCol = createColumnHelper<Product>();
-
-function Products({ id }: { id: number }) {
-  const q = useProducts(id);
-  const columns = useMemo(() => [
-    productCol.accessor((p) => p.name ?? `${humanize(p.kind)} ${p.productId}`, { id: 'name', header: 'Product', meta: { width: '34%' }, cell: (c) => <b>{c.getValue()}</b> }),
-    productCol.accessor((p) => humanize(p.kind), { id: 'kind', header: 'Kind', meta: { width: '13%' } }),
-    productCol.accessor('price', { header: 'Contract price (K)', meta: { width: '17%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
-    productCol.accessor((p) => (Number(p.commission) ? `${Number(p.commission).toLocaleString('en-GB')}${p.commissionType === 'PERCENTAGE' ? '%' : ''}` : '–'),
-      { id: 'commission', header: 'Commission', meta: { width: '14%', align: 'right' } }),
-    productCol.accessor((p) => humanize(p.commissionType), { id: 'ctype', header: 'Commission type', meta: { width: '14%' } }),
-    productCol.accessor('added', { header: 'Added', meta: { width: '8%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
-  ], []);
-  return (
-    <DataTable label="Contract products" data={q.data ?? []} columns={columns} getRowId={(p) => `${p.kind}-${p.productId}`}
-               isActive={(p) => p.active} loading={q.isLoading}
-               footer={q.isError ? `Could not load: ${(q.error as Error).message}` : `${q.data?.length ?? 0} products`}
-               emptyMessage="No products are priced on this contract." />
   );
 }
 

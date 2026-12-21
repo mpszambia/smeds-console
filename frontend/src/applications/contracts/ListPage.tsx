@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
+import { RegisterContractButton } from './ContractWrites';
 import { Figure, mono } from '@/components/Record';
 import { formatDate, formatMoneyShort, humanize } from '@/lib/format';
 import { typeLabel, useContract, useContractList, useOptions, type ContractRow } from './api';
@@ -62,7 +63,7 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="Contracts" description="Agreements between organisations to supply inputs, buy produce or provide services" beside={<AppViews />} />
+      <PageHeader title="Contracts" description="Agreements between organisations to supply inputs, buy produce or provide services" beside={<AppViews />} actions={<RegisterContractButton />} />
       <FilterBar>
         <SegmentedControl size="xs" value={view} onChange={(v) => update({ view: v === 'current' ? null : v, page: null })}
                           data={[{ label: 'Current', value: 'current' }, { label: 'Completed', value: 'completed' }, { label: 'All', value: 'all' }]} />

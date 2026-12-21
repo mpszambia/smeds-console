@@ -82,7 +82,8 @@ export interface ContractRecord {
 }
 
 export interface Product {
-  kind: 'INPUT' | 'COMMODITY';
+  id: number;
+  kind: 'INPUT' | 'COMMODITY' | 'FINANCIAL_PRODUCT';
   productId: number;
   name?: string;
   price: number;

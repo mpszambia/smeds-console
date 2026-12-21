@@ -216,7 +216,7 @@ public class ContractController {
 
     // ---------- record tabs ----------
 
-    public record Product(String kind, long productId, String name, BigDecimal price, BigDecimal commission,
+    public record Product(long id, String kind, long productId, String name, BigDecimal price, BigDecimal commission,
                           String commissionType, boolean active, LocalDateTime added) {
     }
 
@@ -227,18 +227,23 @@ public class ContractController {
         visible(user, id);
         Map<String, Object> p = Map.of("id", id);
         List<Product> out = new ArrayList<>(db.query(
-                "SELECT ci.inputId AS pid, i.inputName AS name, ci.contractPrice, ci.commissionValue, ci.commissionType, ci.active, ci.creationTime " +
+                "SELECT ci.contractInputId AS rid, ci.inputId AS pid, i.inputName AS name, ci.contractPrice, ci.commissionValue, ci.commissionType, ci.active, ci.creationTime " +
                 " FROM contract_inputs ci LEFT JOIN inputs i ON i.inputId = ci.inputId WHERE ci.contractId = :id ORDER BY i.inputName", p,
                 (rs, i) -> product("INPUT", rs)));
         out.addAll(db.query(
-                "SELECT cc.commodityId AS pid, c.commodityName AS name, cc.contractPrice, cc.commissionValue, cc.commissionType, cc.active, cc.creationTime " +
+                "SELECT cc.contractCommodityId AS rid, cc.commodityId AS pid, c.commodityName AS name, cc.contractPrice, cc.commissionValue, cc.commissionType, cc.active, cc.creationTime " +
                 " FROM contract_commodities cc LEFT JOIN commodities c ON c.commodityId = cc.commodityId WHERE cc.contractId = :id ORDER BY c.commodityName", p,
                 (rs, i) -> product("COMMODITY", rs)));
+        out.addAll(db.query(
+                "SELECT cf.id AS rid, cf.productId AS pid, fp.productName AS name, NULL AS contractPrice, NULL AS commissionValue, NULL AS commissionType, " +
+                " cf.active, cf.creationTime FROM contract_financial_products cf LEFT JOIN financial_products fp ON fp.productId = cf.productId " +
+                " WHERE cf.contractId = :id ORDER BY fp.productName", p,
+                (rs, i) -> product("FINANCIAL_PRODUCT", rs)));
         return out;
     }
 
     private static Product product(String kind, java.sql.ResultSet rs) throws java.sql.SQLException {
-        return new Product(kind, rs.getLong("pid"), rs.getString("name"), dec(rs.getObject("contractPrice")),
+        return new Product(rs.getLong("rid"), kind, rs.getLong("pid"), rs.getString("name"), dec(rs.getObject("contractPrice")),
                 dec(rs.getObject("commissionValue")), str(rs.getObject("commissionType")), bool(rs.getObject("active")),
                 time(rs.getObject("creationTime")));
     }

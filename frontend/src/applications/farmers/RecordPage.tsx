@@ -1,22 +1,22 @@
-import { Anchor, Button, Text } from '@mantine/core';
-import { IconPencil } from '@tabler/icons-react';
+import { Alert, Anchor, Button, Group, SimpleGrid, Text } from '@mantine/core';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import { DataTable } from '@/components/DataTable';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
+import { api } from '@/api/client';
+import { BarList, ChartPanel } from '@/components/Charts';
+import { FormDialog, type Field } from '@/components/FormDialog';
 import { Page } from '@/components/Page';
 import { DetailList, Figure, mono, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
 import { formatDate, formatMoney, formatMoneyShort, formatQuantity, humanize } from '@/lib/format';
 import { useAppPath } from '@/shell/appLinks';
 import {
-  useAssets, useCards, useFarmer, usePurchases, useSales, useSchemes,
-  type Asset, type Card, type FarmerRecord, type Purchase, type Sale, type SchemeMembership,
+  useAccount, useActivity, useAssets, useCards, useFarmer, usePurchases, useSales, useSchemes,
+  type AccountLine, type Asset, type Card, type FarmerRecord, type Purchase, type Sale, type SchemeMembership,
 } from './api';
 import { ActiveChip, genderLabel, useBase } from './shared';
-
-const LEGACY = '/restricted/admin/farmers/population';
 
 /** Registration apps store placeholders such as "Unknown" or "N/A" in empty fields. */
 const known = (v?: string | null) => (v && !/^(unknown|n\/?a|none|null|-+)$/i.test(v.trim()) ? v : undefined);
@@ -28,8 +28,8 @@ const TABS = [
   { path: 'schemes', label: 'Schemes' },
   { path: 'cards', label: 'Cards' },
   { path: 'assets', label: 'Assets' },
-  { path: 'account', label: 'Account' },
-  { path: 'dashboard', label: 'Dashboard' },
+  { path: 'activity', label: 'Activity' },
+  { path: 'account', label: 'Wallet' },
 ];
 
 /** One farmer: header with figures, then a tab per view, each with its own address. */
@@ -50,7 +50,10 @@ export function RecordPage() {
         backTo={`${base}/list`} backLabel="Farmers"
         title={d ? d.name || `Farmer ${d.id}` : 'Loading…'}
         status={d && <ActiveChip active={d.active} />}
-        actions={d && <Button component={Link} to={`${base}/${id}/edit`} size="compact-sm" variant="default" leftSection={<IconPencil size={14} />}>Edit details</Button>}
+        actions={d && <FormDialog mode="edit" title={`Edit ${d.name || 'farmer'}`} path={`/farmers/${id}`} fields={EDIT_FIELDS}
+                                  initial={{ salutation: known(d.salutation) ?? '', firstName: d.firstName ?? '', lastName: d.lastName ?? '', NRC: d.nrc ?? '',
+                                             gender: d.gender ?? '', DOB: d.dateOfBirth?.slice(0, 10) ?? '', coopId: d.coopId ?? '',
+                                             email: known(d.email) ?? '', address: known(d.address) ?? '', town: d.townId != null ? String(d.townId) : '', active: d.active }} />}
         facts={d && (
           <>
             {d.nrc && <span style={mono}>NRC {d.nrc} · </span>}
@@ -76,9 +79,8 @@ export function RecordPage() {
         <Route path="schemes" element={<Schemes id={id} />} />
         <Route path="cards" element={<Cards id={id} />} />
         <Route path="assets" element={<Assets id={id} />} />
-        <Route path="account" element={<LegacyEmbed url={`${LEGACY}/accounts/sub_farmer_accounts.jsp?farmerId=${id}`} title="Account transactions (legacy page)" />} />
-        <Route path="dashboard" element={<LegacyEmbed url={`${LEGACY}/dashboard/sub_farmer_dashboard.jsp?farmerId=${id}`} title="Farmer dashboard (legacy page)" />} />
-        <Route path="edit" element={<LegacyEmbed url={`${LEGACY}/details/displayFarmerDetails.jsp?farmerId=${id}`} title="Edit farmer (legacy form)" />} />
+        <Route path="activity" element={<Activity id={id} />} />
+        <Route path="account" element={<Wallet id={id} />} />
       </Routes>
     </Page>
   );
@@ -102,14 +104,115 @@ function Profile({ d }: { d: FarmerRecord }) {
         ['Mobile', phones, true],
         ['Email', known(d.email)],
         ['Address', known(d.address)],
-        ['Town', [d.town, d.district, d.province].filter(Boolean).join(', ') || '–'],
+        ['Town', [...new Set([d.town, d.district, d.province].filter(Boolean))].join(', ') || '–'],
         ['Registered at', d.registeredAt],
         ['Registered', formatDate(d.registered)],
       ]} />
+      <Phones d={d} />
       <DataTable label="Member organisations" isActive={(r) => r.active} data={d.organizations} columns={columns} getRowId={(o) => String(o.organizationId)}
                  footer={`${d.organizations.length} organisation${d.organizations.length === 1 ? '' : 's'}`}
                  emptyMessage="Not a member of any organisation." />
     </>
+  );
+}
+
+export const GENDERS = [{ value: 'Male', label: 'Male' }, { value: 'Female', label: 'Female' }];
+
+const EDIT_FIELDS: Field[] = [
+  { name: 'salutation', label: 'Title', placeholder: 'Mr, Mrs, Ms…' },
+  { name: 'firstName', label: 'First name', required: true },
+  { name: 'lastName', label: 'Last name', required: true },
+  { name: 'NRC', label: 'NRC', required: true, placeholder: '123456/12/1' },
+  { name: 'gender', label: 'Gender', kind: 'select', options: GENDERS, required: true },
+  { name: 'DOB', label: 'Date of birth', kind: 'date' },
+  { name: 'coopId', label: 'Co-operative member number' },
+  { name: 'email', label: 'Email' },
+  { name: 'address', label: 'Address' },
+  { name: 'town', label: 'Town', kind: 'select', options: 'towns', required: true },
+  { name: 'active', label: 'Active', kind: 'switch', description: 'Administrators only' },
+];
+
+type Phone = FarmerRecord['phones'][number];
+const phoneCol = createColumnHelper<Phone>();
+
+/** The farmer's mobile numbers: one is primary (used for payments and messages); numbers can be added or switched off. */
+function Phones({ d }: { d: FarmerRecord }) {
+  const qc = useQueryClient();
+  const change = useMutation({
+    mutationFn: ({ phone, values }: { phone: number; values: Record<string, boolean> }) => api.put(`/farmers/${d.id}/phones/${phone}`, values),
+    onSuccess: () => qc.invalidateQueries(),
+  });
+  const columns = useMemo(() => [
+    phoneCol.accessor('number', { header: 'Number', meta: { width: '24%', mono: true }, cell: (c) => <b>{c.getValue()}</b> }),
+    phoneCol.accessor((p) => (p.primary ? 'Primary' : ''), { id: 'primary', header: 'Use', meta: { width: '16%' },
+      cell: (c) => (c.getValue() ? <StatusChip label="Primary" tone="good" /> : '–') }),
+    phoneCol.accessor('added', { header: 'Added', meta: { width: '18%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    phoneCol.display({ id: 'actions', header: '', meta: { width: '42%', align: 'right' }, cell: (c) => {
+      const p = c.row.original;
+      return (
+        <Group gap={6} justify="flex-end" wrap="nowrap">
+          {!p.primary && <Button size="compact-xs" variant="light" color="navy.8" loading={change.isPending}
+                                 onClick={() => change.mutate({ phone: p.id, values: { primary: true } })}>Make primary</Button>}
+          {!p.primary && <Button size="compact-xs" variant="subtle" color={p.active ? 'red' : 'green'} loading={change.isPending}
+                                 onClick={() => change.mutate({ phone: p.id, values: { active: !p.active } })}>{p.active ? 'Switch off' : 'Switch on'}</Button>}
+        </Group>
+      );
+    } }),
+  ], [change]);
+  return (
+    <>
+      {change.isError && <Alert color="red" variant="light" mb="xs">{(change.error as Error).message}</Alert>}
+      <DataTable label="Mobile numbers" isActive={(p) => p.active} data={d.phones} columns={columns} getRowId={(p) => String(p.id)}
+                 footer={`${d.phones.length} number${d.phones.length === 1 ? '' : 's'}`}
+                 footerRight={<FormDialog mode="create" title="Add a mobile number" path={`/farmers/${d.id}/phones`} submitLabel="Add number"
+                                          fields={[{ name: 'phone', label: 'Mobile number', required: true, placeholder: '0971234567' },
+                                                   { name: 'primary', label: 'Make this the primary number', kind: 'switch' }]} />}
+                 emptyMessage="No mobile number recorded." />
+    </>
+  );
+}
+
+/** Inputs bought and produce sold, year by year (replaces the legacy dashboard). */
+function Activity({ id }: { id: number }) {
+  const q = useActivity(id);
+  const years = [...(q.data ?? [])].reverse();
+  const bought = years.filter((y) => Number(y.inputsBought) > 0);
+  const sold = years.filter((y) => Number(y.produceSold) > 0);
+  if (q.isError) return <Text c="dimmed">Could not load: {(q.error as Error).message}</Text>;
+  return (
+    <SimpleGrid cols={{ base: 1, md: 2 }}>
+      <ChartPanel title="Inputs bought, by year">
+        <BarList bars={bought.map((y) => ({ label: `${y.year} · ${y.purchases} purchase${y.purchases === 1 ? '' : 's'}`, count: Number(y.inputsBought) }))}
+                 max={12} format={(v) => formatMoneyShort(v)} empty={q.isLoading ? 'Loading…' : 'No input purchases recorded.'} />
+      </ChartPanel>
+      <ChartPanel title="Produce sold, by year">
+        <BarList bars={sold.map((y) => ({ label: `${y.year} · ${y.sales} deliver${y.sales === 1 ? 'y' : 'ies'}`, count: Number(y.produceSold) }))}
+                 max={12} format={(v) => formatMoneyShort(v)} empty={q.isLoading ? 'Loading…' : 'No produce sales recorded.'} />
+      </ChartPanel>
+    </SimpleGrid>
+  );
+}
+
+const walletCol = createColumnHelper<AccountLine>();
+
+/** The farmer's wallet (savings account in the core banking system), read through the platform. */
+function Wallet({ id }: { id: number }) {
+  const q = useAccount(id);
+  const columns = useMemo(() => [
+    walletCol.accessor('date', { header: 'Date', meta: { width: '18%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    walletCol.accessor('type', { header: 'Type', meta: { width: '22%' } }),
+    walletCol.accessor('amount', { header: 'Amount (K)', meta: { width: '20%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+    walletCol.accessor('balance', { header: 'Balance (K)', meta: { width: '20%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+    walletCol.accessor((l) => (l.reversed ? 'Reversed' : 'Posted'), { id: 'state', header: 'Status', meta: { width: '20%' },
+      cell: (c) => <StatusChip label={c.getValue()} tone={c.getValue() === 'Posted' ? 'good' : 'bad'} /> }),
+  ], []);
+  const a = q.data;
+  if (a && a.status === 'NOT_REGISTERED') return <Text c="dimmed">This farmer has no wallet account.</Text>;
+  if (a && a.status === 'UNAVAILABLE') return <Alert color="yellow" variant="light">The wallet service could not be reached{a.message ? `: ${a.message}` : ''}.</Alert>;
+  return (
+    <DataTable label="Wallet transactions" isActive={(l) => !l.reversed} data={a?.lines ?? []} columns={columns} getRowId={(l) => String(l.id)} loading={q.isLoading}
+               footer={a ? `Account ${a.accountNumber ?? '–'} · ${a.lines.length} transactions · balance ${formatMoney(a.balance)}` : undefined}
+               emptyMessage="No transactions on this account." />
   );
 }
 

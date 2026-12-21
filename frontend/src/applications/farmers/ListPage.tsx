@@ -3,7 +3,8 @@ import { useDebouncedValue } from '@mantine/hooks';
 import { IconSearch, IconX } from '@tabler/icons-react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { FormDialog, type Field } from '@/components/FormDialog';
 import { DataTable } from '@/components/DataTable';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { Figure, mono } from '@/components/Record';
@@ -17,6 +18,8 @@ const col = createColumnHelper<FarmerRow>();
 /** Farmers › List. Search, filters, page and the selected farmer are in the address. */
 export function ListPage() {
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const base = useBase();
   const search = params.get('q') ?? '';
   const district = params.get('district') ?? '';
   const gender = params.get('gender') ?? '';
@@ -70,7 +73,10 @@ export function ListPage() {
 
   return (
     <Page>
-      <PageHeader title="Farmers" description="Farmers registered on SMEDS" beside={<AppViews />} />
+      <PageHeader title="Farmers" description="Farmers registered on SMEDS" beside={<AppViews />}
+                  actions={<><Button component={Link} to={`${base}/import`} size="compact-sm" variant="default">Import from Excel</Button><FormDialog mode="create" title="Register a farmer" path="/farmers" fields={REGISTER_FIELDS} submitLabel="Register"
+                                       initial={{ gender: '' }} onSaved={(r) => navigate(`${base}/${(r as { id: number }).id}`)}
+                                       trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Register farmer</Button>} /></>} />
       <FilterBar>
         <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Name, NRC or mobile number"
                    leftSection={<IconSearch size={15} />} w={280} aria-label="Search farmers"
@@ -101,6 +107,19 @@ export function ListPage() {
     </Page>
   );
 }
+
+const REGISTER_FIELDS: Field[] = [
+  { name: 'firstName', label: 'First name', required: true },
+  { name: 'lastName', label: 'Last name', required: true },
+  { name: 'nrc', label: 'NRC', required: true, placeholder: '123456/12/1' },
+  { name: 'gender', label: 'Gender', kind: 'select', required: true, options: [{ value: 'Male', label: 'Male' }, { value: 'Female', label: 'Female' }] },
+  { name: 'dob', label: 'Date of birth', kind: 'date' },
+  { name: 'phone', label: 'Mobile number', required: true, placeholder: '0971234567', description: 'Becomes the primary number' },
+  { name: 'townId', label: 'Town', kind: 'select', options: 'towns', required: true },
+  { name: 'organizationId', label: 'Member of', kind: 'select', options: 'organizations', description: 'Leave empty for your own organisation' },
+  { name: 'address', label: 'Address' },
+  { name: 'email', label: 'Email' },
+];
 
 function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
   const base = useBase();

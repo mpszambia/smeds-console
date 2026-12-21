@@ -174,7 +174,7 @@ public class FarmerController {
 
     // ---------- record ----------
 
-    public record Phone(String number, boolean primary, boolean active) {
+    public record Phone(long id, String number, boolean primary, boolean active, LocalDateTime added) {
     }
 
     public record Membership(long organizationId, String name, String type, boolean active, LocalDateTime since) {
@@ -188,7 +188,8 @@ public class FarmerController {
                          String nrc, LocalDateTime dateOfBirth, String email, String address,
                          String town, String district, String province, String registeredAt,
                          LocalDateTime registered, boolean active, List<Phone> phones,
-                         List<Membership> organizations, Figures figures) {
+                         List<Membership> organizations, Figures figures,
+                         Long townId, Long registrationLocationId, String coopId) {
     }
 
     @GetMapping("/{id}")
@@ -203,9 +204,10 @@ public class FarmerController {
             throw new ApiErrors.ApiException(404, "No farmer with id " + id);
         }
 
-        List<Phone> phones = db.query("SELECT phoneNumber, isPrimary, active FROM beneficiary_mobile_numbers " +
+        List<Phone> phones = db.query("SELECT phoneNumberId, phoneNumber, isPrimary, active, creationTime FROM beneficiary_mobile_numbers " +
                 " WHERE beneficiaryId = :id ORDER BY isPrimary DESC, active DESC, phoneNumberId", p,
-                (rs, i) -> new Phone(rs.getString("phoneNumber"), bool(rs.getObject("isPrimary")), bool(rs.getObject("active"))));
+                (rs, i) -> new Phone(rs.getLong("phoneNumberId"), rs.getString("phoneNumber"), bool(rs.getObject("isPrimary")),
+                        bool(rs.getObject("active")), time(rs.getObject("creationTime"))));
         List<Membership> orgs = db.query("SELECT o.organizationId, o.organizationName, o.organizationType, bo.active, bo.creationTime " +
                 " FROM beneficiary_organizations bo JOIN organizations o ON o.organizationId = bo.organizationId " +
                 " WHERE bo.beneficiaryId = :id ORDER BY bo.active DESC, bo.id", p,
@@ -226,7 +228,20 @@ public class FarmerController {
                 time(b.get("registered")), bool(b.get("active")), phones, orgs,
                 new Figures(schemes == null ? 0 : schemes, cards == null ? 0 : cards,
                         num(buy.get("n")), dec(buy.get("v")), time(buy.get("last")),
-                        num(sell.get("n")), dec(sell.get("v")), time(sell.get("last"))));
+                        num(sell.get("n")), dec(sell.get("v")), time(sell.get("last"))),
+                townId(b.get("town")), positive(b.get("registrationLocationId")), str(b.get("coopId")));
+    }
+
+    private static Long townId(Object town) {
+        try {
+            return town == null ? null : Long.valueOf(town.toString().trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static Long positive(Object o) {
+        return o instanceof Number n && n.longValue() > 0 ? n.longValue() : null;
     }
 
     // ---------- record tabs ----------

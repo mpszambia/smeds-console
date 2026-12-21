@@ -56,7 +56,7 @@ public class WriteController {
 
     // ---------- shared ----------
 
-    private static boolean admin(User user) {
+    static boolean admin(User user) {
         return user.getRole() != null && user.getRole().getRoleType() == RoleType.ADMIN;
     }
 
@@ -105,21 +105,21 @@ public class WriteController {
         }
     }
 
-    private static long created(RestResponse<Long> r, String what) {
+    static long created(RestResponse<Long> r, String what) {
         if (r == null || !r.isSuccess() || r.getPayload() == null || r.getPayload() <= 0) {
             throw new ApiErrors.ApiException(400, "The platform did not create the " + what + (r != null && r.getMessage() != null ? ": " + r.getMessage() : ""));
         }
         return r.getPayload();
     }
 
-    private static String text(Map<String, Object> body, String key, boolean required) {
+    static String text(Map<String, Object> body, String key, boolean required) {
         Object v = body.get(key);
         String s = v == null ? null : v.toString().trim();
         if (required && (s == null || s.isEmpty())) throw new ApiErrors.ApiException(400, key + " is required");
         return s == null || s.isEmpty() ? null : s;
     }
 
-    private static Long number(Map<String, Object> body, String key, boolean required) {
+    static Long number(Map<String, Object> body, String key, boolean required) {
         String s = text(body, key, required);
         try {
             return s == null ? null : Long.valueOf(s);
@@ -128,7 +128,7 @@ public class WriteController {
         }
     }
 
-    private static Double amount(Map<String, Object> body, String key, boolean required) {
+    static Double amount(Map<String, Object> body, String key, boolean required) {
         String s = text(body, key, required);
         try {
             return s == null ? null : new BigDecimal(s).doubleValue();
@@ -138,7 +138,7 @@ public class WriteController {
     }
 
     /** Keeps only the fields a form may send for this record type (the platform checks again). */
-    private static Map<String, Object> only(Map<String, Object> values, Set<String> allowed) {
+    static Map<String, Object> only(Map<String, Object> values, Set<String> allowed) {
         Map<String, Object> out = new LinkedHashMap<>();
         if (values != null) values.forEach((k, v) -> {
             if (!allowed.contains(k)) throw new ApiErrors.ApiException(400, "Field '" + k + "' cannot be changed here");

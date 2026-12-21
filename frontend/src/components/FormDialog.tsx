@@ -10,7 +10,7 @@ import { api } from '@/api/client';
  * form is a short list. Edits send only the fields that changed; creates send everything filled in.
  */
 
-export type FieldKind = 'text' | 'textarea' | 'number' | 'money' | 'select' | 'switch';
+export type FieldKind = 'text' | 'textarea' | 'number' | 'money' | 'select' | 'switch' | 'date';
 
 export interface Field {
   name: string;
@@ -112,6 +112,8 @@ export function FormDialog({ title, fields, initial = {}, mode, path, onSaved, t
                 case 'select':
                   return <Select key={f.name} {...common} data={opts} searchable clearable={!f.required} value={v === undefined || v === null ? null : String(v)}
                                  onChange={(x) => set(f.name, x ?? '')} nothingFoundMessage="No match" />;
+                case 'date':
+                  return <TextInput key={f.name} {...common} type="date" value={typeof v === 'string' ? v.slice(0, 10) : ''} onChange={(e) => set(f.name, e.currentTarget.value)} />;
                 case 'switch':
                   return <Switch key={f.name} label={f.label} description={f.description} checked={!!v && v !== 'false'} onChange={(e) => set(f.name, e.currentTarget.checked)} />;
                 default:

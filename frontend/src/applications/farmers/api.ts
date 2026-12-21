@@ -61,7 +61,7 @@ export interface FarmerRecord {
   registeredAt?: string;
   registered?: string;
   active: boolean;
-  phones: { number: string; primary: boolean; active: boolean }[];
+  phones: { id: number; number: string; primary: boolean; active: boolean; added?: string }[];
   organizations: { organizationId: number; name: string; type?: string; active: boolean; since?: string }[];
   figures: {
     schemes: number;
@@ -73,6 +73,9 @@ export interface FarmerRecord {
     salesValue: number;
     lastSale?: string;
   };
+  townId?: number | null;
+  registrationLocationId?: number | null;
+  coopId?: string | null;
 }
 
 export interface Purchase {
@@ -162,3 +165,10 @@ export const useSales = (id: number) => useQuery(tab<Sale[]>(id, 'sales'));
 export const useSchemes = (id: number) => useQuery(tab<SchemeMembership[]>(id, 'schemes'));
 export const useCards = (id: number) => useQuery(tab<Card[]>(id, 'cards'));
 export const useAssets = (id: number) => useQuery(tab<Asset[]>(id, 'assets'));
+
+export interface AccountLine { id: number; date?: string; type: string; amount?: number; balance?: number; reversed: boolean }
+export interface Account { status: 'OK' | 'NOT_REGISTERED' | 'UNAVAILABLE'; message?: string; accountNumber?: string; balance?: number; lines: AccountLine[] }
+export interface YearActivity { year: number; purchases: number; inputsBought: number; sales: number; produceSold: number }
+
+export const useAccount = (id: number) => useQuery(tab<Account>(id, 'account'));
+export const useActivity = (id: number) => useQuery(tab<YearActivity[]>(id, 'activity'));

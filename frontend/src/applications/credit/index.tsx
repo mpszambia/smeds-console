@@ -6,7 +6,6 @@ import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { BarList, ChartPanel, MonthBars } from '@/components/Charts';
 import { DataTable } from '@/components/DataTable';
 import { FigureTile } from '@/components/FigureTile';
-import { LegacyEmbed } from '@/components/LegacyEmbed';
 import { FilterBar, Page, PageHeader, ViewSwitch } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
@@ -14,8 +13,8 @@ import { formatDate, formatMoney, formatMoneyShort, humanize } from '@/lib/forma
 import { AppLink, fmtCount, pager, query, subText, useBase, useGet, useLinks, useListState, type Page as Paged } from '../common';
 
 /**
- * Credit (Financial Services). Addresses: (none) dashboard · products[/<id>] · applications · approvals (legacy page,
- * where applications are approved and disbursed).
+ * Credit (Financial Services). Addresses: (none) dashboard · products[/<id>] · applications. Applications are approved and
+ * disbursed with the credit provider (the PENDING_AGROFIN_* statuses); the legacy Credit page only listed them, so it is not carried over.
  */
 export function CreditApp() {
   return (
@@ -24,7 +23,6 @@ export function CreditApp() {
       <Route path="products" element={<Products />} />
       <Route path="products/:id/*" element={<ProductRecord />} />
       <Route path="applications" element={<Applications />} />
-      <Route path="approvals" element={<Approvals />} />
     </Routes>
   );
 }
@@ -40,7 +38,7 @@ const DESCRIPTION = 'Credit products offered by lenders and the applications mad
 function Views() {
   const base = useBase();
   return <ViewSwitch label="Credit views" views={[{ label: 'Dashboard', to: base }, { label: 'Products', to: `${base}/products` },
-    { label: 'Applications', to: `${base}/applications` }, { label: 'Approvals', to: `${base}/approvals` }]} />;
+    { label: 'Applications', to: `${base}/applications` }]} />;
 }
 
 interface Stage { key: string; count: number; value: number }
@@ -193,15 +191,6 @@ function ProductRecord() {
           ['Agrofin product', r.data.extra.agroFinProductId ?? '–', true], ['Added', formatDate(p.created)], ['Status', p.active ? 'Active' : 'Inactive'],
         ]} /> : null} />
       </Routes>
-    </Page>
-  );
-}
-
-function Approvals() {
-  return (
-    <Page>
-      <PageHeader title="Credit" description="Approving and disbursing credit still happens in the legacy Credit page, shown here." beside={<Views />} />
-      <LegacyEmbed url="/restricted/fsm/products/sub_fsm_products.jsp" title="Credit approvals (legacy page)" />
     </Page>
   );
 }

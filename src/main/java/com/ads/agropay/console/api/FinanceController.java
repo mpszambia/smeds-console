@@ -61,7 +61,7 @@ public class FinanceController {
         return " c.contractId IS NOT NULL AND " + ContractController.scope(user, p);
     }
 
-    private static String voucherScope(User user, MapSqlParameterSource p) {
+    static String voucherScope(User user, MapSqlParameterSource p) {
         if (admin(user)) return " 1 = 1 ";
         p.addValue("myOrg", user.getOrganizationId());
         return " pv.payeeType = 'ENTITY' AND pv.payeeId = :myOrg ";
@@ -312,17 +312,17 @@ public class FinanceController {
                           LocalDateTime created) {
     }
 
-    private static final String VOUCHER_COLUMNS =
+    static final String VOUCHER_COLUMNS =
             "SELECT pv.voucherId, pv.voucherCode, pv.voucherType, pv.payeeId, pv.payeeType, " +
             " CASE WHEN pv.payeeType = 'PERSON' THEN TRIM(CONCAT_WS(' ', b.firstName, b.lastName)) ELSE TRIM(o.organizationName) END AS payee, " +
             " pv.totalValue, pv.disbursedAmount, pv.paymentStatus, pv.dualControlStatus, pv.paymentScheduleId, ps.scheduleCode, pv.creationTime ";
 
-    private static final String VOUCHER_FROM =
+    static final String VOUCHER_FROM =
             " FROM payment_vouchers pv LEFT JOIN beneficiaries b ON pv.payeeType = 'PERSON' AND b.beneficiaryId = pv.payeeId " +
             " LEFT JOIN organizations o ON pv.payeeType <> 'PERSON' AND o.organizationId = pv.payeeId " +
             " LEFT JOIN payment_schedules ps ON ps.scheduleId = pv.paymentScheduleId ";
 
-    private static Voucher voucher(java.sql.ResultSet rs) throws java.sql.SQLException {
+    static Voucher voucher(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new Voucher(rs.getLong("voucherId"), rs.getString("voucherCode"), str(rs.getObject("voucherType")), id(rs, "payeeId"),
                 str(rs.getObject("payeeType")), rs.getString("payee"), dec(rs.getObject("totalValue")), dec(rs.getObject("disbursedAmount")),
                 str(rs.getObject("paymentStatus")), str(rs.getObject("dualControlStatus")), id(rs, "paymentScheduleId"), rs.getString("scheduleCode"),

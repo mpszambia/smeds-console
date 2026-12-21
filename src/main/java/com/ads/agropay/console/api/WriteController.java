@@ -44,8 +44,8 @@ import java.util.Set;
 @RestController
 public class WriteController {
 
-    private static final ObjectMapper JSON = new ObjectMapper();
-    private static final java.net.http.HttpClient HTTP = java.net.http.HttpClient.newBuilder()
+    static final ObjectMapper JSON = new ObjectMapper();
+    static final java.net.http.HttpClient HTTP = java.net.http.HttpClient.newBuilder()
             .connectTimeout(java.time.Duration.ofSeconds(10)).build();
 
     private final NamedParameterJdbcTemplate db;

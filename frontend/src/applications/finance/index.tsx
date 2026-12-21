@@ -1,9 +1,9 @@
-import { Anchor, Button, Group, SegmentedControl, Select, Text, TextInput } from '@mantine/core';
+import { Anchor, Button, Checkbox, Group, SegmentedControl, Select, Text, TextInput } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { IconSearch, IconX } from '@tabler/icons-react';
 import { createColumnHelper, type ColumnDef } from '@tanstack/react-table';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { BarList, ChartPanel, MonthBars } from '@/components/Charts';
 import { DataTable } from '@/components/DataTable';
@@ -16,7 +16,8 @@ import { AppLink, fmtCount, fmtNumber, pager, query, subText, useBase, useGet, u
 
 /**
  * Finance. Addresses inside /app/<module>/finance: (none) dashboard · purchases · delivery-notes[/<id>] · invoices[/<id>]
- * · vouchers[/<id>] · approvals (the queue of vouchers waiting for an approval, an authorisation or a payment).
+ * · vouchers[/<id>] · approvals (the queue of vouchers waiting for an approval, an authorisation or a payment)
+ * · retailers[/<org>] (input sales to approve and bundle into input vouchers) · schedules[/<id>] (produce vouchers paid together).
  */
 export function FinanceApp() {
   return (
@@ -30,6 +31,10 @@ export function FinanceApp() {
       <Route path="vouchers" element={<Vouchers />} />
       <Route path="vouchers/:id/*" element={<VoucherRecordPage />} />
       <Route path="approvals" element={<Approvals />} />
+      <Route path="retailers" element={<Retailers />} />
+      <Route path="retailers/:org" element={<RetailerSales />} />
+      <Route path="schedules" element={<Schedules />} />
+      <Route path="schedules/:id/*" element={<ScheduleRecordPage />} />
     </Routes>
   );
 }
@@ -75,6 +80,7 @@ function Views() {
     <ViewSwitch label="Finance views" views={[
       { label: 'Dashboard', to: base }, { label: 'Purchases', to: `${base}/purchases` }, { label: 'Delivery notes', to: `${base}/delivery-notes` },
       { label: 'Invoices', to: `${base}/invoices` }, { label: 'Vouchers', to: `${base}/vouchers` }, { label: 'Approvals', to: `${base}/approvals` },
+      { label: 'Input vouchers', to: `${base}/retailers` }, { label: 'Schedules', to: `${base}/schedules` },
     ]} />
   );
 }
@@ -452,5 +458,255 @@ function Approvals() {
           data={[{ label: 'To approve', value: 'GENERATED' }, { label: 'To authorise', value: 'APPROVAL_GRANTED' }, { label: 'To pay', value: 'AUTHORIZATION_GRANTED' }]} />
       )}
       defaults={{ control: 'GENERATED' }} />
+  );
+}
+
+// ---------- input vouchers (R5b) ----------
+
+interface RetailerDue { organizationId: number; name: string; openSales: number; openValue: number; approvedSales: number; approvedValue: number }
+interface Sale { id: number; receipt?: string; time?: string; locationId?: number; location?: string; farmerId?: number; farmer?: string; scheme?: string; total: number; status?: string }
+
+function useInvalidate() {
+  const qc = useQueryClient();
+  return () => qc.invalidateQueries();
+}
+
+function Retailers() {
+  const navigate = useNavigate();
+  const base = useBase();
+  const [search, setSearch] = useState('');
+  const r = useGet<RetailerDue[]>(`/finance/retailers?${query({ search: search || undefined })}`);
+  const col = createColumnHelper<RetailerDue>();
+  const columns = useMemo(() => [
+    col.accessor('name', { header: 'SME retailer', meta: { width: '40%' }, cell: (c) => <b>{c.getValue()}</b> }),
+    col.accessor('openSales', { header: 'Awaiting approval', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => fmtCount(c.getValue()) }),
+    col.accessor('openValue', { header: 'Value (K)', meta: { width: '16%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+    col.accessor('approvedSales', { header: 'Approved for payment', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => fmtCount(c.getValue()) }),
+    col.accessor('approvedValue', { header: 'Value (K)', meta: { width: '16%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+  ], [col]);
+  return (
+    <Page>
+      <PageHeader title="Finance" description={DESCRIPTION} beside={<Views />} />
+      <FilterBar>
+        <TextInput value={search} onChange={(e) => setSearch(e.currentTarget.value)} placeholder="SME retailer" leftSection={<IconSearch size={15} />} w={250} aria-label="Search retailers" />
+        <Text fz={13} c="dimmed">Input sales not yet on a voucher. Approve the sales, then raise one voucher for them.</Text>
+      </FilterBar>
+      <DataTable label="SME retailers with sales to pay" data={r.data ?? []} columns={columns} getRowId={(x) => String(x.organizationId)} loading={r.isLoading}
+                 onRowClick={(x) => navigate(`${base}/retailers/${x.organizationId}`)} emptyMessage="No input sales are waiting to be paid."
+                 footer={r.isError ? `Could not load: ${(r.error as Error).message}` : `${r.data?.length ?? 0} retailers`} />
+    </Page>
+  );
+}
+
+/** A checkbox column for picking rows on the current page. */
+function useSelection<T extends { id: number }>(rows: T[]) {
+  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const all = rows.length > 0 && rows.every((r) => picked.has(r.id));
+  const toggle = (id: number) => setPicked((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const column: ColumnDef<T, any> = { // eslint-disable-line @typescript-eslint/no-explicit-any
+    id: 'pick', meta: { width: '4%' },
+    header: () => <Checkbox size="xs" aria-label="Select all on this page" checked={all} indeterminate={!all && rows.some((r) => picked.has(r.id))}
+                            onChange={() => setPicked(all ? new Set() : new Set(rows.map((r) => r.id)))} />,
+    cell: (c) => <Checkbox size="xs" aria-label="Select" checked={picked.has(c.row.original.id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(c.row.original.id)} />,
+  };
+  const chosen = rows.filter((r) => picked.has(r.id));
+  return { column, chosen, clear: () => setPicked(new Set()) };
+}
+
+function RetailerSales() {
+  const base = useBase();
+  const navigate = useNavigate();
+  const links = useLinks();
+  const invalidate = useInvalidate();
+  const org = Number(useParams().org);
+  const [status, setStatus] = useState<'OPEN' | 'APPROVED_FOR_PAYMENT'>('OPEN');
+  const [search, setSearch] = useState('');
+  const retailers = useGet<RetailerDue[]>('/finance/retailers');
+  const me = retailers.data?.find((x) => x.organizationId === org);
+  const r = useGet<Paged<Sale>>(`/finance/retailers/${org}/sales?${query({ status, search: search || undefined, limit: 500 })}`);
+  const rows = r.data?.rows ?? [];
+  const sel = useSelection(rows);
+  const chosenValue = sel.chosen.reduce((a, x) => a + Number(x.total ?? 0), 0);
+  const act = useMutation({
+    mutationFn: async (move: 'approve' | 'reopen' | 'voucher') => move === 'voucher'
+      ? api.post<{ voucherId: number }>(`/finance/retailers/${org}/voucher`, { ids: sel.chosen.map((x) => x.id) })
+      : api.post(`/finance/retailers/${org}/sales/${move}`, { ids: sel.chosen.map((x) => x.id) }),
+    onSuccess: (res, move) => { sel.clear(); invalidate(); if (move === 'voucher' && res && (res as { voucherId?: number }).voucherId) navigate(`${base}/vouchers/${(res as { voucherId: number }).voucherId}`); },
+  });
+  const run = (move: 'approve' | 'reopen' | 'voucher', text: string) => { if (window.confirm(`${text}\n\n${sel.chosen.length} sales, ${formatMoney(chosenValue)}`)) act.mutate(move); };
+  const col = createColumnHelper<Sale>();
+  const columns = useMemo(() => [
+    sel.column,
+    col.accessor('time', { header: 'Date', meta: { width: '12%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    col.accessor((x) => x.receipt ?? `#${x.id}`, { id: 'receipt', header: 'Receipt', meta: { width: '14%', mono: true, nowrap: true } }),
+    col.accessor((x) => x.farmer ?? '–', { id: 'farmer', header: 'Farmer', meta: { width: '22%' }, cell: (c) => <AppLink base={links.farmers} id={c.row.original.farmerId}>{c.getValue()}</AppLink> }),
+    col.accessor((x) => x.location ?? '–', { id: 'location', header: 'Location', meta: { width: '20%' } }),
+    col.accessor((x) => x.scheme ?? '–', { id: 'scheme', header: 'Scheme', meta: { width: '14%' } }),
+    col.accessor('total', { header: 'Value (K)', meta: { width: '14%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+  ], [col, sel.column, links.farmers]);
+  return (
+    <Page>
+      <RecordHeader backTo={`${base}/retailers`} backLabel="Input vouchers" title={me?.name ?? `Retailer ${org}`}
+        facts="Input sales not yet on a voucher"
+        figures={<>
+          <Figure label="Awaiting approval" value={me ? `${fmtCount(me.openSales)} · ${formatMoney(me.openValue)}` : '…'} mono />
+          <Figure label="Approved for payment" value={me ? `${fmtCount(me.approvedSales)} · ${formatMoney(me.approvedValue)}` : '…'} mono />
+        </>}
+        actions={sel.chosen.length > 0 && (
+          <Group gap={6}>
+            {status === 'OPEN' && <Button size="compact-sm" color="navy.8" loading={act.isPending}
+              onClick={() => run('approve', 'Approve these sales for payment?')}>Approve for payment ({sel.chosen.length})</Button>}
+            {status === 'APPROVED_FOR_PAYMENT' && <>
+              <Button size="compact-sm" variant="default" loading={act.isPending} onClick={() => run('reopen', 'Put these sales back to awaiting approval?')}>Reopen ({sel.chosen.length})</Button>
+              <Button size="compact-sm" color="navy.8" loading={act.isPending}
+                onClick={() => run('voucher', 'Raise one input voucher for these sales? Someone else then approves it, and an administrator authorises payment.')}>
+                Raise voucher · {formatMoney(chosenValue)}
+              </Button>
+            </>}
+          </Group>
+        )} />
+      <FilterBar>
+        <SegmentedControl size="xs" value={status} onChange={(x) => { sel.clear(); setStatus(x as typeof status); }}
+          data={[{ label: 'Awaiting approval', value: 'OPEN' }, { label: 'Approved for payment', value: 'APPROVED_FOR_PAYMENT' }]} />
+        <TextInput value={search} onChange={(e) => setSearch(e.currentTarget.value)} placeholder="Receipt, farmer, NRC or location" leftSection={<IconSearch size={15} />} w={260} aria-label="Search sales" />
+        {act.isError && <Text fz={12} c="red.8">{(act.error as Error).message}</Text>}
+      </FilterBar>
+      <DataTable label="Input sales" data={rows} columns={columns} getRowId={(x) => String(x.id)} loading={r.isLoading}
+                 emptyMessage={status === 'OPEN' ? 'No sales are awaiting approval.' : 'No sales are approved for payment.'}
+                 footer={r.isError ? `Could not load: ${(r.error as Error).message}` : `${fmtCount(r.data?.total)} sales${(r.data?.total ?? 0) > rows.length ? `, first ${rows.length} shown` : ''} · ${sel.chosen.length} selected`} />
+    </Page>
+  );
+}
+
+// ---------- payment schedules (R5b) ----------
+
+interface ScheduleRow {
+  id: number; code?: string; locationId?: number; location?: string; type?: string; status?: string; control?: string; vouchers: number; value: number;
+  created?: string; createdBy?: string; authorisedBy?: string; authorised?: string; disbursed?: string;
+}
+interface BuyingLocation { locationId: number; location?: string; organization?: string; vouchers: number; value: number }
+
+const SCHEDULE_STATUS: Record<string, string> = {
+  OPEN: 'Open', VOUCHER_PENDING_PAYMENT: 'Authorised, to pay', PAYMENT_INITIATED: 'Payment sent', PROCESSED: 'Paid', VOIDED: 'Voided', UNKNOWN: 'Unknown',
+};
+const SCHEDULE_STEP: Record<string, string> = { authorise: 'Authorise payment', 'payment-sent': 'Payment sent', 'payment-confirmed': 'Confirm paid' };
+const SCHEDULE_CONFIRM: Record<string, string> = {
+  authorise: 'Authorise payment of every voucher on this schedule?',
+  'payment-sent': 'Record that payment of this schedule has been sent to the bank?',
+  'payment-confirmed': 'Record that this schedule has been paid? Every voucher on it is closed as paid, and its purchases are marked paid.',
+};
+
+function Schedules() {
+  const navigate = useNavigate();
+  const base = useBase();
+  const invalidate = useInvalidate();
+  const { values, search, page, typed, setTyped, update } = useListState(['status']);
+  const list = useGet<Paged<ScheduleRow>>(`/finance/schedules?${query({ search, ...values, offset: page * 100, limit: 100 })}`);
+  const pg = pager(list.data?.total ?? 0, page, 100, (p) => update({ page: p ? String(p) : null }));
+  const ready = useGet<BuyingLocation[]>('/finance/schedules/locations');
+  const [loc, setLoc] = useState<string | null>(null);
+  const create = useMutation({
+    mutationFn: () => api.post<{ scheduleId: number }>('/finance/schedules', { locationId: Number(loc) }),
+    onSuccess: (res) => { invalidate(); navigate(`${base}/schedules/${res.scheduleId}/add`); },
+  });
+  const col = createColumnHelper<ScheduleRow>();
+  const columns = useMemo(() => [
+    col.accessor('created', { header: 'Date', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    col.accessor((x) => x.code ?? `#${x.id}`, { id: 'code', header: 'Schedule', meta: { width: '15%', mono: true, nowrap: true }, cell: (c) => <b>{c.getValue()}</b> }),
+    col.accessor((x) => x.location ?? '–', { id: 'location', header: 'Buying location', meta: { width: '24%' } }),
+    col.accessor('vouchers', { header: 'Vouchers', meta: { width: '9%', align: 'right', mono: true }, cell: (c) => fmtCount(c.getValue()) }),
+    col.accessor('value', { header: 'Value (K)', meta: { width: '13%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
+    col.accessor((x) => label(SCHEDULE_STATUS, x.status), { id: 'status', header: 'Status', meta: { width: '14%' } }),
+    col.accessor((x) => x.authorisedBy ?? '–', { id: 'by', header: 'Authorised by', meta: { width: '14%' } }),
+  ], [col]);
+  return (
+    <Page>
+      <PageHeader title="Finance" description={DESCRIPTION} beside={<Views />} />
+      <FilterBar>
+        <TextInput value={typed} onChange={(e) => setTyped(e.currentTarget.value)} placeholder="Schedule or location" leftSection={<IconSearch size={15} />} w={220}
+                   aria-label="Search schedules" rightSection={typed ? <IconX size={14} style={{ cursor: 'pointer' }} onClick={() => setTyped('')} aria-label="Clear search" /> : null} />
+        <Select placeholder="Any status" value={values.status || null} clearable w={170} aria-label="Schedule status" data={options(SCHEDULE_STATUS)} onChange={(x) => update({ status: x, page: null })} />
+        <Group gap={6} ml="auto">
+          <Select placeholder={ready.data?.length ? 'Buying location with approved vouchers' : 'No approved vouchers to schedule'} value={loc} onChange={setLoc} searchable w={340}
+                  aria-label="Buying location for a new schedule" disabled={!ready.data?.length}
+                  data={(ready.data ?? []).map((x) => ({ value: String(x.locationId), label: `${x.location ?? x.locationId} · ${x.vouchers} vouchers · ${formatMoney(x.value)}` }))} />
+          <Button size="compact-sm" color="navy.8" disabled={!loc} loading={create.isPending} onClick={() => create.mutate()}>New schedule</Button>
+        </Group>
+        {create.isError && <Text fz={12} c="red.8">{(create.error as Error).message}</Text>}
+      </FilterBar>
+      <DataTable label="Payment schedules" data={list.data?.rows ?? []} columns={columns} getRowId={(x) => String(x.id)} loading={list.isLoading}
+                 onRowClick={(x) => navigate(`${base}/schedules/${x.id}`)} emptyMessage="No payment schedules match."
+                 footer={list.isError ? `Could not load: ${(list.error as Error).message}` : pg.footer} footerRight={pg.footerRight} />
+    </Page>
+  );
+}
+
+function ScheduleRecordPage() {
+  const base = useBase();
+  const navigate = useNavigate();
+  const invalidate = useInvalidate();
+  const id = Number(useParams().id);
+  const r = useGet<{ schedule: ScheduleRow; vouchers: Voucher[]; allowed: string[]; reason?: string }>(Number.isFinite(id) ? `/finance/schedules/${id}` : undefined);
+  const s = r.data?.schedule;
+  const canAdd = r.data?.allowed.includes('add') ?? false;
+  const candidates = useGet<Voucher[]>(canAdd ? `/finance/schedules/${id}/candidates` : undefined);
+  const sel = useSelection(candidates.data ?? []);
+  const voucherColumns = useVoucherColumns();
+  const step = useMutation({ mutationFn: (x: string) => api.post(`/finance/schedules/${id}/${x}`), onSuccess: invalidate });
+  const add = useMutation({ mutationFn: () => api.post(`/finance/schedules/${id}/vouchers`, { ids: sel.chosen.map((x) => x.id) }),
+    onSuccess: () => { sel.clear(); invalidate(); navigate(`${base}/schedules/${id}`); } });
+  const remove = useMutation({ mutationFn: (voucherId: number) => api.delete(`/finance/schedules/${id}/vouchers/${voucherId}`), onSuccess: invalidate });
+  const onSchedule = useMemo(() => canAdd ? [...voucherColumns, {
+    id: 'remove', header: '', meta: { width: '8%' },
+    cell: (c: { row: { original: Voucher } }) => <Anchor component="button" fz={12} onClick={(e: React.MouseEvent) => { e.stopPropagation(); remove.mutate(c.row.original.id); }}>Remove</Anchor>,
+  } as ColumnDef<Voucher, any>] : voucherColumns, [canAdd, voucherColumns, remove]); // eslint-disable-line @typescript-eslint/no-explicit-any
+  const candidateColumns = useMemo(() => [sel.column, ...voucherColumns], [sel.column, voucherColumns]);
+  const chosenValue = sel.chosen.reduce((a, x) => a + Number(x.value ?? 0), 0);
+  if (r.isError) return <Page><Text c="dimmed">{(r.error as Error).message}. <Anchor component={Link} to={`${base}/schedules`}>Back to schedules</Anchor></Text></Page>;
+  const error = step.error ?? add.error ?? remove.error;
+  return (
+    <Page>
+      <RecordHeader backTo={`${base}/schedules`} backLabel="Payment schedules" title={s?.code ?? (s ? `Schedule ${s.id}` : 'Loading…')}
+        status={s && <StatusChip label={label(SCHEDULE_STATUS, s.status)} tone={s.status === 'PROCESSED' ? 'good' : s.status === 'OPEN' ? 'neutral' : 'pending'} />}
+        facts={s && <>Produce payments · {s.location ?? '–'}</>}
+        figures={<>
+          <Figure label="Vouchers" value={s ? fmtCount(s.vouchers) : '…'} mono />
+          <Figure label="Value" value={s ? formatMoney(s.value) : '…'} mono />
+          <Figure label="Authorised by" value={s ? s.authorisedBy ?? '–' : '…'} />
+          <Figure label="Paid on" value={s ? formatDate(s.disbursed) : '…'} />
+        </>}
+        actions={r.data && (
+          <Group gap={6}>
+            {error && <Text fz={12} c="red.8" maw={340}>{(error as Error).message}</Text>}
+            {r.data.allowed.filter((x) => x !== 'add').map((x) => (
+              <Button key={x} size="compact-sm" color="navy.8" loading={step.isPending}
+                      onClick={() => { if (window.confirm(`${SCHEDULE_CONFIRM[x] ?? x}\n\n${s?.vouchers ?? 0} vouchers, ${formatMoney(s?.value)}`)) step.mutate(x); }}>
+                {SCHEDULE_STEP[x] ?? x}
+              </Button>
+            ))}
+          </Group>
+        )} />
+      <RecordTabs base={`${base}/schedules/${id}`} tabs={[{ path: '', label: 'Vouchers' }, ...(canAdd ? [{ path: 'add', label: 'Add vouchers' }] : []), { path: 'details', label: 'Details' }]} />
+      <Routes>
+        <Route index element={<DataTable label="Vouchers on the schedule" data={r.data?.vouchers ?? []} columns={onSchedule} getRowId={(x) => String(x.id)} loading={r.isLoading}
+                                         onRowClick={(x) => navigate(`${base}/vouchers/${x.id}`)} emptyMessage="No vouchers yet. Use Add vouchers."
+                                         footer={r.data?.reason ?? `${r.data?.vouchers.length ?? 0} vouchers`} />} />
+        <Route path="add" element={canAdd ? <>
+          <FilterBar>
+            <Text fz={13} c="dimmed">Approved produce vouchers for purchases at {s?.location ?? 'this location'} that are not on a schedule.</Text>
+            {sel.chosen.length > 0 && <Button size="compact-sm" color="navy.8" ml="auto" loading={add.isPending} onClick={() => add.mutate()}>
+              Add {sel.chosen.length} · {formatMoney(chosenValue)}</Button>}
+          </FilterBar>
+          <DataTable label="Vouchers that can be added" data={candidates.data ?? []} columns={candidateColumns} getRowId={(x) => String(x.id)} loading={candidates.isLoading}
+                     emptyMessage="No approved vouchers are waiting at this location." footer={`${candidates.data?.length ?? 0} vouchers · ${sel.chosen.length} selected`} />
+        </> : <Text c="dimmed" p="md">The schedule is no longer open.</Text>} />
+        <Route path="details" element={s ? <DetailList items={[
+          ['Schedule', s.code ?? '–', true], ['Buying location', s.location ?? '–'], ['Status', label(SCHEDULE_STATUS, s.status)], ['Approval', label(CONTROL, s.control)],
+          ['Created', `${formatDateTime(s.created)}${s.createdBy ? ` by ${s.createdBy}` : ''}`],
+          ['Authorised', s.authorisedBy ? `${s.authorisedBy}, ${formatDateTime(s.authorised)}` : '–'], ['Paid on', formatDate(s.disbursed)],
+          ['Vouchers', fmtCount(s.vouchers), true], ['Value', formatMoney(s.value), true],
+        ]} /> : null} />
+      </Routes>
+    </Page>
   );
 }

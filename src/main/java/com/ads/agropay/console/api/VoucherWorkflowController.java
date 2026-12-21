@@ -77,13 +77,15 @@ public class VoucherWorkflowController {
                 else out.add("approve");
             }
             case "APPROVAL_GRANTED" -> {
-                if (!admin(user)) reason.append("Only an administrator can authorise payment.");
+                if (num(v.get("paymentScheduleId")) > 0) reason.append("This voucher is on a payment schedule; it is authorised and paid with the schedule.");
+                else if (!admin(user)) reason.append("Only an administrator can authorise payment.");
                 else if (me == creator) reason.append("You raised this voucher, so someone else must authorise it.");
                 else if (me == approver) reason.append("You approved this voucher, so someone else must authorise it.");
                 else out.add("authorise");
             }
             case "AUTHORIZATION_GRANTED" -> {
-                if (!admin(user)) reason.append("Only an administrator can record the payment.");
+                if (num(v.get("paymentScheduleId")) > 0) reason.append("This voucher is on a payment schedule; its payment is recorded on the schedule.");
+                else if (!admin(user)) reason.append("Only an administrator can record the payment.");
                 else if ("VOUCHER_PENDING_PAYMENT".equals(payment)) out.add("payment-sent");
                 else if ("PAYMENT_INITIATED".equals(payment)) out.add("payment-confirmed");
                 else reason.append("The voucher is in an unexpected state (" + payment + ").");

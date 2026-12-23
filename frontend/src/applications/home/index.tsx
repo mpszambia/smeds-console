@@ -6,9 +6,18 @@ import { Page, PageHeader } from '@/components/Page';
 import { findModule, sidebarSections, slugOf } from '@/shell/menuModel';
 import { reactApplicationFor } from '../registry';
 import classes from './Home.module.css';
+import { SchemeOpsHome } from '../schemes/Scoped';
+import { SCHEME_MODULES } from '@/shell/schemeScope';
 
 /** A module's Home: the applications the user's role opens in this module, grouped as in the side menu. */
 export function HomeApp() {
+  const { module: code } = useParams();
+  // Scheme Operations: Home is the list of schemes, then the chosen scheme's home.
+  if (code && SCHEME_MODULES.has(code)) return <SchemeOpsHome />;
+  return <ModuleHome />;
+}
+
+function ModuleHome() {
   const { module: code } = useParams();
   const menu = useMenu();
   const session = useSession();
@@ -22,7 +31,7 @@ export function HomeApp() {
       <Stack gap="lg" style={{ flex: '0 0 auto' }}>
         {sections.map((s, i) => (
           <Stack key={s.heading ?? i} gap={8}>
-            {s.heading && <Text fz={11} fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: '0.06em' }}>{s.heading}</Text>}
+            {s.heading && <Text fz={11} fw={800} tt="uppercase" className={classes.sectionHeading} style={{ letterSpacing: '0.06em' }}>{s.heading}</Text>}
             <SimpleGrid cols={{ base: 1, sm: 2, md: 3, xl: 4 }} spacing={12} verticalSpacing={12}>
               {s.applications.map((a) => {
                 const ported = !!module && !!reactApplicationFor(module.code, slugOf(a.name));

@@ -110,8 +110,9 @@ public class TerminalWriteController {
 
     // ------------------------------------------------------------------ settings
 
+    /** exclusive: a third-level option whose scope is RADIO, chosen one-of among its siblings. */
     public record Option(long settingId, long subConfigId, long tertiaryId, String name, String description, String code, boolean on,
-                         List<Option> children) {
+                         boolean exclusive, List<Option> children) {
     }
 
     public record Group(String type, List<Option> settings) {
@@ -122,12 +123,22 @@ public class TerminalWriteController {
         ApplicationAccess.require(request, APP);
         requireTerminal(id);
         Map<String, Object> p = Map.of("id", id);
-        List<Map<String, Object>> on = db.queryForList("SELECT settingId, COALESCE(subConfigId, 0) AS sub, COALESCE(tertiaryId, 0) AS ter " +
+        // How the design reads terminal_configurations_xref (as the legacy console did): one row per item switched on.
+        //   setting on      = any row for the setting (its own row has sub and tertiary -1);
+        //   sub-option on   = a row with that subConfigId;
+        //   tertiary on     = a row with that tertiaryId under that subConfigId.
+        List<Map<String, Object>> on = db.queryForList("SELECT settingId, COALESCE(subConfigId, -1) AS sub, COALESCE(tertiaryId, -1) AS ter " +
                 " FROM terminal_configurations_xref WHERE terminalId = :id", p);
-        java.util.Set<String> keys = new java.util.HashSet<>();
-        for (Map<String, Object> r : on) keys.add(num(r.get("settingId")) + ":" + num(r.get("sub")) + ":" + num(r.get("ter")));
+        java.util.Set<Long> settingsOn = new java.util.HashSet<>();
+        java.util.Set<String> subsOn = new java.util.HashSet<>(), tersOn = new java.util.HashSet<>();
+        for (Map<String, Object> r : on) {
+            long sid = num(r.get("settingId")), sub = num(r.get("sub")), ter = num(r.get("ter"));
+            settingsOn.add(sid);
+            if (sub > 0) subsOn.add(sid + ":" + sub);
+            if (sub > 0 && ter > 0) tersOn.add(sub + ":" + ter);
+        }
 
-        List<Map<String, Object>> tertiary = db.queryForList("SELECT tertiaryId, subConfigId, TRIM(configName) AS n, TRIM(configDescription) AS d, configCode " +
+        List<Map<String, Object>> tertiary = db.queryForList("SELECT tertiaryId, subConfigId, TRIM(configName) AS n, TRIM(configDescription) AS d, configCode, configurationScope AS scope " +
                 " FROM terminal_tertiary_configurations WHERE active = 1 ORDER BY configName", Map.of());
         List<Map<String, Object>> subs = db.queryForList("SELECT subConfigId, parentSettingId, TRIM(configName) AS n, TRIM(configDescription) AS d, configCode " +
                 " FROM terminal_sub_configurations WHERE active = 1 ORDER BY configName", Map.of());
@@ -147,13 +158,13 @@ public class TerminalWriteController {
                     if (num(t.get("subConfigId")) != subId) continue;
                     long tid = num(t.get("tertiaryId"));
                     terOptions.add(new Option(sid, subId, tid, str(t.get("n")), str(t.get("d")), str(t.get("configCode")),
-                            keys.contains(sid + ":" + subId + ":" + tid), List.of()));
+                            tersOn.contains(subId + ":" + tid), "radio".equalsIgnoreCase(String.valueOf(t.get("scope")).trim()), List.of()));
                 }
                 subOptions.add(new Option(sid, subId, 0, str(sub.get("n")), str(sub.get("d")), str(sub.get("configCode")),
-                        keys.contains(sid + ":" + subId + ":0"), terOptions));
+                        subsOn.contains(sid + ":" + subId), false, terOptions));
             }
             Option option = new Option(sid, 0, 0, str(s.get("n")), str(s.get("d")), str(s.get("configCode")),
-                    keys.contains(sid + ":0:0"), subOptions);
+                    settingsOn.contains(sid), false, subOptions);
             groups.computeIfAbsent(str(s.get("type")), k -> new Group(k, new ArrayList<>())).settings().add(option);
         }
         return new ArrayList<>(groups.values());
@@ -174,12 +185,23 @@ public class TerminalWriteController {
         Long exists = db.queryForObject("SELECT COUNT(*) FROM terminal_configurations WHERE settingId = :s", Map.of("s", settingId), Long.class);
         if (exists == null || exists == 0) throw new ApiErrors.ApiException(400, "No setting " + settingId);
         Object r;
+        if (on && ter > 0) {
+            // A RADIO (exclusive) option replaces whichever sibling was chosen under the same sub-option.
+            String scope = db.queryForList("SELECT configurationScope FROM terminal_tertiary_configurations WHERE tertiaryId = :t",
+                    Map.of("t", ter), String.class).stream().findFirst().orElse("");
+            if ("radio".equalsIgnoreCase(scope == null ? "" : scope.trim())) {
+                for (Long other : db.queryForList("SELECT tertiaryId FROM terminal_configurations_xref WHERE terminalId = :id AND subConfigId = :sub " +
+                        " AND tertiaryId > 0 AND tertiaryId <> :t", Map.of("id", id, "sub", sub, "t", ter), Long.class)) {
+                    WriteController.platformCall("DELETE", "/resources/terminal/tertiary-configuration", Map.of("terminalId", id, "tertiaryId", other, "subConfigId", sub), null);
+                }
+            }
+        }
         if (on) {
             Map<String, Object> json = new LinkedHashMap<>();
             json.put("terminalId", id);
             json.put("settingId", settingId);
-            json.put("subConfigId", sub);
-            json.put("tertiaryId", ter);
+            json.put("subConfigId", sub > 0 ? sub : -1);   // the design stores "none" as -1
+            json.put("tertiaryId", ter > 0 ? ter : -1);
             json.put("createdBy", me.getUserId());
             r = WriteController.platformCall("POST", "/resources/terminal/configuration", null, json);
         } else if (ter > 0) {
@@ -195,7 +217,7 @@ public class TerminalWriteController {
             throw new ApiErrors.ApiException(502, "The platform did not change the setting" + (message != null ? ": " + message : ""));
         }
         Long now = db.queryForObject("SELECT COUNT(*) FROM terminal_configurations_xref WHERE terminalId = :t AND settingId = :s " +
-                " AND COALESCE(subConfigId, 0) = :sub AND COALESCE(tertiaryId, 0) = :ter", Map.of("t", id, "s", settingId, "sub", sub, "ter", ter), Long.class);
+                " AND GREATEST(COALESCE(subConfigId, 0), 0) = :sub AND (:ter = 0 OR tertiaryId = :ter)", Map.of("t", id, "s", settingId, "sub", sub, "ter", ter), Long.class);
         return Map.of("on", now != null && now > 0);
     }
 }

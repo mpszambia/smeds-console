@@ -20,6 +20,7 @@ import {
 } from './api';
 import { genderLabel } from '@/applications/farmers/shared';
 import { ActiveChip, KindChips, useBase } from './shared';
+import { EnrolDialog } from './EnrolDialog';
 
 
 
@@ -75,7 +76,7 @@ export function RecordPage() {
 
       <Routes>
         <Route index element={d ? <Details d={d} /> : null} />
-        <Route path="farmers" element={<Farmers id={id} />} />
+        <Route path="farmers" element={<Farmers id={id} schemeName={d?.name} />} />
         <Route path="locations" element={<Locations id={id} />} />
         <Route path="inputs" element={<Inputs id={id} />} />
         <Route path="commodities" element={<Commodities id={id} />} />
@@ -112,7 +113,7 @@ function Details({ d }: { d: SchemeRecord }) {
 
 const farmerCol = createColumnHelper<SchemeFarmer>();
 
-function Farmers({ id }: { id: number }) {
+export function Farmers({ id, schemeName }: { id: number; schemeName?: string }) {
   const [typed, setTyped] = useState('');
   const [search] = useDebouncedValue(typed, 350);
   const [page, setPage] = useState(0);
@@ -145,9 +146,7 @@ function Farmers({ id }: { id: number }) {
         <TextInput value={typed} onChange={(e) => { setTyped(e.currentTarget.value); setPage(0); }} placeholder="Name or NRC"
                    leftSection={<IconSearch size={15} />} w={260} aria-label="Search the scheme's beneficiaries" />
         <Group gap={8} ml="auto">
-          <FormDialog mode="create" title="Enrol a beneficiary" path={`/schemes/${id}/farmers`} submitLabel="Enrol"
-                      fields={[{ name: 'nrc', label: 'Beneficiary NRC', required: true, placeholder: '123456/12/1' }]}
-                      trigger={(open) => <Button size="compact-sm" color="navy.8" onClick={open}>Enrol beneficiary</Button>} />
+          <EnrolDialog schemeId={id} schemeName={schemeName} onEnrolled={(name) => setNote(`${name} is now on this scheme.`)} />
           <FormDialog mode="create" title="Enrol a district's beneficiaries" path={`/schemes/${id}/farmers/district`} submitLabel="Enrol all"
                       fields={[{ name: 'districtId', label: 'District', kind: 'select', options: 'districts', required: true,
                                  description: 'Every beneficiary registered in the district who is not yet on the scheme. Runs in the background.' }]}
@@ -189,7 +188,7 @@ function Locations({ id }: { id: number }) {
 
 const inputCol = createColumnHelper<SchemeInput>();
 
-function Inputs({ id }: { id: number }) {
+export function Inputs({ id }: { id: number }) {
   const q = useInputs(id);
   const toggle = useAction();
   const columns = useMemo(() => [
@@ -224,7 +223,7 @@ function Inputs({ id }: { id: number }) {
 
 const commodityCol = createColumnHelper<SchemeCommodity>();
 
-function Commodities({ id }: { id: number }) {
+export function Commodities({ id }: { id: number }) {
   const q = useCommodities(id);
   const toggle = useAction();
   const columns = useMemo(() => [
@@ -288,7 +287,7 @@ function useAction() {
 const participantCol = createColumnHelper<Participant>();
 
 /** Contracts taking part in the scheme, and the owner's other contracts that can be added. */
-function Participants({ id }: { id: number }) {
+export function Participants({ id }: { id: number }) {
   const q = useParticipants(id);
   const act = useAction();
   const contracts = useAppPath('contracts', useParams().module);

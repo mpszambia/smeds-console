@@ -142,6 +142,38 @@ public class SchemeWriteController {
 
     // ---------- farmers ----------
 
+    /** What the console shows before enrolling: the beneficiary found by NRC and the schemes they are already on. */
+    public record Candidate(long farmerId, String name, String nrc, String gender, String phone, String town, String district,
+                            LocalDateTime registered, boolean active, boolean verified, long cards, boolean onScheme, List<String> schemes) {
+    }
+
+    @GetMapping("/schemes/{id}/farmers/lookup")
+    public Candidate lookup(HttpServletRequest request, @PathVariable long id, @org.springframework.web.bind.annotation.RequestParam String nrc) {
+        ApplicationAccess.require(request, APP);
+        String n = nrc == null ? "" : nrc.trim();
+        if (n.isEmpty()) throw new ApiErrors.ApiException(400, "Give the beneficiary's NRC");
+        List<Candidate> found = db.query(
+                "SELECT b.beneficiaryId, TRIM(CONCAT_WS(' ', b.firstName, b.lastName)) AS name, b.nrc, " +
+                "  (CASE LOWER(TRIM(b.gender)) WHEN 'f' THEN 'Female' WHEN 'female' THEN 'Female' WHEN 'm' THEN 'Male' WHEN 'male' THEN 'Male' ELSE NULLIF(TRIM(b.gender), '') END) AS gender, " +
+                "  (SELECT m.phoneNumber FROM beneficiary_mobile_numbers m WHERE m.beneficiaryId = b.beneficiaryId ORDER BY m.isPrimary DESC, m.active DESC, m.phoneNumberId LIMIT 1) AS phone, " +
+                "  TRIM(t.townName) AS town, TRIM(d.districtName) AS district, COALESCE(b.registrationDate, b.creationTime) AS registered, b.active, " +
+                "  " + FarmerController.VERIFIED + " AS verified, " +
+                "  (SELECT COUNT(*) FROM beneficiary_cards c WHERE c.beneficiaryId = b.beneficiaryId) AS cards, " +
+                "  EXISTS (SELECT 1 FROM scheme_farmers sf WHERE sf.schemeId = :s AND sf.farmerId = b.beneficiaryId) AS onScheme " +
+                " FROM beneficiaries b LEFT JOIN towns t ON t.townId = b.town LEFT JOIN districts d ON d.districtId = t.districtId " +
+                " WHERE TRIM(b.nrc) = :n LIMIT 1",
+                new MapSqlParameterSource("n", n).addValue("s", id),
+                (rs, i) -> new Candidate(rs.getLong("beneficiaryId"), rs.getString("name"), rs.getString("nrc"), rs.getString("gender"),
+                        rs.getString("phone"), rs.getString("town"), rs.getString("district"), time(rs.getObject("registered")),
+                        rs.getBoolean("active"), rs.getBoolean("verified"), rs.getLong("cards"), rs.getBoolean("onScheme"), List.of()));
+        if (found.isEmpty()) throw new ApiErrors.ApiException(404, "No beneficiary is registered with NRC " + n);
+        Candidate c = found.get(0);
+        List<String> schemes = db.queryForList("SELECT TRIM(sc.schemeName) FROM scheme_farmers sf JOIN schemes sc ON sc.schemeId = sf.schemeId " +
+                " WHERE sf.farmerId = :f ORDER BY sc.schemeName", Map.of("f", c.farmerId()), String.class);
+        return new Candidate(c.farmerId(), c.name(), c.nrc(), c.gender(), c.phone(), c.town(), c.district(), c.registered(),
+                c.active(), c.verified(), c.cards(), c.onScheme(), schemes);
+    }
+
     @PostMapping("/schemes/{id}/farmers")
     public Map<String, Object> enrol(HttpServletRequest request, @PathVariable long id, @RequestBody Map<String, Object> body) {
         User user = ApplicationAccess.require(request, APP);

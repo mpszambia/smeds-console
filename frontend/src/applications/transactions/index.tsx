@@ -10,6 +10,7 @@ import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
 import { formatDate, formatDateTime, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
+import { useSchemeScope } from '@/shell/schemeScope';
 import { AppLink, AppViews, fmtCount, fmtNumber, pager, query, subText, useBase, useGet, useLinks, useListState, type Page as Paged } from '../common';
 
 /** Transactions (Input Supply): retail sales at outlets. Addresses: (none) dashboard · list · <id> sale and its line items. */
@@ -38,9 +39,16 @@ interface Summary {
   byStatus: Stage[]; byOutletOrganization: Stage[]; byMonth: { month: string; value: number }[]; options: { saleType: string[]; status: string[] };
 }
 
+/** In Scheme Operations, the current scheme's sales only (Dec 2026). */
+function useSchemeFilter() {
+  const scope = useSchemeScope();
+  return scope.scoped ? scope.schemeId : undefined;
+}
+
 function Dashboard() {
   const base = useBase();
-  const s = useGet<Summary>('/transactions/summary');
+  const scheme = useSchemeFilter();
+  const s = useGet<Summary>(`/transactions/summary${scheme ? `?scheme=${scheme}` : ''}`);
   const d = s.data;
   return (
     <Page>
@@ -82,8 +90,9 @@ function List() {
   const navigate = useNavigate();
   const base = useBase();
   const links = useLinks();
-  const summary = useGet<Summary>('/transactions/summary');
-  const list = useGet<Paged<Row>>(`/transactions?${query({ search, ...values, offset: page * 100, limit: 100 })}`);
+  const scheme = useSchemeFilter();
+  const summary = useGet<Summary>(`/transactions/summary${scheme ? `?scheme=${scheme}` : ''}`);
+  const list = useGet<Paged<Row>>(`/transactions?${query({ search, ...values, scheme: scheme ? String(scheme) : undefined, offset: page * 100, limit: 100 })}`);
   const columns = useMemo(() => [
     col.accessor('time', { header: 'Date', meta: { width: '11%', nowrap: true }, cell: (c) => <span title={formatDateTime(c.getValue())}>{formatDate(c.getValue())}</span> }),
     col.accessor((r) => r.receipt || String(r.id), {

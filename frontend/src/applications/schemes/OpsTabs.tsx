@@ -214,14 +214,14 @@ export function Credit({ id }: { id: number }) {
     creditCol.accessor('amount', { header: 'Amount (K)', meta: { width: '11%', align: 'right', mono: true }, cell: (c) => formatMoney(c.getValue(), false) }),
     creditCol.accessor((x) => (x.runId ? `Run ${x.runId}` : 'Single credit'), { id: 'source', header: 'From', meta: { width: '11%' } }),
     creditCol.accessor('created', { header: 'Credited', meta: { width: '11%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
-    creditCol.accessor((x) => (x.disbursed ? `Spent ${formatDate(x.disbursedOn)}${x.disbursedAt ? ` at ${x.disbursedAt}` : ''}` : x.active ? 'Available' : 'Switched off'), {
+    creditCol.accessor((x) => (x.disbursed ? `Collected onto card ${formatDate(x.disbursedOn)}${x.disbursedAt ? ` at ${x.disbursedAt}` : ''}` : x.active ? 'Available' : 'On hold'), {
       id: 'state', header: 'Status', meta: { width: '21%' },
       cell: (c) => <StatusChip label={c.getValue()} tone={c.row.original.disbursed ? 'neutral' : c.row.original.active ? 'good' : 'bad'} /> }),
     creditCol.display({ id: 'act', header: '', meta: { width: '12%', align: 'right' }, cell: (c) => (
       c.row.original.disbursed ? null :
         <Button size="compact-xs" variant="subtle" color={c.row.original.active ? 'red' : 'green'} loading={call.isPending}
                 onClick={() => call.mutate({ method: 'put', path: `/schemes/${id}/credit/cards/${c.row.original.id}`, body: { active: !c.row.original.active } })}>
-          {c.row.original.active ? 'Switch off' : 'Switch on'}
+          {c.row.original.active ? 'Put on hold' : 'Release'}
         </Button>) }),
   ], [id, call]);
   return (
@@ -267,7 +267,7 @@ export function SchemeDashboardTab({ id }: { id: number }) {
           <Figure label="Holding a card" value={d ? d.withCards.toLocaleString('en-GB') : '…'} />
           <Figure label="Inputs collected" value={d ? (d.allocated > 0 ? `${pct(d.collected, d.allocated)} of allocation` : '–') : '…'} />
           <Figure label="Card credit" value={d ? formatMoneyShort(d.cardCreditValue) : '…'} mono />
-          <Figure label="Credit spent" value={d ? formatMoneyShort(d.cardCreditSpent) : '…'} mono />
+          <Figure label="Credit collected onto cards" value={d ? formatMoneyShort(d.cardCreditSpent) : '…'} mono />
         </Group>
       </Paper>
       <SimpleGrid cols={{ base: 1, md: 2 }}>

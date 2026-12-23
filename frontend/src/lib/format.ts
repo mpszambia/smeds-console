@@ -26,6 +26,11 @@ export function formatDateTime(value: string | number | Date | null | undefined)
   return value ? dayjs(value).format('D MMM YYYY, HH:mm') : '–';
 }
 
+/** 23 Dec 2026, 21:32:07 — for times where the seconds matter, such as a terminal's last sync. */
+export function formatDateTimeSeconds(value: string | number | Date | null | undefined): string {
+  return value ? dayjs(value).format('D MMM YYYY, HH:mm:ss') : '–';
+}
+
 /** 1,250 MT / 40 bags — quantities always carry their unit. */
 export function formatQuantity(value: number | null | undefined, unit: string): string {
   if (value === null || value === undefined) return '–';

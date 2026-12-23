@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Group, Modal, Paper, Select, SimpleGrid, Stack, Switch, Text, TextInput } from '@mantine/core';
+import { Alert, Box, Button, Group, Modal, Paper, Radio, Select, SimpleGrid, Stack, Switch, Text, TextInput } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -89,8 +89,10 @@ export function TerminalActions({ id, active, organizationId, locationId }: { id
   );
 }
 
-interface Option { settingId: number; subConfigId: number; tertiaryId: number; name?: string; description?: string; code?: string; on: boolean; children: Option[] }
+interface Option { settingId: number; subConfigId: number; tertiaryId: number; name?: string; description?: string; code?: string; on: boolean; exclusive?: boolean; children: Option[] }
 interface Group_ { type: string; settings: Option[] }
+
+const countRows = (options: Option[]): number => options.reduce((n, o) => n + 1 + countRows(o.children), 0);
 
 /** Settings by type; sub-settings indented under their setting. */
 export function SettingsEditor({ id }: { id: number }) {
@@ -102,8 +104,11 @@ export function SettingsEditor({ id }: { id: number }) {
   });
   const row = (o: Option, depth: number) => (
     <Box key={`${o.settingId}:${o.subConfigId}:${o.tertiaryId}`} pl={depth * 22}>
-      <Switch size="sm" my={4} checked={o.on} disabled={toggle.isPending} label={o.name ?? o.code ?? '–'} description={o.description || undefined}
-              onChange={(e) => toggle.mutate({ ...o, want: e.currentTarget.checked })} />
+      {o.exclusive
+        ? <Radio size="sm" my={4} checked={o.on} disabled={toggle.isPending} label={o.name ?? o.code ?? '–'} description={o.description || undefined}
+                 onChange={() => { if (!o.on) toggle.mutate({ ...o, want: true }); }} />
+        : <Switch size="sm" my={4} checked={o.on} disabled={toggle.isPending} label={o.name ?? o.code ?? '–'} description={o.description || undefined}
+                  onChange={(e) => toggle.mutate({ ...o, want: e.currentTarget.checked })} />}
       {o.children.map((c) => row(c, depth + 1))}
     </Box>
   );
@@ -112,12 +117,21 @@ export function SettingsEditor({ id }: { id: number }) {
     <Stack gap="sm" mt="xs" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
       <ErrorLine error={toggle.error} />
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 3, xl: 4 }} spacing="sm" verticalSpacing="sm">
-        {(q.data ?? []).map((g) => (
-          <Paper key={g.type} withBorder p="sm" radius="sm">
-            <Text fw={600} fz={14} mb={4}>{g.type}</Text>
-            {g.settings.map((s) => row(s, 0))}
-          </Paper>
-        ))}
+        {(q.data ?? []).map((g) => {
+          // Large groups (e.g. Location Services, with sub-options) span the full width and lay their
+          // settings out side by side, so the page reads across instead of scrolling down.
+          const wide = countRows(g.settings) > 8;
+          return (
+            <Paper key={g.type} withBorder p="sm" radius="sm" style={wide ? { gridColumn: '1 / -1' } : undefined}>
+              <Text fw={600} fz={14} mb={4}>{g.type}</Text>
+              {wide
+                ? <SimpleGrid cols={{ base: 1, sm: 2, lg: 3, xl: 4 }} spacing="lg" verticalSpacing="xs">
+                    {g.settings.map((s) => <div key={s.settingId}>{row(s, 0)}</div>)}
+                  </SimpleGrid>
+                : g.settings.map((s) => row(s, 0))}
+            </Paper>
+          );
+        })}
       </SimpleGrid>
       {q.isLoading && <Text c="dimmed" fz={13}>Loading…</Text>}
       {!q.isLoading && (q.data ?? []).length === 0 && <Text c="dimmed" fz={13}>No terminal settings are defined.</Text>}

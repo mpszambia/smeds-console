@@ -229,8 +229,8 @@
         </div>
 
         <div class="copyright-text">
-            <p>Version ${version} &bull; ${hostName} (${ipAddress})</p>
-            <p style="margin-top: 0.5rem;">Copyright &copy; 2012 - <fmt:formatDate value="${now}" pattern="yyyy"/> Agility Dataflow Systems Ltd.</p>
+            <p>Version ${version}</p>
+            <p style="margin-top: 0.5rem;">Copyright &copy; 2012 - <fmt:formatDate value="${now}" pattern="yyyy"/> Mobile Payment Solutions Ltd.</p>
         </div>
     </div>
 

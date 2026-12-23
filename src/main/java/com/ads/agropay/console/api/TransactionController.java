@@ -87,6 +87,7 @@ public class TransactionController {
                           @RequestParam(required = false) String saleType,
                           @RequestParam(required = false) String status,
                           @RequestParam(required = false) Long organization,
+                          @RequestParam(required = false) Long scheme,
                           @RequestParam(defaultValue = "0") int offset,
                           @RequestParam(defaultValue = "100") int limit) {
         User user = ApplicationAccess.require(request, APP);
@@ -111,6 +112,11 @@ public class TransactionController {
             where.append(" AND l.parentOrganizationId = :organization ");
             p.addValue("organization", organization);
         }
+        if (scheme != null) {
+            // Scheme Operations shows one scheme's sales (Dec 2026).
+            where.append(" AND rt.schemeId = :scheme ");
+            p.addValue("scheme", scheme);
+        }
         Long total = db.queryForObject("SELECT COUNT(*)" + FROM + where, p, Long.class);
         List<Row> rows = db.query(COLUMNS + FROM + where + " ORDER BY rt.transactionId DESC LIMIT :limit OFFSET :offset", p, (rs, i) -> row(rs));
         return new Page<>(total == null ? 0 : total, safeOffset, safeLimit, rows);
@@ -128,10 +134,14 @@ public class TransactionController {
     }
 
     @GetMapping("/summary")
-    public Summary summary(HttpServletRequest request) {
+    public Summary summary(HttpServletRequest request, @RequestParam(required = false) Long scheme) {
         User user = ApplicationAccess.require(request, APP);
         MapSqlParameterSource p = new MapSqlParameterSource();
         String scope = scope(user, p);
+        if (scheme != null) {
+            scope = "(" + scope + ") AND rt.schemeId = :scheme";
+            p.addValue("scheme", scheme);
+        }
         Map<String, Object> c = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(rt.transactionTotal), 0) AS v, COUNT(DISTINCT NULLIF(rt.payeeId, 0)) AS f, " +
                 " COUNT(DISTINCT rt.locationId) AS outlets, COALESCE(SUM(IF(YEAR(" + SALE_TIME + ") = YEAR(CURDATE()), rt.transactionTotal, 0)), 0) AS y, " +
                 " MAX(" + SALE_TIME + ") AS last" + FROM + " WHERE " + scope, p);

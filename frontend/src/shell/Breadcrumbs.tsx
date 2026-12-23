@@ -3,6 +3,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { Link, useLocation } from 'react-router-dom';
 import type { MenuModule } from '@/api/menu';
 import { humanize } from '@/lib/format';
+import { useScheme } from '@/applications/schemes/api';
+import { forgetScheme, useSchemeScope, withScheme } from './schemeScope';
 import { findApplication, homeApplication, slugOf } from './menuModel';
 import classes from './Shell.module.css';
 
@@ -35,14 +37,20 @@ export function Breadcrumbs({ module }: { module: MenuModule }) {
   const app = findApplication(module, parts[1]);
   const home = homeApplication(module);
   const homePath = `/${module.code}/${slugOf(home.name)}`;
-  const crumbs: { label: string; to: string }[] = [{ label: 'Home', to: homePath }];
+  // Scheme Operations: Home (the schemes) › the scheme › application › …
+  const scope = useSchemeScope(module.code);
+  const onSchemeList = scope.scoped && !scope.inUrl && (!app || app.id === home.id);
+  const schemeId = onSchemeList ? undefined : scope.schemeId;
+  const scheme = useScheme(schemeId);
+  const crumbs: { label: string; to: string; leave?: boolean }[] = [{ label: 'Home', to: homePath, leave: scope.scoped }];
+  if (schemeId) crumbs.push({ label: scheme.data?.name ?? 'Scheme', to: withScheme(homePath, schemeId) });
   if (app && app.id !== home.id) {
     let path = `/${module.code}/${parts[1]}`;
-    crumbs.push({ label: app.name, to: path });
+    crumbs.push({ label: app.name, to: withScheme(path, schemeId) });
     for (const seg of parts.slice(2)) {
       path += `/${seg}`;
       const label = /^\d+$/.test(seg) ? titles[path] ?? `#${seg}` : VIEW_LABELS[seg] ?? humanize(seg.replace(/-/g, '_'));
-      crumbs.push({ label, to: path });
+      crumbs.push({ label, to: withScheme(path, schemeId) });
     }
   }
   return (
@@ -52,7 +60,7 @@ export function Breadcrumbs({ module }: { module: MenuModule }) {
           {i > 0 && <Text span c="dimmed" mx={6}>›</Text>}
           {i === crumbs.length - 1
             ? <Text span fw={600} c="dark.8">{c.label}</Text>
-            : <Anchor component={Link} to={c.to} c="dimmed" underline="hover">{c.label}</Anchor>}
+            : <Anchor component={Link} to={c.to} c="dimmed" underline="hover" onClick={c.leave ? () => forgetScheme(module.code) : undefined}>{c.label}</Anchor>}
         </span>
       ))}
     </nav>

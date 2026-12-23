@@ -10,7 +10,7 @@ import { LazyMap } from '@/components/LazyMap';
 import { FilterBar, Page, PageHeader } from '@/components/Page';
 import { DetailList, Figure, RecordHeader, RecordTabs } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
-import { formatDate, formatDateTime, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
+import { formatDate, formatDateTime, formatDateTimeSeconds, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
 import {
   ActiveChip, AppLink, AppViews, fmtCount, fmtNumber, pager, query, subText, useBase, useGet, useLinks, useListState, usePaged,
   type Count, type MonthCount, type Page as Paged,
@@ -111,7 +111,7 @@ function List() {
       cell: (c) => <div style={{ minWidth: 0 }}>{c.getValue()}<div style={subText}>{c.row.original.locationOrganization ?? c.row.original.owner ?? ''}</div></div>,
     }),
     col.accessor((t) => t.appVersion ?? '–', { id: 'version', header: 'App', meta: { width: '9%', mono: true } }),
-    col.accessor('lastSynchronized', { header: 'Last sync', meta: { width: '14%', nowrap: true }, cell: (c) => formatDate(c.getValue()) }),
+    col.accessor('lastSynchronized', { header: 'Last sync', meta: { width: '16%', nowrap: true }, cell: (c) => formatDateTimeSeconds(c.getValue()) }),
     col.accessor('sales', { header: 'Sales', meta: { width: '9%', align: 'right' }, cell: (c) => fmtCount(c.getValue()) }),
     col.accessor('purchases', { header: 'Purchases', meta: { width: '11%', align: 'right' }, cell: (c) => fmtCount(c.getValue()) }),
   ], []);
@@ -161,7 +161,7 @@ function QuickView({ id, onClose }: { id: number; onClose: () => void }) {
             <Figure label="Sales" value={fmtCount(t.sales)} />
             <Figure label="Purchases" value={fmtCount(t.purchases)} />
           </div>
-          <Text fz={13}><Text span c="dimmed">Last sync </Text>{formatDateTime(t.lastSynchronized)}</Text>
+          <Text fz={13}><Text span c="dimmed">Last sync </Text>{formatDateTimeSeconds(t.lastSynchronized)}</Text>
           <Text fz={13}><Text span c="dimmed">App </Text>{t.appVersion ?? '–'} · <Text span c="dimmed">SIM </Text>{t.simNumber ?? '–'}</Text>
           <Button component={Link} to={`${base}/${id}`} color="navy.8" fullWidth>Open record</Button>
         </Stack>
@@ -187,7 +187,7 @@ function Record() {
         facts={t && <>Deployed at <AppLink base={links.locations} id={t.locationId}>{t.location ?? '–'}</AppLink> ·{' '}
           <AppLink base={links.organizations} id={t.locationOrganizationId ?? t.ownerId}>{t.locationOrganization ?? t.owner ?? '–'}</AppLink></>}
         figures={<>
-          <Figure label="Last sync" value={t ? formatDate(t.lastSynchronized) : '…'} />
+          <Figure label="Last sync" value={t ? formatDateTimeSeconds(t.lastSynchronized) : '…'} />
           <Figure label="Sales" value={t ? fmtCount(t.sales) : '…'} />
           <Figure label="Sold" value={t ? formatMoneyShort(t.valueSold) : '…'} mono />
           <Figure label="Produce bought" value={t ? formatMoneyShort(t.valueBought) : '…'} mono />
@@ -202,7 +202,7 @@ function Record() {
               ['Terminal code', t.code || '–', true], ['IMEI', t.imei || '–', true], ['SIM number', t.simNumber || '–', true],
               ['SIM serial', d.simSerial || '–', true], ['Network', t.carrier || '–'], ['App version', t.appVersion || '–', true],
               ['Bluetooth address', d.bluetoothAddress || '–', true], ['Synchronisation', t.synchronize ? 'On' : 'Off'],
-              ['Last synchronised', formatDateTime(t.lastSynchronized)], ['Refresh rate', d.refreshRate ? `${d.refreshRate}` : '–'],
+              ['Last synchronised', formatDateTimeSeconds(t.lastSynchronized)], ['Refresh rate', d.refreshRate ? `${d.refreshRate}` : '–'],
               ['Download interval', d.downloadInterval ? `${d.downloadInterval}` : '–'], ['Registered', formatDate(t.created)],
               ['Status', t.active ? 'Active' : 'Inactive'],
             ]} />

@@ -241,7 +241,7 @@ public class SchemeOpsController {
                 (rs, i) -> new CardCredit(rs.getLong("creditId"), positive(rs.getObject("disbursementId")), rs.getLong("beneficiaryId"),
                         rs.getString("farmer"), rs.getString("NRC"), dec(rs.getObject("amount")), str(rs.getObject("creditType")),
                         bool(rs.getObject("disbursed")), time(rs.getObject("disbursalTime")), rs.getString("locationName"),
-                        rs.getObject("active") == null || bool(rs.getObject("active")), time(rs.getObject("creationTime"))));
+                        bool(rs.getObject("active")) /* empty = not offered at a POS, as the POS reads it */, time(rs.getObject("creationTime"))));
         return new Credit(runs, credits, num(totals.get("n")), dec(totals.get("v")));
     }
 
@@ -259,9 +259,13 @@ public class SchemeOpsController {
         Long onScheme = db.queryForObject("SELECT COUNT(*) FROM scheme_farmers sf JOIN beneficiaries b ON b.beneficiaryId = sf.farmerId " +
                 " WHERE sf.schemeId = :id AND b.NRC = :nrc", new MapSqlParameterSource("id", id).addValue("nrc", nrc), Long.class);
         if (onScheme == null || onScheme == 0) throw new ApiErrors.ApiException(400, "No beneficiary with NRC " + nrc + " is on this scheme");
-        Long card = db.queryForObject("SELECT COUNT(*) FROM beneficiary_cards bc JOIN beneficiaries b ON b.beneficiaryId = bc.beneficiaryId WHERE b.NRC = :nrc",
+        // A card can exist without a beneficiary_cards row (cards issued before card records were kept, or not yet
+        // uploaded from the POS). Accept any sign a card was issued: a card record, the cardIssued flag, or fingerprints
+        // captured at card issue. The credit itself is collected onto the card at a POS.
+        Long card = db.queryForObject("SELECT COUNT(*) FROM beneficiaries b WHERE b.NRC = :nrc AND " + FarmerController.VERIFIED,
                 Map.of("nrc", nrc), Long.class);
-        if (card == null || card == 0) throw new ApiErrors.ApiException(400, "That beneficiary has no card to credit; a card is issued at a POS");
+        if (card == null || card == 0) throw new ApiErrors.ApiException(400,
+                "There is no record of a card for NRC " + nrc + " (no card record, card-issued flag or fingerprints). A card is issued at a POS.");
         Map<String, Object> form = new LinkedHashMap<>();
         form.put("nrc", nrc);
         form.put("schemeId", id);
@@ -347,6 +351,59 @@ public class SchemeOpsController {
                 (rs, i) -> new Count(rs.getString("k"), rs.getLong("n"), rs.getBigDecimal("v")));
         return new Dashboard(farmers, withCards, verified, byDistrict, byYear, byStatus, num(alloc.get("n")), dec(alloc.get("q")), dec(alloc.get("c")),
                 num(cc.get("n")), dec(cc.get("v")), dec(cc.get("s")), purchases, sales);
+    }
+
+    // ---------- retailers (Scheme Operations > SME Retailers) ----------
+
+    /**
+     * Retailers connected to the scheme: SME retailers with an outlet among the scheme's locations, and any organisation
+     * whose outlets have sold under the scheme, each marked with which applies.
+     */
+    public record Retailer(long id, String name, String type, String schemeLocations, boolean atSchemeLocation, boolean soldOnScheme,
+                           long sales, BigDecimal value, LocalDateTime lastSale) {
+    }
+
+    @GetMapping("/schemes/{id}/retailers")
+    public List<Retailer> retailers(HttpServletRequest request, @PathVariable long id) {
+        visible(request, id);
+        String atScheme = " FROM scheme_locations sl JOIN locations l ON l.locationId = sl.locationId " +
+                " WHERE sl.schemeId = :id AND (sl.active = 1 OR sl.active IS NULL) AND l.parentOrganizationId = o.organizationId";
+        return db.query("SELECT o.organizationId, TRIM(o.organizationName) AS name, o.organizationType, " +
+                " (SELECT GROUP_CONCAT(DISTINCT TRIM(l.locationName) ORDER BY l.locationName SEPARATOR ', ')" + atScheme + ") AS locs, " +
+                " s.n, s.v, s.last FROM organizations o " +
+                " LEFT JOIN (SELECT l.parentOrganizationId AS org, COUNT(*) AS n, COALESCE(SUM(rt.transactionTotal), 0) AS v, MAX(" + Sql.SALE_TIME + ") AS last " +
+                "   FROM retail_transactions rt JOIN locations l ON l.locationId = rt.locationId WHERE rt.schemeId = :id GROUP BY l.parentOrganizationId) s " +
+                "   ON s.org = o.organizationId " +
+                " WHERE s.org IS NOT NULL OR (o.organizationType = 'AGRO_DEALER' AND EXISTS (SELECT 1" + atScheme + ")) " +
+                " ORDER BY COALESCE(s.v, 0) DESC, name", Map.of("id", id),
+                (rs, i) -> new Retailer(rs.getLong("organizationId"), rs.getString("name"), str(rs.getObject("organizationType")),
+                        rs.getString("locs"), rs.getString("locs") != null, rs.getObject("n") != null,
+                        rs.getObject("n") == null ? 0 : rs.getLong("n"), dec(rs.getObject("v")), time(rs.getObject("last"))));
+    }
+
+    // ---------- scheme account (Scheme Operations > Financials) ----------
+
+    /** The scheme's money as SMEDS records it. The bank's own balance comes with the core-banking link (Fineract). */
+    public record Account(Long accountId, BigDecimal capital, BigDecimal creditPerBeneficiary, long cardCredits, BigDecimal creditIssued,
+                          BigDecimal creditCollected, BigDecimal creditOutstanding, long contributions, BigDecimal contributed,
+                          long sales, BigDecimal salesValue) {
+    }
+
+    @GetMapping("/schemes/{id}/account")
+    public Account account(HttpServletRequest request, @PathVariable long id) {
+        visible(request, id);
+        MapSqlParameterSource p = new MapSqlParameterSource("id", id);
+        Map<String, Object> s = db.queryForMap("SELECT schemeAccountId, schemeCapital, creditAmount FROM schemes WHERE schemeId = :id", p);
+        Map<String, Object> cc = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS v, " +
+                " COALESCE(SUM(CASE WHEN disbursed = 1 THEN amount ELSE 0 END), 0) AS c FROM card_credits WHERE schemeId = :id", p);
+        Map<String, Object> co = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS v FROM scheme_loan_contributions WHERE schemeId = :id", p);
+        Map<String, Object> sa = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(transactionTotal), 0) AS v FROM retail_transactions WHERE schemeId = :id", p);
+        Object acc = s.get("schemeAccountId");
+        Long accountId = acc == null || num(acc) <= 0 ? null : num(acc);
+        BigDecimal issued = dec(cc.get("v"));
+        BigDecimal collected = dec(cc.get("c"));
+        return new Account(accountId, dec(s.get("schemeCapital")), dec(s.get("creditAmount")), num(cc.get("n")), issued, collected,
+                issued.subtract(collected), num(co.get("n")), dec(co.get("v")), num(sa.get("n")), dec(sa.get("v")));
     }
 
     private long n(String sql, MapSqlParameterSource p) {

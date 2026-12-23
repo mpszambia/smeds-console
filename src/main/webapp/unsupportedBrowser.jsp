@@ -46,7 +46,7 @@
 
 <div style="font-size:8pt; padding-bottom: 10px" align="center">Copyright &copy; <fmt:formatDate value="${now}"
                                                                                                  pattern="yyyy"/>
-    Agility Dataflow Systems Ltd. All Rights Reserved.
+    Mobile Payment Solutions Ltd. All Rights Reserved.
 </div>
 
 </body>

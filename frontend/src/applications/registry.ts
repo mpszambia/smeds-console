@@ -18,6 +18,7 @@ import { CreditApp } from './credit';
 import { SmeRetailersApp } from './sme-retailers';
 import { HomeApp } from './home';
 import { CardsApp } from './cards';
+import { SomBeneficiaries, SomCommodities, SomContracts, SomFinancials, SomInputs, SomRetailers } from './schemes/Scoped';
 
 /**
  * Applications already ported to React, keyed by "<application slug>" (all modules) or
@@ -49,8 +50,15 @@ export const reactApplications: Record<string, ComponentType> = {
   'ism/transactions': TransactionsApp,
   'ctm/logistics': LogisticsApp,
   'admin/logistics': LogisticsApp,
+  // Scheme Operations: each application shows the current scheme only (Dec 2026).
   'som/transactions': TransactionsApp,
-  'som/financials': FinanceApp,
+  'som/financials': SomFinancials,
+  'som/beneficiaries': SomBeneficiaries,
+  'som/farmers': SomBeneficiaries,
+  'som/inputs': SomInputs,
+  'som/commodities': SomCommodities,
+  'som/contracts': SomContracts,
+  'som/sme-retailers': SomRetailers,
   'fsm/credit': CreditApp,
   'fsm/finance': FinanceApp,
   'lsm/livestock': AssetsApp,

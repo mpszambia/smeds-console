@@ -1,0 +1,9 @@
+.tile { transition: background-color 120ms, border-color 120ms, box-shadow 120ms; border-left: 3px solid transparent !important; }
+.tile .title { color: #1B2B33; }
+.tile .desc { color: #6B7C85; }
+.tileLink:hover .tile, .tileLink:focus-visible .tile {
+  background: #001722; border-color: #001722 !important; border-left-color: #D40924 !important;
+  box-shadow: 0 4px 14px rgba(0, 23, 34, 0.25);
+}
+.tileLink:hover .title, .tileLink:focus-visible .title { color: #fff; }
+.tileLink:hover .desc, .tileLink:focus-visible .desc { color: #B9C7CE; }

@@ -5,6 +5,7 @@ import { useSession } from '@/api/session';
 import { Page, PageHeader } from '@/components/Page';
 import { findModule, sidebarSections, slugOf } from '@/shell/menuModel';
 import { reactApplicationFor } from '../registry';
+import classes from './Home.module.css';
 
 /** A module's Home: the applications the user's role opens in this module, grouped as in the side menu. */
 export function HomeApp() {
@@ -26,12 +27,10 @@ export function HomeApp() {
               {s.applications.map((a) => {
                 const ported = !!module && !!reactApplicationFor(module.code, slugOf(a.name));
                 return (
-                  <UnstyledButton key={a.id} component={Link} to={`/${module!.code}/${slugOf(a.name)}`}>
-                    <Paper withBorder p="sm" radius="md" h="100%" style={{ transition: 'border-color 120ms' }}
-                           onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#0B2530'; }}
-                           onMouseLeave={(e) => { e.currentTarget.style.borderColor = ''; }}>
-                      <Text fw={600} fz={14} c="dark.8">{a.name}{!ported && <Badge ml={8} size="xs" variant="light" color="gray">legacy</Badge>}</Text>
-                      {a.description && <Text fz={12.5} c="dimmed" mt={4} lineClamp={2}>{a.description}</Text>}
+                  <UnstyledButton key={a.id} component={Link} to={`/${module!.code}/${slugOf(a.name)}`} className={classes.tileLink}>
+                    <Paper withBorder p="sm" radius="md" h="100%" className={classes.tile}>
+                      <Text fw={600} fz={14} className={classes.title}>{a.name}{!ported && <Badge ml={8} size="xs" variant="light" color="gray">legacy</Badge>}</Text>
+                      {a.description && <Text fz={12.5} mt={4} lineClamp={2} className={classes.desc}>{a.description}</Text>}
                     </Paper>
                   </UnstyledButton>
                 );

@@ -1,10 +1,10 @@
-import { ActionIcon, Box, Menu, Text, UnstyledButton } from '@mantine/core';
+import { ActionIcon, Menu, Text, UnstyledButton } from '@mantine/core';
 import { spotlight } from '@mantine/spotlight';
-import { IconBell, IconChevronDown, IconExternalLink, IconLogout, IconSearch } from '@tabler/icons-react';
+import { IconBell, IconChevronDown, IconLogout, IconSearch } from '@tabler/icons-react';
 import { NavLink } from 'react-router-dom';
 import type { MenuModule } from '@/api/menu';
 import type { Session } from '@/api/session';
-import { BRAND_GRADIENT } from '@/theme/theme';
+import { BrandMark } from '@/components/BrandMark';
 import classes from './Shell.module.css';
 
 interface Props {
@@ -23,7 +23,7 @@ export function TopBar({ modules, session }: Props) {
   return (
     <header className={classes.topBar}>
       <NavLink to="/" className={classes.brand} aria-label="SMEDS home">
-        <Box className={classes.logo} style={{ background: BRAND_GRADIENT }} aria-hidden />
+        <BrandMark size={28} />
         <Text fw={700} fz={15} c="white" lts={0.3}>SMEDS</Text>
       </NavLink>
 
@@ -59,9 +59,6 @@ export function TopBar({ modules, session }: Props) {
             {session?.roleName}
             {session?.organizationName ? ` · ${session.organizationName}` : ''}
           </Menu.Label>
-          <Menu.Item leftSection={<IconExternalLink size={15} />} component="a" href="/restricted/application.jsp">
-            Open the legacy console
-          </Menu.Item>
           <Menu.Divider />
           <Menu.Item leftSection={<IconLogout size={15} />} component="a" href="/endSession.jsp" color="smedsRed">
             Sign out

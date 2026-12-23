@@ -1,8 +1,8 @@
-import { Anchor, Badge, Box, Group, List, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Box, Group, List, Paper, Stack, Text, Title } from '@mantine/core';
 import { useSession } from '@/api/session';
 import { useMenu } from '@/api/menu';
 import { ApiError } from '@/api/client';
-import { BRAND_GRADIENT } from '@/theme/theme';
+import { BrandMark } from '@/components/BrandMark';
 
 /** Step 0.1 placeholder: proves the React build is served from the war and can reach the console. */
 export function SetupCheck() {
@@ -13,8 +13,8 @@ export function SetupCheck() {
 
   return (
     <Box style={{ minHeight: '100vh', background: '#F3F5F6' }}>
-      <Group h={48} px="lg" gap="sm" style={{ background: '#0B2530', color: '#fff' }}>
-        <Box w={26} h={26} style={{ borderRadius: 8, background: BRAND_GRADIENT }} aria-hidden />
+      <Group h={48} px="lg" gap="sm" style={{ background: '#001722', color: '#fff' }}>
+        <BrandMark size={26} />
         <Text fw={700} c="white">SMEDS</Text>
         <Text size="sm" c="navy.2">Console – React pages</Text>
       </Group>
@@ -51,7 +51,6 @@ export function SetupCheck() {
           </List>
         </Paper>
         <Text size="sm" c="dimmed">
-          The legacy console is still available at <Anchor href="/restricted/application.jsp">/restricted/application.jsp</Anchor>.
         </Text>
       </Stack>
     </Box>

@@ -57,8 +57,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
     <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
     <title>Login - ${applicationName}</title>
-    <link rel="shortcut icon" href="<c:url value="/images/icons/icon-image-rounded-transparent.ico"/>">
-    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/icon-image-rounded-transparent.ico"/>">
+    <link rel="icon" type="image/svg+xml" href="<c:url value="/images/icons/smeds-mark.svg"/>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,286 +70,49 @@
 
     <style>
         :root {
-            --color-background: oklch(19% .04 230);
-            --color-foreground: oklch(97% .005 230);
-            --color-card: oklch(23% .045 230);
-            --color-primary: oklch(55% .22 25);
-            --color-primary-foreground: oklch(98% 0 0);
-            --color-muted-foreground: oklch(65% .03 230);
-            --color-border: oklch(32% .05 230);
-            --color-input: oklch(28% .05 230);
-            --color-ring: oklch(55% .22 25);
+            --navy: #001722; --navy-2: #011C2A; --line: #123B4C; --red: #D40924; --red-dark: #B00820;
+            --orange: #F0A35E; --ink: #1B2A33; --muted: #4A5A63; --field: #DDE3E6; --color-input: #DDE3E6;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            border-color: var(--color-border);
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: var(--color-background);
-            background-image: radial-gradient(1200px circle at 20% -10%, rgba(212, 9, 36, 0.12), transparent 45%),
-                              radial-gradient(1000px circle at 90% 10%, rgba(0, 163, 170, 0.08), transparent 50%);
-            color: var(--color-foreground);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        .page {
-            width: 100%;
-            max-width: 28rem;
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
-
-        .login-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 3rem;
-            padding-top: 1rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .logo-icon {
-            position: relative;
-            display: inline-flex;
-            height: 2.25rem;
-            width: 2.25rem;
-            align-items: center;
-            justify-content: center;
-            border-radius: 0.75rem;
-            background: linear-gradient(135deg, #d40924, #d71e1e, #da2b16 25%, #de4000, #dd5800, #de6800);
-            box-shadow: 0 10px 15px -3px rgba(212, 9, 36, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .logo-icon svg {
-            height: 1.25rem;
-            width: 1.25rem;
-            color: rgb(249 250 251);
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1;
-        }
-
-        .logo-title {
-            font-size: 1rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-        }
-
-        .logo-subtitle {
-            font-size: 0.625rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--color-muted-foreground);
-        }
-
-        .login-card {
-            border-radius: 1rem;
-            border: 1px solid var(--color-border);
-            background-color: color-mix(in oklab, var(--color-card) 80%, transparent);
-            backdrop-filter: blur(12px);
-            padding: 2rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-        }
-
-        .login-icon-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .login-icon {
-            display: inline-flex;
-            height: 2.75rem;
-            width: 2.75rem;
-            align-items: center;
-            justify-content: center;
-            border-radius: 0.75rem;
-            background: linear-gradient(135deg, #d40924, #d71e1e, #da2b16 25%, #de4000, #dd5800, #de6800);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .login-icon svg {
-            height: 1.25rem;
-            width: 1.25rem;
-            color: rgb(249 250 251);
-            stroke-width: 2;
-            fill: none;
-            stroke: currentColor;
-        }
-
-        .login-title {
-            margin-top: 1rem;
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-        }
-
-        .login-subtitle {
-            margin-top: 0.5rem;
-            font-size: 0.875rem;
-            color: var(--color-muted-foreground);
-        }
-
-        .form-group {
-            margin-top: 2rem;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-control {
-            margin-top: 0.5rem;
-            display: block;
-            width: 100%;
-            border-radius: 0.375rem;
-            border: 1px solid var(--color-border);
-            background-color: color-mix(in oklab, var(--color-input) 40%, transparent);
-            padding: 0.625rem 0.75rem;
-            font-size: 0.875rem;
-            color: var(--color-foreground);
-            outline: none;
-            transition: all 0.15s;
-        }
-
-        .form-control::placeholder {
-            color: var(--color-muted-foreground);
-        }
-
-        .form-control:focus {
-            outline: none;
-            box-shadow: 0 0 0 2px var(--color-ring);
-        }
-
-        .error-message {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: rgb(239, 68, 68);
-            margin-top: 1rem;
-            padding: 0.75rem;
-            background-color: rgba(239, 68, 68, 0.1);
-            border-radius: 0.375rem;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-        }
-
-        .info-message {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: rgb(59, 130, 246);
-            margin-top: 1rem;
-            padding: 0.75rem;
-            background-color: rgba(59, 130, 246, 0.1);
-            border-radius: 0.375rem;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-        }
-
-        .btn-login {
-            margin-top: 1rem;
-            display: inline-flex;
-            width: 100%;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            border-radius: 0.375rem;
-            background: linear-gradient(135deg, #d40924, #d71e1e, #da2b16 25%, #de4000, #dd5800, #de6800);
-            padding: 0.625rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--color-primary-foreground);
-            border: none;
-            cursor: pointer;
-            transition: opacity 0.15s;
-        }
-
-        .btn-login:hover {
-            opacity: 0.9;
-        }
-
-        .btn-login:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .form-check {
-            display: flex;
-            align-items: center;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .form-check-input {
-            width: 1rem;
-            height: 1rem;
-            margin-right: 0.5rem;
-            cursor: pointer;
-        }
-
-        .form-check-label {
-            font-size: 0.875rem;
-            color: var(--color-muted-foreground);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .login-footer {
-            margin-top: 2rem;
-            text-align: center;
-            font-size: 0.6875rem;
-            color: var(--color-muted-foreground);
-        }
-
-        .login-footer a {
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            color: inherit;
-        }
-
-        .login-footer a:hover {
-            color: var(--color-foreground);
-        }
-
-        .copyright-text {
-            margin-top: 1.5rem;
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--color-muted-foreground);
-        }
-
-        @media (max-width: 768px) {
-            .login-card {
-                padding: 1.5rem;
-            }
-
-            .login-title {
-                font-size: 1.25rem;
-            }
-        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--navy); color: var(--ink); -webkit-font-smoothing: antialiased; }
+        .page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        .login-header { width: 100%; border-bottom: 1px solid #0C2C3A; }
+        .login-header-inner { max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; gap: 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+        .logo-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--red); display: flex; align-items: center; justify-content: center; }
+        .logo-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .logo-title { font-weight: 800; font-size: 18px; letter-spacing: 0.02em; color: #fff; }
+        .logo-subtitle { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9CAD3; }
+        .back-home { margin-left: auto; color: #DCE6EB; font-size: 14px; font-weight: 600; text-decoration: none; }
+        .back-home:hover { color: var(--orange); }
+        .login-card { width: 100%; max-width: 420px; margin: 56px 16px 24px; background: #fff; border-radius: 16px; padding: 36px 32px 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+        .login-icon-wrapper { text-align: center; margin-bottom: 24px; }
+        .login-icon { width: 52px; height: 52px; border-radius: 14px; background: #FCEDEA; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+        .login-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .login-title { margin: 0 0 8px; font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+        .login-subtitle { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+        .error-message, .info-message { border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
+        .error-message { background: #FCEDEA; color: #8E2414; border: 1px solid #F3C6BD; }
+        .info-message { background: #EAF3F7; color: #1E4D63; border: 1px solid #C7DEE8; }
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+        .form-control { width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #C5CFD4; border-radius: 10px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+        .form-control:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0, 23, 34, 0.15); }
+        .form-control[readonly] { background: #F1F4F5 !important; color: var(--muted); }
+        .form-check { display: flex; align-items: center; gap: 10px; margin: 4px 0 22px; cursor: pointer; }
+        .form-check-input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
+        .form-check-label { font-size: 14px; color: var(--muted); }
+        .btn-login { width: 100%; height: 48px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+        .btn-login:hover { background: var(--red-dark); }
+        .btn-login:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+        .login-footer { margin-top: 22px; padding-top: 18px; border-top: 1px solid #E8ECEE; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); }
+        .login-footer p { margin: 0; }
+        .login-footer a { color: var(--navy); font-weight: 600; }
+        .copyright-text { text-align: center; font-size: 12px; color: #9FB4BF; padding: 8px 16px 28px; }
+        .copyright-text p { margin: 0; }
+        @media (max-width: 480px) { .login-card { margin-top: 28px; padding: 28px 20px 22px; } .login-header-inner { padding: 14px 18px; } }
     </style>
 
     <script language="javascript">
@@ -382,18 +144,17 @@
 <body onload="indexOnLoad('${context}');">
     <div class="page">
         <div class="login-header">
-            <div class="logo">
-                <span class="logo-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                        <path d="M2 12h20"/>
-                        <path d="M12 2v20"/>
-                    </svg>
-                </span>
-                <span class="logo-text">
-                    <span class="logo-title">SMEDS</span>
-                    <span class="logo-subtitle">Digital Services Platform</span>
-                </span>
+            <div class="login-header-inner">
+                <a class="logo" href="<c:url value="/"/>">
+                    <span class="logo-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg>
+                    </span>
+                    <span class="logo-text">
+                        <span class="logo-title">SMEDS</span>
+                        <span class="logo-subtitle">SME Digital Services</span>
+                    </span>
+                </a>
+                <a class="back-home" href="<c:url value="/"/>">&larr; Back to home</a>
             </div>
         </div>
 
@@ -405,8 +166,8 @@
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                     </svg>
                 </span>
-                <h1 class="login-title">${applicationName}</h1>
-                <p class="login-subtitle">Enter your username and we'll send you a one-time code to sign in securely.</p>
+                <h1 class="login-title">Sign in to SMEDS</h1>
+                <p class="login-subtitle">Enter your username and we'll send a one-time code to your registered phone.</p>
             </div>
 
             <c:if test="${! empty param.error}">

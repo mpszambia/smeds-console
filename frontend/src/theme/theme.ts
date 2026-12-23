@@ -6,10 +6,10 @@ const smedsRed: MantineColorsTuple = [
   '#D40924', '#B3071F', '#A3101E', '#7A0A16',
 ];
 
-// Deep teal-navy of the top bar.
+// SMEDS blue (top bar and side menu), as on the original landing page: index 8 is #001722.
 const navy: MantineColorsTuple = [
   '#EAF1F4', '#D2E0E6', '#A6C1CC', '#77A0B0', '#517F92', '#376678',
-  '#24495A', '#163845', '#0B2530', '#06161D',
+  '#1A4659', '#0C2C3A', '#001722', '#000F17',
 ];
 
 export const BRAND_GRADIENT = 'linear-gradient(135deg, #D40924, #C44E00)';

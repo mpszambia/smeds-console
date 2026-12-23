@@ -39,8 +39,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
     <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
     <title>Session Ended - ${applicationName}</title>
-    <link rel="shortcut icon" href="<c:url value="/images/icons/icon-image-rounded-transparent.ico"/>">
-    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/icon-image-rounded-transparent.ico"/>">
+    <link rel="icon" type="image/svg+xml" href="<c:url value="/images/icons/smeds-mark.svg"/>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +110,7 @@
             align-items: center;
             justify-content: center;
             border-radius: 0.75rem;
-            background: linear-gradient(135deg, #d40924, #d71e1e, #da2b16 25%, #de4000, #dd5800, #de6800);
+            background: #D40924;
             box-shadow: 0 10px 15px -3px rgba(212, 9, 36, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -119,7 +118,11 @@
         .logo-icon svg {
             height: 1.25rem;
             width: 1.25rem;
-            color: rgb(249 250 251);
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .logo-text {
@@ -262,15 +265,11 @@
     <div class="login-header">
         <div class="logo">
                 <span class="logo-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                        <path d="M2 12h20"/>
-                        <path d="M12 2v20"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg>
                 </span>
             <span class="logo-text">
                     <span class="logo-title">SMEDS</span>
-                    <span class="logo-subtitle">Digital Services Platform</span>
+                    <span class="logo-subtitle">SME Digital Services</span>
                 </span>
         </div>
     </div>

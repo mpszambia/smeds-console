@@ -5,8 +5,7 @@
 <html>
 <head>
     <title>Supported Browsers</title>
-    <link rel="shortcut icon" href="<c:url value="/images/icons/favicon.ico"/>">
-    <link rel="icon" type="image/gif" href="<c:url value="/images/icons/favicon.ico"/>">
+    <link rel="icon" type="image/svg+xml" href="<c:url value="/images/icons/smeds-mark.svg"/>">
     <link rel=stylesheet href="<c:url value="/css/applicationStyle.css"/>" type="text/css">
 
     <%

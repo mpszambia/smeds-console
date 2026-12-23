@@ -3,7 +3,6 @@ import { Text } from '@mantine/core';
 import { useMenu } from '@/api/menu';
 import { reactApplicationFor } from '@/applications/registry';
 import { findApplication, findModule, homeApplication, slugOf } from './menuModel';
-import { LegacyFrame } from './LegacyFrame';
 
 /** /app/ → the user's first module. */
 export function FirstModule() {
@@ -21,7 +20,7 @@ export function ModuleHome() {
   return <Navigate to={`/${module.code}/${slugOf(homeApplication(module).name)}`} replace />;
 }
 
-/** /app/<module>/<application>/... → the React page if ported, otherwise the legacy page. */
+/** /app/<module>/<application>/... → the application's page. The legacy console is retired (Dec 2026). */
 export function ApplicationRoute() {
   const menu = useMenu();
   const { module: code, app: slug } = useParams();
@@ -29,7 +28,11 @@ export function ApplicationRoute() {
   const app = findApplication(module, slug);
   if (!module || !app) return <NoAccess />;
   const ReactPage = reactApplicationFor(module.code, slugOf(app.name));
-  return ReactPage ? <ReactPage /> : <LegacyFrame app={app} />;
+  return ReactPage ? <ReactPage /> : <NotAvailable name={app.name} />;
+}
+
+function NotAvailable({ name }: { name: string }) {
+  return <Text p="lg" c="dimmed">{name} is not available in the console yet.</Text>;
 }
 
 function NoAccess() {

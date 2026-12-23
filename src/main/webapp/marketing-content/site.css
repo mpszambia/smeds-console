@@ -1,0 +1,78 @@
+/* SMEDS public pages: landing (index.jsp) and about.jsp. Same look as the sign-in and OTP pages. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #001722; color: #fff; -webkit-font-smoothing: antialiased; }
+a { color: #fff; }
+a:hover { color: #F0A35E; }
+p { margin: 0; }
+.site { min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; width: 100%; }
+
+.bar { border-bottom: 1px solid #0C2C3A; }
+.bar-inner { padding-top: 16px; padding-bottom: 16px; display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.mark { width: 38px; height: 38px; border-radius: 10px; background: #D40924; display: flex; align-items: center; justify-content: center; }
+.mark svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-weight: 800; font-size: 18px; letter-spacing: 0.02em; }
+.brand-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9CAD3; }
+.topnav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; font-weight: 600; }
+.topnav a { color: #fff; text-decoration: none; }
+.topnav a:hover { color: #F0A35E; }
+.btn-red { background: #D40924; color: #fff; font-weight: 700; font-size: 15px; padding: 11px 24px; border-radius: 8px; text-decoration: none; }
+.btn-red:hover { background: #B00820; color: #fff; }
+
+.hero { flex: 0 0 auto; padding-top: 44px; padding-bottom: 36px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.hero-text { flex: 1 1 auto; max-width: 760px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F0A35E; }
+.hero h1 { margin: 0; font-size: 50px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+.lead { font-size: 19px; line-height: 1.6; color: #C9D7DE; max-width: 680px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; max-width: 680px; }
+.tiles a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #1A4659; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
+.tiles a span { color: #F0A35E; }
+.tiles a:hover { border-color: #F0A35E; }
+
+.steps { flex: 1 1 400px; min-width: 0; background: #011C2A; border: 1px solid #123B4C; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.steps-title { margin-bottom: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9CAD3; }
+.step { display: flex; gap: 14px; align-items: center; }
+.step > span { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #F0A35E; color: #001722; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.step .t { font-weight: 700; font-size: 15.5px; }
+.step .d { margin-top: 2px; font-size: 14px; color: #B9CAD3; }
+
+.record { flex: 1 0 auto; background: #F4F6F7; color: #1B2A33; }
+.record-inner { padding-top: 28px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 16px; }
+.record-title { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #4A5A63; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.figure { background: #fff; border: 1px solid #DDE3E6; border-radius: 12px; padding: 20px 22px; }
+.figure .n { font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; line-height: 1.1; color: #D40924; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figure .l { margin-top: 6px; font-size: 15px; font-weight: 600; color: #1B2A33; }
+.figure .s { margin-top: 4px; font-size: 13px; color: #5B6770; }
+
+.foot { border-top: 1px solid #0C2C3A; }
+.foot-inner { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: #9FB4BF; }
+.push { margin-left: auto; }
+
+/* about.jsp */
+.how-steps { max-width: 760px; color: #fff; }
+.how-steps .t { color: #fff; }
+.about { flex: 1 0 auto; background: #F4F6F7; color: #1B2A33; }
+.about a { color: #001722; }
+.about section { padding-top: 48px; padding-bottom: 8px; }
+.about h1 { margin: 0; font-size: 36px; font-weight: 800; color: #001722; }
+.about h2 { margin: 0 0 16px; font-size: 26px; font-weight: 800; color: #001722; }
+.about .intro { margin-top: 10px; font-size: 18px; line-height: 1.6; color: #4A5A63; max-width: 700px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.card { background: #fff; border: 1px solid #DDE3E6; border-radius: 12px; padding: 22px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; color: #001722; }
+.card p { font-size: 15px; line-height: 1.6; color: #4A5A63; }
+.about .last { padding-bottom: 56px; }
+
+@media (max-width: 640px) {
+    .wrap { padding-left: 18px; padding-right: 18px; }
+    .hero { padding-top: 32px; }
+    .hero h1 { font-size: 34px; }
+    .tiles { grid-template-columns: minmax(0, 1fr); }
+    .push { margin-left: 0; }
+    .topnav { order: 3; width: 100%; margin-left: 0; }
+    .btn-red { margin-left: auto; }
+}

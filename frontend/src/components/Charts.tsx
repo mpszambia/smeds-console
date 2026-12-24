@@ -51,10 +51,11 @@ export function BarList({ bars, max = 8, otherNoun = 'items', empty = 'Nothing r
 }
 
 /** Vertical bars by month ("YYYY-MM"); missing months in the range are drawn as zero. */
-export function MonthBars({ points, months, format = (v) => v.toLocaleString('en-GB'), empty = 'Nothing in this period.' }:
-  { points: { month: string; value: number }[] | undefined; months: number; format?: (v: number) => string; empty?: string }) {
+export function MonthBars({ points, months, format = (v) => v.toLocaleString('en-GB'), empty = 'Nothing in this period.', end }:
+  { points: { month: string; value: number }[] | undefined; months: number; format?: (v: number) => string; empty?: string;
+    /** Last month shown, as an ISO date or 'YYYY-MM'; defaults to this month. */ end?: string }) {
   const loading = points === undefined;
-  const now = new Date();
+  const now = end ? new Date(Number(end.slice(0, 4)), Number(end.slice(5, 7)) - 1, 1) : new Date();
   const keys = Array.from({ length: months }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth() - (months - 1 - i), 1);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;

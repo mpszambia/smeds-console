@@ -36,6 +36,11 @@ export function TopBar({ modules, session }: Props) {
         ))}
       </nav>
 
+      <a href="/endSession.jsp" className={classes.logOut} aria-label="Sign out of SMEDS">
+        <IconLogout size={16} stroke={2} aria-hidden />
+        <span>Sign out</span>
+      </a>
+
       <UnstyledButton className={classes.search} onClick={() => spotlight.open()} aria-label="Search or jump to an application">
         <IconSearch size={15} stroke={2} aria-hidden />
         <span className={classes.searchText}>Search or jump to…</span>

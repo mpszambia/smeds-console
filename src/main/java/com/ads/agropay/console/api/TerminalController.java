@@ -261,6 +261,78 @@ public class TerminalController {
         return new Page<>(total == null ? 0 : total, safeOffset, safeLimit, rows);
     }
 
+    // ---------- commerce dashboard (Dec 2026) ----------
+
+    public record Amount(String key, String label, long count, BigDecimal value, BigDecimal quantity, String uom) {
+    }
+
+    public record Commerce(long sales, BigDecimal sold, long beneficiaries, BigDecimal averageSale, BigDecimal soldThisMonth,
+                           BigDecimal soldToday, LocalDateTime lastSale, long purchases, BigDecimal bought, long suppliers,
+                           LocalDateTime lastPurchase, long creditsCollected, BigDecimal creditCollected,
+                           List<Amount> salesByKind, List<Amount> salesByScheme, List<Amount> topProducts, List<Amount> salesByMonth,
+                           List<Amount> purchasesByCommodity, List<Amount> purchasesByMonth) {
+    }
+
+    /** What the terminal has sold and bought: totals, by kind, scheme, product and commodity, and month by month for a year. */
+    @GetMapping("/{id}/dashboard")
+    public Commerce dashboard(HttpServletRequest request, @PathVariable long id) {
+        ApplicationAccess.require(request, APP);
+        requireExists(id);
+        MapSqlParameterSource p = new MapSqlParameterSource("id", id);
+        String sales = " FROM retail_transactions rt WHERE rt.terminalId = " + IMEI;
+        Map<String, Object> s = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(rt.transactionTotal), 0) AS v, " +
+                " COUNT(DISTINCT NULLIF(rt.payeeId, 0)) AS f, MAX(" + SALE_TIME + ") AS last, " +
+                " COALESCE(SUM(IF(DATE_FORMAT(" + SALE_TIME + ", '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m'), rt.transactionTotal, 0)), 0) AS m, " +
+                " COALESCE(SUM(IF(DATE(" + SALE_TIME + ") = CURDATE(), rt.transactionTotal, 0)), 0) AS d" + sales, p);
+        long n = num(s.get("n"));
+        // The month charts cover the 12 months to the latest sale (or purchase), so a terminal that last traded
+        // long ago still shows its history rather than an empty year.
+        LocalDateTime lastSale = time(s.get("last"));
+        p.addValue("salesTo", java.sql.Date.valueOf((lastSale != null ? lastSale.toLocalDate() : java.time.LocalDate.now()).withDayOfMonth(1)));
+        BigDecimal sold = dec(s.get("v"));
+        BigDecimal average = n == 0 ? BigDecimal.ZERO : sold.divide(BigDecimal.valueOf(n), 2, java.math.RoundingMode.HALF_UP);
+        List<Amount> byKind = db.query("SELECT COALESCE(rt.saleType, 'UNKNOWN') AS k, COUNT(*) AS n, COALESCE(SUM(rt.transactionTotal), 0) AS v" + sales +
+                " GROUP BY k ORDER BY v DESC", p, (rs, i) -> new Amount(rs.getString("k"), null, rs.getLong("n"), dec(rs.getObject("v")), null, null));
+        List<Amount> byScheme = db.query("SELECT rt.schemeId AS k, COALESCE(TRIM(sc.schemeName), 'No scheme') AS x, COUNT(*) AS n, " +
+                " COALESCE(SUM(rt.transactionTotal), 0) AS v FROM retail_transactions rt LEFT JOIN schemes sc ON sc.schemeId = rt.schemeId " +
+                " WHERE rt.terminalId = " + IMEI + " GROUP BY k, x ORDER BY v DESC LIMIT 10", p,
+                (rs, i) -> new Amount(rs.getString("k"), rs.getString("x"), rs.getLong("n"), dec(rs.getObject("v")), null, null));
+        List<Amount> products = db.query("SELECT CONCAT(x.productType, '|', x.productId) AS k, " +
+                " COALESCE(TRIM(i.inputName), TRIM(sv.serviceName), TRIM(cm.commodityName), CONCAT(x.productType, ' ', x.productId)) AS name, " +
+                " COUNT(*) AS n, COALESCE(SUM(x.quantity * x.unitPriceAtSale), 0) AS v, COALESCE(SUM(x.quantity), 0) AS q " +
+                " FROM retail_transaction_items x JOIN retail_transactions rt ON rt.transactionId = x.transactionId " +
+                " LEFT JOIN inputs i ON x.productType = 'INPUT' AND i.inputId = x.productId " +
+                " LEFT JOIN services sv ON x.productType = 'SERVICE' AND sv.serviceId = x.productId " +
+                " LEFT JOIN commodities cm ON x.productType = 'COMMODITY' AND cm.commodityId = x.productId " +
+                " WHERE rt.terminalId = " + IMEI + " GROUP BY k, name ORDER BY v DESC LIMIT 10", p,
+                (rs, i) -> new Amount(rs.getString("k"), rs.getString("name"), rs.getLong("n"), dec(rs.getObject("v")), dec(rs.getObject("q")), null));
+        List<Amount> salesMonths = db.query("SELECT DATE_FORMAT(" + SALE_TIME + ", '%Y-%m') AS k, COUNT(*) AS n, COALESCE(SUM(rt.transactionTotal), 0) AS v" + sales +
+                " AND " + SALE_TIME + " >= DATE_SUB(:salesTo, INTERVAL 11 MONTH) AND " + SALE_TIME + " < DATE_ADD(:salesTo, INTERVAL 1 MONTH) " +
+                " GROUP BY k ORDER BY k", p,
+                (rs, i) -> new Amount(rs.getString("k"), null, rs.getLong("n"), dec(rs.getObject("v")), null, null));
+        String bought = " FROM commodity_purchases cp WHERE cp.terminalId = " + IMEI;
+        Map<String, Object> b = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(cp.purchasePrice * cp.qtyReceived), 0) AS v, " +
+                " COUNT(DISTINCT NULLIF(cp.deliveredBy, 0)) AS f, MAX(cp.creationTime) AS last" + bought, p);
+        LocalDateTime lastPurchase = time(b.get("last"));
+        p.addValue("boughtTo", java.sql.Date.valueOf((lastPurchase != null ? lastPurchase.toLocalDate() : java.time.LocalDate.now()).withDayOfMonth(1)));
+        List<Amount> byCommodity = db.query("SELECT cp.commodityId AS k, COALESCE(TRIM(c.commodityName), 'Commodity') AS x, COUNT(*) AS n, " +
+                " COALESCE(SUM(cp.purchasePrice * cp.qtyReceived), 0) AS v, COALESCE(SUM(cp.qtyReceived), 0) AS q, MAX(cp.uom) AS u " +
+                " FROM commodity_purchases cp LEFT JOIN commodities c ON c.commodityId = cp.commodityId WHERE cp.terminalId = " + IMEI +
+                " GROUP BY k, x ORDER BY v DESC LIMIT 10", p,
+                (rs, i) -> new Amount(rs.getString("k"), rs.getString("x"), rs.getLong("n"), dec(rs.getObject("v")), dec(rs.getObject("q")), str(rs.getObject("u"))));
+        List<Amount> boughtMonths = db.query("SELECT DATE_FORMAT(cp.creationTime, '%Y-%m') AS k, COUNT(*) AS n, " +
+                " COALESCE(SUM(cp.purchasePrice * cp.qtyReceived), 0) AS v" + bought +
+                " AND cp.creationTime >= DATE_SUB(:boughtTo, INTERVAL 11 MONTH) AND cp.creationTime < DATE_ADD(:boughtTo, INTERVAL 1 MONTH) " +
+                " GROUP BY k ORDER BY k", p,
+                (rs, i) -> new Amount(rs.getString("k"), null, rs.getLong("n"), dec(rs.getObject("v")), null, null));
+        // Card credits collected onto cards at this terminal (the POS records its id or its IMEI).
+        Map<String, Object> cc = db.queryForMap("SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS v FROM card_credits " +
+                " WHERE disbursed = 1 AND (CAST(disbursalTerminal AS CHAR) = CAST(:id AS CHAR) OR CAST(disbursalTerminal AS CHAR) = " + IMEI + ")", p);
+        return new Commerce(n, sold, num(s.get("f")), average, dec(s.get("m")), dec(s.get("d")), lastSale,
+                num(b.get("n")), dec(b.get("v")), num(b.get("f")), lastPurchase, num(cc.get("n")), dec(cc.get("v")),
+                byKind, byScheme, products, salesMonths, byCommodity, boughtMonths);
+    }
+
     public record Setting(long id, String type, String name, String setBy, LocalDateTime set) {
     }
 

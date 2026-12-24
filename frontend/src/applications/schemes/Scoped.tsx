@@ -21,8 +21,8 @@ import { FarmersApp } from '../farmers';
 import { ContractsApp } from '../contracts';
 import { SmeRetailersApp } from '../sme-retailers';
 import homeClasses from '../home/Home.module.css';
-import { useScheme, useSchemeDashboard, useSchemeList, type SchemeRecord, type SchemeRow } from './api';
-import { Contributions, Credit, SchemeDashboardTab } from './OpsTabs';
+import { KIND_LABELS, useScheme, useSchemeDashboard, useSchemeList, type SchemeRecord, type SchemeRow } from './api';
+import { Contributions, Credit, SchemeCommerceCharts, SchemeDashboardTab } from './OpsTabs';
 import { Commodities, Farmers, Inputs, Participants } from './RecordPage';
 import { ActiveChip, KindChips } from './shared';
 
@@ -108,7 +108,14 @@ function SchemeHome({ id }: { id: number }) {
     <Page>
       <PageHeader title={d?.name ?? 'Loading…'}
                   description={d ? `${d.code ? `${d.code} · ` : ''}Owner: ${d.owner ?? '–'} · since ${formatDate(d.created)}` : undefined}
-                  beside={d && <Group gap={6}><ActiveChip active={d.active} /><KindChips kinds={d.kinds} /></Group>} />
+                  beside={d && <ActiveChip active={d.active} />} />
+      {d && (
+        <Text fz={13.5} c="dark.6" style={{ flex: '0 0 auto', marginTop: -6 }}>
+          <Text span fw={700} c="navy.8">Scheme services: </Text>
+          {d.kinds.length ? d.kinds.map((k) => KIND_LABELS[k] ?? k).join(', ') : 'none set'}
+        </Text>
+      )}
+      <div style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ flex: '0 0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
         <FigureTile label="Beneficiaries" value={d ? d.figures.farmers.toLocaleString('en-GB') : '…'} note={t ? `${t.withCards.toLocaleString('en-GB')} holding a card` : undefined} to={to('beneficiaries')} />
         <FigureTile label="Locations" value={d ? String(d.figures.locations) : '…'} />
@@ -131,6 +138,9 @@ function SchemeHome({ id }: { id: number }) {
           );
         })}
       </SimpleGrid>
+      <Text fw={800} fz={11} tt="uppercase" lts="0.06em" c="navy.8" mt={6}>Trading on this scheme</Text>
+      <SchemeCommerceCharts id={id} />
+      </div>
     </Page>
   );
 }

@@ -8,6 +8,9 @@
 .moduleTab:hover { color: #fff; background: #0C2C3A; }
 .moduleTabActive, .moduleTabActive:hover { color: #fff; font-weight: 700; background: #D40924; }
 .search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; background: #0C2C3A; border: 1px solid #24495A; color: #B9C7CE; flex: 0 1 230px; }
+.logOut { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 8px; background: #fff; color: #D40924; border: 2px solid #D40924; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; flex: 0 0 auto; }
+.logOut:hover { background: #FDEDEA; }
+.logOut:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .searchText { flex: 1; font-size: 13px; text-align: left; white-space: nowrap; overflow: hidden; }
 .kbd { font-family: var(--mantine-font-family-monospace); font-size: 11px; border: 1px solid #3A5F70; border-radius: 4px; padding: 0 5px; }
 .user { display: flex; align-items: center; gap: 8px; padding: 4px 0; }

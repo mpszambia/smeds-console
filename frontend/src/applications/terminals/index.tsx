@@ -194,9 +194,10 @@ function Record() {
           <Figure label="Beneficiaries served" value={d ? fmtCount(d.farmers) : '…'} />
         </>}
         actions={t && <TerminalActions id={t.id} active={t.active} organizationId={t.locationOrganizationId} locationId={t.locationId} />} />
-      <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Details' }, { path: 'sales', label: 'Sales' }, { path: 'purchases', label: 'Produce bought' }, { path: 'settings', label: 'Settings' }]} />
+      <RecordTabs base={`${base}/${id}`} tabs={[{ path: '', label: 'Dashboard' }, { path: 'details', label: 'Details' }, { path: 'sales', label: 'Sales' }, { path: 'purchases', label: 'Produce bought' }, { path: 'settings', label: 'Settings' }]} />
       <Routes>
-        <Route index element={t && d ? (
+        <Route index element={<Commerce id={id} base={`${base}/${id}`} />} />
+        <Route path="details" element={t && d ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 12, flex: 1, minHeight: 0 }}>
             <DetailList single items={[
               ['Terminal code', t.code || '–', true], ['IMEI', t.imei || '–', true], ['SIM number', t.simNumber || '–', true],
@@ -257,3 +258,64 @@ function Purchases({ id }: { id: number }) {
 }
 
 
+
+// ---------- commerce dashboard (Dec 2026) ----------
+
+interface Amount { key?: string; label?: string; count: number; value: number; quantity?: number; uom?: string }
+interface CommerceData {
+  sales: number; sold: number; beneficiaries: number; averageSale: number; soldThisMonth: number; soldToday: number; lastSale?: string;
+  purchases: number; bought: number; suppliers: number; lastPurchase?: string; creditsCollected: number; creditCollected: number;
+  salesByKind: Amount[]; salesByScheme: Amount[]; topProducts: Amount[]; salesByMonth: Amount[];
+  purchasesByCommodity: Amount[]; purchasesByMonth: Amount[];
+}
+
+/** " · 12 months to Dec 2018" when the latest activity is before this month, so old trading still shows. */
+function monthsTo(last?: string) {
+  if (!last) return '';
+  const now = new Date();
+  const y = Number(last.slice(0, 4)), m = Number(last.slice(5, 7));
+  if (y === now.getFullYear() && m === now.getMonth() + 1) return '';
+  return ` · 12 months to ${new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}`;
+}
+
+/** What the terminal has sold and bought: the commerce done at this point of sale. */
+function Commerce({ id, base }: { id: number; base: string }) {
+  const q = useGet<CommerceData>(`/terminals/${id}/dashboard`);
+  const d = q.data;
+  const grid = (min: number) => ({ flex: '0 0 auto', display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: 12 }) as const;
+  if (q.isError) return <Text c="dimmed">Could not load the dashboard: {(q.error as Error).message}</Text>;
+  return (
+    <Stack gap={12} style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }}>
+      <div style={grid(150)}>
+        <FigureTile label="Sold" value={d ? formatMoneyShort(d.sold) : '…'} note={d ? `${fmtCount(d.sales)} sales` : undefined} to={`${base}/sales`} mono />
+        <FigureTile label="This month" value={d ? formatMoneyShort(d.soldThisMonth) : '…'} note={d ? `today ${formatMoneyShort(d.soldToday)}` : undefined} mono />
+        <FigureTile label="Average sale" value={d ? formatMoneyShort(d.averageSale) : '…'} note={d ? `last ${formatDate(d.lastSale)}` : undefined} mono />
+        <FigureTile label="Beneficiaries served" value={fmtCount(d?.beneficiaries)} note="bought at least once" />
+        <FigureTile label="Produce bought" value={d ? formatMoneyShort(d.bought) : '…'} note={d ? `${fmtCount(d.purchases)} purchases · ${fmtCount(d.suppliers)} suppliers` : undefined} to={`${base}/purchases`} mono />
+        <FigureTile label="Card credit collected" value={d ? formatMoneyShort(d.creditCollected) : '…'} note={d ? `${fmtCount(d.creditsCollected)} credits onto cards` : undefined} mono />
+      </div>
+      <div style={grid(280)}>
+        <ChartPanel title={`Sales by month (value)${monthsTo(d?.lastSale)}`}>
+          <MonthBars months={12} end={d?.lastSale} format={formatMoneyShort} empty="No dated sales in the last 12 months."
+                     points={d?.salesByMonth.map((m) => ({ month: m.key ?? '', value: m.value }))} />
+        </ChartPanel>
+        <ChartPanel title="Produce bought by commodity (value)">
+          <BarList bars={d?.purchasesByCommodity.map((k) => ({ label: `${k.label ?? 'Commodity'} · ${fmtNumber(k.quantity)}${k.uom ? ` ${k.uom.toLowerCase()}` : ''}`, count: k.value }))}
+                   max={8} format={formatMoneyShort} empty={q.isLoading ? 'Loading…' : 'No produce bought.'} />
+        </ChartPanel>
+        <ChartPanel title="Top products sold (value)">
+          <BarList bars={d?.topProducts.map((k) => ({ label: `${k.label ?? 'Product'} · ${fmtNumber(k.quantity)}`, count: k.value }))}
+                   max={10} format={formatMoneyShort} empty={q.isLoading ? 'Loading…' : 'No items recorded on the sales.'} />
+        </ChartPanel>
+        <ChartPanel title="Sales by scheme (value)">
+          <BarList bars={d?.salesByScheme.map((k) => ({ label: `${k.label ?? 'No scheme'} · ${fmtCount(k.count)}`, count: k.value }))}
+                   max={8} format={formatMoneyShort} empty={q.isLoading ? 'Loading…' : 'No sales recorded.'} />
+        </ChartPanel>
+        <ChartPanel title={`Produce bought by month (value)${monthsTo(d?.lastPurchase)}`}>
+          <MonthBars months={12} end={d?.lastPurchase} format={formatMoneyShort} empty="No produce bought in the last 12 months."
+                     points={d?.purchasesByMonth.map((m) => ({ month: m.key ?? '', value: m.value }))} />
+        </ChartPanel>
+      </div>
+    </Stack>
+  );
+}

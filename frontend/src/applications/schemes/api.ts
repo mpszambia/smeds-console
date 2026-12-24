@@ -206,5 +206,16 @@ export const useCardHolders = (id: number, search: string, offset: number) =>
 export const useCredit = (id: number, run?: number) =>
   useQuery({ queryKey: ['schemes', id, 'credit', run], placeholderData: keepPreviousData,
              queryFn: () => api.get<CreditView>(`/schemes/${id}/credit?${qs({ run })}`) });
+export interface SchemeAmount { key?: string | null; label?: string | null; count: number; value: number; quantity?: number | null; uom?: string | null }
+export interface SchemeCommerce {
+  sales: number; sold: number; beneficiaries: number; averageSale: number; soldThisMonth: number; lastSale?: string;
+  purchases: number; bought: number; suppliers: number; lastPurchase?: string;
+  creditsIssued: number; creditIssued: number; creditsCollected: number; creditCollected: number;
+  salesByMonth: SchemeAmount[]; topProducts: SchemeAmount[]; salesByLocation: SchemeAmount[]; salesByKind: SchemeAmount[];
+  purchasesByMonth: SchemeAmount[]; purchasesByCommodity: SchemeAmount[]; purchasesByLocation: SchemeAmount[]; creditByMonth: SchemeAmount[];
+}
+export const useSchemeCommerce = (id: number) =>
+  useQuery({ queryKey: ['schemes', id, 'commerce'], queryFn: () => api.get<SchemeCommerce>(`/schemes/${id}/commerce`) });
+
 export const useSchemeDashboard = (id: number) =>
   useQuery({ queryKey: ['schemes', id, 'dashboard'], queryFn: () => api.get<SchemeDashboard>(`/schemes/${id}/dashboard`) });

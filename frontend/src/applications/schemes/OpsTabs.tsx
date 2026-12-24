@@ -1,4 +1,4 @@
-import { Alert, Anchor, Button, Group, Paper, SimpleGrid, Text, TextInput } from '@mantine/core';
+import { Alert, Anchor, Button, Group, Text, TextInput } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { IconSearch } from '@tabler/icons-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -6,16 +6,16 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '@/api/client';
-import { BarList, ChartPanel } from '@/components/Charts';
+import { BarList, ChartPanel, MonthBars } from '@/components/Charts';
+import { FigureTile } from '@/components/FigureTile';
 import { DataTable } from '@/components/DataTable';
 import { FormDialog } from '@/components/FormDialog';
 import { FilterBar } from '@/components/Page';
-import { Figure } from '@/components/Record';
 import { StatusChip } from '@/components/StatusChip';
 import { formatDate, formatMoney, formatMoneyShort, humanize } from '@/lib/format';
 import { useAppPath } from '@/shell/appLinks';
 import {
-  useAllocations, useCardHolders, useContributions, useCredit, useDeposits, useSchemeDashboard,
+  useAllocations, useCardHolders, useContributions, useCredit, useDeposits, useSchemeCommerce, useSchemeDashboard,
   type Allocation, type CardCredit, type CardHolder, type Contribution, type CreditRun, type Deposit,
 } from './api';
 
@@ -253,43 +253,94 @@ export function Credit({ id }: { id: number }) {
 
 // ---------- dashboard ----------
 
+/** " · 12 months to Dec 2018" when the latest activity is before this month. */
+function monthsTo(last?: string) {
+  if (!last) return '';
+  const now = new Date();
+  const y = Number(last.slice(0, 4)), m = Number(last.slice(5, 7));
+  if (y === now.getFullYear() && m === now.getMonth() + 1) return '';
+  return ` · 12 months to ${new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}`;
+}
+
+const SALE_KIND: Record<string, string> = { CASH: 'Cash', E_MONEY: 'Card (e-money)', SCHEME: 'Scheme', CREDIT: 'Credit', CONTRACT: 'Contract', UNKNOWN: 'Unknown' };
+const grid = (min: number) => ({ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: 12 }) as const;
+
+/** The scheme's trading: sales, produce bought and card credit, as charts (shared by the scheme home and the Dashboard tab). */
+export function SchemeCommerceCharts({ id }: { id: number }) {
+  const q = useSchemeCommerce(id);
+  const d = q.data;
+  const wait = q.isLoading ? 'Loading…' : undefined;
+  if (q.isError) return <Text c="dimmed">Could not load the scheme's trading: {(q.error as Error).message}</Text>;
+  return (
+    <div style={grid(280)}>
+      <ChartPanel title={`Sales by month (value)${monthsTo(d?.lastSale)}`}>
+        <MonthBars months={12} end={d?.lastSale} format={formatMoneyShort} empty="No sales on the scheme in this period."
+                   points={d?.salesByMonth.map((m) => ({ month: m.key ?? '', value: m.value }))} />
+      </ChartPanel>
+      <ChartPanel title="Top products sold (value)">
+        <BarList bars={d?.topProducts.map((k) => ({ label: `${k.label ?? 'Product'} · ${Number(k.quantity ?? 0).toLocaleString('en-GB')}`, count: k.value }))}
+                 max={10} format={formatMoneyShort} empty={wait ?? 'No items recorded on the scheme sales.'} />
+      </ChartPanel>
+      <ChartPanel title="Sales by location (value)">
+        <BarList bars={d?.salesByLocation.map((k) => ({ label: `${k.label ?? 'Location'} · ${k.count.toLocaleString('en-GB')}`, count: k.value }))}
+                 max={10} format={formatMoneyShort} empty={wait ?? 'No sales on the scheme.'} />
+      </ChartPanel>
+      <ChartPanel title={`Produce bought by month (value)${monthsTo(d?.lastPurchase)}`}>
+        <MonthBars months={12} end={d?.lastPurchase} format={formatMoneyShort} empty="No produce bought in this period."
+                   points={d?.purchasesByMonth.map((m) => ({ month: m.key ?? '', value: m.value }))} />
+      </ChartPanel>
+      <ChartPanel title="Produce bought by commodity (value)">
+        <BarList bars={d?.purchasesByCommodity.map((k) => ({ label: `${k.label ?? 'Commodity'} · ${Number(k.quantity ?? 0).toLocaleString('en-GB')}${k.uom ? ` ${k.uom.toLowerCase()}` : ''}`, count: k.value }))}
+                 max={8} format={formatMoneyShort} empty={wait ?? 'No produce bought on the scheme.'} />
+      </ChartPanel>
+      <ChartPanel title="Produce bought by location (value)">
+        <BarList bars={d?.purchasesByLocation.map((k) => ({ label: `${k.label ?? 'Location'} · ${k.count.toLocaleString('en-GB')}`, count: k.value }))}
+                 max={8} format={formatMoneyShort} empty={wait ?? 'No produce bought on the scheme.'} />
+      </ChartPanel>
+      <ChartPanel title="Card credit issued by month (value)">
+        <MonthBars months={12} format={formatMoneyShort} empty="No card credit issued in the last 12 months."
+                   points={d?.creditByMonth.map((m) => ({ month: m.key ?? '', value: m.value }))} />
+      </ChartPanel>
+      <ChartPanel title="Sales by kind (value)">
+        <BarList bars={d?.salesByKind.map((k) => ({ label: `${SALE_KIND[k.key ?? ''] ?? humanize(k.key ?? '')} · ${k.count.toLocaleString('en-GB')}`, count: k.value }))}
+                 max={6} format={formatMoneyShort} empty={wait ?? 'No sales on the scheme.'} />
+      </ChartPanel>
+    </div>
+  );
+}
+
+/** Scheme › Dashboard: figures, the scheme's trading, then its beneficiaries. */
 export function SchemeDashboardTab({ id }: { id: number }) {
   const q = useSchemeDashboard(id);
+  const c = useSchemeCommerce(id);
   const d = q.data;
+  const m = c.data;
   if (q.isError) return <Text c="dimmed">Could not load: {(q.error as Error).message}</Text>;
   const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)}%` : '–');
   return (
-    <>
-      <Paper withBorder p="sm" mb="md">
-        <Group gap="xl">
-          <Figure label="Beneficiaries enrolled" value={d ? d.farmers.toLocaleString('en-GB') : '…'} />
-          <Figure label="Verified at a POS" value={d ? `${d.verifiedFarmers.toLocaleString('en-GB')} (${pct(d.verifiedFarmers, d.farmers)})` : '…'} />
-          <Figure label="Holding a card" value={d ? d.withCards.toLocaleString('en-GB') : '…'} />
-          <Figure label="Inputs collected" value={d ? (d.allocated > 0 ? `${pct(d.collected, d.allocated)} of allocation` : '–') : '…'} />
-          <Figure label="Card credit" value={d ? formatMoneyShort(d.cardCreditValue) : '…'} mono />
-          <Figure label="Credit collected onto cards" value={d ? formatMoneyShort(d.cardCreditSpent) : '…'} mono />
-        </Group>
-      </Paper>
-      <SimpleGrid cols={{ base: 1, md: 2 }}>
+    <div style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={grid(150)}>
+        <FigureTile label="Beneficiaries" value={d ? d.farmers.toLocaleString('en-GB') : '…'} note={d ? `${d.withCards.toLocaleString('en-GB')} holding a card` : undefined} />
+        <FigureTile label="Verified at a POS" value={d ? d.verifiedFarmers.toLocaleString('en-GB') : '…'} note={d ? `${pct(d.verifiedFarmers, d.farmers)} of beneficiaries` : undefined} />
+        <FigureTile label="Sold on the scheme" value={m ? formatMoneyShort(m.sold) : '…'} note={m ? `${m.sales.toLocaleString('en-GB')} sales · ${m.beneficiaries.toLocaleString('en-GB')} served` : undefined} mono />
+        <FigureTile label="Average sale" value={m ? formatMoneyShort(m.averageSale) : '…'} note={m ? (m.lastSale ? `last ${formatDate(m.lastSale)}` : 'no sales yet') : undefined} mono />
+        <FigureTile label="Produce bought" value={m ? formatMoneyShort(m.bought) : '…'} note={m ? `${m.purchases.toLocaleString('en-GB')} purchases · ${m.suppliers.toLocaleString('en-GB')} suppliers` : undefined} mono />
+        <FigureTile label="Card credit" value={m ? formatMoneyShort(m.creditIssued) : '…'} note={m ? `${formatMoneyShort(m.creditCollected)} collected onto cards` : undefined} mono />
+        <FigureTile label="Inputs collected" value={d ? (d.allocated > 0 ? pct(d.collected, d.allocated) : '–') : '…'} note="of the allocation" />
+      </div>
+      <SchemeCommerceCharts id={id} />
+      <div style={grid(280)}>
         <ChartPanel title="Beneficiaries by district">
-          <BarList bars={(d?.farmersByDistrict ?? []).map((c) => ({ label: c.label, count: c.count }))} max={10} otherNoun="districts" empty={q.isLoading ? 'Loading…' : 'No beneficiaries enrolled.'} />
+          <BarList bars={(d?.farmersByDistrict ?? []).map((x) => ({ label: x.label, count: x.count }))} max={10} otherNoun="districts" empty={q.isLoading ? 'Loading…' : 'No beneficiaries enrolled.'} />
         </ChartPanel>
         <ChartPanel title="Enrolments by year">
-          <BarList bars={(d?.enrolmentsByYear ?? []).map((c) => ({ label: c.label, count: c.count }))} max={12} empty={q.isLoading ? 'Loading…' : 'No enrolments.'} />
+          <BarList bars={(d?.enrolmentsByYear ?? []).map((x) => ({ label: x.label, count: x.count }))} max={12} empty={q.isLoading ? 'Loading…' : 'No enrolments.'} />
         </ChartPanel>
         <ChartPanel title="Beneficiary contributions by status (K)">
-          <BarList bars={(d?.contributionsByStatus ?? []).map((c) => ({ label: `${humanize(c.label)} · ${c.count.toLocaleString('en-GB')}`, count: Number(c.value ?? 0) }))}
+          <BarList bars={(d?.contributionsByStatus ?? []).map((x) => ({ label: `${humanize(x.label)} · ${x.count.toLocaleString('en-GB')}`, count: Number(x.value ?? 0) }))}
                    format={(v) => formatMoneyShort(v)} empty={q.isLoading ? 'Loading…' : 'No contributions.'} />
         </ChartPanel>
-        <ChartPanel title="Scheme beneficiaries' input purchases by year (K)">
-          <BarList bars={(d?.salesByYear ?? []).map((c) => ({ label: `${c.label} · ${c.count.toLocaleString('en-GB')} sales`, count: Number(c.value ?? 0) }))}
-                   format={(v) => formatMoneyShort(v)} empty={q.isLoading ? 'Loading…' : 'No input purchases.'} />
-        </ChartPanel>
-        <ChartPanel title="Produce bought on the scheme by year (K)">
-          <BarList bars={(d?.purchasesByYear ?? []).map((c) => ({ label: `${c.label} · ${c.count.toLocaleString('en-GB')} purchases`, count: Number(c.value ?? 0) }))}
-                   format={(v) => formatMoneyShort(v)} empty={q.isLoading ? 'Loading…' : 'No produce bought.'} />
-        </ChartPanel>
-      </SimpleGrid>
-    </>
+      </div>
+    </div>
   );
 }
